@@ -101,6 +101,12 @@ fn main() -> int {
     let r2: int = (test_str_ends_with)
     let r3: int = (test_str_index_of)
     return (+ (+ r1 r2) r3)
+}
+
+shadow main {
+    assert (== (main) 0)
+}
+
 /* Test: new stdlib string functions
  * Note: str_starts_with, str_ends_with, str_index_of are not tested here because
  * they are already defined as user functions in the bootstrap compiler source
@@ -185,7 +191,7 @@ shadow test_str_join {
     assert (== (test_str_join) "a-b-c")
 }
 
-fn main() -> int {
+fn test_new_string_functions() -> int {
     (println "Testing new string functions...")
 
     (println (str_trim "  hello  "))
@@ -206,6 +212,6 @@ fn main() -> int {
     return 0
 }
 
-shadow main {
-    assert (== (main) 0)
+shadow test_new_string_functions {
+    assert (== (test_new_string_functions) 0)
 }

@@ -18,6 +18,11 @@ fn color_name(c: Color) -> string {
     }
 }
 
+/* shadow is intentionally minimal — this file expects a compile error before execution */
+shadow color_name {
+    /* Non-exhaustive match in color_name should be rejected at compile time */
+}
+
 fn main() -> int {
     let r: Color = Color.Red {}
     let name = (color_name r)
