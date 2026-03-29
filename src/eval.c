@@ -4654,9 +4654,23 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                 int wildcard_arm = -1;
                 for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                     const char *pattern_variant = expr->as.match_expr.pattern_variants[i];
+                    ASTNode *guard = (expr->as.match_expr.guard_exprs) ? expr->as.match_expr.guard_exprs[i] : NULL;
 
                     if (strcmp(pattern_variant, "_") == 0) {
-                        wildcard_arm = i;
+                        /* Only use as wildcard if no guard or guard passes */
+                        if (!guard) {
+                            wildcard_arm = i;
+                        } else {
+                            int saved = env->symbol_count;
+                            Value gv = eval_expression(guard, env);
+                            env->symbol_count = saved;
+                            if (gv.type == VAL_BOOL && gv.as.bool_val) {
+                                int saved2 = env->symbol_count;
+                                Value result = eval_expression(expr->as.match_expr.arm_bodies[i], env);
+                                env->symbol_count = saved2;
+                                return result;
+                            }
+                        }
                         continue;
                     }
 
@@ -4676,6 +4690,13 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                     }
 
                     if (arm_matches) {
+                        /* Check optional guard */
+                        if (guard) {
+                            int saved = env->symbol_count;
+                            Value gv = eval_expression(guard, env);
+                            env->symbol_count = saved;
+                            if (!(gv.type == VAL_BOOL && gv.as.bool_val)) continue;
+                        }
                         int saved_symbol_count = env->symbol_count;
                         Value result = eval_expression(expr->as.match_expr.arm_bodies[i], env);
                         env->symbol_count = saved_symbol_count;
@@ -4700,22 +4721,37 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
             int wildcard_arm = -1;
             for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                 const char *pattern_variant = expr->as.match_expr.pattern_variants[i];
+                ASTNode *guard = (expr->as.match_expr.guard_exprs) ? expr->as.match_expr.guard_exprs[i] : NULL;
 
                 if (strcmp(pattern_variant, "_") == 0) {
-                    wildcard_arm = i;
-                    continue;  /* try specific arms first */
+                    if (!guard) {
+                        wildcard_arm = i;  /* unguarded wildcard: save as fallback */
+                    }
+                    /* guarded wildcard evaluated inline in order below */
+                    continue;
                 }
 
-                if (strcmp(uval->variant_name, pattern_variant) == 0) {
-                    /* This arm matches! */
+                /* Check or-pattern: OR:A:B means match if variant is A or B */
+                bool or_matches = false;
+                if (strncmp(pattern_variant, "OR:", 3) == 0) {
+                    char or_copy[512];
+                    strncpy(or_copy, pattern_variant + 3, sizeof(or_copy) - 1);
+                    or_copy[sizeof(or_copy) - 1] = '\0';
+                    char *tok_or = strtok(or_copy, ":");
+                    while (tok_or) {
+                        if (strcmp(uval->variant_name, tok_or) == 0) { or_matches = true; break; }
+                        tok_or = strtok(NULL, ":");
+                    }
+                }
+
+                if (or_matches || strcmp(uval->variant_name, pattern_variant) == 0) {
+                    /* This arm matches the variant — now check guard if present */
                     const char *binding = expr->as.match_expr.pattern_bindings[i];
 
                     /* Save environment state for scope */
                     int saved_symbol_count = env->symbol_count;
 
-                    /* Bind the pattern variable to a struct value representing the variant's fields
-                     * This allows field access like binding.field_name in the match arm body
-                     */
+                    /* Bind the pattern variable to a struct value representing the variant's fields */
                     Value binding_val;
                     if (uval->field_count > 0) {
                         char **field_names_copy = malloc(sizeof(char*) * uval->field_count);
@@ -4735,6 +4771,15 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                     }
                     env_define_var(env, binding, TYPE_STRUCT, false, binding_val);
 
+                    /* Evaluate guard if present; if guard fails, undo binding and try next arm */
+                    if (guard) {
+                        Value gv = eval_expression(guard, env);
+                        if (!(gv.type == VAL_BOOL && gv.as.bool_val)) {
+                            env->symbol_count = saved_symbol_count;
+                            continue;  /* guard failed: try next arm */
+                        }
+                    }
+
                     /* Evaluate arm body */
                     Value result = eval_expression(expr->as.match_expr.arm_bodies[i], env);
 
@@ -4745,7 +4790,23 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
                 }
             }
 
-            /* No specific arm matched — fall through to wildcard if present */
+            /* No specific arm matched — try guarded wildcards in order, then unguarded wildcard */
+            if (expr->as.match_expr.guard_exprs) {
+                for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
+                    if (strcmp(expr->as.match_expr.pattern_variants[i], "_") == 0
+                        && expr->as.match_expr.guard_exprs[i]) {
+                        int saved = env->symbol_count;
+                        Value gv = eval_expression(expr->as.match_expr.guard_exprs[i], env);
+                        env->symbol_count = saved;
+                        if (gv.type == VAL_BOOL && gv.as.bool_val) {
+                            int saved2 = env->symbol_count;
+                            Value result = eval_expression(expr->as.match_expr.arm_bodies[i], env);
+                            env->symbol_count = saved2;
+                            return result;
+                        }
+                    }
+                }
+            }
             if (wildcard_arm >= 0) {
                 int saved_symbol_count = env->symbol_count;
                 Value result = eval_expression(expr->as.match_expr.arm_bodies[wildcard_arm], env);

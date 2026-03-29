@@ -1,0 +1,206 @@
+/* Test: pattern matching completeness — exhaustiveness, guard clauses, wildcards (GH #20) */
+
+/* === Exhaustiveness: all union variants must be covered === */
+
+union Color {
+    Red { },
+    Green { },
+    Blue { }
+}
+
+fn color_name(c: Color) -> string {
+    match c {
+        Red(r) => {
+            return "red"
+        }
+        Green(g) => {
+            return "green"
+        }
+        Blue(b) => {
+            return "blue"
+        }
+    }
+}
+
+shadow color_name {
+    let r: Color = Color.Red {}
+    let g: Color = Color.Green {}
+    let b: Color = Color.Blue {}
+    assert (== (color_name r) "red")
+    assert (== (color_name g) "green")
+    assert (== (color_name b) "blue")
+}
+
+/* === Wildcard arm covers remaining variants === */
+
+fn is_red(c: Color) -> bool {
+    match c {
+        Red(r) => {
+            return true
+        }
+        _ => {
+            return false
+        }
+    }
+}
+
+shadow is_red {
+    let r: Color = Color.Red {}
+    let g: Color = Color.Green {}
+    assert (is_red r)
+    assert (not (is_red g))
+}
+
+/* === Guard clauses: variant(binding) if condition => body === */
+
+union Opt {
+    Some { value: int },
+    None { }
+}
+
+fn classify(o: Opt) -> string {
+    match o {
+        Some(s) if (> s.value 0) => {
+            return "positive"
+        }
+        Some(s) if (< s.value 0) => {
+            return "negative"
+        }
+        Some(s) => {
+            return "zero"
+        }
+        None(n) => {
+            return "none"
+        }
+    }
+}
+
+shadow classify {
+    let pos: Opt = Opt.Some { value: 5 }
+    let neg: Opt = Opt.Some { value: -3 }
+    let zer: Opt = Opt.Some { value: 0 }
+    let non: Opt = Opt.None {}
+    assert (== (classify pos) "positive")
+    assert (== (classify neg) "negative")
+    assert (== (classify zer) "zero")
+    assert (== (classify non) "none")
+}
+
+/* === Guard with wildcard fallback === */
+
+fn describe(o: Opt) -> string {
+    match o {
+        Some(s) if (>= s.value 100) => {
+            return "big"
+        }
+        _ => {
+            return "other"
+        }
+    }
+}
+
+shadow describe {
+    let big: Opt = Opt.Some { value: 100 }
+    let sml: Opt = Opt.Some { value: 5 }
+    let non: Opt = Opt.None {}
+    assert (== (describe big) "big")
+    assert (== (describe sml) "other")
+    assert (== (describe non) "other")
+}
+
+/* === Integer pattern matching === */
+
+fn int_label(n: int) -> string {
+    match n {
+        0 => {
+            return "zero"
+        }
+        1 => {
+            return "one"
+        }
+        _ => {
+            return "many"
+        }
+    }
+}
+
+shadow int_label {
+    assert (== (int_label 0) "zero")
+    assert (== (int_label 1) "one")
+    assert (== (int_label 42) "many")
+}
+
+/* === Statement-level match with guard === */
+
+fn print_classification(o: Opt) -> int {
+    let mut result = 0
+    match o {
+        Some(s) if (> s.value 0) => {
+            set result 1
+        }
+        Some(s) => {
+            set result 0
+        }
+        None(n) => {
+            set result -1
+        }
+    }
+    return result
+}
+
+shadow print_classification {
+    let pos: Opt = Opt.Some { value: 10 }
+    let zer: Opt = Opt.Some { value: 0 }
+    let non: Opt = Opt.None {}
+    assert (== (print_classification pos) 1)
+    assert (== (print_classification zer) 0)
+    assert (== (print_classification non) -1)
+}
+
+fn main() -> int {
+    (println "Testing pattern matching completeness...")
+
+    /* Exhaustiveness */
+    let r: Color = Color.Red {}
+    let g: Color = Color.Green {}
+    let b: Color = Color.Blue {}
+    assert (== (color_name r) "red")
+    assert (== (color_name g) "green")
+    assert (== (color_name b) "blue")
+    (println "  ✓ Exhaustive match works")
+
+    /* Wildcard */
+    assert (is_red r)
+    assert (not (is_red g))
+    (println "  ✓ Wildcard arms work")
+
+    /* Guard clauses */
+    let pos: Opt = Opt.Some { value: 5 }
+    let neg: Opt = Opt.Some { value: -3 }
+    let zer: Opt = Opt.Some { value: 0 }
+    let non: Opt = Opt.None {}
+    assert (== (classify pos) "positive")
+    assert (== (classify neg) "negative")
+    assert (== (classify zer) "zero")
+    assert (== (classify non) "none")
+    (println "  ✓ Guard clauses work")
+
+    /* Integer patterns */
+    assert (== (int_label 0) "zero")
+    assert (== (int_label 1) "one")
+    assert (== (int_label 99) "many")
+    (println "  ✓ Integer pattern matching works")
+
+    /* Statement-level match with guard */
+    assert (== (print_classification pos) 1)
+    assert (== (print_classification zer) 0)
+    assert (== (print_classification non) -1)
+    (println "  ✓ Statement-level match with guards works")
+
+    (println "All pattern matching tests passed!")
+    return 0
+}
+
+shadow main {
+    assert (== (main) 0)
+}

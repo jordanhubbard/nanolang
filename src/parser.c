@@ -3637,13 +3637,15 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
     char **pattern_variants = malloc(sizeof(char*) * capacity);
     char **pattern_bindings = malloc(sizeof(char*) * capacity);
     ASTNode **arm_bodies = malloc(sizeof(ASTNode*) * capacity);
-    
+    ASTNode **guard_exprs = malloc(sizeof(ASTNode*) * capacity);
+
     while (!match(p, TOKEN_RBRACE) && !match(p, TOKEN_EOF)) {
         if (count >= capacity) {
             capacity *= 2;
             pattern_variants = realloc(pattern_variants, sizeof(char*) * capacity);
             pattern_bindings = realloc(pattern_bindings, sizeof(char*) * capacity);
             arm_bodies = realloc(arm_bodies, sizeof(ASTNode*) * capacity);
+            guard_exprs = realloc(guard_exprs, sizeof(ASTNode*) * capacity);
         }
         
         /* Parse pattern: VariantName(binding),  wildcard: _,  or integer literal: 42 */
@@ -3655,12 +3657,20 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
         }
 
         if (is_int_arm) {
-            /* Integer literal arm: 42 => { body } — no binding */
+            /* Integer literal arm: 42 [if guard] => { body } — no binding */
             char int_pattern[64];
             snprintf(int_pattern, sizeof(int_pattern), "INT:%s", current_token(p)->value);
             pattern_variants[count] = strdup(int_pattern);
             advance(p);
             pattern_bindings[count] = strdup("_");
+
+            /* Optional guard: if <expr> */
+            if (match(p, TOKEN_IF)) {
+                advance(p);
+                guard_exprs[count] = parse_expression(p);
+            } else {
+                guard_exprs[count] = NULL;
+            }
 
             if (!expect(p, TOKEN_ARROW, "Expected '=>' after integer pattern in match")) {
                 free(pattern_variants[count]);
@@ -3672,8 +3682,16 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
             advance(p);
 
         if (strcmp(pattern_variants[count], "_") == 0) {
-            /* Wildcard arm: _ => { body }  — no binding parens */
+            /* Wildcard arm: _ [if guard] => { body }  — no binding parens */
             pattern_bindings[count] = strdup("_");
+
+            /* Optional guard: if <expr> */
+            if (match(p, TOKEN_IF)) {
+                advance(p);
+                guard_exprs[count] = parse_expression(p);
+            } else {
+                guard_exprs[count] = NULL;
+            }
 
             /* Expect arrow */
             if (!expect(p, TOKEN_ARROW, "Expected '=>' after '_' in match")) {
@@ -3681,8 +3699,44 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
                 free(pattern_bindings[count]);
                 break;
             }
+        } else if (match(p, TOKEN_BAR)) {
+            /* Or-pattern: A | B | C => { body }  — no binding, encode as "OR:A:B:C" */
+            char or_buf[512];
+            snprintf(or_buf, sizeof(or_buf), "OR:%s", pattern_variants[count]);
+            free(pattern_variants[count]);
+            while (match(p, TOKEN_BAR)) {
+                advance(p);  /* consume | */
+                if (!match(p, TOKEN_IDENTIFIER)) {
+                    parser_error(p, current_token(p)->line, current_token(p)->column,
+                        "Error at line %d, column %d: Expected variant name after '|' in or-pattern\n",
+                        current_token(p)->line, current_token(p)->column);
+                    break;
+                }
+                size_t remaining = sizeof(or_buf) - strlen(or_buf) - 1;
+                strncat(or_buf, ":", remaining);
+                remaining = sizeof(or_buf) - strlen(or_buf) - 1;
+                strncat(or_buf, current_token(p)->value, remaining);
+                advance(p);
+            }
+            pattern_variants[count] = strdup(or_buf);
+            pattern_bindings[count] = strdup("_");
+
+            /* Optional guard: if <expr> */
+            if (match(p, TOKEN_IF)) {
+                advance(p);
+                guard_exprs[count] = parse_expression(p);
+            } else {
+                guard_exprs[count] = NULL;
+            }
+
+            /* Expect arrow */
+            if (!expect(p, TOKEN_ARROW, "Expected '=>' after or-pattern in match")) {
+                free(pattern_variants[count]);
+                free(pattern_bindings[count]);
+                break;
+            }
         } else {
-            /* Normal arm: VariantName(binding) => { body } */
+            /* Normal arm: VariantName(binding) [if guard] => { body } */
 
             /* Expect opening paren for binding */
             if (!expect(p, TOKEN_LPAREN, "Expected '(' after variant name in match")) {
@@ -3705,6 +3759,14 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
                 free(pattern_variants[count]);
                 free(pattern_bindings[count]);
                 break;
+            }
+
+            /* Optional guard: if <expr> */
+            if (match(p, TOKEN_IF)) {
+                advance(p);
+                guard_exprs[count] = parse_expression(p);
+            } else {
+                guard_exprs[count] = NULL;
             }
 
             /* Expect arrow */
@@ -3758,6 +3820,7 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
     match_node->as.match_expr.pattern_variants = pattern_variants;
     match_node->as.match_expr.pattern_bindings = pattern_bindings;
     match_node->as.match_expr.arm_bodies = arm_bodies;
+    match_node->as.match_expr.guard_exprs = guard_exprs;
     match_node->as.match_expr.union_type_name = NULL;  /* Will be filled during typechecking */
     
     return match_node;
@@ -5045,10 +5108,16 @@ void free_ast(ASTNode *node) {
                 free(node->as.match_expr.pattern_variants[i]);
                 free(node->as.match_expr.pattern_bindings[i]);
                 free_ast(node->as.match_expr.arm_bodies[i]);
+                if (node->as.match_expr.guard_exprs && node->as.match_expr.guard_exprs[i]) {
+                    free_ast(node->as.match_expr.guard_exprs[i]);
+                }
             }
             free(node->as.match_expr.pattern_variants);
             free(node->as.match_expr.pattern_bindings);
             free(node->as.match_expr.arm_bodies);
+            if (node->as.match_expr.guard_exprs) {
+                free(node->as.match_expr.guard_exprs);
+            }
             if (node->as.match_expr.union_type_name) {
                 free(node->as.match_expr.union_type_name);
             }

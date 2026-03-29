@@ -2963,11 +2963,27 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
                         const char *pattern_variant = expr->as.match_expr.pattern_variants[i];
 
-                        /* Find which variant this pattern covers */
-                        for (int j = 0; j < union_def->variant_count; j++) {
-                            if (strcmp(union_def->variant_names[j], pattern_variant) == 0) {
-                                covered[j] = true;
-                                break;
+                        if (strncmp(pattern_variant, "OR:", 3) == 0) {
+                            /* Or-pattern: OR:A:B covers variants A and B */
+                            char or_copy[512];
+                            strncpy(or_copy, pattern_variant + 3, sizeof(or_copy) - 1);
+                            or_copy[sizeof(or_copy) - 1] = '\0';
+                            char *tok_or = strtok(or_copy, ":");
+                            while (tok_or) {
+                                for (int j = 0; j < union_def->variant_count; j++) {
+                                    if (strcmp(union_def->variant_names[j], tok_or) == 0) {
+                                        covered[j] = true; break;
+                                    }
+                                }
+                                tok_or = strtok(NULL, ":");
+                            }
+                        } else {
+                            /* Find which variant this pattern covers */
+                            for (int j = 0; j < union_def->variant_count; j++) {
+                                if (strcmp(union_def->variant_names[j], pattern_variant) == 0) {
+                                    covered[j] = true;
+                                    break;
+                                }
                             }
                         }
                     }
@@ -4055,10 +4071,25 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                         bool *covered = calloc(union_def->variant_count, sizeof(bool));
                         for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
                             const char *pv = stmt->as.match_expr.pattern_variants[i];
-                            for (int j = 0; j < union_def->variant_count; j++) {
-                                if (strcmp(union_def->variant_names[j], pv) == 0) {
-                                    covered[j] = true;
-                                    break;
+                            if (strncmp(pv, "OR:", 3) == 0) {
+                                char or_copy[512];
+                                strncpy(or_copy, pv + 3, sizeof(or_copy) - 1);
+                                or_copy[sizeof(or_copy) - 1] = '\0';
+                                char *tok_or = strtok(or_copy, ":");
+                                while (tok_or) {
+                                    for (int j = 0; j < union_def->variant_count; j++) {
+                                        if (strcmp(union_def->variant_names[j], tok_or) == 0) {
+                                            covered[j] = true; break;
+                                        }
+                                    }
+                                    tok_or = strtok(NULL, ":");
+                                }
+                            } else {
+                                for (int j = 0; j < union_def->variant_count; j++) {
+                                    if (strcmp(union_def->variant_names[j], pv) == 0) {
+                                        covered[j] = true;
+                                        break;
+                                    }
                                 }
                             }
                         }

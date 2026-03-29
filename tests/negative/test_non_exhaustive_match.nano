@@ -1,0 +1,29 @@
+/* Negative test: non-exhaustive match should be a compile error */
+
+union Color {
+    Red { },
+    Green { },
+    Blue { }
+}
+
+fn color_name(c: Color) -> string {
+    /* Missing Blue arm — should error */
+    match c {
+        Red(r) => {
+            return "red"
+        }
+        Green(g) => {
+            return "green"
+        }
+    }
+}
+
+fn main() -> int {
+    let r: Color = Color.Red {}
+    let name = (color_name r)
+    return 0
+}
+
+shadow main {
+    assert (== (main) 0)
+}
