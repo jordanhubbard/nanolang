@@ -669,6 +669,18 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env);
 static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int indent, Environment *env,
                        FunctionTypeRegistry *fn_registry);
 
+/* Returns 1 if the arm body always exits via return (so post-match code is unreachable for this arm) */
+static int arm_body_always_returns(ASTNode *body) {
+    if (!body) return 0;
+    if (body->type == AST_RETURN) return 1;
+    if (body->type == AST_BLOCK) {
+        int count = body->as.block.count;
+        if (count == 0) return 0;
+        return arm_body_always_returns(body->as.block.statements[count - 1]);
+    }
+    return 0;
+}
+
 static bool is_generic_list_runtime_fn(const char *name) {
     if (!name) return false;
     if (strncmp(name, "list_", 5) != 0) return false;
@@ -3356,15 +3368,29 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                     emit_indent_item(list, indent + 1);
                     emit_literal(list, "}\n");
                 }
-                emit_indent_item(list, indent + 1);
-                emit_literal(list, "(void)_matched; __builtin_unreachable();\n");
+
+                /* If every arm always returns, code after the match block is unreachable.
+                 * Emit __builtin_unreachable() so GCC doesn't warn about reaching end of
+                 * non-void function.  We must NOT emit it when any arm is a side-effect arm
+                 * (no return), because in that case there IS reachable code after the match. */
+                int all_arms_always_return = 1;
+                for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
+                    if (!arm_body_always_returns(stmt->as.match_expr.arm_bodies[i])) {
+                        all_arms_always_return = 0;
+                        break;
+                    }
+                }
+                if (all_arms_always_return) {
+                    emit_indent_item(list, indent + 1);
+                    emit_literal(list, "__builtin_unreachable();\n");
+                }
             }
 
             emit_indent_item(list, indent);
             emit_literal(list, "}\n");
             break;
         }
-            
+
         case AST_RETURN:
             emit_indent_item(list, indent);
             emit_literal(list, "return");
