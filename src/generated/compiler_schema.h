@@ -247,7 +247,8 @@ typedef enum {
     TOKEN_PIPE = 74,
     TOKEN_GRAMMAR = 75,
     TOKEN_LARROW = 76,
-    TOKEN_QUESTION = 77
+    TOKEN_QUESTION = 77,
+    TOKEN_BAR = 78
 } TokenType;
 
 typedef enum {

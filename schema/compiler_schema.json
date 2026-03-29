@@ -77,7 +77,8 @@
     "TOKEN_PIPE",
     "TOKEN_GRAMMAR",
     "TOKEN_LARROW",
-    "TOKEN_QUESTION"
+    "TOKEN_QUESTION",
+    "TOKEN_BAR"
   ],
   "parse_nodes": [
     "PNODE_NUMBER",
