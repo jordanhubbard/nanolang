@@ -523,6 +523,34 @@ benchmark:
 
 .PHONY: benchmark
 
+# Instrumented stdlib benchmark suite (uses --profile flag)
+# Usage: make bench
+#   Compiles tests/bench_stdlib.nano with --profile and runs it.
+#   Profile report (top-N hotspot table) appears on stderr.
+# Usage: make bench BENCH_FORMAT=json   → JSON to stdout
+# Usage: make bench BENCH_FORMAT=flamegraph → folded stacks to stdout
+BENCH_FORMAT ?= text
+BENCH_SRC    := tests/bench_stdlib.nano
+BENCH_BIN    := /tmp/nanolang_bench
+
+bench: stage1
+	@echo ""
+	@echo "=== NanoLang stdlib benchmark ==="
+	@echo "Compiling $(BENCH_SRC) with --profile..."
+	@if [ "$(BENCH_FORMAT)" = "json" ]; then \
+		$(COMPILER_C) $(BENCH_SRC) --profile-json -o $(BENCH_BIN); \
+	elif [ "$(BENCH_FORMAT)" = "flamegraph" ]; then \
+		$(COMPILER_C) $(BENCH_SRC) --profile-flamegraph -o $(BENCH_BIN); \
+	else \
+		$(COMPILER_C) $(BENCH_SRC) --profile -o $(BENCH_BIN); \
+	fi
+	@echo "Running benchmark..."
+	@$(BENCH_BIN)
+	@echo ""
+	@echo "=== Benchmark complete ==="
+
+.PHONY: bench
+
 # Test with Stage 1 only (C reference compiler)
 test-stage1: stage1
 	@echo ""

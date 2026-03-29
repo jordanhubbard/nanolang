@@ -2151,7 +2151,7 @@ void generate_profiling_system(StringBuilder *sb) {
     sb_append(sb, "/* ========== End Cross-Platform Profiling System ========== */\n\n");
 }
 
-void generate_instrumented_profiling_system(StringBuilder *sb) {
+void generate_instrumented_profiling_system(StringBuilder *sb, bool json_mode, bool flamegraph_mode) {
     sb_append(sb, "/* ========== Instrumented Profiling System (--profile) ========== */\n\n");
     sb_append(sb, "#include <time.h>\n\n");
     sb_append(sb, "#define _NL_PROF_MAX_FUNCS 512\n\n");
@@ -2181,27 +2181,71 @@ void generate_instrumented_profiling_system(StringBuilder *sb) {
     sb_append(sb, "    if (eb->total_ns < ea->total_ns) return -1;\n");
     sb_append(sb, "    return 0;\n");
     sb_append(sb, "}\n\n");
-    sb_append(sb, "static void _nl_prof_report(void) {\n");
+    /* Human-readable text report → stderr (default) */
+    sb_append(sb, "static void _nl_prof_report_text(void) {\n");
     sb_append(sb, "    if (_nl_prof_count == 0) return;\n");
     sb_append(sb, "    qsort(_nl_prof_table, (size_t)_nl_prof_count, sizeof(_NlProfEntry), _nl_prof_cmp);\n");
-    sb_append(sb, "    fprintf(stderr, \"\\n\");\n");
-    sb_append(sb, "    fprintf(stderr, \"--- NanoLang Profile Report ---\\n\");\n");
-    sb_append(sb, "    fprintf(stderr, \"%-32s  %10s  %14s  %14s\\n\",\n");
+    sb_append(sb, "    fprintf(stderr, \"\\n--- NanoLang Profile Report ---\\n\");\n");
+    sb_append(sb, "    fprintf(stderr, \"%-36s  %10s  %14s  %14s\\n\",\n");
     sb_append(sb, "        \"Function\", \"Calls\", \"Total (ms)\", \"Avg (us)\");\n");
-    sb_append(sb, "    fprintf(stderr, \"%-32s  %10s  %14s  %14s\\n\",\n");
+    sb_append(sb, "    fprintf(stderr, \"%-36s  %10s  %14s  %14s\\n\",\n");
     sb_append(sb, "        \"--------\", \"-----\", \"----------\", \"--------\");\n");
+    sb_append(sb, "    int _shown = 0;\n");
     sb_append(sb, "    for (int i = 0; i < _nl_prof_count; i++) {\n");
     sb_append(sb, "        if (_nl_prof_table[i].calls == 0) continue;\n");
     sb_append(sb, "        double total_ms = (double)_nl_prof_table[i].total_ns / 1000000.0;\n");
     sb_append(sb, "        double avg_us = (double)_nl_prof_table[i].total_ns\n");
     sb_append(sb, "            / (double)_nl_prof_table[i].calls / 1000.0;\n");
-    sb_append(sb, "        fprintf(stderr, \"%-32s  %10lld  %14.3f  %14.3f\\n\",\n");
+    sb_append(sb, "        fprintf(stderr, \"%-36s  %10lld  %14.3f  %14.3f\\n\",\n");
     sb_append(sb, "            _nl_prof_table[i].name,\n");
     sb_append(sb, "            (long long)_nl_prof_table[i].calls,\n");
     sb_append(sb, "            total_ms, avg_us);\n");
+    sb_append(sb, "        if (++_shown >= 20) {\n");
+    sb_append(sb, "            fprintf(stderr, \"  ... (top 20 shown)\\n\"); break;\n");
+    sb_append(sb, "        }\n");
     sb_append(sb, "    }\n");
     sb_append(sb, "    fprintf(stderr, \"--- End Profile Report ---\\n\");\n");
     sb_append(sb, "}\n\n");
+
+    /* JSON report → stdout */
+    sb_append(sb, "static void _nl_prof_report_json(void) {\n");
+    sb_append(sb, "    qsort(_nl_prof_table, (size_t)_nl_prof_count, sizeof(_NlProfEntry), _nl_prof_cmp);\n");
+    sb_append(sb, "    printf(\"{\\n  \\\"functions\\\": [\");\n");
+    sb_append(sb, "    int _first = 1;\n");
+    sb_append(sb, "    for (int i = 0; i < _nl_prof_count; i++) {\n");
+    sb_append(sb, "        if (_nl_prof_table[i].calls == 0) continue;\n");
+    sb_append(sb, "        int64_t avg_ns = _nl_prof_table[i].total_ns / _nl_prof_table[i].calls;\n");
+    sb_append(sb, "        if (!_first) printf(\",\");\n");
+    sb_append(sb, "        _first = 0;\n");
+    sb_append(sb, "        printf(\"\\n    {\\\"name\\\": \\\"%s\\\", \\\"call_count\\\": %lld,\"\n");
+    sb_append(sb, "               \" \\\"total_ns\\\": %lld, \\\"avg_ns\\\": %lld}\",\n");
+    sb_append(sb, "            _nl_prof_table[i].name,\n");
+    sb_append(sb, "            (long long)_nl_prof_table[i].calls,\n");
+    sb_append(sb, "            (long long)_nl_prof_table[i].total_ns,\n");
+    sb_append(sb, "            (long long)avg_ns);\n");
+    sb_append(sb, "    }\n");
+    sb_append(sb, "    printf(\"\\n  ]\\n}\\n\");\n");
+    sb_append(sb, "}\n\n");
+
+    /* Flamegraph folded-stacks report → stdout */
+    sb_append(sb, "static void _nl_prof_report_flamegraph(void) {\n");
+    sb_append(sb, "    qsort(_nl_prof_table, (size_t)_nl_prof_count, sizeof(_NlProfEntry), _nl_prof_cmp);\n");
+    sb_append(sb, "    for (int i = 0; i < _nl_prof_count; i++) {\n");
+    sb_append(sb, "        if (_nl_prof_table[i].calls == 0) continue;\n");
+    sb_append(sb, "        printf(\"%s %lld\\n\", _nl_prof_table[i].name,\n");
+    sb_append(sb, "               (long long)_nl_prof_table[i].total_ns);\n");
+    sb_append(sb, "    }\n");
+    sb_append(sb, "}\n\n");
+
+    /* Dispatch: call the right report at exit */
+    if (json_mode) {
+        sb_append(sb, "static void _nl_prof_report(void) { _nl_prof_report_json(); }\n\n");
+    } else if (flamegraph_mode) {
+        sb_append(sb, "static void _nl_prof_report(void) { _nl_prof_report_flamegraph(); }\n\n");
+    } else {
+        sb_append(sb, "static void _nl_prof_report(void) { _nl_prof_report_text(); }\n\n");
+    }
+
     sb_append(sb, "typedef struct {\n");
     sb_append(sb, "    _NlProfEntry *entry;\n");
     sb_append(sb, "    struct timespec start;\n");

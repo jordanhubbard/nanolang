@@ -379,13 +379,14 @@ struct ASTNode {
             TypeInfo *type_info;  /* For generic unions: full instantiation info (e.g., Result<int, string>) */
         } union_construct;
         
-        /* Match expression: match c { Red(r) => ..., Blue(b) => ... } */
+        /* Match expression: match c { Red(r) => ..., None(_) if cond => ... } */
         struct {
             ASTNode *expr;
             int arm_count;
             char **pattern_variants;
             char **pattern_bindings;
             ASTNode **arm_bodies;
+            ASTNode **guard_exprs;  /* Per-arm guard: NULL means no guard, non-NULL means "if <expr>" */
             char *union_type_name;  /* Filled during typechecking */
         } match_expr;
         /* Import statement: import "module.nano" as alias or from "module.nano" import sym1, sym2 */
@@ -632,6 +633,8 @@ typedef struct {
     bool forbid_unsafe;        /* Error (not warn) on unsafe modules */
     bool profile_gprof;        /* Enable gprof profiling analysis at exit */
     bool profile;              /* --profile: inject instrumented timing hooks into generated C */
+    bool profile_json;         /* --profile-json: emit JSON report to stdout */
+    bool profile_flamegraph;   /* --profile-flamegraph: emit folded stacks to stdout */
     bool suppress_shadow_warnings;  /* Suppress missing shadow test warnings (for test harnesses) */
 } Environment;
 

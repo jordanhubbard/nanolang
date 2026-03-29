@@ -7,7 +7,7 @@
 #
 # ============================================================================
 
-.PHONY: all build test test-docs examples clean help coverage coverage-report module-package-audit
+.PHONY: all build test test-docs examples clean help coverage coverage-report module-package-audit bench benchmark
 
 all:
 	@if $(MAKE) --version 2>/dev/null | grep -q 'GNU Make' 2>/dev/null; then \
@@ -27,7 +27,7 @@ all:
 		exit 1; \
 	fi
 
-build test test-docs examples clean help install uninstall coverage coverage-report module-package-audit:
+build test test-docs examples clean help install uninstall coverage coverage-report module-package-audit bench benchmark:
 	@if $(MAKE) --version 2>/dev/null | grep -q 'GNU Make' 2>/dev/null; then \
 		$(MAKE) -f GNUmakefile $@; \
 	elif command -v gmake >/dev/null 2>&1; then \

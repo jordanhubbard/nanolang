@@ -2636,7 +2636,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         
         case AST_MATCH: {
             /* Match expression: match opt { Some(s) => s.value, None(n) => 0 } */
-            /* Generate: ({ UnionType _m = scrutinee; int64_t _out = 0; switch(_m.tag) { case TAG_V: { VariantType nl_binding = _m.data.V; _out = body; break; } } _out; }) */
+            /* With guards:  match x { Some(n) if n > 0 => n, Some(n) => 0 } */
 
             /* Detect int-pattern match: any non-wildcard arm starts with "INT:" */
             int is_int_match_expr = 0;
@@ -2644,6 +2644,14 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 if (strncmp(expr->as.match_expr.pattern_variants[i], "INT:", 4) == 0) {
                     is_int_match_expr = 1;
                     break;
+                }
+            }
+
+            /* Detect any guard expression */
+            int has_guards_expr = 0;
+            if (expr->as.match_expr.guard_exprs) {
+                for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
+                    if (expr->as.match_expr.guard_exprs[i]) { has_guards_expr = 1; break; }
                 }
             }
 
@@ -2671,7 +2679,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     }
                 }
             }
-            
+
             /* Determine output type from current function's return type */
             const char *out_type = "int64_t";  /* Default fallback */
             char out_type_buf[256] = "int64_t";  /* Buffer to save out_type */
@@ -2690,126 +2698,210 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     out_type = "int64_t";
                 }
             }
-            
+
             const char *prefixed_union = get_prefixed_type_name(union_c_name);
 
-            /* Start compound expression */
-            emit_literal(list, "({ ");
-            if (is_int_match_expr) {
-                emit_literal(list, "int64_t _m = ");
-                build_expr(list, expr->as.match_expr.expr, env);
-                emit_literal(list, "; ");
-                emit_literal(list, out_type);
-                emit_literal(list, " _out = {0}; switch (_m) { ");
-            } else {
-                emit_literal(list, prefixed_union);
-                emit_literal(list, " _m = ");
-                build_expr(list, expr->as.match_expr.expr, env);
-                emit_literal(list, "; ");
-                emit_literal(list, out_type);
-                emit_literal(list, " _out = {0}; switch (_m.tag) { ");
-            }
-
-            /* Generate each match arm */
-            for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
-                const char *variant_name = expr->as.match_expr.pattern_variants[i];
-                const char *binding_name = expr->as.match_expr.pattern_bindings[i];
-                ASTNode *arm_body = expr->as.match_expr.arm_bodies[i];
-
-                if (strcmp(variant_name, "_") == 0) {
-                    /* Wildcard arm: _ => expr  emits default: */
-                    emit_literal(list, "default: { ");
-
-                    if (arm_body) {
-                        if (arm_body->type == AST_BLOCK) {
-                            for (int j = 0; j < arm_body->as.block.count; j++) {
-                                ASTNode *stmt = arm_body->as.block.statements[j];
-                                if (stmt && stmt->type == AST_RETURN && stmt->as.return_stmt.value) {
-                                    emit_literal(list, "_out = ");
-                                    build_expr(list, stmt->as.return_stmt.value, env);
-                                    emit_literal(list, "; ");
-                                    break;
-                                }
-                            }
-                        } else {
-                            emit_literal(list, "_out = ");
-                            build_expr(list, arm_body, env);
-                            emit_literal(list, "; ");
-                        }
-                    }
-
-                    emit_literal(list, "break; } ");
-                } else if (strncmp(variant_name, "INT:", 4) == 0) {
-                    /* Integer literal arm: case N: { */
-                    emit_literal(list, "case ");
-                    emit_literal(list, variant_name + 4);  /* skip "INT:" prefix */
-                    emit_literal(list, ": { ");
-
-                    if (arm_body) {
-                        if (arm_body->type == AST_BLOCK) {
-                            for (int j = 0; j < arm_body->as.block.count; j++) {
-                                ASTNode *stmt = arm_body->as.block.statements[j];
-                                if (stmt && stmt->type == AST_RETURN && stmt->as.return_stmt.value) {
-                                    emit_literal(list, "_out = ");
-                                    build_expr(list, stmt->as.return_stmt.value, env);
-                                    emit_literal(list, "; ");
-                                    break;
-                                }
-                            }
-                        } else {
-                            emit_literal(list, "_out = ");
-                            build_expr(list, arm_body, env);
-                            emit_literal(list, "; ");
-                        }
-                    }
-
-                    emit_literal(list, "break; } ");
+            if (!has_guards_expr) {
+                /* ── No guards: use switch-based code (original behaviour) ── */
+                emit_literal(list, "({ ");
+                if (is_int_match_expr) {
+                    emit_literal(list, "int64_t _m = ");
+                    build_expr(list, expr->as.match_expr.expr, env);
+                    emit_literal(list, "; ");
+                    emit_literal(list, out_type);
+                    emit_literal(list, " _out = {0}; switch (_m) { ");
                 } else {
-                    /* case nl_UnionName_TAG_Variant: { */
-                    emit_literal(list, "case nl_");
-                    emit_literal(list, union_c_name);
-                    emit_literal(list, "_TAG_");
-                    emit_literal(list, variant_name);
-                    emit_literal(list, ": { ");
+                    emit_literal(list, prefixed_union);
+                    emit_literal(list, " _m = ");
+                    build_expr(list, expr->as.match_expr.expr, env);
+                    emit_literal(list, "; ");
+                    emit_literal(list, out_type);
+                    emit_literal(list, " _out = {0}; switch (_m.tag) { ");
+                }
 
-                    /* Find variant index to check field count */
-                    int variant_field_count = 0;
-                    if (udef) {
-                        for (int v = 0; v < udef->variant_count; v++) {
-                            if (strcmp(udef->variant_names[v], variant_name) == 0) {
-                                variant_field_count = udef->variant_field_counts[v];
-                                break;
+                for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
+                    const char *variant_name = expr->as.match_expr.pattern_variants[i];
+                    const char *binding_name = expr->as.match_expr.pattern_bindings[i];
+                    ASTNode *arm_body = expr->as.match_expr.arm_bodies[i];
+
+                    if (strcmp(variant_name, "_") == 0) {
+                        emit_literal(list, "default: { ");
+                        if (arm_body) {
+                            if (arm_body->type == AST_BLOCK) {
+                                for (int j = 0; j < arm_body->as.block.count; j++) {
+                                    ASTNode *s = arm_body->as.block.statements[j];
+                                    if (s && s->type == AST_RETURN && s->as.return_stmt.value) {
+                                        emit_literal(list, "_out = ");
+                                        build_expr(list, s->as.return_stmt.value, env);
+                                        emit_literal(list, "; "); break;
+                                    }
+                                }
+                            } else {
+                                emit_literal(list, "_out = ");
+                                build_expr(list, arm_body, env);
+                                emit_literal(list, "; ");
                             }
+                        }
+                        emit_literal(list, "break; } ");
+                    } else if (strncmp(variant_name, "INT:", 4) == 0) {
+                        emit_literal(list, "case ");
+                        emit_literal(list, variant_name + 4);
+                        emit_literal(list, ": { ");
+                        if (arm_body) {
+                            if (arm_body->type == AST_BLOCK) {
+                                for (int j = 0; j < arm_body->as.block.count; j++) {
+                                    ASTNode *s = arm_body->as.block.statements[j];
+                                    if (s && s->type == AST_RETURN && s->as.return_stmt.value) {
+                                        emit_literal(list, "_out = ");
+                                        build_expr(list, s->as.return_stmt.value, env);
+                                        emit_literal(list, "; "); break;
+                                    }
+                                }
+                            } else {
+                                emit_literal(list, "_out = ");
+                                build_expr(list, arm_body, env);
+                                emit_literal(list, "; ");
+                            }
+                        }
+                        emit_literal(list, "break; } ");
+                    } else {
+                        emit_literal(list, "case nl_");
+                        emit_literal(list, union_c_name);
+                        emit_literal(list, "_TAG_");
+                        emit_literal(list, variant_name);
+                        emit_literal(list, ": { ");
+                        int vfc = 0;
+                        if (udef) {
+                            for (int v = 0; v < udef->variant_count; v++) {
+                                if (strcmp(udef->variant_names[v], variant_name) == 0) {
+                                    vfc = udef->variant_field_counts[v]; break;
+                                }
+                            }
+                        }
+                        if (vfc > 0) {
+                            emit_literal(list, "nl_");
+                            emit_literal(list, union_c_name);
+                            emit_literal(list, "_");
+                            emit_literal(list, variant_name);
+                            emit_literal(list, " ");
+                            emit_literal(list, binding_name);
+                            emit_literal(list, " = _m.data.");
+                            emit_literal(list, variant_name);
+                            emit_literal(list, "; ");
+                        } else {
+                            emit_literal(list, "(void)_m.data.");
+                            emit_literal(list, variant_name);
+                            emit_literal(list, "; ");
+                        }
+                        if (arm_body) {
+                            if (arm_body->type == AST_BLOCK) {
+                                for (int j = 0; j < arm_body->as.block.count; j++) {
+                                    ASTNode *s = arm_body->as.block.statements[j];
+                                    if (s && s->type == AST_RETURN && s->as.return_stmt.value) {
+                                        emit_literal(list, "_out = ");
+                                        build_expr(list, s->as.return_stmt.value, env);
+                                        emit_literal(list, "; "); break;
+                                    }
+                                }
+                            } else {
+                                emit_literal(list, "_out = ");
+                                build_expr(list, arm_body, env);
+                                emit_literal(list, "; ");
+                            }
+                        }
+                        emit_literal(list, "break; } ");
+                    }
+                }
+                emit_literal(list, "} _out; })");
+            } else {
+                /* ── Guards present: use _matched flag + sequential if blocks ── */
+                /* Each arm is: if (!_matched && <tag-check>) { [bind;] [if (guard)] { _out=body; _matched=1; } } */
+                emit_literal(list, "({ ");
+                if (is_int_match_expr) {
+                    emit_literal(list, "int64_t _m = ");
+                    build_expr(list, expr->as.match_expr.expr, env);
+                    emit_literal(list, "; ");
+                } else {
+                    emit_literal(list, prefixed_union);
+                    emit_literal(list, " _m = ");
+                    build_expr(list, expr->as.match_expr.expr, env);
+                    emit_literal(list, "; ");
+                }
+                emit_literal(list, out_type);
+                emit_literal(list, " _out = {0}; int _matched = 0; ");
+
+                for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
+                    const char *variant_name = expr->as.match_expr.pattern_variants[i];
+                    const char *binding_name = expr->as.match_expr.pattern_bindings[i];
+                    ASTNode *arm_body = expr->as.match_expr.arm_bodies[i];
+                    ASTNode *guard_expr = (expr->as.match_expr.guard_exprs) ? expr->as.match_expr.guard_exprs[i] : NULL;
+                    int has_inner_guard = (guard_expr != NULL);
+
+                    if (strcmp(variant_name, "_") == 0) {
+                        /* Wildcard */
+                        if (has_inner_guard) {
+                            emit_literal(list, "if (!_matched && (");
+                            build_expr(list, guard_expr, env);
+                            emit_literal(list, ")) { ");
+                        } else {
+                            emit_literal(list, "if (!_matched) { ");
+                        }
+                    } else if (strncmp(variant_name, "INT:", 4) == 0) {
+                        emit_literal(list, "if (!_matched && _m == ");
+                        emit_literal(list, variant_name + 4);
+                        emit_literal(list, ") { ");
+                        if (has_inner_guard) {
+                            emit_literal(list, "if (");
+                            build_expr(list, guard_expr, env);
+                            emit_literal(list, ") { ");
+                        }
+                    } else {
+                        /* Union variant */
+                        emit_literal(list, "if (!_matched && _m.tag == nl_");
+                        emit_literal(list, union_c_name);
+                        emit_literal(list, "_TAG_");
+                        emit_literal(list, variant_name);
+                        emit_literal(list, ") { ");
+                        /* Declare binding so guard can reference it */
+                        int vfc = 0;
+                        if (udef) {
+                            for (int v = 0; v < udef->variant_count; v++) {
+                                if (strcmp(udef->variant_names[v], variant_name) == 0) {
+                                    vfc = udef->variant_field_counts[v]; break;
+                                }
+                            }
+                        }
+                        if (vfc > 0) {
+                            emit_literal(list, "nl_");
+                            emit_literal(list, union_c_name);
+                            emit_literal(list, "_");
+                            emit_literal(list, variant_name);
+                            emit_literal(list, " ");
+                            emit_literal(list, binding_name);
+                            emit_literal(list, " = _m.data.");
+                            emit_literal(list, variant_name);
+                            emit_literal(list, "; ");
+                        } else {
+                            emit_literal(list, "(void)_m.data.");
+                            emit_literal(list, variant_name);
+                            emit_literal(list, "; ");
+                        }
+                        if (has_inner_guard) {
+                            emit_literal(list, "if (");
+                            build_expr(list, guard_expr, env);
+                            emit_literal(list, ") { ");
                         }
                     }
 
-                    /* Declare binding only if variant has fields */
-                    if (variant_field_count > 0) {
-                        emit_literal(list, "nl_");
-                        emit_literal(list, union_c_name);
-                        emit_literal(list, "_");
-                        emit_literal(list, variant_name);
-                        emit_literal(list, " ");
-                        emit_literal(list, binding_name);
-                        emit_literal(list, " = _m.data.");
-                        emit_literal(list, variant_name);
-                        emit_literal(list, "; ");
-                    } else {
-                        emit_literal(list, "(void)_m.data.");
-                        emit_literal(list, variant_name);
-                        emit_literal(list, "; ");
-                    }
-
-                    /* Handle arm body */
+                    /* Emit arm body as _out = expr; _matched = 1; */
                     if (arm_body) {
                         if (arm_body->type == AST_BLOCK) {
                             for (int j = 0; j < arm_body->as.block.count; j++) {
-                                ASTNode *stmt = arm_body->as.block.statements[j];
-                                if (stmt && stmt->type == AST_RETURN && stmt->as.return_stmt.value) {
+                                ASTNode *s = arm_body->as.block.statements[j];
+                                if (s && s->type == AST_RETURN && s->as.return_stmt.value) {
                                     emit_literal(list, "_out = ");
-                                    build_expr(list, stmt->as.return_stmt.value, env);
-                                    emit_literal(list, "; ");
-                                    break;
+                                    build_expr(list, s->as.return_stmt.value, env);
+                                    emit_literal(list, "; "); break;
                                 }
                             }
                         } else {
@@ -2818,13 +2910,18 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                             emit_literal(list, "; ");
                         }
                     }
+                    emit_literal(list, "_matched = 1; ");
 
-                    emit_literal(list, "break; } ");
+                    /* Close inner guard if */
+                    if (has_inner_guard && strcmp(variant_name, "_") != 0) {
+                        emit_literal(list, "} ");
+                    }
+                    /* Close outer if */
+                    emit_literal(list, "} ");
                 }
+
+                emit_literal(list, "_out; })");
             }
-            
-            /* Close switch and compound expression */
-            emit_literal(list, "} _out; })");
             break;
         }
             
@@ -2854,7 +2951,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                     " {_nl_prof_get_entry(\"%s\"), {0, 0}};\n"
                     "    clock_gettime(CLOCK_MONOTONIC, &_nl_prof_g.start);\n",
                     g_profile_func_name);
-                g_profile_mode = false;  /* consumed -- don't inject into nested blocks */
+                g_profile_mode = false;  /* consumed — don't inject into nested blocks */
             }
 
             /* Push new scope for this block */
@@ -2901,6 +2998,14 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                 }
             }
 
+            /* Detect any guard expression */
+            int has_guards_stmt = 0;
+            if (stmt->as.match_expr.guard_exprs) {
+                for (int _gi = 0; _gi < stmt->as.match_expr.arm_count; _gi++) {
+                    if (stmt->as.match_expr.guard_exprs[_gi]) { has_guards_stmt = 1; break; }
+                }
+            }
+
             const char *union_c_name = stmt->as.match_expr.union_type_name;
             if (!union_c_name && !is_int_match_stmt) {
                 emit_indent_item(list, indent);
@@ -2932,98 +3037,198 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             emit_indent_item(list, indent);
             emit_literal(list, "{\n");
 
-            emit_indent_item(list, indent + 1);
-            if (is_int_match_stmt) {
-                emit_literal(list, "int64_t _m = ");
-                build_expr(list, stmt->as.match_expr.expr, env);
-                emit_literal(list, ";\n");
+            if (!has_guards_stmt) {
+                /* ── No guards: use switch (original behaviour) ── */
                 emit_indent_item(list, indent + 1);
-                emit_literal(list, "switch (_m) {\n");
-            } else {
-                emit_literal(list, prefixed_union);
-                emit_literal(list, " _m = ");
-                build_expr(list, stmt->as.match_expr.expr, env);
-                emit_literal(list, ";\n");
-                emit_indent_item(list, indent + 1);
-                emit_literal(list, "switch (_m.tag) {\n");
-            }
-
-            int has_wildcard_arm = 0;
-            for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
-                if (strcmp(stmt->as.match_expr.pattern_variants[i], "_") == 0) {
-                    has_wildcard_arm = 1;
-                    break;
-                }
-            }
-
-            for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
-                const char *variant_name = stmt->as.match_expr.pattern_variants[i];
-                const char *binding_name = stmt->as.match_expr.pattern_bindings[i];
-                ASTNode *arm_body = stmt->as.match_expr.arm_bodies[i];
-
-                emit_indent_item(list, indent + 2);
-                if (strcmp(variant_name, "_") == 0) {
-                    /* Wildcard arm: _ => { body }  emits default: */
-                    emit_literal(list, "default: {\n");
-
-                    if (arm_body) {
-                        if (arm_body->type == AST_BLOCK) {
-                            for (int j = 0; j < arm_body->as.block.count; j++) {
-                                build_stmt(list, scopes, arm_body->as.block.statements[j], indent + 3, env, fn_registry);
-                            }
-                        } else {
-                            emit_indent_item(list, indent + 3);
-                            build_expr(list, arm_body, env);
-                            emit_literal(list, ";\n");
-                        }
-                    }
-
-                    emit_indent_item(list, indent + 3);
-                    emit_literal(list, "break;\n");
-                    emit_indent_item(list, indent + 2);
-                    emit_literal(list, "}\n");
-                } else if (strncmp(variant_name, "INT:", 4) == 0) {
-                    /* Integer literal arm: case N: { body } */
-                    emit_literal(list, "case ");
-                    emit_literal(list, variant_name + 4);  /* skip "INT:" prefix */
-                    emit_literal(list, ": {\n");
-
-                    if (arm_body) {
-                        if (arm_body->type == AST_BLOCK) {
-                            for (int j = 0; j < arm_body->as.block.count; j++) {
-                                build_stmt(list, scopes, arm_body->as.block.statements[j], indent + 3, env, fn_registry);
-                            }
-                        } else {
-                            emit_indent_item(list, indent + 3);
-                            build_expr(list, arm_body, env);
-                            emit_literal(list, ";\n");
-                        }
-                    }
-
-                    emit_indent_item(list, indent + 3);
-                    emit_literal(list, "break;\n");
-                    emit_indent_item(list, indent + 2);
-                    emit_literal(list, "}\n");
+                if (is_int_match_stmt) {
+                    emit_literal(list, "int64_t _m = ");
+                    build_expr(list, stmt->as.match_expr.expr, env);
+                    emit_literal(list, ";\n");
+                    emit_indent_item(list, indent + 1);
+                    emit_literal(list, "switch (_m) {\n");
                 } else {
-                    emit_literal(list, "case nl_");
-                    emit_literal(list, union_c_name);
-                    emit_literal(list, "_TAG_");
-                    emit_literal(list, variant_name);
-                    emit_literal(list, ": {\n");
+                    emit_literal(list, prefixed_union);
+                    emit_literal(list, " _m = ");
+                    build_expr(list, stmt->as.match_expr.expr, env);
+                    emit_literal(list, ";\n");
+                    emit_indent_item(list, indent + 1);
+                    emit_literal(list, "switch (_m.tag) {\n");
+                }
 
-                    int variant_field_count = 0;
-                    if (udef) {
-                        for (int v = 0; v < udef->variant_count; v++) {
-                            if (strcmp(udef->variant_names[v], variant_name) == 0) {
-                                variant_field_count = udef->variant_field_counts[v];
-                                break;
+                int has_wildcard_arm = 0;
+                for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
+                    if (strcmp(stmt->as.match_expr.pattern_variants[i], "_") == 0) {
+                        has_wildcard_arm = 1;
+                        break;
+                    }
+                }
+
+                for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
+                    const char *variant_name = stmt->as.match_expr.pattern_variants[i];
+                    const char *binding_name = stmt->as.match_expr.pattern_bindings[i];
+                    ASTNode *arm_body = stmt->as.match_expr.arm_bodies[i];
+
+                    emit_indent_item(list, indent + 2);
+                    if (strcmp(variant_name, "_") == 0) {
+                        emit_literal(list, "default: {\n");
+                        if (arm_body) {
+                            if (arm_body->type == AST_BLOCK) {
+                                for (int j = 0; j < arm_body->as.block.count; j++) {
+                                    build_stmt(list, scopes, arm_body->as.block.statements[j], indent + 3, env, fn_registry);
+                                }
+                            } else {
+                                emit_indent_item(list, indent + 3);
+                                build_expr(list, arm_body, env);
+                                emit_literal(list, ";\n");
                             }
                         }
-                    }
+                        emit_indent_item(list, indent + 3);
+                        emit_literal(list, "break;\n");
+                        emit_indent_item(list, indent + 2);
+                        emit_literal(list, "}\n");
+                    } else if (strncmp(variant_name, "INT:", 4) == 0) {
+                        emit_literal(list, "case ");
+                        emit_literal(list, variant_name + 4);
+                        emit_literal(list, ": {\n");
+                        if (arm_body) {
+                            if (arm_body->type == AST_BLOCK) {
+                                for (int j = 0; j < arm_body->as.block.count; j++) {
+                                    build_stmt(list, scopes, arm_body->as.block.statements[j], indent + 3, env, fn_registry);
+                                }
+                            } else {
+                                emit_indent_item(list, indent + 3);
+                                build_expr(list, arm_body, env);
+                                emit_literal(list, ";\n");
+                            }
+                        }
+                        emit_indent_item(list, indent + 3);
+                        emit_literal(list, "break;\n");
+                        emit_indent_item(list, indent + 2);
+                        emit_literal(list, "}\n");
+                    } else {
+                        emit_literal(list, "case nl_");
+                        emit_literal(list, union_c_name);
+                        emit_literal(list, "_TAG_");
+                        emit_literal(list, variant_name);
+                        emit_literal(list, ": {\n");
 
-                    if (variant_field_count > 0) {
-                        if (binding_name && strcmp(binding_name, "_") != 0) {
+                        int vfc = 0;
+                        if (udef) {
+                            for (int v = 0; v < udef->variant_count; v++) {
+                                if (strcmp(udef->variant_names[v], variant_name) == 0) {
+                                    vfc = udef->variant_field_counts[v]; break;
+                                }
+                            }
+                        }
+                        if (vfc > 0) {
+                            if (binding_name && strcmp(binding_name, "_") != 0) {
+                                emit_indent_item(list, indent + 3);
+                                emit_literal(list, "nl_");
+                                emit_literal(list, union_c_name);
+                                emit_literal(list, "_");
+                                emit_literal(list, variant_name);
+                                emit_literal(list, " ");
+                                emit_literal(list, binding_name);
+                                emit_literal(list, " = _m.data.");
+                                emit_literal(list, variant_name);
+                                emit_literal(list, ";\n");
+                            } else {
+                                emit_indent_item(list, indent + 3);
+                                emit_literal(list, "(void)_m.data.");
+                                emit_literal(list, variant_name);
+                                emit_literal(list, ";\n");
+                            }
+                        } else {
                             emit_indent_item(list, indent + 3);
+                            emit_literal(list, "(void)_m.data.");
+                            emit_literal(list, variant_name);
+                            emit_literal(list, ";\n");
+                        }
+
+                        if (arm_body) {
+                            if (arm_body->type == AST_BLOCK) {
+                                for (int j = 0; j < arm_body->as.block.count; j++) {
+                                    build_stmt(list, scopes, arm_body->as.block.statements[j], indent + 3, env, fn_registry);
+                                }
+                            } else {
+                                emit_indent_item(list, indent + 3);
+                                build_expr(list, arm_body, env);
+                                emit_literal(list, ";\n");
+                            }
+                        }
+
+                        emit_indent_item(list, indent + 3);
+                        emit_literal(list, "break;\n");
+                        emit_indent_item(list, indent + 2);
+                        emit_literal(list, "}\n");
+                    }
+                }
+
+                /* Add default: __builtin_unreachable() only when no wildcard arm. */
+                if (!has_wildcard_arm) {
+                    emit_indent_item(list, indent + 2);
+                    emit_literal(list, "default: __builtin_unreachable();\n");
+                }
+                emit_indent_item(list, indent + 1);
+                emit_literal(list, "}\n");
+            } else {
+                /* ── Guards present: use _matched flag + sequential if blocks ── */
+                emit_indent_item(list, indent + 1);
+                if (is_int_match_stmt) {
+                    emit_literal(list, "int64_t _m = ");
+                    build_expr(list, stmt->as.match_expr.expr, env);
+                    emit_literal(list, ";\n");
+                } else {
+                    emit_literal(list, prefixed_union);
+                    emit_literal(list, " _m = ");
+                    build_expr(list, stmt->as.match_expr.expr, env);
+                    emit_literal(list, ";\n");
+                }
+                emit_indent_item(list, indent + 1);
+                emit_literal(list, "int _matched = 0;\n");
+
+                for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
+                    const char *variant_name = stmt->as.match_expr.pattern_variants[i];
+                    const char *binding_name = stmt->as.match_expr.pattern_bindings[i];
+                    ASTNode *arm_body = stmt->as.match_expr.arm_bodies[i];
+                    ASTNode *guard_e = (stmt->as.match_expr.guard_exprs) ? stmt->as.match_expr.guard_exprs[i] : NULL;
+
+                    emit_indent_item(list, indent + 1);
+                    if (strcmp(variant_name, "_") == 0) {
+                        if (guard_e) {
+                            emit_literal(list, "if (!_matched && (");
+                            build_expr(list, guard_e, env);
+                            emit_literal(list, ")) {\n");
+                        } else {
+                            emit_literal(list, "if (!_matched) {\n");
+                        }
+                    } else if (strncmp(variant_name, "INT:", 4) == 0) {
+                        emit_literal(list, "if (!_matched && _m == ");
+                        emit_literal(list, variant_name + 4);
+                        emit_literal(list, ") {\n");
+                        if (guard_e) {
+                            emit_indent_item(list, indent + 2);
+                            emit_literal(list, "if (");
+                            build_expr(list, guard_e, env);
+                            emit_literal(list, ") {\n");
+                        }
+                    } else {
+                        emit_literal(list, "if (!_matched && _m.tag == nl_");
+                        emit_literal(list, union_c_name);
+                        emit_literal(list, "_TAG_");
+                        emit_literal(list, variant_name);
+                        emit_literal(list, ") {\n");
+                        /* Declare binding so guard and body can reference it */
+                        int vfc = 0;
+                        if (udef) {
+                            for (int v = 0; v < udef->variant_count; v++) {
+                                if (strcmp(udef->variant_names[v], variant_name) == 0) {
+                                    vfc = udef->variant_field_counts[v]; break;
+                                }
+                            }
+                        }
+                        if (vfc > 0 && binding_name && strcmp(binding_name, "_") != 0) {
+                            emit_indent_item(list, indent + 2);
                             emit_literal(list, "nl_");
                             emit_literal(list, union_c_name);
                             emit_literal(list, "_");
@@ -3034,46 +3239,52 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                             emit_literal(list, variant_name);
                             emit_literal(list, ";\n");
                         } else {
-                            emit_indent_item(list, indent + 3);
+                            emit_indent_item(list, indent + 2);
                             emit_literal(list, "(void)_m.data.");
                             emit_literal(list, variant_name);
                             emit_literal(list, ";\n");
                         }
-                    } else {
-                        emit_indent_item(list, indent + 3);
-                        emit_literal(list, "(void)_m.data.");
-                        emit_literal(list, variant_name);
-                        emit_literal(list, ";\n");
+                        if (guard_e) {
+                            emit_indent_item(list, indent + 2);
+                            emit_literal(list, "if (");
+                            build_expr(list, guard_e, env);
+                            emit_literal(list, ") {\n");
+                        }
                     }
 
+                    int inner_indent = (guard_e && strcmp(variant_name, "_") != 0) ? indent + 3 : indent + 2;
                     if (arm_body) {
                         if (arm_body->type == AST_BLOCK) {
                             for (int j = 0; j < arm_body->as.block.count; j++) {
-                                build_stmt(list, scopes, arm_body->as.block.statements[j], indent + 3, env, fn_registry);
+                                build_stmt(list, scopes, arm_body->as.block.statements[j], inner_indent, env, fn_registry);
                             }
                         } else {
-                            emit_indent_item(list, indent + 3);
+                            emit_indent_item(list, inner_indent);
                             build_expr(list, arm_body, env);
                             emit_literal(list, ";\n");
                         }
                     }
+                    emit_indent_item(list, inner_indent);
+                    emit_literal(list, "_matched = 1;\n");
 
-                    emit_indent_item(list, indent + 3);
-                    emit_literal(list, "break;\n");
-                    emit_indent_item(list, indent + 2);
+                    /* Close inner guard if */
+                    if (guard_e && strcmp(variant_name, "_") != 0) {
+                        emit_indent_item(list, indent + 2);
+                        emit_literal(list, "}\n");
+                    }
+                    /* Close inner guard if for INT with guard */
+                    if (guard_e && strncmp(variant_name, "INT:", 4) == 0) {
+                        emit_indent_item(list, indent + 2);
+                        emit_literal(list, "}\n");
+                    }
+                    /* Close outer if */
+                    emit_indent_item(list, indent + 1);
                     emit_literal(list, "}\n");
                 }
+                emit_indent_item(list, indent + 1);
+                emit_literal(list, "(void)_matched;\n");
             }
 
-            /* Add default: __builtin_unreachable() only when no wildcard arm.
-             * This tells the C compiler all variants are covered and avoids
-             * "control reaches end of non-void function" warnings. */
-            if (!has_wildcard_arm) {
-                emit_indent_item(list, indent + 2);
-                emit_literal(list, "default: __builtin_unreachable();\n");
-            }
-            emit_indent_item(list, indent + 1);
-            emit_literal(list, "}\n");
             emit_indent_item(list, indent);
             emit_literal(list, "}\n");
             break;

@@ -30,6 +30,8 @@ typedef struct {
     bool json_errors;         /* Output errors in JSON format for tooling */
     bool profile_gprof;       /* -pg flag: enable gprof profiling support */
     bool profile;             /* --profile: inject timing hooks into generated C */
+    bool profile_json;        /* --profile-json: JSON output mode */
+    bool profile_flamegraph;  /* --profile-flamegraph: folded stacks output */
     const char *llm_diags_json_path; /* --llm-diags-json <path> (agent-only): write diagnostics as JSON */
     const char *llm_diags_toon_path; /* --llm-diags-toon <path> (agent-only): write diagnostics as TOON (~40% fewer tokens) */
     const char *llm_shadow_json_path; /* --llm-shadow-json <path> (agent-only): write shadow failure summary as JSON */
@@ -343,6 +345,8 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     env->forbid_unsafe = opts->forbid_unsafe;
     env->profile_gprof = opts->profile_gprof;
     env->profile = opts->profile;
+    env->profile_json = opts->profile_json;
+    env->profile_flamegraph = opts->profile_flamegraph;
 
     ModuleList *modules = create_module_list();
     if (!process_imports(program, env, modules, input_file)) {
@@ -1236,6 +1240,8 @@ int main(int argc, char *argv[]) {
         .json_errors = false,
         .profile_gprof = false,
         .profile = false,
+        .profile_json = false,
+        .profile_flamegraph = false,
         .llm_diags_json_path = NULL,
         .llm_diags_toon_path = NULL,
         .llm_shadow_json_path = NULL,
@@ -1281,6 +1287,12 @@ int main(int argc, char *argv[]) {
             opts.profile_gprof = true;
         } else if (strcmp(argv[i], "--profile") == 0) {
             opts.profile = true;
+        } else if (strcmp(argv[i], "--profile-json") == 0) {
+            opts.profile = true;
+            opts.profile_json = true;
+        } else if (strcmp(argv[i], "--profile-flamegraph") == 0) {
+            opts.profile = true;
+            opts.profile_flamegraph = true;
         } else if (strcmp(argv[i], "-I") == 0 && i + 1 < argc) {
             if (include_count < 32) {
                 include_paths[include_count++] = argv[i + 1];

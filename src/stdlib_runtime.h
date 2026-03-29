@@ -9,6 +9,8 @@
 #ifndef STDLIB_RUNTIME_H
 #define STDLIB_RUNTIME_H
 
+#include <stdbool.h>
+
 /**
  * @brief String builder for efficient C code generation
  *
@@ -105,13 +107,15 @@ void generate_console_io_utilities(StringBuilder *sb);
 void generate_profiling_system(StringBuilder *sb);
 
 /**
- * @brief Generate instrumented profiling runtime for --profile flag
+ * @brief Generate C code for instrumented per-function timing (--profile flag)
  * @param sb StringBuilder to append generated code to
+ * @param json_mode        true → report function emits JSON to stdout
+ * @param flamegraph_mode  true → report function emits folded stacks to stdout
  *
- * Injects clock_gettime-based timing accumulators into each function.
- * At program exit (via atexit), prints a hotspot table sorted by total time.
+ * Injects clock_gettime-based timing guards via __attribute__((cleanup)).
+ * At program exit (via atexit), calls the appropriate report function.
  */
-void generate_instrumented_profiling_system(StringBuilder *sb);
+void generate_instrumented_profiling_system(StringBuilder *sb, bool json_mode, bool flamegraph_mode);
 
 #endif /* STDLIB_RUNTIME_H */
 
