@@ -4399,7 +4399,7 @@ char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file)
 
     /* Instrumented profiling system (only when --profile flag is used) */
     if (env && env->profile) {
-        generate_instrumented_profiling_system(sb);
+        generate_instrumented_profiling_system(sb, env->profile_json, env->profile_flamegraph);
     }
 
     /* Math and utility built-in functions */

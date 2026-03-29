@@ -3,6 +3,9 @@
 #include "resource_tracking.h"
 #include "colors.h"
 
+/* Global typecheck error count — declared early so all static helpers can access it */
+static int g_typecheck_error_count;
+
 static void emit_context_error(
     const char *title,
     int line,
@@ -142,21 +145,27 @@ static bool is_function_accessible(Function *func, Environment *env, int line, i
     
     /* Different module - check visibility */
     if (!func->is_pub) {
-        fprintf(stderr, "Error at line %d, column %d: Function '%s' is private to module '%s'\n",
-                line, column, func->name, func->module_name);
-        fprintf(stderr, "  Note: Use 'pub fn %s(...)' to make it accessible from other modules\n",
+        char priv_msg[256];
+        snprintf(priv_msg, sizeof(priv_msg), "Function `%s` is private to module `%s`.",
+                func->name, func->module_name);
+        char priv_hint[256];
+        snprintf(priv_hint, sizeof(priv_hint), "Use 'pub fn %s(...)' to make it accessible from other modules.",
                 func->name);
-        fprintf(stderr, "  Hint: Private functions are only accessible within their defining module\n");
+        emit_context_error("[E006] PRIVATE ACCESS", line, column,
+                (int)strlen(func->name), priv_msg, priv_hint);
         return false;
     }
 
     /* Check if symbol was explicitly imported via selective import */
     if (!is_symbol_imported(func->name, func->module_name, env)) {
-        fprintf(stderr, "Error at line %d, column %d: Function '%s' from module '%s' was not imported\n",
-                line, column, func->name, func->module_name);
-        fprintf(stderr, "  Note: Add 'from \"%s\" import %s' to import this function\n",
+        char imp_msg[256];
+        snprintf(imp_msg, sizeof(imp_msg), "Function `%s` from module `%s` was not imported.",
+                func->name, func->module_name);
+        char imp_hint[256];
+        snprintf(imp_hint, sizeof(imp_hint), "Add 'from \"%s\" import %s' to import this function.",
                 func->module_name, func->name);
-        fprintf(stderr, "  Hint: Functions must be explicitly imported before use\n");
+        emit_context_error("[E008] NOT IMPORTED", line, column,
+                (int)strlen(func->name), imp_msg, imp_hint);
         return false;
     }
 
@@ -195,6 +204,74 @@ static bool is_struct_accessible(StructDef *sdef, Environment *env, int line, in
 }
 #endif  /* Disabled - not yet needed */
 
+
+/* --- "Did you mean?" helpers -------------------------------------------- */
+
+/* Compute Levenshtein edit distance between two strings */
+static int levenshtein_distance(const char *a, const char *b) {
+    int la = (int)strlen(a);
+    int lb = (int)strlen(b);
+    if (abs(la - lb) > 4) return 99;
+    if (la > 32 || lb > 32) return 99;
+    int dp[33][33];
+    for (int i = 0; i <= la; i++) dp[i][0] = i;
+    for (int j = 0; j <= lb; j++) dp[0][j] = j;
+    for (int i = 1; i <= la; i++) {
+        for (int j = 1; j <= lb; j++) {
+            int cost = (a[i-1] == b[j-1]) ? 0 : 1;
+            int del  = dp[i-1][j] + 1;
+            int ins  = dp[i][j-1] + 1;
+            int sub  = dp[i-1][j-1] + cost;
+            dp[i][j] = del < ins ? (del < sub ? del : sub) : (ins < sub ? ins : sub);
+        }
+    }
+    return dp[la][lb];
+}
+
+/* Find closest variable name in env, writing "Did you mean `X`?" into buf. */
+static bool suggest_similar_symbol(Environment *env, const char *name, char *buf, int buf_size) {
+    if (!env || !name) return false;
+    int best_dist = 99;
+    const char *best = NULL;
+    int threshold = (int)strlen(name) / 3 + 1;
+    if (threshold < 2) threshold = 2;
+    if (threshold > 4) threshold = 4;
+    for (int i = 0; i < env->symbol_count; i++) {
+        const char *cand = env->symbols[i].name;
+        if (!cand || cand[0] == '_') continue;
+        int d = levenshtein_distance(name, cand);
+        if (d < best_dist) { best_dist = d; best = cand; }
+    }
+    if (best && best_dist <= threshold) {
+        snprintf(buf, (size_t)buf_size, "Did you mean `%s`?", best);
+        return true;
+    }
+    return false;
+}
+
+/* Find closest function name in env, writing "Did you mean `X`?" into buf. */
+static bool suggest_similar_function(Environment *env, const char *name, char *buf, int buf_size) {
+    if (!env || !name) return false;
+    int best_dist = 99;
+    const char *best = NULL;
+    int threshold = (int)strlen(name) / 3 + 1;
+    if (threshold < 2) threshold = 2;
+    if (threshold > 4) threshold = 4;
+    for (int i = 0; i < env->function_count; i++) {
+        const char *cand = env->functions[i].name;
+        if (!cand) continue;
+        int d = levenshtein_distance(name, cand);
+        if (d < best_dist) { best_dist = d; best = cand; }
+    }
+    if (best && best_dist <= threshold) {
+        snprintf(buf, (size_t)buf_size, "Did you mean `%s`?", best);
+        return true;
+    }
+    return false;
+}
+
+/* -------------------------------------------------------------------------- */
+
 /* Check for unused variables in current scope and emit warnings */
 static void check_unused_variables(TypeChecker *tc, int start_index) {
     if (!tc->warnings_enabled) return;
@@ -205,8 +282,12 @@ static void check_unused_variables(TypeChecker *tc, int start_index) {
             /* Skip loop variables (they start with underscores by convention) */
             if (sym->name[0] == '_') continue;
             
-            fprintf(stderr, "Warning at line %d, column %d: Unused variable '%s'\n",
-                    sym->def_line, sym->def_column, sym->name);
+            char wmsg[256];
+            snprintf(wmsg, sizeof(wmsg), "Variable `%s` is defined but never used.", sym->name);
+            emit_context_error("[W001] UNUSED VARIABLE",
+                    sym->def_line, sym->def_column,
+                    (int)strlen(sym->name), wmsg,
+                    "Prefix with `_` to suppress this warning.");
         }
     }
 }
@@ -637,13 +718,15 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
                 char message[256];
                 snprintf(message, sizeof(message), "I cannot find a variable named `%s`.", expr->as.identifier);
+                char hint[256] = "Check spelling or ensure the variable is in scope.";
+                suggest_similar_symbol(env, expr->as.identifier, hint, sizeof(hint));
                 emit_context_error(
-                    "UNDEFINED VARIABLE",
+                    "[E003] UNDEFINED VARIABLE",
                     expr->line,
                     expr->column,
                     (int)safe_strlen(expr->as.identifier),
                     message,
-                    "Check spelling or ensure the variable is in scope."
+                    hint
                 );
                 return TYPE_UNKNOWN;
             }
@@ -697,7 +780,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         snprintf(message, sizeof(message),
                                 "Symbol `%s` does not belong to module `%s`.", symbol_name, module_name);
                         emit_context_error(
-                            "WRONG MODULE",
+                            "[E007] WRONG MODULE",
                             expr->line,
                             expr->column,
                             (int)safe_strlen(symbol_name),
@@ -712,7 +795,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         snprintf(message, sizeof(message),
                                 "Constant `%s` from module `%s` was not imported.", symbol_name, module_name);
                         emit_context_error(
-                            "NOT IMPORTED",
+                            "[E008] NOT IMPORTED",
                             expr->line,
                             expr->column,
                             (int)safe_strlen(symbol_name),
@@ -729,7 +812,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 snprintf(message, sizeof(message),
                         "I cannot find `%s` in module `%s`.", symbol_name, module_name);
                 emit_context_error(
-                    "UNDEFINED SYMBOL",
+                    "[E009] UNDEFINED SYMBOL",
                     expr->line,
                     expr->column,
                     (int)safe_strlen(symbol_name),
@@ -763,12 +846,12 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         if (elem == TYPE_UNKNOWN || elem == TYPE_INT || elem == TYPE_ENUM || elem == TYPE_FLOAT) {
                             return TYPE_ARRAY;
                         }
-                        emit_context_error("TYPE MISMATCH", expr->line, expr->column, 1,
+                        emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column, 1,
                             "Unary minus requires array<int> or array<float>",
                             "Only numeric arrays support element-wise negation");
                         return TYPE_UNKNOWN;
                     }
-                    emit_context_error("TYPE MISMATCH", expr->line, expr->column, 1,
+                    emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column, 1,
                         "Unary minus requires a numeric type (int or float)",
                         "Check that the operand is an int or float variable");
                     return TYPE_UNKNOWN;
@@ -777,7 +860,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 /* Binary arithmetic operations */
                 if (arg_count != 2) {
                     emit_context_error(
-                        "ARITY MISMATCH",
+                        "[E002] ARITY MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -834,7 +917,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                             "Array arithmetic requires matching numeric element types (got %s and %s).",
                             type_to_string(left), type_to_string(right));
                     emit_context_error(
-                        "TYPE MISMATCH",
+                        "[E001] TYPE MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -868,7 +951,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         "Arithmetic expects numeric types or string concatenation with + (got %s and %s).",
                         type_to_string(left), type_to_string(right));
                 emit_context_error(
-                    "TYPE MISMATCH",
+                    "[E001] TYPE MISMATCH",
                     expr->line,
                     expr->column,
                     1,
@@ -882,7 +965,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             if (op == TOKEN_LT || op == TOKEN_LE || op == TOKEN_GT || op == TOKEN_GE) {
                 if (arg_count != 2) {
                     emit_context_error(
-                        "ARITY MISMATCH",
+                        "[E002] ARITY MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -900,7 +983,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                             "Comparison requires both operands to be the same type (got %s and %s).",
                             type_to_string(left), type_to_string(right));
                     emit_context_error(
-                        "TYPE MISMATCH",
+                        "[E001] TYPE MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -915,7 +998,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             if (op == TOKEN_EQ || op == TOKEN_NE) {
                 if (arg_count != 2) {
                     emit_context_error(
-                        "ARITY MISMATCH",
+                        "[E002] ARITY MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -943,7 +1026,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                             "Equality requires both operands to be the same type (got %s and %s).",
                             type_to_string(left), type_to_string(right));
                     emit_context_error(
-                        "TYPE MISMATCH",
+                        "[E001] TYPE MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -958,7 +1041,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             if (op == TOKEN_AND || op == TOKEN_OR) {
                 if (arg_count != 2) {
                     emit_context_error(
-                        "ARITY MISMATCH",
+                        "[E002] ARITY MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -972,7 +1055,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
 
                 if (left != TYPE_BOOL || right != TYPE_BOOL) {
                     emit_context_error(
-                        "TYPE MISMATCH",
+                        "[E001] TYPE MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -986,7 +1069,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             if (op == TOKEN_NOT) {
                 if (arg_count != 1) {
                     emit_context_error(
-                        "ARITY MISMATCH",
+                        "[E002] ARITY MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -998,7 +1081,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 Type arg = check_expression(expr->as.prefix_op.args[0], env);
                 if (arg != TYPE_BOOL) {
                     emit_context_error(
-                        "TYPE MISMATCH",
+                        "[E001] TYPE MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -1019,7 +1102,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
                 Type inner_type = check_expression(expr->as.prefix_op.args[0], env);
                 if (inner_type != TYPE_UNION) {
-                    emit_context_error("TYPE MISMATCH", expr->line, expr->column, 1,
+                    emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column, 1,
                         "? operator requires a Result union type",
                         "Declare your union with Ok and Err variants: 'union Result { Ok { val: T }, Err { msg: string } }'");
                     return TYPE_UNKNOWN;
@@ -1050,7 +1133,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 /* First, check the inner function call */
                 Type inner_type = check_expression(expr->as.call.func_expr, env);
                 if (inner_type != TYPE_FUNCTION) {
-                    emit_context_error("TYPE MISMATCH", expr->line, expr->column, 1,
+                    emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column, 1,
                         "Expression does not return a function",
                         "Only function-typed values can be called — check the return type of the inner expression");
                     return TYPE_UNKNOWN;
@@ -1108,7 +1191,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     char message[256];
                     snprintf(message, sizeof(message), "%s requires exactly 1 argument, got %d.",
                              expr->as.call.name, expr->as.call.arg_count);
-                    emit_context_error("ARITY MISMATCH", expr->line, expr->column, 1, message,
+                    emit_context_error("[E002] ARITY MISMATCH", expr->line, expr->column, 1, message,
                                        "Pass a single Result<T, E> value.");
                     return TYPE_UNKNOWN;
                 }
@@ -1124,7 +1207,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     char message[256];
                     snprintf(message, sizeof(message), "%s requires %d argument(s), got %d.",
                              expr->as.call.name, expected, expr->as.call.arg_count);
-                    emit_context_error("ARITY MISMATCH", expr->line, expr->column, 1, message,
+                    emit_context_error("[E002] ARITY MISMATCH", expr->line, expr->column, 1, message,
                                        "Pass a Result<T, E> value and (for result_unwrap_or) a default value.");
                     return TYPE_UNKNOWN;
                 }
@@ -1158,7 +1241,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         snprintf(message, sizeof(message),
                                  "result_unwrap_or default value type mismatch: got %s, expected %s.",
                                  type_to_string(default_type), type_to_string(out_type));
-                        emit_context_error("TYPE MISMATCH", expr->line, expr->column, 1, message,
+                        emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column, 1, message,
                                            "The default value must be the same type as the Ok result.");
                     }
                 }
@@ -1657,7 +1740,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                         "Unknown list element type `%s` in `%s`.",
                                         type_name, expr->as.call.name);
                                 emit_context_error(
-                                    "UNDEFINED IDENTIFIER",
+                                    "[E005] UNDEFINED IDENTIFIER",
                                     expr->line,
                                     expr->column,
                                     (int)safe_strlen(expr->as.call.name),
@@ -1675,13 +1758,15 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 snprintf(message, sizeof(message),
                         "I cannot find a function named `%s`.",
                         safe_format_string(expr->as.call.name));
+                char fn_hint[256] = "Check spelling or ensure the function is defined/imported.";
+                suggest_similar_function(env, expr->as.call.name, fn_hint, sizeof(fn_hint));
                 emit_context_error(
-                    "UNDEFINED FUNCTION",
+                    "[E004] UNDEFINED FUNCTION",
                     expr->line,
                     expr->column,
                     (int)safe_strlen(expr->as.call.name),
                     message,
-                    "Check spelling or ensure the function is defined/imported."
+                    fn_hint
                 );
                 return TYPE_UNKNOWN;
             }
@@ -1693,7 +1778,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         "Function `%s` expects %d argument(s), but got %d.",
                         safe_format_string(expr->as.call.name), func->param_count, expr->as.call.arg_count);
                 emit_context_error(
-                    "ARITY MISMATCH",
+                    "[E002] ARITY MISMATCH",
                     expr->line,
                     expr->column,
                     (int)safe_strlen(expr->as.call.name),
@@ -1713,7 +1798,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         /* Argument must be an identifier (function name or function-typed variable) */
                         if (arg->type != AST_IDENTIFIER) {
                             emit_context_error(
-                                "TYPE MISMATCH",
+                                "[E001] TYPE MISMATCH",
                                 arg->line,
                                 arg->column,
                                 1,
@@ -1740,7 +1825,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                     "I cannot find a function named `%s`.",
                                     arg->as.identifier);
                             emit_context_error(
-                                "UNDEFINED FUNCTION",
+                                "[E004] UNDEFINED FUNCTION",
                                 arg->line,
                                 arg->column,
                                 (int)safe_strlen(arg->as.identifier),
@@ -1769,7 +1854,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                     "Argument %d expects a function with a different signature.",
                                     i + 1);
                             emit_context_error(
-                                "TYPE MISMATCH",
+                                "[E001] TYPE MISMATCH",
                                 arg->line,
                                 arg->column,
                                 (int)safe_strlen(arg->as.identifier),
@@ -1824,7 +1909,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                             func->params[i].struct_type_name,
                                             type_to_string(arg_type));
                                     emit_context_error(
-                                        "TYPE MISMATCH",
+                                        "[E001] TYPE MISMATCH",
                                         expr->line,
                                         expr->column,
                                         1,
@@ -1869,7 +1954,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                     type_to_string(func->params[i].type),
                                     type_to_string(arg_type));
                             emit_context_error(
-                                "TYPE MISMATCH",
+                                "[E001] TYPE MISMATCH",
                                 expr->line,
                                 expr->column,
                                 1,
@@ -2076,7 +2161,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         "I cannot find a function named `%s`.",
                         qualified_name);
                 emit_context_error(
-                    "UNDEFINED FUNCTION",
+                    "[E004] UNDEFINED FUNCTION",
                     expr->line,
                     expr->column,
                     (int)safe_strlen(qualified_name),
@@ -2100,7 +2185,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     snprintf(priv_hint, sizeof(priv_hint),
                              "Use 'pub fn %s(...)' to make it accessible from other modules.",
                              func->name);
-                    emit_context_error("PRIVATE ACCESS", expr->line, expr->column,
+                    emit_context_error("[E006] PRIVATE ACCESS", expr->line, expr->column,
                                        (int)safe_strlen(function_name), priv_msg, priv_hint);
                     free(qualified_name);
                     return TYPE_UNKNOWN;
@@ -2135,7 +2220,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                         module_alias, function_name,
                         func->param_count, expr->as.module_qualified_call.arg_count);
                 emit_context_error(
-                    "ARITY MISMATCH",
+                    "[E002] ARITY MISMATCH",
                     expr->line,
                     expr->column,
                     (int)safe_strlen(function_name),
@@ -2177,7 +2262,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                             "Array elements must all have the same type (expected %s, got %s).",
                             type_to_string(first_type), type_to_string(elem_type));
                     emit_context_error(
-                        "TYPE MISMATCH",
+                        "[E001] TYPE MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -2198,7 +2283,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             Type cond_type = check_expression(expr->as.if_stmt.condition, env);
             if (cond_type != TYPE_BOOL) {
                 emit_context_error(
-                    "TYPE MISMATCH",
+                    "[E001] TYPE MISMATCH",
                     expr->line,
                     expr->column,
                     1,
@@ -2219,7 +2304,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 Type cond_type = check_expression(expr->as.cond_expr.conditions[i], env);
                 if (cond_type != TYPE_BOOL) {
                     emit_context_error(
-                        "TYPE MISMATCH",
+                        "[E001] TYPE MISMATCH",
                         expr->line,
                         expr->column,
                         1,
@@ -2300,7 +2385,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     snprintf(message, sizeof(message), "Variant '%s.%s' expects %d field(s), got %d.",
                              union_name, variant_name,
                              udef->variant_field_counts[variant_idx], expr->as.struct_literal.field_count);
-                    emit_context_error("ARITY MISMATCH", expr->line, expr->column, 1, message,
+                    emit_context_error("[E002] ARITY MISMATCH", expr->line, expr->column, 1, message,
                                        "Provide all required fields for the variant.");
                     free(union_name);
                     return TYPE_UNKNOWN;
@@ -2342,7 +2427,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                  "Field type mismatch in variant '%s.%s': got %s, expected %s.",
                                  union_name, variant_name,
                                  type_to_string(field_type), type_to_string(expected));
-                        emit_context_error("TYPE MISMATCH", expr->line, expr->column, 1, message,
+                        emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column, 1, message,
                                            "Ensure each field value matches the variant's declared type.");
                     }
 
@@ -2386,7 +2471,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 char message[256];
                 snprintf(message, sizeof(message), "Struct '%s' expects %d field(s), got %d.",
                          expr->as.struct_literal.struct_name, sdef->field_count, expr->as.struct_literal.field_count);
-                emit_context_error("ARITY MISMATCH", expr->line, expr->column, 1, message, hint);
+                emit_context_error("[E002] ARITY MISMATCH", expr->line, expr->column, 1, message, hint);
                 return TYPE_UNKNOWN;
             }
             
@@ -2425,7 +2510,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                              "Field '%s' type mismatch in struct '%s': got %s, expected %s.",
                              field_name, expr->as.struct_literal.struct_name,
                              type_to_string(field_type), type_to_string(sdef->field_types[field_index]));
-                    emit_context_error("TYPE MISMATCH", expr->line, expr->column,
+                    emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column,
                                        (int)safe_strlen(field_name), message,
                                        "Ensure the field value matches the declared field type.");
                 }
@@ -2482,7 +2567,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
             /* Check the object type */
             Type object_type = check_expression(expr->as.field_access.object, env);
             if (object_type != TYPE_STRUCT) {
-                emit_context_error("TYPE MISMATCH", expr->line, expr->column, 1,
+                emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column, 1,
                                    "Field access requires a struct value.",
                                    "Ensure the object before '.' is a struct type.");
                 return TYPE_UNKNOWN;
@@ -2661,7 +2746,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 snprintf(message, sizeof(message), "Variant '%s' expects %d field(s), got %d.",
                          expr->as.union_construct.variant_name,
                          expected_field_count, expr->as.union_construct.field_count);
-                emit_context_error("ARITY MISMATCH", expr->line, expr->column, 1, message,
+                emit_context_error("[E002] ARITY MISMATCH", expr->line, expr->column, 1, message,
                                    "Provide all required fields for the variant.");
                 return TYPE_UNKNOWN;
             }
@@ -2708,7 +2793,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     char message[256];
                     snprintf(message, sizeof(message), "Field '%s' expects type '%s', got '%s'.",
                              field_name, type_to_string(expected_type), type_to_string(actual_type));
-                    emit_context_error("TYPE MISMATCH", expr->line, expr->column,
+                    emit_context_error("[E001] TYPE MISMATCH", expr->line, expr->column,
                                        (int)safe_strlen(field_name), message,
                                        "Ensure the field value matches the variant's declared field type.");
                     return TYPE_UNKNOWN;
@@ -2830,15 +2915,25 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     }
                 }
 
+                /* Type check optional guard expression: must be bool */
+                if (expr->as.match_expr.guard_exprs && expr->as.match_expr.guard_exprs[i]) {
+                    Type guard_type = check_expression(expr->as.match_expr.guard_exprs[i], env);
+                    if (guard_type != TYPE_BOOL) {
+                        fprintf(stderr, "Error at line %d, column %d: Match guard expression must be bool\n",
+                                expr->line, expr->column);
+                        g_typecheck_error_count++;
+                    }
+                }
+
                 /* Type check arm body (which is now an expression) */
                 Type arm_type = check_expression(expr->as.match_expr.arm_bodies[i], env);
-                
+
                 /* NOTE: We do NOT restore symbol_count here because the transpiler needs these bindings
                  * later when it re-typechecks expressions for code generation. Match arm bindings need
                  * to remain in the environment for the lifetime of the compilation unit.
                  * This is safe because each arm's binding uses a unique name from the source code.
                  */
-                
+
                 /* First arm determines return type */
                 if (i == 0) {
                     return_type = arm_type;
@@ -2848,11 +2943,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 }
             }
 
-            /* Exhaustiveness check: warn if any variants are not covered.
-             * Skip entirely if a wildcard _ arm is present (it covers all remaining). */
+            /* Exhaustiveness check: error if any variants are not covered.
+             * A wildcard _ arm (without a guard) covers all remaining variants.
+             * A guarded _ arm does NOT guarantee full coverage. */
             int has_wildcard = 0;
             for (int i = 0; i < expr->as.match_expr.arm_count; i++) {
-                if (strcmp(expr->as.match_expr.pattern_variants[i], "_") == 0) {
+                if (strcmp(expr->as.match_expr.pattern_variants[i], "_") == 0
+                    && !(expr->as.match_expr.guard_exprs && expr->as.match_expr.guard_exprs[i])) {
                     has_wildcard = 1;
                     break;
                 }
@@ -2884,9 +2981,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                     }
 
                     if (uncovered_count > 0) {
-                        /* Emit warning with list of uncovered variants */
-                        fprintf(stderr, "%sWarning at line %d, column %d:%s Non-exhaustive match - missing pattern",
-                                CSTART_WARNING, expr->line, expr->column, CEND);
+                        /* Non-exhaustive match is a compile error */
+                        fprintf(stderr, "%sError at line %d, column %d:%s Non-exhaustive match - missing pattern",
+                                CSTART_ERROR, expr->line, expr->column, CEND);
                         if (uncovered_count == 1) {
                             fprintf(stderr, " for variant:");
                         } else {
@@ -2899,8 +2996,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                             }
                         }
                         fprintf(stderr, "\n");
-                        fprintf(stderr, "%sHint:%s Add missing pattern(s) or use a catch-all pattern\n",
+                        fprintf(stderr, "%sHint:%s Add missing pattern(s) or use a catch-all `_ =>` arm\n",
                                 CSTART_HINT, CEND);
+                        g_typecheck_error_count++;
                     }
 
                     free(covered);
@@ -3387,7 +3485,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                         "Let binding expects %s but got %s.",
                         type_to_string(declared_type), type_to_string(value_type));
                 emit_context_error(
-                    "TYPE MISMATCH",
+                    "[E001] TYPE MISMATCH",
                     stmt->line,
                     stmt->column,
                     1,
@@ -3527,21 +3625,28 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             if (!sym) {
                 char message[256];
                 snprintf(message, sizeof(message), "I cannot find a variable named `%s`.", stmt->as.set.name);
+                char set_hint[256] = "Check spelling or ensure the variable is in scope.";
+                suggest_similar_symbol(tc->env, stmt->as.set.name, set_hint, sizeof(set_hint));
                 emit_context_error(
-                    "UNDEFINED VARIABLE",
+                    "[E003] UNDEFINED VARIABLE",
                     stmt->line,
                     stmt->column,
                     (int)safe_strlen(stmt->as.set.name),
                     message,
-                    "Check spelling or ensure the variable is in scope."
+                    set_hint
                 );
                 tc->has_error = true;
                 return TYPE_VOID;
             }
 
             if (!sym->is_mut) {
-                fprintf(stderr, "Error at line %d, column %d: Cannot assign to immutable variable '%s'\n",
-                        stmt->line, stmt->column, stmt->as.set.name);
+                char imsg[256];
+                snprintf(imsg, sizeof(imsg), "Cannot assign to immutable variable `%s`.", stmt->as.set.name);
+                char ihint[256];
+                snprintf(ihint, sizeof(ihint), "Declare it as `mut %s` to make it mutable.", stmt->as.set.name);
+                emit_context_error("[E011] IMMUTABLE ASSIGNMENT",
+                        stmt->line, stmt->column,
+                        (int)strlen(stmt->as.set.name), imsg, ihint);
                 tc->has_error = true;
             }
 
@@ -3561,7 +3666,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                         "Assignment expects %s but got %s.",
                         type_to_string(sym->type), type_to_string(value_type));
                 emit_context_error(
-                    "TYPE MISMATCH",
+                    "[E001] TYPE MISMATCH",
                     stmt->line,
                     stmt->column,
                     1,
@@ -3578,7 +3683,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             Type cond_type = check_expression(stmt->as.while_stmt.condition, tc->env);
             if (cond_type != TYPE_BOOL) {
                 emit_context_error(
-                    "TYPE MISMATCH",
+                    "[E001] TYPE MISMATCH",
                     stmt->line,
                     stmt->column,
                     1,
@@ -3693,7 +3798,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                             /* Fill in the struct name for type checking */
                             struct_lit->as.struct_literal.struct_name = strdup(tc->current_function_return_struct_name);
                         } else {
-                            emit_context_error("TYPE MISMATCH", struct_lit->line, struct_lit->column, 1,
+                            emit_context_error("[E001] TYPE MISMATCH", struct_lit->line, struct_lit->column, 1,
                                                "Cannot infer struct type for anonymous literal in return.",
                                                "Specify the struct name explicitly, e.g. 'StructName { field: value }'.");
                             tc->has_error = true;
@@ -3706,7 +3811,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     char message[256];
                     snprintf(message, sizeof(message), "Return type mismatch: got %s, expected %s.",
                              type_to_string(return_type), type_to_string(tc->current_function_return_type));
-                    emit_context_error("TYPE MISMATCH", stmt->line, stmt->column, 1, message,
+                    emit_context_error("[E001] TYPE MISMATCH", stmt->line, stmt->column, 1, message,
                                        "Ensure the returned value matches the function's declared return type.");
                     tc->has_error = true;
                 }
@@ -3772,7 +3877,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             Type cond_type = check_expression(stmt->as.if_stmt.condition, tc->env);
             if (cond_type != TYPE_BOOL) {
                 emit_context_error(
-                    "TYPE MISMATCH",
+                    "[E001] TYPE MISMATCH",
                     stmt->line,
                     stmt->column,
                     1,
@@ -3819,7 +3924,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             }
             if (match_type != TYPE_UNION && !has_int_patterns_stmt) {
                 emit_context_error(
-                    "TYPE MISMATCH",
+                    "[E001] TYPE MISMATCH",
                     stmt->line,
                     stmt->column,
                     1,
@@ -3906,6 +4011,20 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     binding_sym->def_column = stmt->column;
                 }
 
+                /* Type check optional guard expression: must be bool */
+                if (stmt->as.match_expr.guard_exprs && stmt->as.match_expr.guard_exprs[i]) {
+                    Type guard_type = check_expression(stmt->as.match_expr.guard_exprs[i], tc->env);
+                    if (guard_type != TYPE_BOOL) {
+                        emit_context_error(
+                            "[E015] GUARD TYPE MISMATCH",
+                            stmt->line, stmt->column, 1,
+                            "Match guard expression must evaluate to bool.",
+                            "Use a boolean expression like `n > 0` or `is_valid(x)`."
+                        );
+                        tc->has_error = true;
+                    }
+                }
+
                 ASTNode *arm = stmt->as.match_expr.arm_bodies[i];
                 if (arm && arm->type == AST_BLOCK) {
                     check_statement(tc, arm);
@@ -3920,6 +4039,51 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                  */
             }
 
+            /* Exhaustiveness check for statement-level match */
+            if (union_base_name) {
+                int has_wildcard_stmt = 0;
+                for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
+                    if (strcmp(stmt->as.match_expr.pattern_variants[i], "_") == 0
+                        && !(stmt->as.match_expr.guard_exprs && stmt->as.match_expr.guard_exprs[i])) {
+                        has_wildcard_stmt = 1;
+                        break;
+                    }
+                }
+                if (!has_wildcard_stmt) {
+                    UnionDef *union_def = env_get_union(tc->env, union_base_name);
+                    if (union_def) {
+                        bool *covered = calloc(union_def->variant_count, sizeof(bool));
+                        for (int i = 0; i < stmt->as.match_expr.arm_count; i++) {
+                            const char *pv = stmt->as.match_expr.pattern_variants[i];
+                            for (int j = 0; j < union_def->variant_count; j++) {
+                                if (strcmp(union_def->variant_names[j], pv) == 0) {
+                                    covered[j] = true;
+                                    break;
+                                }
+                            }
+                        }
+                        int uncovered_count = 0;
+                        for (int i = 0; i < union_def->variant_count; i++) {
+                            if (!covered[i]) uncovered_count++;
+                        }
+                        if (uncovered_count > 0) {
+                            fprintf(stderr, "%sError at line %d, column %d:%s Non-exhaustive match - missing pattern",
+                                    CSTART_ERROR, stmt->line, stmt->column, CEND);
+                            fprintf(stderr, "%s for variant%s:",
+                                    "", uncovered_count == 1 ? "" : "s");
+                            for (int i = 0; i < union_def->variant_count; i++) {
+                                if (!covered[i]) fprintf(stderr, " %s", union_def->variant_names[i]);
+                            }
+                            fprintf(stderr, "\n");
+                            fprintf(stderr, "%sHint:%s Add missing pattern(s) or use a catch-all `_ =>` arm\n",
+                                    CSTART_HINT, CEND);
+                            tc->has_error = true;
+                        }
+                        free(covered);
+                    }
+                }
+            }
+
             return TYPE_VOID;
         }
         
@@ -3927,7 +4091,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             /* Expression statement - operator expression used as statement has no effect */
             check_expression(stmt, tc->env);
             emit_context_error(
-                "EXPRESSION HAS NO EFFECT",
+                "[E010] EXPRESSION HAS NO EFFECT",
                 stmt->line,
                 stmt->column,
                 1,
@@ -4036,7 +4200,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                      "This %s is used as a statement but produces no side effect. The result is discarded.",
                      kind);
             emit_context_error(
-                "EXPRESSION HAS NO EFFECT",
+                "[E010] EXPRESSION HAS NO EFFECT",
                 stmt->line,
                 stmt->column,
                 1,
@@ -4111,7 +4275,6 @@ static const char *builtin_function_names[] = {
 static const int builtin_function_name_count = sizeof(builtin_function_names) / sizeof(char*);
 
 static const char *g_typecheck_current_file = NULL;
-static int g_typecheck_error_count = 0;
 
 void typecheck_set_current_file(const char *path) {
     g_typecheck_current_file = path;
@@ -4213,8 +4376,9 @@ static void emit_context_error(
     const char *message,
     const char *hint
 ) {
-    /* Track error count for non-warning emissions */
-    if (!title || (!strstr(title, "WARNING") && !strstr(title, "Warning"))) {
+    /* Track error count for non-warning emissions (warnings have [W prefix) */
+    bool is_warning = title && (strstr(title, "WARNING") || strstr(title, "Warning") || (title[0] == '[' && title[1] == 'W'));
+    if (!is_warning) {
         g_typecheck_error_count++;
     }
 
