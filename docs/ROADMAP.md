@@ -1,5 +1,7 @@
 # My Roadmap
 
+- [ ] I preserve mixed scalar/array generic union payloads in native storage (`task_7eb14a92a31d4c6982292f93165f65e5`, follow-up669799/source6550). Shared declaration IDs do not erase array element shapes or ownership. Scalar669 intentionally retains checked scalar/array merge refusal with previous output preserved; source-level mixed generic and ownership acceptance remain open.
+
 - [ ] I preserve mixed scalar variant fields in native storage (`task_6697993e325847d9a27c4af9e6507e65`, prerequisite6550). I retain exact scalar producer constraints, a distinct variant scalar-set carrier, per-variant tags, checked extraction and string roots; no struct/tuple/heap/unknown widening. I require unchanged generic fixtures, both variant orders, same-variant generic controls, padding/refusal and sanitizer ownership gates. [Contract](NATIVE_VARIANT_SCALAR_CARRIERS.md).
 
 - [ ] I audit legacy C parentheses for nested boolean comparisons (`task_de7d1397f86940f8b759ae07eb46820f`). Pinned Cseed4a75f984 rejects valid nested sign comparison with GCC `-Werror=parentheses`; I retain `/tmp/nanolang-reconstruct-ucompare-first.log`. Current-main behavior needs separate qualification. Reconstruction uses named boolean intermediates without changing compiler policy.
