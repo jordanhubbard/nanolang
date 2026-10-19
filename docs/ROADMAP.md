@@ -15713,3 +15713,9 @@ I pass the complete scoped lifetime sequence with a fresh consistent Homebrew Cl
 ### Combined nested STRING and dispatch checkpoint (#976/#1001)
 
 - [ ] I wire the nested STRING consumer into exact compiler-contracts qualification and run a fresh combined raw bootstrap after byte-field, nested STRING and measured dispatch integration. I retain the older full native self-rebuild and sanitizer diagnostic as separately pinned runs.
+
+### Bounded depth-two primitive completion (#1001)
+
+- [x] I record [my U8/FLOAT/BOOL contract](NANOISA_NESTED_PRIMITIVE_ARRAY_AUTHORITY.md) and ownership before implementation. `workspace_repairs` owns isolated `fix/5.1-nested-primitive-authority` from5bb06c298; no aggregate bootstrap changes are included.
+- [ ] I preserve Analysis size and exact old flat/INT/STRING budgets while qualifying distinct primitive obligations, proof, copied/public transport and runtime/native execution. U8 record fields and FLOAT bit observations precede publisher admission.
+- [ ] I qualify paired source publication and failure preservation, then require fresh aggregate/platform gates without closing broader #1001 obligations.
