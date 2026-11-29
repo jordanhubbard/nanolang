@@ -1,0 +1,11 @@
+{
+  "command": [
+    "bin/nano_virt",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/readline-aot-1282-20261129/pair.nano",
+    "--emit-nvm",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/readline-aot-1282-20261129/pair.nvm"
+  ],
+  "returncode": 0,
+  "seconds": 0.21492457199201453
+}

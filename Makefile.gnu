@@ -555,6 +555,13 @@ test-nvm2c-sanitizers:
 AOT_RUNTIME_OBJECTS = $(OBJ_DIR)/runtime/dyn_array.o $(OBJ_DIR)/runtime/gc.o $(OBJ_DIR)/runtime/gc_struct.o $(OBJ_DIR)/runtime/regex.o $(OBJ_DIR)/utf8.o
 .PHONY: nvm2c-runtime
 nvm2c-runtime: $(BIN_DIR)/nano_aot_runtime.o
+
+.PHONY: check-process-capture-source
+check-process-capture-source:
+	@python3 scripts/embed_process_capture.py --check
+
+nvm2c: check-process-capture-source
+check-fast: check-process-capture-source
 $(BIN_DIR)/nano_aot_runtime.o: $(AOT_RUNTIME_OBJECTS) Makefile.gnu | $(BIN_DIR)
 	$(CC) -r -nostdlib -o $@ $(AOT_RUNTIME_OBJECTS)
 
@@ -617,9 +624,63 @@ test-native-functional-callbacks: nano_virt nvm2c nanoisa_dump nano_vm
 test-native-product-pipeline: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_native_product_pipeline
 
+.PHONY: test-native-peg
+test-native-peg: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_peg
+
+test-units: test-native-peg
+
+.PHONY: test-native-process-artifacts
+test-native-process-artifacts: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_process_artifacts
+
+test-units: test-native-process-artifacts
+
+.PHONY: test-native-timing
+test-native-timing: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_timing
+
+test-units: test-native-timing
+
+.PHONY: test-native-readline
+test-native-readline: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime $(BIN_DIR)/nanoc_c
+	@python3 -m unittest -v tests.test_native_readline
+
+test-units: test-native-readline
+
+.PHONY: test-native-stringbuilder
+test-native-stringbuilder: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_stringbuilder
+
+test-units: test-native-stringbuilder
+
+.PHONY: test-native-process-capture
+test-native-process-capture: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_process_capture
+
+test-units: test-native-process-capture
+
+.PHONY: test-native-unused-imports
+test-native-unused-imports: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_unused_imports
+
+test-units: test-native-unused-imports
+
+.PHONY: test-native-record-variant
+test-native-record-variant: nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_record_variant
+
+test-units: test-native-record-variant
+
+.PHONY: test-native-projection-width
+test-native-projection-width: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_projection_width
+
+test-units: test-native-projection-width
+
 .PHONY: test-junit-seed-aot-controls test-junit-seed-aot
 test-junit-seed-aot-controls: nano_virt nano_vm nvm2c nvm2c-runtime
-	@python3 -m unittest -v tests.test_junit_seed_aot
+	@python3 -m unittest -v tests.test_junit_seed_aot tests.test_junit_seed_aot_prerequisites
 
 test-units: test-junit-seed-aot-controls
 
@@ -8136,7 +8197,7 @@ $(NANOISA_DIR)/host_artifact_source.h: scripts/embed_host_artifact_loader.py $(N
 $(OBJ_DIR)/nanoisa/nvm2c.o: $(NANOISA_DIR)/host_artifact_source.h $(NANOISA_DIR)/host_artifact_digest.h
 
 .PHONY: test-host-artifact-deployment
-test-host-artifact-deployment: nanoisa_dump nano_vm nvm2c
+test-host-artifact-deployment: nanoisa_dump nano_vm nano_virt nvm2c nvm2c-runtime
 	python3 scripts/embed_host_artifact_loader.py --check
 	python3 -m unittest -v tests.test_host_artifact_deployment
 
@@ -8643,3 +8704,9 @@ test-units: test-eval-caller-root-handoff
 
 $(OBJ_DIR)/eval_carrier_runtime_allocations.o: src/eval/carrier_runtime.c src/eval/carrier_runtime.h tests/support/carrier_value_allocations.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -include tests/support/carrier_value_allocations.h -c $< -o $@
+
+.PHONY: test-native-pybridge
+test-native-pybridge: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_native_pybridge
+
+test-units: test-native-pybridge

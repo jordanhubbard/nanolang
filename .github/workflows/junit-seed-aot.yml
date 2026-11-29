@@ -2,25 +2,51 @@ name: Original237 C-seed native AOT corpus
 
 on:
   push:
-    branches: [feat/5.1-service-module-integration]
+    branches: [feat/5.1-service-module-integration, fix/5.1-native-corpus-1282]
     paths:
       - '.github/workflows/junit-seed-aot.yml'
       - 'scripts/junit_seed_aot_*.py'
       - 'tests/test_junit_seed_aot.py'
+      - 'tests/test_junit_seed_aot_prerequisites.py'
       - 'tests/junit_seed_aot_driver.nano'
   workflow_dispatch:
+    inputs:
+      product_sha:
+        description: Exact immutable compiler/runtime source to qualify
+        required: true
+        type: string
+        default: 4e0d06879c4d22534fbc672868a42b3fca9b266e
 
 permissions:
   contents: read
 
 jobs:
   original237:
-    runs-on: ubuntu-latest
+    name: Original237 native corpus (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, xcode-27]
+    env:
+      NANOLANG_AOT_PRODUCT_SHA: ${{ inputs.product_sha || '4e0d06879c4d22534fbc672868a42b3fca9b266e' }}
+      NANOLANG_PYBRIDGE_HELPER: ${{ github.workspace }}/tools/nanolang_pybridge.py
     timeout-minutes: 600
     defaults:
       run:
         shell: bash
     steps:
+      - name: Require the established hosted worker profiles
+        run: |
+          test '${{ runner.environment }}' = github-hosted
+          if [ '${{ matrix.os }}' = xcode-27 ]; then
+            test '${{ runner.os }}' = macOS
+            test '${{ runner.arch }}' = ARM64
+          else
+            test '${{ runner.os }}' = Linux
+            test '${{ runner.arch }}' = X64
+          fi
+          uname -a
       - uses: actions/checkout@v4
         with:
           filter: blob:none
@@ -33,8 +59,15 @@ jobs:
           mkdir -p .test_output/junit-seed-aot-provision
           git rev-parse HEAD > .test_output/junit-seed-aot-provision/revision.txt
           uname -a > .test_output/junit-seed-aot-provision/host.txt
-          git fetch --filter=blob:none --depth=1 origin 099e8db9af1cd5baddecf3b0e531c4a5c837830f
-          git diff --exit-code 099e8db9af1cd5baddecf3b0e531c4a5c837830f -- src src_nano modules std stdlib
+          [[ "$NANOLANG_AOT_PRODUCT_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --filter=blob:none --depth=1 origin "$NANOLANG_AOT_PRODUCT_SHA"
+          git diff --exit-code "$NANOLANG_AOT_PRODUCT_SHA" -- src src_nano modules std stdlib Makefile.gnu scripts/install_host_artifacts.py
+          git fetch --filter=blob:none --depth=1 origin d93d02ca8de8d6df847732fa506e1a7ffd00c55e
+          git diff --exit-code d93d02ca8de8d6df847732fa506e1a7ffd00c55e -- \
+            tests/run_all_tests.sh scripts/test_run_contract.py tests/junit_seed_aot_driver.nano \
+            scripts/junit_seed_aot_compiler.py tests/test_junit_seed_aot.py
+          printf '%s\n' "$NANOLANG_AOT_PRODUCT_SHA" > .test_output/junit-seed-aot-provision/product-source.txt
+          git ls-tree -r HEAD > .test_output/junit-seed-aot-provision/source-tree.txt
           python3 - <<'PYHEADROOM'
           import os, shutil, tempfile
           for path in ['.', tempfile.gettempdir(), os.environ['RUNNER_TEMP']]:
@@ -42,12 +75,23 @@ jobs:
               assert disk.free >= 20*1024**3 and disk.free/disk.total >= .10
           PYHEADROOM
       - name: Install my original Linux prerequisites
+        if: runner.os == 'Linux'
         timeout-minutes: 25
         run: |
           ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
-            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
-            libsdl2-ttf-dev libutf8proc-dev
+            libreadline-dev libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libsdl2-ttf-dev libutf8proc-dev python3-venv
+      - name: Install the established Darwin prerequisites
+        if: runner.os == 'macOS'
+        timeout-minutes: 20
+        run: |
+          ./scripts/ci-brew-install.sh pkg-config openssl sqlite sdl2 \
+            sdl2_image sdl2_mixer sdl2_ttf utf8proc readline
+      - name: Select the qualified Darwin capture compiler and SDK
+        if: runner.os == 'macOS'
+        run: python3 scripts/ci_select_capture_clang.py
       - name: Materialize the pinned assembler profile inputs omitted by sparse checkout
+        if: runner.os == 'Linux'
         run: |
           python3 - <<'PY'
           import gzip, hashlib, json, subprocess
@@ -83,14 +127,38 @@ jobs:
           Path('.test_output/junit-seed-aot-provision/retained-fixtures.json').write_text(json.dumps(records,indent=2)+'\n')
           PY
       - name: Select the original verified capture assembler
+        if: runner.os == 'Linux'
         timeout-minutes: 90
         uses: ./.github/actions/setup-capture-assembler
       - name: Build my current C producer and production publisher tools
         timeout-minutes: 30
-        run: make -j2 nano_virt nano_vm nvm2c nvm2c-runtime
+        run: make -j2 nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
+      - name: Prepare actual Python bridge environments before corpus timers
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          python3 scripts/junit_seed_aot_prerequisites.py \
+            --output .test_output/junit-seed-aot-provision/python \
+            2>&1 | tee .test_output/junit-seed-aot-provision/python.log
       - name: Check my additional audit protocol and real native publisher
         timeout-minutes: 10
-        run: python3 -m unittest -v tests.test_junit_seed_aot
+        run: |
+          python3 - <<'PY'
+          import json, os, shlex, subprocess
+          from pathlib import Path
+          from scripts.junit_seed_aot_compiler import digest, native_format
+          root=Path('.test_output/junit-seed-aot-provision/native-control').resolve()
+          root.mkdir()
+          source=root/'true.c';source.write_text('int main(void) { return 0; }\n')
+          image=root/'true'
+          argv=[*shlex.split(os.environ.get('CC','cc')),'-std=c11','-Wall','-Wextra','-Werror',str(source),'-o',str(image)]
+          subprocess.run(argv,check=True)
+          subprocess.run([str(image)],check=True)
+          (root/'fixture.json').write_text(json.dumps({'argv':argv,'source_sha256':digest(source),
+              'image_sha256':digest(image),'native':native_format(image)},indent=2)+'\n')
+          PY
+          PATH="$PWD/.test_output/junit-seed-aot-provision/native-control:$PATH" \
+            python3 -m unittest -v tests.test_junit_seed_aot tests.test_junit_seed_aot_prerequisites tests.test_host_artifact_deployment
       - name: Execute all237 original sources with original per-case deadlines
         run: python3 scripts/junit_seed_aot_audit.py
       - name: Preserve my complete observations after success or refusal

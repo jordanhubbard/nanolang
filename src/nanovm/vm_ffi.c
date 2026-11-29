@@ -533,9 +533,16 @@ static const NvmCallDescriptor *vm_ffi_resolve_descriptor(
             supported = supported || (desc->param_count == 3 && desc->param_types &&
                 desc->param_types[0] == TAG_OPAQUE && desc->param_types[1] == TAG_INT &&
                 desc->param_types[2] == TAG_INT);
+            /* I retain only these reviewed mixed scalar/string result ABIs. */
+            supported = supported || (desc->param_types && desc->param_count == 2 &&
+                ((desc->param_types[0] == TAG_INT && desc->param_types[1] == TAG_STRING) ||
+                 (desc->param_types[0] == TAG_STRING && desc->param_types[1] == TAG_INT)));
+            supported = supported || (desc->param_types && desc->param_count == 4 &&
+                desc->param_types[0] == TAG_INT && desc->param_types[1] == TAG_STRING &&
+                desc->param_types[2] == TAG_STRING && desc->param_types[3] == TAG_STRING);
             if (!supported) {
                 desc->state = NVM_CALL_FAILED;
-                snprintf(error_msg, error_msg_size, "I require strings or an opaque context with zero or two integer indices for provider string cleanup");
+                snprintf(error_msg, error_msg_size, "I require a reviewed string-result parameter signature for provider cleanup");
                 return NULL;
             }
         }
@@ -932,7 +939,28 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
     if (desc->string_release) {
         const char *text = NULL;
         bool opaque_input = (arg_count == 1 || arg_count == 3) && param_types && param_types[0] == TAG_OPAQUE;
-        if (opaque_input) {
+        bool mixed_input = param_types &&
+            ((arg_count == 2 && ((param_types[0] == TAG_INT && param_types[1] == TAG_STRING) ||
+                                (param_types[0] == TAG_STRING && param_types[1] == TAG_INT))) ||
+             (arg_count == 4 && param_types[0] == TAG_INT && param_types[1] == TAG_STRING &&
+                               param_types[2] == TAG_STRING && param_types[3] == TAG_STRING));
+        if (mixed_input) {
+            const char *strings[4] = {NULL, NULL, NULL, NULL};
+            for (int i = 0; i < arg_count; ++i) {
+                if (args[i].tag != param_types[i] ||
+                    (param_types[i] == TAG_STRING && !args[i].as.string)) {
+                    snprintf(error_msg, error_msg_size, "I require the declared scalar/string values for provider cleanup");
+                    return false;
+                }
+                if (param_types[i] == TAG_STRING) strings[i] = vmstring_cstr(args[i].as.string);
+            }
+            if (arg_count == 4)
+                text = ((const char *(*)(int64_t, const char *, const char *, const char *))func_ptr)(
+                    args[0].as.i64, strings[1], strings[2], strings[3]);
+            else if (param_types[0] == TAG_INT)
+                text = ((const char *(*)(int64_t, const char *))func_ptr)(args[0].as.i64, strings[1]);
+            else text = ((const char *(*)(const char *, int64_t))func_ptr)(strings[0], args[1].as.i64);
+        } else if (opaque_input) {
             bool null = args[0].tag == TAG_INT && args[0].as.i64 == 0;
             if (args[0].tag != TAG_OPAQUE && !null) {
                 snprintf(error_msg, error_msg_size, "I require an opaque value or zero null for provider string cleanup");

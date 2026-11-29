@@ -43,6 +43,16 @@ extern fn rl_write_history_wrapper(_filename: string) -> int
 extern fn rl_stifle_history_wrapper(_max_entries: int) -> void
 extern fn rl_append_history_wrapper(_nelements: int, _filename: string) -> int
 
+# I copy borrowed provider text before later reads or history mutation.
+fn snapshot_readline_text(value: string) -> string {
+    return (str_concat "" value)
+}
+
+shadow snapshot_readline_text {
+    assert (== (snapshot_readline_text "kept") "kept")
+    assert (== (snapshot_readline_text "") "")
+}
+
 # === PUBLIC API ===
 
 # Read a line with the given prompt
@@ -50,13 +60,14 @@ extern fn rl_append_history_wrapper(_nelements: int, _filename: string) -> int
 # Returns empty string on EOF (user pressed Ctrl-D) or on a blank line.
 pub fn rl_readline(prompt: string) -> string {
     unsafe {
-        return (rl_readline_wrapper prompt)
+        return (snapshot_readline_text (rl_readline_wrapper prompt))
     }
 }
 
 shadow rl_readline {
     # Can't test interactive input in shadow test
     assert true
+    assert (== (snapshot_readline_text "retained") "retained")
 }
 
 # 1 when the last rl_readline / rl_raw_getline hit end-of-file.
@@ -73,12 +84,13 @@ shadow rl_hit_eof {
 # Line reader that does not take over the tty. Use this from a PTY client.
 pub fn rl_raw_getline(prompt: string) -> string {
     unsafe {
-        return (rl_raw_getline_wrapper prompt)
+        return (snapshot_readline_text (rl_raw_getline_wrapper prompt))
     }
 }
 
 shadow rl_raw_getline {
     assert true
+    assert (== (snapshot_readline_text "retained") "retained")
 }
 
 # Add a line to the history
@@ -121,13 +133,19 @@ shadow rl_history_length {
 # Get a history entry by index (0 = oldest)
 pub fn rl_history_get(index: int) -> string {
     unsafe {
-        return (rl_history_get_wrapper index)
+        return (snapshot_readline_text (rl_history_get_wrapper index))
     }
 }
 
 shadow rl_history_get {
     # Can't reliably test without adding history first
     assert true
+    (rl_clear_history)
+    (rl_add_history "snapshot")
+    let kept: string = (rl_history_get 0)
+    (rl_clear_history)
+    assert (== kept "snapshot")
+    assert (== (rl_history_get 0) "")
 }
 
 # Initialize readline (called automatically, but can be explicit)
