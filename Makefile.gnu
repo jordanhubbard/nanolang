@@ -555,6 +555,13 @@ test-nvm2c-sanitizers:
 AOT_RUNTIME_OBJECTS = $(OBJ_DIR)/runtime/dyn_array.o $(OBJ_DIR)/runtime/gc.o $(OBJ_DIR)/runtime/gc_struct.o $(OBJ_DIR)/runtime/regex.o $(OBJ_DIR)/utf8.o
 .PHONY: nvm2c-runtime
 nvm2c-runtime: $(BIN_DIR)/nano_aot_runtime.o
+
+.PHONY: check-process-capture-source
+check-process-capture-source:
+	@python3 scripts/embed_process_capture.py --check
+
+nvm2c: check-process-capture-source
+check-fast: check-process-capture-source
 $(BIN_DIR)/nano_aot_runtime.o: $(AOT_RUNTIME_OBJECTS) Makefile.gnu | $(BIN_DIR)
 	$(CC) -r -nostdlib -o $@ $(AOT_RUNTIME_OBJECTS)
 
@@ -616,6 +623,12 @@ test-native-functional-callbacks: nano_virt nvm2c nanoisa_dump nano_vm
 .PHONY: test-native-product-pipeline
 test-native-product-pipeline: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_native_product_pipeline
+
+.PHONY: test-native-process-capture
+test-native-process-capture: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_process_capture
+
+test-units: test-native-process-capture
 
 .PHONY: test-native-unused-imports
 test-native-unused-imports: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime

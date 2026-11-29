@@ -45,7 +45,7 @@ jobs:
         timeout-minutes: 25
         run: |
           ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
-            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libreadline-dev libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
             libsdl2-ttf-dev libutf8proc-dev
       - name: Materialize the pinned assembler profile inputs omitted by sparse checkout
         run: |

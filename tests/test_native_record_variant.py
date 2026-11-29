@@ -41,7 +41,7 @@ class NativeRecordVariant(unittest.TestCase):
             instrumented = work/'collections.c'
             instrumented.write_text('#define main fixture_main\n'+body.replace(marker,
                 'static size_t collections;\n'+marker+'    ++collections;\n')+
-                '\n#undef main\nint main(void) { int status = fixture_main();\n'
+                '\n#undef main\nint main(void) { int status = fixture_main('+getattr(self, 'collection_main_arguments', '')+');\n'
                 '    if (collections < 2) { abort(); }\n    return status;\n}\n')
             self.compile(instrumented,native)
         else:
