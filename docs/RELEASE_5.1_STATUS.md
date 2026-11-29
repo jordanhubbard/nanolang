@@ -1,5 +1,13 @@
 # My 5.1 requirement inventory — 2026-10-11
 
+## My current item-by-item audit — 2026-11-28
+
+My [current 55-required-item reconciliation](RELEASE_5.1_RECONCILIATION.md) and [checked69-entry inventory](evidence/release-reconciliation-20261128/README.md) supersede the older counts below for present planning. I retain 16 recorded bounded completions, six implemented entries awaiting broader qualification, two mapped/local-qualified metadata/reconstruction entries,20 partial implementations, one unresolved historical evaluator gate and ten final integration/release obligations. These evidence classes are not a percentage of remaining engineering time or exact-candidate acceptance.
+
+I account for 55 required, eight optional (including completed LLVM/Wasm translator rows), five deferred and one obsolete entry. I preserve all original scope decisions. My seven proposed execution milestones map every required item, retain downstream acceptance dependencies and split the pure translator and Literate AI epics into smaller exits. They do not change GitHub milestone assignments, versions or approved release criteria. I recommend a smaller existing-One-IR product release before those two architecture/lifecycle projects, subject to explicit per-entry scope approval.
+
+At inspected integration 60def698d7, original CI run 46156089538 passes three platform jobs but fails Linux Stage2 emitter setup at its original 300-second limit; no emitter methods run. Earlier sourceDDD and paired source 8e component receipts retain their actual boundaries. PR 1168 remains draft and full release acceptance remains false. Audit #1276 records source/issue/PR/CI snapshots, row evidence, proposed milestones and restart instructions; the dated records below remain historical.
+
 ## Current execution and readiness — 2026-11-26
 
 I retain all69 headline entries in [my scope contract](RELEASE_5.1_SCOPE.md).
