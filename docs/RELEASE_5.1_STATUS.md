@@ -8,6 +8,10 @@ Within the 33 primary5.1 entries the audit records16 bounded historical completi
 
 The current Linux Stage2 emitter setup failure #1253/#1265, Puck-owned loader sanitizer #1252, required sanitizer restoration #1053 and exact candidate/core corpus/source retirement/canonical landing remain open. Future full pure-translator and Literate AI adoption no longer gate5.1. My earlier audit and dated inventories below are immutable historical assessments; the approved per-entry plan and corresponding current GitHub milestones now define delivery.
 
+## My immediate recovery checkpoint — 2026-11-29 UTC
+
+I publish [the complete60def failure, calibrated exact-image observation and recovered root optimization](evidence/emitter-timeout-60def-20261129/README.md). All1385 source/six-host guards and four current ARM64 focused tests pass; the old original300-second failure remains open. Commita0679e6450 restores the isolated measured f8 root change omitted from integration. Original Linux/Darwin qualification46234343131 is active; I inspect its existing terminals across restarts. My different-host166.560-second factory diagnostic is not twelve-method emitter acceptance. Puck retains #1252 and complete release acceptance remains false.
+
 ## My current item-by-item audit — 2026-11-28
 
 My [current 55-required-item reconciliation](RELEASE_5.1_RECONCILIATION.md) and [checked69-entry inventory](evidence/release-reconciliation-20261128/README.md) supersede the older counts below for present planning. I retain 16 recorded bounded completions, six implemented entries awaiting broader qualification, two mapped/local-qualified metadata/reconstruction entries,20 partial implementations, one unresolved historical evaluator gate and ten final integration/release obligations. These evidence classes are not a percentage of remaining engineering time or exact-candidate acceptance.

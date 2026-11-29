@@ -1,0 +1,33 @@
+# My retained 60def failure and recovered root insertion change
+
+I retain the complete failed Linux artifact from [run46156089538/job141012945848](https://github.com/jordanhubbard/nanolang/actions/runs/46156089538), source `60def698d74e1538ee8721cda58c1a03e1df0fe4`, under #1253/#1265/#976. Artifact15269218761 has139831720 bytes/4066 members and SHA256 `7308524fd3b8f1ea76deedae8c8a524f7bf69bae880d019c43b7d538b3caf547`. I independently verify the whole ZIP digest/CRC, all17 successful bootstrap phases, raw Stage1/Stage2 equality, all1385 recorded source inputs, original native36 success and original Stage2 factory timeout at300 seconds with zero emitter methods executed.
+
+My actual retained Stage2 is21193272 bytes, SHA256 `a1407c395fbbea80636f591fcec069a687041b04d35442884e2c8c57ba0fa7a9`, ELF64 little-endian/X86-64. All six bootstrap host libraries and recorded product/tool images match their receipt. My source capsule contains1384 exact Git preimages from60def plus the original fixture/test inputs; generated `modules/index.json` comes from the ZIP. My first `git archive` attempt refused that untracked generated input. I partition the inputs and verify every recorded source hash after restoration. I reconstruct source preimages, never a missing executable or command stream. The original separate39.607-second C-seed diagnostic pass remains separate from the failed Stage2 producer.
+
+## My bounded observation
+
+I execute that actual Stage2 once in an admitted diagnostic on x86-64 madmax, inside a private namespace preserving the original root, command arguments and output path. I restore nine uniquely byte-matched cache-current pointers with the existing verifier, retain the journal, restore the actual selected capture assembler at SHA256 `7e9edb4b7fc0c7ce97fbcdd4ecb63e3eb1c1663e2452cd32ce0249110b253bf5`, and pass native compile/run readiness before the target. My original300-second command and default10-second shadow limits remain unchanged. Existing phase markers and49Hz user CPU sampling change timing.
+
+My target exits0 in166.560211757 seconds and retains a16023904-byte ELF64/X86-64 factory executable at SHA256 `92c7141dc68ebf30781cb0634f0339c98c2358e0f96aead2b28416065039f2e8`. Before/after source, tool-product and six host-library identities match. This is the terminal-artifact cache, warmed by readiness and diagnostic setup, on another host/kernel with its recorded tools/libraries. I do not reconstruct the original precommand state, establish a controlled speedup, run the twelve emitter methods or clear the original failed gate.
+
+I preserve every earlier diagnostic admission failure:
+
+- Calibration first writes root-owned `perf.data` that the reader cannot open. I permit read access only to that diagnostic file and retain its original bytes and traceback.
+- My first target refuses the owning `nanoisa` rebuild without the selected capture-assembler environment. The observer also attaches to the namespace supervisor instead of its compiler child, so it yields no accepted product CPU samples. I retain both refusals and its65.271-second/exit1 terminal.
+- The corrected setup refuses to reuse the previous target directory before spawning another factory. I preserve that directory and create the recorded original destination afresh.
+
+The final calibrated sampler attaches only to the Stage2 child in its owned process group. I retain7708 actual software samples, raw `perf.data`, decoded stacks/report/build IDs and all streams. My independent reader recomputes157306120404 units of sampled period:13.8038401661 percent self period belongs to `nroot_slot`. Inclusive `nroot_add` period is30510203685; ancestry overlaps, so these numbers are neither additive wall time nor guaranteed savings. Both observed process groups are terminal, local focused Make is terminal and worker fence46 is released.
+
+## My recovered implementation
+
+I find that measured correction `f8e7b78334281485c3b48765c835b8bda218c975` is absent from integration074b825938. I recover only its root helper, three insertion-control files and Make registration, and add those controls to the current original qualification workflow. I preserve newer projection/representation/release work and every existing workflow regression. I change no test/assertion/deadline and leave Puck's `module_builder.c` untouched.
+
+[Commit a0679e6450](https://github.com/jordanhubbard/nanolang/commit/a0679e64506e2d6cc6f6541383a5439bd8b1cdb3) contains that recovery. All four original scaling/restored insertion methods pass on my freshly built current ARM64 tools in3.886 seconds. At4096 roots the old/new fresh lookup counts are12271/8184 and reused counts8192/4096; duplicate lookups remain4096 and both retain18 alternating allocations. Ordinary and ASan/UBSan probes preserve all256 kinds, null/scalar omissions, ordered membership, reset/destroy and eight allocation-abort boundaries. Both the old-helper excess-work and missing-rehash countercases are detected. I retain the actual focused tools/logs/source identities; standard unittest cleanup removes its transient probe products, which I do not claim to retain.
+
+This recovers a measured missing optimization. Earlier f8 acceptance does not qualify this combined source and did not clear its earlier original timeout. The new original four-job [qualification46234343131](https://github.com/jordanhubbard/nanolang/actions/runs/46234343131) runs at exacta0679e6450. Linux bootstrap/cache jobs141256928523/141256928544 have started; Darwin bootstrap/cache jobs141256928536/141256928345 are queued at this checkpoint. I preserve these handles across a controller restart. I repeat no unchanged factory just because this session stops.
+
+## My reader and next boundary
+
+Run `python3 verify.py --workspace /path/on/large/volume`. I execute no compiler or profiler. My pinned manifest is `bc29e6063a06d5bb9b74d5041ea973f8cd46e71227254ab900e2874877c444e9`; it binds the complete original archive, source preimages, API/log metadata, complete diagnostic bundle and focused recovery receipts. My positive reader passes and a changed qualification manifest refuses.
+
+Next I inspect the existing46234343131 terminals and retain their actual source/images/streams. If a current gate fails, I diagnose that retained failure before another factory. I still require full current product/source/retirement/corpus/sanitizer/platform acceptance, canonical integration, docs/deck and publication. Puck retains #1252; my owner-status request is [comment7251865550](https://github.com/jordanhubbard/nanolang/issues/1252#issuecomment-7251865550). No owner repair is identified in my read-only Puck main/capture worktree survey. This checkpoint closes neither the emitter issue nor release5.1.
