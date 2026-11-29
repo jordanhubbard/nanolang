@@ -8858,6 +8858,12 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             }
             if (ins.opcode == OP_AGG_PACK && ins.operands[3].u16 > b.record_width)
                 b.record_width = ins.operands[3].u16;
+            /* I also reserve projected storage when constructors occur only
+             * in source shadows. Runtime aggregate bounds remain checked. */
+            if (ins.opcode == OP_AGG_GET) {
+                size_t width = (size_t)ins.operands[0].u16 + 1;
+                if (width > b.record_width) b.record_width = width;
+            }
             if (ins.opcode == OP_HM_NEW || ins.opcode == OP_HM_SET || ins.opcode == OP_HM_HAS ||
                 ins.opcode == OP_HM_DELETE || ins.opcode == OP_HM_LEN || ins.opcode == OP_HM_GET ||
                 ins.opcode == OP_HM_KEYS || ins.opcode == OP_HM_VALUES) b.has_maps = 1;
