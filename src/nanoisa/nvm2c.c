@@ -466,6 +466,9 @@ static const Nvm2cHost host_adapters[] = {
     {"vm_tmp_dir", "nhost_tmp_dir", 0, TAG_VOID, TAG_STRING},
     {"get_argc", "nhost_argc", 0, TAG_VOID, TAG_INT},
     {"get_argv", "nhost_argv", 1, TAG_INT, TAG_STRING},
+    {"nl_timing_get_microseconds", "nhost_time_us", 0, TAG_VOID, TAG_INT},
+    {"nl_timing_get_nanoseconds", "nhost_time_ns", 0, TAG_VOID, TAG_INT},
+    {"nl_get_time_ms", "nhost_time_ms", 0, TAG_VOID, TAG_INT},
     {"file_read", "nhost_file_read", 1, TAG_STRING, TAG_STRING},
     {"vm_file_read", "nhost_file_read", 1, TAG_STRING, TAG_STRING},
     {"nl_os_file_read", "nhost_file_read", 1, TAG_STRING, TAG_STRING},
@@ -9426,6 +9429,25 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             nvm2c_puts(&b,
                 "#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n");
             int argv_used = module_uses_host(mod, "nhost_argv");
+            int time_us_used = module_uses_host(mod, "nhost_time_us");
+            int time_ms_used = module_uses_host(mod, "nhost_time_ms");
+            int time_ns_used = module_uses_host(mod, "nhost_time_ns");
+            if (time_us_used || time_ms_used || time_ns_used)
+                nvm2c_puts(&b, "#include <time.h>\n");
+            if (time_us_used || time_ms_used) nvm2c_puts(&b,
+                "static inline int64_t nhost_time_us(void) {\n"
+                "    struct timespec now;\n"
+                "    if (clock_gettime(CLOCK_REALTIME, &now)) return -1;\n"
+                "    return (int64_t)now.tv_sec * 1000000 + now.tv_nsec / 1000;\n}\n");
+            if (time_ms_used) nvm2c_puts(&b,
+                "static inline int64_t nhost_time_ms(void) {\n"
+                "    int64_t us = nhost_time_us();\n"
+                "    return us < 0 ? -1 : us / 1000;\n}\n");
+            if (time_ns_used) nvm2c_puts(&b,
+                "static inline int64_t nhost_time_ns(void) {\n"
+                "    struct timespec now;\n"
+                "    if (clock_gettime(CLOCK_MONOTONIC, &now)) return -1;\n"
+                "    return (int64_t)now.tv_sec * 1000000000 + now.tv_nsec;\n}\n");
             if (argv_used || module_uses_host(mod, "nhost_argc"))
                 nvm2c_puts(&b, "static int nhost_arg_count;\n");
             if (argv_used) nvm2c_puts(&b, "static char **nhost_args;\n");
