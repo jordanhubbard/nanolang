@@ -1,0 +1,50 @@
+# I retain a nested record or scalar payload while other calls collect strings.
+struct Row { value: int, text: string }
+union Answer { Ok { value: Row }, Err { error: string } }
+
+fn make(ok: bool) -> Answer {
+    if ok { return Answer.Ok { value: Row { value: 42, text: (+ "ke" "pt") } } }
+    return Answer.Err { error: (+ "err" "or") }
+}
+shadow make {
+    match (make true) {
+        Ok(row) => { assert (== row.value.value 42) }
+        Err(error) => { assert false }
+    }
+    match (make false) {
+        Ok(row) => { assert false }
+        Err(error) => { assert (== error.error "error") }
+    }
+}
+
+fn consume(result: Answer) -> int {
+    return match result {
+        Ok(row) => (+ row.value.value (str_length row.value.text))
+        Err(error) => (str_length error.error)
+    }
+}
+shadow consume {
+    assert (== (consume (make true)) 46)
+    assert (== (consume (make false)) 5)
+}
+
+fn churn(limit: int) -> int {
+    let mut i: int = 0
+    while (< i limit) {
+        let text: string = (+ "churn" (int_to_string i))
+        assert (> (str_length text) 5)
+        set i (+ i 1)
+    }
+    return i
+}
+shadow churn { assert (== (churn 2) 2) }
+
+fn main() -> int {
+    let success: Answer = (make true)
+    let failure: Answer = (make false)
+    assert (== (churn 8000) 8000)
+    assert (== (consume success) 46)
+    assert (== (consume failure) 5)
+    return 0
+}
+shadow main { assert (== (main) 0) }

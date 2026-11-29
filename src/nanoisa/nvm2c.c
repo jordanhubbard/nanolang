@@ -96,13 +96,15 @@ static bool contains_vm_wrapper_code(const char *source) {
 #define NVM2C_FIELD_VARIANT_BASE 0x40
 #define NVM2C_FIELD_VARIANT_OPTIONAL 0x10
 #define NVM2C_FIELD_VARIANT_INT_ARRAY 0x20
+#define NVM2C_FIELD_VARIANT_RECORD 0x80
 #define NVM2C_SCALAR_VARIANT UINT16_C(0x4000)
 static int variant_field(uint8_t kind) {
-    return kind > NVM2C_FIELD_VARIANT_BASE && kind < NVM2C_FIELD_VARIANT_BASE + 64;
+    return (kind & NVM2C_FIELD_VARIANT_BASE) && (kind & ~NVM2C_FIELD_VARIANT_BASE);
 }
 static uint8_t variant_field_for(uint8_t kind) {
     return NVM2C_FIELD_VARIANT_BASE | (kind == NVM2C_VK_INT ? 1 :
-        kind == NVM2C_VK_BOOL ? 2 : kind == NVM2C_VK_FLOAT ? 4 : kind == NVM2C_VK_ARR ? NVM2C_FIELD_VARIANT_INT_ARRAY : 8);
+        kind == NVM2C_VK_BOOL ? 2 : kind == NVM2C_VK_FLOAT ? 4 : kind == NVM2C_VK_ARR ? NVM2C_FIELD_VARIANT_INT_ARRAY :
+        kind == NVM2C_VK_REC ? NVM2C_FIELD_VARIANT_RECORD : 8);
 }
 static int variant_scalar_tags(uint16_t tags) {
     const unsigned members = (1u << TAG_INT) | (1u << TAG_BOOL) |
@@ -1049,6 +1051,7 @@ static int shape_kind(Nvm2cBuf *b, NvmShapeId id, uint8_t kind) {
     if (variant_field(kind)) {
         return shape_type(b, id, NVM_SHAPE_OPTIONAL) &&
             shape_type(b, nvm_shape_child(&b->shapes, id, 0),
+                kind & NVM2C_FIELD_VARIANT_RECORD ? NVM_SHAPE_VARIANT_RECORD :
                 kind & NVM2C_FIELD_VARIANT_INT_ARRAY ? NVM_SHAPE_VARIANT_INT_ARRAY : NVM_SHAPE_VARIANT_SCALAR);
     }
     if (kind == NVM2C_VK_VALUE) return shape_type(b, id, NVM_SHAPE_OPTIONAL);
@@ -3003,7 +3006,7 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 NvmShapeId field = shape_child(b, packed.shape, count - 1 - ai);
                 if (!private_map_pack_field(b, ins.operands[1].u32,
                         (uint16_t)(count - 1 - ai), field, map_value_tag)) return 0;
-                if (aggregate_kind == AGG_VARIANT && (variant_scalar_kind(v.kind) || v.kind == NVM2C_VK_ARR)) {
+                if (aggregate_kind == AGG_VARIANT && (variant_scalar_kind(v.kind) || v.kind == NVM2C_VK_ARR || v.kind == NVM2C_VK_REC)) {
                     packed.rec_k[count - 1 - ai] = variant_field_for(v.kind);
                     /* This constructor records an integer-array member. The
                      * legacy empty-array placeholder must agree, not acquire
@@ -3011,8 +3014,8 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                     if (v.kind == NVM2C_VK_ARR &&
                         !shape_type(b, shape_child(b, v.shape, 0), NVM_SHAPE_INT)) return 0;
                     if (!shape_type(b, field, NVM_SHAPE_OPTIONAL) ||
-                        !shape_type(b, shape_child(b, field, 0), v.kind == NVM2C_VK_ARR ?
-                            NVM_SHAPE_VARIANT_INT_ARRAY : NVM_SHAPE_VARIANT_SCALAR)) return 0;
+                        !shape_type(b, shape_child(b, field, 0), v.kind == NVM2C_VK_REC ? NVM_SHAPE_VARIANT_RECORD :
+                            v.kind == NVM2C_VK_ARR ? NVM_SHAPE_VARIANT_INT_ARRAY : NVM_SHAPE_VARIANT_SCALAR)) return 0;
                     if (b->track_shapes && !nvm_shape_convert(&b->shapes, v.shape, field)) return 0;
                 } else {
                     packed.rec_k[count - 1 - ai] = v.kind;
@@ -3072,7 +3075,11 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
             /* A nested projection can have no local origin. I constrain the
              * consumed shape itself, not only the flat local-kind vector. */
             if (rec.kind == NVM2C_VK_VALUE) {
-                rec.shape = shape_child(b, rec.shape, 0);
+                if (b->track_shapes) {
+                    NvmShapeId view = nvm_shape_new(&b->shapes, NVM_SHAPE_RECORD);
+                    if (!view || !nvm_shape_checked_payload(&b->shapes, rec.shape, view) || !shape_ok(b)) return 0;
+                    rec.shape = view;
+                }
                 rec.rec_k = sim_fields(b, NULL, NVM2C_VK_UNK);
                 if (!rec.rec_k) return 0;
             } else mark_origin(local_kind, nloc, rec.origin, NVM2C_VK_REC);
@@ -3082,19 +3089,30 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 return 0;
             }
             fk = rec.rec_k[fi];
-            if (!shape_equal(b, shape_variable(b, b->shape_current),
-                             shape_child(b, rec.shape, fi))) return 0;
+            uint16_t tags = nvm_callable_projection_tags(&b->callables, idx, (uint32_t)start);
+            uint16_t record_tags = (1u << TAG_STRUCT) | (1u << TAG_UNION) | (1u << TAG_TUPLE);
+            int proved_record = tags && !(tags & ~record_tags) &&
+                (variant_field(fk) || fk == NVM2C_VK_UNK || fk == NVM2C_VK_VALUE);
             Nvm2cSimSlot field = {0};
-            field.kind = variant_field(fk) ? NVM2C_VK_VALUE : fk;
+            field.kind = proved_record ? NVM2C_VK_REC : variant_field(fk) ? NVM2C_VK_VALUE : fk;
+            NvmShapeId output = shape_variable(b, b->shape_current);
+            NvmShapeId storage = shape_child(b, rec.shape, fi);
+            if (proved_record) {
+                /* I retain an exact selected-arm record view without merging
+                 * its schema into the shared tagged payload carrier. */
+                if (!shape_type(b, output, NVM_SHAPE_RECORD) ||
+                    (b->track_shapes && (!nvm_shape_checked_payload(&b->shapes, storage, output) ||
+                                         !shape_ok(b)))) return 0;
+                field.shape = output;
+            } else if (!shape_equal(b, output, storage)) return 0;
             if (variant_field(fk)) {
-                uint16_t tags = nvm_callable_projection_tags(&b->callables, idx, (uint32_t)start);
                 /* I keep flat storage layout separate from selected-arm facts.
                  * Missing or unknown producers retain runtime tag checks. */
                 field.scalar_tags = tags && !(tags & NVM_CALLABLE_TAG_UNKNOWN)
                     ? NVM2C_SCALAR_VARIANT | tags : 0;
             }
             field.origin = -1;
-            if (fk == NVM2C_VK_RARR || fk == NVM2C_VK_REC || fk == NVM2C_VK_MAP || fk == NVM2C_VK_UNK) {
+            if (proved_record || fk == NVM2C_VK_RARR || fk == NVM2C_VK_REC || fk == NVM2C_VK_MAP || fk == NVM2C_VK_UNK) {
                 /* A flat parent vector describes this field's representation,
                  * not the representations inside its nested elements. */
                 field.rec_k = sim_fields(b, NULL, NVM2C_VK_UNK);
@@ -6233,14 +6251,14 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 nvm2c_printf(b, "    r[%d].kind = %u; r[%d].tag = %u;\n",
                              r, (unsigned)kind, r, (unsigned)ins.operands[2].u16);
                 for (ei = 0; ei < (int)count; ei++) {
-                    int boxed_scalar = kind == AGG_VARIANT && (variant_scalar_kind(fkind[ei]) || fkind[ei] == NVM2C_VK_ARR);
+                    int boxed_scalar = kind == AGG_VARIANT && (variant_scalar_kind(fkind[ei]) || fkind[ei] == NVM2C_VK_ARR || fkind[ei] == NVM2C_VK_REC);
                     st.rec_k[r][ei] = boxed_scalar ? NVM2C_VK_VALUE : fkind[ei];
                     nvm2c_printf(b, "    r[%d].k[%d] = %u;\n", r, ei, (unsigned)st.rec_k[r][ei]);
                     if (boxed_scalar) {
                         unsigned tag = fkind[ei] == NVM2C_VK_STR ? TAG_STRING :
                                        fkind[ei] == NVM2C_VK_BOOL ? TAG_BOOL :
                                        fkind[ei] == NVM2C_VK_FLOAT ? TAG_FLOAT :
-                                       fkind[ei] == NVM2C_VK_ARR ? TAG_ARRAY : TAG_INT;
+                                       fkind[ei] == NVM2C_VK_ARR ? TAG_ARRAY : fkind[ei] == NVM2C_VK_REC ? TAG_STRUCT : TAG_INT;
                         nvm2c_printf(b, "    r[%d].vk[%d] = %u;\n", r, ei, tag);
                     }
                     if (fkind[ei] == NVM2C_VK_STR) {
@@ -6265,6 +6283,8 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                     } else if (fkind[ei] == NVM2C_VK_RARR) {
                         nvm2c_printf(b, "    r[%d].ra[%d] = ra[%d];\n", r, ei, elems[ei]);
                     } else if (fkind[ei] == NVM2C_VK_REC) {
+                        if (boxed_scalar)
+                            nvm2c_printf(b, "    r[%d].vk[%d] = r[%d].kind == 0 ? 8 : r[%d].kind == 1 ? 10 : 12;\n", r, ei, elems[ei], elems[ei]);
                         nvm2c_printf(b, "    r[%d].rec[%d] = nrec_snapshot(r[%d]);\n", r, ei, elems[ei]);
                     } else if (fkind[ei] == NVM2C_VK_MAP) {
                         nvm2c_printf(b, "    r[%d].m[%d] = m[%d];\n", r, ei, elems[ei]);
@@ -6462,6 +6482,10 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                              rec, (unsigned)fi, NVM2C_VK_VALUE, rec, (unsigned)fi, tag);
                 if (st.rec_k[rec][fi] == NVM2C_VK_STR)
                     nvm2c_printf(b, "    if (!r[%d].s[%u]) NVM2C_ABORT();\n", rec, (unsigned)fi);
+            } else if (st.rec_k[rec][fi] == NVM2C_VK_REC) {
+                nvm2c_printf(b, "    if (r[%d].k[%u] != %u && !(r[%d].k[%u] == %u && (r[%d].vk[%u] == %u || r[%d].vk[%u] == %u || r[%d].vk[%u] == %u))) NVM2C_ABORT();\n",
+                             rec, fi, NVM2C_VK_REC, rec, fi, NVM2C_VK_VALUE,
+                             rec, fi, TAG_STRUCT, rec, fi, TAG_UNION, rec, fi, TAG_TUPLE);
             } else nvm2c_printf(b, "    if (r[%d].k[%u] != %u) NVM2C_ABORT();\n", rec, (unsigned)fi,
                                (unsigned)st.rec_k[rec][fi]);
             {

@@ -18,7 +18,7 @@ struct NvmShapeNode {
 typedef struct { NvmShapeId a, b; } ShapePair;
 
 static const char *kind_name(NvmShapeKind kind) {
-    static const char *names[] = {"unknown", "int", "string", "array", "record", "map", "optional", "bool", "float", "numeric", "variant-scalar", "variant-int-array", "function", "u8", "bstring"};
+    static const char *names[] = {"unknown", "int", "string", "array", "record", "map", "optional", "bool", "float", "numeric", "variant-scalar", "variant-int-array", "function", "u8", "bstring", "reserved", "variant-record", "variant-provenance"};
     return names[kind];
 }
 
@@ -69,7 +69,7 @@ void nvm_shape_destroy(NvmShapeGraph *g) {
 
 NvmShapeId nvm_shape_new(NvmShapeGraph *g, NvmShapeKind kind) {
     if (g->error) return 0;
-    if (kind < NVM_SHAPE_UNKNOWN || kind > NVM_SHAPE_BSTRING)
+    if (kind < NVM_SHAPE_UNKNOWN || (kind > NVM_SHAPE_BSTRING && kind != NVM_SHAPE_VARIANT_RECORD && kind != NVM_SHAPE_VARIANT_PROVENANCE))
         return fail(g, "I cannot create an invalid shape kind");
     if (g->count >= UINT32_MAX)
         return fail(g, "I cannot represent another shape ID");
@@ -129,7 +129,8 @@ int nvm_shape_function_add(NvmShapeGraph *g, NvmShapeId id, uint32_t target) {
 size_t nvm_shape_function_count(NvmShapeGraph *g, NvmShapeId id) {
     NvmShapeId root = nvm_shape_root(g, id);
     if (!root) return 0;
-    if (g->nodes[root - 1].kind != NVM_SHAPE_FUNCTION) {
+    if (g->nodes[root - 1].kind != NVM_SHAPE_FUNCTION &&
+        g->nodes[root - 1].kind != NVM_SHAPE_VARIANT_PROVENANCE) {
         fail(g, "I require a function shape before inspecting callable targets");
         return 0;
     }
@@ -150,7 +151,9 @@ static int allows_edge(NvmShapeKind kind, uint32_t index) {
     return kind == NVM_SHAPE_UNKNOWN || kind == NVM_SHAPE_RECORD ||
            (kind == NVM_SHAPE_MAP && index < 2) ||
            (kind == NVM_SHAPE_OPTIONAL && index == 0) ||
-           (kind == NVM_SHAPE_ARRAY && index == 0);
+           (kind == NVM_SHAPE_ARRAY && index == 0) ||
+           (kind == NVM_SHAPE_VARIANT_RECORD && index == 0) ||
+           (kind == NVM_SHAPE_VARIANT_PROVENANCE && index < 3);
 }
 
 NvmShapeId nvm_shape_lookup(NvmShapeGraph *g, NvmShapeId id, uint32_t index) {
@@ -188,6 +191,11 @@ int nvm_shape_unify(NvmShapeGraph *g, NvmShapeId a, NvmShapeId b) {
         if (!left || !right) break;
         if (left == right) continue;
         NvmShapeNode *x = &g->nodes[left - 1], *y = &g->nodes[right - 1];
+        /* I widen only two explicitly constructed finite payload sets.
+         * Exact scalar and record nodes retain their original constraints. */
+        int record_variant = (x->kind == NVM_SHAPE_VARIANT_RECORD && (y->kind == NVM_SHAPE_VARIANT_SCALAR || y->kind == NVM_SHAPE_VARIANT_INT_ARRAY)) ||
+                             (y->kind == NVM_SHAPE_VARIANT_RECORD && (x->kind == NVM_SHAPE_VARIANT_SCALAR || x->kind == NVM_SHAPE_VARIANT_INT_ARRAY));
+        if (record_variant) x->kind = y->kind = NVM_SHAPE_VARIANT_RECORD;
         if (x->kind != NVM_SHAPE_UNKNOWN && y->kind != NVM_SHAPE_UNKNOWN && x->kind != y->kind) {
             snprintf(g->error_detail, sizeof g->error_detail,
                      "I found conflicting aggregate shape kinds %s/%s at nodes %u/%u",
@@ -484,6 +492,14 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
         NvmShapeKind kind = nvm_shape_kind(g, producer);
         if (kind == NVM_SHAPE_UNKNOWN) { free(queue); return !g->error; }
         if (kind == NVM_SHAPE_OPTIONAL) producer = nvm_shape_child(g, producer, 0);
+        if (nvm_shape_kind(g, producer) == NVM_SHAPE_VARIANT_RECORD &&
+            nvm_shape_kind(g, conversion.target) == NVM_SHAPE_RECORD)
+            producer = nvm_shape_child(g, producer, 0);
+        if (nvm_shape_kind(g, producer) == NVM_SHAPE_VARIANT_PROVENANCE) {
+            NvmShapeKind view = nvm_shape_kind(g, conversion.target);
+            if (view == NVM_SHAPE_RECORD || view == NVM_SHAPE_ARRAY || view == NVM_SHAPE_MAP)
+                producer = nvm_shape_child(g, producer, view == NVM_SHAPE_RECORD ? 0 : view == NVM_SHAPE_ARRAY ? 1 : 2);
+        }
     }
     queue[count++] = (FlowPair){producer, conversion.target,
         conversion.checked_payload, conversion.alias_view, 0};
@@ -510,8 +526,10 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
         }
         NvmShapeKind from = g->nodes[source - 1].kind, to = g->nodes[target - 1].kind;
         if (from == NVM_SHAPE_UNKNOWN) {
-            if (final && (to == NVM_SHAPE_VARIANT_SCALAR || to == NVM_SHAPE_VARIANT_INT_ARRAY)) {
-                fail(g, "I require proved scalar producers for variant scalar storage"); break;
+            if (final && (to == NVM_SHAPE_VARIANT_SCALAR || to == NVM_SHAPE_VARIANT_INT_ARRAY || to == NVM_SHAPE_VARIANT_RECORD)) {
+                fail(g, to == NVM_SHAPE_VARIANT_RECORD ?
+                    "I require proved producers for finite record variant storage" :
+                    "I require proved scalar producers for variant scalar storage"); break;
             }
             continue;
         }
@@ -549,6 +567,17 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             if (!payload || !flow_kind(g, payload, to, changed)) break;
             to = NVM_SHAPE_OPTIONAL;
         }
+        /* A constructor-proved record member uses its existing tagged native
+         * snapshot. I do not box records into other optional destinations. */
+        if (!pair.exact && from == NVM_SHAPE_RECORD && to == NVM_SHAPE_OPTIONAL) {
+            NvmShapeId payload = nvm_shape_lookup(g, target, 0);
+            if (payload && nvm_shape_kind(g, payload) == NVM_SHAPE_VARIANT_RECORD) {
+                FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
+                if (!next) break;
+                queue = next; queue[count++] = (FlowPair){source, payload, 1, pair.alias_view, 0};
+                continue;
+            }
+        }
         /* I retain a present field's payload when a checked shared-record
          * view boxes it, including below an optional ancestor. Exact storage
          * outside that alias view still forbids this injection. */
@@ -571,6 +600,12 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
              to == NVM_SHAPE_STRING || to == NVM_SHAPE_U8)) {
             if (!flow_kind(g, target, from, changed)) break;
             to = from;
+        }
+        /* A finite record/scalar producer can widen finite scalar storage;
+         * neither side is an exact scalar or an unconstrained boxed value. */
+        if (from == NVM_SHAPE_VARIANT_RECORD && (to == NVM_SHAPE_VARIANT_SCALAR || to == NVM_SHAPE_VARIANT_INT_ARRAY)) {
+            if (!flow_kind(g, target, NVM_SHAPE_VARIANT_RECORD, changed)) break;
+            to = NVM_SHAPE_VARIANT_RECORD;
         }
         /* An explicitly declared union destination accepts either exact
          * numeric member without changing the producer or OPTIONAL itself. */
@@ -595,6 +630,45 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
                 fail(g, "I require an exact integer element for variant array storage"); break;
             }
         }
+        /* I keep callable provenance distinct from physical payload layout.
+         * Only copied literal targets populate its callable set. Containers
+         * retain separate record and array graphs; scalar tags were copied
+         * above and do not become executable identities. */
+        if (to == NVM_SHAPE_VARIANT_PROVENANCE && from != NVM_SHAPE_VARIANT_PROVENANCE) {
+            if (from == NVM_SHAPE_FUNCTION) {
+                NvmShapeNode *producer_node = &g->nodes[source - 1];
+                for (size_t i = 0; i < producer_node->function_count && !g->error; ++i)
+                    function_add(g, &g->nodes[target - 1], producer_node->functions[i], changed);
+                continue;
+            }
+            if (from == NVM_SHAPE_RECORD || from == NVM_SHAPE_ARRAY || from == NVM_SHAPE_MAP) {
+                NvmShapeId member = nvm_shape_child(g, target, from == NVM_SHAPE_RECORD ? 0 : from == NVM_SHAPE_ARRAY ? 1 : 2);
+                FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
+                if (!next || !member) break;
+                queue = next; queue[count++] = (FlowPair){source, member, pair.exact, pair.alias_view, 0};
+                continue;
+            }
+            continue;
+        }
+        if (to == NVM_SHAPE_VARIANT_RECORD) {
+            if (from == NVM_SHAPE_ARRAY) {
+                NvmShapeId element = nvm_shape_lookup(g, source, 0);
+                NvmShapeKind member = element ? nvm_shape_kind(g, element) : NVM_SHAPE_UNKNOWN;
+                if (member == NVM_SHAPE_INT) continue;
+                if (member == NVM_SHAPE_UNKNOWN && !final) continue;
+                fail(g, "I require an exact integer element for finite record/array storage"); break;
+            }
+            if (from == NVM_SHAPE_VARIANT_INT_ARRAY || from == NVM_SHAPE_VARIANT_SCALAR || from == NVM_SHAPE_INT ||
+                from == NVM_SHAPE_BOOL || from == NVM_SHAPE_FLOAT ||
+                from == NVM_SHAPE_STRING || from == NVM_SHAPE_U8) continue;
+            if (from == NVM_SHAPE_RECORD) {
+                NvmShapeId member = nvm_shape_child(g, target, 0);
+                FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
+                if (!next || !member) break;
+                queue = next; queue[count++] = (FlowPair){source, member, pair.exact, pair.alias_view, 0};
+                continue;
+            }
+        }
         if (from != to) {
             snprintf(g->error_detail, sizeof g->error_detail,
                      "I cannot convert aggregate storage %s to %s at nodes %u/%u",
@@ -602,7 +676,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             fail(g, g->error_detail); break;
         }
         if (from == NVM_SHAPE_ARRAY && !nvm_shape_array_alias(g, source, target)) break;
-        if (from == NVM_SHAPE_FUNCTION) {
+        if (from == NVM_SHAPE_FUNCTION || from == NVM_SHAPE_VARIANT_PROVENANCE) {
             NvmShapeNode *producer = &g->nodes[source - 1], *storage = &g->nodes[target - 1];
             for (size_t i = 0; i < producer->function_count && !g->error; ++i)
                 function_add(g, storage, producer->functions[i], changed);
@@ -616,9 +690,18 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
                 /* I preserve cycles and sharing when creating missing target
                  * edges, without equating an existing destination view. */
                 NvmShapeKind child_kind = nvm_shape_kind(g, child_source);
-                for (size_t j = 0; j < cursor; ++j)
+                /* A producer may already refer to the receiving storage.
+                 * I preserve that explicit back edge instead of recursively
+                 * cloning the destination as it acquires this very field. */
+                if (child_source == nvm_shape_root(g, conversion.target) &&
+                    (child_kind == NVM_SHAPE_RECORD || child_kind == NVM_SHAPE_ARRAY ||
+                     child_kind == NVM_SHAPE_MAP || child_kind == NVM_SHAPE_OPTIONAL ||
+                     child_kind == NVM_SHAPE_VARIANT_RECORD || child_kind == NVM_SHAPE_VARIANT_PROVENANCE))
+                    child_target = child_source;
+                for (size_t j = 0; !child_target && j < cursor; ++j)
                     if ((child_kind == NVM_SHAPE_RECORD || child_kind == NVM_SHAPE_ARRAY ||
-                         child_kind == NVM_SHAPE_MAP || child_kind == NVM_SHAPE_OPTIONAL) &&
+                         child_kind == NVM_SHAPE_MAP || child_kind == NVM_SHAPE_OPTIONAL ||
+                         child_kind == NVM_SHAPE_VARIANT_RECORD || child_kind == NVM_SHAPE_VARIANT_PROVENANCE) &&
                         nvm_shape_root(g, queue[j].source) == child_source &&
                         nvm_shape_kind(g, queue[j].target) == child_kind) {
                         child_target = nvm_shape_root(g, queue[j].target); break;
