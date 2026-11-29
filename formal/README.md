@@ -298,7 +298,7 @@ requires its report alongside the five original contracts.
 
 Run `make test-formal-bridge` to exercise the actual production parser,
 typechecker,`fold_constants` and NanoCore exporter. I export the same AST before
-and after the pass. The gate independently rebuilds/checks all proofs,discards
+and after the pass. The gate independently rebuilds/checks all NanoCore proof modules,discards
 stale checked-in extraction,extracts this checker and links a fresh OCaml CLI.
 The existing reference mode remains available; `--validate-pair [--fuel N]`
 requires exactly two complete expressions. Acceptance exits0,semantic refusal
@@ -323,3 +323,5 @@ boundary cases must refuse validation,not become silent passes or skipped
 comparisons. I do not change production arithmetic to fit the model here.
 This establishes no general C memory-safety,overflow,FFI,bytecode-decoder,
 lowering or VM-refinement theorem.
+
+I track integer correspondence under[#1286](https://github.com/jordanhubbard/nanolang/issues/1286) and the trusted representation/execution boundary under[#1287](https://github.com/jordanhubbard/nanolang/issues/1287).

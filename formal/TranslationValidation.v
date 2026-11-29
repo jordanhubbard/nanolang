@@ -27,7 +27,7 @@ Qed.
 Definition same_closed_scalar_result
   (before after : option (env * val)) : bool :=
   match before, after with
-  | Some (ENil, left), Some (ENil, right) => scalar_equal left right
+  | Some (ENil, left_value), Some (ENil, right_value) => scalar_equal left_value right_value
   | _, _ => false
   end.
 
