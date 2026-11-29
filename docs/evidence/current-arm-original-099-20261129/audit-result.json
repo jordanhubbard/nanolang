@@ -1,0 +1,26 @@
+{
+  "product": "099e8db9af1cd5baddecf3b0e531c4a5c837830f",
+  "observer": "4bcf79863f592612a1a2a422cddb0863e5b84e4b",
+  "members": 38430,
+  "bytes": 1793480950,
+  "raw_stage_module_bytes": 1064228,
+  "raw_stage_module_sha256": "722246067f29833ccc91cb39bbfce1a583043b688cae8764d393cadc58072235",
+  "hosts": 6,
+  "bootstrap_steps": 17,
+  "native_counts_seconds": [
+    [
+      "36",
+      "33.602"
+    ],
+    [
+      "12",
+      "329.124"
+    ]
+  ],
+  "consumer_methods": 20,
+  "consumer_commands": 11806,
+  "consumer_seconds": 2383.8444604929996,
+  "skips": 0,
+  "whole_release": false,
+  "actual_stage2_command_count": 8
+}
