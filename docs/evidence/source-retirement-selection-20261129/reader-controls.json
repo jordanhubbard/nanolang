@@ -1,0 +1,39 @@
+{
+  "positive": {
+    "unittest_methods": 416,
+    "junit_sources": 237,
+    "original_failures_retained": 64,
+    "qualification": false
+  },
+  "refusals": [
+    {
+      "mutation": "remove original method with matching discovery record",
+      "refused": true
+    },
+    {
+      "mutation": "remove JUnit source",
+      "refused": true
+    },
+    {
+      "mutation": "narrow three native producers to Stage2",
+      "refused": true
+    },
+    {
+      "mutation": "claim qualification from discovery",
+      "refused": true
+    },
+    {
+      "mutation": "extend original compile deadline",
+      "refused": true
+    },
+    {
+      "mutation": "erase known whole237 AOT receipt gap",
+      "refused": true
+    },
+    {
+      "mutation": "lose original failure identity",
+      "refused": true
+    }
+  ],
+  "product_or_test_execution": false
+}
