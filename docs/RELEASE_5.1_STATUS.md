@@ -2,7 +2,7 @@
 
 ## My current native corpus checkpoint, 2026-11-29
 
-I pass the complete added237 native source route on Linux ARM64 at product4e0d06879c, with237 terminal products and complete guarded-input/eight-host retention. My [sort deployment receipt](evidence/native-sort-corpus-1282-20261129/README.md) preserves the newly caught predecessor installation refusal, its repair, real Python preparation and all observations. The earlier2f2a source-execution pass remains historical evidence. Fresh hosted run46262338685 uses corrected observera6af0bcd86; its Linux/Darwin results remain pending here. This does not complete the original four routes, M1.3, current-stage/platform/sanitizer/integration/CI/docs/publication acceptance or Puck-owned1252.
+I pass the complete added237 native source route on Linux ARM64 at product4e0d06879c, with237 terminal products and complete guarded-input/eight-host retention. My [sort deployment receipt](evidence/native-sort-corpus-1282-20261129/README.md) preserves the newly caught predecessor installation refusal, its repair, real Python preparation and all observations. The earlier2f2a source-execution pass remains historical evidence. Fresh hosted run46262338685 uses corrected observera6af0bcd86. Its [Linux X64 receipt](evidence/junit-seed-aot-hosted-4e0d-20261129/README.md) now independently verifies all237 native passes,249 guarded inputs,eight host images and real Python/PNG preparation from the complete144408475-byte artifact; Darwin141344617211 remains queued. This does not complete the original four routes, M1.3, current-stage/platform/sanitizer/integration/CI/docs/publication acceptance or Puck-owned1252.
 
 ## My approved current release boundary — 2026-11-28
 
