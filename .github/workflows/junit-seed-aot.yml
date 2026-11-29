@@ -132,7 +132,7 @@ jobs:
         uses: ./.github/actions/setup-capture-assembler
       - name: Build my current C producer and production publisher tools
         timeout-minutes: 30
-        run: make -j2 nano_virt nano_vm nvm2c nvm2c-runtime
+        run: make -j2 nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
       - name: Prepare actual Python bridge environments before corpus timers
         timeout-minutes: 15
         run: |
@@ -142,7 +142,23 @@ jobs:
             2>&1 | tee .test_output/junit-seed-aot-provision/python.log
       - name: Check my additional audit protocol and real native publisher
         timeout-minutes: 10
-        run: python3 -m unittest -v tests.test_junit_seed_aot tests.test_junit_seed_aot_prerequisites tests.test_host_artifact_deployment
+        run: |
+          python3 - <<'PY'
+          import json, os, shlex, subprocess
+          from pathlib import Path
+          from scripts.junit_seed_aot_compiler import digest, native_format
+          root=Path('.test_output/junit-seed-aot-provision/native-control').resolve()
+          root.mkdir()
+          source=root/'true.c';source.write_text('int main(void) { return 0; }\n')
+          image=root/'true'
+          argv=[*shlex.split(os.environ.get('CC','cc')),'-std=c11','-Wall','-Wextra','-Werror',str(source),'-o',str(image)]
+          subprocess.run(argv,check=True)
+          subprocess.run([str(image)],check=True)
+          (root/'fixture.json').write_text(json.dumps({'argv':argv,'source_sha256':digest(source),
+              'image_sha256':digest(image),'native':native_format(image)},indent=2)+'\n')
+          PY
+          PATH="$PWD/.test_output/junit-seed-aot-provision/native-control:$PATH" \
+            python3 -m unittest -v tests.test_junit_seed_aot tests.test_junit_seed_aot_prerequisites tests.test_host_artifact_deployment
       - name: Execute all237 original sources with original per-case deadlines
         run: python3 scripts/junit_seed_aot_audit.py
       - name: Preserve my complete observations after success or refusal
