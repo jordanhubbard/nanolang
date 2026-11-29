@@ -1,0 +1,46 @@
+# I retain ordered capture snapshots after other matches, parser release and collection.
+module "modules/std/peg/peg.nano" as p
+
+fn churn(limit: int) -> int {
+    let mut i: int = 0
+    while (< i limit) {
+        let text: string = (+ "peg-churn" (int_to_string i))
+        assert (> (str_length text) 9)
+        set i (+ i 1)
+    }
+    return i
+}
+shadow churn { assert (== (churn 3) 3) }
+
+fn main() -> int {
+    let peg: p.NlPeg = (p.compile "([a-z]+) \":\" ([0-9]+)")
+    assert (p.matches peg "word:42")
+    assert (not (p.matches peg "word"))
+    let first: array<string> = (p.captures peg "word:42")
+    let second: array<string> = (p.captures peg "other:7")
+    assert (== (array_length (p.captures peg "miss")) 0)
+    (p.free peg)
+    let other: p.NlPeg = (p.compile "((\"a\") (\"b\"))")
+    let nested: array<string> = (p.captures other "ab")
+    (p.free other)
+    assert (== (array_length nested) 3)
+    assert (== (at nested 0) "a")
+    assert (== (at nested 1) "b")
+    assert (== (at nested 2) "ab")
+    let bad: p.NlPeg = (p.compile "[")
+    assert (not (p.matches bad "x"))
+    assert (== (array_length (p.captures bad "x")) 0)
+    (p.free bad)
+    assert (not (p.quick_match "[" "x"))
+    assert (== (array_length (p.quick_captures "[" "x")) 0)
+    assert (p.quick_match "\"a\" / \"b\"" "b")
+    assert (== (churn 8000) 8000)
+    assert (== (array_length first) 2)
+    assert (== (at first 0) "word")
+    assert (== (at first 1) "42")
+    assert (== (at second 0) "other")
+    assert (== (at second 1) "7")
+    assert (== (at nested 2) "ab")
+    return 0
+}
+shadow main { assert (== (main) 0) }

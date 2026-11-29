@@ -598,6 +598,10 @@ static const Nvm2cHost artifact_adapters[] = {
 /* I keep exact heterogeneous artifact signatures separate from string-only hosts. */
 typedef struct { Nvm2cHost host; uint8_t parameters[6]; } Nvm2cTypedHost;
 static const Nvm2cTypedHost typed_artifact_adapters[] = {
+    {{"nl_peg_compile", "nhost_peg", 1, TAG_VOID, TAG_OPAQUE}, {TAG_STRING}},
+    {{"nl_peg_match", "nhost_peg", 2, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_peg_captures", "nhost_peg", 2, TAG_VOID, TAG_ARRAY}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_peg_free", "nhost_peg", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
     {{"nl_os_process_run", "nhost_process", 1, TAG_VOID, TAG_ARRAY}, {TAG_STRING}},
     {{"nl_os_process_spawn", "nhost_process", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
     {{"nl_os_process_is_running", "nhost_process", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
@@ -737,16 +741,19 @@ static bool collection_artifact_adapter(const Nvm2cHost *host) {
 static bool process_artifact_adapter(const Nvm2cHost *host) {
     return host && !strcmp(host->c_name, "nhost_process");
 }
+static bool peg_artifact_adapter(const Nvm2cHost *host) {
+    return host && !strcmp(host->c_name, "nhost_peg");
+}
 static bool owned_array_artifact_adapter(const Nvm2cHost *host) {
     return host && host->result == TAG_ARRAY &&
-        (collection_artifact_adapter(host) || process_artifact_adapter(host));
+        (collection_artifact_adapter(host) || process_artifact_adapter(host) || peg_artifact_adapter(host));
 }
 static bool context_artifact_adapter(const Nvm2cHost *host) {
     return json_artifact_adapter(host) || (host && (!strcmp(host->c_name, "nhost_source_inputs") ||
         !strcmp(host->c_name, "nhost_file_product") || !strcmp(host->c_name, "nhost_stringbuilder")));
 }
 static bool typed_artifact_adapter(const Nvm2cHost *host) {
-    return json_artifact_adapter(host) || collection_artifact_adapter(host) || process_artifact_adapter(host) || (host &&
+    return json_artifact_adapter(host) || collection_artifact_adapter(host) || process_artifact_adapter(host) || peg_artifact_adapter(host) || (host &&
         (!strcmp(host->c_name, "nhost_readline") || !strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product") || !strcmp(host->c_name, "nhost_stringbuilder")));
 }
@@ -3269,7 +3276,7 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 nvm2c_fail(b, "function %u: CALL_EXTERN has no exact builtin host ABI", idx);
                 return 0;
             }
-            if (context_artifact_adapter(host) || collection_artifact_adapter(host) || owned_array_artifact_adapter(host)) b->has_maps = 1;
+            if (context_artifact_adapter(host) || collection_artifact_adapter(host) || owned_array_artifact_adapter(host) || peg_artifact_adapter(host)) b->has_maps = 1;
             if (!strcmp(host->c_name, "nhost_array_sort")) {
                 Nvm2cSimSlot array;
                 if (!sim_pop(b, idx, stk, &sp, &array)) return 0;
@@ -8490,6 +8497,24 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod, bool snapshot_
         if (owned_snapshot && !collection_emitted++) emit_collection_snapshot_copy(b);
         const char *parameters = opaque ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
         const char *types = opaque ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
+        char typed_parameters[192] = "", typed_types[128] = "", typed_arguments[192] = "";
+        if (owned_snapshot) {
+            /* I preserve every reviewed argument, independently of ownership. */
+            for (uint8_t p = 0; p < host->argc; ++p) {
+                uint8_t tag = host_parameter(host, p);
+                size_t used = strlen(typed_parameters);
+                snprintf(typed_parameters + used, sizeof typed_parameters - used, "%s%s a%u",
+                    p ? ", " : "", artifact_native_type(tag, 1), p);
+                used = strlen(typed_types);
+                snprintf(typed_types + used, sizeof typed_types - used, "%s%s",
+                    p ? ", " : "", artifact_native_type(tag, 0));
+                used = strlen(typed_arguments);
+                snprintf(typed_arguments + used, sizeof typed_arguments - used,
+                    tag == TAG_OPAQUE ? "%snvalue_require_opaque(a%u)" : "%sa%u", p ? ", " : "", p);
+            }
+            parameters = host->argc ? typed_parameters : "void";
+            types = host->argc ? typed_types : "void";
+        }
         char collection_release[96];
         snprintf(collection_release, sizeof collection_release, "%s__nano_array_release_v1", host->name);
         const char *release_name = owned_snapshot ? collection_release : json_artifact_adapter(host) ? "nl_json_object_keys_release" : !strcmp(host->name, "fs_walkdir") ? "fs_walkdir_release" : "nl_fs_list_release";
@@ -8518,7 +8543,7 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod, bool snapshot_
             "    }\n");
         if (owned_snapshot) {
             nvm2c_printf(b, "    return nhost_collection_snapshot(walk(%s), release);\n}\n",
-                opaque ? "nvalue_require_opaque(root)" : "root");
+                typed_arguments);
             continue;
         }
         nvm2c_printf(b, "    DynArray *foreign = walk(%s);\n", opaque ? "nvalue_require_opaque(root)" : host->argc == 2 ? "root, extension" : "root");
@@ -8923,7 +8948,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         const Nvm2cHost *host = import_host(mod, i);
         if (host && host->result == TAG_STRING)
             b.has_owned_strings = 1;
-        if (context_artifact_adapter(host) || collection_artifact_adapter(host) || owned_array_artifact_adapter(host)) b.has_maps = 1;
+        if (context_artifact_adapter(host) || collection_artifact_adapter(host) || owned_array_artifact_adapter(host) || peg_artifact_adapter(host)) b.has_maps = 1;
         if (bstring_adapter_contract(host)) {
             b.has_bstrings = 1; b.has_maps = 1; b.has_owned_strings = 1;
         }
