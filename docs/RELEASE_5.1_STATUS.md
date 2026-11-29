@@ -10,6 +10,8 @@ The current Linux Stage2 emitter setup failure #1253/#1265, Puck-owned loader sa
 
 ## My immediate recovery checkpoint — 2026-11-29 UTC
 
+My current product is099e8db9: [all remaining measured C corrections are recovered](evidence/current-product-recovery-20261129/README.md), while the newer projection and representation work remain. All14 ordinary/11 focused leak-enabled sanitizer targets and three projection methods pass. Current original Linux/Darwin run46235499184 replaces deliberately cancelled/incomplete a067 run46234343131. I separately pin the existing hosted ARM17/36/12/final/20 observer to099e8db9 and retain its unchanged execution functions and five passing preflight controls. Puck #1252 and full release acceptance remain open.
+
 I publish [the complete60def failure, calibrated exact-image observation and recovered root optimization](evidence/emitter-timeout-60def-20261129/README.md). All1385 source/six-host guards and four current ARM64 focused tests pass; the old original300-second failure remains open. Commita0679e6450 restores the isolated measured f8 root change omitted from integration. Original Linux/Darwin qualification46234343131 is active; I inspect its existing terminals across restarts. My different-host166.560-second factory diagnostic is not twelve-method emitter acceptance. Puck retains #1252 and complete release acceptance remains false.
 
 ## My current item-by-item audit — 2026-11-28

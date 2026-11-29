@@ -1,0 +1,41 @@
+{
+  "observer_source_revision": "2770a63b377d4505cc195cbb2130a90780a37f4c",
+  "product_revision": "099e8db9af1cd5baddecf3b0e531c4a5c837830f",
+  "files": [
+    {
+      "path": "scripts/ci_original_native_qualification.py",
+      "original_sha256": "8b3e8230ff626d64ed4bfe9285fd705206ac44cd8624fe675fab0ed368dd78fe",
+      "current_sha256": "187c27aa880b8f7533ef0fa5a27c159bd7efe7b3556e850654ad0df1d195b9e3",
+      "changes": "product pin/history attribution; workflow branch/name only",
+      "all_execution_functions_ast_preserved": true
+    },
+    {
+      "path": "scripts/ci_original_consumer20.py",
+      "original_sha256": "ce4f19dbca069e8a4576300e35e97e1c697e2f7c1b79178ac511cf77d4e8c28c",
+      "current_sha256": "2c4f63271a6a6c9715b89553bc0a0e46a99c80c01c72e9c8f7c6e0578cfcbb5b",
+      "changes": "product pin/history attribution; workflow branch/name only",
+      "all_execution_functions_ast_preserved": true
+    },
+    {
+      "path": "scripts/ci_original_qualification_policy.py",
+      "original_sha256": "a6ab7e3b32c900a5145086d0faa93600c69e8efcb99e893142e377d87c367ae1",
+      "current_sha256": "a6ab7e3b32c900a5145086d0faa93600c69e8efcb99e893142e377d87c367ae1",
+      "changes": "product pin/history attribution; workflow branch/name only",
+      "all_execution_functions_ast_preserved": true
+    },
+    {
+      "path": "tests/test_ci_original_qualification_policy.py",
+      "original_sha256": "120a7d1294c1e53c90ea85b20127d026c72f01b6b501b61f347f851043325771",
+      "current_sha256": "120a7d1294c1e53c90ea85b20127d026c72f01b6b501b61f347f851043325771",
+      "changes": "product pin/history attribution; workflow branch/name only",
+      "all_execution_functions_ast_preserved": true
+    },
+    {
+      "path": ".github/workflows/shape-flow-hosted-arm.yml",
+      "original_sha256": "9c7de011f12e9c7b34da045a2e67b9df0162045ebe4d619ffa654c8fd98ccdee",
+      "current_sha256": "985ae3ad44e2491b5e52bc3af94d4b471b616875e26caa2469c8b5e6cf655f9a",
+      "changes": "product pin/history attribution; workflow branch/name only",
+      "all_execution_functions_ast_preserved": false
+    }
+  ]
+}
