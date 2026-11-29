@@ -62,6 +62,13 @@ class ProofGateTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
 
+    def test_translation_validation_contract_is_required_by_extended_gate(self):
+        required = tuple(name + "_contract" for name in CONTRACTS) + ("translation_validation_contract",)
+        source = SOURCE + "Print Assumptions translation_validation_contract.\n"
+        self.assertEqual(self.run_gate(CLOSED * 6, source, required), 0)
+        self.assertNotEqual(self.run_gate(CLOSED * 5, SOURCE, required), 0)
+        self.assertNotEqual(self.run_gate(CLOSED * 6 + "Axioms:\nforged : False\n", source, required), 0)
+
     def test_sail_inventory_and_reports(self):
         required = ("nop_identity", "push_then_pop", "dup_then_pop", "swap_involution",
                     "dup_underflow", "pop_underflow", "swap_empty_underflow", "swap_singleton_underflow",

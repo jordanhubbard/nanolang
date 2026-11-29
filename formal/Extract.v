@@ -12,6 +12,7 @@
 From NanoCore Require Import Syntax.
 From NanoCore Require Import Semantics.
 From NanoCore Require Import EvalFn.
+From NanoCore Require Import TranslationValidation.
 
 (** Re-state extraction directives (needed in this compilation unit) *)
 From Stdlib Require Extraction.
@@ -29,4 +30,4 @@ Extract Inductive prod => "( * )" [ "(,)" ].
 Extract Inductive option => "option" [ "Some" "None" ].
 
 (** Extract [eval_program] and all its dependencies *)
-Separate Extraction eval_program.
+Separate Extraction eval_program check_scalar_equiv.

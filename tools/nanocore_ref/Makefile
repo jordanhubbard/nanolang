@@ -28,7 +28,8 @@ EXTRACTED_MODULES = \
 	$(EXTRACTED_DIR)/List.ml \
 	$(EXTRACTED_DIR)/Syntax.ml \
 	$(EXTRACTED_DIR)/Semantics.ml \
-	$(EXTRACTED_DIR)/EvalFn.ml
+	$(EXTRACTED_DIR)/EvalFn.ml \
+	$(EXTRACTED_DIR)/TranslationValidation.ml
 
 TARGET = nanocore-ref
 INSTALL_DIR = ../../bin

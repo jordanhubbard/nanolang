@@ -1,5 +1,11 @@
 # My 5.1 compiler architecture and release order
 
+## My owner-directed Coq implementation bridge
+
+- [ ] Under #1284 I retain Coq/Rocq and prove a fail-closed closed-scalar translation validator from my existing evaluator soundness/determinism. I pin its theorem contract and assumption reports,independently check fresh proof terms and extract the exact executable checker. I preserve every original proof command and its full formal input tree while avoiding unrelated binary evidence in proof-job checkouts.
+- [ ] Under #1284 I feed that checker AST exports taken before/after my actual production constant-folding pass. I require changed AST/real-fold witnesses,exact result/type checks,stuck/fuel/environment/malformed-input refusals and caught corrupted-output controls; I retain the parser/exporter/extraction/runtime trust boundary and original release gates.
+- [ ] Under #1284 I document and track the remaining model/production integer,exporter,lowering/verifier and VM refinement obligations. A validated model-level transformation does not establish correctness of the complete compiler or runtime.
+
 - [x] Under #1282/#976 I integrate PR1283 at81fe10501dab31c3adfd816dccfaf27d118b08e0 after the owner directs integration. I verify both preserved parents and exact tree equality with qualified0717673390,close scoped repair1282 and reconcile GitHub/root-PR/current-status tracking. My [integration receipt](evidence/native-corpus-integration-1282-20261129/README.md) records the unchanged161-item live delivery check and new pending integration jobs. I preserve Puck1252 and every independent full-stage/source/SAN/platform/CI/publication gate; prior landing holds are superseded,not those acceptance criteria.
 
 - [x] Under #1279/#976 I restore the exact current v5.1.0 identifier in NANOISA_ONLY.md after the approved split paragraph retained only5.1. I preserve the architecture target, delivery allocations and the original release-version assertion; this prose correction grants no architecture or release acceptance.

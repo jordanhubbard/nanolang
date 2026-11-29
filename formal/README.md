@@ -284,3 +284,42 @@ the bound slot after a let or match body. Array and record literal proofs
 follow their decreasing-fuel loops; tuple proofs follow their element lists.
 The final strong fuel induction connects all these cases without changing
 their fuel-consumption rules.
+
+## My first production-pass connection
+
+I retain Coq/Rocq under owner-directed issue#1284. `TranslationValidation.v`
+defines `check_scalar_equiv`: it accepts only successful,empty-environment
+computations with exactly equal integer,boolean,string or unit results.
+Stuck computations,exhausted fuel,nonscalar values and different types refuse.
+`check_scalar_equiv_preserves` states that acceptance preserves every
+relational result and its output environment,using evaluator soundness and
+determinism. `Contracts.v` pins that statement; the extended assumption gate
+requires its report alongside the five original contracts.
+
+Run `make test-formal-bridge` to exercise the actual production parser,
+typechecker,`fold_constants` and NanoCore exporter. I export the same AST before
+and after the pass. The gate independently rebuilds/checks all proofs,discards
+stale checked-in extraction,extracts this checker and links a fresh OCaml CLI.
+The existing reference mode remains available; `--validate-pair [--fuel N]`
+requires exactly two complete expressions. Acceptance exits0,semantic refusal
+exits1 and malformed requests exit2. Output comparison preserves whitespace
+and type identity.
+
+My generated corpus contains23 actual changed optimizer pairs,their23
+corrupted results,two signed-division/remainder model-boundary refusals and16
+wrapper/domain controls. Every accepted production pair must record a real
+fold and changed export. I retain source/export/tool hashes,raw inputs and
+streams,assumption reports,fresh extracted source and the checker executable
+under a fresh `.test_output/formal-bridge-*` directory. This section describes
+the new contract and reproducible gate; its checked execution is recorded in
+issue#1284 and the corresponding CI artifact.
+
+The theorem concerns parsed NanoCore expressions. My production parser,
+exporter,OCaml transport,extraction configuration and host compiler/runtime
+remain trusted. Validation is fuel-bounded and incomplete. The model uses
+unbounded mathematical integers; production integers are64-bit and C signed
+division/remainder differ from `Z.div`/`Z.modulo` for negative inputs. The two
+boundary cases must refuse validation,not become silent passes or skipped
+comparisons. I do not change production arithmetic to fit the model here.
+This establishes no general C memory-safety,overflow,FFI,bytecode-decoder,
+lowering or VM-refinement theorem.

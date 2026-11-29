@@ -8710,3 +8710,15 @@ test-native-pybridge: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_native_pybridge
 
 test-units: test-native-pybridge
+
+# I validate actual constant-folding exports with a freshly checked Coq checker.
+.PHONY: test-formal-bridge formal-bridge-producer
+formal-bridge-producer: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/formal_constant_fold_bridge tests/formal_constant_fold_bridge.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+test-formal-bridge: formal-bridge-producer
+	@mkdir -p .test_output
+	@bridge_root=$$(mktemp -d "$(CURDIR)/.test_output/formal-bridge-XXXXXXXX"); \
+	python3 scripts/formal_bridge_cases.py --producer $(OBJ_DIR)/formal_constant_fold_bridge --output "$$bridge_root/cases"; \
+	bash scripts/check_proofs_container.sh --bridge-cases "$$bridge_root/cases" --evidence "$$bridge_root/checked"; \
+	printf '%s\n' "$$bridge_root" > .test_output/formal-bridge-latest

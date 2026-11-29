@@ -18,7 +18,44 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
         with:
           persist-credentials: false
+          sparse-checkout: |
+            formal
+            scripts
+            tests
       - name: Test assumption-report rejection
         run: python3 tests/test_proof_gate.py
       - name: Compile, audit assumptions, and independently check proofs
         run: bash scripts/check_proofs_container.sh
+
+  implementation-bridge:
+    name: NanoCore implementation bridge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout my proof and implementation inputs
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            formal
+            scripts
+            tests
+            src
+            src_nano
+            std
+            stdlib
+            modules
+            spec
+            schema
+            tools
+      - name: Install declared native bridge prerequisites
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev python3-yaml
+      - name: Validate my actual constant-folding exports with a fresh Coq checker
+        run: make -j2 test-formal-bridge
+      - name: Retain my exact source, exports, checked extraction and refusal results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanocore-implementation-bridge
+          path: .test_output/formal-bridge-*
+          if-no-files-found: error
