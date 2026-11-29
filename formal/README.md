@@ -12,7 +12,7 @@ establish these results.
 
 ## What's proved
 
-Current build status (2026-09-11): my fresh pinned Rocq 9.0.1 build passes
+Earlier checked build (2026-09-11): my fresh pinned Rocq 9.0.1 build passes
 for all eleven proof/test/contract modules and `Assumptions.v`. All 43 named assumption
 reports print `Closed under the global context`, and `rocqchk` independently
 checks all twelve compiled libraries and their dependencies successfully.
@@ -287,6 +287,13 @@ their fuel-consumption rules.
 
 ## My first production-pass connection
 
+Checked bridge build (2026-11-29): codeae7d618cfb passes all47 named
+assumption reports and independent checking of13 libraries. All67 bridge
+checks pass,including23 actual changed production pairs,23 corruptions,two
+arithmetic boundaries and19 wrapper/domain checks. I retain the complete
+source-bound [qualification artifact](../docs/evidence/coq-implementation-bridge-20261129/README.md).
+
+
 I retain Coq/Rocq under owner-directed issue#1284. `TranslationValidation.v`
 defines `check_scalar_equiv`: it accepts only successful,empty-environment
 computations with exactly equal integer,boolean,string or unit results.
@@ -324,7 +331,7 @@ comparisons. I do not change production arithmetic to fit the model here.
 This establishes no general C memory-safety,overflow,FFI,bytecode-decoder,
 lowering or VM-refinement theorem.
 
-I track integer correspondence under[#1286](https://github.com/jordanhubbard/nanolang/issues/1286) and the trusted representation/execution boundary under[#1287](https://github.com/jordanhubbard/nanolang/issues/1287).
+I track integer correspondence under [#1286](https://github.com/jordanhubbard/nanolang/issues/1286) and the trusted representation/execution boundary under [#1287](https://github.com/jordanhubbard/nanolang/issues/1287).
 
 I compare the freshly generated ML against the versioned extraction before
 building the CLI. Artifact inspection exposed an older eager-Boolean evaluator

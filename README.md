@@ -4,9 +4,9 @@
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 ![Bootstrap](https://img.shields.io/badge/bootstrap-self--hosting%20in%20progress-yellow.svg)
 
-**I am a programming language designed for machines to write and humans to read, and a secure runtime that hosts least-privilege services on an ordinary kernel.** I require tests, I use unambiguous syntax, and my core is formally proved.
+**I am a programming language designed for machines to write and humans to read, and a secure runtime that hosts least-privilege services on an ordinary kernel.** I require tests, I use unambiguous syntax, and my core model has checked proofs.
 
-I transpile to C when you need native performance. NanoISA is my verified bytecode VM; it isolates dangerous external calls in a separate process. After 4.0 I added versioned service contracts, unforgeable capabilities, a POSIX fabric, and a trap journal. I do not claim a kernel. My core semantics are mechanically proved in Coq — type soundness, progress, determinism, and the big-step ↔ small-step equivalence proof are all complete and `Admitted`-free.
+I transpile to C when you need native performance. NanoISA is my bytecode format; NanoVM runs verified modules and isolates external calls in a separate process. After 4.0 I added versioned service contracts, unforgeable capabilities, a POSIX fabric, and a trap journal. I do not claim a kernel. My NanoCore model has checked Coq proofs for preservation, progress, determinism, evaluator soundness and pure-fragment simulation. These do not establish correctness of my whole production compiler or VM.
 
 I published v5.0.0 with the language/runtime changes in [my release contract](docs/RELEASE_5.0.md). My next release, v5.1.0, qualifies the existing C-backed One IR compiler and native product, including matching compiler bytecode and all shipped-path correctness/platform/sanitizer gates. My [approved delivery plan](docs/RELEASE_DELIVERY_PLAN.md) assigns broader ownership/reconstruction/services to 5.2, pure NanoLang translator cutover to 5.3, and native-lifecycle adoption to independent infrastructure. These milestones remain unfinished.
 
@@ -62,7 +62,7 @@ EOF
 
 ## My Features
 
-- **Formally Proved Semantics** - I have proved type soundness, progress, and determinism in Coq with no `Axiom` declarations. The big-step ↔ small-step equivalence proof is complete and `Admitted`-free (including tuple value reconstruction in `formal/Equivalence.v`).
+- **Checked Core Semantics** - I check NanoCore preservation, progress, determinism, evaluator soundness and pure-fragment simulation in Coq, with named assumption reports and independent library checking. Production correspondence remains a separate obligation.
 - **NanoISA Virtual Machine** - I include a stack-based VM with 161 portable opcodes in an 8-bit opcode space. It isolates FFI calls in a co-process and can run as a daemon. Bytecode is verified before it runs.
 - **Automatic Memory Management** - I use reference counting so you never call `free()`. Heap allocations carry a small per-retain/release cost; pauses are deterministic. NanoVM also collects reference cycles (`src/nanovm/heap_cycles.c`); generated C already did.
 - **Machine-Led Optimization** - I run constant folding and dead-code elimination before code generation. I also support profile-guided inlining on my native C path.
@@ -166,16 +166,26 @@ I have documented my complete architecture in [docs/NANOISA.md](docs/NANOISA.md)
 
 ## Formal Verification
 
-My core semantics, which I call NanoCore, are mechanically proved in Coq. I declare no `Axiom`s, and the equivalence proof (`eval_to_multistep_gen` in `formal/Equivalence.v`) is now complete and `Admitted`-free.
+I prove properties of NanoCore in Coq/Rocq. My gate recompiles the proof
+sources,requires closed named assumption reports and independently checks the
+compiled libraries. These are model theorems with stated hypotheses.
 
-- **Type Soundness** - I have proved that well-typed programs do not get stuck.
-- **Determinism** - I have proved that evaluation produces exactly one result.
-- **Semantic Equivalence** - I have proved that my big-step and small-step semantics agree, including the tuple value reconstruction case, with no `Admitted` sub-cases.
+- **Preservation and progress** — Successful well-typed evaluations preserve value types and environment agreement; a well-typed closed expression is a value or can take a modeled step.
+- **Determinism** — Two successful evaluations of the same expression and input environment have the same result and output environment. This does not prove termination.
+- **Pure-fragment simulation** — A successful big-step evaluation of a pure,closed expression is simulated by small steps,modulo the documented type-annotation equivalence.
+- **Evaluator soundness** — Successful fuel-bounded reference evaluations agree with the relational model,including their output environment.
 
-My proved subset includes integers, booleans, strings, arrays, records, variants, pattern matching, closures, recursion, and mutable variables. I explain this further in [formal/README.md](formal/README.md).
+My [first production-pass bridge](formal/README.md#my-first-production-pass-connection)
+checks captured AST exports before and after actual constant folding with an
+extracted,Coq-proved scalar validator. Parsing/export,extraction and native
+execution remain explicit trust boundaries; this is not a whole-compiler or VM
+refinement proof. The model includes the constructs listed in
+[my formal scope](formal/README.md),not a blanket guarantee for every production
+feature or every reference-CLI input.
 
 ```bash
-cd formal/ && make    # Build all proofs (requires Rocq Prover >= 9.0)
+bash scripts/check_proofs_container.sh  # Fresh named proofs and library checks
+make test-formal-bridge                # Actual pass exports and checked validator
 ```
 
 ## IDE & Debugger Support
