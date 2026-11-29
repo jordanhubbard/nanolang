@@ -680,7 +680,7 @@ test-units: test-native-projection-width
 
 .PHONY: test-junit-seed-aot-controls test-junit-seed-aot
 test-junit-seed-aot-controls: nano_virt nano_vm nvm2c nvm2c-runtime
-	@python3 -m unittest -v tests.test_junit_seed_aot
+	@python3 -m unittest -v tests.test_junit_seed_aot tests.test_junit_seed_aot_prerequisites
 
 test-units: test-junit-seed-aot-controls
 
@@ -8197,7 +8197,7 @@ $(NANOISA_DIR)/host_artifact_source.h: scripts/embed_host_artifact_loader.py $(N
 $(OBJ_DIR)/nanoisa/nvm2c.o: $(NANOISA_DIR)/host_artifact_source.h $(NANOISA_DIR)/host_artifact_digest.h
 
 .PHONY: test-host-artifact-deployment
-test-host-artifact-deployment: nanoisa_dump nano_vm nvm2c
+test-host-artifact-deployment: nanoisa_dump nano_vm nano_virt nvm2c nvm2c-runtime
 	python3 scripts/embed_host_artifact_loader.py --check
 	python3 -m unittest -v tests.test_host_artifact_deployment
 

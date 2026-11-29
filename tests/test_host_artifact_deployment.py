@@ -52,6 +52,28 @@ class HostArtifactDeployment(unittest.TestCase):
         self.assertEqual(self.command([binary]).stdout, 'exact-host-ok\n')
         return binary, library, module
 
+    def test_builtin_sort_deploys_without_a_foreign_provider(self):
+        module, generated = self.work/'arrays.nvm', self.work/'arrays.c'
+        self.command([ROOT/'bin/nano_virt', ROOT/'tests/test_stdlib_arrays.nano', '--emit-nvm', '-o', module])
+        self.command([ROOT/'bin/nano_vm', '--verify-only', module])
+        self.command([ROOT/'bin/nano_vm', module])
+        self.command([ROOT/'bin/nvm2c', module, '-o', generated])
+        self.assertNotIn('static const char nano_host_import_', generated.read_text())
+        self.assertNotIn('nhost_walk_', generated.read_text())
+        for optimization in ['-O0', '-O2']:
+            binary = self.work/('arrays'+optimization)
+            self.command([*CC, '-std=c11', optimization, '-g', '-Wall', '-Wextra', '-Werror',
+                          '-fsanitize=address,undefined', '-fno-sanitize-recover=all', generated,
+                          ROOT/'bin/nano_aot_runtime.o', '-lm',
+                          *(['-ldl'] if sys.platform.startswith('linux') else []), '-o', binary])
+            self.assertEqual(declared_artifacts(binary.read_bytes()), {})
+            prefix = self.work/('installed'+optimization)
+            self.assertEqual(install(binary, prefix, 'arrays')['artifacts'], [])
+            (prefix/'bin').mkdir();shutil.copy2(binary, prefix/'bin/arrays')
+            relocated = self.work/('relocated'+optimization);prefix.rename(relocated)
+            self.command([relocated/'bin/arrays'], env={**os.environ, 'NANO_VM':'/absent',
+                         'ASAN_OPTIONS':'detect_leaks=1:halt_on_error=1'})
+
     def test_relocated_native_uses_only_exact_packaged_provider(self):
         binary, library, module = self.product()
         original_module = module.read_bytes()

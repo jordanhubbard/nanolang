@@ -8248,7 +8248,7 @@ static void emit_host_file_read(Nvm2cBuf *b) {
 static bool native_host_artifact(const Nvm2cHost *host) {
     if (regex_adapter_contract(host)) return false;
     return scalar_artifact_adapter(host) || typed_artifact_adapter(host) ||
-        (host && host->result == TAG_ARRAY && !byte_array_result_adapter(host) && !process_array_result_adapter(host));
+        (host && !strcmp(host->c_name, "nhost_walk"));
 }
 
 static void emit_host_artifact_declarations(Nvm2cBuf *b, const NvmModule *mod) {
@@ -8504,7 +8504,7 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod, bool snapshot_
     int emitted = 0, collection_emitted = snapshot_emitted;
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         const Nvm2cHost *host = import_host(mod, i);
-        if (!host || host->result != TAG_ARRAY || byte_array_result_adapter(host) || process_array_result_adapter(host) || regex_adapter_contract(host)) continue;
+        if (!host || host->result != TAG_ARRAY || !native_host_artifact(host)) continue;
         if (!emitted++) {
             nvm2c_puts(b, "#include <dlfcn.h>\n#include <stdbool.h>\n"
                 "#ifndef NANO_DYN_ARRAY_ABI_TYPES_DEFINED\n#define NANO_DYN_ARRAY_ABI_TYPES_DEFINED 1\n");
@@ -10155,7 +10155,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         if ((module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_STRUCT) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_UNION) || module_has_arr_op_tag(mod, OP_ARR_LITERAL, TAG_TUPLE))) nvm2c_puts(&b, "    (void)nrarr_push;\n");
         for (uint32_t i = 0; i < mod->import_count; ++i) {
             const Nvm2cHost *host = import_host(mod, i);
-            if (host && host->result == TAG_ARRAY && !byte_array_result_adapter(host) && !process_array_result_adapter(host) && !regex_adapter_contract(host))
+            if (host && host->result == TAG_ARRAY && native_host_artifact(host))
                 nvm2c_printf(&b, "    (void)nhost_walk_%u;\n", i);
             if (scalar_artifact_adapter(host))
                 nvm2c_printf(&b, "    (void)nhost_artifact_%u;\n", i);
