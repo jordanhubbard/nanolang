@@ -629,6 +629,12 @@ test-nvm2c-shapes: | $(OBJ_DIR)
 		tests/nanoisa/test_nvm2c_shape.c $(NANOISA_DIR)/nvm2c_shape.c
 	@$(OBJ_DIR)/test_nvm2c_shape
 
+.PHONY: test-shape-flow-scaling
+test-shape-flow-scaling:
+	CC="$(CC)" python3 -m unittest -v tests.test_shape_flow_scaling
+
+test-quick: test-shape-flow-scaling
+
 NVM2C_TEST_BINARY ?= tests/nanoisa/test_nvm2c
 
 .PHONY: test-native-array-pop
@@ -8617,3 +8623,13 @@ test-nvm2c-representation-join-allocation: $(COMPILER_C)
 	python3 -m unittest -v tests.test_nvm2c_representation_join_allocation
 
 test-units: test-nvm2c-representation-join-allocation
+
+.PHONY: test-eval-caller-root-handoff
+test-eval-caller-root-handoff: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/eval_carrier_runtime_allocations.o $(OBJ_DIR)/eval_carrier_values_allocations.o $(OBJ_DIR)/eval_carrier_heap_allocations.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_caller_root_handoff tests/test_eval_caller_root_handoff.c $(filter-out $(OBJ_DIR)/eval/carrier_runtime.o $(OBJ_DIR)/eval/carrier_values.o $(OBJ_DIR)/eval/carrier_heap.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_carrier_runtime_allocations.o $(OBJ_DIR)/eval_carrier_values_allocations.o $(OBJ_DIR)/eval_carrier_heap_allocations.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_eval_caller_root_handoff
+
+test-units: test-eval-caller-root-handoff
+
+$(OBJ_DIR)/eval_carrier_runtime_allocations.o: src/eval/carrier_runtime.c src/eval/carrier_runtime.h tests/support/carrier_value_allocations.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -include tests/support/carrier_value_allocations.h -c $< -o $@
