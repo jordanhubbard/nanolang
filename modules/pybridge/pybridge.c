@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <limits.h>
 #include <signal.h>
+#include <stdarg.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -44,6 +45,15 @@ static const char* pybridge_strdup_or_empty(const char* s) {
 static void pybridge_log_line(const char* prefix, const char* payload) {
     if (!g_pybridge.log_enabled) return;
     fprintf(stderr, "[pybridge] %s: %s\n", prefix ? prefix : "log", payload ? payload : "");
+}
+
+/* I refuse truncated paths and commands before using them. */
+static int pybridge_format(char *out, size_t capacity, const char *format, ...) {
+    va_list args;
+    va_start(args, format);
+    int length = vsnprintf(out, capacity, format, args);
+    va_end(args);
+    return length >= 0 && (size_t)length < capacity ? 0 : -1;
 }
 
 static int pybridge_mkdir_p(const char* path) {
@@ -120,39 +130,39 @@ static int pybridge_ensure_venv(const char* req_json, const char* python_bin, ch
     char venv_dir[PATH_MAX];
     char cache_dir[PATH_MAX];
 
-    snprintf(base_dir, sizeof(base_dir), "%s/.nanolang/python", home);
-    snprintf(venv_dir, sizeof(venv_dir), "%s/venvs/%016llx", base_dir, (unsigned long long)hash);
-    snprintf(cache_dir, sizeof(cache_dir), "%s/wheel-cache", base_dir);
+    if (pybridge_format(base_dir, sizeof(base_dir), "%s/.nanolang/python", home) != 0) return -1;
+    if (pybridge_format(venv_dir, sizeof(venv_dir), "%s/venvs/%016llx", base_dir, (unsigned long long)hash) != 0) return -1;
+    if (pybridge_format(cache_dir, sizeof(cache_dir), "%s/wheel-cache", base_dir) != 0) return -1;
 
     if (pybridge_mkdir_p(venv_dir) != 0) return -1;
     if (pybridge_mkdir_p(cache_dir) != 0) return -1;
 
     char venv_python[PATH_MAX];
-    snprintf(venv_python, sizeof(venv_python), "%s/bin/python", venv_dir);
+    if (pybridge_format(venv_python, sizeof(venv_python), "%s/bin/python", venv_dir) != 0) return -1;
 
     bool need_create = (access(venv_python, X_OK) != 0);
     if (need_create) {
         char cmd[PATH_MAX * 2];
-        snprintf(cmd, sizeof(cmd), "\"%s\" -m venv \"%s\"", python_bin, venv_dir);
+        if (pybridge_format(cmd, sizeof(cmd), "\"%s\" -m venv \"%s\"", python_bin, venv_dir) != 0) return -1;
         if (pybridge_run_command(cmd) != 0) return -1;
 
-        snprintf(cmd, sizeof(cmd), "\"%s\" -m ensurepip --default-pip", venv_python);
+        if (pybridge_format(cmd, sizeof(cmd), "\"%s\" -m ensurepip --default-pip", venv_python) != 0) return -1;
         if (pybridge_run_command(cmd) != 0) return -1;
 
         if (req_json && req_json[0]) {
             char req_file[PATH_MAX];
-            snprintf(req_file, sizeof(req_file), "%s/requirements.txt", venv_dir);
+            if (pybridge_format(req_file, sizeof(req_file), "%s/requirements.txt", venv_dir) != 0) return -1;
             if (pybridge_write_requirements(req_file, req_json) != 0) return -1;
 
-            snprintf(cmd, sizeof(cmd),
+            if (pybridge_format(cmd, sizeof(cmd),
                      "PIP_CACHE_DIR=\"%s\" \"%s\" -m pip install --disable-pip-version-check -r \"%s\"",
-                     cache_dir, venv_python, req_file);
+                     cache_dir, venv_python, req_file) != 0) return -1;
             if (pybridge_run_command(cmd) != 0) return -1;
         }
     }
 
     if (out_venv && out_venv_size > 0) {
-        snprintf(out_venv, out_venv_size, "%s", venv_dir);
+        if (pybridge_format(out_venv, out_venv_size, "%s", venv_dir) != 0) return -1;
     }
     return 0;
 }
@@ -309,7 +319,7 @@ static int pybridge_spawn_helper(const char* python_bin, const char* helper_path
     return 0;
 }
 
-int64_t nl_pybridge_init(const char* requirements_json, int64_t privileged) {
+PYBRIDGE_API int64_t nl_pybridge_init(const char* requirements_json, int64_t privileged) {
     if (g_pybridge.running) return 1;
 
     const char* log_env = getenv("NANOLANG_PYBRIDGE_LOG");
@@ -328,7 +338,7 @@ int64_t nl_pybridge_init(const char* requirements_json, int64_t privileged) {
     }
 
     char venv_python[PATH_MAX];
-    snprintf(venv_python, sizeof(venv_python), "%s/bin/python", venv_dir);
+    if (pybridge_format(venv_python, sizeof(venv_python), "%s/bin/python", venv_dir) != 0) return 0;
     const char* spawn_python = venv_python;
 
     if (pybridge_spawn_helper(spawn_python, helper_path, privileged) != 0) {
@@ -358,7 +368,7 @@ int64_t nl_pybridge_init(const char* requirements_json, int64_t privileged) {
     return 1;
 }
 
-const char* nl_pybridge_request(const char* op, const char* params_json) {
+PYBRIDGE_API const char* nl_pybridge_request(const char* op, const char* params_json) {
     cJSON* params = NULL;
     if (params_json && params_json[0]) {
         params = cJSON_Parse(params_json);
@@ -385,7 +395,7 @@ static int64_t pybridge_extract_handle(cJSON* response) {
     return (int64_t)handle->valuedouble;
 }
 
-int64_t nl_pybridge_import(const char* module_name) {
+PYBRIDGE_API int64_t nl_pybridge_import(const char* module_name) {
     cJSON* params = cJSON_CreateObject();
     cJSON_AddStringToObject(params, "module", module_name ? module_name : "");
 
@@ -395,7 +405,7 @@ int64_t nl_pybridge_import(const char* module_name) {
     return handle;
 }
 
-const char* nl_pybridge_call(int64_t handle, const char* method, const char* args_json, const char* kwargs_json) {
+PYBRIDGE_API const char* nl_pybridge_call(int64_t handle, const char* method, const char* args_json, const char* kwargs_json) {
     cJSON* params = cJSON_CreateObject();
     cJSON_AddNumberToObject(params, "handle", (double)handle);
     cJSON_AddStringToObject(params, "method", method ? method : "");
@@ -419,7 +429,7 @@ const char* nl_pybridge_call(int64_t handle, const char* method, const char* arg
     return payload;
 }
 
-const char* nl_pybridge_get(int64_t handle, const char* attr) {
+PYBRIDGE_API const char* nl_pybridge_get(int64_t handle, const char* attr) {
     cJSON* params = cJSON_CreateObject();
     cJSON_AddNumberToObject(params, "handle", (double)handle);
     cJSON_AddStringToObject(params, "attr", attr ? attr : "");
@@ -433,7 +443,7 @@ const char* nl_pybridge_get(int64_t handle, const char* attr) {
     return payload;
 }
 
-int64_t nl_pybridge_set(int64_t handle, const char* attr, const char* value_json) {
+PYBRIDGE_API int64_t nl_pybridge_set(int64_t handle, const char* attr, const char* value_json) {
     cJSON* params = cJSON_CreateObject();
     cJSON_AddNumberToObject(params, "handle", (double)handle);
     cJSON_AddStringToObject(params, "attr", attr ? attr : "");
@@ -452,7 +462,7 @@ int64_t nl_pybridge_set(int64_t handle, const char* attr, const char* value_json
     return ok;
 }
 
-int64_t nl_pybridge_release(int64_t handle) {
+PYBRIDGE_API int64_t nl_pybridge_release(int64_t handle) {
     cJSON* params = cJSON_CreateObject();
     cJSON_AddNumberToObject(params, "handle", (double)handle);
 
@@ -465,7 +475,7 @@ int64_t nl_pybridge_release(int64_t handle) {
     return ok;
 }
 
-const char* nl_pybridge_ping(void) {
+PYBRIDGE_API const char* nl_pybridge_ping(void) {
     cJSON* params = cJSON_CreateObject();
     cJSON* response = pybridge_send_request("ping", params);
     if (!response) return pybridge_strdup_or_empty("");
@@ -476,7 +486,7 @@ const char* nl_pybridge_ping(void) {
     return payload;
 }
 
-const char* nl_pybridge_sysinfo(void) {
+PYBRIDGE_API const char* nl_pybridge_sysinfo(void) {
     cJSON* params = cJSON_CreateObject();
     cJSON* response = pybridge_send_request("sysinfo", params);
     if (!response) return pybridge_strdup_or_empty("");
@@ -487,7 +497,7 @@ const char* nl_pybridge_sysinfo(void) {
     return payload;
 }
 
-const char* nl_pybridge_deps(void) {
+PYBRIDGE_API const char* nl_pybridge_deps(void) {
     cJSON* params = cJSON_CreateObject();
     cJSON* response = pybridge_send_request("deps", params);
     if (!response) return pybridge_strdup_or_empty("");
@@ -498,7 +508,7 @@ const char* nl_pybridge_deps(void) {
     return payload;
 }
 
-void nl_pybridge_shutdown(void) {
+PYBRIDGE_API void nl_pybridge_shutdown(void) {
     if (!g_pybridge.running) return;
 
     cJSON* params = cJSON_CreateObject();
@@ -517,3 +527,11 @@ void nl_pybridge_shutdown(void) {
     g_pybridge.stdout_fd = -1;
     g_pybridge.log_enabled = 0;
 }
+
+/* I release each independently allocated response in its producer image. */
+PYBRIDGE_API void nl_pybridge_request__nano_string_release_v1(const char *value) { free((void *)value); }
+PYBRIDGE_API void nl_pybridge_call__nano_string_release_v1(const char *value) { free((void *)value); }
+PYBRIDGE_API void nl_pybridge_get__nano_string_release_v1(const char *value) { free((void *)value); }
+PYBRIDGE_API void nl_pybridge_ping__nano_string_release_v1(const char *value) { free((void *)value); }
+PYBRIDGE_API void nl_pybridge_sysinfo__nano_string_release_v1(const char *value) { free((void *)value); }
+PYBRIDGE_API void nl_pybridge_deps__nano_string_release_v1(const char *value) { free((void *)value); }

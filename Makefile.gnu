@@ -8704,3 +8704,9 @@ test-units: test-eval-caller-root-handoff
 
 $(OBJ_DIR)/eval_carrier_runtime_allocations.o: src/eval/carrier_runtime.c src/eval/carrier_runtime.h tests/support/carrier_value_allocations.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -include tests/support/carrier_value_allocations.h -c $< -o $@
+
+.PHONY: test-native-pybridge
+test-native-pybridge: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
+	python3 -m unittest -v tests.test_native_pybridge
+
+test-units: test-native-pybridge
