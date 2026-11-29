@@ -98,6 +98,8 @@ def prepare(producer, output):
         ("string_spaces", '(EString "a b")\n(EString "ab")\n', 1, "REJECT\n"),
         ("string_equal", '(EString "a b")\n(EString "a b")\n', 0, "ACCEPT\n"),
         ("unit", "(EUnit)\n(EUnit)\n", 0, "ACCEPT\n"),
+        ("short_circuit_and", '(EBinOp OpAnd (EBool false) (EVar "absent"))\n(EBool false)\n', 0, "ACCEPT\n"),
+        ("short_circuit_or", '(EBinOp OpOr (EBool true) (EVar "absent"))\n(EBool true)\n', 0, "ACCEPT\n"),
         ("stuck", '(EVar "absent")\n(EVar "absent")\n', 1, "REJECT\n"),
         ("zero_divisor", "(EBinOp OpDiv (EInt 7) (EInt 0))\n(EInt 0)\n", 1, "REJECT\n"),
         ("nonscalar", "(EArray (EInt 1))\n(EArray (EInt 1))\n", 1, "REJECT\n"),

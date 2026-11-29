@@ -41,6 +41,9 @@ docker run --rm --platform linux/amd64 \
             mkdir -p /evidence/extracted /evidence/checked-libraries
             cp *.vo /evidence/checked-libraries/
             cp extracted/*.ml extracted/*.mli /evidence/extracted/
+            for source in extracted/*.ml; do
+                cmp "$source" "/source/$source"
+            done
             make -C /tmp/nanolang/tools/nanocore_ref
             cp /tmp/nanolang/tools/nanocore_ref/nanocore-ref /evidence/
             bash /bridge-runner.sh /tmp/nanolang/tools/nanocore_ref/nanocore-ref /cases /evidence/results

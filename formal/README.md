@@ -306,7 +306,7 @@ exits1 and malformed requests exit2. Output comparison preserves whitespace
 and type identity.
 
 My generated corpus contains23 actual changed optimizer pairs,their23
-corrupted results,two signed-division/remainder model-boundary refusals and17
+corrupted results,two signed-division/remainder model-boundary refusals and19
 wrapper/domain controls. Every accepted production pair must record a real
 fold and changed export. I retain source/export/tool hashes,raw inputs and
 streams,assumption reports,fresh extracted source and the checker executable
@@ -325,3 +325,13 @@ This establishes no general C memory-safety,overflow,FFI,bytecode-decoder,
 lowering or VM-refinement theorem.
 
 I track integer correspondence under[#1286](https://github.com/jordanhubbard/nanolang/issues/1286) and the trusted representation/execution boundary under[#1287](https://github.com/jordanhubbard/nanolang/issues/1287).
+
+I compare the freshly generated ML against the versioned extraction before
+building the CLI. Artifact inspection exposed an older eager-Boolean evaluator
+in the versioned files; I refresh those files from checked extraction and retain
+two short-circuit controls whose skipped operand is stuck. The gate refuses
+extraction drift as well as mismatched runtime observations. This is a CI
+validation gate for captured production transformations,not mandatory admission
+for every arbitrary user compilation. My pinned proof/checker container runs
+Linux AMD64; other hosts need compatible container execution or a separately
+qualified native proof toolchain.
