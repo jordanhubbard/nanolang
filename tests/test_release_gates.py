@@ -228,6 +228,8 @@ class ApprovedDeliveryScopeTest(unittest.TestCase):
 import json,os,sys
 from pathlib import Path
 args=sys.argv[1:]
+log=Path(os.environ['NANO_SCOPE_FIXTURES'])/'queries.json'
+rows=json.loads(log.read_text());rows.append(args);log.write_text(json.dumps(rows))
 if args[:2]==['repo','view']:
  if os.environ.get('NANO_SCOPE_REPO_FAILURE'):sys.exit(7)
  print(os.environ.get('NANO_SCOPE_REPOSITORY','jordanhubbard/nanolang'));sys.exit(0)
@@ -246,6 +248,7 @@ sys.exit(9)
                     milestone=dict(title=delivery, number=milestone))
 
     def gate(self, issues=(), prs=(), version="5.1.0", **environment):
+        (self.root / "queries.json").write_text("[]")
         (self.root / "issue.json").write_text(json.dumps(list(issues)))
         (self.root / "pr.json").write_text(json.dumps(list(prs)))
         # I load the actual functions without calling the publication main.
@@ -256,6 +259,15 @@ sys.exit(9)
         env.update(environment)
         return subprocess.run(["bash", "-c", functions + '\ncheck_release_github_work "$1"\n', "scope-gate", version],
                               cwd=self.root, env=env, capture_output=True, text=True)
+
+    def test_delegated_shell_queries_complete_open_issues_and_prs(self):
+        result = self.gate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(json.loads((self.root / "queries.json").read_text()), [
+            ["repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
+            *[[kind, "list", "--repo", "jordanhubbard/nanolang", "--state", "open", "--limit", "1000",
+               "--json", "number,title,body,url,labels,milestone"] for kind in ("issue", "pr")],
+        ])
 
     def test_approved_later_contract_with_original_history_is_not_a_5_1_gate(self):
         result = self.gate([self.item(1142, "v5.3.0", 5), self.item(999, "v5.2.0", 4)])

@@ -29,8 +29,11 @@ require_line 'gh pr checks "$pr_url" --watch --fail-fast'
 require_line 'gh pr merge "$pr_url" --squash --delete-branch'
 require_line 'check_release_github_work "$NEXT_VERSION"'
 require_line '^[0-9]+\.[0-9]+\.[0-9]+$'
-require_line 'gh issue list --repo "$repo" --state open'
-require_line 'gh pr list --repo "$repo" --state open'
+require_line 'open_items=$(python3 "$release_root/skills/releasing/check_scope.py" \'
+require_line '--plan "$release_root/docs/RELEASE_DELIVERY_PLAN.json") || scope_status=$?'
+# I exercise the actual delegated shell boundary, including complete issue/PR
+# queries, current blockers, approved dispositions and failed query refusals.
+python3 -m unittest tests.test_release_gates.ApprovedDeliveryScopeTest
 require_line 'Release-scoped GitHub issues or pull requests remain open.'
 require_line 'git reset --hard origin/main'
 require_line 'git tag -a "v$version" -m "Release v$version"'

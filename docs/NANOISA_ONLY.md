@@ -5,7 +5,7 @@ The public `v5.0.0` cut still builds the compiler through C transpilation; it do
 not complete the NanoISA-only bootstrap described below. See
 [the shipped scope](RELEASE_5.0.md) and the unchecked roadmap milestones.
 
-My [approved delivery plan](RELEASE_DELIVERY_PLAN.md) now divides this architecture program. Release **5.1** qualifies the existing verified-NanoISA VM and C-backed AOT product; broader ownership/metadata/reconstruction/services follow in **5.2**, the complete NanoLang-written translator cutover in **5.3**, and native-lifecycle adoption in independent infrastructure. Every shipped-path correctness and final-candidate gate remains mandatory. I first
+My [approved delivery plan](RELEASE_DELIVERY_PLAN.md) now divides this architecture program. Release **v5.1.0** qualifies the existing verified-NanoISA VM and C-backed AOT product; broader ownership/metadata/reconstruction/services follow in **5.2**, the complete NanoLang-written translator cutover in **5.3**, and native-lifecycle adoption in independent infrastructure. Every shipped-path correctness and final-candidate gate remains mandatory. I first
 recorded this as my 5.0 architecture target, but the narrower published
 `v5.0.0` did not close it. It is not 4.x work. 4.0 keeps the
 decision and a closed-subset spike (`nvm2c` for i64 arithmetic). 4.x keeps
