@@ -19,8 +19,41 @@ NANO_EXPORT_ARRAY_ABI(nl_os_process_run);
 
 #include "../../src/runtime/process_capture.h"
 
+/* I mark only independent process results. Ordinary C callers keep their
+ * existing manual string cleanup; foreign consumers release after copying. */
+static void process_snapshot_marker(void *value) { (void)value; }
+
+static DynArray *process_snapshot_mark(DynArray *result) {
+    if (result) gc_get_header(result)->finalizer = process_snapshot_marker;
+    return result;
+}
+
+static bool process_snapshot_release(void *pointer) {
+    DynArray *result = pointer;
+    if (!result || !gc_is_managed(result)) return false;
+    GCHeader *header = gc_get_header(result);
+    if (header->type != GC_TYPE_ARRAY || header->ref_count != 1 ||
+        header->finalizer != process_snapshot_marker || result->length != 3 ||
+        !dyn_array_has_storage(result, ELEM_STRING, sizeof(char *), 0)) return false;
+    for (int64_t i = 0; i < result->length; ++i) {
+        free(((char **)result->data)[i]);
+        ((char **)result->data)[i] = NULL;
+    }
+    result->length = 0;
+    gc_release(result);
+    return true;
+}
+
+bool nl_os_process_run__nano_array_release_v1(void *result) {
+    return process_snapshot_release(result);
+}
+
+bool nl_os_process_spawn_with_pipes__nano_array_release_v1(void *result) {
+    return process_snapshot_release(result);
+}
+
 DynArray* nl_os_process_run(const char* command) {
-    return nl_process_run_capture(command);
+    return process_snapshot_mark(nl_process_run_capture(command));
 }
 
 
@@ -115,6 +148,7 @@ static bool prepare_process_pipe(int descriptors[2]) {
 DynArray* nl_os_process_spawn_with_pipes(const char* command) {
     DynArray* result = dyn_array_new_with_capacity(ELEM_STRING, 3);
     if (!result) return NULL;
+    process_snapshot_mark(result);
     /* I finish every fallible result allocation before acquiring descriptors
      * or spawning a child. Error triples reuse these same owned copies. */
     for (int i = 0; i < 3; ++i) {

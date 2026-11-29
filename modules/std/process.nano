@@ -162,17 +162,21 @@ pub fn fd_read_available(fd: int) -> string {
     unsafe {
         set data (nl_os_fd_read_available fd)
     }
-    return data
+    # I snapshot the provider's shared read buffer before the next fd read.
+    return (str_concat "" data)
 }
 
 shadow fd_read_available {
-    let result: array<string> = (spawn_with_pipes "echo world")
+    let result: array<string> = (spawn_with_pipes "printf world; printf other >&2")
     let pid: int = (string_to_int (at result 0))
     let stdout_fd: int = (string_to_int (at result 1))
     let stderr_fd: int = (string_to_int (at result 2))
     (wait pid)
     let data: string = (fd_read_available stdout_fd)
     assert (> (str_length data) 0)
+    let other: string = (fd_read_available stderr_fd)
+    assert (== data "world")
+    assert (== other "other")
     (fd_close stdout_fd)
     (fd_close stderr_fd)
 }
