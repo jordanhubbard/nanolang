@@ -276,6 +276,9 @@ let main () =
   let input = Buffer.contents buf in
 
   if StdString.length input = 0 then begin
+    (match validation_fuel with
+     | Some _ -> failwith "I require two expressions for validation"
+     | None -> ());
     Printf.eprintf "nanocore-ref: no input\n";
     exit 1
   end;

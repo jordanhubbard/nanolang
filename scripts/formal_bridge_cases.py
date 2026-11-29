@@ -54,8 +54,10 @@ def prepare(producer, output):
     for name, ty, expression, expected in samples:
         source = (f"fn model_value() -> {ty} {{ return {expression} }}\n"
                   f"shadow model_value {{ assert (== (model_value) {expected}) }}\n")
-        result = subprocess.run([str(producer)], input=source, text=True,
+        result = subprocess.run([str(producer)], input=source.encode(),
                                 capture_output=True, timeout=30, check=True)
+        result.stdout = result.stdout.decode("utf-8")
+        result.stderr = result.stderr.decode("utf-8")
         parts = result.stdout.splitlines()
         assert len(parts) == 2 and all(parts), (name, result.stdout)
         before, after = parts
@@ -80,8 +82,10 @@ def prepare(producer, output):
                                         ("negative_remainder", "(% -7 3)", "-1")]:
         source = (f"fn model_value() -> int {{ return {expression} }}\n"
                   f"shadow model_value {{ assert (== (model_value) {expected}) }}\n")
-        result = subprocess.run([str(producer)], input=source, text=True,
+        result = subprocess.run([str(producer)], input=source.encode(),
                                 capture_output=True, timeout=30, check=True)
+        result.stdout = result.stdout.decode("utf-8")
+        result.stderr = result.stderr.decode("utf-8")
         assert len(result.stdout.splitlines()) == 2
         (output / (name + ".nano")).write_text(source)
         (output / (name + ".producer.stdout")).write_text(result.stdout)
@@ -89,6 +93,7 @@ def prepare(producer, output):
         case(name, result.stdout, 1, "REJECT\n", model_boundary=True)
 
     controls = [
+        ("empty_request", "", 2, ""),
         ("type_confusion", "(EInt 1)\n(EBool true)\n", 1, "REJECT\n"),
         ("string_spaces", '(EString "a b")\n(EString "ab")\n', 1, "REJECT\n"),
         ("string_equal", '(EString "a b")\n(EString "a b")\n', 0, "ACCEPT\n"),

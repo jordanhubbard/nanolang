@@ -306,7 +306,7 @@ exits1 and malformed requests exit2. Output comparison preserves whitespace
 and type identity.
 
 My generated corpus contains23 actual changed optimizer pairs,their23
-corrupted results,two signed-division/remainder model-boundary refusals and16
+corrupted results,two signed-division/remainder model-boundary refusals and17
 wrapper/domain controls. Every accepted production pair must record a real
 fold and changed export. I retain source/export/tool hashes,raw inputs and
 streams,assumption reports,fresh extracted source and the checker executable

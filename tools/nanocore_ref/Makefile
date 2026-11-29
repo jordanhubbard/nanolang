@@ -36,7 +36,7 @@ INSTALL_DIR = ../../bin
 
 all: $(TARGET)
 
-$(TARGET): $(EXTRACTED_MODULES) main.ml
+$(TARGET): $(EXTRACTED_MODULES) $(wildcard $(EXTRACTED_MODULES:.ml=.mli)) main.ml
 	@set -e; for source in $(EXTRACTED_MODULES); do \
 		interface="$${source%.ml}.mli"; \
 		if [ -f "$$interface" ]; then $(OCAMLOPT) $(OCAMLFLAGS) -c "$$interface"; fi; \
