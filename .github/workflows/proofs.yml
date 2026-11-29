@@ -59,3 +59,4 @@ jobs:
           name: nanocore-implementation-bridge
           path: .test_output/formal-bridge-*
           if-no-files-found: error
+          include-hidden-files: true

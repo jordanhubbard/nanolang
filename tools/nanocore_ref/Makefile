@@ -37,7 +37,12 @@ INSTALL_DIR = ../../bin
 all: $(TARGET)
 
 $(TARGET): $(EXTRACTED_MODULES) main.ml
-	$(OCAMLOPT) $(OCAMLFLAGS) -linkpkg $(EXTRACTED_MODULES) main.ml -o $@
+	@set -e; for source in $(EXTRACTED_MODULES); do \
+		interface="$${source%.ml}.mli"; \
+		if [ -f "$$interface" ]; then $(OCAMLOPT) $(OCAMLFLAGS) -c "$$interface"; fi; \
+		$(OCAMLOPT) $(OCAMLFLAGS) -c "$$source"; \
+	done
+	$(OCAMLOPT) $(OCAMLFLAGS) -linkpkg $(EXTRACTED_MODULES:.ml=.cmx) main.ml -o $@
 
 install: $(TARGET)
 	mkdir -p $(INSTALL_DIR)

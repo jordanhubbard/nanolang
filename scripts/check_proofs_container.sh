@@ -36,11 +36,12 @@ docker run --rm --platform linux/amd64 \
             make extract COQC="rocq compile"
             mkdir -p /tmp/nanolang/tools
             cp -R /reference-source /tmp/nanolang/tools/nanocore_ref
-            make -C /tmp/nanolang/tools/nanocore_ref
             cp Assumptions.log /evidence/
             cp *.v /evidence/
-            mkdir -p /evidence/extracted
-            cp extracted/*.ml /evidence/extracted/
+            mkdir -p /evidence/extracted /evidence/checked-libraries
+            cp *.vo /evidence/checked-libraries/
+            cp extracted/*.ml extracted/*.mli /evidence/extracted/
+            make -C /tmp/nanolang/tools/nanocore_ref
             cp /tmp/nanolang/tools/nanocore_ref/nanocore-ref /evidence/
             bash /bridge-runner.sh /tmp/nanolang/tools/nanocore_ref/nanocore-ref /cases /evidence/results
         fi
