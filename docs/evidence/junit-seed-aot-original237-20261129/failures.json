@@ -1,0 +1,805 @@
+[
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_all_imports.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_all_imports.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-wksbg0x0/program.nvm"
+        ],
+        "pid": 7597,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-wksbg0x0/program.nvm"
+        ],
+        "pid": 7695,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-wksbg0x0/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-wksbg0x0/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 7696,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-wksbg0x0/program.nvm': I cannot assign conflicting kinds to a function parameter or aggregate field (function 28, offset 190: int64_t versus nrec_t at result field 0 of function 28)\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_import_aliasing.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_import_aliasing.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-fk9mff_c/program.nvm"
+        ],
+        "pid": 9054,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-fk9mff_c/program.nvm"
+        ],
+        "pid": 9063,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-fk9mff_c/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-fk9mff_c/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 9064,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-fk9mff_c/program.nvm': import 0 (nl_sb_new) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_opaque_basic.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_opaque_basic.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-gwlyno1q/program.nvm"
+        ],
+        "pid": 9574,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-gwlyno1q/program.nvm"
+        ],
+        "pid": 9576,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-gwlyno1q/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-gwlyno1q/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 9577,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-gwlyno1q/program.nvm': import 0 (nl_test_opaque_param) requires an exact builtin host ABI; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_process.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_process.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-7g7jj87l/program.nvm"
+        ],
+        "pid": 9902,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-7g7jj87l/program.nvm"
+        ],
+        "pid": 9906,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-7g7jj87l/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-7g7jj87l/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 9907,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "Testing process_run:\n  Exit code: 0\n  Stdout: hello world\n\n  Stderr: \nTesting system (skipped - requires stdlib.h)\n=== Testing std::process ===\n\nTesting process_run:\n  Exit code: 0\n  Stdout: hello world\n\n  Stderr: \n\nTesting system (skipped - requires stdlib.h)\n\nAll tests passed!\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-7g7jj87l/program.nvm': import 0 (process_run) requires an exact builtin host ABI; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_pub_extern_fn.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_pub_extern_fn.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tre3i1cg/program.nvm"
+        ],
+        "pid": 9977,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tre3i1cg/program.nvm"
+        ],
+        "pid": 9979,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tre3i1cg/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tre3i1cg/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 9980,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "=== Testing pub extern fn Parser Support ===\n\nParsing Test: \u2705 PASSED\n\n\u2705 pub extern fn syntax is now supported!\n\nWhat works:\n  \u2705 Parser accepts 'pub extern fn' syntax\n  \u2705 Parser accepts 'extern fn' syntax (private)\n  \u2705 AST stores is_pub flag for extern functions\n  \u2705 No syntax errors\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tre3i1cg/program.nvm': import 0 (my_private_c_func) requires an exact builtin host ABI; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_pybridge_full.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_pybridge_full.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ds920ugh/program.nvm"
+        ],
+        "pid": 9996,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ds920ugh/program.nvm"
+        ],
+        "pid": 10126,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ds920ugh/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ds920ugh/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 10127,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018pybridge_ensure_venv\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:42: warning: \u2018/venvs/\u2019 directive output may be truncated writing 7 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |                                          ^~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:5: note: \u2018snprintf\u2019 output between 24 and 4119 bytes into a destination of size 4096\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:44: warning: \u2018/wheel-cache\u2019 directive output may be truncated writing 12 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |                                            ^~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:5: note: \u2018snprintf\u2019 output between 13 and 4108 bytes into a destination of size 4096\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:50: warning: \u2018/requirements.txt\u2019 directive output may be truncated writing 17 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |                                                  ^~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:13: note: \u2018snprintf\u2019 output between 18 and 4113 bytes into a destination of size 4096\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:148:22: warning: \u2018%s\u2019 directive output may be truncated writing up to 4095 bytes into a region of size between 4079 and 8174 [-Wformat-truncation=]\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                                 ~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:147:13: note: \u2018snprintf\u2019 output between 69 and 12354 bytes into a destination of size 8192\n  147 |             snprintf(cmd, sizeof(cmd),\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018nl_pybridge_init\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018pybridge_ensure_venv\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:42: warning: \u2018/venvs/\u2019 directive output may be truncated writing 7 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |                                          ^~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:5: note: \u2018snprintf\u2019 output between 24 and 4119 bytes into a destination of size 4096\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:44: warning: \u2018/wheel-cache\u2019 directive output may be truncated writing 12 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |                                            ^~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:5: note: \u2018snprintf\u2019 output between 13 and 4108 bytes into a destination of size 4096\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:50: warning: \u2018/requirements.txt\u2019 directive output may be truncated writing 17 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |                                                  ^~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:13: note: \u2018snprintf\u2019 output between 18 and 4113 bytes into a destination of size 4096\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:148:22: warning: \u2018%s\u2019 directive output may be truncated writing up to 4095 bytes into a region of size between 4079 and 8174 [-Wformat-truncation=]\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                                 ~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:147:13: note: \u2018snprintf\u2019 output between 69 and 12354 bytes into a destination of size 8192\n  147 |             snprintf(cmd, sizeof(cmd),\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018nl_pybridge_init\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018pybridge_ensure_venv\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:42: warning: \u2018/venvs/\u2019 directive output may be truncated writing 7 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |                                          ^~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:5: note: \u2018snprintf\u2019 output between 24 and 4119 bytes into a destination of size 4096\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:44: warning: \u2018/wheel-cache\u2019 directive output may be truncated writing 12 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |                                            ^~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:5: note: \u2018snprintf\u2019 output between 13 and 4108 bytes into a destination of size 4096\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:50: warning: \u2018/requirements.txt\u2019 directive output may be truncated writing 17 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |                                                  ^~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:13: note: \u2018snprintf\u2019 output between 18 and 4113 bytes into a destination of size 4096\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:148:22: warning: \u2018%s\u2019 directive output may be truncated writing up to 4095 bytes into a region of size between 4079 and 8174 [-Wformat-truncation=]\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                                 ~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:147:13: note: \u2018snprintf\u2019 output between 69 and 12354 bytes into a destination of size 8192\n  147 |             snprintf(cmd, sizeof(cmd),\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018nl_pybridge_init\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018pybridge_ensure_venv\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:42: warning: \u2018/venvs/\u2019 directive output may be truncated writing 7 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |                                          ^~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:5: note: \u2018snprintf\u2019 output between 24 and 4119 bytes into a destination of size 4096\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:44: warning: \u2018/wheel-cache\u2019 directive output may be truncated writing 12 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |                                            ^~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:5: note: \u2018snprintf\u2019 output between 13 and 4108 bytes into a destination of size 4096\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:50: warning: \u2018/requirements.txt\u2019 directive output may be truncated writing 17 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |                                                  ^~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:13: note: \u2018snprintf\u2019 output between 18 and 4113 bytes into a destination of size 4096\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:148:22: warning: \u2018%s\u2019 directive output may be truncated writing up to 4095 bytes into a region of size between 4079 and 8174 [-Wformat-truncation=]\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                                 ~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:147:13: note: \u2018snprintf\u2019 output between 69 and 12354 bytes into a destination of size 8192\n  147 |             snprintf(cmd, sizeof(cmd),\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018nl_pybridge_init\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ds920ugh/program.nvm': import 0 (nl_pybridge_init) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_pybridge_matplotlib_smoke.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_pybridge_matplotlib_smoke.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xitxebfh/program.nvm"
+        ],
+        "pid": 10143,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xitxebfh/program.nvm"
+        ],
+        "pid": 10219,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xitxebfh/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xitxebfh/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 10220,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xitxebfh/program.nvm': import 0 (mpl_init) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_pybridge_smoke.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_pybridge_smoke.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ubk20n_7/program.nvm"
+        ],
+        "pid": 10236,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ubk20n_7/program.nvm"
+        ],
+        "pid": 10327,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ubk20n_7/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ubk20n_7/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 10328,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018pybridge_ensure_venv\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:42: warning: \u2018/venvs/\u2019 directive output may be truncated writing 7 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |                                          ^~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:5: note: \u2018snprintf\u2019 output between 24 and 4119 bytes into a destination of size 4096\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:44: warning: \u2018/wheel-cache\u2019 directive output may be truncated writing 12 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |                                            ^~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:5: note: \u2018snprintf\u2019 output between 13 and 4108 bytes into a destination of size 4096\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:50: warning: \u2018/requirements.txt\u2019 directive output may be truncated writing 17 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |                                                  ^~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:13: note: \u2018snprintf\u2019 output between 18 and 4113 bytes into a destination of size 4096\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:148:22: warning: \u2018%s\u2019 directive output may be truncated writing up to 4095 bytes into a region of size between 4079 and 8174 [-Wformat-truncation=]\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                                 ~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:147:13: note: \u2018snprintf\u2019 output between 69 and 12354 bytes into a destination of size 8192\n  147 |             snprintf(cmd, sizeof(cmd),\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018nl_pybridge_init\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018pybridge_ensure_venv\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:42: warning: \u2018/venvs/\u2019 directive output may be truncated writing 7 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |                                          ^~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:124:5: note: \u2018snprintf\u2019 output between 24 and 4119 bytes into a destination of size 4096\n  124 |     snprintf(venv_dir, sizeof(venv_dir), \"%s/venvs/%016llx\", base_dir, (unsigned long long)hash);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:44: warning: \u2018/wheel-cache\u2019 directive output may be truncated writing 12 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |                                            ^~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:125:5: note: \u2018snprintf\u2019 output between 13 and 4108 bytes into a destination of size 4096\n  125 |     snprintf(cache_dir, sizeof(cache_dir), \"%s/wheel-cache\", base_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:131:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  131 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:50: warning: \u2018/requirements.txt\u2019 directive output may be truncated writing 17 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |                                                  ^~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:144:13: note: \u2018snprintf\u2019 output between 18 and 4113 bytes into a destination of size 4096\n  144 |             snprintf(req_file, sizeof(req_file), \"%s/requirements.txt\", venv_dir);\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:148:22: warning: \u2018%s\u2019 directive output may be truncated writing up to 4095 bytes into a region of size between 4079 and 8174 [-Wformat-truncation=]\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                                 ~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:147:13: note: \u2018snprintf\u2019 output between 69 and 12354 bytes into a destination of size 8192\n  147 |             snprintf(cmd, sizeof(cmd),\n      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~\n  148 |                      \"PIP_CACHE_DIR=\\\"%s\\\" \\\"%s\\\" -m pip install --disable-pip-version-check -r \\\"%s\\\"\",\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n  149 |                      cache_dir, venv_python, req_file);\n      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c: In function \u2018nl_pybridge_init\u2019:\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:48: warning: \u2018/bin/python\u2019 directive output may be truncated writing 11 bytes into a region of size between 1 and 4096 [-Wformat-truncation=]\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |                                                ^~~~~~~~~~~~~~~\n/home/runner/work/nanolang/nanolang/modules/pybridge/pybridge.c:331:5: note: \u2018snprintf\u2019 output between 12 and 4107 bytes into a destination of size 4096\n  331 |     snprintf(venv_python, sizeof(venv_python), \"%s/bin/python\", venv_dir);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-ubk20n_7/program.nvm': import 0 (nl_pybridge_init) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_repl_history.nano",
+    "phase": "producer",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_repl_history.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-q3mafa9x/program.nvm"
+        ],
+        "pid": 10398,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "[Module] Package 'readline' not found for module 'readline'\n[Module] I will not install system packages during compilation without NANO_ALLOW_PACKAGE_INSTALL=1. Install dependencies manually or opt in for a trusted build.\nI could not build foreign support for /home/runner/work/nanolang/nanolang/modules/readline/readline.nano\n"
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_std_collections.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_std_collections.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-z2woc8qr/program.nvm"
+        ],
+        "pid": 10881,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-z2woc8qr/program.nvm"
+        ],
+        "pid": 10904,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-z2woc8qr/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-z2woc8qr/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 10905,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-z2woc8qr/program.nvm': import 0 (nl_sb_new) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_std_lib_collections.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_std_lib_collections.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-1evvck9x/program.nvm"
+        ],
+        "pid": 11024,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-1evvck9x/program.nvm"
+        ],
+        "pid": 11071,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-1evvck9x/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-1evvck9x/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 11072,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-1evvck9x/program.nvm': import 0 (nl_sb_new) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_std_modules_env_process_fs_binary.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_std_modules_env_process_fs_binary.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-5j77aisg/program.nvm"
+        ],
+        "pid": 11142,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-5j77aisg/program.nvm"
+        ],
+        "pid": 11240,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-5j77aisg/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-5j77aisg/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 11241,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "Warning: Function 'array_contains_string' is missing a shadow test\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-5j77aisg/program.nvm': I cannot assign conflicting kinds to a function parameter or aggregate field (function 28, offset 190: int64_t versus nrec_t at result field 0 of function 28)\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/test_std_peg.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/test_std_peg.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xgxpco2s/program.nvm"
+        ],
+        "pid": 11309,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xgxpco2s/program.nvm"
+        ],
+        "pid": 11340,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xgxpco2s/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xgxpco2s/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 11341,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-xgxpco2s/program.nvm': import 0 (nl_peg_compile) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/user_guide/ug_patterns_logging_trace_coverage.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/user_guide/ug_patterns_logging_trace_coverage.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-f1x7_vmu/program.nvm"
+        ],
+        "pid": 12731,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-f1x7_vmu/program.nvm"
+        ],
+        "pid": 12733,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-f1x7_vmu/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-f1x7_vmu/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 12734,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "[INFO] test: info message\n[ERROR] test: error message\n[WARN] test: Warning message\n[FATAL] test: Fatal error message\n[INFO] test: This is an info message\n[ERROR] test: This is an error message\n[INFO] Simple info message\n[WARN] Warning message\n[ERROR] Error message\n[FATAL] Fatal message\n========================================\nCoverage Report\n========================================\nTotal coverage points: 1\n\nFile:Line:Column - Hit Count\n----------------------------------------\nshadow:2:3 - 1 hits\n========================================\n========================================\nPerformance Timing Report\n========================================\nLabel - Calls - Total Time (ms) - Avg Time (ms)\n----------------------------------------\nreport - 1 calls - 0 ms - 0 ms avg\n========================================\n========================================\nExecution Trace\n========================================\nTotal events: 1\n\nTimestamp - Type - Location - Details\n----------------------------------------\n0 - CALL - shadow - test\n========================================\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-f1x7_vmu/program.nvm': import 0 (nl_get_time_ms) requires an exact builtin host ABI; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/nl_control_match.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/nl_control_match.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-h6z3p5h1/program.nvm"
+        ],
+        "pid": 6887,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-h6z3p5h1/program.nvm"
+        ],
+        "pid": 6889,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-h6z3p5h1/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-h6z3p5h1/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 6890,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "Warning at line 35, column 5: Unused variable 'n'\nWarning at line 56, column 5: Unused variable 'n'\nWarning: Function 'add_one' is missing a shadow test\nWarning at line 80, column 5: Unused variable 'n'\nWarning at line 125, column 5: Unused variable 'r'\nWarning at line 125, column 5: Unused variable 'g'\nWarning at line 125, column 5: Unused variable 'b'\nnl_control_match: All match arm binding tests passed!\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-h6z3p5h1/program.nvm': function 5: AGG_GET field is out of range\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/unit/test_launcher_capture.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/unit/test_launcher_capture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tm4kc2e8/program.nvm"
+        ],
+        "pid": 13561,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tm4kc2e8/program.nvm"
+        ],
+        "pid": 13728,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tm4kc2e8/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tm4kc2e8/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 13729,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "[runtime:examples/internal/launcher_capture_probe.nano] hello from stdout\nfatal error: probe exploded\n\nlauncher capture OK\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-tm4kc2e8/program.nvm': import 0 (nl_os_process_run) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/unit/test_mac_exec_once.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/unit/test_mac_exec_once.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-8_2r0tkm/program.nvm"
+        ],
+        "pid": 13090,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-8_2r0tkm/program.nvm"
+        ],
+        "pid": 13190,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-8_2r0tkm/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-8_2r0tkm/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 13191,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "Assertion failed - filed task: \n   Location: test.nano:1\n   Priority: P4\nAssertion failed - filed task: \n  Title: \n  Priority: P4\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-8_2r0tkm/program.nvm': import 41 (nl_os_process_run) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  },
+  {
+    "source": "/home/runner/work/nanolang/nanolang/tests/unit/test_mac_exec_once_vm.nano",
+    "phase": "publisher",
+    "commands": [
+      {
+        "phase": "producer",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/tests/unit/test_mac_exec_once_vm.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-l3hokqir/program.nvm"
+        ],
+        "pid": 13284,
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "--verify-only",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-l3hokqir/program.nvm"
+        ],
+        "pid": 13362,
+        "exit_code": 0
+      },
+      {
+        "phase": "publisher",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+          "/home/runner/work/nanolang/nanolang/.test_output/junit-seed-aot/publisher.nvm",
+          "--",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-l3hokqir/program.nvm",
+          "/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-l3hokqir/program",
+          "/home/runner/work/nanolang/nanolang"
+        ],
+        "pid": 13363,
+        "exit_code": 1
+      }
+    ],
+    "errors": {
+      "producer.stderr": "Assertion failed - filed task: \n   Location: test.nano:1\n   Priority: P4\nAssertion failed - filed task: \n  Title: \n  Priority: P4\n",
+      "publisher.stderr": "I cannot translate '/home/runner/work/nanolang/nanolang/.test_output/.junit-seed-aot-l3hokqir/program.nvm': import 26 (nl_os_process_run) is artifact-backed and requires an exact library binding and typed value adapter; nvm2c refuses CALL_EXTERN\n",
+      "verify.stderr": ""
+    }
+  }
+]
