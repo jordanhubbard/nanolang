@@ -1,0 +1,9 @@
+# I retain my readline raw-result alias
+
+At source94c9026cf588b2257fc22ae10c7a70a9b6ca8543 I compile the unchanged `pair.nano` here with both `bin/nanoc_c` and `bin/nano_virt --emit-nvm`. Each compile and each subsequent execution receives fresh input bytes `first\nsecond\n`. Compilation retains its original120-second limit, execution60 seconds, and ordinary shadows retain their default10 seconds. I retain commands, exits, stdout/stderr and the original provider/header/metadata bytes in this directory.
+
+Both producers complete successfully, including the root's meaningful shadow. The VM executable completes successfully. The C-native executable exits1 with `Contract violation at line 5: (== first "first")`: the second raw read overwrites the static buffer referenced by the first value. Successful interpreter shadows do not establish this executable's behavior. This is a demonstrated current correctness defect under #1282, additional to the original native translator's readline adapter refusal.
+
+I preserve both assertions and both input lines. I require snapshot semantics across later reads, history mutation/cleanup and collections, plus blank/EOF/long-line behavior and compatible provider cleanup before admitting the fifteen exact foreign wrappers. The original provider mixes allocated core-read success with static EOF/fallback strings, while raw/history return borrowed storage. Its header also omits two implemented history signatures. I do not declare those ownership contracts complete or change their metadata to promise that static memory can be freed.
+
+The manifest records the baseline revision, input bytes and SHA256 of each retained file. This is failure evidence, not a passing test or release acceptance. My remaining native corpus result stays219/18 until a complete corrected run is executed.
