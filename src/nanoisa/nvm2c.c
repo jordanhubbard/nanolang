@@ -7144,6 +7144,51 @@ static int module_has_arr_op_tag(const NvmModule *mod, uint8_t op, uint8_t tag) 
     return 0;
 }
 
+/* I retain exact validation of every declaration claiming a known adapter,
+ * including unused declarations. Unknown names grant no host-call authority. */
+static int import_declaration_only(const NvmModule *mod, uint32_t index) {
+    if (!mod->imports || !mod->string_lengths || index >= mod->import_count) return 0;
+    const NvmImportEntry *imp = &mod->imports[index];
+    const char *module = nvm_get_string(mod, imp->module_name_idx);
+    const char *name = nvm_get_string(mod, imp->function_name_idx);
+    if (!module || !name || !name[0] ||
+        mod->string_lengths[imp->module_name_idx] != strlen(module) ||
+        mod->string_lengths[imp->function_name_idx] != strlen(name) ||
+        !((imp->kind == NVM_IMPORT_FFI && !module[0]) ||
+          (imp->kind == NVM_IMPORT_ARTIFACT && module[0] == '/'))) return 0;
+    const Nvm2cHost *groups[] = {host_adapters, artifact_adapters, regex_adapters, bstring_adapters};
+    const size_t counts[] = {sizeof host_adapters / sizeof host_adapters[0],
+        sizeof artifact_adapters / sizeof artifact_adapters[0],
+        sizeof regex_adapters / sizeof regex_adapters[0],
+        sizeof bstring_adapters / sizeof bstring_adapters[0]};
+    for (size_t group = 0; group < sizeof groups / sizeof groups[0]; ++group)
+        for (size_t i = 0; i < counts[group]; ++i)
+            if (!strcmp(name, groups[group][i].name)) return 0;
+    for (size_t i = 0; i < sizeof typed_artifact_adapters / sizeof typed_artifact_adapters[0]; ++i)
+        if (!strcmp(name, typed_artifact_adapters[i].host.name)) return 0;
+    return 1;
+}
+
+/* I require an ABI only for an import referenced by an actual instruction.
+ * A declaration-only result requires complete decoding of every function. */
+static int module_import_referenced(const NvmModule *mod, uint32_t index) {
+    for (uint32_t f = 0; f < mod->function_count; ++f) {
+        const NvmFunctionEntry *fn = &mod->functions[f];
+        if (fn->code_offset > mod->code_size ||
+            fn->code_length > mod->code_size - fn->code_offset) return -1;
+        for (size_t pc = 0; pc < fn->code_length;) {
+            DecodedInstruction instruction;
+            uint32_t size = isa_decode(mod->code + fn->code_offset + pc,
+                                       fn->code_length - pc, &instruction);
+            if (!size) return -1;
+            if (instruction.opcode == OP_CALL_EXTERN && instruction.operands[0].u32 == index)
+                return 1;
+            pc += size;
+        }
+    }
+    return 0;
+}
+
 static int module_uses_host(const NvmModule *mod, const char *name) {
     for (uint32_t i = 0; i < mod->function_count; ++i) {
         const NvmFunctionEntry *fn = &mod->functions[i];
@@ -8782,6 +8827,13 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     }
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         if (!import_host(mod, i)) {
+            int referenced = module_import_referenced(mod, i);
+            if (!referenced && import_declaration_only(mod, i)) continue;
+            if (referenced < 0) {
+                if (err && err_len) snprintf(err, err_len,
+                    "I cannot decode every foreign declaration reference");
+                return NULL;
+            }
             const char *name = mod->imports ? nvm_get_string(mod, mod->imports[i].function_name_idx) : NULL;
             if (err && err_len) {
                 if (mod->imports && mod->imports[i].kind == NVM_IMPORT_ARTIFACT)

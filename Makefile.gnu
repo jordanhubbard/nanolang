@@ -617,6 +617,12 @@ test-native-functional-callbacks: nano_virt nvm2c nanoisa_dump nano_vm
 test-native-product-pipeline: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_native_product_pipeline
 
+.PHONY: test-native-unused-imports
+test-native-unused-imports: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_native_unused_imports
+
+test-units: test-native-unused-imports
+
 .PHONY: test-native-record-variant
 test-native-record-variant: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_native_record_variant
