@@ -594,6 +594,21 @@ static const Nvm2cHost artifact_adapters[] = {
 /* I keep exact heterogeneous artifact signatures separate from string-only hosts. */
 typedef struct { Nvm2cHost host; uint8_t parameters[6]; } Nvm2cTypedHost;
 static const Nvm2cTypedHost typed_artifact_adapters[] = {
+    {{"rl_readline_wrapper", "nhost_readline", 1, TAG_VOID, TAG_STRING}, {TAG_STRING}},
+    {{"rl_hit_eof_wrapper", "nhost_readline", 0, TAG_VOID, TAG_INT}, {TAG_VOID}},
+    {{"rl_raw_getline_wrapper", "nhost_readline", 1, TAG_VOID, TAG_STRING}, {TAG_STRING}},
+    {{"rl_add_history_wrapper", "nhost_readline", 1, TAG_VOID, TAG_VOID}, {TAG_STRING}},
+    {{"rl_clear_history_wrapper", "nhost_readline", 0, TAG_VOID, TAG_VOID}, {TAG_VOID}},
+    {{"rl_history_length_wrapper", "nhost_readline", 0, TAG_VOID, TAG_INT}, {TAG_VOID}},
+    {{"rl_history_get_wrapper", "nhost_readline", 1, TAG_VOID, TAG_STRING}, {TAG_INT}},
+    {{"rl_initialize_wrapper", "nhost_readline", 0, TAG_VOID, TAG_INT}, {TAG_VOID}},
+    {{"rl_cleanup_wrapper", "nhost_readline", 0, TAG_VOID, TAG_VOID}, {TAG_VOID}},
+    {{"rl_input_available_wrapper", "nhost_readline", 0, TAG_VOID, TAG_INT}, {TAG_VOID}},
+    {{"rl_set_prompt_wrapper", "nhost_readline", 1, TAG_VOID, TAG_VOID}, {TAG_STRING}},
+    {{"rl_read_history_wrapper", "nhost_readline", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"rl_write_history_wrapper", "nhost_readline", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"rl_stifle_history_wrapper", "nhost_readline", 1, TAG_VOID, TAG_VOID}, {TAG_INT}},
+    {{"rl_append_history_wrapper", "nhost_readline", 2, TAG_VOID, TAG_INT}, {TAG_INT, TAG_STRING}},
     {{"nl_sb_new", "nhost_stringbuilder", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
     {{"nl_sb_with_capacity", "nhost_stringbuilder", 1, TAG_VOID, TAG_OPAQUE}, {TAG_INT}},
     {{"nl_sb_append", "nhost_stringbuilder", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING}},
@@ -713,7 +728,7 @@ static bool context_artifact_adapter(const Nvm2cHost *host) {
 }
 static bool typed_artifact_adapter(const Nvm2cHost *host) {
     return json_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
-        (!strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
+        (!strcmp(host->c_name, "nhost_readline") || !strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product") || !strcmp(host->c_name, "nhost_stringbuilder")));
 }
 static uint8_t host_parameter(const Nvm2cHost *host, uint8_t index) {
