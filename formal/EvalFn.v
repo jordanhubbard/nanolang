@@ -895,7 +895,7 @@ From Stdlib Require ExtrOcamlZBigInt.
 Extraction Language OCaml.
 
 Extract Inductive bool => "bool" [ "true" "false" ].
-Extract Inductive nat => "int" [ "0" "succ" ]
+Extract Inductive nat => "int" [ "0" "Stdlib.succ" ]
   "(fun fO fS n -> if n = 0 then fO () else fS (n - 1))".
 Extract Inductive list => "list" [ "[]" "(::)" ].
 Extract Inductive prod => "( * )" [ "(,)" ].
