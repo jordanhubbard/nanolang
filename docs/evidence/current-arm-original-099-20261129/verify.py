@@ -85,6 +85,7 @@ assert q['source_head']==P and q['observer_revision']==run['head_sha'] and q['ho
 assert q['terminal'] and q['functional_gate_passed'] and q['all_guards_match'] and q['qualified_guards_match']
 assert q['prerequisite_current_stage2'] and not q['prerequisite_reconstructed'] and not q['whole_release']
 assert q['discovered_methods']==q['tests_run']==20
+assert len(q['temporary_roots'])==50 and len(set(q['temporary_roots']))==42
 assert q['errors']==q['failures']==q['skips']==0
 for family in ['source','tools','images']:assert q[family+'_before']==q[family+'_after']
 for name,digest in q['source_before'].items():assert records[guarded['consumers/'+name]]['sha256']==digest
