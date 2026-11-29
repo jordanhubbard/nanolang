@@ -1,5 +1,17 @@
 # 5.1 Scope - One IR
 
+## My approved delivery split — 2026-11-28
+
+My owner approves [the current delivery plan](RELEASE_DELIVERY_PLAN.md) after audit #1276. My operative5.1 scope is the **existing C-backed One IR product**, with 33 primary headline commitments (B0/M1/M7) and every correctness, lifetime, sanitizer, original test/corpus, exact-platform, CI, canonical integration, documentation and publication gate reachable through shipped 5.1 paths. A failing supported behavior cannot move out merely because its broader parent is later.
+
+I assign20 broader ownership/runtime, metadata/reconstruction/profile and File/Result/Socket completion commitments to **v5.2.0**, the complete pure NanoLang translator/cutover epic to **v5.3.0**, and Literate AI native lifecycle to **independent infrastructure**. I retain all 55 commitments and all 69 historical entries; I complete or delete none by moving it. My [per-entry approved JSON](RELEASE_DELIVERY_PLAN.json) gives every entry a destination and preserves all eight optional/five deferred/one obsolete classifications. My audit's older proposed-only flags and all 55-in 5.1 statements describe the pre-approval checkpoint, not current release authority.
+
+My current 5.1 native flow remains verified NanoISA→the existing C nvm2c→host C compiler. Required raw Stage1/Stage2 equality, native independence from VM execution, install/no-C-seed, complete original corpus, Linux/Darwin and sanitizers remain. Original native entry points/source authority remain valid without a Literate AI execution receipt. I grant no automatic new profile admission and change no case, assertion, deadline or repository rule.
+
+## Historical complete program contract — retained verbatim
+
+The dated additions and Required/Done/Implemented labels below retain the original program contract and evidence boundaries. The approved per-entry destinations above supersede their old single-release placement. In particular NANOISA-NANOLANG-C-001 now belongs 5.3 and LITAI-001 belongs infrastructure; they remain required deliverables there.
+
 ## Additional required 5.1 architecture, 2026-11-20
 
 **Required (NANOISA-NANOLANG-C-001):** Under [#1142](https://github.com/jordanhubbard/nanolang/issues/1142)

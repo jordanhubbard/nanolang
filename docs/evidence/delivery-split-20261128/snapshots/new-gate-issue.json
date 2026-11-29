@@ -1,0 +1,13 @@
+{
+  "body": "I find a concrete mismatch while applying the owner-approved split under#1277: scripts/release.sh:check_github_release_scope selects any issue/PR body containing v5.1.0 even when its broader contract has an exact owner-approved later/infrastructure disposition and matching live milestone. Preserving historical acceptance bodies therefore silently reinstates the superseded all-in-one release scope.\n\nI require one shared fail-closed classifier in skills/releasing/lib, used by the real release.sh gate and directly tested. An override requires the explicit approved per-item plan, matching current delivery/milestone and approved-disposition marker; conflicting labels/destinations, missing/unapproved plans, unknown items and current/mixed product issues remain blocking. All original release tests/assertions and native/corpus/platform/sanitizer/version/publication gates stay intact.\n\nI own this bounded release-control correction on work/5.1-release-recovery-20261125 in the volume-backed publisher, alongside#1277. I touch release scope plumbing and add focused tests; no compiler/runtime/product admission or original timeout changes. Acceptance: execute real shell scope-gate path with recorded issue/PR fixtures; test legitimate future history, current mixed/loader cases, wrong destination, stale label, missing/unapproved plan, unknown history and no-network failure. Preserve plan entries and current blockers, then commit/push evidence and verify tracking.\n",
+  "labels": [],
+  "milestone": {
+    "number": 3,
+    "title": "v5.1.0",
+    "description": "I qualify and release the existing C-backed One IR product. I retain all supported-path correctness, lifetime, original tests/budgets, sanitizer, pinned corpus, Linux/Darwin, integration and publication gates. Approved delivery split: primary B0/M1/M7 obligations; broader completion belongs5.2, pure translator5.3, Literate AI independent infrastructure. #976/#1277.",
+    "dueOn": null
+  },
+  "number": 1279,
+  "title": "Honor approved delivery dispositions in my release scope gate",
+  "url": "https://github.com/jordanhubbard/nanolang/issues/1279"
+}

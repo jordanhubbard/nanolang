@@ -1,5 +1,13 @@
 # My 5.1 requirement inventory — 2026-10-11
 
+## My approved current release boundary — 2026-11-28
+
+My owner approves the split in [my delivery plan](RELEASE_DELIVERY_PLAN.md), applied under #1277. My primary allocation is33 existing-One-IR commitments for 5.1,20 broader ownership/metadata/reconstruction/services commitments for 5.2, one pure-translator epic for 5.3 and one independent Literate AI infrastructure epic. I preserve all 55 program commitments and14 existing excluded entries. These are destination counts, not readiness or effort percentages.
+
+Within the 33 primary5.1 entries the audit records16 bounded historical completions, five existing implementations awaiting broader qualification, one partial compiler-subset obligation, one unresolved historical evaluator gate and ten final integration/release gates. All supported-path correctness/lifetime/sanitizer/test/corpus/platform/integration/publication obligations remain5.1 gates even when discovered under a later parent. Mixed/current bugs and unclassified work stay5.1 conservatively. No item becomes complete through a milestone move.
+
+The current Linux Stage2 emitter setup failure #1253/#1265, Puck-owned loader sanitizer #1252, required sanitizer restoration #1053 and exact candidate/core corpus/source retirement/canonical landing remain open. Future full pure-translator and Literate AI adoption no longer gate5.1. My earlier audit and dated inventories below are immutable historical assessments; the approved per-entry plan and corresponding current GitHub milestones now define delivery.
+
 ## My current item-by-item audit — 2026-11-28
 
 My [current 55-required-item reconciliation](RELEASE_5.1_RECONCILIATION.md) and [checked69-entry inventory](evidence/release-reconciliation-20261128/README.md) supersede the older counts below for present planning. I retain 16 recorded bounded completions, six implemented entries awaiting broader qualification, two mapped/local-qualified metadata/reconstruction entries,20 partial implementations, one unresolved historical evaluator gate and ten final integration/release obligations. These evidence classes are not a percentage of remaining engineering time or exact-candidate acceptance.

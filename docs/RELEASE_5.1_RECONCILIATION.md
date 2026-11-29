@@ -1,5 +1,9 @@
 # My 5.1 acceptance reconciliation and proposed milestones
 
+## My owner's decision — 2026-11-28
+
+My owner agrees with this report's delivery split. I apply it under [#1277](https://github.com/jordanhubbard/nanolang/issues/1277) in [my approved delivery plan](RELEASE_DELIVERY_PLAN.md): 33 primary commitments in 5.1,20 in 5.2, one pure-translator epic in 5.3 and one independent native-lifecycle epic. Shipped-path correctness and candidate gates remain mandatory. The audit below describes the earlier proposal and its immutable source/evidence snapshot; its “not approved” sentences are historical, superseded by this explicit decision and the per-entry plan. I preserve the original audit capsule and its verifier byte-for-byte.
+
 I audit integration `60def698d74e1538ee8721cda58c1a03e1df0fe4` on 2026-11-28 under [#1276](https://github.com/jordanhubbard/nanolang/issues/1276), parent [#976](https://github.com/jordanhubbard/nanolang/issues/976). My [checked inventory and full requirement matrix](evidence/release-reconciliation-20261128/README.md) account for every headline entry. I change no approved release scope, milestone assignment in GitHub, test, deadline, source behavior or publication policy.
 
 ## What is ready, and what the counts mean

@@ -1,5 +1,9 @@
 # My NanoLang NanoISA-to-C translator
 
+## My approved delivery — v5.3.0
+
+My owner assigns this complete NanoLang translator/cutover contract to [v5.3.0](https://github.com/jordanhubbard/nanolang/milestone/5), under #1142 and [the approved delivery plan](RELEASE_DELIVERY_PLAN.md). I retain the existing C-backed One IR compiler/native path for 5.1. Current compiler/C-translator/runtime correctness issues remain5.1 blockers even when a future translator test found them. This deferral changes no case, assertion, deadline or admission boundary. The historical5.1/all 69 statements below retain their original checkpoint meaning; they do not restore the superseded single-release placement.
+
 I track this implementation under [#1142](https://github.com/jordanhubbard/nanolang/issues/1142).
 My release path is source → NanoISA → NanoVM, or source → NanoISA → C emitted
 by NanoLang code → host C compiler → standalone native binary. I keep the

@@ -1,0 +1,3341 @@
+{
+  "application_issue": 1277,
+  "approval": {
+    "approved": true,
+    "date": "2026-11-28",
+    "owner_message": "I agree with the suggestions",
+    "source": "I explicitly accept the recommendation in audit1276, following its published delivery split."
+  },
+  "assertions_changed": false,
+  "audit_manifest_sha256": "9963732e400111741d75a6e4f3cc8591150ba0f1b0261e4e9c56127ef82f49f3",
+  "captured_at_utc": "2026-11-29T05:41:21.458664+00:00",
+  "counts": {
+    "deferred": 5,
+    "historical_headline": 69,
+    "obsolete": 1,
+    "optional": 8,
+    "primary_by_delivery": {
+      "Native lifecycle infrastructure": 1,
+      "v5.1.0": 33,
+      "v5.2.0": 20,
+      "v5.3.0": 1
+    },
+    "required_program_commitments": 55
+  },
+  "current_blockers": [
+    {
+      "also": [
+        1265
+      ],
+      "issue": 1253,
+      "reason": "I must localize/correct the actual retained60def Stage2 emitter factory timeout at its unchanged300-second command limit and pass fresh complete original qualification."
+    },
+    {
+      "also": [
+        1053
+      ],
+      "issue": 1252,
+      "reason": "Puck retains the loader sanitizer repair; complete affected sanitized/native/platform acceptance and blocking sanitizer restoration remain5.1."
+    },
+    {
+      "also": [
+        978,
+        979,
+        980,
+        981,
+        985,
+        986,
+        987,
+        1081
+      ],
+      "issue": 976,
+      "reason": "I must freeze and qualify the full existing supported source/retirement and pinned VM/C-AOT corpus, preserving all original cases and budgets."
+    },
+    {
+      "also": [
+        1049,
+        1051,
+        1280
+      ],
+      "issue": 976,
+      "reason": "I must land canonical integration and pass exact candidate/platform/sanitizer/CI/docs/publication gates; I change no ruleset in this planning task."
+    }
+  ],
+  "current_product_release": "v5.1.0",
+  "current_release_issue": 976,
+  "entries": [
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9511",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Replace the C seed ownership prototype with path-sensitive analysis; both frontends need the same affine rules.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9538",
+      "issues": [
+        998,
+        999,
+        1001,
+        1142
+      ],
+      "milestone": "M3",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Preserve verified ownership facts through the module, linker, reconstruction, and every shipped translator.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9547",
+      "issues": [
+        978,
+        990
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Connect generated File and Result descriptors to a verified service-call boundary; integer wrappers are not enough.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9549",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Integrate the reviewed five-method File descriptor query before executable service publication.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9551",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Qualify private File provenance and Result transfer and cleanup before public admission.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9558",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Complete File loops, indirect calls, multi-borrow calls, cleanup, source publication, and selected shadows.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9559",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Review matched File and Result flow through VM and native dispatch before changing public selection.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9560",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Qualify paired File generation and all shadows through the C seed, Stage 1, and Stage 2 on Linux and Darwin.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9561",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Admit File publicly only after verifier, VM, native, generated-binding, and real-file equivalence passes.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9563",
+      "issues": [
+        990
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Qualify one real local Socket lifecycle; service-handle migration requires a tested socket owner.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9564",
+      "issues": [
+        990
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Review the private Socket API and close/error policy before host operations.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9565",
+      "issues": [
+        990
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Qualify Socket lifecycle, refusal, fault, and adjacent File/capability controls on both hosts.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9566",
+      "issues": [
+        990
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Complete public network/WebSocket bindings and paired verified execution; the local pair alone is insufficient.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "deferred",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "deferred",
+      "id": "9567",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Qualify a real CUDA GPU buffer lifecycle; this needs explicit GPU hardware and does not block the portable One IR cut.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "deferred",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "deferred",
+      "id": "9568",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Review CUDA driver/context restoration on qualified hardware as part of the GPU lifecycle.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "deferred",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "deferred",
+      "id": "9569",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Run real GPU allocation, copy, release, context, and fault gates on qualified hardware.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "deferred",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "deferred",
+      "id": "9570",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Extend GPU acceptance to other platforms and public bindings after the portable 5.1 release.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9572",
+      "issues": [
+        990,
+        998,
+        1001
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Migrate real File, Socket, and capability handles after ownership and IR enforcement; GPU follows its deferred hardware gate.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "9575",
+      "issues": [
+        987,
+        998,
+        999,
+        1001
+      ],
+      "milestone": "M2",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Pass one affine matrix across both frontends, NanoISA, NanoVM, and AOT C.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9707",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Infer C-seed loop element metadata for inline and computed arrays; compiler-source lowering depends on valid loops.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9879",
+      "issues": [
+        985,
+        1181
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Propagate transitive foreign header paths through C-seed module compilation.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9882",
+      "issues": [
+        1266
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Reclaim shared static arrays and owned elements at an alias-safe interpreter boundary.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9902",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Define Boolean List syntax and backend parity before the compiler product claims list coverage. `List<bool>` now parses and the interpreter, native C and NanoVM backends share its boolean element contract (`tests/nl_types_bool_list.nano`).",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9941",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Reconcile the legacy `string_from_char` alias so VM and AOT resolve the same host contract; NanoVM exports the alias and `tests/test_one_ir_compiler.py` executes both names in both backends.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "9978",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Prevent ordinary record names from colliding with native runtime helper names. My [native record-name evidence](evidence/native-record-names-20261010/README.md) passes the original `NSType` fixture, record-array operations, imported records and external schema ABI.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "implemented_pending_qualification",
+      "delivery": "v5.1.0",
+      "id": "10055",
+      "issues": [
+        976,
+        1083,
+        1127
+      ],
+      "milestone": "M1",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Carry record and map globals through standalone AOT with correct runtime ownership. My [current local audit](evidence/generic-results-global-audit-20261010/README.md) passes both installed stages, C-frontend source execution and record-retention/refusal controls; final candidate/platform qualification remains required.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "implemented_pending_qualification",
+      "delivery": "v5.1.0",
+      "id": "10068",
+      "issues": [
+        986,
+        1147
+      ],
+      "milestone": "M1",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Bind imported globals and selective or qualified aliases in the standalone product. My [28-method shared suite](evidence/generic-results-global-audit-20261010/README.md) passes all three producer routes locally; final candidate/platform qualification remains required.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "implemented_pending_qualification",
+      "delivery": "v5.1.0",
+      "id": "10153",
+      "issues": [
+        1142,
+        1253
+      ],
+      "milestone": "M1",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Make `--emit-nvm` the self-hosted compiler's only backend and make binary output an explicit `nvm2c` plus `cc` pipeline. My [driver implementation](evidence/native-driver-cutover-20261007/README.md) and [structural bootstrap](evidence/structural-bootstrap-0c501dc4b/README.md) establish the product path; the exact-candidate gates below remain required.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.1.0",
+      "id": "10260",
+      "issues": [
+        978,
+        979,
+        981,
+        985,
+        986,
+        987,
+        1081,
+        1127
+      ],
+      "milestone": "M1",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Finish the self-hosted NanoISA lowering dual for the full compiler subset.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "10262",
+      "issues": [
+        1253,
+        1265
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Compile the compiler to `.nvm` through the C seed and then the self-hosted emitter.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "10264",
+      "issues": [
+        1253,
+        1265
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Compare Stage 1 and Stage 2 module bytes; native binary comparison remains a translator test.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "implemented_pending_qualification",
+      "delivery": "v5.1.0",
+      "id": "10266",
+      "issues": [
+        978,
+        979,
+        981
+      ],
+      "milestone": "M1",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Freeze and remove `transpiler.nano` from the product after the compiler module builds itself. My [emitter retirement](evidence/legacy-extern-retirement-20261009/README.md) removes the product source and passes an isolated Darwin bootstrap. The historical helper closure remains test-only; exact-candidate Linux/Darwin gates remain required.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "implemented_pending_qualification",
+      "delivery": "v5.1.0",
+      "id": "10269",
+      "issues": [
+        976
+      ],
+      "milestone": "M1",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Rename the transpiler compiler phase so the language pipeline ends at NanoISA. My [phase evidence](evidence/compiler-phases-20261008/README.md) records the NanoISA ordinal and distinct backend phase, with 36 passing controls. Integration and final-candidate qualification remain required.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "10272",
+      "issues": [
+        1142,
+        1193
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Make C11 the canonical AOT consumer of NanoISA without a VM process dependency.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "10278",
+      "issues": [
+        1142,
+        1193
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Cover compiler functions, records, control flow, arrays, strings, modules, and declared host ABI in `nvm2c`; `STR_EQ` is now native (`make test-nvm2c`, 2,431 passed).",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "10280",
+      "issues": [
+        1142,
+        1193
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Lower `CALL_EXTERN` only through the declared host ABI and refuse unsupported imports; `make test-nvm2c` (2,431 passed) covers the builtin and artifact adapters and the refusal path.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "recorded_complete",
+      "delivery": "v5.1.0",
+      "id": "10282",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Keep `wrapper_gen` explicitly packaged-interpreter-only in the CLI and documentation; the `-o` help and verbose output name a packaged interpreter, never native AOT (`make test-wrapper-packaged-interpreter`).",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "10400",
+      "issues": [
+        998
+      ],
+      "milestone": "M3",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Store local names in module metadata for useful reconstruction and diagnostics.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "mapped_locally_qualified",
+      "delivery": "v5.2.0",
+      "id": "10407",
+      "issues": [
+        998
+      ],
+      "milestone": "M3",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Preserve purity, affine, generic, effect, and exhaustiveness frontend facts in module metadata.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "mapped_locally_qualified",
+      "delivery": "v5.2.0",
+      "id": "10409",
+      "issues": [
+        999
+      ],
+      "milestone": "M3",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Recover structured `if`, `while`, and `return` from verified control flow for reconstruction.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "10419",
+      "issues": [
+        976,
+        1142
+      ],
+      "milestone": "M3",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Define verifier-enforced general and restricted compute profiles.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "unresolved_historical",
+      "delivery": "v5.1.0",
+      "id": "10494",
+      "issues": [
+        976,
+        1253
+      ],
+      "milestone": "M1",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Resolve the retained evaluator shadow failure before complete compiler-product acceptance.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "10618",
+      "issues": [
+        976,
+        1269
+      ],
+      "milestone": "M2",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Finish managed string-array ownership and target execution.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "10623",
+      "issues": [
+        1001,
+        1083,
+        1127,
+        1266
+      ],
+      "milestone": "M2",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Preserve aggregate and collection identity, mutation, and an explicit cycle policy on the managed runtime.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "10643",
+      "issues": [
+        1001
+      ],
+      "milestone": "M2",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Establish explicit ordinary heap-bearing record authority before nominal target admission.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.2.0",
+      "id": "10648",
+      "issues": [
+        1001,
+        1197,
+        1199
+      ],
+      "milestone": "M2",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Cover array elements, generics, imports, forward order, and remaining nominal record authority.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "obsolete",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "obsolete",
+      "id": "10656",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "The shared checked record selection row duplicates completed prior-order and forward-record execution rows; remaining authority is tracked at 10643 and 10648.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "optional",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "optional",
+      "id": "10661",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Implement exact declared host/module capability linkage and owned results for LLVM and Wasm.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "optional",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "optional",
+      "id": "10663",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Review the portable read-text linkage proposal as the first concrete portable host capability.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "optional",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "optional",
+      "id": "10664",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Qualify the read-text query, adapters, opt-in lowering, source publication, and installed links in ordered checkpoints.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "implemented_pending_qualification",
+      "delivery": "v5.2.0",
+      "id": "10669",
+      "issues": [
+        976
+      ],
+      "milestone": "M4",
+      "milestone_number": 4,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "Implement the private allowlisted read-text adapters and managed-copy ownership checkpoint. My [portable execution](evidence/portable-read-execution-20261010/README.md) and [installed text/byte gate](evidence/portable-byte-execution-20261010/README.md) exercise the adapters. Wasmtime execution and full capability/candidate coverage remain required.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "optional",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "optional",
+      "id": "10670",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Qualify native, LLVM, Wasmtime, and Node adapters with real files and denial/fault cleanup. The native adapter check stays with row 10664.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "optional",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "optional",
+      "id": "10671",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Extend portable linkage to byte and aggregate results and the remaining compiler capabilities.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "optional",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "optional",
+      "id": "10672",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Complete LLVM IR translation from NanoISA rather than from the NanoLang AST. I admit `ROT3` in the shared closed profile and lower it in `nvm2llvm`; VM/C/LLVM parity tests pass.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "optional",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "optional",
+      "id": "10673",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Complete WebAssembly translation from NanoISA rather than from the NanoLang AST. I translate verified NanoISA through the shared `nvm2llvm` closed profile, including `ROT3`; VM/C/LLVM/Wasmtime/import-free Node parity tests pass.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "optional",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "optional",
+      "id": "10674",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Cover the applicable language in both translators before exposing them as release targets. Until then I do not expose them as release targets.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "deferred",
+      "completed_by_scope_change": false,
+      "current_state": "excluded",
+      "delivery": "deferred",
+      "id": "10676",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "milestone_number": null,
+      "primary_gate": false,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": false,
+      "requirement": "Evaluate JVM, SPIR-V, PTX, OpenCL, and Metal translators; 5.1 does not ship every evaluated optional target.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "10680",
+      "issues": [
+        976,
+        1142,
+        1081
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Run one pinned module corpus through NanoVM and C AOT and compare semantics. LLVM and Wasm are an optional cross-check, not a gate.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "10684",
+      "issues": [
+        976,
+        1142
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Verify that `src_nano` emits `.nvm` as its only compiler product.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "10685",
+      "issues": [
+        976,
+        1142
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Verify that `nvm2c` products do not link `nano_vm`.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "10686",
+      "issues": [
+        976,
+        1253,
+        1265,
+        1142
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Verify byte-identical Stage 1 and Stage 2 `.nvm` products at the release revision.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "10687",
+      "issues": [
+        976,
+        1142,
+        1081
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Verify the pinned NanoVM and C AOT equivalence suite at the release revision.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "10688",
+      "issues": [
+        976,
+        978,
+        979,
+        981
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Verify that `transpiler.nano` is absent from the product compiler.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "1033",
+      "issues": [
+        976,
+        1276
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Reconcile completed roadmap rows with merged commits and authoritative GitHub issue states.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "closeout-1",
+      "issues": [
+        976,
+        1049,
+        1051,
+        1053,
+        1252,
+        1253
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Keep main CI green and run the clean release/platform gates on the exact candidate revision.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "closeout-2",
+      "issues": [
+        976
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Draft `RELEASE_5.1.md` after the required implementation rows close, using `RELEASE_5.0.md` as the format.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "release_gate",
+      "delivery": "v5.1.0",
+      "id": "closeout-3",
+      "issues": [
+        976
+      ],
+      "milestone": "M7",
+      "milestone_number": 3,
+      "primary_gate": true,
+      "release_acceptance": "I reapply the full corpus/product/platform/sanitizer/CI/docs/publication gate to each approved product release.",
+      "required": true,
+      "requirement": "Tag and publish `v5.1.0` after the complete scope and exact-candidate release gates pass. My user's instruction to finish and release 5.1 includes publication; an implementation checkpoint alone does not complete that instruction.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "Native lifecycle infrastructure",
+      "id": "LITAI-001",
+      "issues": [
+        1039,
+        1041,
+        1042,
+        1044,
+        1053
+      ],
+      "milestone": "M6",
+      "milestone_number": 6,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "I adopt Literate AI with native unit authority, locks, lifecycle parity and current independent receipts.",
+      "shipped_5_1_correctness_waived": false
+    },
+    {
+      "classification": "required",
+      "completed_by_scope_change": false,
+      "current_state": "partial",
+      "delivery": "v5.3.0",
+      "id": "NANOISA-NANOLANG-C-001",
+      "issues": [
+        1142,
+        1262,
+        1275
+      ],
+      "milestone": "M5",
+      "milestone_number": 5,
+      "primary_gate": true,
+      "release_acceptance": "I retain the original bounded/full acceptance and actual source/platform evidence for this destination.",
+      "required": true,
+      "requirement": "I implement and install my complete NanoISA-to-C translator in NanoLang, including compiler products and paired qualification.",
+      "shipped_5_1_correctness_waived": false
+    }
+  ],
+  "execution_milestones": [
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.1.0",
+      "depends_on": [],
+      "exit": "I retain and localize the actual60def Stage2 emitter setup timeout, demonstrate any correction with original positive/negative controls, then pass fresh bootstrap17/native36/emitter12 at original1800/30/default10/300 budgets. I do not rerun an unchanged factory as diagnosis.",
+      "id": "M1.1",
+      "issues": [
+        1253,
+        1265
+      ],
+      "parent": "M1",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.1.0",
+      "depends_on": [],
+      "exit": "I receive the Puck-owned cache loader correction, preserve directory/invalid-size/old-output cases and pass the full original affected sanitizer cohorts without suppressions or changed assertions.",
+      "id": "M1.2",
+      "issues": [
+        1252,
+        1053
+      ],
+      "parent": "M1",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.1.0",
+      "depends_on": [
+        "M1.1",
+        "M1.2"
+      ],
+      "exit": "I freeze and disposition every original required source/retirement case from current issue contracts and existing workflow/test sources, close supported-path failures through current producers/platforms and keep broader M2-M5 acceptance explicit. A complete case ID list is a prerequisite to claiming this exit.",
+      "id": "M1.3",
+      "issues": [
+        978,
+        979,
+        980,
+        981,
+        985,
+        986,
+        987,
+        1081
+      ],
+      "parent": "M1",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M1.3"
+      ],
+      "exit": "I run the complete normative affine acceptance selection through C seed/current installed stages/VM/C AOT with original assertions, source identity and cleanup. The full33 script alone is not the complete Make target.",
+      "id": "M2.1",
+      "issues": [
+        987,
+        998
+      ],
+      "parent": "M2",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M1.3"
+      ],
+      "exit": "I close required array/record/collection alias identity, mutation, cycles, lifetime and allocator/refusal cases on the current shipped runtime paths.",
+      "id": "M2.2",
+      "issues": [
+        1001,
+        1083,
+        1127,
+        1266
+      ],
+      "parent": "M2",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M2.1",
+        "M2.2"
+      ],
+      "exit": "I close exact ordinary imported/composite/generic/forward source authority and nominal refusal/publication cases, including the current enum/union/import publisher guards.",
+      "id": "M2.3",
+      "issues": [
+        1001,
+        1197,
+        1199
+      ],
+      "parent": "M2",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M2.3"
+      ],
+      "exit": "I freeze the finite original required metadata/reconstruction producer-family map, retain explicitly approved bounds and map every supported anchor to existing evidence or one remaining case. Old pending notes cannot create duplicate implementation.",
+      "id": "M3.1",
+      "issues": [
+        998,
+        999
+      ],
+      "parent": "M3",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M3.1"
+      ],
+      "exit": "I qualify the mapped metadata/structured reconstruction cases with current seed/installed producers and paired platform execution/refusals, retaining advisory-versus-verifier authority and exact source/host closure.",
+      "id": "M3.2",
+      "issues": [
+        998,
+        999
+      ],
+      "parent": "M3",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M3.2"
+      ],
+      "exit": "I qualify profile/ownership transport into required linked/reconstructed consumers and enumerate downstream File/pure-translator conjunctions that cannot close before M4/M5.",
+      "id": "M3.3",
+      "issues": [
+        998,
+        999,
+        1001,
+        1142
+      ],
+      "parent": "M3",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M3.3"
+      ],
+      "exit": "I map all private File/Result lifecycle, arm/cleanup/fault/control/borrow obligations to current real VM/native evidence, without reimplementing completed private query/frame components.",
+      "id": "M4.1",
+      "issues": [
+        978
+      ],
+      "parent": "M4",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M4.1"
+      ],
+      "exit": "I close generated public File source/publication and all selected shadows through C/current Stage1/Stage2 on Linux/Darwin, including loop/indirect/multi-borrow and malformed/prior-output controls.",
+      "id": "M4.2",
+      "issues": [
+        978
+      ],
+      "parent": "M4",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.2.0",
+      "depends_on": [
+        "M4.2"
+      ],
+      "exit": "I close the complete current real Socket/network/WebSocket mixed-service live-peer and failure/lifecycle selection on Linux/Darwin.",
+      "id": "M4.3",
+      "issues": [
+        990
+      ],
+      "parent": "M4",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.3.0",
+      "depends_on": [
+        "M4.3"
+      ],
+      "exit": "I compose complete required module/profile admission with exact declared authority, malformed inputs and prior-output refusal, using no C translator decisions as an oracle at product runtime.",
+      "id": "T1",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.3.0",
+      "depends_on": [
+        "T1"
+      ],
+      "exit": "I compose full module representation, callable/reachability and function/body facts; accepted full joins remain a reusable completed component, not complete classification.",
+      "id": "T2",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.3.0",
+      "depends_on": [
+        "T2"
+      ],
+      "exit": "I emit standalone ordinary C functions/control/direct and indirect calls from verified modules in NanoLang, and execute both NanoLang producer routes against the reference corpus.",
+      "id": "T3",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.3.0",
+      "depends_on": [
+        "T3"
+      ],
+      "exit": "I emit every required ownership/aggregate/collection/host/service runtime profile with observable identity, ordering, cleanup, failure and publication parity.",
+      "id": "T4",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.3.0",
+      "depends_on": [
+        "T4"
+      ],
+      "exit": "I translate the complete required corpus and compiler using the real NanoLang translator, qualify installed products/raw fixed point/native independence and change product selection only after acceptance.",
+      "id": "T5",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "Native lifecycle infrastructure",
+      "depends_on": [
+        "M1.3"
+      ],
+      "exit": "I refresh actual current framework/platform capability, close the required native unit/compiler/SDK/source/output graph and accepted upstream lifecycle dependencies; source metadata and scripts alone do not qualify execution.",
+      "id": "L1",
+      "issues": [
+        1039,
+        1041,
+        1042
+      ],
+      "parent": "M6",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "Native lifecycle infrastructure",
+      "depends_on": [
+        "L1"
+      ],
+      "exit": "I demonstrate complete original build/test/install lifecycle and case/report fidelity in the retained environment, preserving environment, long-path, identity and distribution pins.",
+      "id": "L2",
+      "issues": [
+        1039,
+        1044,
+        1054,
+        1055,
+        1056
+      ],
+      "parent": "M6",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "Native lifecycle infrastructure",
+      "depends_on": [
+        "L2"
+      ],
+      "exit": "I obtain verifier-owned independent current acceptance receipts with source/output custody and invalidation/refusal controls; original source remains authoritative until a separately accepted cutover.",
+      "id": "L3",
+      "issues": [
+        1039
+      ],
+      "parent": "M6",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.1.0",
+      "depends_on": [
+        "M1.3"
+      ],
+      "exit": "I freeze the approved existing C-backed One IR5.1 candidate/corpus and close every applicable shipped-path product/platform/sanitizer/CI/ledger/canonical-integration gate at its original selection and budgets. I do not wait for future pure translator or independent infrastructure completion.",
+      "id": "M7.1",
+      "issues": [
+        976,
+        1049,
+        1051,
+        1053
+      ],
+      "parent": "M7",
+      "status": "approved-plan"
+    },
+    {
+      "approved_scope_change": true,
+      "completion_claimed": false,
+      "delivery": "v5.1.0",
+      "depends_on": [
+        "M7.1"
+      ],
+      "exit": "I update required release/user/contributor/roadmap/deck/narrative prose, pass release-docs-check, then tag and publish v5.1.0 after exact accepted candidate gates.",
+      "id": "M7.2",
+      "issues": [
+        976
+      ],
+      "parent": "M7",
+      "status": "approved-plan"
+    }
+  ],
+  "final_gate_template_reapplies_to": [
+    "v5.1.0",
+    "v5.2.0",
+    "v5.3.0"
+  ],
+  "follow_on_5_2_issue": 1278,
+  "github_assignments": [
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1277,
+      "original_title": "Apply the approved release split and synchronize delivery milestones",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1269,
+      "original_title": "Preserve interpreter str_split segments beyond temporary and source lifetimes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1267,
+      "original_title": "Reject a shadow attached to a forbidden builtin redefinition without crashing",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1266,
+      "original_title": "Retire ephemeral static-array arguments in legacy interpreter shadows",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1265,
+      "original_title": "Localize my Darwin Stage 1 VM generation timeout at the original bootstrap limit",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1263,
+      "original_title": "Localize aggregate string-to-optional storage refusal in symbol-prefix fixture",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1262,
+      "original_title": "Localize my affine scalar-array write refusals across compiler producers",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1259,
+      "original_title": "Localize BOOL_NOT type failure in affine local-transfer VM shadows",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1257,
+      "original_title": "Restore imported-owner and recursive generic values in the legacy C-seed native route",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1256,
+      "original_title": "Localize native record-array literal refusal in a VM-valid typechecker fixture",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1254,
+      "original_title": "Preserve legal C-keyword local names in C-seed native emission",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1253,
+      "original_title": "Restore shadow-only and source-only contracts in current native Stage2",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1252,
+      "original_title": "Reject invalid hash-cache file sizes before sanitizer allocation",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1251,
+      "original_title": "Retire owned NanoVirt extern lookup names after code generation",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1250,
+      "original_title": "Audit service completion clocks after child reaping",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1249,
+      "original_title": "Reject late shadow completion after parent polling delay",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1248,
+      "original_title": "Preserve private record-list C type identity in module objects",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1247,
+      "original_title": "Localize Darwin compiler-source timeout before shadow supervision",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1234,
+      "original_title": "Recover missing qualification provider objects and retain new inputs outside /tmp",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1229,
+      "original_title": "Diagnose compiler-source shadow terminal refusal after 1306 completed cases",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1228,
+      "original_title": "Retain checked nominal annotations on live REPL bindings",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1227,
+      "original_title": "Withdraw rejected REPL declaration and import publications",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1217,
+      "original_title": "Preserve interpreter STRING operands across sibling binding mutation",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1213,
+      "original_title": "Retire explicitly owned interpreter STRING temporaries before GC shutdown",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1211,
+      "original_title": "Preserve typed-list record roots across owning binding replacement",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1209,
+      "original_title": "Restore documented standalone interpreter tracing and automatic shadows",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1205,
+      "original_title": "Restore strict standalone REPL build before callable display/load/reload qualification",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1204,
+      "original_title": "Preserve nested-array record results across empty-return branches",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1203,
+      "original_title": "Reject validation-only union sentinel before public query publication",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1199,
+      "original_title": "Retain declared collection results through standard-root re-exports",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1198,
+      "original_title": "Qualify GCC13 ThreadSanitizer entry on Linux ARM64 without weakening native gates",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1197,
+      "original_title": "Reject distinct named opaque handles in record fields before publication",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": null,
+      "kind": "issue",
+      "milestone_number": null,
+      "number": 1195,
+      "original_title": "Relocate owner-controlled puck worktrees with verified evidence and runtime continuity",
+      "rationale": "I preserve the pre-existing explicit non-gate boundary: optional legacy capture1089 or fleet migration1195. I change no metadata for this item.",
+      "reviewed_body_sha256": "73b20ba8d0ce11aab8bd98ea4b00d3f87c6282a745feb2bfc7a5fc1b10f7feb9",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1194,
+      "original_title": "Preserve zero opaque construction in canonical C AOT",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1193,
+      "original_title": "Match non-scalar CAST_STRING native results to the VM empty-text contract",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1192,
+      "original_title": "Check StringBuilder handle kind and liveness before source-family admission",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1190,
+      "original_title": "Export complete instrumented checkpoints within the existing manifest bound",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1189,
+      "original_title": "Keep regex replacement growth within the original input bounds",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1188,
+      "original_title": "Retain explicit root-module introspection facts before source flattening",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1187,
+      "original_title": "Resolve canonical regex C-AOT exact builtin ABI refusal",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1186,
+      "original_title": "Preserve exact builtin HashMap joins through contextual value checking",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1185,
+      "original_title": "Build CI capture objects with the caller\u2019s declared Clang compiler",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1184,
+      "original_title": "Reject nonfunction lexical bindings in the pure source call checker",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1183,
+      "original_title": "Bound NanoVirt emission parameter metadata to its function scope",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1182,
+      "original_title": "Verify immutable CI images through OCI index and manifest hash edges",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1181,
+      "original_title": "Retain own C headers while compiling SDL module NanoLang implementations",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1179,
+      "original_title": "Reject distinct nominal record values at ordinary array_set source boundaries",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1178,
+      "original_title": "Isolate user-guide PR validation concurrency during cooperative work",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1171,
+      "original_title": "Retain and diagnose hosted user-guide compiler-input capture refusal",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1166,
+      "original_title": "Diagnose public ARRAY allocation-prefix runtime exceeding its guest deadline",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1159,
+      "original_title": "Qualify Ubuntu Clang 21.1.8 retained assembler capture",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1158,
+      "original_title": "Preserve selected-driver response-file backslash semantics",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1157,
+      "original_title": "Qualify GNU assembler 2.46 retained source capture",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1156,
+      "original_title": "Set evaluator feature macros before system headers",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1154,
+      "original_title": "Preserve tagged scalar record-field joins after typed array reads",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1153,
+      "original_title": "Reject distinct nominal record returns before artifact publication",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1149,
+      "original_title": "Account for effect metadata and original evaluator sanitizer leaks",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1148,
+      "original_title": "Retain accepted byte-to-integer joins through native array writes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1147,
+      "original_title": "Preserve callee global bindings across caller-local shadowing",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1146,
+      "original_title": "Reject distinct nominal record arguments before direct-call publication",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1145,
+      "original_title": "Bind nominal annotations in the declared module namespace",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.3.0",
+      "kind": "issue",
+      "milestone_number": 5,
+      "number": 1142,
+      "original_title": "5.1: implement the NanoISA-to-C translator in pure NanoLang",
+      "rationale": "I move the complete pure NanoLang translator architecture/cutover to5.3; current C translator/compiler/runtime defects remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1140,
+      "original_title": "Account for scalar first-class call allocations in the C interpreter",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1139,
+      "original_title": "Release owned call-frame type metadata during interpreter cleanup",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1133,
+      "original_title": "Use the actual DynArray C types in native artifact adapters",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1127,
+      "original_title": "Preserve C-backed opaque collection wrappers through source routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1123,
+      "original_title": "Retain existing grouped union or-patterns through source routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1121,
+      "original_title": "Refuse managed allocation when pointer-registry allocation fails",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1119,
+      "original_title": "Remove released owners from the GC registry during shutdown",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1118,
+      "original_title": "Reject overflowing GC allocation sizes before allocating",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1117,
+      "original_title": "Retain existing scalar async and await contracts in source routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1116,
+      "original_title": "Account for C-interpreter record carriers across function frames",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1114,
+      "original_title": "Restore length-aware bstring identity and execution through original source routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1113,
+      "original_title": "Preserve existing environment mutation contracts through source and native routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1110,
+      "original_title": "Preserve existing byte-string conversion contracts through source and native routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1109,
+      "original_title": "Retain existing array_sort element identity and native semantics in source routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1108,
+      "original_title": "Retain existing standalone bang token spelling in source lexer",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1107,
+      "original_title": "Preserve existing uppercase condition and statement-block parsing in source frontend",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1106,
+      "original_title": "Complete existing string stdlib contracts through source NanoISA and native C",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1105,
+      "original_title": "Retain existing U8 and INT scalar arithmetic promotion in source NanoISA",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1104,
+      "original_title": "Retain directed U8-to-INT conversion at typed source call boundaries",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1103,
+      "original_title": "Retain exact character builtin contracts through source NanoISA and native C",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1102,
+      "original_title": "Normalize the existing bare byte type alias to u8 in the source frontend",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1101,
+      "original_title": "Retain declared nominal context for anonymous record literals",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1100,
+      "original_title": "Share the existing reserved function-definition policy across source frontends",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1099,
+      "original_title": "Retain void print results in legacy par-let stack accounting",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1098,
+      "original_title": "Parse the existing bare opaque type token in self-hosted signatures",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1097,
+      "original_title": "Complete runtime format source lowering and native acceptance",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1096,
+      "original_title": "Retain typed dynamic array pop and removal through the self-hosted producer",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1095,
+      "original_title": "Retain cast_float result and inline identity through the self-hosted producer",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1094,
+      "original_title": "Complete typed array arithmetic through source NanoISA and native C",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1093,
+      "original_title": "Preserve typed array reverse and first-match search through self-hosted NanoISA",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1092,
+      "original_title": "Retain exact scalar math host contracts through both NanoISA frontends and C AOT",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1091,
+      "original_title": "Preserve typed numeric min/max selection in the self-hosted NanoISA producer",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1090,
+      "original_title": "Retain empty record-array storage in concrete generic union contexts",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": null,
+      "kind": "issue",
+      "milestone_number": null,
+      "number": 1089,
+      "original_title": "Legacy C-native compatibility: retain returned lexical captures",
+      "rationale": "I preserve the pre-existing explicit non-gate boundary: optional legacy capture1089 or fleet migration1195. I change no metadata for this item.",
+      "reviewed_body_sha256": "58ae8666bc68ac1dae8a5b801d30f08e3cdf9ee1dc9e09f010c8d7c62ab4a376",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1088,
+      "original_title": "Execute CLI test contracts and isolate comprehensive runner outputs",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1087,
+      "original_title": "Bound the instrumented VM test runner frame without weakening fixture coverage",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1086,
+      "original_title": "Sequence computed C callees and argument evaluation before invocation",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1085,
+      "original_title": "Bound C shadow interpreter argument storage beyond sixteen valid arguments",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1084,
+      "original_title": "Retain cached builtin STRING operand contracts in the C source checker",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1083,
+      "original_title": "Complete map constructor, enumeration and clear parity across source, VM and C AOT",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1082,
+      "original_title": "Preserve source whole-float string conversion through both NanoISA producers",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1081,
+      "original_title": "Classify and repair 64 nonblocking JUnit failures on the 5.1 integration tree",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1077,
+      "original_title": "Stage 1 bootstrap republishes file_product host generation during long-path qualification",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1076,
+      "original_title": "Resolve 234 GitGuardian findings in the combined 5.1 integration history",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1065,
+      "original_title": "Tests hard-code compile timeouts that fail under load; 6 test-units members time out on a busy machine",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1061,
+      "original_title": "nvm2c rejects scalar union match joins; generic-union tests also hold stale refusal expectations",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "milestone_number": 6,
+      "number": 1056,
+      "original_title": "Retained execution aborts intermittently: root device identity flips between the Data volume and the sealed snapshot",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1055,
+      "original_title": "nanoisa stage1 bootstrap fails when the work tree path is long (161 characters)",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "milestone_number": 6,
+      "number": 1054,
+      "original_title": "Retained suite run 1: 112 of 483 cases fail in the retained environment; lifecycle authority changed mid-run",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1053,
+      "original_title": "Restore blocking Memory Sanitizers after the 5.1 pipeline runs end to end",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1051,
+      "original_title": "Merge ruleset does not require the 5.1 qualification, sanitizer or fast-gate jobs",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1050,
+      "original_title": "Self-hosted compile time budgets are guesses: measure and set CMD_TIMEOUT from data",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1049,
+      "original_title": "Restore blocking xcode-27 qualification legs: root-cause the remaining failures",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1048,
+      "original_title": "Hosted CI infrastructure failures (apt mirror, snapshot image, runner loss) are indistinguishable from test failures",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1046,
+      "original_title": "make check-fast misses GCC -Werror cases that hosted CI reports (union flag, test sources, fortify flags)",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "milestone_number": 6,
+      "number": 1044,
+      "original_title": "Retained test action fidelity: make test equivalence, timeouts and acceptance-policy review",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "milestone_number": 6,
+      "number": 1043,
+      "original_title": "Release policy cannot bind src/version.h and its gate is weaker than the 5.1 gates",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "milestone_number": 6,
+      "number": 1042,
+      "original_title": "Retained planning has no native-unit model; nanolang scripts carry it with heavy manifest churn",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "milestone_number": 6,
+      "number": 1041,
+      "original_title": "Retained execution rejects script tools: no verified host-toolchain model on Darwin",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "milestone_number": 6,
+      "number": 1039,
+      "original_title": "5.1: adopt Literate AI with preserved native compiler lifecycle and current evidence",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1037,
+      "original_title": "Use the native build budget for string-retention sanitized compilation",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1036,
+      "original_title": "Bound disassembly round-trip fixture writes under sanitizer GCC",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1004,
+      "original_title": "Carry contextual computed-u8 conversion through selfhosted producers",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1003,
+      "original_title": "Restore large scalar reconstruction without excess literal locals",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "milestone_number": 4,
+      "number": 1001,
+      "original_title": "Complete imported and composite ordinary-record authority for 5.1",
+      "rationale": "I move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "milestone_number": 4,
+      "number": 999,
+      "original_title": "Complete required structured reconstruction coverage for 5.1",
+      "rationale": "I move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "milestone_number": 4,
+      "number": 998,
+      "original_title": "Complete remaining frontend fact metadata for 5.1",
+      "rationale": "I move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "milestone_number": 4,
+      "number": 990,
+      "original_title": "Complete Socket lifecycle, verified bindings and network execution for 5.1",
+      "rationale": "I move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 987,
+      "original_title": "Carry ordinary and resource records together through self-hosted NanoISA lowering",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 986,
+      "original_title": "Bind public imported globals by module identity across all compiler producers",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 985,
+      "original_title": "Carry imported C-header integer constants through both self-hosted stages",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 982,
+      "original_title": "Repair GCC source admission and portable sanitizer harnesses for 5.1",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 981,
+      "original_title": "Complete NanoISA scalar match guards before retiring the legacy fixture",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 980,
+      "original_title": "Resolve two remaining recovered Darwin source-snapshot failures",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 979,
+      "original_title": "Complete NanoISA array slicing and retire legacy helper extraction",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 978,
+      "original_title": "Qualify File parser NanoISA fixture retirement with the full paired corpus",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 976,
+      "original_title": "Complete the full 5.1 scope and release 5.1",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "milestone_number": 4,
+      "number": 1278,
+      "original_title": "5.2: complete broader ownership, reconstruction and service acceptance",
+      "rationale": "I move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1274,
+      "original_title": "I avoid repeated shape-root scans in directional conversion",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1272,
+      "original_title": "Reuse empty native root insertion slots across unchanged index storage",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1271,
+      "original_title": "Hand off declared caller-owned argument graphs at C-call return",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1176,
+      "original_title": "Qualify my capture and repair checkpoint/native regex boundaries",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1168,
+      "original_title": "Implement my 5.1 translator foundations and qualify compiler paths",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1144,
+      "original_title": "Implement NanoLang NanoISA decoding and shared module conversion",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1143,
+      "original_title": "Record the required NanoLang translator and fresh callable ownership regression",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1141,
+      "original_title": "Release owned call, handler and loop binding metadata",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1132,
+      "original_title": "Retain exact collection C types and owned snapshots in native AOT",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1126,
+      "original_title": "Reject unequal first bytes before interpreted record-name comparisons",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1124,
+      "original_title": "Retain grouped union match patterns through source routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1122,
+      "original_title": "Refuse GC owners when pointer-registry allocation fails",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1120,
+      "original_title": "Retain existing scalar async contracts through source routes",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1111,
+      "original_title": "5.1: restore original source contracts and retain native qualification evidence",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1080,
+      "original_title": "5.1: integrate File profiles, merge policy and qualification storage with source custody",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1068,
+      "original_title": "5.1: integrate bootstrap and CI repairs with source custody",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "pr",
+      "milestone_number": 6,
+      "number": 1052,
+      "original_title": "litai: retained-project planning inputs and execution blockers (LITAI-001.3, draft)",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "pr",
+      "milestone_number": 6,
+      "number": 1040,
+      "original_title": "5.1: begin Literate AI adoption with preserved native source",
+      "rationale": "I separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.",
+      "state_changed": false,
+      "update_current_disposition": true
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "milestone_number": 3,
+      "number": 1035,
+      "original_title": "Record worktree policy and restore its Apple CI worker",
+      "rationale": "I retain current-product, mixed-stack or unclassified work conservatively in5.1; the full issue contract still needs review/acceptance.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1279,
+      "original_title": "Honor approved delivery dispositions in my release scope gate",
+      "rationale": "I repair the actual release scope gate to honor only approved dispositions without waiving current blockers or GitHub failures.",
+      "state_changed": false,
+      "update_current_disposition": false
+    },
+    {
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "milestone_number": 3,
+      "number": 1280,
+      "original_title": "Define my final release-root publication handoff without early closure",
+      "rationale": "I require an exact qualified-candidate publication handoff before the tag; I retain the unqualified release root as a blocker and never close it early.",
+      "state_changed": false,
+      "update_current_disposition": false
+    }
+  ],
+  "infrastructure_issue": 1039,
+  "milestones": [
+    {
+      "description": "I qualify and release the existing C-backed One IR product. I retain all supported-path correctness, lifetime, original tests/budgets, sanitizer, pinned corpus, Linux/Darwin, integration and publication gates. Approved delivery split: primary B0/M1/M7 obligations; broader completion belongs5.2, pure translator5.3, Literate AI independent infrastructure. #976/#1277.",
+      "number": 3,
+      "title": "v5.1.0",
+      "url": "https://github.com/jordanhubbard/nanolang/milestone/3"
+    },
+    {
+      "description": "I complete the approved broader ownership/runtime, metadata/reconstruction/profiles and File/Result/Socket contracts (M2/M3/M4;20 primary commitments). Existing5.1 shipped-path defects remain5.1 blockers; this milestone defers breadth/completion, not correctness. I retain the full per-entry contract and evidence under the approved delivery plan.",
+      "number": 4,
+      "title": "v5.2.0",
+      "url": "https://github.com/jordanhubbard/nanolang/milestone/4"
+    },
+    {
+      "description": "I complete and install my NanoLang-written NanoISA-to-C translator (M5/T1-T5), including full required profile/corpus/compiler/bootstrap/native cutover acceptance. The current C-backed One IR product remains the5.1 release path. #1142.",
+      "number": 5,
+      "title": "v5.3.0",
+      "url": "https://github.com/jordanhubbard/nanolang/milestone/5"
+    },
+    {
+      "description": "I qualify Literate AI native unit/toolchain/SDK closure, lifecycle and test-case fidelity, custody and verifier-owned current receipts (M6/L1-L3). This independent infrastructure milestone does not gate product5.1 publication. Current native product bugs discovered by retained execution remain in their product milestone. #1039.",
+      "number": 6,
+      "title": "Native lifecycle infrastructure",
+      "url": "https://github.com/jordanhubbard/nanolang/milestone/6"
+    }
+  ],
+  "product_code_changed": false,
+  "pure_translator_issue": 1142,
+  "release_ready": false,
+  "release_scope_gate_changed": true,
+  "repository": "jordanhubbard/nanolang",
+  "restart": {
+    "foreign_owner": {
+      "file": "src/module_builder.c",
+      "issue": 1252,
+      "owner": "Puck"
+    },
+    "next_action": "I retain/download and inspect the actual60def failing Stage2 image/streams for bounded diagnosis. I do not rerun an unchanged factory or restart accepted sourceDDD cohorts.",
+    "next_also": [
+      1265
+    ],
+    "next_issue": 1253,
+    "owned_product_jobs_started": []
+  },
+  "ruleset_changed": false,
+  "schema": 1,
+  "scope_changed": true,
+  "scope_regression_tests_added": true,
+  "shipped_behavior": {
+    "admission": "I preserve existing supported declarations/profiles, host ABI and explicit unsupported/refusal boundaries. I do not narrow an advertised or currently accepted behavior to avoid a failure.",
+    "architecture": "I ship source\u2192verified NanoISA\u2192NanoVM, or the existing C-backed nvm2c\u2192host C compiler\u2192standalone native product.",
+    "baseline_revision": "c3970b435df6e9bfa4ff8aa252fc4b7c464b1c32",
+    "future_code": "I grant no product-selection authority to the future pure translator or framework adoption. Existing integrated component regression tests remain unchanged.",
+    "mandatory": "I retain every correctness, ownership/lifetime, prior-output/refusal, sanitizer, original test/corpus, exact Linux/Darwin/platform, canonical integration, documentation and publication gate reachable through shipped5.1 paths.",
+    "unknown": "I keep unclassified or mixed current-product failures in5.1 until a specific reviewed reachability/scope disposition exists."
+  },
+  "source_revision": "c3970b435df6e9bfa4ff8aa252fc4b7c464b1c32",
+  "test_selection_scope": "I preserve all original product/native selections, cases, assertions and deadlines; I add16 release-scope regression methods alongside the nine unchanged original release-gate methods.",
+  "test_selections_changed": false,
+  "timeouts_changed": false
+}

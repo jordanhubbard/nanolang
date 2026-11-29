@@ -205,5 +205,159 @@ class ReleaseGateTest(unittest.TestCase):
         self.assertIn("and 2 more", text)
 
 
+class ApprovedDeliveryScopeTest(unittest.TestCase):
+    """I exercise the real shell gate with recorded identities and fake GitHub I/O."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="nano-release-scope-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.plan = json.loads((ROOT / "docs/RELEASE_DELIVERY_PLAN.json").read_text())
+        self.plan_path = self.root / "docs/RELEASE_DELIVERY_PLAN.json"
+        self.plan_path.parent.mkdir(parents=True)
+        self.plan_path.write_text(json.dumps(self.plan))
+        for name in ["scripts/release.sh", "skills/releasing/check_scope.py", "skills/releasing/lib/scope.py"]:
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, target)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        self.tools = self.root / "tools"
+        self.tools.mkdir()
+        fake = self.tools / "gh"
+        fake.write_text('''#!/usr/bin/env python3
+import json,os,sys
+from pathlib import Path
+args=sys.argv[1:]
+if args[:2]==['repo','view']:
+ if os.environ.get('NANO_SCOPE_REPO_FAILURE'):sys.exit(7)
+ print(os.environ.get('NANO_SCOPE_REPOSITORY','jordanhubbard/nanolang'));sys.exit(0)
+if args[:2] in [['issue','list'],['pr','list']]:
+ if os.environ.get('NANO_SCOPE_QUERY_FAILURE'):sys.exit(7)
+ if os.environ.get('NANO_SCOPE_BAD_JSON'):print('{}');sys.exit(0)
+ print((Path(os.environ['NANO_SCOPE_FIXTURES'])/(args[0]+'.json')).read_text());sys.exit(0)
+sys.exit(9)
+''')
+        fake.chmod(0o755)
+
+    def item(self, number, delivery, milestone, *, marker=True):
+        body = ("<!-- approved-delivery-split-20261128 -->\n**Current delivery: " + delivery + "**\n" if marker else "")
+        return dict(number=number, title="My original v5.1.0 contract", body=body + "I retain historical v5.1.0 acceptance.",
+                    url="https://example.invalid/" + str(number), labels=[],
+                    milestone=dict(title=delivery, number=milestone))
+
+    def gate(self, issues=(), prs=(), version="5.1.0", **environment):
+        (self.root / "issue.json").write_text(json.dumps(list(issues)))
+        (self.root / "pr.json").write_text(json.dumps(list(prs)))
+        # I load the actual functions without calling the publication main.
+        script = (self.root / "scripts/release.sh").read_text()
+        self.assertIn('\nmain "$@"', script)
+        functions = script.rsplit('\nmain "$@"', 1)[0]
+        env = dict(os.environ, PATH=str(self.tools) + os.pathsep + os.environ["PATH"], NANO_SCOPE_FIXTURES=str(self.root))
+        env.update(environment)
+        return subprocess.run(["bash", "-c", functions + '\ncheck_release_github_work "$1"\n', "scope-gate", version],
+                              cwd=self.root, env=env, capture_output=True, text=True)
+
+    def test_approved_later_contract_with_original_history_is_not_a_5_1_gate(self):
+        result = self.gate([self.item(1142, "v5.3.0", 5), self.item(999, "v5.2.0", 4)])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_independent_infrastructure_history_does_not_gate_5_1(self):
+        result = self.gate([self.item(1039, "Native lifecycle infrastructure", 6)],
+                           [self.item(1040, "Native lifecycle infrastructure", 6)])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_current_loader_and_mixed_pr_still_block(self):
+        result = self.gate([self.item(1252, "v5.1.0", 3)], [self.item(1168, "v5.1.0", 3)])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("issue #1252", result.stderr)
+        self.assertIn("pr #1168", result.stderr)
+
+    def test_wrong_live_destination_blocks_an_approved_later_issue(self):
+        result = self.gate([self.item(1142, "v5.2.0", 4)])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("milestone mismatch", result.stderr)
+
+    def test_marker_is_required_before_old_history_can_be_overridden(self):
+        result = self.gate([self.item(1142, "v5.3.0", 5, marker=False)])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("explicit current approved disposition", result.stderr)
+
+    def test_current_release_label_is_never_overridden(self):
+        issue = self.item(1142, "v5.3.0", 5)
+        issue["labels"] = [dict(name="release/v5.1.0")]
+        result = self.gate([issue])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("explicit current release label", result.stderr)
+
+    def test_unregistered_future_milestone_does_not_exempt_work(self):
+        result = self.gate([self.item(99999, "v5.3.0", 5)])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unregistered work", result.stderr)
+
+    def test_exact_previously_reviewed_non_gate_boundary_is_retained(self):
+        original = json.loads((ROOT / "docs/evidence/delivery-split-20261128/snapshots/issues-before.json").read_text())
+        issue = next(row for row in original if row["number"] == 1089)
+        result = self.gate([issue])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        issue["body"] += " I now report a different current defect."
+        result = self.gate([issue])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("changed non-gate exception", result.stderr)
+
+    def test_missing_plan_prevents_release(self):
+        self.plan_path.unlink()
+        result = self.gate([self.item(1142, "v5.3.0", 5)])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("I could not verify release scope", result.stderr)
+
+    def test_unapproved_or_other_repository_plan_prevents_release(self):
+        for field in ["approval", "repository"]:
+            with self.subTest(field=field):
+                plan = json.loads(json.dumps(self.plan))
+                if field == "approval": plan[field]["approved"] = False
+                else: plan[field] = "different/repository"
+                self.plan_path.write_text(json.dumps(plan))
+                result = self.gate([self.item(1142, "v5.3.0", 5)])
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("I could not verify release scope", result.stderr)
+
+    def test_query_failure_is_not_an_empty_green_scope(self):
+        result = self.gate(NANO_SCOPE_QUERY_FAILURE="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("I could not verify release scope", result.stderr)
+
+    def test_repository_query_failure_prevents_release(self):
+        result = self.gate(NANO_SCOPE_REPO_FAILURE="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("could not resolve the GitHub repository", result.stdout)
+
+    def test_malformed_and_capped_lists_prevent_release(self):
+        result = self.gate(NANO_SCOPE_BAD_JSON="1")
+        self.assertNotEqual(result.returncode, 0)
+        result = self.gate([self.item(1142, "v5.3.0", 5)] * 1000)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("capped GitHub list", result.stderr)
+
+    def test_current_blocker_cannot_be_moved_by_changing_one_plan_assignment(self):
+        row = next(r for r in self.plan["github_assignments"] if r["kind"] == "issue" and r["number"] == 1252)
+        row.update(delivery="v5.3.0", milestone_number=5)
+        self.plan_path.write_text(json.dumps(self.plan))
+        result = self.gate([self.item(1252, "v5.3.0", 5)])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("retain current shipped-path blockers", result.stderr)
+
+    def test_a_later_release_keeps_current_product_failures_blocking(self):
+        result = self.gate([self.item(1252, "v5.1.0", 3)], version="5.2.0")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("current and mixed shipped-product work", result.stderr)
+
+    def test_ordinary_unmapped_version_matching_uses_literal_boundaries(self):
+        issue = self.item(99999, "v15.4.0", 90)
+        issue["title"] = "My v15.4.0 work"
+        issue["body"] = "I retain an unrelated v15.4.0 contract."
+        result = self.gate([issue], version="5.4.0")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

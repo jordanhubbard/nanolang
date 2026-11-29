@@ -1,10 +1,25 @@
 # My 5.1 compiler architecture and release order
 
+- [ ] Under #1280/#976 I define and test the exact final publication handoff after all candidate acceptance, preserving the release root until tag/publication completes. The current unqualified root remains blocking; I permit no early goal closure, blanket root exception or bypass of other open shipped-path work. This final M7 obligation does not block independent compiler/runtime repair.
+
+- [x] Under #1279/#1277 I repair the real release scope gate: old v5.1.0 body text must not reinstate an approved later/infrastructure contract. I use one shared fail-closed classifier, require matching approved/live dispositions, retain current/mixed/unknown/conflicting items as blockers and reject GitHub query failure; I preserve all original release/native gates and add actual-shell regression controls. All25 release-gate methods pass, including16 new actual-shell cases and all nine unchanged original methods; actual old/current controls expose both false history blocking and false-green GitHub failure. No compiler/runtime or original native test/budget changes.
+
+## My approved delivery order — 2026-11-28
+
+My owner accepts [the delivery split](RELEASE_DELIVERY_PLAN.md). I qualify/release the current C-backed One IR product in5.1; broader ownership/runtime, metadata/reconstruction/profiles and File/Result/Socket completion belong5.2; complete pure NanoLang translator/cutover belongs5.3; Literate AI lifecycle belongs independent infrastructure. All55 commitments remain in the program, with33/20/1/1 primary allocation and unchanged explicit exclusions. The current source/platform/sanitizer/corpus/publication gates and every shipped-path correctness obligation remain5.1 requirements.
+
+My immediate order is M1.1 actual-image emitter timeout diagnosis/correction (#1253/#1265), M1.2 Puck-owned loader/sanitizer boundary (#1252/#1053), M1.3 the frozen existing source/retirement selection, then exact5.1 candidate/integration/docs/publication gates under#976. Mixed current-product issues/PRs stay5.1. Later contracts are tracked under#1278 (5.2),#1142 (5.3) and#1039 (infrastructure). The original Phase20 and old all55/all69 paragraphs below remain historical contract/evidence; this approved plan determines their delivery placement.
+
+
+- [x] Under #1277/#976 I apply the owner-approved delivery split from audit#1276: current C-backed One IR product in5.1, broader ownership/metadata/reconstruction/services in5.2, pure NanoLang C-translator cutover in5.3, and independent Literate AI lifecycle infrastructure. I preserve all55 commitments and every explicit exclusion; shipped-path correctness and full candidate gates remain required in5.1.
+- [x] Under #1277 I create/reuse the delivery milestones and future parent issues, classify current issue/PR ownership conservatively, and synchronize active scope/status/roadmap/release-readiness with a complete checked per-entry plan. Mixed current-product fixes remain5.1; historical text cannot silently restore a superseded scope.
+- [x] Under #1277 I verify remote issue/PR/milestone state, immutable audit retention, unchanged product/test/budget inputs and restart records, then commit/push the approved operational contract.
+
 - [x] Under #1276/#976 I reconcile [all 69 headline entries and 55 required items](RELEASE_5.1_RECONCILIATION.md) against integration 60def698d7,138 starting open issues/19 PRs,80 pinned source/contract pointers and actual CI/API/log snapshots. I distinguish16 recorded bounded completions,6 implemented pending qualification,2 mapped locally qualified,20 partial,1 unresolved historical gate and 10 release obligations. These classes are not an effort/readiness percentage; every approved optional/deferred decision remains.
 - [x] Under #1276/#976 I map every required item to [seven proposed active milestones plus completed foundations](evidence/release-reconciliation-20261128/README.md), with 22 execution exits, downstream acceptance dependencies and a durable restart record. I propose separating existing One IR delivery, broader ownership/services, pure-translator cutover and Literate AI infrastructure; no scope/version/GitHub milestone assignment changes. My independent audit reader validates complete 69/55 coverage, unchanged source identities, issue/PR/CI evidence, both DAGs and five changed-inventory refusal controls without running a product.
 
 - [ ] Under #1253/#1265/#976 I retain integration 60def698d7 original run 46156089538/job 141012945848: all bootstrap 17/native 36 pass, then Stage2 emitter-factory compilation exceeds its unchanged 300-second limit and zero emitter methods execute. Three other original platform jobs report success. My [audit snapshot](evidence/release-reconciliation-20261128/README.md) retains API/log/artifact metadata; it does not independently accept the full139831720-byte failed archive or infer a cause. I require actual-image/stream retention, bounded diagnosis and a demonstrated correction before fresh original complete acceptance. Earlier sourceDDD/source 8e component passes remain separately attributed.
-- [ ] Under #976 I decide the proposed per-entry release lanes in [my current audit](RELEASE_5.1_RECONCILIATION.md) before moving any approved requirement out of5.1. Until explicit owner approval, all55 required items, exact-candidate gates and publication remain required; this completed audit does not authorize a smaller release.
+- [x] Under #1277/#976 my owner approves the per-entry delivery split after audit#1276. I apply the approved33/20/1/1 primary map and conservative GitHub tracking, preserving all55 commitments, exclusions and mandatory shipped-path gates. This changes placement, not implementation or acceptance status.
 
 - [x] Under #1142/#1275 I integrate source8e422db88ba093c7d277e93b1e120c236acd85b9 after independently accepted paired full33 qualification. I preserve every production, test, specification and Make input byte from that exact tested source; only roadmap and retained evidence evolve. My checked qualified-projection repair and complete representation-join component are now on the integration branch. Full translator/cutover, default custody, Puck loader SAN and all69 release requirements remain open.
 
@@ -11438,6 +11453,8 @@ Observability and provenance (MAC `task_860edd8c08843bf90ad9559d0b821cef`):
 
 ### Phase 20 - One IR: NanoISA-only compilation (5.1)
 
+I retain this original program checklist and anchor as history. My owner-approved2026-11-28 delivery plan assigns its broader completion to5.2/5.3/infrastructure while preserving all current5.1 shipped-path correctness and release gates. Original unchecked text is not silently deleted or converted to a pass by this placement change.
+
 Goal: I emit one portable product — a verified `.nvm` v2 module — and I treat
 C, LLVM, Wasm, RISC-V, and GPU targets as translators of that module. Native
 means structured AOT, not a bytecode blob plus `nano_vm`. Contract:
@@ -13446,8 +13463,7 @@ I aim to be:
 Last Updated: September 16, 2026
 Current Phase: I am completing the One IR contract for `v5.1.0`. The published
 `v5.0.0` language/runtime release remains described in `docs/RELEASE_5.0.md`.
-Next Public Release: `v5.1.0`, after the full Phase 20, clean-tree and platform
-gates pass.
+Next Public Release: `v5.1.0`, after the approved current-One-IR scope, all shipped-path correctness, clean-tree, sanitizer, corpus and exact-platform gates pass. Broader Phase20 delivery follows `docs/RELEASE_DELIVERY_PLAN.md`.
 My unchecked NanoISA-only architecture milestones remain in
 `docs/NANOISA_ONLY.md`; a release tag does not establish their acceptance.
 Next Review: the exact release candidate and its published artifacts.
