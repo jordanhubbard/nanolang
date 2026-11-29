@@ -6,7 +6,7 @@ My owner approves the split in [my delivery plan](RELEASE_DELIVERY_PLAN.md), app
 
 Within the 33 primary5.1 entries the audit records16 bounded historical completions, five existing implementations awaiting broader qualification, one partial compiler-subset obligation, one unresolved historical evaluator gate and ten final integration/release gates. All supported-path correctness/lifetime/sanitizer/test/corpus/platform/integration/publication obligations remain5.1 gates even when discovered under a later parent. Mixed/current bugs and unclassified work stay5.1 conservatively. No item becomes complete through a milestone move.
 
-The current Linux Stage2 emitter setup failure #1253/#1265, Puck-owned loader sanitizer #1252, required sanitizer restoration #1053 and exact candidate/core corpus/source retirement/canonical landing remain open. Future full pure-translator and Literate AI adoption no longer gate5.1. My earlier audit and dated inventories below are immutable historical assessments; the approved per-entry plan and corresponding current GitHub milestones now define delivery.
+The historical emitter setup incidents #1253/#1265 retain their evidence and subsequent original099 passing platform receipts; those incidents do not establish a current product failure. Puck-owned loader sanitizer #1252, required sanitizer restoration #1053 and exact candidate/core corpus/source retirement/canonical landing remain open. Future full pure-translator and Literate AI adoption no longer gate5.1. My earlier audit and dated inventories below are immutable historical assessments; the approved per-entry plan and corresponding current GitHub milestones now define delivery.
 
 ## My retained platform and corpus checkpoint — 2026-11-29 UTC
 
