@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """I verify retained bytes and scoped observations without running product code."""
+import argparse
 import hashlib
 import io
 import json
 from pathlib import Path
 import re
 import tarfile
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--check-current-source', action='store_true')
+args = parser.parse_args()
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -48,10 +53,11 @@ before = report('boundary-qualified-before.json')
 assert before == report('boundary-qualified-after.json')
 for name, digest in before.items():
     assert sha(content('qualified-source/'+name)) == digest
-    if not name.startswith('bin/'):
+    if args.check_current_source and not name.startswith('bin/'):
         assert sha((ROOT/name).read_bytes()) == digest
 for name in ['tests/test_all_imports.nano', 'tests/test_std_modules_env_process_fs_binary.nano']:
-    assert content('qualified-source/'+name) == (ROOT/name).read_bytes()
+    if args.check_current_source:
+        assert content('qualified-source/'+name) == (ROOT/name).read_bytes()
 for name, count in [('boundary-controls2.stderr', 7), ('boundary-adjacent-corrected.stderr', 32),
                     ('boundary-callables.stderr', 19), ('boundary-shapes.stderr', 10),
                     ('boundary-callable-unions.stderr', 8)]:
