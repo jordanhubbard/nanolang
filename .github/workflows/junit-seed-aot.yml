@@ -1,0 +1,104 @@
+name: Original237 C-seed native AOT corpus
+
+on:
+  push:
+    branches: [feat/5.1-service-module-integration]
+    paths:
+      - '.github/workflows/junit-seed-aot.yml'
+      - 'scripts/junit_seed_aot_*.py'
+      - 'tests/test_junit_seed_aot.py'
+      - 'tests/junit_seed_aot_driver.nano'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  original237:
+    runs-on: ubuntu-latest
+    timeout-minutes: 600
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Record my source and observer identity
+        run: |
+          mkdir -p .test_output/junit-seed-aot-provision
+          git rev-parse HEAD > .test_output/junit-seed-aot-provision/revision.txt
+          uname -a > .test_output/junit-seed-aot-provision/host.txt
+          git fetch --filter=blob:none --depth=1 origin 099e8db9af1cd5baddecf3b0e531c4a5c837830f
+          git diff --exit-code 099e8db9af1cd5baddecf3b0e531c4a5c837830f -- src src_nano modules std stdlib
+          python3 - <<'PYHEADROOM'
+          import os, shutil, tempfile
+          for path in ['.', tempfile.gettempdir(), os.environ['RUNNER_TEMP']]:
+              disk=shutil.disk_usage(path)
+              assert disk.free >= 20*1024**3 and disk.free/disk.total >= .10
+          PYHEADROOM
+      - name: Install my original Linux prerequisites
+        timeout-minutes: 25
+        run: |
+          ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libsdl2-ttf-dev libutf8proc-dev
+      - name: Materialize the pinned assembler profile inputs omitted by sparse checkout
+        run: |
+          python3 - <<'PY'
+          import gzip, hashlib, json, subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          base=root/'docs/evidence/capture-complete-hosted-20261122'
+          manifest_path=base/'manifest.json'
+          read=lambda name:subprocess.check_output(['git','show','HEAD:'+str(name.relative_to(root))])
+          raw=read(manifest_path)
+          assert hashlib.sha256(raw).hexdigest()=='1e9c5d0da4b187f976607d487fcf8c6cdec203516060ac4d88c7817a6878c489'
+          base.mkdir(parents=True,exist_ok=True);manifest_path.write_bytes(raw)
+          manifest=json.loads(raw)
+          prefix='observer/hosted-fixed-45009129801/fixed-as246/'
+          names=['build.json','binutils-2.46.0.tar.xz','input-scrub-before.c',
+                 'input-scrub-fixed.c','bin/as','baseline-gas.sum','fixed-gas.sum',
+                 'witness/results.json']
+          names += ['witness/'+tool+'-'+case+'.o' for case in
+                    ['actual-markers','without-directory','without-predef','source-marker-only']
+                    for tool in ['baseline','fixed']]
+          records=[]
+          for name in names:
+              rows=[r for r in manifest['files'] if r['path']==prefix+name]
+              assert len(rows)==1
+              row=rows[0];path=(base/row['artifact']).resolve()
+              assert path.is_relative_to(root/'docs/evidence')
+              packed=read(path);data=gzip.decompress(packed)
+              assert len(packed)==row['compressed_bytes'] and len(data)==row['bytes']
+              assert hashlib.sha256(packed).hexdigest()==row['compressed_sha256']
+              assert hashlib.sha256(data).hexdigest()==row['sha256']
+              path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(packed)
+              records.append({'logical':row['path'],'path':str(path.relative_to(root)),
+                              'sha256':row['compressed_sha256']})
+          Path('.test_output/junit-seed-aot-provision/retained-fixtures.json').write_text(json.dumps(records,indent=2)+'\n')
+          PY
+      - name: Select the original verified capture assembler
+        timeout-minutes: 90
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Build my current C producer and production publisher tools
+        timeout-minutes: 30
+        run: make -j2 nano_virt nano_vm nvm2c nvm2c-runtime
+      - name: Check my additional audit protocol and real native publisher
+        timeout-minutes: 10
+        run: python3 -m unittest -v tests.test_junit_seed_aot
+      - name: Execute all237 original sources with original per-case deadlines
+        run: python3 scripts/junit_seed_aot_audit.py
+      - name: Preserve my complete observations after success or refusal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original237-cseed-native-aot-${{ runner.os }}-${{ runner.arch }}
+          path: .test_output/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

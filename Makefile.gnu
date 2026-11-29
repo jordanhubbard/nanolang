@@ -617,6 +617,16 @@ test-native-functional-callbacks: nano_virt nvm2c nanoisa_dump nano_vm
 test-native-product-pipeline: nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_native_product_pipeline
 
+.PHONY: test-junit-seed-aot-controls test-junit-seed-aot
+test-junit-seed-aot-controls: nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 -m unittest -v tests.test_junit_seed_aot
+
+test-units: test-junit-seed-aot-controls
+
+# I preserve the original corpus and its 120/60 second defaults on this route.
+test-junit-seed-aot: nano_virt nano_vm nvm2c nvm2c-runtime
+	@python3 scripts/junit_seed_aot_audit.py
+
 .PHONY: test-nvm2c-callables
 test-nvm2c-callables: $(NANOISA_OBJECTS) $(NANOISA_UTF8)
 	$(CC) $(CFLAGS) -I$(NANOISA_DIR) -o $(OBJ_DIR)/test_nvm2c_callables \
