@@ -6530,6 +6530,17 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                 }
             }
             Environment *henv = frame->env;
+            Environment *saved_value_owner = g_value_owner;
+            Environment *saved_export_environment = g_shadow_export_environment;
+            Environment *saved_array_owner = g_shadow_array_owner;
+            bool foreign_handler = henv != env;
+            if (foreign_handler) {
+                /* I construct and export in the captured environment. I keep
+                 * an unowned caller unowned and restore its extent afterward. */
+                if (g_value_owner) g_value_owner = henv;
+                g_shadow_export_environment = henv;
+                if (g_shadow_array_owner) g_shadow_array_owner = henv;
+            }
             int saved_sym = henv->symbol_count;
             for (int i = 0; i < count; i++) {
                 const char *param = frame->handler_param_groups
@@ -6549,6 +6560,11 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                     discard_array_callable(henv->symbols[i].value);
             }
             eval_pop_binding_metadata(henv, saved_sym);
+            if (foreign_handler) {
+                g_value_owner = saved_value_owner;
+                g_shadow_export_environment = saved_export_environment;
+                g_shadow_array_owner = saved_array_owner;
+            }
 
             /* I preserve lexical returns; ordinary final values resume perform. */
             handler_result.is_break    = false;

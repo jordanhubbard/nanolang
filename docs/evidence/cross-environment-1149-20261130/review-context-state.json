@@ -1,0 +1,7 @@
+{
+  "phase": "complete",
+  "kind": "remote inference with read-only tools; no native execution",
+  "deadline_seconds": 600,
+  "exit": 0,
+  "seconds": 86.70981185600976
+}

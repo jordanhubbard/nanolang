@@ -1,0 +1,36 @@
+{
+  "base": "545eea4f33f3dc87cca79eca7fea6394ae60b112",
+  "production_and_original_test_hashes": {
+    "src/env.c": "f2c0427f8131b581ede49561537fee514596966ed4e357f33109cdb7186e6af4",
+    "src/eval.c": "d02ed1ebd71088443782253f2a3bbc62d1cb67407df702ad857f5e7de0e2a742",
+    "src/nanolang.h": "5ef6163e0fea7d7d21e7488b5009a09e305f6e7af358763217a5c9975cb8c05a",
+    "src/eval/value_journal.inc": "a8bb47b5003748ee800c4c2b01c3e2e0e30757ee2c623594670fa53ace388334",
+    "src/eval/eval_io.c": "b2d42e7d0e2808ba55b4873448124fbdeec2497def34bf106ad8f4262872dfcb",
+    "src/eval/eval_io.h": "c73bf1a4ead41ab34d0daadbb3dc1fc7090939c0563e881ad0ce0f93cac0026c",
+    "src/effects.c": "6157b0ec5d9a740487fb7857baa6ac795b12df3b9ddea10375ac1f8830f8db1c",
+    "src/effects.h": "6a7c2570706fe05504d4e5b947658c45a8d79a6ffe6a5ca55c9d9ddba86a9725",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "tests/test_eval.c": "7ea385a4aad392e639f5c41db3e41399d712a41d639fc4211e0454ffe2ce48eb",
+    "tests/test_eval_record_binding_ownership.c": "3539d2b72dce5e33c2dc953717e78174674b9ced0d4abd34477099604e40044a"
+  },
+  "final_fixture_sha256": "fba35f64efebc11b5acde476e136d6ea3162ae7f23e23e4377a7d648bb8d5ee4",
+  "delivery_plan_worktree_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "native_makefile_sha256": "e1e17196901e8fbc939e218e4a7c27ad76f6e23b2ab723eec954aa89e331cb79",
+  "final_makefile_sha256": "d85a74fa8f89ebb4886c2a07b73e61f28f2e3ee3249114386f5f5ace1bdc8c55",
+  "makefile_only_late_change": "I add calls to modes8/9 after unchanged production full-suite execution; both final controls run from the frozen identical profile providers.",
+  "whole_cross_environment_and_journal_not_accepted": true,
+  "context_accepted_modes": [
+    4,
+    5,
+    6,
+    8,
+    9
+  ],
+  "remaining_red_modes": [
+    0,
+    1,
+    2,
+    3,
+    7
+  ]
+}

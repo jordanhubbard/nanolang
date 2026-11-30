@@ -1,0 +1,8 @@
+{
+  "diagnostic_only_removed_custody_preconditions": [
+    "        ASSERT(!env_journal_owns(owner.env, held));\n",
+    "        if (held.type == VAL_ARRAY) ASSERT(!env_owns_shadow_array(owner.env, held.as.array_val));\n"
+  ],
+  "sha256": "2ac4d5b98f7a2f2663ea55192843d917679c10f1e398269377f4de330962313d",
+  "test_source_sha256": "da589d0df7d373a0e5a332e868be6fb551d50e49f89833f712009a2721c8a519"
+}

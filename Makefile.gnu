@@ -1721,6 +1721,22 @@ test-eval-result-lifetime: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_
 
 test-units: test-eval-result-lifetime
 
+.PHONY: test-eval-cross-environment-context test-eval-cross-environment-lifetime
+test-eval-cross-environment-context: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_cross_environment tests/test_eval_cross_environment.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_cross_environment 4
+	@$(OBJ_DIR)/test_eval_cross_environment 5
+	@$(OBJ_DIR)/test_eval_cross_environment 6
+	@$(OBJ_DIR)/test_eval_cross_environment 8
+	@$(OBJ_DIR)/test_eval_cross_environment 9
+
+# I retain this broader prototype gate explicitly; it still exposes the
+# separate C-return and post-handler-store failures tracked under #1149.
+test-eval-cross-environment-lifetime: test-eval-cross-environment-context
+	@$(OBJ_DIR)/test_eval_cross_environment
+
+test-units: test-eval-cross-environment-context
+
 .PHONY: test-eval-carrier-heap
 test-eval-carrier-heap:
 	@mkdir -p $(OBJ_DIR)
