@@ -1,4 +1,5 @@
 # My 5.1 compiler architecture and release order
+- [x] Under #1149/#1053 I qualify fresh-process isolation for my original deliberate-fatal match without production ownership changes. My [canonical receipt](evidence/canonical-fresh-child-1149-20261130/README.md) preserves465 assertion macros,134 test registrations/order,512-byte diagnostic contract and600-second component limits; missing/wrong/leaking children fail the original assertions. Full normal passes; full SAN completes every method then fails221992/5893 with no address/UB report. The independent Claude-reviewed [prototype receipt](evidence/fresh-child-1149-20261130/README.md) has separate170924/4486 product inputs. Later record/array/union/map leaks remain required repairs; qualifying this harness closes no parent gate.
 
 ## My current 5.1 platform prerequisite acceptance
 
