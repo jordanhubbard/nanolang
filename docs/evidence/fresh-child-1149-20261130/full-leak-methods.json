@@ -1,0 +1,116 @@
+[
+  {
+    "method": "test_eval_record_literal_copy_and_escape",
+    "bytes": 110370,
+    "allocations": 2681,
+    "stacks": 101
+  },
+  {
+    "method": "test_eval_record_string_local_lifetime",
+    "bytes": 25149,
+    "allocations": 909,
+    "stacks": 12
+  },
+  {
+    "method": "test_eval_empty_array_aliases",
+    "bytes": 20637,
+    "allocations": 519,
+    "stacks": 41
+  },
+  {
+    "method": "test_eval_record_call_and_list_escape",
+    "bytes": 3922,
+    "allocations": 100,
+    "stacks": 69
+  },
+  {
+    "method": "unattributed",
+    "bytes": 1705,
+    "allocations": 46,
+    "stacks": 30
+  },
+  {
+    "method": "test_eval_handler_return_partial_literal_cleanup",
+    "bytes": 1266,
+    "allocations": 36,
+    "stacks": 12
+  },
+  {
+    "method": "test_eval_record_alias_across_direct_calls",
+    "bytes": 1152,
+    "allocations": 27,
+    "stacks": 24
+  },
+  {
+    "method": "test_eval_array_append_and_dynamic_write",
+    "bytes": 1032,
+    "allocations": 24,
+    "stacks": 15
+  },
+  {
+    "method": "test_eval_struct_array_literal",
+    "bytes": 912,
+    "allocations": 22,
+    "stacks": 16
+  },
+  {
+    "method": "test_eval_nested_struct_fields",
+    "bytes": 869,
+    "allocations": 21,
+    "stacks": 15
+  },
+  {
+    "method": "test_eval_record_alias_reassignment",
+    "bytes": 859,
+    "allocations": 22,
+    "stacks": 22
+  },
+  {
+    "method": "test_eval_match_wildcards_follow_lexical_order",
+    "bytes": 541,
+    "allocations": 21,
+    "stacks": 18
+  },
+  {
+    "method": "test_eval_union_with_data",
+    "bytes": 539,
+    "allocations": 19,
+    "stacks": 12
+  },
+  {
+    "method": "test_eval_owned_frame_metadata",
+    "bytes": 485,
+    "allocations": 15,
+    "stacks": 12
+  },
+  {
+    "method": "test_eval_hashmap_operations",
+    "bytes": 428,
+    "allocations": 4,
+    "stacks": 3
+  },
+  {
+    "method": "test_eval_hashmap_has_and_remove",
+    "bytes": 424,
+    "allocations": 2,
+    "stacks": 2
+  },
+  {
+    "method": "test_eval_live_record_receiver",
+    "bytes": 393,
+    "allocations": 9,
+    "stacks": 9
+  },
+  {
+    "method": "test_eval_static_array_alias_reclaim",
+    "bytes": 164,
+    "allocations": 6,
+    "stacks": 6
+  },
+  {
+    "method": "test_eval_union_types",
+    "bytes": 77,
+    "allocations": 3,
+    "stacks": 3
+  }
+]
