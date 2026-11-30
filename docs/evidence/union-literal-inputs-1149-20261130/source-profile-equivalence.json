@@ -1,0 +1,13 @@
+{
+  "same_tracked_source_inputs": 3326,
+  "normal_san_hashes_equal": true,
+  "both_source_before_after_maps_equal": true,
+  "map_paths_in_archive": [
+    "normal-source-before.json",
+    "normal-source-after.json",
+    "san-source-before.json",
+    "san-source-after.json"
+  ],
+  "initial_fixture_is_expanded_after_full_runs_only_with_test_controls_and_comment_metric_clarification": true,
+  "final_external_unit_source": "3539d2b72dce5e33c2dc953717e78174674b9ced0d4abd34477099604e40044a"
+}

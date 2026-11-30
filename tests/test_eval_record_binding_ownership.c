@@ -1,4 +1,5 @@
 /* I distinguish copied binding literals from caller and raw-carrier inputs. */
+#include "../src/eval/carrier_runtime.h"
 #define main original_eval_suite_main
 #include "test_eval.c"
 #undef main
@@ -343,6 +344,254 @@ static void spread_literal_refusal(void) {
     ASSERT_EQ(s_metadata_allocated, s_metadata_released);
 }
 
+/* I exercise parser route 1 and synthetic dotted-literal route 0 from the
+ * same checked tree. I restore the checked owner before teardown. */
+static ASTNode *union_input_route(RunCtx *ctx, bool explicit_union, ASTNode *saved) {
+    Function *give = env_get_function(ctx->env, "give");
+    ASSERT(give && give->body && give->body->type == AST_BLOCK);
+    ASSERT_EQ(give->body->as.block.count, 1);
+    ASTNode *ret = give->body->as.block.statements[0];
+    ASSERT_EQ(ret->type, AST_RETURN);
+    ASTNode *node = ret->as.return_stmt.value;
+    if (node->type == AST_HANDLE_EXPR || node->type == AST_EFFECT_HANDLER) {
+        ASTNode *body = node->type == AST_HANDLE_EXPR ? node->as.handle_expr.body : node->as.effect_handler.body;
+        ASSERT(body && body->type == AST_BLOCK && body->as.block.count > 0);
+        ASTNode *binding = body->as.block.statements[0];
+        ASSERT_EQ(binding->type, AST_LET);
+        node = binding->as.let.value;
+    }
+    ASSERT(node && (node->type == AST_STRUCT_LITERAL || node->type == AST_UNION_CONSTRUCT));
+    *saved = *node;
+    char **names = node->type == AST_STRUCT_LITERAL ? node->as.struct_literal.field_names : node->as.union_construct.field_names;
+    ASTNode **values = node->type == AST_STRUCT_LITERAL ? node->as.struct_literal.field_values : node->as.union_construct.field_values;
+    int count = node->type == AST_STRUCT_LITERAL ? node->as.struct_literal.field_count : node->as.union_construct.field_count;
+    ASSERT_EQ(count, 2);
+    memset(&node->as, 0, sizeof node->as);
+    if (explicit_union) {
+        node->type = AST_UNION_CONSTRUCT;
+        node->as.union_construct.union_name = "Packet";
+        node->as.union_construct.variant_name = "Data";
+        node->as.union_construct.field_names = names;
+        node->as.union_construct.field_values = values;
+        node->as.union_construct.field_count = count;
+    } else {
+        node->type = AST_STRUCT_LITERAL;
+        node->as.struct_literal.struct_name = "Packet.Data";
+        node->as.struct_literal.field_names = names;
+        node->as.struct_literal.field_values = values;
+        node->as.struct_literal.field_count = count;
+    }
+    return node;
+}
+
+static void release_caller_union(Value value) {
+    ASSERT_EQ(value.type, VAL_UNION);
+    UnionValue *packet = value.as.union_val;
+    for (int i = 0; i < packet->field_count; ++i) {
+        if (packet->field_values[i].type == VAL_STRUCT)
+            release_caller_record(packet->field_values[i]);
+        free(packet->field_names[i]);
+    }
+    free(packet->field_names);
+    free(packet->field_values);
+    free(packet->union_name);
+    free(packet->variant_name);
+    free(packet);
+}
+
+static void union_literal_inputs(void) {
+    const char *prefix =
+        "struct Leaf { action: fn(int) -> int, text: string, items: array<int> }\n"
+        "union Packet { Data { child: Leaf, stamp: int } }\n"
+        "fn union_target(x: int) -> int { return x }\n"
+        "shadow union_target { assert (== (union_target 7) 7) }\n"
+        "let shared: array<int> = [71]\n"
+        "let leaf: Leaf = Leaf { action: union_target, text: \"kept\", items: shared }\n";
+    const char *inputs[] = {
+        "fn give() -> Packet { return Packet.Data { child: Leaf { action: union_target, text: \"kept\", items: shared }, stamp: 7 } }\n",
+        "fn give() -> Packet { return Packet.Data { child: leaf, stamp: 7 } }\n"
+    };
+    const char *suffix =
+        "shadow give { assert (== match (give) { Data(p) => p.stamp } 7) }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n";
+    for (int route = 0; route < 2; ++route) {
+        s_metadata_allocated = s_metadata_released = 0;
+        s_metadata_target = "union_target";
+        s_metadata_tracking = true;
+        for (size_t input = 0; input < sizeof inputs / sizeof inputs[0]; ++input) {
+            char source[2048];
+            int length = snprintf(source, sizeof source, "%s%s%s", prefix, inputs[input], suffix);
+            ASSERT(length > 0 && (size_t)length < sizeof source);
+            RunCtx ctx;
+            ASSERT(run_ctx_init(&ctx, source));
+            ASTNode saved;
+            ASTNode *node = union_input_route(&ctx, route != 0, &saved);
+            Value leaf = env_get_var(ctx.env, "leaf")->value;
+            Array *shared = env_get_var(ctx.env, "shared")->value.as.array_val;
+            Value packets[2];
+            for (int i = 0; i < 2; ++i) {
+                packets[i] = call_function("give", NULL, 0, ctx.env);
+                ASSERT_EQ(packets[i].type, VAL_UNION);
+                ASSERT_EQ(packets[i].as.union_val->field_count, 2);
+                ASSERT_EQ(packets[i].as.union_val->field_values[1].as.int_val, 7);
+                Value child = packets[i].as.union_val->field_values[0];
+                ASSERT_EQ(child.type, VAL_STRUCT);
+                ASSERT(child.as.struct_val != leaf.as.struct_val);
+                ASSERT(strcmp(eval_test_record_field(child, "text").as.string_val, "kept") == 0);
+                ASSERT(eval_test_record_field(child, "items").as.array_val == shared);
+                ASSERT_EQ(((long long *)shared->data)[0], 71);
+                ASSERT(strcmp(eval_test_record_field(leaf, "action").as.function_val.function_name, "union_target") == 0);
+                ASSERT(strcmp(eval_test_record_field(leaf, "text").as.string_val, "kept") == 0);
+            }
+            ASSERT(packets[0].as.union_val->field_values[0].as.struct_val != packets[1].as.union_val->field_values[0].as.struct_val);
+            *node = saved;
+            run_ctx_free(&ctx);
+            for (int i = 0; i < 2; ++i) {
+                Value child = packets[i].as.union_val->field_values[0];
+                ASSERT(strcmp(eval_test_record_field(child, "text").as.string_val, "kept") == 0);
+                ASSERT(strcmp(eval_test_record_field(child, "action").as.function_val.function_name, "union_target") == 0);
+                release_caller_union(packets[i]);
+            }
+        }
+        s_metadata_tracking = false;
+        printf("I balance union input callable metadata on route %d: %zu allocations, %zu releases.\n", route, s_metadata_allocated, s_metadata_released);
+        ASSERT(s_metadata_allocated > 0);
+        ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+    }
+}
+
+static void union_literal_unwind(void) {
+    const char *source =
+        "struct Leaf { action: fn(int) -> int, text: string }\n"
+        "union Packet { Data { child: Leaf, stamp: int } }\n"
+        "effect Stop { stop : void -> int }\n"
+        "fn union_unwind_target(x: int) -> int { return x }\n"
+        "shadow union_unwind_target { assert (== (union_unwind_target 7) 7) }\n"
+        "fn give() -> Packet { return Packet.Data { child: Leaf { action: union_unwind_target, text: \"temporary\" }, stamp: perform Stop.stop() } }\n"
+        "shadow give { assert (== (main) 7) }\n"
+        "fn main() -> int { let result = handle { let packet: Packet = (give) 99 } with { stop -> { return 7 } } return 99 }\n"
+        "shadow main { assert (== (main) 7) }\n";
+    for (int route = 0; route < 2; ++route) {
+        s_metadata_allocated = s_metadata_released = 0;
+        s_metadata_target = "union_unwind_target";
+        s_metadata_tracking = true;
+        RunCtx ctx;
+        ASSERT(run_ctx_init(&ctx, source));
+        ASTNode saved;
+        ASTNode *node = union_input_route(&ctx, route != 0, &saved);
+        ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+        for (int i = 0; i < 2; ++i) {
+            Value result = call_function("main", NULL, 0, ctx.env);
+            ASSERT_EQ(result.type, VAL_INT);
+            ASSERT_EQ(result.as.int_val, 7);
+        }
+        *node = saved;
+        run_ctx_free(&ctx);
+        s_metadata_tracking = false;
+        printf("I balance union unwind callable metadata on route %d: %zu allocations, %zu releases.\n", route, s_metadata_allocated, s_metadata_released);
+        ASSERT(s_metadata_allocated > 0);
+        ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+    }
+}
+
+/* I keep this optional ownership engine opt-in while probing both union routes. */
+static void union_literal_private(void) {
+    const char *source =
+        "struct Leaf { text: string }\n"
+        "union Packet { Data { child: Leaf, stamp: int } }\n"
+        "fn give() -> Packet { return Packet.Data { child: Leaf { text: \"private\" }, stamp: 7 } }\n"
+        "shadow give { assert (== (main) 7) }\n"
+        "fn main() -> int { return match (give) { Data(packet) => packet.stamp } }\n"
+        "shadow main { assert (== (main) 7) }\n";
+    for (int route = 0; route < 2; ++route) {
+        GCStats before = gc_get_stats();
+        RunCtx ctx = {0};
+        ctx.tokens = tokenize(source, &ctx.token_count);
+        ASSERT(ctx.tokens);
+        ctx.program = parse_program(ctx.tokens, ctx.token_count);
+        ASSERT(ctx.program);
+        clear_module_cache();
+        ctx.env = create_environment();
+        typecheck_set_current_file("<test>");
+        ASSERT(type_check(ctx.program, ctx.env));
+        ASSERT(env_carrier_enable(ctx.env));
+        ASSERT(env_carrier_enable_collection(ctx.env, NULL, 0));
+        ASSERT(run_program(ctx.program, ctx.env));
+        ASTNode saved;
+        ASTNode *node = union_input_route(&ctx, route != 0, &saved);
+        ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+        for (int i = 0; i < 2; ++i) {
+            Value result = call_function("main", NULL, 0, ctx.env);
+            ASSERT_EQ(result.type, VAL_INT);
+            ASSERT_EQ(result.as.int_val, 7);
+        }
+        *node = saved;
+        run_ctx_free(&ctx);
+        ASSERT_EQ(gc_get_stats().num_objects, before.num_objects);
+        ASSERT_EQ(gc_get_stats().current_usage, before.current_usage);
+        printf("I preserve optional carrier ownership on union route %d.\n", route);
+    }
+}
+
+/* I preserve a record returned through the current literal field, including
+ * an empty initialized prefix and an identifier prefix I do not own. */
+static void union_literal_returned_record(void) {
+    const char *prefix =
+        "struct Leaf { action: fn(int) -> int, text: string }\n"
+        "union Packet { Data { child: Leaf, stamp: Leaf } }\n"
+        "effect Stop { stop : void -> string }\n"
+        "fn union_return_target(x: int) -> int { return x }\n"
+        "shadow union_return_target { assert (== (union_return_target 7) 7) }\n"
+        "let leaf: Leaf = Leaf { action: union_return_target, text: \"kept\" }\n";
+    const char *fields[] = {
+        "child: Leaf { action: union_return_target, text: perform Stop.stop() }, stamp: leaf",
+        "child: Leaf { action: union_return_target, text: \"temporary\" }, stamp: Leaf { action: union_return_target, text: perform Stop.stop() }",
+        "child: leaf, stamp: Leaf { action: union_return_target, text: perform Stop.stop() }"
+    };
+    const char *suffix =
+        "shadow give { assert (== (give).text \"returned\") }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n";
+    for (int route = 0; route < 2; ++route) {
+        s_metadata_allocated = s_metadata_released = 0;
+        s_metadata_target = "union_return_target";
+        s_metadata_tracking = true;
+        for (size_t input = 0; input < sizeof fields / sizeof fields[0]; ++input) {
+            char source[2048];
+            int length = snprintf(source, sizeof source,
+                "%sfn give() -> Leaf { return handle { let packet: Packet = Packet.Data { %s } "
+                "Leaf { action: union_return_target, text: \"unreachable\" } } "
+                "with { stop -> { return Leaf { action: union_return_target, text: \"returned\" } } } }\n%s",
+                prefix, fields[input], suffix);
+            ASSERT(length > 0 && (size_t)length < sizeof source);
+            RunCtx ctx;
+            ASSERT(run_ctx_init(&ctx, source));
+            ASTNode saved;
+            ASTNode *node = union_input_route(&ctx, route != 0, &saved);
+            Value retained[2];
+            for (int i = 0; i < 2; ++i) {
+                retained[i] = call_function("give", NULL, 0, ctx.env);
+                ASSERT_EQ(retained[i].type, VAL_STRUCT);
+                ASSERT(strcmp(eval_test_record_field(retained[i], "text").as.string_val, "returned") == 0);
+                Value leaf = env_get_var(ctx.env, "leaf")->value;
+                ASSERT(strcmp(eval_test_record_field(leaf, "text").as.string_val, "kept") == 0);
+            }
+            *node = saved;
+            run_ctx_free(&ctx);
+            for (int i = 0; i < 2; ++i) {
+                ASSERT(strcmp(eval_test_record_field(retained[i], "text").as.string_val, "returned") == 0);
+                ASSERT(strcmp(eval_test_record_field(retained[i], "action").as.function_val.function_name, "union_return_target") == 0);
+                release_caller_record(retained[i]);
+            }
+        }
+        s_metadata_tracking = false;
+        printf("I balance returned-record union callable metadata on route %d: %zu allocations, %zu releases.\n", route, s_metadata_allocated, s_metadata_released);
+        ASSERT(s_metadata_allocated > 0);
+        ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+    }
+}
+
 static void copied_literal_arguments(void) {
     const char *source =
         "struct Leaf { action: fn(int) -> int, text: string }\n"
@@ -416,5 +665,9 @@ int main(void) {
     spread_literal_inputs();
     spread_literal_unwind();
     spread_literal_refusal();
+    union_literal_inputs();
+    union_literal_unwind();
+    union_literal_private();
+    union_literal_returned_record();
     return 0;
 }

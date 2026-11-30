@@ -5915,6 +5915,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                                     field_values[i] = eval_expression(expr->as.struct_literal.field_values[i], env);
                                     if (field_values[i].is_return) {
                                         Value result = field_values[i];
+                                        discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, i);
                                         eval_discard_callable_values(field_values, i);
                                         free(field_values);
                                         return result;
@@ -5925,6 +5926,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                             Value result = eval_create_union(union_name_buf, variant_idx, variant_name,
                                                       expr->as.struct_literal.field_names, field_values, field_count);
 
+                            discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, field_count);
                             eval_discard_callable_values(field_values, field_count);
                             if (field_values) free(field_values);
                             return result;
@@ -6159,6 +6161,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                     field_values[i] = eval_expression(expr->as.union_construct.field_values[i], env);
                     if (field_values[i].is_return) {
                         Value result = field_values[i];
+                        discard_record_literal_inputs(expr->as.union_construct.field_values, field_values, i);
                         eval_discard_callable_values(field_values, i);
                         free(field_names);
                         free(field_values);
@@ -6170,7 +6173,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
             Value result = eval_create_union(union_name, variant_idx, variant_name,
                                        field_names, field_values, field_count);
             
-            /* Free temporary arrays after their callable inputs were copied. */
+            /* I retire completed literal and callable inputs after copying. */
+            discard_record_literal_inputs(expr->as.union_construct.field_values, field_values, field_count);
             eval_discard_callable_values(field_values, field_count);
             if (field_count > 0) {
                 free(field_names);

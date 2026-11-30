@@ -1,0 +1,15 @@
+{
+  "base": "0588a3ff8086b693f285eb7a1d4716795a77b1c6",
+  "old_binding_unit_lines_preserved_in_order": 420,
+  "original_full_evaluator_unchanged": true,
+  "original_full_evaluator_sha256": "7ea385a4aad392e639f5c41db3e41399d712a41d639fc4211e0454ffe2ce48eb",
+  "approved_plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "final_sources": {
+    "src/eval.c": "9a57eaee5ee9aa50a3fd70897b0615840c649225aad0693aada49d7d19c50446",
+    "tests/test_eval_record_binding_ownership.c": "3539d2b72dce5e33c2dc953717e78174674b9ced0d4abd34477099604e40044a"
+  },
+  "review_sessions": [
+    "6c82b0e9-c79b-4ab8-aa61-bc6c1c3785fb",
+    "2c216ce1-d434-46c1-a5e4-65043c11cb0c"
+  ]
+}

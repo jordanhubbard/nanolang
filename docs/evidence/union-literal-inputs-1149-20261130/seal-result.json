@@ -1,0 +1,15 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/union-literal-inputs-1149-20261130/observations.tar.gz",
+  "bytes": 321349600,
+  "sha256": "8e669902a3bcc4c143abeb64a785cd6dbea64f84289f571dbfe21af088cdb3ec",
+  "raw_bytes": 1583698087,
+  "final_source": {
+    "src/eval.c": "9a57eaee5ee9aa50a3fd70897b0615840c649225aad0693aada49d7d19c50446",
+    "tests/test_eval_record_binding_ownership.c": "3539d2b72dce5e33c2dc953717e78174674b9ced0d4abd34477099604e40044a"
+  },
+  "verified": true,
+  "members": 9116,
+  "elf_objects_and_images": 510,
+  "elf_linked_images": 52,
+  "elf_rel_objects": 458
+}

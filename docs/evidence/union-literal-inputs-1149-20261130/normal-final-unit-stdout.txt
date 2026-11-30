@@ -1,0 +1,19 @@
+I balance global literal/replacement copies: 987 allocations, 987 releases.
+I preserve caller-owned callable metadata through legacy and raw-array cleanup.
+I preserve nested record lifetime and shared array identity without broad reclamation.
+I balance literal-input callbacks: 14 allocations, 14 releases.
+I retire copied literal inputs and preserve identifier inputs and exposed children.
+I retire initialized nested literal inputs when a later field returns to its handler.
+I balance copied record arguments: 6 allocations, 6 releases.
+I balance borrowed record arguments: 4 allocations, 4 releases.
+I balance spread literal callbacks: 24 allocations, 24 releases.
+I balance spread unwind callbacks: 16 allocations, 16 releases.
+I balance spread refusal callbacks: 10 allocations, 10 releases.
+I balance union input callable metadata on route 0: 12 allocations, 12 releases.
+I balance union input callable metadata on route 1: 12 allocations, 12 releases.
+I balance union unwind callable metadata on route 0: 8 allocations, 8 releases.
+I balance union unwind callable metadata on route 1: 8 allocations, 8 releases.
+I preserve optional carrier ownership on union route 0.
+I preserve optional carrier ownership on union route 1.
+I balance returned-record union callable metadata on route 0: 28 allocations, 28 releases.
+I balance returned-record union callable metadata on route 1: 28 allocations, 28 releases.
