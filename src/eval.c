@@ -5588,15 +5588,17 @@ static void discard_copied_binding_literal(ASTNode *expression, Value value, con
 static void discard_partial_owned_array(Array *array, int initialized) {
     Value tracked = create_void(); tracked.type = VAL_ARRAY; tracked.as.array_val = array;
     if (env_carrier_owns(g_carrier_environment, tracked)) return;
-    if (env_owns_shadow_array(g_shadow_array_owner, array)) {
-        array->length = initialized;
-        return;
-    }
+    bool shadow_owned = env_owns_shadow_array(g_shadow_array_owner, array);
     for (int i = 0; i < initialized; i++) {
         if (array->element_type == VAL_FUNCTION) discard_array_callable(((Value *)array->data)[i]);
         else if (array->element_type == VAL_STRING) free(((char **)array->data)[i]);
         else if (array->element_type == VAL_STRUCT)
             discard_literal_record(((StructValue **)array->data)[i]);
+    }
+    if (shadow_owned) {
+        /* I retain only registered storage after releasing initialized payloads. */
+        array->length = 0;
+        return;
     }
     free(array->data);
     free(array);

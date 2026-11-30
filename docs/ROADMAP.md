@@ -2,6 +2,10 @@
 
 ## My current 5.1 platform prerequisite acceptance
 
+- [ ] Under #1149 I test the source-review hypotheses for completed nested-record and callable-field cleanup before assigning cause: the ordinary array-record destructor and binding-value destructor omit nested owned records, and literal-record discard omits callable fields. I retain prior/current source-pinned controls, preserve caller aliases and repair only demonstrated failures; these are not new formal-proof gates or a scope waiver.
+
+- [x] Under #1266 I repair the reproduced82-byte/3-allocation partial nested-record prototype leak after all five priorbbff controls pass. I clean initialized payloads immediately and defer only registered array storage. Both ordinary/leak-enabledSAN profiles pass five partial plus six map/filter/reduce controls with exact counts and caller survival. My [36841749-byte/254-member/six-image receipt](evidence/ephemeral-shadow-partial-20261130/README.md) binds actual Claude review/clarification, a current-source reader and three refusal controls. Both profiles preserve21 ownership/REPL512/seven older escapes/seven public-entry cases; normal original evaluator/effects pass. BroadSAN remains5745/149 and3023/85. Complete1266 and Puck1252 remain open.
+
 - [x] Under #1266 I retain and correct two stricter reentry fixture setup failures in [my public-entry receipt](evidence/ephemeral-shadow-entries-20261130/README.md). I wait for a live registered outer array, capture/detach the same-env host value before the outer call continues, then require post-return custody transfer and exact retirement. Both profiles pass the final seven cases after actual Claude review. These are synthetic statement-hook controls, not a shipped DAP flow; source review is not proof.
 
 - [ ] Under #1149 I repair the original effect/handler sanitizer failure. Identical original test sources report3023bytes/85allocations on both priorbbff85ada64 and the public-entry correction; normal passes. I retain the paired failures and actual images without claiming identical frames, a root cause or sanitizer acceptance. Complete original evaluator SAN still fails5745/149.
