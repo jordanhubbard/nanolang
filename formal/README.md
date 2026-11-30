@@ -287,12 +287,18 @@ their fuel-consumption rules.
 
 ## My first production-pass connection
 
-Checked bridge build (2026-11-29): codeae7d618cfb passes all47 named
+Historical first bridge build (2026-11-29): code ae7d618cfb passes all47 named
 assumption reports and independent checking of13 libraries. All67 bridge
 checks pass,including23 actual changed production pairs,23 corruptions,two
 arithmetic boundaries and19 wrapper/domain checks. I retain the complete
 source-bound [qualification artifact](../docs/evidence/coq-implementation-bridge-20261129/README.md).
 
+My independently reviewed revision 4df7e399b4 passes both fresh proof/bridge
+workflows: 47 closed reports, 13 independently checked libraries, 83 validator
+checks and seven C-harness admission refusals. All 19 proof/extraction gate
+controls pass. My [review and revised artifact](../docs/evidence/coq-bridge-review-20261129/README.md)
+retain the source-only Claude reviews, the corrected setup failure and complete
+source-bound execution evidence.
 
 I retain Coq/Rocq under owner-directed issue#1284. `TranslationValidation.v`
 defines `check_scalar_equiv`: it accepts only successful,empty-environment
@@ -312,9 +318,10 @@ requires exactly two complete expressions. Acceptance exits0,semantic refusal
 exits1 and malformed requests exit2. Output comparison preserves whitespace
 and type identity.
 
-My generated corpus contains23 actual changed optimizer pairs,their23
-corrupted results,two signed-division/remainder model-boundary refusals and19
-wrapper/domain controls. Every accepted production pair must record a real
+My generated corpus contains 23 actual changed optimizer pairs, their 23
+corrupted results, six signed-arithmetic observations, six model witnesses,
+six captured-literal checks and 19 wrapper/domain controls. I also require seven
+specific production admission refusals. Every accepted production pair must record a real
 fold and changed export. I retain source/export/tool hashes,raw inputs and
 streams,assumption reports,fresh extracted source and the checker executable
 under a fresh `.test_output/formal-bridge-*` directory. This section describes

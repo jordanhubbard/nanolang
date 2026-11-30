@@ -1,0 +1,19 @@
+{
+  "source_revision": "4df7e399b42fc7416fd87c5a23b8e9b9ead941a9",
+  "artifact_id": 15336527275,
+  "size": 8230135,
+  "sha256": "07f31d241582b921cc4281fbf920c14b9d8e6b867e55d61530a055eba3a30204",
+  "zip_entries": 514,
+  "validator_cases": 83,
+  "admission_refusals": 7,
+  "closed_reports": 47,
+  "proof_sources_checked": 14,
+  "generated_ml_checked": 16,
+  "independently_checked_libraries": 13,
+  "retained_compiled_libraries": 14,
+  "implementation_guards": 7,
+  "gate_guards": 41,
+  "native_artifacts_executed": false,
+  "producer_digest_independently_recomputed": false,
+  "inspection": "I verify the API archive hash, source and guard bytes, all designated statuses and streams, seven exact admission refusals, proof reports and native image headers. I execute no product and do not independently rerun Coq."
+}
