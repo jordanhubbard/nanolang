@@ -3545,6 +3545,8 @@ static Value eval_call(ASTNode *node, Environment *env) {
 }
 
 /* I dispatch already evaluated arguments without owning their carrier. */
+static void discard_copied_binding_literal(ASTNode *expression, Value value, const Symbol *binding);
+
 static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *name,
                                  EvalCallName call_name, Value *args) {
     /* I retain contextual lookup before arguments. Here I resolve only a
@@ -5233,6 +5235,9 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
         }
 
         env_define_var(env, func->params[i].name, func->params[i].type, false, param_value);
+        /* I retire a fresh literal only after this binding copied its fields. */
+        discard_copied_binding_literal(node->as.call.args[i], args[i],
+                                       &env->symbols[env->symbol_count - 1]);
     }
 
     /* Execute function body */

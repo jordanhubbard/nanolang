@@ -1,0 +1,32 @@
+{
+  "candidate/baseline-san": {
+    "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+    "git_inputs": 3963,
+    "observed_inputs": 3964,
+    "source_and_phase_overlay_verified": true
+  },
+  "corrected/baseline-san": {
+    "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+    "git_inputs": 3963,
+    "observed_inputs": 3964,
+    "source_and_phase_overlay_verified": true
+  },
+  "final/baseline-san": {
+    "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+    "git_inputs": 3963,
+    "observed_inputs": 3964,
+    "source_and_phase_overlay_verified": true
+  },
+  "final/fixed-normal": {
+    "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+    "git_inputs": 3963,
+    "observed_inputs": 3964,
+    "source_and_phase_overlay_verified": true
+  },
+  "final/fixed-san": {
+    "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+    "git_inputs": 3963,
+    "observed_inputs": 3964,
+    "source_and_phase_overlay_verified": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "I group the actual original full-evaluator terminal by its first retained C test frame. Truncated effect stacks use the separately executed original slices; these other methods are stack-attributed, not separately isolated native runs.",
+  "classes": {
+    "test_eval_handler_return_partial_literal_cleanup": {
+      "bytes": 1266,
+      "allocations": 36
+    },
+    "truncated_effect_stack": {
+      "bytes": 1060,
+      "allocations": 31
+    },
+    "test_eval_match_wildcards_follow_lexical_order": {
+      "bytes": 541,
+      "allocations": 21
+    },
+    "test_eval_union_types": {
+      "bytes": 77,
+      "allocations": 3
+    },
+    "test_eval_hashmap_operations": {
+      "bytes": 428,
+      "allocations": 4
+    },
+    "test_eval_hashmap_has_and_remove": {
+      "bytes": 424,
+      "allocations": 2
+    },
+    "test_eval_live_record_receiver": {
+      "bytes": 393,
+      "allocations": 9
+    }
+  }
+}

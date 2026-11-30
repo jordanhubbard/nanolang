@@ -753,6 +753,10 @@ void test_eval_struct_creation_and_access(void) {
     Value pt = call_function("make_point", args, 2, ctx.env);
     ASSERT(pt.type == VAL_STRUCT);
 
+    /* I own this fresh scalar-field result returned to my C caller. */
+    release_struct_carrier_names(pt.as.struct_val);
+    free(pt.as.struct_val->field_values);
+    free(pt.as.struct_val);
     run_ctx_free(&ctx);
 }
 
@@ -1110,6 +1114,9 @@ void test_eval_tuple_types(void) {
     Value pair = call_function("make_pair", args, 2, ctx.env);
     ASSERT(pair.type == VAL_TUPLE);
 
+    /* I own this fresh scalar tuple returned to my C caller. */
+    free(pair.as.tuple_val->elements);
+    free(pair.as.tuple_val);
     run_ctx_free(&ctx);
 }
 

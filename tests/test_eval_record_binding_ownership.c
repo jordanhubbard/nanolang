@@ -191,6 +191,68 @@ static void nested_literal_unwind(void) {
     puts("I retire initialized nested literal inputs when a later field returns to its handler.");
 }
 
+static void copied_literal_arguments(void) {
+    const char *source =
+        "struct Leaf { action: fn(int) -> int, text: string }\n"
+        "fn argument_target(x: int) -> int { return x }\n"
+        "shadow argument_target { assert (== (argument_target 7) 7) }\n"
+        "fn expose(value: Leaf) -> (Leaf, int) { return (value, 7) }\n"
+        "shadow expose { let pair = (expose Leaf { action: argument_target, text: \"argument\" }) assert (== pair.1 7) assert (== pair.0.text \"argument\") }\n"
+        "fn give() -> (Leaf, int) { return (expose Leaf { action: argument_target, text: \"argument\" }) }\n"
+        "shadow give { let pair = (give) assert (== pair.1 7) assert (== pair.0.text \"argument\") }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n";
+    for (int borrowed = 0; borrowed < 2; ++borrowed) {
+        s_metadata_allocated = s_metadata_released = 0;
+        s_metadata_target = "argument_target";
+        s_metadata_tracking = true;
+        RunCtx ctx;
+        ASSERT(run_ctx_init(&ctx, source));
+        if (borrowed) {
+            /* I test a runtime C descriptor, separately from source borrow admission. */
+            Function *expose = env_get_function(ctx.env, "expose");
+            ASSERT(expose && expose->param_count == 1);
+            expose->params[0].type = TYPE_BORROW_SHARED;
+        }
+        /* I exercise public C results directly so my caller can retire each
+         * returned tuple and record; I do not discard them in a shadow body. */
+        Value pair = call_function("give", NULL, 0, ctx.env);
+        ASSERT_EQ(pair.type, VAL_TUPLE); ASSERT_EQ(pair.as.tuple_val->element_count, 2);
+        ASSERT_EQ(pair.as.tuple_val->elements[1].as.int_val, 7);
+        Type argument = TYPE_INT;
+        Value callback = create_function("argument_target", create_function_signature(&argument, 1, TYPE_INT));
+        Value text = create_void(); text.type = VAL_STRING; text.as.string_val = "argument";
+        char *names[] = {"action", "text"}; Value fields[] = {callback, text};
+        Value input = create_struct("Leaf", names, fields, 2);
+        nano_test_metadata_free(callback.as.function_val.function_name);
+        free_function_signature(callback.as.function_val.signature);
+        Value direct = call_function("expose", &input, 1, ctx.env);
+        ASSERT_EQ(direct.type, VAL_TUPLE); ASSERT_EQ(direct.as.tuple_val->element_count, 2);
+        Value saved = direct.as.tuple_val->elements[0];
+        ASSERT_EQ(saved.type, VAL_STRUCT);
+        ASSERT((saved.as.struct_val == input.as.struct_val) == (borrowed != 0));
+        Value seven = create_int(7);
+        ASSERT_EQ(call_function("argument_target", &seven, 1, ctx.env).as.int_val, 7);
+        ASSERT_EQ(call_function("main", NULL, 0, ctx.env).as.int_val, 0);
+        run_ctx_free(&ctx);
+        Value record = pair.as.tuple_val->elements[0];
+        ASSERT_EQ(record.type, VAL_STRUCT);
+        ASSERT(strcmp(eval_test_record_field(record, "text").as.string_val, "argument") == 0);
+        ASSERT(strcmp(eval_test_record_field(record, "action").as.function_val.function_name, "argument_target") == 0);
+        ASSERT(strcmp(eval_test_record_field(saved, "text").as.string_val, "argument") == 0);
+        ASSERT(strcmp(eval_test_record_field(input, "text").as.string_val, "argument") == 0);
+        release_caller_record(record);
+        if (saved.as.struct_val != input.as.struct_val) release_caller_record(saved);
+        release_caller_record(input);
+        free(pair.as.tuple_val->elements); free(pair.as.tuple_val);
+        free(direct.as.tuple_val->elements); free(direct.as.tuple_val);
+        s_metadata_tracking = false;
+        ASSERT(s_metadata_allocated > 0);
+        printf("I balance %s record arguments: %zu allocations, %zu releases.\n", borrowed ? "borrowed" : "copied", s_metadata_allocated, s_metadata_released);
+        ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+    }
+}
+
 int main(void) {
     ASSERT_EQ(setvbuf(stdout, NULL, _IONBF, 0), 0);
     source_globals();
@@ -198,5 +260,6 @@ int main(void) {
     nested_copy_aliases();
     nested_literal_inputs();
     nested_literal_unwind();
+    copied_literal_arguments();
     return 0;
 }
