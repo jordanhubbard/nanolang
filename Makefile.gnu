@@ -8809,3 +8809,10 @@ test-env-shadow-array-width: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 test-shadow-array-ownership: test-eval-ephemeral-arrays-default test-eval-caller-root-handoff test-eval-shadow-array-boundaries test-repl-result-scopes test-eval-shadow-array-review test-eval-shadow-array-entries test-eval-shadow-array-partial test-env-shadow-array-depth test-env-shadow-array-width test-env-shadow-array-refusals
 
 test-units: test-shadow-array-ownership
+
+.PHONY: test-eval-public-temporary-arrays
+test-eval-public-temporary-arrays: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_public_temporary_arrays tests/test_eval_public_temporary_arrays.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_eval_public_temporary_arrays
+
+test-units: test-eval-public-temporary-arrays

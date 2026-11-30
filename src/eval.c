@@ -7528,9 +7528,9 @@ Value eval_call_function_internal(const char *name, Value *args, int count, Envi
 Value call_function(const char *name, Value *args, int count, Environment *env) {
     Environment *saved_owner = g_shadow_array_owner;
     Environment *saved_export = g_shadow_export_environment;
-    /* I keep fresh C-call values caller-owned, even when invoked reentrantly.
-     * Existing shadow-owned values cross at actual writes and this return. */
-    g_shadow_array_owner = NULL;
+    /* I collect fresh activation temporaries in this environment and transfer
+     * exposed results at the public return. Unregistered caller inputs stay borrowed. */
+    g_shadow_array_owner = env;
     g_shadow_export_environment = env;
     Value result = call_function_scoped(name, args, count, env);
     env_export_shadow_value(env, result);
