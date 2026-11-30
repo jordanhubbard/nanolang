@@ -1,0 +1,8 @@
+{
+  "before_archive_creation": true,
+  "hash_input_observed": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-owner-1295-20261130/review-fixed/normal-source/modules/stdio/stdio.nano",
+  "worker_receipt_sorts_after_hash_inputs": true,
+  "fence": 143,
+  "expires": "2026-11-30T21:18:07.556255781Z",
+  "atomic_renewal": true
+}

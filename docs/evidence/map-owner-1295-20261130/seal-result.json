@@ -1,0 +1,10 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/map-owner-1295-20261130/observations.tar.gz",
+  "bytes": 1572678780,
+  "sha256": "c90d650bc4a97d5442855f3b45f5b6d26c57b9baa6216e466715eb9b8f46f2f8",
+  "raw_bytes": 13169529450,
+  "elf_objects_and_images": 4581,
+  "whole_journal_not_accepted": true,
+  "verified": true,
+  "members": 80720
+}
