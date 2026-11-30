@@ -8709,6 +8709,18 @@ test-eval-shadow-array-boundaries: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 build-eval-shadow-array-review: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_shadow_array_review tests/test_eval_shadow_array_review.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 
+.PHONY: build-env-shadow-array-depth
+build-env-shadow-array-depth: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_shadow_array_depth tests/test_env_shadow_array_depth.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+$(OBJ_DIR)/env_shadow_array_allocations.o: src/env.c tests/support/shadow_array_allocations.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -include tests/support/shadow_array_allocations.h -c $< -o $@
+
+.PHONY: test-env-shadow-array-refusals
+test-env-shadow-array-refusals: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/env_shadow_array_allocations.o
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_shadow_array_refusals tests/test_env_shadow_array_refusals.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/env_shadow_array_allocations.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_env_shadow_array_refusals
+
 .PHONY: test-eval-caller-root-handoff
 test-eval-caller-root-handoff: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/eval_carrier_runtime_allocations.o $(OBJ_DIR)/eval_carrier_values_allocations.o $(OBJ_DIR)/eval_carrier_heap_allocations.o
 	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_caller_root_handoff tests/test_eval_caller_root_handoff.c $(filter-out $(OBJ_DIR)/eval/carrier_runtime.o $(OBJ_DIR)/eval/carrier_values.o $(OBJ_DIR)/eval/carrier_heap.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_carrier_runtime_allocations.o $(OBJ_DIR)/eval_carrier_values_allocations.o $(OBJ_DIR)/eval_carrier_heap_allocations.o $(RUNTIME_OBJECTS) $(LDFLAGS)

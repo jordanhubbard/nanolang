@@ -498,6 +498,8 @@ typedef struct {
     size_t freed_count, freed_cap;
     Environment *env;
     bool registered_only;
+    Array **pending;
+    size_t pending_count, pending_capacity;
 } EnvArrayReclaim;
 
 typedef struct { Array *array; bool owned; } EnvShadowArray;
@@ -690,49 +692,65 @@ void env_export_shadow_value(Environment *env, Value root) {
 
 /* I release one static array's storage, its owned elements and any nested
  * arrays. The freed set keeps shared containers from being released twice. */
-static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
-    if (!arr) return;
-    if (ctx->registered_only && !env_owns_shadow_array(ctx->env, arr)) return;
-    if (env_ptrset_has(ctx->freed, ctx->freed_cap, arr)) return;
-    env_ptrset_add(&ctx->freed, &ctx->freed_count, &ctx->freed_cap, arr);
-    s_static_array_reclaims++;
-
-    if (arr->element_type == VAL_ARRAY) {
-        Value *elems = (Value *)arr->data;
-        for (int i = 0; i < arr->length; i++) {
-            if (elems[i].type == VAL_ARRAY) env_release_array(ctx, elems[i].as.array_val);
-        }
-    } else if (arr->element_type == VAL_STRUCT) {
-        StructValue **elems = (StructValue **)arr->data;
-        for (int i = 0; i < arr->length; i++) {
-            StructValue *sv = elems[i];
-            if (!sv) continue;
-            for (int j = 0; j < sv->field_count; j++) {
-                if (sv->field_values[j].type == VAL_ARRAY)
-                    env_release_array(ctx, sv->field_values[j].as.array_val);
-            }
-            for (int j = 0; j < sv->field_count; j++) {
-
-                Value f = sv->field_values[j];
-                if (f.type == VAL_STRING) {
-                    if (gc_is_managed(f.as.string_val)) gc_release(f.as.string_val);
-                    else free(f.as.string_val);
-                }
-            }
-            release_struct_carrier_names(sv);
-            free(sv->field_values);
-
-            free(sv);
-        }
-    } else if (arr->element_type == VAL_FUNCTION) {
-        Value *elems = (Value *)arr->data;
-        for (int i = 0; i < arr->length; ++i) env_free_value(elems[i]);
-    } else if (arr->element_type == VAL_STRING) {
-        char **elems = (char **)arr->data;
-        for (int i = 0; i < arr->length; i++) free(elems[i]);
+static void env_queue_array(EnvArrayReclaim *ctx, Array *array) {
+    if (!array) return;
+    if (ctx->pending_count == ctx->pending_capacity) {
+        if (ctx->pending_capacity > SIZE_MAX / 2) env_array_ownership_failure();
+        size_t next = ctx->pending_capacity ? ctx->pending_capacity * 2 : 16;
+        if (next > SIZE_MAX / sizeof *ctx->pending) env_array_ownership_failure();
+        Array **grown = realloc(ctx->pending, next * sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        ctx->pending = grown; ctx->pending_capacity = next;
     }
-    free(arr->data);
-    free(arr);
+    ctx->pending[ctx->pending_count++] = array;
+}
+
+static void env_release_array(EnvArrayReclaim *ctx, Array *root) {
+    env_queue_array(ctx, root);
+    while (ctx->pending_count) {
+        Array *arr = ctx->pending[--ctx->pending_count];
+        if (ctx->registered_only && !env_owns_shadow_array(ctx->env, arr)) continue;
+        if (env_ptrset_has(ctx->freed, ctx->freed_cap, arr)) continue;
+        env_ptrset_add(&ctx->freed, &ctx->freed_count, &ctx->freed_cap, arr);
+        s_static_array_reclaims++;
+
+        if (arr->element_type == VAL_ARRAY) {
+            Value *elems = (Value *)arr->data;
+            for (int i = 0; i < arr->length; i++) {
+                if (elems[i].type == VAL_ARRAY) env_queue_array(ctx, elems[i].as.array_val);
+            }
+        } else if (arr->element_type == VAL_STRUCT) {
+            StructValue **elems = (StructValue **)arr->data;
+            for (int i = 0; i < arr->length; i++) {
+                StructValue *sv = elems[i];
+                if (!sv) continue;
+                for (int j = 0; j < sv->field_count; j++) {
+                    if (sv->field_values[j].type == VAL_ARRAY)
+                        env_queue_array(ctx, sv->field_values[j].as.array_val);
+                }
+                for (int j = 0; j < sv->field_count; j++) {
+
+                    Value f = sv->field_values[j];
+                    if (f.type == VAL_STRING) {
+                        if (gc_is_managed(f.as.string_val)) gc_release(f.as.string_val);
+                        else free(f.as.string_val);
+                    }
+                }
+                release_struct_carrier_names(sv);
+                free(sv->field_values);
+
+                free(sv);
+            }
+        } else if (arr->element_type == VAL_FUNCTION) {
+            Value *elems = (Value *)arr->data;
+            for (int i = 0; i < arr->length; ++i) env_free_value(elems[i]);
+        } else if (arr->element_type == VAL_STRING) {
+            char **elems = (char **)arr->data;
+            for (int i = 0; i < arr->length; i++) free(elems[i]);
+        }
+        free(arr->data);
+        free(arr);
+    }
 }
 
 /* I release arrays reachable through an owning value without freeing that
@@ -791,6 +809,7 @@ void env_reclaim_static_arrays(Environment *env) {
         env->shadow_arrays = NULL;
     }
     free(ctx.freed);
+    free(ctx.pending);
 }
 
 /* I clear variable owners between evaluations without retiring declarations. */
