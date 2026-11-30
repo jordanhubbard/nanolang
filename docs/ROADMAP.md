@@ -2,6 +2,8 @@
 
 ## My current 5.1 platform prerequisite acceptance
 
+- [x] Under #1265/#1253 I repair my unsealed archive reader controls: pair every unittest summary with its own terminal OK/skip status, refuse unmatched/failed/interleaved statuses, bind the exact product-tree source and producer image/tool/artifact selections and retain caught refusal controls. My independent corrected-snapshot review and subsequent required step/status corrections leave23 passing reader controls and four parsed terminal API logs. I preserve every original product test and budget; complete actual artifact replay remains required by the next row, and these controls grant no platform acceptance.
+
 - [ ] Under #1265/#1253/#976 I independently qualify the existing original Linux/Darwin run 46328777603 at integration ba3309aa87a8ae7ba6815e8b4049e7a3553ca25f. I retain complete API-bound archives and verify all members, actual executable/host formats, source/tool/image guards, original 17-step bootstrap with raw equality/install/no-C-seed behavior, native36/emitter12/line and complete cache/worker/array observations before updating acceptance. All four jobs now record terminal success; I retain the completed Darwin cache handle141553543639 rather than restart it from an observation timeout. I preserve Puck-owned #1252, all original policies and the independent source/sanitizer/final-candidate/publication gates.
 
 ## My owner-directed Coq implementation bridge

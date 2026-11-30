@@ -1,0 +1,177 @@
+--- reviewed/verify.py
++++ current/verify.py
+@@ -53,7 +53,9 @@
+ 
+ def tree_entries(raw):
+     result = {}
+-    for line in raw.decode().splitlines():
++    for line in raw.decode().split('\n'):
++        if not line:
++            continue
+         header, name = line.split('\t', 1)
+         mode, kind, identity = header.split()
+         if name.startswith('"'):
+@@ -277,6 +279,14 @@
+         assert not text[summary.end():status.start()].strip(), 'I refuse interleaved terminal reports'
+         result.append((int(count[1]), count[2], int(success[1] or 0)))
+     return result
++
++
++def job_results(text):
++    lines = []
++    for line in text.split('\n'):
++        line = re.sub(r'^\d{4}-\d\d-\d\dT\S+Z ', '', line)
++        lines.append(re.sub(r'\x1b\[[0-9;]*m', '', line))
++    return unittest_results('\n'.join(lines))
+ 
+ 
+ def summaries(text):
+@@ -435,6 +445,7 @@
+     assert job['head_sha'] == PRODUCT and job['workflow_name'] == 'C repair original qualification'
+     assert job['runner_group_name'] == 'GitHub Actions'
+     assert all(step['status'] == 'completed' for step in job['steps'])
++    assert all(step['conclusion'] in ('success', 'skipped') for step in job['steps'])
+     assert job['name'] == f'C repair original gates ({os_label}, {kind})'
+     assert job['labels'] == [os_label]
+     assert api['id'] == artifact_id and api['expired'] is False
+@@ -464,11 +475,23 @@
+         assert steps[key] == ('success' if kind == 'bootstrap' else 'skipped')
+     for key in ['Localize a refused emitter setup at unchanged limits', 'Print retained bootstrap failure logs']:
+         assert steps[key] == 'skipped'
++    post = 'Post Run actions/checkout@v4' if platform == 'linux' else 'Post Check out Darwin product and original test inputs'
++    assert steps[post] == 'success'
++    expected = set(always + linux + darwin + [post,
++        'Execute my array repair regression', 'Execute the complete original cache and worker gates',
++        'Execute the original bootstrap with its default limits',
++        'Execute the original native compiler and emitter suites',
++        'Check compiler line boundaries and native length work',
++        'Localize a refused emitter setup at unchanged limits', 'Print retained bootstrap failure logs'])
++    assert set(steps) == expected
++
+ 
+ 
+ def verify(manifest_path, repo=None, current_inputs=False):
+     if MANIFEST_SHA256 == 'TO_BE_SEALED':
+         raise RuntimeError('I have not sealed or accepted these archives; this is preparation only.')
++    if repo:
++        repo = Path(subprocess.check_output(['git', '-C', str(repo), 'rev-parse', '--show-toplevel'], text=True).strip()).resolve()
+     raw = manifest_path.read_bytes()
+     assert sha(raw) == MANIFEST_SHA256, 'I refuse an altered or unpinned manifest before archive access'
+     m = json.loads(raw)
+@@ -485,6 +508,7 @@
+     assert run['id'] == RUN and run['head_sha'] == PRODUCT and run['run_attempt'] == 1
+     assert run['name'] == 'C repair original qualification' and run['event'] == 'push'
+     assert run['head_branch'] == 'feat/5.1-service-module-integration'
++    assert run['head_commit']['id'] == PRODUCT
+     assert run['path'] == '.github/workflows/c-repair-original-gates.yml'
+     assert run['repository']['full_name'] == 'jordanhubbard/nanolang'
+     assert run['status'] == 'completed' and run['conclusion'] == 'success'
+@@ -521,23 +545,24 @@
+         paths = ['src', 'src_nano', 'std', 'stdlib', 'modules', 'spec', 'schema', 'examples',
+                  'scripts', 'tests', 'Makefile', 'Makefile.gnu', 'GNUmakefile', '.github']
+         tracked = subprocess.check_output(['git', '-C', str(repo), 'ls-files', '-v', '-z', '--', *paths])
++        assert tracked, 'I refuse an empty current-input selection'
+         assert all(row.startswith(b'H ') for row in tracked.split(b'\0') if row), 'I require fully materialized inputs without skip/assume-unchanged flags'
+         subprocess.run(['git', '-C', str(repo), 'diff', '--no-ext-diff', '--no-textconv', '--exit-code', PRODUCT, '--', *paths], check=True)
+         untracked = subprocess.check_output(['git', '-C', str(repo), 'ls-files', '--others', '--', *paths])
+         assert not untracked, 'I refuse unreviewed untracked product inputs'
+     if repo:
+-        expected = subprocess.check_output(['git', '-C', str(repo), 'ls-tree', '-r', PRODUCT])
+-        assert trees[0] == expected
++        expected = subprocess.check_output(['git', '-C', str(repo), '-c', 'core.quotepath=true', 'ls-tree', '--full-tree', '-r', PRODUCT])
++        assert tree == tree_entries(expected)
+     report = {}
+     for name, a in archives.items():
+         _, _, platform, kind = EXPECTED[name]
+         job_log = gzip.decompress(local(name + '-job.log.gz').read_bytes()).decode()
+         assert PRODUCT in job_log
+-        logs = ['cache-workers.log', 'array-regression.log'] if kind == 'cache' else ['native-suites.log', 'compiler-line-splitting.log']
++        api_results = iter(job_results(job_log))
++        logs = ['array-regression.log', 'cache-workers.log'] if kind == 'cache' else ['native-suites.log', 'compiler-line-splitting.log']
+         for filename in logs:
+-            for count, elapsed, _ in unittest_results(a.log(filename)):
+-                word = 'test' if count == 1 else 'tests'
+-                assert f'Ran {count} {word} in {elapsed}s' in job_log
++            for expected in unittest_results(a.log(filename)):
++                assert any(row == expected for row in api_results), 'I require API-bound counts, timings, skips and terminal OK status in order'
+         assert not any('emitter-setup-diagnostic.' in entry for entry in a.zip.namelist())
+         for family in ('images', 'tools'):
+             before = a.record(a.gate + family + '-before.json')
+@@ -572,6 +597,6 @@
+     parser.add_argument('--manifest', type=Path, default=ROOT / 'manifest.json')
+     parser.add_argument('--repo', type=Path)
+     parser.add_argument('--current-inputs', action='store_true',
+-                        help='I additionally require current product inputs to equal the historical product.')
++                        help='I additionally require equality for the explicitly listed product/build/test paths.')
+     args = parser.parse_args()
+     print(json.dumps(verify(args.manifest, args.repo, args.current_inputs), indent=2))
+--- reviewed/seal.py
++++ current/seal.py
+@@ -107,7 +107,7 @@
+        source_supplement_substitutes_execution_prerequisites=False,source_tree_sha256=v.sha(trees[0]))
+ raw=(json.dumps(m,indent=2,sort_keys=True)+'\n').encode();(out/'manifest.json').write_bytes(raw)
+ path=out/'verify.py';assert path.read_bytes()==verifier_before
+-text=path.read_text(encoding='utf-8');assert "MANIFEST_SHA256 = 'TO_BE_SEALED'" in text
++text=path.read_text(encoding='utf-8');assert text.count("MANIFEST_SHA256 = 'TO_BE_SEALED'") == 1
+ candidate_text=text.replace("MANIFEST_SHA256 = 'TO_BE_SEALED'",f"MANIFEST_SHA256 = '{v.sha(raw)}'")
+ # I replay a separate candidate in the same directory before atomically
+ # publishing its pin. An interrupt cannot publish an unreplayed verifier.
+@@ -116,12 +116,15 @@
+ try:
+     with os.fdopen(fd,'w',encoding='utf-8') as stream:
+         stream.write(candidate_text);stream.flush();os.fsync(stream.fileno())
+-    subprocess.run([sys.executable,str(candidate),'--repo',str(repo)],check=True)
++    os.chmod(candidate,path.stat().st_mode & 0o777)
++    subprocess.run([sys.executable,'-I',str(candidate),'--repo',str(repo)],check=True)
+     assert path.read_bytes()==verifier_before
+     candidate.replace(path)
+ except BaseException:
++    rejected=candidate.with_suffix('.rejected.txt')
++    if candidate.exists():candidate.replace(rejected)
+     failure=candidate.with_suffix('.failure.json')
+     failure.write_text(json.dumps(dict(sealed=False,release_ready=False,
+-                                      candidate=candidate.name))+'\n',encoding='utf-8')
++                                      candidate=rejected.name))+'\n',encoding='utf-8')
+     raise
+-print('I publish the replayed manifest',v.sha(raw),'source supplements',len(common_records),flush=True)
++print('I publish the replayed manifest',v.sha(raw),'verifier',v.sha(path.read_bytes()),'source supplements',len(common_records),flush=True)
+--- reviewed/test_reader.py
++++ current/test_reader.py
+@@ -176,7 +176,7 @@
+             z.writestr(prefix + 'revision.txt', v.PRODUCT)
+             z.writestr(prefix + 'source-tree.txt', b'tree fixture')
+         raw = stream.getvalue()
+-        with tempfile.TemporaryDirectory(prefix='reader-zip-') as directory, patch.object(v, 'ROOT', Path(directory)):
++        with tempfile.TemporaryDirectory(prefix='reader-zip-') as directory, patch.object(v, 'ROOT', Path(directory).resolve()):
+             (Path(directory) / 'fixture.part').write_bytes(raw)
+             with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                 members = {row.filename: dict(**v.hashed(z.read(row)), crc32=row.CRC) for row in z.infolist()}
+@@ -226,6 +226,28 @@
+             with self.subTest(options=options), self.assertRaises(AssertionError):
+                 v.nested_storage(invalid, 'cache')
+ 
++    def test_timestamped_api_log_keeps_terminal_skip_status(self):
++        text = '2026-11-30T00:00:00.0Z Ran 57 tests in 2.5s\n2026-11-30T00:00:00.1Z \n2026-11-30T00:00:00.2Z OK (skipped=9)\n'
++        self.assertEqual(v.job_results(text), [(57, '2.5', 9)])
++        with self.assertRaises(AssertionError):
++            v.job_results(text.replace('OK (skipped=9)', 'FAILED (failures=1)'))
++
++    def test_unlisted_or_failed_post_job_step_is_refused(self):
++        name = 'linux-bootstrap'
++        job_id, artifact_id, platform, kind = v.EXPECTED[name]
++        api = dict(id=artifact_id, expired=False,
++                   url=f'https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/{artifact_id}',
++                   name=f'c-repair-original-ubuntu-latest-bootstrap-{v.PRODUCT}',
++                   workflow_run=dict(id=v.RUN, head_sha=v.PRODUCT))
++        original = json.loads((ROOT/(name+'-job.json')).read_bytes())
++        failed = copy.deepcopy(original)
++        next(row for row in failed['steps'] if row['name'].startswith('Post '))['conclusion'] = 'failure'
++        unknown = copy.deepcopy(original)
++        unknown['steps'].append(dict(name='Unreviewed step', status='completed', conclusion='success'))
++        for job in (failed, unknown):
++            with self.subTest(job=job['steps'][-1]['name']), self.assertRaises(AssertionError):
++                v.check_job(job, api, name, job_id, artifact_id, platform, kind)
++
+     def test_exact_terminal_job_steps_pass(self):
+         for name, row in v.EXPECTED.items():
+             job_id, artifact_id, platform, kind = row

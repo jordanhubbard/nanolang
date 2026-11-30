@@ -1,0 +1,21 @@
+{
+  "previous_tests": 10,
+  "current_tests": 23,
+  "original_reader_false_acceptance_controls": 2,
+  "original_controls_refused": false,
+  "corrected_tests_passed": true,
+  "raw_archives_processed": false,
+  "sealed": false,
+  "release_ready": false,
+  "git_tree_matches_actual_pinned_product": true,
+  "source_selection_from_pinned_tree": true,
+  "positive_parser_fixtures_are_executed_products": false,
+  "api_terminal_status_parsed_profiles": 4,
+  "reviewed_snapshot_tests": 21,
+  "post_review_required_job_step_control_added": true,
+  "control_snapshot_source_sha256": {
+    "verify.py": "f74677afc9c36cd0a51f5424284c515bd9fbdb63ffb2a62b6b24444eca917fbf",
+    "seal.py": "92baeac8e8ef805fc30215216e4965d18258e1660d215339ba83fab8d63c87d0",
+    "test_reader.py": "805e3eaeff5e4d07a5441f41509113f21748929bee2385574d4689c8128e6c61"
+  }
+}

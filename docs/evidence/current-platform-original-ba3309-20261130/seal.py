@@ -1,5 +1,5 @@
 from pathlib import Path
-import argparse, hashlib, importlib.util, io, json, shutil, subprocess, sys, zipfile
+import argparse, hashlib, importlib.util, io, json, os, shutil, subprocess, sys, tempfile, zipfile
 
 if not __debug__:
     raise SystemExit('I require enabled sealing checks; optimized Python is refused.')
@@ -107,14 +107,24 @@ m=dict(schema=1,product=v.PRODUCT,run=v.RUN,whole_release=False,whole_platform_m
        source_supplement_substitutes_execution_prerequisites=False,source_tree_sha256=v.sha(trees[0]))
 raw=(json.dumps(m,indent=2,sort_keys=True)+'\n').encode();(out/'manifest.json').write_bytes(raw)
 path=out/'verify.py';assert path.read_bytes()==verifier_before
-text=path.read_text();assert "MANIFEST_SHA256 = 'TO_BE_SEALED'" in text
-path.write_text(text.replace("MANIFEST_SHA256 = 'TO_BE_SEALED'",f"MANIFEST_SHA256 = '{v.sha(raw)}'"))
-print('I seal manifest',v.sha(raw),'source supplements',len(common_records),flush=True)
-
+text=path.read_text(encoding='utf-8');assert text.count("MANIFEST_SHA256 = 'TO_BE_SEALED'") == 1
+candidate_text=text.replace("MANIFEST_SHA256 = 'TO_BE_SEALED'",f"MANIFEST_SHA256 = '{v.sha(raw)}'")
+# I replay a separate candidate in the same directory before atomically
+# publishing its pin. An interrupt cannot publish an unreplayed verifier.
+fd,candidate_name=tempfile.mkstemp(prefix='.verify-candidate-',suffix='.py',dir=out)
+candidate=Path(candidate_name)
 try:
-    subprocess.run([sys.executable,str(out/'verify.py'),'--repo',str(repo)],check=True)
+    with os.fdopen(fd,'w',encoding='utf-8') as stream:
+        stream.write(candidate_text);stream.flush();os.fsync(stream.fileno())
+    os.chmod(candidate,path.stat().st_mode & 0o777)
+    subprocess.run([sys.executable,'-I',str(candidate),'--repo',str(repo)],check=True)
+    assert path.read_bytes()==verifier_before
+    candidate.replace(path)
 except BaseException:
-    # I restore preparation status if final replay fails; no sealed acceptance survives.
-    path.write_bytes(verifier_before)
-    (out/'seal-failure.json').write_text(json.dumps(dict(sealed=False, release_ready=False))+'\n')
+    rejected=candidate.with_suffix('.rejected.txt')
+    if candidate.exists():candidate.replace(rejected)
+    failure=candidate.with_suffix('.failure.json')
+    failure.write_text(json.dumps(dict(sealed=False,release_ready=False,
+                                      candidate=rejected.name))+'\n',encoding='utf-8')
     raise
+print('I publish the replayed manifest',v.sha(raw),'verifier',v.sha(path.read_bytes()),'source supplements',len(common_records),flush=True)
