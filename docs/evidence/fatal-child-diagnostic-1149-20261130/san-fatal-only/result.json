@@ -1,0 +1,14 @@
+{
+  "profile": "san",
+  "mode": "fatal-only",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fatal-child-1149-20261130/san-observer",
+    "fatal-only"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+  "exit": 0,
+  "seconds": 0.03780951100634411,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "image_sha256": "4de593158af40a551ca19c599c493dac3e444a6a6bff8143e221b3df84167f21"
+}

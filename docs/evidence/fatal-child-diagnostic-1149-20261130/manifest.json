@@ -1,0 +1,98 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/fatal-child-diagnostic-1149-20261130/observations.tar.gz",
+  "bytes": 10367409,
+  "sha256": "3bf0c90082852a526ff7d4f3cd33941ce3e75f314af33bfd8fdf30d101bc7ca4",
+  "members": {
+    "san-observer": {
+      "bytes": 33971576,
+      "sha256": "4de593158af40a551ca19c599c493dac3e444a6a6bff8143e221b3df84167f21"
+    },
+    "san-observer.c": {
+      "bytes": 558,
+      "sha256": "5ac4e58ebe27d59877a76ee04358877a9c84ba06a0d9e4473d9b5e2551c43cdc"
+    },
+    "results.json": {
+      "bytes": 11087,
+      "sha256": "dc44ae03b79c14c830bbd4a1c4964341ad613969710a637663eef481ef2ef0fb"
+    },
+    "normal-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_eval.c": {
+      "bytes": 145799,
+      "sha256": "2429fbaaefaa97b8feac436a17d8c9b7c2add40426a394903a7a120308dc597a"
+    },
+    "normal-build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "san-build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "san-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-observer": {
+      "bytes": 15728344,
+      "sha256": "5aa45cdf1686cb833ba2cb7c5623800b5d175e0db29af21c56670f764d0a4787"
+    },
+    "normal-observer.c": {
+      "bytes": 561,
+      "sha256": "545a8a006b2cea4c81c78a63bba45d25eca623ae34037a8b2bd8629ccf7a7a2a"
+    },
+    "normal-fatal-only/stdout": {
+      "bytes": 101,
+      "sha256": "1c5aa368316a7606058542819dff54aa442a09575665ad9ca5dd05f90fd0c330"
+    },
+    "normal-fatal-only/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-fatal-only/result.json": {
+      "bytes": 517,
+      "sha256": "126bde696b34b7f43fccaefebdc46314a44a468d0c5554b7812291f0b0b92e49"
+    },
+    "san-fatal-only/stdout": {
+      "bytes": 101,
+      "sha256": "806c87706dfac3e6abdbf7757991c632c7cfaee7fee4e5446218efe418179a34"
+    },
+    "san-fatal-only/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "san-fatal-only/result.json": {
+      "bytes": 507,
+      "sha256": "a17f18113c2025c28a8db73ef509e7bda80cf135fe28905d87c7c6143f82cc95"
+    },
+    "san-map-prefix/stdout": {
+      "bytes": 83,
+      "sha256": "1120afe9c9f6e5e52588e77a98911fbae199ec8cd265f5cc065bbaf2112756c2"
+    },
+    "san-map-prefix/stderr": {
+      "bytes": 5102,
+      "sha256": "fa6985348f41e71ec8da0ac3c84cfe81e233b18ec46b3451bd8eff4d2a7ef2b7"
+    },
+    "san-map-prefix/result.json": {
+      "bytes": 506,
+      "sha256": "c66ab4f60354ec71e536a9cf4fe35ea90204e54c3df719f79380cd627732faa7"
+    },
+    "normal-map-prefix/stdout": {
+      "bytes": 101,
+      "sha256": "2f5d5753eb5b0b43360f57e3aade6ed936e2445e1410919c2c1a187d459c6f48"
+    },
+    "normal-map-prefix/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-map-prefix/result.json": {
+      "bytes": 518,
+      "sha256": "bd896689ae3c9721f493c9fbe241812ec18a6566e70ce55c0f3720bf9de799d0"
+    }
+  },
+  "qualified_source": "d5c13c6da536fd8d4c87cbc723875126aff72ae8",
+  "source_guard": "Both retained normal/SAN source maps still match after all four observations.",
+  "scope": "I isolate two unchanged original methods. This diagnostic never replaces full target acceptance."
+}
