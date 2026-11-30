@@ -1714,6 +1714,13 @@ test-eval-value-journal: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_in
 
 test-units: test-eval-value-journal
 
+.PHONY: test-env-shared-values
+test-env-shared-values: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_env_shared_values tests/test_env_shared_values.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_env_shared_values
+
+test-units: test-env-shared-values
+
 .PHONY: test-eval-result-lifetime
 test-eval-result-lifetime: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
 	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_result_lifetime tests/test_eval_result_lifetime.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
@@ -1730,12 +1737,12 @@ test-eval-cross-environment-context: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_
 	@$(OBJ_DIR)/test_eval_cross_environment 8
 	@$(OBJ_DIR)/test_eval_cross_environment 9
 
-# I retain this broader prototype gate explicitly; it still exposes the
-# separate C-return and post-handler-store failures tracked under #1149.
+# I require the complete foreign-handler lifetime control alongside its
+# context prerequisites, including public C returns and post-handler stores.
 test-eval-cross-environment-lifetime: test-eval-cross-environment-context
 	@$(OBJ_DIR)/test_eval_cross_environment
 
-test-units: test-eval-cross-environment-context
+test-units: test-eval-cross-environment-lifetime
 
 .PHONY: test-eval-carrier-heap
 test-eval-carrier-heap:

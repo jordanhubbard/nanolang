@@ -11,7 +11,7 @@ typedef struct {
     bool owned;
 } JournalResource;
 typedef struct { Value value; uint64_t generation; } JournalChild;
-typedef struct {
+typedef struct JournalValue {
     Value value;
     uint64_t generation;
     bool owned;
@@ -19,15 +19,22 @@ typedef struct {
     size_t count, capacity;
     JournalChild *record_children;
     size_t child_count;
+    struct JournalValue *shared;
+    EnvValueOwners owners;
 } JournalValue;
+typedef struct EnvSharedArray EnvSharedArray;
+typedef struct { Array *array; EnvSharedArray *shared; } EnvArrayReference;
 struct EnvValueJournal {
     JournalValue *values;
     size_t count, capacity;
     size_t *slots;
     size_t slot_count;
-    uint64_t next_generation;
+    EnvArrayReference *array_refs;
+    size_t array_ref_count, array_ref_capacity;
 };
 static size_t s_journal_reclaimed;
+/* A scalar identity spans journals without retaining any allocation. */
+static uint64_t s_journal_generation;
 
 static void journal_failure(void) {
     fputs("I cannot track my runtime value allocations.\n", stderr);
@@ -52,7 +59,7 @@ static size_t journal_slot(struct EnvValueJournal *journal, const void *key) {
         slot = (slot + 1) & (journal->slot_count - 1);
     return slot;
 }
-static JournalValue *journal_find(const Environment *env, Value value) {
+static JournalValue *journal_find_handle(const Environment *env, Value value) {
     const void *key = journal_key(value);
     if (!env || !env->value_journal || !key) return NULL;
     struct EnvValueJournal *journal = env->value_journal;
@@ -60,6 +67,12 @@ static JournalValue *journal_find(const Environment *env, Value value) {
     size_t index = journal->slots[journal_slot(journal, key)];
     if (!index || journal->values[index - 1].value.type != value.type) return NULL;
     return &journal->values[index - 1];
+}
+static JournalValue *journal_resolve(JournalValue *handle) {
+    return handle && handle->shared ? handle->shared : handle;
+}
+static JournalValue *journal_find(const Environment *env, Value value) {
+    return journal_resolve(journal_find_handle(env, value));
 }
 bool env_journal_owns(const Environment *env, Value value) {
     JournalValue *entry = journal_find(env, value);
@@ -86,15 +99,14 @@ static void journal_fields(Value value, Value **fields, int *count) {
 }
 /* This API requires a completed constructor's exact copy policy. It never
  * registers descendants by inspecting their pointer shape or current value. */
-void env_journal_record(Environment *env, Value value, bool managed_strings) {
-    if (!env || env_carrier_enabled(env) || !journal_key(value)) return;
+static JournalValue *journal_new_handle(Environment *env, Value value) {
     if (!env->value_journal) {
         env->value_journal = calloc(1, sizeof *env->value_journal);
         if (!env->value_journal) journal_failure();
     }
     struct EnvValueJournal *journal = env->value_journal;
-    JournalValue *old = journal_find(env, value);
-    if (old && old->owned) journal_failure();
+    JournalValue *old = journal_find_handle(env, value);
+    if (old && journal_resolve(old)->owned) journal_failure();
     if (journal->count == journal->capacity) {
         size_t next = journal->capacity ? journal->capacity * 2 : 16;
         if (next < journal->capacity || next > SIZE_MAX / sizeof *journal->values) journal_failure();
@@ -114,14 +126,21 @@ void env_journal_record(Environment *env, Value value, bool managed_strings) {
     /* An exported/freed address can name a new constructor generation. I keep
      * the old immutable history and index only the new generation. */
     size_t index;
-    old = journal_find(env, value);
-    if (old && !old->owned && !old->count && !old->child_count)
+    old = journal_find_handle(env, value);
+    if (old && !old->shared && !old->owned && !old->count && !old->child_count)
         index = (size_t)(old - journal->values);
     else index = journal->count++;
     JournalValue *entry = &journal->values[index];
-    if (journal->next_generation == UINT64_MAX) journal_failure();
-    *entry = (JournalValue){.value = value, .generation = ++journal->next_generation, .owned = true};
+    *entry = (JournalValue){.value = value};
     journal->slots[journal_slot(journal, journal_key(value))] = index + 1;
+    return entry;
+}
+void env_journal_record(Environment *env, Value value, bool managed_strings) {
+    if (!env || env_carrier_enabled(env) || !journal_key(value)) return;
+    JournalValue *entry = journal_new_handle(env, value);
+    if (s_journal_generation == UINT64_MAX) journal_failure();
+    entry->generation = ++s_journal_generation;
+    entry->owned = true;
     journal_resource(entry, (void *)journal_key(value), -1, JOURNAL_FREE, JOURNAL_BODY);
     Value *fields; int count;
     journal_fields(value, &fields, &count);
@@ -166,11 +185,34 @@ void env_journal_record(Environment *env, Value value, bool managed_strings) {
         }
     }
 }
+static void env_journal_share_node(Environment *from, Environment *to, Value value) {
+    JournalValue *source = journal_find_handle(from, value);
+    JournalValue *body = journal_resolve(source);
+    if (!body || !body->owned) return;
+    JournalValue *other = journal_find(to, value);
+    if (other && other->owned) {
+        if (other != body) journal_failure();
+        return;
+    }
+    JournalValue *target = journal_new_handle(to, value);
+    if (!source->shared) {
+        JournalValue *shared = malloc(sizeof *shared);
+        if (!shared) journal_failure();
+        *shared = *source;
+        shared->owners = (EnvValueOwners){0};
+        env_value_owner_add(&shared->owners, from);
+        *source = (JournalValue){.value = value, .generation = shared->generation, .shared = shared};
+        body = shared;
+    }
+    env_value_owner_add(&body->owners, to);
+    *target = (JournalValue){.value = value, .generation = body->generation, .shared = body};
+}
 /* A field write acquires only explicit references. I never adopt a borrowed
  * plain string or infer ownership of a nested aggregate from this store. */
 void env_journal_store_field(Environment *env, Value owner, int field, Value value, bool fresh_string) {
     JournalValue *entry = journal_find(env, owner);
     if (!entry || !entry->owned) return;
+    env_share_owned_store(env, owner, value);
     if (value.type == VAL_STRING && gc_is_managed(value.as.string_val)) {
         if (!fresh_string) gc_retain(value.as.string_val);
         journal_resource(entry, value.as.string_val, field, JOURNAL_STRING, JOURNAL_TEXT);
@@ -236,7 +278,7 @@ bool env_journal_discard_fresh(Environment *env, Value value) {
     size_t count = 0, capacity = 0;
     for (;;) {
         JournalValue *entry = journal_find(env, current.value);
-        if (entry && entry->owned && entry->generation == current.generation) {
+        if (entry && entry->owned && entry->generation == current.generation && entry->owners.count <= 1) {
             size_t needed = count + entry->child_count;
             if (needed < count || needed > SIZE_MAX / sizeof *pending) journal_failure();
             if (needed > capacity) {
@@ -264,7 +306,16 @@ bool env_journal_discard_fresh(Environment *env, Value value) {
 static void env_journal_clear(Environment *env) {
     struct EnvValueJournal *journal = env->value_journal;
     if (!journal) return;
-    for (size_t i = 0; i < journal->count; ++i) journal_retire_entry(&journal->values[i]);
-    free(journal->slots); free(journal->values); free(journal);
+    for (size_t i = 0; i < journal->count; ++i) {
+        JournalValue *handle = &journal->values[i];
+        if (!handle->shared) { journal_retire_entry(handle); continue; }
+        JournalValue *body = handle->shared;
+        env_value_owner_remove(&body->owners, env);
+        if (!body->owners.count) {
+            journal_retire_entry(body);
+            free(body->owners.items); free(body);
+        }
+    }
+    free(journal->array_refs); free(journal->slots); free(journal->values); free(journal);
     env->value_journal = NULL;
 }

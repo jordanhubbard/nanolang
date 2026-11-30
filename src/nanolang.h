@@ -1040,6 +1040,9 @@ void env_journal_store_field(Environment *env, Value owner, int field, Value val
 bool env_journal_owns(const Environment *env, Value value);
 bool env_journal_discard_fresh(Environment *env, Value value);
 size_t env_journal_reclaimed_values(void);
+/* I share only registered default-runtime nodes, in this sequential evaluator. */
+void env_share_value_graph(Environment *from, Environment *to, Value value);
+void env_share_owned_store(Environment *env, Value container, Value value);
 void env_define_runtime_var(Environment *env, const char *name, Type type, bool is_mut, Value value);
 void env_define_evaluated_runtime_var(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, ASTNode *expression, bool runtime_binding);
 

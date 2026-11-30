@@ -214,9 +214,11 @@ static void eval_export_shadow_value(Value value) {
                             g_shadow_export_environment : g_shadow_array_owner, value);
 }
 
+static Environment *eval_store_environment(void) {
+    return g_shadow_export_environment ? g_shadow_export_environment : g_shadow_array_owner;
+}
 static bool eval_owns_shadow_array(Array *array) {
-    return env_owns_shadow_array(g_shadow_export_environment ?
-                                g_shadow_export_environment : g_shadow_array_owner, array);
+    return env_owns_shadow_array(eval_store_environment(), array);
 }
 static Value eval_create_string(const char *text) {
     Value value = create_string(text);
@@ -1471,6 +1473,7 @@ static Value builtin_array_set(Value *args) {
             ((Value*)arr->data)[index] = args[2];
             if (!eval_owns_shadow_array(arr))
                 eval_export_shadow_value(args[2]);
+            else env_share_owned_store(eval_store_environment(), args[0], args[2]);
             break;
         case VAL_INT:
             if (args[2].type != VAL_INT) {
@@ -1518,6 +1521,7 @@ static Value builtin_array_set(Value *args) {
                 ((StructValue**)arr->data)[index] = copy.as.struct_val;
                 if (!eval_owns_shadow_array(arr))
                     eval_export_shadow_value(copy);
+                else env_share_owned_store(eval_store_environment(), args[0], copy);
             }
             break;
         default:
@@ -6534,6 +6538,14 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
             Environment *saved_export_environment = g_shadow_export_environment;
             Environment *saved_array_owner = g_shadow_array_owner;
             bool foreign_handler = henv != env;
+            if (foreign_handler && (env_carrier_enabled(env) || env_carrier_enabled(henv))) {
+                eval_discard_callable_values(args, count);
+                free(args);
+                fputs("I do not support foreign handler environments with private carriers.\n", stderr);
+                return create_void();
+            }
+            if (foreign_handler && (saved_value_owner || saved_array_owner))
+                for (int i = 0; i < count; ++i) env_share_value_graph(env, henv, args[i]);
             if (foreign_handler) {
                 /* I construct and export in the captured environment. I keep
                  * an unowned caller unowned and restore its extent afterward. */
@@ -6560,6 +6572,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                     discard_array_callable(henv->symbols[i].value);
             }
             eval_pop_binding_metadata(henv, saved_sym);
+            if (foreign_handler && (saved_value_owner || saved_array_owner))
+                env_share_value_graph(henv, env, handler_result);
             if (foreign_handler) {
                 g_value_owner = saved_value_owner;
                 g_shadow_export_environment = saved_export_environment;
