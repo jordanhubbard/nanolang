@@ -1,0 +1,113 @@
+name: Original split lifetime ARM acceptance
+
+on:
+  push:
+    branches: [capture/split-1269-current-568-20261130]
+    paths:
+      - '.github/workflows/split-lifetime-component.yml'
+      - 'scripts/ci_split_lifetime_component.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PRODUCT_REVISION: 5682123ece687f19f17925b432167e678f3f217f
+  SPLIT_OBSERVER_REVISION: ${{ github.sha }}
+
+jobs:
+  original-split-arm:
+    name: Original split lifetime normal and sanitizer target
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require my genuine hosted Linux ARM allocation
+        run: |
+          test '${{ runner.environment }}' = github-hosted
+          test '${{ runner.arch }}' = ARM64
+          test "$(uname -m)" = aarch64
+          test "$(uname -s)" = Linux
+          echo /usr/bin >> "$GITHUB_PATH"
+      - name: Check out my independent observer
+        uses: actions/checkout@v4
+        with:
+          path: observer
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/ci_split_lifetime_component.py
+            /.github/workflows/split-lifetime-component.yml
+      - name: Check out my pinned product and original test inputs
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PRODUCT_REVISION }}
+          path: product
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Admit my exact source, observer and storage
+        run: |
+          mkdir evidence
+          test "$(git -C observer rev-parse HEAD)" = "$SPLIT_OBSERVER_REVISION"
+          test "$(git -C product rev-parse HEAD)" = "$PRODUCT_REVISION"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,platform,shutil
+          sources=['observer/scripts/ci_split_lifetime_component.py',
+                   'observer/.github/workflows/split-lifetime-component.yml']
+          for tool in ['cc','as','ld','make','python3']:
+              assert Path(shutil.which(tool)).resolve()==Path('/usr/bin',tool).resolve(),tool
+          for name in ['product','evidence',os.environ['RUNNER_TEMP']]:
+              disk=shutil.disk_usage(name)
+              assert disk.free>=20*1024**3 and disk.free/disk.total>=.10,(name,disk)
+          q={'kind':'github-hosted-linux-arm64','run_id':os.environ['GITHUB_RUN_ID'],
+             'job':os.environ['GITHUB_JOB'],'runner_name':os.environ['RUNNER_NAME'],
+             'architecture':platform.machine(),'product_revision':os.environ['PRODUCT_REVISION'],
+             'observer_revision':os.environ['SPLIT_OBSERVER_REVISION'],
+             'observer_sources':{n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in sources},
+             'local_worker_lease':False,'whole_release':False}
+          Path('evidence/hosted-admission.json').write_text(json.dumps(q,indent=2)+'\n')
+          PY
+      - name: Install my existing Linux dependencies
+        timeout-minutes: 25
+        working-directory: product
+        run: |
+          ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libsdl2-ttf-dev libutf8proc-dev python3-yaml
+          python3 -c 'import yaml'
+      - name: Execute my unchanged original split lifetime selection
+        env:
+          SPLIT_PRODUCT_ROOT: ${{ github.workspace }}/product
+          SPLIT_EVIDENCE_ROOT: ${{ github.workspace }}/evidence
+        run: |
+          python3 observer/scripts/ci_split_lifetime_component.py \
+            > evidence/controller.stdout 2> evidence/controller.stderr
+      - name: Verify my terminal source and observer guards
+        if: always()
+        run: |
+          git -C product diff --exit-code HEAD
+          git -C observer diff --exit-code HEAD
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          p=Path('evidence/hosted-admission.json')
+          if p.exists():
+              q=json.loads(p.read_text())
+              assert all(hashlib.sha256(Path(n).read_bytes()).hexdigest()==h for n,h in q['observer_sources'].items())
+          PY
+      - name: Retain my original observations, selected tools and actual split lifetime images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: split-lifetime-arm-${{ env.PRODUCT_REVISION }}-${{ github.sha }}
+          path: |
+            evidence/
+            observer/scripts/ci_split_lifetime_component.py
+            observer/.github/workflows/split-lifetime-component.yml
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
