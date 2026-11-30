@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/verify.py", line 457, in <module>
+    print(json.dumps(verify(args.manifest, args.repo, args.current_inputs), indent=2))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/verify.py", line 366, in verify
+    raise RuntimeError('I have not sealed or accepted these archives; this is preparation only.')
+RuntimeError: I have not sealed or accepted these archives; this is preparation only.

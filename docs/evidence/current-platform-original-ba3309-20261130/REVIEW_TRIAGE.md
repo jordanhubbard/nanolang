@@ -1,0 +1,11 @@
+# My preparation review triage
+
+I retain two independent Claude source reviews. They inspect draft source and historical reference readers, without product archives; neither grants native acceptance. My actual complete archive replay remains required under #1265/#1253/#976.
+
+I address optimized-Python refusal, source-supplement Git blob/mode/path/content admission, terminal required-step conclusions, job/product/workflow/runner-group identity, complete step statuses, original cache discovery/execution/skip accounting, storage entry hashes and ordered before/running/after/archived journals. I bind temporary/archive basenames and complete original Make commands including `CC=cc`. The seal refuses an already accepted capsule and restores its unsealed verifier if final replay fails. The ten small admission controls pass without product execution. These controls do not establish positive archive compatibility.
+
+The review confuses the six `boot.hosts` FFI libraries with selected external tool images. The primary producer `scripts/bootstrap_nanoisa.py` defines HOST_MODULES as compiler_support, nanoisa, std, file_source_inputs, file_source_catalog and file_product; bootstrap host discovery admits compiled `.nano-gen-*` host libraries from module metadata. I therefore keep strict native ELF64 X64/thin Mach-O ARM64 host admission. I do not broaden those hosts to scripts, universal tools or standalone executables. Selected compiler/as/ld/make/Python files are a distinct byte-guarded family, which can contain wrappers or universal system binaries.
+
+I separate historical `--repo` Git-tree verification from optional `--current-inputs` equality. The subsequent scope-gate edit changes tests/test_release_gates.py, so I must not claim current inputs equal ba3309. Historical artifact qualification remains attributed only to ba3309. Sparse checkout alone does not establish source deletion; source Git-tree and working inputs are separate checks.
+
+I still require complete positive ZIP/member/native/bootstrap/cache/storage replay, refusal controls on the actual sealed capsule and final independent review before marking the platform row complete. The full release requires additional ARM/current-candidate/source/SAN/CI/documentation/publication evidence. I keep Puck's #1252 ownership intact.
