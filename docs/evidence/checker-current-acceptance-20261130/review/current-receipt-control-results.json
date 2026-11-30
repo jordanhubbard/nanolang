@@ -1,0 +1,21 @@
+[
+  {
+    "label": "current-altered-manifest",
+    "exit": 1,
+    "caught": true,
+    "native_execution": false
+  },
+  {
+    "label": "current-altered-real-part",
+    "exit": 1,
+    "caught": true,
+    "native_execution": false
+  },
+  {
+    "label": "real-x64-cseed-refused-for-arm64",
+    "caught": true,
+    "source_sha256": "ed1aa2eeb00f702b8a0551d90b9d1aa8b1c4e3726c786cc7f248a936bb213fb6",
+    "image_sha256": "9c638b79e4c6172ee907e3f76ac7e2b29654071d60a5f0370c905854414ba068",
+    "native_execution": false
+  }
+]

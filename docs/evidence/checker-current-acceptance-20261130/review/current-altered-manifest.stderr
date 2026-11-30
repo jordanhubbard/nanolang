@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/checker-1267-current-20261130/checker-current-manifest-refusal-jlqvvhlk/verify.py", line 27, in <module>
+    raw=(ROOT/'manifest.json').read_bytes();assert sha(raw)=='8351270980b064b0e7c14c46b7da066b1bd503bab0e707e4b16b750c408414c8'
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
