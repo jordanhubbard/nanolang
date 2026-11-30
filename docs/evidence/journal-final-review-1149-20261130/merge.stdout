@@ -1,0 +1,10 @@
+Auto-merging Makefile.gnu
+CONFLICT (content): Merge conflict in Makefile.gnu
+Auto-merging docs/ROADMAP.md
+CONFLICT (content): Merge conflict in docs/ROADMAP.md
+Auto-merging docs/evidence/fresh-child-1149-20261130/README.md
+CONFLICT (add/add): Merge conflict in docs/evidence/fresh-child-1149-20261130/README.md
+Auto-merging docs/evidence/fresh-child-1149-20261130/assertion-macros-audit.json
+CONFLICT (add/add): Merge conflict in docs/evidence/fresh-child-1149-20261130/assertion-macros-audit.json
+Auto-merging tests/test_eval.c
+Automatic merge failed; fix conflicts and then commit the result.

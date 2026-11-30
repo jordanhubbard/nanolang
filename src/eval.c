@@ -68,6 +68,7 @@ typedef struct {
     Value *args;        /* Argument array (malloc'd copy) */
     int arg_count;
     bool owns_callable_args;
+    bool export_result; /* I expose only explicitly retained task results. */
     Environment *env;   /* Shared environment */
     Environment *array_owner; /* I retain the creator's ordinary shadow extent. */
 } CoroCallArgs;
@@ -83,8 +84,9 @@ static Value coro_trampoline(void *raw_arg, int coro_id) {
     g_shadow_array_owner = ca->array_owner;
     g_shadow_export_environment = ca->env;
     Value result = eval_call_function_internal(ca->func_name, ca->args, ca->arg_count, ca->env);
-    /* I transfer every cached coroutine result before its environment can clear. */
-    eval_export_shadow_value(result);
+    /* I retain an immediately awaited result in its active interpreter owner.
+     * An explicit task keeps its result across clear for the external reader. */
+    if (ca->export_result) eval_export_shadow_value(result);
     if (ca->owns_callable_args) {
         eval_discard_callable_values(ca->args, ca->arg_count);
     }
@@ -5291,6 +5293,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             ca->arg_count = node->as.call.arg_count;
             /* I await synchronously while the source argument owner stays live. */
             ca->owns_callable_args = false;
+            ca->export_result = false;
             ca->env = env;
             ca->array_owner = g_shadow_array_owner;
             int coro_id = nano_coro_spawn(coro_trampoline, ca);
@@ -5589,6 +5592,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         ca->args = spawn_args;
         ca->arg_count = extra_args;
         ca->owns_callable_args = true;
+        ca->export_result = true;
         ca->env = env;
         ca->array_owner = g_shadow_array_owner;
 

@@ -654,6 +654,66 @@ static void copied_literal_arguments(void) {
     }
 }
 
+/* I keep awaited records in my active journal and cached task results alive
+ * for their explicit C owner after the creating environment clears. */
+static void coroutine_record_custody(void) {
+    const char *source =
+        "struct Item { value: int }\n"
+        "extern fn coro_spawn(worker: fn() -> Item) -> int\n"
+        "async fn echo(item: Item) -> Item { return item }\n"
+        "shadow echo { assert (== (echo Item { value: 7 }).value 7) }\n"
+        "async fn make_array() -> array<int> { return [13] }\n"
+        "shadow make_array { assert (== (at (make_array) 0) 13) }\n"
+        "fn consume_array() -> int { let values: array<int> = (make_array) return (at values 0) }\n"
+        "shadow consume_array { assert (== (consume_array) 13) }\n"
+        "fn expose_array() -> array<int> { return (make_array) }\n"
+        "shadow expose_array { assert (== (at (expose_array) 0) 13) }\n"
+        "async fn make() -> Item { return Item { value: 9 } }\n"
+        "shadow make { assert (== (make).value 9) }\n"
+        "fn consume() -> int { let result: Item = (echo Item { value: 7 }) return result.value }\n"
+        "shadow consume { assert (== (consume) 7) }\n"
+        "fn expose() -> Item { return (echo Item { value: 11 }) }\n"
+        "shadow expose { assert (== (expose).value 11) }\n"
+        "fn start() -> int { unsafe { (coro_spawn make) } return 0 }\n"
+        "shadow start { assert (== (start) 0) }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n";
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx, source));
+    nano_scheduler_init();
+    Value scalar = call_function("consume", NULL, 0, ctx.env);
+    ASSERT_EQ(scalar.type, VAL_INT); ASSERT_EQ(scalar.as.int_val, 7);
+    ASSERT_EQ(call_function("consume_array", NULL, 0, ctx.env).as.int_val, 13);
+    Value array = call_function("expose_array", NULL, 0, ctx.env);
+    ASSERT_EQ(array.type, VAL_ARRAY);
+    Value exposed = call_function("expose", NULL, 0, ctx.env);
+    ASSERT_EQ(exposed.type, VAL_STRUCT);
+    ASSERT_EQ(call_function("start", NULL, 0, ctx.env).as.int_val, 0);
+    ASSERT_EQ(nano_scheduler_pending_count(), 1);
+    int id = -1;
+    for (int i = 0; i < MAX_COROUTINES; ++i) {
+        if (g_scheduler.coroutines[i].id < 0) continue;
+        ASSERT_EQ(id, -1); id = g_scheduler.coroutines[i].id;
+    }
+    ASSERT(id >= 0);
+    env_clear_variables(ctx.env);
+    nano_scheduler_run_until_done();
+    ASSERT(nano_coro_is_done(id));
+    Value cached = nano_coro_result(id);
+    ASSERT_EQ(cached.type, VAL_STRUCT);
+    ASSERT(nano_coro_release(id));
+    run_ctx_free(&ctx);
+    ASSERT_EQ(eval_test_record_field(exposed, "value").as.int_val, 11);
+    ASSERT_EQ(eval_test_record_field(cached, "value").as.int_val, 9);
+    ASSERT(exposed.as.struct_val != cached.as.struct_val);
+    release_caller_record(exposed);
+    release_caller_record(cached);
+    ASSERT_EQ(array.as.array_val->length, 1);
+    ASSERT_EQ(((int64_t *)array.as.array_val->data)[0], 13);
+    free(array.as.array_val->data); free(array.as.array_val);
+    puts("I retire awaited internal records and preserve pending-task/C-return record custody.");
+}
+
 int main(void) {
     ASSERT_EQ(setvbuf(stdout, NULL, _IONBF, 0), 0);
     source_globals();
@@ -669,5 +729,6 @@ int main(void) {
     union_literal_unwind();
     union_literal_private();
     union_literal_returned_record();
+    coroutine_record_custody();
     return 0;
 }

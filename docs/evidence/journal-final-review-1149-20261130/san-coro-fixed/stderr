@@ -1,0 +1,92 @@
+Makefile.gnu:8871: warning: overriding recipe for target 'build-parser-spread-ownership'
+Makefile.gnu:8771: warning: ignoring old recipe for target 'build-parser-spread-ownership'
+Warning: Function 'display_target' is missing a shadow test
+I require a checked integer at a byte record field.
+I require a checked integer at a byte record field.
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 146: Unused variable 'xs'
+Warning at line 1, column 251: Unused variable 'ignored'
+Warning at line 1, column 152: Unused variable 'xs'
+Warning at line 1, column 266: Unused variable 'ignored'
+Warning at line 1, column 224: Unused variable 'xs'
+Warning at line 1, column 334: Unused variable 'ignored'
+Warning at line 1, column 297: Unused variable 'xs'
+Warning at line 1, column 407: Unused variable 'ignored'
+Warning at line 1, column 146: Unused variable 'xs'
+Warning at line 1, column 251: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'
+I support borrow annotations only on named parameters until ownership lowering lands
+Error at line 1, column 23: Expected ')' after parameters (got AMPERSAND)
+Error at line 1, column 24: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 1, column 27: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 1, column 29: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 1, column 32: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+I support borrow annotations only on named parameters until ownership lowering lands
+Error at line 1, column 24: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 1, column 25: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+I support borrow annotations only on named parameters until ownership lowering lands
+Error at line 1, column 25: Expected field name
+Error at line 1, column 25: Expected '}' after struct fields (got AMPERSAND)
+Error at line 1, column 26: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 1, column 30: Expected import, struct, enum, union, extern, function, constant or shadow-test definition

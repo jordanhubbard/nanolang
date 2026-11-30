@@ -8865,3 +8865,16 @@ test-eval-public-temporary-arrays: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DI
 	$(OBJ_DIR)/test_eval_public_temporary_arrays
 
 test-units: test-eval-public-temporary-arrays
+# I retain owned spread operands through successful and refused parses.
+.PHONY: build-parser-spread-ownership test-parser-spread-ownership
+build-parser-spread-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_parser_spread_ownership tests/test_parser_spread_ownership.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+test-parser-spread-ownership: build-parser-spread-ownership
+	$(OBJ_DIR)/test_parser_spread_ownership identifier
+	$(OBJ_DIR)/test_parser_spread_ownership nested
+	$(OBJ_DIR)/test_parser_spread_ownership call
+	$(OBJ_DIR)/test_parser_spread_ownership repeat
+	$(OBJ_DIR)/test_parser_spread_ownership error
+
+test-units: test-parser-spread-ownership

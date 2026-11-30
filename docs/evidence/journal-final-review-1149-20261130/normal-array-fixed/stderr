@@ -1,0 +1,23 @@
+Makefile.gnu:8871: warning: overriding recipe for target 'build-parser-spread-ownership'
+Makefile.gnu:8771: warning: ignoring old recipe for target 'build-parser-spread-ownership'
+I require a checked integer at a byte record field.
+I require a checked integer at a byte record field.
+Warning: Function 'display_target' is missing a shadow test
+I do not support foreign handler environments with private carriers.
+I do not support foreign handler environments with private carriers.
+Warning at line 1, column 146: Unused variable 'xs'
+Warning at line 1, column 251: Unused variable 'ignored'
+Warning at line 1, column 152: Unused variable 'xs'
+Warning at line 1, column 266: Unused variable 'ignored'
+Warning at line 1, column 224: Unused variable 'xs'
+Warning at line 1, column 334: Unused variable 'ignored'
+Warning at line 1, column 297: Unused variable 'xs'
+Warning at line 1, column 407: Unused variable 'ignored'
+Warning at line 1, column 146: Unused variable 'xs'
+Warning at line 1, column 251: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'

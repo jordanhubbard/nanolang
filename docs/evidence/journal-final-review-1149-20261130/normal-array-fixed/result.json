@@ -1,0 +1,27 @@
+{
+  "phase": "complete",
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+    "LDFLAGS=-lm -lcrypto",
+    "test-eval-record-binding-ownership",
+    "stage1",
+    "test-shadow-array-ownership",
+    "test-env-shared-values"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/normal-merge-source",
+  "sources": {
+    "src/eval.c": "de529b0a56aca153341b7cfe8e107cbce9908ab044b822cd8eb5b06cdeca5d04",
+    "tests/test_eval_record_binding_ownership.c": "4f62a463229c30a220b39d4f3f46a55a17d2f6e01da52b83436a8beeba147b9f",
+    "Makefile.gnu": "8ad5152be2b54854bebde329467b96b9aadbea44d09866e3a1bf488dbf12361d"
+  },
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "exit": 0,
+  "seconds": 4.893254494003486,
+  "image_sha256": "08c219de9b59dd923b5e459c915c0de97387a7f6977156e7fcf9140d39f0c2b2"
+}

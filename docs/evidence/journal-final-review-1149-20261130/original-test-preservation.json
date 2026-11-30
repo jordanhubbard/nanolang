@@ -1,0 +1,6 @@
+{
+  "original_head": "604c6c871b8d65fba5ed5ebf66619cf562b9bb8a",
+  "file": "tests/test_eval_record_binding_ownership.c",
+  "method_added": "coroutine_record_custody",
+  "original_bytes_recovered_exactly_by_removing_only_new_method_and_call": true
+}
