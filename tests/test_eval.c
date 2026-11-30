@@ -1909,6 +1909,39 @@ void test_eval_match_wildcards_follow_lexical_order(void) {
     run_ctx_free(&ctx);
 }
 
+void test_eval_unchecked_match_child(void) {
+    const char *source =
+        "union Choice { Some { number: int }, None {} }\n"
+        "fn unchecked_miss() -> int {\n"
+        "  let value: Choice = Choice.None {}\n"
+        "  let selected: int = match value { Some(payload) => payload.number }\n"
+        "  return selected\n"
+        "}\n";
+    int token_count = 0;
+    Token *tokens = tokenize(source, &token_count);
+    ASTNode *program = tokens ? parse_program(tokens, token_count) : NULL;
+    Environment *env = program ? create_environment() : NULL;
+    if (!tokens || !program || !env || !run_program(program, env)) _exit(90);
+    /* I bypass checking only for this deliberately incomplete AST. The
+     * checker normally registers functions; run_program does not. */
+    ASTNode *definition = NULL;
+    for (int i = 0; i < program->as.program.count; ++i) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_FUNCTION &&
+            strcmp(item->as.function.name, "unchecked_miss") == 0)
+            definition = item;
+    }
+    if (!definition || definition->as.function.param_count != 0 ||
+        definition->as.function.return_type != TYPE_INT) _exit(90);
+    Function function = {0};
+    function.name = definition->as.function.name;
+    function.return_type = TYPE_INT;
+    function.body = definition->as.function.body;
+    env_define_function(env, function);
+    (void)call_function("unchecked_miss", NULL, 0, env);
+    _exit(91);
+}
+
 void test_eval_match_miss_is_terminal(void) {
     int errors[2];
     ASSERT(pipe(errors) == 0);
@@ -1919,36 +1952,12 @@ void test_eval_match_miss_is_terminal(void) {
         close(errors[0]);
         ASSERT(dup2(errors[1], STDERR_FILENO) >= 0);
         close(errors[1]);
-        const char *source =
-            "union Choice { Some { number: int }, None {} }\n"
-            "fn unchecked_miss() -> int {\n"
-            "  let value: Choice = Choice.None {}\n"
-            "  let selected: int = match value { Some(payload) => payload.number }\n"
-            "  return selected\n"
-            "}\n";
-        int token_count = 0;
-        Token *tokens = tokenize(source, &token_count);
-        ASTNode *program = tokens ? parse_program(tokens, token_count) : NULL;
-        Environment *env = program ? create_environment() : NULL;
-        if (!tokens || !program || !env || !run_program(program, env)) _exit(90);
-        /* I bypass checking only for this deliberately incomplete AST. The
-         * checker normally registers functions; run_program does not. */
-        ASTNode *definition = NULL;
-        for (int i = 0; i < program->as.program.count; ++i) {
-            ASTNode *item = program->as.program.items[i];
-            if (item->type == AST_FUNCTION &&
-                strcmp(item->as.function.name, "unchecked_miss") == 0)
-                definition = item;
-        }
-        if (!definition || definition->as.function.param_count != 0 ||
-            definition->as.function.return_type != TYPE_INT) _exit(90);
-        Function function = {0};
-        function.name = definition->as.function.name;
-        function.return_type = TYPE_INT;
-        function.body = definition->as.function.body;
-        env_define_function(env, function);
-        (void)call_function("unchecked_miss", NULL, 0, env);
-        _exit(91);
+        /* I start with a fresh heap so earlier parent leaks cannot alter my
+         * fatal diagnostic. I inherit the original sanitizer environment. */
+        char *const arguments[] = {"test_eval_match_miss_child", NULL};
+        fflush(NULL);
+        execv("./tests/test_eval_match_miss_child", arguments);
+        _exit(90);
     }
 
     close(errors[1]);
@@ -3733,5 +3742,6 @@ int main(void) {
     TEST(eval_call_dispatch_names);
 
     printf("\n✓ All eval tests passed!\n");
+    fflush(stdout);
     return 0;
 }
