@@ -18,7 +18,7 @@ if not __debug__:
 
 PRODUCT = 'ba3309aa87a8ae7ba6815e8b4049e7a3553ca25f'
 RUN = 46328777603
-MANIFEST_SHA256 = 'TO_BE_SEALED'
+MANIFEST_SHA256 = '9cdfddadb11c5416691667b91ac0fc90de52498b5069e0295882eeba8bb7535c'
 EXPECTED = {
     'linux-bootstrap': (141553543865, 15339250263, 'linux', 'bootstrap'),
     'linux-cache': (141553543930, 15337199299, 'linux', 'cache'),

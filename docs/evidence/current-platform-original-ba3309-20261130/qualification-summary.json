@@ -1,0 +1,15 @@
+{
+  "product": "ba3309aa87a8ae7ba6815e8b4049e7a3553ca25f",
+  "run": 46328777603,
+  "archives": 4,
+  "total_zip_bytes": 309398211,
+  "total_members": 5272,
+  "source_supplements": 1386,
+  "whole_release": false,
+  "whole_platform_matrix": false,
+  "archived_products_executed": false,
+  "final_independent_review": "no blocking findings for the bounded four-job observation; claim wording conditions applied",
+  "skip_reasons_bound": false,
+  "cross_platform_equivalence_claimed": false,
+  "current_inputs_checked": false
+}
