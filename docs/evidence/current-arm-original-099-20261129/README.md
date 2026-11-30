@@ -1,0 +1,19 @@
+# I retain my original ARM099 qualification
+
+I independently accept the scoped original hosted ARM run[46235762134](https://github.com/jordanhubbard/nanolang/actions/runs/46235762134), job141261319231, at product099e8db9af1cd5baddecf3b0e531c4a5c837830f and observer4bcf79863f592612a1a2a422cddb0863e5b84e4b. This is my recovered shape/caller/root compiler foundation. It precedes the native-corpus repairs on draft #1283 and does not qualify those later source changes.
+
+I retain the complete artifact15302083638:245502884 original ZIP bytes in59 ordered4MiB parts, including every one of38430 members/1793480950 uncompressed bytes. My download matches GitHub's artifact API SHA256. The pinned manifest binds every part, member size/CRC/SHA256 and API/audit sidecar. I preserve the original ZIP bytes, not a filtered or recompressed selection.
+
+My independent reader checks:
+
+- The terminal job/run, actual hosted Linux ARM64 admission and five observer source identities. All five original timeout-policy controls pass. The local worker is used only to inspect retained bytes.
+- All1385 bootstrap sources, six actual host images and their exact retained native-host mappings. All host and Stage1/2 executable bytes identify ELF64 ARM64. I retain each completed step log and verify its recorded hash.
+- All17 bootstrap steps succeed with the original1800-second stage/30-second compiler-shadow limits. The actual Stage1 and Stage2 modules are byte-identical:1064228 bytes, SHA256722246067f29833ccc91cb39bbfce1a583043b688cae8764d393cadc58072235. This is an equality within this platform, not a claim of equality with a different host's module. The selected `nanoc` is the actual Stage2 image, and the original no-C-seed smoke test succeeds with `nanoc_c` removed.
+- All36 original native methods pass33.602s and all12 original emitter methods pass329.124s with zero skips. These are suite totals, not modified setup or command deadlines. The separate original shape, scaling, lifetime, shutdown, caller/string handoff, line-boundary and native-root gates complete with consistent source/tool guards.
+- All20 unchanged original consumer methods execute and pass2383.675s, with zero failures/errors/skips. Their controller records2383.844s,11806 terminal commands,50 temporary-root observations covering42 distinct retained roots and eight actual qualified Stage2 compiler invocations. Every command stream hash is checked. The actual prerequisite receipt, native result and qualified source/tool maps are recomputed; no prerequisite is reconstructed or relabelled. All consumer source/tool/image before-after guards match, and every explicitly preserved guarded input matches its actual retained bytes.
+
+My first private audit assumes a host remains at its original product path. I preserve that lookup failure, then follow its explicit `guarded-inputs.json` original-to-retained native-host mapping and verify its hash and actual ARM64 image. This corrects an archive lookup assumption without changing product source, workloads, assertions or deadlines. The permanent reader also normalizes JSON's list representation before comparing the audit summary; raw reports remain unchanged.
+
+Run `python3 verify.py` from this directory. I reconstruct and verify the ZIP in memory, read all retained bytes and check these scoped observations. I execute no stored product, test or historical audit script. `audit-arm.py` is retained provenance; the portable entry point is `verify.py`. An altered manifest refuses before archive access.
+
+The original source foundation's Linux and ARM evidence is now retained. Original Darwin cache job141260493076 remains independently tracked; later exact-candidate platform acceptance, complete corrected237 and original four-route corpus, Puck's #1252/module_builder.c repair, source/retirement, sanitizer/integration/CI/docs/publication remain required. I close no release root from this receipt. I have not released5.1.

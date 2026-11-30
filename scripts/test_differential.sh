@@ -2,10 +2,12 @@
 # Differential Testing: Coq-extracted reference interpreter vs NanoVM
 #
 # Runs the same NanoCore programs through both:
-#   1. nanocore-ref (OCaml, extracted from Coq proofs — provably correct)
+#   1. nanocore-ref (OCaml evaluator extracted from the Coq model)
 #   2. nano_virt --run (C VM — unverified implementation)
 #
-# Any divergence indicates a bug in the VM (since the reference is proven correct).
+# I compare manually paired inputs here. A mismatch can come from the model,
+# input pairing, parser/exporter, extraction, wrapper or production path.
+# My evaluator theorem alone does not verify this whole comparison pipeline.
 
 set -euo pipefail
 

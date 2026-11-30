@@ -11,7 +11,12 @@
 
 #include <stdint.h>
 
-/* Core readline function. Empty string may be a blank line or EOF;
+/* I lend all three string results. Core text lasts until the next core read
+ * or cleanup, raw text until the next raw read, history text until mutation.
+ * My public NanoLang wrappers copy them before returning. Callers never free
+ * these foreign pointers.
+ *
+ * Core readline function. Empty string may be a blank line or EOF;
  * call rl_hit_eof_wrapper() to tell them apart. */
 const char* rl_readline_wrapper(const char* prompt);
 
@@ -39,5 +44,8 @@ void rl_set_prompt_wrapper(const char* prompt);
 /* History file I/O */
 int64_t rl_read_history_wrapper(const char* filename);
 int64_t rl_write_history_wrapper(const char* filename);
+
+void rl_stifle_history_wrapper(int64_t max_entries);
+int64_t rl_append_history_wrapper(int64_t nelements, const char* filename);
 
 #endif /* READLINE_HELPERS_H */

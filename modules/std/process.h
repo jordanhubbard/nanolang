@@ -13,6 +13,9 @@
  * side effects, including when capture/result allocation later fails.
  */
 DynArray* nl_os_process_run(const char* command);
+/* I release only my unique, independently owned three-string results after
+ * a foreign consumer copies them. Ordinary C callers retain manual cleanup. */
+bool nl_os_process_run__nano_array_release_v1(void *result);
 
 /* Spawn a process non-blocking
  * Returns process ID (pid) or -1 on error
@@ -38,6 +41,7 @@ int64_t nl_os_process_kill_group(int64_t pid, int64_t signal_number);
  * Both fds are set non-blocking. Caller must close them with nl_os_fd_close().
  */
 DynArray* nl_os_process_spawn_with_pipes(const char* command);
+bool nl_os_process_spawn_with_pipes__nano_array_release_v1(void *result);
 
 /* Non-blocking read from a file descriptor.
  * Returns available bytes as a C string, or "" if nothing ready.

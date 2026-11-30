@@ -48,6 +48,12 @@ static int flow(Analysis *a, NvmShapeId source, NvmShapeId destination) {
 static NvmShapeId field(Analysis *a, NvmShapeId value, uint32_t index) {
     return nvm_shape_child(&a->out->shapes, value, index);
 }
+/* I project one runtime-checked container family from variant provenance.
+ * The primary native classifier still owns representation admission. */
+static NvmShapeId container_view(Analysis *a, NvmShapeId value, NvmShapeKind kind) {
+    NvmShapeId view = nvm_shape_new(&a->out->shapes, kind);
+    return view && nvm_shape_checked_payload(&a->out->shapes, value, view) ? view : 0;
+}
 static int connect_call(Analysis *a, uint32_t target, const NvmShapeId *arguments,
                         uint16_t arity, uint16_t results, NvmShapeId result) {
     if (target >= a->module->function_count)
@@ -210,9 +216,16 @@ static int collect_function(Analysis *a, uint32_t function) {
         case OP_SWAP: output[0] = stack[base + 1]; output[1] = stack[base]; break;
         case OP_ROT3: output[0] = stack[base + 2]; output[1] = stack[base]; output[2] = stack[base + 1]; break;
         case OP_AGG_PACK:
+            if (!nvm_shape_tags_add(&a->out->shapes, output[0], 1u <<
+                (in->operands[0].u8 == 1 ? TAG_UNION :
+                 in->operands[0].u8 == 2 ? TAG_TUPLE : TAG_STRUCT))) goto done;
             if (!nvm_shape_unify(&a->out->shapes, output[0], nvm_shape_new(&a->out->shapes, NVM_SHAPE_RECORD))) goto done;
             for (int i = 0; i < pop; ++i) {
-                if (!flow(a, stack[base + (size_t)i], field(a, output[0], (uint32_t)i))) goto done;
+                NvmShapeId position = field(a, output[0], (uint32_t)i);
+                if (in->operands[0].u8 == 1 &&
+                    !nvm_shape_unify(&a->out->shapes, position,
+                        nvm_shape_new(&a->out->shapes, NVM_SHAPE_VARIANT_PROVENANCE))) goto done;
+                if (!flow(a, stack[base + (size_t)i], position)) goto done;
                 if (in->operands[0].u8 == 1) {
                     NvmShapeId selected = field(a, output[0], CALLABLE_VARIANT_BASE + in->operands[2].u16);
                     if (!nvm_shape_unify(&a->out->shapes, selected, nvm_shape_new(&a->out->shapes, NVM_SHAPE_RECORD))) goto done;
@@ -221,7 +234,7 @@ static int collect_function(Analysis *a, uint32_t function) {
             }
             break;
         case OP_AGG_GET:
-            output[0] = field(a, stack[base], in->operands[0].u16);
+            output[0] = field(a, container_view(a, stack[base], NVM_SHAPE_RECORD), in->operands[0].u16);
             a->out->projections[function][decoded_instruction->byte_offset] = output[0];
             break;
         case OP_ARR_NEW:
@@ -236,7 +249,7 @@ static int collect_function(Analysis *a, uint32_t function) {
                 a->module->import_param_types && a->module->import_param_types[target] &&
                 a->module->import_param_types[target][0] == TAG_ARRAY) {
                 if (!nvm_shape_unify(&a->out->shapes, output[0], nvm_shape_new(&a->out->shapes, NVM_SHAPE_ARRAY)) ||
-                    !flow(a, field(a, stack[base], 0), field(a, output[0], 0)) ||
+                    !flow(a, field(a, container_view(a, stack[base], NVM_SHAPE_ARRAY), 0), field(a, output[0], 0)) ||
                     !nvm_shape_tags_add(&a->out->shapes, output[0], 1u << TAG_ARRAY)) goto done;
             } else if (library && !*library && symbol &&
                 !strcmp(symbol, "vm_bytes_from_string") && pop == 1 && push == 1 &&
@@ -268,23 +281,25 @@ static int collect_function(Analysis *a, uint32_t function) {
         case OP_ARR_REMOVE: output[0] = stack[base]; break;
         case OP_ARR_SLICE:
             if (!nvm_shape_unify(&a->out->shapes, output[0], nvm_shape_new(&a->out->shapes, NVM_SHAPE_ARRAY)) ||
-                !flow(a, field(a, stack[base], 0), field(a, output[0], 0))) goto done;
+                !flow(a, field(a, container_view(a, stack[base], NVM_SHAPE_ARRAY), 0), field(a, output[0], 0))) goto done;
             break;
         case OP_ARR_POP:
-        case OP_ARR_GET: output[0] = field(a, stack[base], 0); break;
+        case OP_ARR_GET: output[0] = field(a, container_view(a, stack[base], NVM_SHAPE_ARRAY), 0); break;
         case OP_ARR_SET: case OP_ARR_PUSH:
             output[0] = stack[base];
-            if (!flow(a, stack[before - 1], field(a, output[0], 0))) goto done;
+            if (!flow(a, stack[before - 1], field(a, container_view(a, output[0], NVM_SHAPE_ARRAY), 0))) goto done;
             break;
         case OP_HM_NEW:
             if (!nvm_shape_unify(&a->out->shapes, output[0], nvm_shape_new(&a->out->shapes, NVM_SHAPE_MAP))) goto done;
             break;
-        case OP_HM_GET: output[0] = field(a, stack[base], 1); break;
-        case OP_HM_SET:
+        case OP_HM_GET: output[0] = field(a, container_view(a, stack[base], NVM_SHAPE_MAP), 1); break;
+        case OP_HM_SET: {
             output[0] = stack[base];
-            if (!flow(a, stack[base + 1], field(a, output[0], 0)) ||
-                !flow(a, stack[base + 2], field(a, output[0], 1))) goto done;
+            NvmShapeId map = container_view(a, output[0], NVM_SHAPE_MAP);
+            if (!flow(a, stack[base + 1], field(a, map, 0)) ||
+                !flow(a, stack[base + 2], field(a, map, 1))) goto done;
             break;
+        }
         case OP_HM_DELETE: output[0] = stack[base]; break;
         case OP_CALL: case OP_TAIL_CALL:
             if (!connect_call(a, target, stack + base, (uint16_t)pop, (uint16_t)push, output[0])) goto done;
@@ -377,7 +392,7 @@ static int collect_function(Analysis *a, uint32_t function) {
                 !branch_targets[at-1] && !branch_targets[at]) {
                 int64_t variant = decoded.instructions[at-2].instruction.operands[0].i64;
                 if (variant >= 0 && variant <= UINT16_MAX) {
-                    NvmShapeId original = stack[after-1];
+                    NvmShapeId original = container_view(a, stack[after-1], NVM_SHAPE_RECORD);
                     NvmShapeId view = nvm_shape_new(&a->out->shapes, NVM_SHAPE_RECORD);
                     NvmShapeId selected = field(a, original, CALLABLE_VARIANT_BASE + (uint32_t)variant);
                     for (uint32_t i = 0; i < a->field_count; ++i)
@@ -545,7 +560,8 @@ int nvm_callable_analyze(const NvmModule *module, NvmCallableAnalysis *out) {
         if (!connect_array_aliases(&a, &changed)) goto done;
         for (size_t c = 0; c < a.call_count; ++c) {
             IndirectCall *call = &a.calls[c];
-            if (nvm_shape_kind(&out->shapes, call->callee) != NVM_SHAPE_FUNCTION) continue;
+            NvmShapeKind kind = nvm_shape_kind(&out->shapes, call->callee);
+            if (kind != NVM_SHAPE_FUNCTION && kind != NVM_SHAPE_VARIANT_PROVENANCE) continue;
             size_t count = nvm_shape_function_count(&out->shapes, call->callee);
             for (size_t i = 0; i < count; ++i) {
                 uint32_t target;

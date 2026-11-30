@@ -1,0 +1,321 @@
+{
+  "milestones": [
+    {
+      "approved_scope_change": false,
+      "depends_on": [],
+      "exit": "I retain and localize the actual60def Stage2 emitter setup timeout, demonstrate any correction with original positive/negative controls, then pass fresh bootstrap17/native36/emitter12 at original1800/30/default10/300 budgets. I do not rerun an unchanged factory as diagnosis.",
+      "id": "M1.1",
+      "issues": [
+        1253,
+        1265
+      ],
+      "parent": "M1",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [],
+      "exit": "I receive the Puck-owned cache loader correction, preserve directory/invalid-size/old-output cases and pass the full original affected sanitizer cohorts without suppressions or changed assertions.",
+      "id": "M1.2",
+      "issues": [
+        1252,
+        1053
+      ],
+      "parent": "M1",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M1.1",
+        "M1.2"
+      ],
+      "exit": "I freeze and disposition every original required source/retirement case from current issue contracts and existing workflow/test sources, close supported-path failures through current producers/platforms and keep broader M2-M5 acceptance explicit. A complete case ID list is a prerequisite to claiming this exit.",
+      "id": "M1.3",
+      "issues": [
+        978,
+        979,
+        980,
+        981,
+        985,
+        986,
+        987,
+        1081
+      ],
+      "parent": "M1",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M1.3"
+      ],
+      "exit": "I run the complete normative affine acceptance selection through C seed/current installed stages/VM/C AOT with original assertions, source identity and cleanup. The full33 script alone is not the complete Make target.",
+      "id": "M2.1",
+      "issues": [
+        987,
+        998
+      ],
+      "parent": "M2",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M1.3"
+      ],
+      "exit": "I close required array/record/collection alias identity, mutation, cycles, lifetime and allocator/refusal cases on the current shipped runtime paths.",
+      "id": "M2.2",
+      "issues": [
+        1001,
+        1083,
+        1127,
+        1266
+      ],
+      "parent": "M2",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M2.1",
+        "M2.2"
+      ],
+      "exit": "I close exact ordinary imported/composite/generic/forward source authority and nominal refusal/publication cases, including the current enum/union/import publisher guards.",
+      "id": "M2.3",
+      "issues": [
+        1001,
+        1197,
+        1199
+      ],
+      "parent": "M2",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M2.3"
+      ],
+      "exit": "I freeze the finite original required metadata/reconstruction producer-family map, retain explicitly approved bounds and map every supported anchor to existing evidence or one remaining case. Old pending notes cannot create duplicate implementation.",
+      "id": "M3.1",
+      "issues": [
+        998,
+        999
+      ],
+      "parent": "M3",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M3.1"
+      ],
+      "exit": "I qualify the mapped metadata/structured reconstruction cases with current seed/installed producers and paired platform execution/refusals, retaining advisory-versus-verifier authority and exact source/host closure.",
+      "id": "M3.2",
+      "issues": [
+        998,
+        999
+      ],
+      "parent": "M3",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M3.2"
+      ],
+      "exit": "I qualify profile/ownership transport into required linked/reconstructed consumers and enumerate downstream File/pure-translator conjunctions that cannot close before M4/M5.",
+      "id": "M3.3",
+      "issues": [
+        998,
+        999,
+        1001,
+        1142
+      ],
+      "parent": "M3",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M3.3"
+      ],
+      "exit": "I map all private File/Result lifecycle, arm/cleanup/fault/control/borrow obligations to current real VM/native evidence, without reimplementing completed private query/frame components.",
+      "id": "M4.1",
+      "issues": [
+        978
+      ],
+      "parent": "M4",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M4.1"
+      ],
+      "exit": "I close generated public File source/publication and all selected shadows through C/current Stage1/Stage2 on Linux/Darwin, including loop/indirect/multi-borrow and malformed/prior-output controls.",
+      "id": "M4.2",
+      "issues": [
+        978
+      ],
+      "parent": "M4",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M4.2"
+      ],
+      "exit": "I close the complete current real Socket/network/WebSocket mixed-service live-peer and failure/lifecycle selection on Linux/Darwin.",
+      "id": "M4.3",
+      "issues": [
+        990
+      ],
+      "parent": "M4",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M4.3"
+      ],
+      "exit": "I compose complete required module/profile admission with exact declared authority, malformed inputs and prior-output refusal, using no C translator decisions as an oracle at product runtime.",
+      "id": "T1",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "T1"
+      ],
+      "exit": "I compose full module representation, callable/reachability and function/body facts; accepted full joins remain a reusable completed component, not complete classification.",
+      "id": "T2",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "T2"
+      ],
+      "exit": "I emit standalone ordinary C functions/control/direct and indirect calls from verified modules in NanoLang, and execute both NanoLang producer routes against the reference corpus.",
+      "id": "T3",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "T3"
+      ],
+      "exit": "I emit every required ownership/aggregate/collection/host/service runtime profile with observable identity, ordering, cleanup, failure and publication parity.",
+      "id": "T4",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "T4"
+      ],
+      "exit": "I translate the complete required corpus and compiler using the real NanoLang translator, qualify installed products/raw fixed point/native independence and change product selection only after acceptance.",
+      "id": "T5",
+      "issues": [
+        1142
+      ],
+      "parent": "M5",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M1.3"
+      ],
+      "exit": "I refresh actual current framework/platform capability, close the required native unit/compiler/SDK/source/output graph and accepted upstream lifecycle dependencies; source metadata and scripts alone do not qualify execution.",
+      "id": "L1",
+      "issues": [
+        1039,
+        1041,
+        1042
+      ],
+      "parent": "M6",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "L1"
+      ],
+      "exit": "I demonstrate complete original build/test/install lifecycle and case/report fidelity in the retained environment, preserving environment, long-path, identity and distribution pins.",
+      "id": "L2",
+      "issues": [
+        1039,
+        1044,
+        1054,
+        1055,
+        1056
+      ],
+      "parent": "M6",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "L2"
+      ],
+      "exit": "I obtain verifier-owned independent current acceptance receipts with source/output custody and invalidation/refusal controls; original source remains authoritative until a separately accepted cutover.",
+      "id": "L3",
+      "issues": [
+        1039
+      ],
+      "parent": "M6",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "T5",
+        "L3"
+      ],
+      "exit": "I freeze one approved candidate/corpus and close all applicable product/platform/sanitizer/CI/ledger/canonical-integration gates, without substituting older source or optional-green check results.",
+      "id": "M7.1",
+      "issues": [
+        976,
+        1049,
+        1051,
+        1053
+      ],
+      "parent": "M7",
+      "status": "proposed"
+    },
+    {
+      "approved_scope_change": false,
+      "depends_on": [
+        "M7.1"
+      ],
+      "exit": "I bring release notes/user/contributor/roadmap/deck/narrative prose current, pass release-docs-check, then tag and publish the approved version.",
+      "id": "M7.2",
+      "issues": [
+        976
+      ],
+      "parent": "M7",
+      "status": "proposed"
+    }
+  ],
+  "qualification_budgets_changed": false,
+  "schema": 1,
+  "scope_changes_approved": false
+}

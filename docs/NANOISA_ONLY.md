@@ -5,8 +5,8 @@ The public `v5.0.0` cut still builds the compiler through C transpilation; it do
 not complete the NanoISA-only bootstrap described below. See
 [the shipped scope](RELEASE_5.0.md) and the unchecked roadmap milestones.
 
-This is the compilation contract for release **5.1** (`v5.1.0`). I first
-recorded it as my 5.0 architecture target, but the narrower published
+My [approved delivery plan](RELEASE_DELIVERY_PLAN.md) now divides this architecture program. Release **v5.1.0** qualifies the existing verified-NanoISA VM and C-backed AOT product; broader ownership/metadata/reconstruction/services follow in **5.2**, the complete NanoLang-written translator cutover in **5.3**, and native-lifecycle adoption in independent infrastructure. Every shipped-path correctness and final-candidate gate remains mandatory. I first
+recorded this as my 5.0 architecture target, but the narrower published
 `v5.0.0` did not close it. It is not 4.x work. 4.0 keeps the
 decision and a closed-subset spike (`nvm2c` for i64 arithmetic). 4.x keeps
 Forth, internationalization, services, capabilities, effects, and the
@@ -107,6 +107,14 @@ when continuing or verifying a stage. Ordinary compiler and File-publication
 invocations retain their existing defaults. My declared bootstrap host closure
 includes `file_product`; I still refuse generated NanoLang C during VM
 generations and pin the exact host-library bytes.
+
+My version-2 receipt also records the selected `NANO_BUILD_CACHE`, including
+an explicitly empty value. I restore that context when a resumed process environment
+omits it and refuse an explicitly different value. I require a fresh Stage 1
+for older receipts that do not record this context, or to change it. Make
+selects `obj/module_cache` by default; a standalone invocation retains its
+chosen cache context. Exact raw bytes and host-generation paths still have
+to match.
 
 The seed `nvm2c` stays C, the way `cc` stays C. I may later write
 `nvm2c` in myself and lower it through NanoISA. The seed translator

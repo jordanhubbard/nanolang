@@ -1,0 +1,1565 @@
+{
+  "requests": [
+    {
+      "before_body_sha256": "cabbd6b0b976b21a327533882930371bf5c85898842c26cdda7e12e811008eb6",
+      "before_title": "Apply the approved release split and synchronize delivery milestones",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1277,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "3275b5d201b3278e312dd2df34a33ab2b7db8c69c05ae525b6edec1f1c4954f2",
+      "before_title": "Preserve interpreter str_split segments beyond temporary and source lifetimes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1269,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "907f9d9ee7c9378a9476302d5490fa919d3d7a67a0a3715c0a57a10464e48429",
+      "before_title": "Retire ephemeral static-array arguments in legacy interpreter shadows",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1266,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "dd166bd8027ee34c281608dd52d0b1b6258f31cedf67ff67cf2dce4d0eae2238",
+      "before_title": "Localize my Darwin Stage 1 VM generation timeout at the original bootstrap limit",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1265,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "79625ee8a699b10df28b00606bd3564d1b82dfaa0938d4176006b169f6750f20",
+      "before_title": "Localize aggregate string-to-optional storage refusal in symbol-prefix fixture",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1263,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "14f022682037ed2e6d6d0f1fc47aa1f13dac07704b271b1b5dca95309929f05f",
+      "before_title": "Localize my affine scalar-array write refusals across compiler producers",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1262,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "f1829c52657e850f0c1ced950b99d53214e496c753830730fb2a655f9a528a92",
+      "before_title": "Localize BOOL_NOT type failure in affine local-transfer VM shadows",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1259,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "cba9944d56eac631170280fb0edf6649a823280a360c881d6208bcc28c2239a7",
+      "before_title": "Restore imported-owner and recursive generic values in the legacy C-seed native route",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1257,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "a81a1542cf97e09c96245aba4100d2e27ec4704ec7c9761010207284fb1dab26",
+      "before_title": "Localize native record-array literal refusal in a VM-valid typechecker fixture",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1256,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ff564fe22ee54d5bc9316a2a638c7217f604a903b8263156a965466039372834",
+      "before_title": "Preserve legal C-keyword local names in C-seed native emission",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1254,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "81bb5b7013dad9ffb9c76802da353bfdbc2201fa0a05114e8a91ed2fc14f51a1",
+      "before_title": "Restore shadow-only and source-only contracts in current native Stage2",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1253,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "db13dc0322e474ded911a611c24d0cc2ac946c0dd42ac852f2fe11cd36ae4ca4",
+      "before_title": "Reject invalid hash-cache file sizes before sanitizer allocation",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1252,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "9fc70beddaf74e0e661a4c5f78cb7853b9374c2023dbc3c9eed3ff7d7d7cedc2",
+      "before_title": "Retire owned NanoVirt extern lookup names after code generation",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1251,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "85261152188cb9c5ecb5a6c2e98d350e3e60bcca116f108ba6426a525b6a76d8",
+      "before_title": "Audit service completion clocks after child reaping",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1250,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "307a3a5f6e48e1f23d5f5f13a03a291833d46d79d3fe8567f0186df633031855",
+      "before_title": "Reject late shadow completion after parent polling delay",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1249,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "75e794184956e398699edcb82f9ea68cee5ad409262a4cc618c8d53b77b717d8",
+      "before_title": "Preserve private record-list C type identity in module objects",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1248,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "d20c8d4d5e3bad618bb72b78d7e483c5808e9b6bffe718a7afcfaa1b9ec6683f",
+      "before_title": "Localize Darwin compiler-source timeout before shadow supervision",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1247,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "079f43f450e5fedcdc325a01c2073b2787827220e738401e8b5fd377ba8a2ab5",
+      "before_title": "Recover missing qualification provider objects and retain new inputs outside /tmp",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1234,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "7112f69a956a74245168541ad0e9939da81e26151786f60ffafa2456b56cc943",
+      "before_title": "Diagnose compiler-source shadow terminal refusal after 1306 completed cases",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1229,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "6eb1814cee2a928c2428543f4feef75b4ae34a70b659a4df96b82cc22dc0247d",
+      "before_title": "Retain checked nominal annotations on live REPL bindings",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1228,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "1a9ca80e052f395880b25fda3c7efccabddaf99b545b512c76b0d58f18383aee",
+      "before_title": "Withdraw rejected REPL declaration and import publications",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1227,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "66900e30542c155ecc1517a0f38a2bbc0246d9ef3ccb012f614c26ba108a76ee",
+      "before_title": "Preserve interpreter STRING operands across sibling binding mutation",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1217,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "505f270b986aa7f4029e188aeaca6840a1d8b3472dc518895de87d67b608e6b2",
+      "before_title": "Retire explicitly owned interpreter STRING temporaries before GC shutdown",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1213,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "44d6c5594d0ee82496e52da4e21bf00a782c8b36d6581af3b1b45ce8b9ecc787",
+      "before_title": "Preserve typed-list record roots across owning binding replacement",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1211,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "62b389e9141c276815404afcc3ed25afd071a448837fbe8a709b0e15b69f5d12",
+      "before_title": "Restore documented standalone interpreter tracing and automatic shadows",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1209,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "0b15079f784598e8020769342f6e52efa5d72da226bfd5511fcd5c58a2f1642e",
+      "before_title": "Restore strict standalone REPL build before callable display/load/reload qualification",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1205,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "0d0ec5b0222873d198a187334f910977ae2eb9647a5ffa5d5969b36c730e61ec",
+      "before_title": "Preserve nested-array record results across empty-return branches",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1204,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "625937d98ce9babe4cae6665839bf5e84acba11341b15f8315cfdadcb9f914ab",
+      "before_title": "Reject validation-only union sentinel before public query publication",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1203,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "8ceee5b18eae6eb2dca0c7878541f2505be96adbc8e48f096516f9ed274faeb3",
+      "before_title": "Retain declared collection results through standard-root re-exports",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1199,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "c1502a651ab12c2adb6ad290e47b161d682a4e0237291f179a728095c32a5f09",
+      "before_title": "Qualify GCC13 ThreadSanitizer entry on Linux ARM64 without weakening native gates",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1198,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "e4304d8f215a0188e1164357ecd0e59a9ce75c163459f52474f23749d94d1071",
+      "before_title": "Reject distinct named opaque handles in record fields before publication",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1197,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "43b0a7e28f162fe392ec5cfa4924ae8d7d2c063dd06be7ad96d7f92b087539f5",
+      "before_title": "Preserve zero opaque construction in canonical C AOT",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1194,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "c554bc3bdfa500776946b0a71bd0144fc3d40eeb72b58a727fe063a76ffda061",
+      "before_title": "Match non-scalar CAST_STRING native results to the VM empty-text contract",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1193,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "fbdb27b47f21c81789036203a855fe7bc80b862d5a97531d605bd64546c9caa3",
+      "before_title": "Check StringBuilder handle kind and liveness before source-family admission",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1192,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "b87a2127378bebed41e1ae94ab9f9f6c8b8dce240d7b49128bfb92c86c464668",
+      "before_title": "Export complete instrumented checkpoints within the existing manifest bound",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1190,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ecf9066de843e0bfa1fa06103fc37e226e0956394571b76ab977d7a8df4382f6",
+      "before_title": "Keep regex replacement growth within the original input bounds",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1189,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "220e3f05b4f6f843cc79298bfef1f52da84108a7ae1b094835f2bb77d1321a3a",
+      "before_title": "Retain explicit root-module introspection facts before source flattening",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1188,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "b53964afd640cc63ecd208af8a7c2731b2ebbf9e36fbda26f0050ad299f56097",
+      "before_title": "Resolve canonical regex C-AOT exact builtin ABI refusal",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1187,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "d0dab723ddc8b43a99069bf689d334e065084c3c341ac996d8fc5e8e09cf4d8f",
+      "before_title": "Preserve exact builtin HashMap joins through contextual value checking",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1186,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "adcc3fe768ebde01fc027326b8068f9580a3de571203008b46ef4b46e50c54cf",
+      "before_title": "Build CI capture objects with the caller\u2019s declared Clang compiler",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1185,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "c46c2ae90e3028fd6155685e915f4a9fc470ec8f8aae64ad2afb41f6ec78445f",
+      "before_title": "Reject nonfunction lexical bindings in the pure source call checker",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1184,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "0085adf4042dc0184cf8b972f5925f5c06be123e112f8fc72e28a33ca54d6be9",
+      "before_title": "Bound NanoVirt emission parameter metadata to its function scope",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1183,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "4c7be9e02fb87c811baa26075c504abce1249fdbe7b781057e50e6f5ddcb2a39",
+      "before_title": "Verify immutable CI images through OCI index and manifest hash edges",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1182,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "96f109c77c8b99472efa55941a8f6b466fe5a8940e05dcd5935740cc8082ed02",
+      "before_title": "Retain own C headers while compiling SDL module NanoLang implementations",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1181,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "b7dc8cd7fc391dd3b9e94ce7024e792d6871994199f2b4ff2a5f5ed0737dda61",
+      "before_title": "Reject distinct nominal record values at ordinary array_set source boundaries",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1179,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ff6ee4d35fb2f48cea27c30ee93eb82252e1a4990f18724d5fe4e388ac6a638d",
+      "before_title": "Isolate user-guide PR validation concurrency during cooperative work",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1178,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "238f233e3591b903a1a9273a3f9de95844f65644b4884de1c6a4139167045ad1",
+      "before_title": "Retain and diagnose hosted user-guide compiler-input capture refusal",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1171,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "0dd9d06bebda325b0e4ef4125cbdda505469fadc701bcfd9f35d31c23341ac37",
+      "before_title": "Diagnose public ARRAY allocation-prefix runtime exceeding its guest deadline",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1166,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "0bd1dd8eeac928a9b26c9b5d46d71982300a5cb7a46eb4b58f5ff51af6062c39",
+      "before_title": "Qualify Ubuntu Clang 21.1.8 retained assembler capture",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1159,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "d76d4925b44be24ddd727e1895470d206b1d9b626b985fc35cd653ed12572e67",
+      "before_title": "Preserve selected-driver response-file backslash semantics",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1158,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "2a320ad87cbf6c03d5f3621f5838fbbc93fee610e10649a3cf7686c9eed9cfab",
+      "before_title": "Qualify GNU assembler 2.46 retained source capture",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1157,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "56f777db3819c491e9df626695b520f8bc52a6d9234df9df5d29b55106970c09",
+      "before_title": "Set evaluator feature macros before system headers",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1156,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "966e521153c44ff55663f12ecbc4bd62846bb45fae9ff113538d8370b5e711c9",
+      "before_title": "Preserve tagged scalar record-field joins after typed array reads",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1154,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "065a7af09703d4a778e0a560bb196a0498c78872178f04ea2e3e237a3e6077ee",
+      "before_title": "Reject distinct nominal record returns before artifact publication",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1153,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "4f18582be71c27609d6b6590659ef34b807120891f27fc8ada9721b0a820f875",
+      "before_title": "Account for effect metadata and original evaluator sanitizer leaks",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1149,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "4bb2a98e484247f467c91115a665970c925a9f34a77124b4cd509fb10c74559d",
+      "before_title": "Retain accepted byte-to-integer joins through native array writes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1148,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "5b0177fae84749c459da8ab827235003e6aa7ace22b74e8bdcbbed1465bc4fe2",
+      "before_title": "Preserve callee global bindings across caller-local shadowing",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1147,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "67c2828fe32cd85bb8ebeacf4d27a451ca5772b33a3306b210a012e106ff1c93",
+      "before_title": "Reject distinct nominal record arguments before direct-call publication",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1146,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "8db8296c51bd1dad185e6446d91f8a0238d9c86f90789553040b33ee3f0f4838",
+      "before_title": "Bind nominal annotations in the declared module namespace",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1145,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "faa6d28770de8772c4494ce03cabafff30ae472fa92e51ed9f8491cdee0c2c0d",
+      "before_title": "5.1: implement the NanoISA-to-C translator in pure NanoLang",
+      "delivery": "v5.3.0",
+      "kind": "issue",
+      "number": 1142,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.3.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI move the complete pure NanoLang translator architecture/cutover to5.3; current C translator/compiler/runtime defects remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nI must implement the NanoISA-to-C translator in NanoLang for the requested 5.1 architecture:\n\n```text\nNanoLang source -> NanoISA -> NanoVM\n                         -> C emitted by NanoLang code -> host C compiler -> standalone binary\n```\n\nMy original architectural finding at `3405117b9`: `Makefile.gnu` builds `bin/nvm2c` from `src/nanoisa/nvm2c*.c`, including `nvm2c_main.c`, shape/callable and service adapters. At that original checkpoint I found no tracked `*nvm2c*.nano`; the pure components described below and in subsequent evidence supersede that inventory. Existing row 10153 establishes the One IR driver path, not a NanoLang implementation of the translator. I retain the C translator as reference/bootstrap support while replacing product dependence; delegating translation back to its C API does not meet this requirement.\n\nOrdered acceptance:\n- I document the exact admitted NanoISA/module/host-contract surface and error/publication behavior, and map current C translator responsibilities to NanoLang-owned implementations before cutover.\n- I implement binary/module decoding and verification boundaries, C emission, runtime/host imports, aggregates/collections, callables and ownership cleanup in NanoLang. Ordinary runtime/OS interfaces remain explicit; an FFI wrapper around the C translator is insufficient.\n- I build and run the translator as NanoISA in NanoVM and as a standalone native product, preserving original fixtures, malformed-input and prior-output refusal checks.\n- I run the pinned complete required NanoVM/C AOT corpus through the NanoLang translator and compare observable behavior, identity, evaluation order, cleanup and failures against reference routes on Linux and Darwin.\n- I derive native compiler/translator products through NanoISA, retain exact-revision raw Stage1/Stage2 equality and installed/no-C-seed checks, and establish that product translation does not invoke/link the legacy C translator or package NanoVM as execution machinery.\n- I update driver/bootstrap/install/build/docs and retain exact inputs, products, commands and terminal evidence before marking this requirement complete. Full #976 scope and all original gates remain required.\n\nI own implementation on `feat/5.1-service-module-integration` in `/home/jkh/.worktrees/nanolang/service-module-integration`, stacked draft PR #1168 over #1144. The earlier scope clarification on `fix/5.1-callable-ownership-audit` from `3405117b9` remains provenance. My pure decoders, metadata/recipe/height components and shared shallow type walk are implemented in `src_nano/nvm2c/`; they retain separate exact-source qualification boundaries. Complete C emission, full verifier/profile composition and executable cutover remain unfinished. This records the creator's active release objective, not an optional follow-on. Refs #976; existing 67 rows and LITAI-001 remain unchanged.\n\n\nLatest paired component checkpoint: `bf5b438c442c7fcf513311a454b698159cdc03bb` qualifies my shallow-type, ordinary-height/explicit-retain and composed ordinary function-body components through all five Linux/Darwin routes. All 20376 logical corpus inputs/reports and 3558 source/test/spec/Make inputs match; actual qualified bdffa4ccc native Stage1 products participate with unchanged frozen guards. Affine analysis remains explicitly deferred and full ordinary/profile composition and pure C emission remain unfinished.\n\nWhile tracing whole-module composition I reproduce and repair the missing ordinary empty-result structural rule under #1174. Implementation `9fc32e45d9da3a6a20577b651504df8d4b428af1` and paired evidence `9431c324b5604535cd89d1e8805dc8da077291a8` pass all 101 public verifier tests, the original 569591 VM assertions and four product methods including five actual source routes on Linux/Darwin. All 3559 source/test/spec/Make inputs and 143 binary carriers match. I preserve the identical pre-fix failure on both hosts, original C artifact refusal and prior output, legacy-wire refusal, zero declared-depth absence, initial fixture/observer errors and every frozen checkout/primary dirty audit/stash. This repairs an observed correctness gap; it does not complete this issue or the full #976 release contract.\n",
+        "milestone": 5,
+        "title": "5.3: implement my NanoISA-to-C translator in pure NanoLang"
+      }
+    },
+    {
+      "before_body_sha256": "5551ec98d36ac0da14a59a7f34397ffe522dec166f1be4db9a61d03a0120ee64",
+      "before_title": "Account for scalar first-class call allocations in the C interpreter",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1140,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "440274aa251f5bba99ddd9934de7fc2b1c0fc2df42cca8b3543db0b6739acbe1",
+      "before_title": "Release owned call-frame type metadata during interpreter cleanup",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1139,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "76a7bff694909739796e54eaba421029cfd28b16237905af9559aa79e40b6e46",
+      "before_title": "Use the actual DynArray C types in native artifact adapters",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1133,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "a4a1b7f6da5f5195d900e8c72a29cb9b8f1cb556b4602f75c5c396acdb943dd5",
+      "before_title": "Preserve C-backed opaque collection wrappers through source routes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1127,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "602c45ec5d8a9f8076aa50317719a04948ddbbdd26955af89981d83271a66415",
+      "before_title": "Retain existing grouped union or-patterns through source routes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1123,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "cef69fd89708450d8daddc57d6d420d88aeb9fe46eecb8ce59f9a2528202ace0",
+      "before_title": "Refuse managed allocation when pointer-registry allocation fails",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1121,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ad159598b9ee69f608428278ee802b44eb49b9da1d1af311f80b1f350bed1c12",
+      "before_title": "Remove released owners from the GC registry during shutdown",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1119,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "510fa428b878250cc947f8a294ec96e161fdc9c61f77d3f75c9b567a9cf215fe",
+      "before_title": "Reject overflowing GC allocation sizes before allocating",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1118,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "02a999e2b247f368731c79bdc56d0add9c671e6a7ddca6d49614d831e5670f70",
+      "before_title": "Retain existing scalar async and await contracts in source routes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1117,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "afce928881691f8b353a042f1ce651ff10a1de0584cea0f402ddae74774a3c24",
+      "before_title": "Account for C-interpreter record carriers across function frames",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1116,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "3eaacf8ed09d361a39548dd99cc793c72a2ea6bd8c07a016f22dfe6167c7f9ed",
+      "before_title": "Restore length-aware bstring identity and execution through original source routes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1114,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "802146fb4ac73a799006fed0a8f443c69ff622833bfc2278987c9b335d82a778",
+      "before_title": "Preserve existing environment mutation contracts through source and native routes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1113,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "f36410019bdda4fa18e2bfa17ec3f6f2b5eb9e7017847ef7276fb7b6104f4c05",
+      "before_title": "Preserve existing byte-string conversion contracts through source and native routes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1110,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ae2fc92cd752b208cb2468444b8059a31fa6ff01f0d4ecd15b3706a9c19dd0d2",
+      "before_title": "Retain existing array_sort element identity and native semantics in source routes",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1109,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "2b9cdfcba6770202f456f9d71c3aa9405ab538bf56f27dd5315ece5a2d207c02",
+      "before_title": "Retain existing standalone bang token spelling in source lexer",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1108,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "941bd0d337d4288ff3063b49a938be83f78c1f316a83b141bafecbfb52ed59d8",
+      "before_title": "Preserve existing uppercase condition and statement-block parsing in source frontend",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1107,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ef8423081d4ab370b2bab2df4ccf7ba9b5a52070ec020019fa25a37cbf0d4fa0",
+      "before_title": "Complete existing string stdlib contracts through source NanoISA and native C",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1106,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "f712c1d242778325d31ad9e215c4ddc06571219b9da1c2cb232b23ab07dc88ad",
+      "before_title": "Retain existing U8 and INT scalar arithmetic promotion in source NanoISA",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1105,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "25cdbe00fe074adb4554c285bae8a7fcecf47ec12f1407080589451dd61ef124",
+      "before_title": "Retain directed U8-to-INT conversion at typed source call boundaries",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1104,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "11b70d77f80b42c483a167559dfb77f93bd3b2c6e1759dd3b6e032050baba9cb",
+      "before_title": "Retain exact character builtin contracts through source NanoISA and native C",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1103,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "728c7c60b57018caf5bed0f568e5f36cf266ec4cbea65d9bcf6fc726bd040242",
+      "before_title": "Normalize the existing bare byte type alias to u8 in the source frontend",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1102,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "47f90ba340aa5bd48a0f3ebcb31c07c05f5547677c6c46aa88fa43c3ef2cbab0",
+      "before_title": "Retain declared nominal context for anonymous record literals",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1101,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "717ce00eaf22c3c659925e601f4bfa6adc81728c84c5ad7467d4a1603f919ee4",
+      "before_title": "Share the existing reserved function-definition policy across source frontends",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1100,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "78b89b090d300be8279a2da602f89974c08293f653fca38002a27f2e88d1e049",
+      "before_title": "Retain void print results in legacy par-let stack accounting",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1099,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ba4d76bcdd753d4cae0b599a1a371cbb6cc3205b1fe86669817a460f0fae7a6f",
+      "before_title": "Parse the existing bare opaque type token in self-hosted signatures",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1098,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "0fd727dc47fd441eb6fefe082603749cc5222f04612a5c77a0a219c505f7fb03",
+      "before_title": "Complete runtime format source lowering and native acceptance",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1097,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "cdd4f1eb77770b095f07edf7f53dfc796e38e8c53f3f16064060b708d8631934",
+      "before_title": "Retain typed dynamic array pop and removal through the self-hosted producer",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1096,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "2a3f77f99ee3dd2edeb6e58ad01d0b833fc150a3e1442bf9cc276f45d66e66d2",
+      "before_title": "Retain cast_float result and inline identity through the self-hosted producer",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1095,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "b847c45709a20be184e139106ece335b8e8fde1b0c34d91f51fcadd26fe51220",
+      "before_title": "Complete typed array arithmetic through source NanoISA and native C",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1094,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "63b97f0603aea1f78c396402174d6fdb3a1705b4d9750cf0947fe9d01838733f",
+      "before_title": "Preserve typed array reverse and first-match search through self-hosted NanoISA",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1093,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "8bc358dd66afffe3416a655c5ae39e42c0bc0ed0d8b64df990d884e5226fd9bb",
+      "before_title": "Retain exact scalar math host contracts through both NanoISA frontends and C AOT",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1092,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "7835545015368fb2e96a64c81ab1691bd6bf2c99e4833ec366f1584c79d4dbc4",
+      "before_title": "Preserve typed numeric min/max selection in the self-hosted NanoISA producer",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1091,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "397fbb4c0959e1eacb85a6e34a77a42ec5052daa1e8358898c2bc5aa5f4bda8b",
+      "before_title": "Retain empty record-array storage in concrete generic union contexts",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1090,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "5a25879ac4821eb4574698198e9df4f3abebe7b23f8aecef76cd877b98030881",
+      "before_title": "Execute CLI test contracts and isolate comprehensive runner outputs",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1088,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "27cb852df8005bb415ce8b48b7c16573878cc77a935240c640f3dc7b4a5285a7",
+      "before_title": "Bound the instrumented VM test runner frame without weakening fixture coverage",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1087,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "47c54eb231f6c02f7a373220dfa313942feb6950b02faed6a3964e1425c520b9",
+      "before_title": "Sequence computed C callees and argument evaluation before invocation",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1086,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "3944c722d78ee1e5718398e16bc2b8e7d1f4e1a2060bd234a6ecc140ced8e941",
+      "before_title": "Bound C shadow interpreter argument storage beyond sixteen valid arguments",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1085,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "24dad077497ba1d31845a7ab2988828c48f166a282f0d8bcaffbe24669ed7a4b",
+      "before_title": "Retain cached builtin STRING operand contracts in the C source checker",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1084,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "14ca2e1528216fa6d3c5980934b068cf42a10f48071a991766bd23bad2c5bcb8",
+      "before_title": "Complete map constructor, enumeration and clear parity across source, VM and C AOT",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1083,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "778de7a12254ce0552a021437ced4aed76c831c141126e27be3484301fcdfa45",
+      "before_title": "Preserve source whole-float string conversion through both NanoISA producers",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1082,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "3636ba7fd082f6702c9a5838d30b513cf5c7388058be93ae28c534bdec0d51b5",
+      "before_title": "Classify and repair 64 nonblocking JUnit failures on the 5.1 integration tree",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1081,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "871e52a8ae08178bbb8f12802845360abf2db4b3706c478854a1845d44eda953",
+      "before_title": "Stage 1 bootstrap republishes file_product host generation during long-path qualification",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1077,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "5baef6934b7156ae828a6961085be25bcfe0bc00d520cb54597a2a29f0143c38",
+      "before_title": "Resolve 234 GitGuardian findings in the combined 5.1 integration history",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1076,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "bc85cce3ce8764f6f3593b6da96dc2a9a18f1fbafc019092a31e39b5525d761f",
+      "before_title": "Tests hard-code compile timeouts that fail under load; 6 test-units members time out on a busy machine",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1065,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "dda4a4a858c34109f0b5fb56eccdd3dcb96f069e5f26e842c868f4739c168f64",
+      "before_title": "nvm2c rejects scalar union match joins; generic-union tests also hold stale refusal expectations",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1061,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "5210bb06b5a1c221a5ba4950cd5b10cec5c8064449f611ebaf427586010fba14",
+      "before_title": "Retained execution aborts intermittently: root device identity flips between the Data volume and the sealed snapshot",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "number": 1056,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nRetained execution (#1039 / #1054, branch `feat/litai-full-conversion`) aborts intermittently with:\n\n`retained.dependencies.observation-rejected: Retained root ancestor changed (reason=identity; depth=0; name='/'; expected=16777234:2:16877:0:0; actual=16777236:2:16877:0:0)`\n\nRaised by `_require_root_identity` in `literate_ai/adapters/retained_project_inputs.py` (`os.stat('/', follow_symlinks=False)` compared to the identity captured when discovery started).\n\n## Facts\n- Seen at least five times across five runs (manifest discovery, then dependency observation 9 to 23 minutes into a run), on macOS 27 (Darwin 27.0.0), litai 1.4.0, with the system volume group mounted as `/dev/disk3s5s1` (sealed snapshot) over `/dev/disk3s1` (Data).\n- `16777234` is the Data volume (`/dev/disk3s1`); `16777236` is the sealed system snapshot that `mount` shows at `/`. It flips in either direction.\n- It affects only the framework process. A 2 ms sampler of `os.stat('/')` ran for over 2 hours without a change, a 3-million-call tight loop saw only `16777234`, and spawning `xcrun dyld_info` 21,169 times did not change what the spawning process saw.\n- It clusters in heavy I/O phases (manifest hashing, dependency observation). The framework has no resume, so any flip discards a multi-hour run.\n\n## What I need\n- [ ] Decide whether `/` should be compared by device at all: the root of a firmlinked volume group legitimately has two device identities on APFS (system snapshot vs Data). Identify the root through the path actually used for the tree (`st_dev` of the retained root itself) or normalise the two volume-group identities.\n- [ ] If the check stays, retry or re-observe once before refusing and say which two volumes were seen.\nRelated: #1041.\n",
+        "milestone": 6
+      }
+    },
+    {
+      "before_body_sha256": "0285ce92ed2b23a46eefb7ca6fa08d0efad7cd1aaf708884172d34814d2fd8ff",
+      "before_title": "nanoisa stage1 bootstrap fails when the work tree path is long (161 characters)",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1055,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "7d32717220837bf5c07e750ac77aa56c5cc36d3264b920f5096767093aaa24e7",
+      "before_title": "Retained suite run 1: 112 of 483 cases fail in the retained environment; lifecycle authority changed mid-run",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "number": 1054,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nFirst complete retained execution of the original suite (LITAI-001.3, #1039; branch `feat/litai-full-conversion`, PR #1052). Plan `sha256:a7458e4e\u2026440e47c`, run started 2026-10-29 17:34, tests action finished 2026-10-30 ~16:00.\n\n## Result\n- `build` action: passed. Output sealing passed.\n- `tests` action: **483 cases ran, 371 passed, 112 failed.** Pace was about 27 cases an hour.\n- The run then aborted with `Standard lifecycle authority changed after resolution`: the installed `litai` was reinstalled mid-run (now git `10e872cf\u2026`; the project pins `22062a72\u2026`). `litai build --retained-project-plan` now fails `rebuild.standard_distribution_mismatch`. No receipt exists.\n\n## Failure groups (from the per-case logs)\n- 72 cases: `make: *** [.bootstrap1.built] Error 1`; the nanoisa bootstrap stage1 logs `I could not verify the shadow module: Expected: .import \"module\" \"symbol\" \u2026`. Hosted CI passes `make test` on the same sources, so this is specific to the retained environment. Root cause not yet found.\n- 12 cases: compile errors under the launcher's environment (`cc \u2026 -Werror` on Xcode paths).\n- 6 cases: `FileNotFoundError: 'opt'` \u2014 LLVM `opt` is not on the pinned PATH (`/opt/homebrew/opt/llvm/bin`).\n- 4 cases: `ld: library 'crypto' not found` \u2014 the launcher drops the OpenSSL link flags.\n- `shadow-check`: `error: Could not access 'HEAD'` \u2014 the case needs a git repository, which a snapshot cannot have.\n- Others: `test-nanoisa` (git `--check` usage), `test-nanoisa-functional-arrays`, `test-artifact-string-release`.\n\n## Next\n- [ ] Fix the launcher environment (PATH for `opt`, OpenSSL `LIBRARY_PATH`/flags) and find the stage1 shadow-module failure.\n- [ ] Decide how git-dependent cases (`shadow-check`, `test-nanoisa`) run without `.git`.\n- [ ] Re-bind the Standard lifecycle driver to the installed distribution and re-run; one run takes about 15 hours, so reproduce failing groups on subsets first.\n- [ ] Obtain a passing receipt (`litai verify` still fails `project.test_receipt_missing`).\nRelated: #1041, #1044.\n",
+        "milestone": 6
+      }
+    },
+    {
+      "before_body_sha256": "dfc6d15cb85d0b1f69360895a59eaef616b35e0746071e7a46702f6aec8b22bf",
+      "before_title": "Restore blocking Memory Sanitizers after the 5.1 pipeline runs end to end",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1053,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "66fbb7908652c962696d286e63c46706cc614a873f0971bab12a2b95ed35843b",
+      "before_title": "Merge ruleset does not require the 5.1 qualification, sanitizer or fast-gate jobs",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1051,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "dc6e752c5eebfa111e06e84a7bc475eaf74ff9edc9554b92cd2ddda67e6e4196",
+      "before_title": "Self-hosted compile time budgets are guesses: measure and set CMD_TIMEOUT from data",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1050,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "8bb74e24fe8ec4246a4d1e6b55542ac27c253b4417065ae1f09aae15c205181b",
+      "before_title": "Restore blocking xcode-27 qualification legs: root-cause the remaining failures",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1049,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "9736cb65f08d1846aeeb51f7d29b50129a1c8894699818ba87270892834acaa9",
+      "before_title": "Hosted CI infrastructure failures (apt mirror, snapshot image, runner loss) are indistinguishable from test failures",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1048,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "1a3cd019d2913b0f0354104dd56b5d8202a1266d2357654bbece43fefdfb3812",
+      "before_title": "make check-fast misses GCC -Werror cases that hosted CI reports (union flag, test sources, fortify flags)",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1046,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "b6f4525ee29d8c4e3066630bcab42007c9e10d718e460f98a182069416f697f0",
+      "before_title": "Retained test action fidelity: make test equivalence, timeouts and acceptance-policy review",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "number": 1044,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nPart of #1039 (LITAI-001.4). Evidence is on branch `feat/litai-full-conversion`.\n\n## Defect\nFidelity gaps between `make test` and the retained test action, found while building the runner:\n- The policy must name every case. `scripts/litai_retained_author.py` derives 483 cases from make's database for `test-impl`/`test` prerequisites (`test-*` plus `shadow-check`) and my `run-cases` runs each as `make <case>`. The framework has no per-case report model beyond what `run-cases` writes.\n- `make test` swaps `bin/nanoc` to `nanoc_c`, passes `NANOLANG_COMPILER`, bounds the run with `TEST_TIMEOUT` (1800s) and restores the bootstrap link. `run-cases` reproduces this (three-case trial passed), but one case, `shadow-check`, failed once with make's default `CMD_TIMEOUT=600` killing the self-hosted `nanoisa_emitter` compile on a host with load average 216\u2013261. `run-cases` now passes `CMD_TIMEOUT=1800`, a deliberate deviation from `make test`.\n- Action timeouts are capped at 86,400s, and the 483-case action is set to that cap.\n- The self-hosted compile is CPU-heavy (about 356s unloaded), so load-induced timeouts will read as test failures.\n\n## Acceptance\n- [ ] `run-cases` equivalence with `make test` is demonstrated on the full case list, not three cases.\n- [ ] The test action is split below the 24h cap, or the cap is shown to be sufficient on a quiet host.\n- [ ] Load-induced timeouts are distinguishable from test failures in the report.\n- [ ] The independent acceptance policy (`verification/retained-project-acceptance.json`) is reviewed. It holds four golden-output cases of built executables (`nano_vm --bogus`, `nanoisa_emitter`, `parser`, `nvm2c`) recorded from the binary under test, so it is a golden check, not an independent oracle.\n",
+        "milestone": 6
+      }
+    },
+    {
+      "before_body_sha256": "28a126996c0be99eca1b698dbd1e300fd18f2521d793259d4dc04b75dc271169",
+      "before_title": "Release policy cannot bind src/version.h and its gate is weaker than the 5.1 gates",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "number": 1043,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nPart of #1039 (LITAI-001.3/.6). Evidence is on branch `feat/litai-full-conversion`.\n\n## Defect\nThe release policy (`literate.release.json`) cannot bind the nanolang version to its real source. The framework supports only json-pointer, python-constant, quoted-constant (`NAME = \"x\"`) and cargo-lock formats. `src/version.h` is `#define NANOLANG_VERSION \"5.1.0\"` and fits none of them.\n\nI bound `literate.project.json` (`/version`, `/test_receipt_policy/suite_version`) and `package.json` (`/version`) instead. The release gate is `make release-docs-check`, which is **weaker** than the 5.1 gates in the `releasing` skill. Those gates remain in force and the literate policy authorises no publication.\n\n## Acceptance\n- [ ] The framework supports a `#define` version format, or a nanolang-owned single version source that `src/version.h` is generated from.\n- [ ] The release policy gate covers what the 5.1 release gates require, or the gap is documented as accepted.\n- [ ] A test fails if the mirrored version drifts from `src/version.h`.\n",
+        "milestone": 6
+      }
+    },
+    {
+      "before_body_sha256": "b7f9b867462f2b6854a827602e99813586bd7d607c9181c75267bd06886f4248",
+      "before_title": "Retained planning has no native-unit model; nanolang scripts carry it with heavy manifest churn",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "number": 1042,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nPart of #1039 (LITAI-001.3). Evidence is on branch `feat/litai-full-conversion`.\n\n## Defect\nThe retained path has no native-unit, header-closure or output-ownership model. I filled the gap with two nanolang scripts, and neither is a framework contract:\n- `scripts/litai_native_inventory.py` parses `make -n -B build` into 220 compile units, 4 links, 1 archive, 4 generator invocations and 63 `src_nano/*.nano` sources, with header closure from `cc -MM -MG`. It covers Darwin and the `build` target only. Four runtime-archive shell steps are unparsed, and the self-hosted stages are not expanded.\n- `scripts/litai_retained_author.py` writes the profile, 483-case test policy, acceptance policy and the 89,420-file manifest.\n\n## Operational costs observed\n- Any edit under `docs/` (a manifest root) means rehashing the manifest, about 13 minutes.\n- The authority-review marker in `docs/literate-ai/ADOPTION.md` depends on authority state. Editing that doc changes the required marker, so finalising text, marker and manifest takes several cycles.\n- Manifest discovery aborts when a root ancestor's device number changes mid-walk (`reason=identity; name='/'`). It happened once and a rerun succeeded.\n- Ignored build products under retained roots (`modules/index.json`, `tests/__pycache__`, `tests/actor/*.dSYM`) must be removed first, because the framework walks the filesystem.\n- Reinstalling litai invalidates the pinned distribution (`rebuild.standard_distribution_mismatch`) until `rebind-standard` is re-applied.\n\n## Acceptance\n- [ ] A native-unit/closure model is available in the framework, or the inventory above is promoted to a reviewed, tested contract.\n- [ ] Manifest generation is incremental, or docs are excluded from the retained roots by an accepted rule.\n- [ ] The authority marker no longer needs repeated regeneration.\n- [ ] Linux inventory exists, and the unparsed archive steps and self-hosted stages are covered.\n",
+        "milestone": 6
+      }
+    },
+    {
+      "before_body_sha256": "eaf21d4473491b93806dc2b3d795a215385afaa2bbd2f34b5a3422171170e061",
+      "before_title": "Retained execution rejects script tools: no verified host-toolchain model on Darwin",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "number": 1041,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nPart of #1039 (LITAI-001.3/.4). Evidence is on branch `feat/litai-full-conversion`.\n\n## Defect\n`litai build --allow-host-execution` on the reviewed retained plan (`sha256:3923731e\u2026dff1`, litai 1.4.0 git `22062a72`) refuses before any build or test case runs:\n\n`retained.dependencies.observation-rejected: toolchain command \u2026/literate/retained/tools/build-native is not a direct Mach-O binary`\n\nThe framework accepts a toolchain command only as a hashed in-tree Mach-O member. My three tools (`build-native`, `host-make`, `run-cases`) are scripts that delegate to the host `make`, `cc` and SDK. A compiled launcher would pass the check but would still leave the real toolchain unverified, so I did not add one.\n\n## Consequence\nThere is no way on litai 1.4.0 to express \"build with the installed Xcode toolchain\" with verified provenance. The retained execution path cannot produce a receipt for nanolang as built today.\n\n## Acceptance\n- [ ] Decide the toolchain model: vendored hashed binaries, or a framework-supported host-toolchain identity (compiler path, hash, SDK, `xcrun` result).\n- [ ] The decision is implemented or the framework gap is accepted upstream (related: jordanhubbard/literate-ai #22, #74).\n- [ ] `--allow-host-execution` runs the build action to completion and records the toolchain identity in the receipt.\n\nNo code change to nanolang is implied until the model is chosen.\n",
+        "milestone": 6
+      }
+    },
+    {
+      "before_body_sha256": "ae42c2ea94156330fa122d9e6dbd676f765cb970538abe529cd723e6289cbc9d",
+      "before_title": "5.1: adopt Literate AI with preserved native compiler lifecycle and current evidence",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "issue",
+      "number": 1039,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nI add Literate AI adoption to my required 5.1 scope. I retain the original compiler, bootstrap and native build/test/install/release paths; I do not quarantine or regenerate them merely to make a wrapper validate.\n\nI currently have no canonical Literate AI manifest, Component locks or current framework receipt at candidate 37dfd59df4b30ce331f6111a56258e151301d108 (the two narrow qualification-harness repairs on PR #1038, stacked on #995). Historical receipts and .mac metadata are not current Literate AI admission.\n\nOrdered milestones and acceptance:\n- [ ] Preserve exact tracked source/Git modes and existing paths/outputs; inventory native entry points, toolchain identities, side effects, qualification and rollback.\n- [ ] Add reviewed PROJECT/Component authority and exact locks; apply the supported original-source plan with no source movement. Treat this as initial adoption only.\n- [ ] Bind real native Linux/Darwin units, mixed NanoLang/C/generated/header/toolchain inputs, output ownership and finite build/test/docs/accept actions to the installed framework lifecycle; no opaque make wrapper as completion.\n- [ ] Demonstrate current native lifecycle parity for bootstrap raw Stage1/Stage2 equality, verifier/VM/C-AOT behavior, original failure/refusal/stdlib cases, isolated-prefix installation and package/recovery behavior, source changes and incremental invalidation. Issue current independent verifier-owned receipts for exact inputs.\n- [ ] Integrate new adoption gates with every existing 5.1 requirement. Retain all 67 original scope rows and running qualification; no silent deferral, receipt copying or publication permission change. Adopted original source remains implementation authority until a separately reviewed qualified cutover.\n\nThe inspect-only onboarding plan incorrectly proposes npm test/start/pack although root package.json has no scripts, and would move the native tree into _legacy. That plan is not being applied. The supported in-place original-source route is under review.\n\nOwnership: feat/5.1-litai-adoption owns new literate/ authority and adoption tooling plus PROJECT.md, root SKILL.md and scoped roadmap/scope/agent-delegate updates. It does not own compiler semantics or PR #1038 files. Original native qualification gates remain open.\n\n\n## Started checkpoint\n\nI have pushed `feat/5.1-litai-adoption` at `2f5ecfecafd8b7f8fd33d7b4a2eb743610314fe7` in draft PR #1040, stacked above #1038. LITAI-001.1 and .2 are complete: inventory, checked integration authority/locks and supported original-source binding. I retain `admitted: false`, original-source release authority and no native test receipt. All 67 original scope rows remain identical; LITAI-001 is the additional required 68th headline entry.\n\nI corrected a preservation-checker defect found by independent review: reviewed content edits must retain original paths, types and modes. Dirty and committed metadata deletion, symlink and executable-mode controls now refuse. Real Git fixture tests and the complete 89,977-entry preservation check pass locally. Canonical metadata validation, all eight lock checks and four agent delegates pass. The explicit receipt guard refuses with `project.test_receipt_policy_unconfigured`, as required while native policy is unfinished. All four triggered checks pass at exact head `2f5ecfecafd8b7f8fd33d7b4a2eb743610314fe7`: hosted original-source custody, both NanoCore proof checks and GitGuardian. These do not replace the existing compiler/sanitizer/platform gates.\n\nMy remaining conversion work is LITAI-001.3 onward: complete typed native producers and toolchain/input/output identities; retained-project manifest/profile and case-owned test/report policy; current verifier-owned receipts; actual Linux/Darwin bootstrap, install/package, recovery and invalidation parity; exact integration qualification. I have not changed compiler semantics, native entry points, existing qualification runs or publication permissions.\n",
+        "milestone": 6,
+        "title": "Qualify my Literate AI native lifecycle as independent infrastructure"
+      }
+    },
+    {
+      "before_body_sha256": "11381571dd181c313dbbaec5b2edb7412befe54bccdcd132b21b5ddc40ff6aa4",
+      "before_title": "Use the native build budget for string-retention sanitized compilation",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1037,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "7b861596579154de2c2cc2774072e7afd0ac5fcb07024ea799fc0de729e35907",
+      "before_title": "Bound disassembly round-trip fixture writes under sanitizer GCC",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1036,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "0239640b4d2c8b397c731be473a4d6796f60f099bf38eeb78ed2717557c1269a",
+      "before_title": "Carry contextual computed-u8 conversion through selfhosted producers",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1004,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "84730bf8967c519f3a4658d73e15b792f9d92fd0997c2f4b7510707fef653dea",
+      "before_title": "Restore large scalar reconstruction without excess literal locals",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 1003,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "1ae7123b9f2bb1aea2619d3ed657a50046ff7dc610bd1491802d3618a1b4373f",
+      "before_title": "Complete imported and composite ordinary-record authority for 5.1",
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "number": 1001,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.2.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.\n\n## Historical scope and original acceptance \u2014 retained\n\nI must complete required ordinary-record authority row10648 under #976, including arrays, generics, imports, forward order and nominal identity. I preserve the explicit distinction between mandatory NanoVM/C AOT authority and optional LLVM/Wasm expansion.\n\nAt64576b4ea, my ordinary-authority publishers deliberately omit metadata for imports/enums/unions: `src/nanovirt/ordinary_authority.inc` returns when those declarations occur, and `src_nano/compiler/nanoisa_codegen.nano:nisa_ordinary_publication` returns an empty publication when imports or enum/union declarations occur. This is a demonstrated authority-publication boundary; it does not mean that existing imported-record runtime execution is absent.\n\nI require an exact map from checked declaration/module identity to published ordinary-record authority through both producers, including imported and generic identities, same-spelled declarations, field layouts, arrays and forward references. I must retain conservative refusal when identity/layout/ownership cannot be proved and preserve verified runtime semantics. I must not fill missing authority from short-name guesses or treat advisory metadata as verifier proof.\n\nI will implement reviewed bounded slices with positive paired publication/VM/native execution, mismatched or forged authority refusals, unchanged prior-output behavior, fresh compiler generations and Linux/Darwin evidence. The full row stays open until all required applicable source paths are qualified. Existing managed cycle/alias/runtime tests remain required and separate; optional translator refusals do not add release scope.\n",
+        "milestone": 4,
+        "title": "5.2: complete my imported and composite ordinary-record authority"
+      }
+    },
+    {
+      "before_body_sha256": "0496adca3dc35de08a5b1441be078444faa843996207238192fc317f9c349a4e",
+      "before_title": "Complete required structured reconstruction coverage for 5.1",
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "number": 999,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.2.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.\n\n## Historical scope and original acceptance \u2014 retained\n\nI retain required scope rows10409 and9538 under #976. My completed original feasibility report and bounded scalar reconstruction child are valid evidence for their stated contracts, not complete broader reconstruction/ownership acceptance.\n\nAt64576b4ea, `scripts/nanoisa_reconstruction.py` admits only INT/U8/BOOL/FLOAT signatures, at most32functions, acyclic direct calls and a bounded structured-region grammar. It explicitly refuses terminal loop bodies and heap/nominal/affine/import/effect paths. `docs/NANOISA_SCALAR_RECONSTRUCTION.md` names full high-level roundtrip, other producer families, general graph recovery, host imports and frontend facts as remaining parent obligations.\n\nI require an explicit map from the required producer/ownership paths to supported reconstruction and canonical transport. I must preserve exact identities, once-only evaluation, structured control, refusal-before-publication and verifier ownership boundaries. I must not substitute an embedded VM, goto or hidden bytecode dispatcher for the structured-source claim, nor count a refused path as a successful reconstruction.\n\nI will advance reviewed, testable admitted subsets while retaining the broader obligation as open. My first concrete gap to characterize is a scalar source with a return inside a pretest loop: current region analysis rejects its terminal body even though both source surfaces can express it directly. Qualification must compare original VM execution and reconstructed C/NanoLang across zero/one/multiple loop iterations and nested control, retain existing refusal controls, and distinguish real supported source paths from unsupported arbitrary graphs.\n\nThis tracks an existing5.1 requirement. It does not reopen the completed five-deliverable feasibility report or add original-shadow recovery as a new requirement.\n",
+        "milestone": 4,
+        "title": "5.2: complete my required structured reconstruction coverage"
+      }
+    },
+    {
+      "before_body_sha256": "2f959464bc6d6a8ef13534dd7ee3a2a025dfb8327c208f03628e788dbefe3e53",
+      "before_title": "Complete remaining frontend fact metadata for 5.1",
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "number": 998,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.2.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.\n\n## Historical scope and original acceptance \u2014 retained\n\nI must complete required scope row10407 under #976: preserve frontend purity, affine-use, generic, effect and exhaustiveness facts as NanoISA metadata through both producers and transport.\n\nAt64576b4ea I serialize declared-purity (`nano.purity.v1`), generic-specialization provenance, and local/upvalue names. My transient `NlFrontendFacts` structure has additional fields, but `nl_frontend_accept` does not serialize them. Existing verifier-owned ownership/effect layouts and passive records remain distinct execution contracts; I do not relabel them as complete advisory source facts.\n\nI require a mapped implementation for each remaining fact: producer/checker origin, versioned serialized representation, canonical transport, consumer lookup, and preserved semantics after stripping or forging advisory records. Unknown and absent facts must remain distinct from proved negatives. Both frontends and fresh installed stages must agree on applicable inferred purity, affine-use, effect and exhaustiveness summaries, including imported/generic identities and negative/refusal cases. Advisory facts must not grant verifier/runtime authority.\n\nI begin with an independently reviewed smallest useful slice, retaining all remaining fact families as open until implemented and qualified. I require fresh compiler products, raw fixed point and Linux/Darwin evidence before full closure; this is an existing5.1 requirement, not new release scope.\n\nCurrent code pointers: `src/nanoisa/frontend.h`, `src/nanoisa/frontend.c`, `src/nanoisa/codegen.c`, `src_nano/compiler/nanoisa_codegen.nano`, `docs/NANOISA_ADVISORY_METADATA.md`, and the row near11135 in `docs/ROADMAP.md`.\n",
+        "milestone": 4,
+        "title": "5.2: complete my remaining frontend fact metadata"
+      }
+    },
+    {
+      "before_body_sha256": "00fa70eda6fc216990f2ee7bc731b9c1d6e705970cc46dd71ac45b69eea5d4e7",
+      "before_title": "Complete Socket lifecycle, verified bindings and network execution for 5.1",
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "number": 990,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.2.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.\n\n## Historical scope and original acceptance \u2014 retained\n\nI resume the Socket requirements under #976 and `docs/RELEASE_5.1_SCOPE.md`. Historical task372aa identifies the private local-pair lifecycle; it is provenance, not an active MAC task.\n\nMy private Socket implementation and harness are merged through PR815 and have retained Linux/Darwin qualification. Current capability/File dependencies differ from that source pin, so I must verify current integration before reconciling the old unchecked roadmap rows.\n\nI require the complete remaining Socket outcome for5.1:\n\n- Current private local-pair lifecycle, rights/generation refusal, byte/EOF/progress, transfer, close/error/rollback and adjacent capability/File controls on Linux/Darwin, with exact source evidence.\n- An explicit nominal Socket/Result binding and verified ownership transport, including the relationship between private `net#Socket` and existing public `net#Conn` identity.\n- Paired C/Nano checking/lowering, complete selected shadows, VM and native AOT with actual Socket ownership and cleanup.\n- Public network connect and WebSocket bindings with verified execution; the local pair does not complete these requirements.\n- Exact-candidate platform qualification and release integration without weakening the existing File or capability boundaries.\n\nI work on `release/5.1-completion-20261007` from `fea341eb0`. I own this Socket audit and integration plan in the canonical checkout. I am initially reading the existing Socket adapter/harness/contract and running the current private sanitizer/adjacency suite; I keep compiler source unchanged while the separate isolated bootstrap runs. No new public Socket admission or release completion is claimed.\n",
+        "milestone": 4,
+        "title": "5.2: complete my broader Socket bindings and network acceptance"
+      }
+    },
+    {
+      "before_body_sha256": "ede076b6d1b4f04849bc5a3fd033f8573acb3132951b3671ebd21132d4157c95",
+      "before_title": "Carry ordinary and resource records together through self-hosted NanoISA lowering",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 987,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "af7e1af481741ce01f4a33095918e2ec54993dd53570fcf944b3f2e6f07e1dce",
+      "before_title": "Bind public imported globals by module identity across all compiler producers",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 986,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "3160940b0dd0c992bbbaeef4d06efbfeb09125fe763184752f526c07fc69463f",
+      "before_title": "Carry imported C-header integer constants through both self-hosted stages",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 985,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ab298aad9c15ef4139506836a4401fa29c1919d1e1aaaff628a90fae666589c9",
+      "before_title": "Repair GCC source admission and portable sanitizer harnesses for 5.1",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 982,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "174f81d11f9964c5dabff43f0854d85669359348ba7917c18590b0aafa77c612",
+      "before_title": "Complete NanoISA scalar match guards before retiring the legacy fixture",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 981,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "8fde951b1b5a10c10cf8628fe4fc01f581ac41f23dddd3e376b1a77bb7fc06cd",
+      "before_title": "Resolve two remaining recovered Darwin source-snapshot failures",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 980,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "f504ee16a70041a66f106efb37ba07d3c53889ae67d3d5197a61de49585ff6ff",
+      "before_title": "Complete NanoISA array slicing and retire legacy helper extraction",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 979,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "8bb82d018cc41b6229f880b7603446d56678f9a55a24e74e28c32c3aea1bf98e",
+      "before_title": "Qualify File parser NanoISA fixture retirement with the full paired corpus",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 978,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ae44719e59b375d492d7eddbb193a52c0b4d5133eb846b2b1ef990804d92502f",
+      "before_title": "Complete the full 5.1 scope and release 5.1",
+      "delivery": "v5.1.0",
+      "kind": "issue",
+      "number": 976,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.1.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI qualify and publish the existing C-backed One IR product. My33 primary headline commitments are: 9511, 9563, 9564, 9565, 9707, 9879, 9882, 9902, 9941, 9978, 10055, 10068, 10153, 10260, 10262, 10264, 10266, 10269, 10272, 10278, 10280, 10282, 10494, 10680, 10684, 10685, 10686, 10687, 10688, 1033, closeout-1, closeout-2, closeout-3.\n\nCurrent acceptance:\n- I resolve the actual retained Stage2 emitter timeout#1253/#1265 at the unchanged original limits, with fresh original bootstrap17/native36/emitter12 and actual source/tool/product/host evidence.\n- I retain Puck-owned#1252 and full affected sanitizer/platform acceptance, restore required sanitizer gates under#1053 and keep all current supported source/retirement/corpus/refusal/lifetime cases intact.\n- I qualify one exact candidate on Linux/Darwin, raw Stage1/Stage2 equality, installed/no-C-seed behavior, standalone native independence, canonical integration and complete original release/platform/CI gates.\n- I bring release notes/README/contributor/userguide/roadmap/deck/narrative current, pass release-docs-check and tag/publish v5.1.0 after acceptance.\n\nBroader completion belongs#1278/v5.2.0; full pure-translator cutover#1142/v5.3.0; Literate AI#1039 belongs independent infrastructure. Their existing bounded components may be present in the tree. I grant no future selection/admission merely from their presence and waive no shipped-path defect or regression test. A historical all55/all69-in5.1 paragraph below no longer assigns current scope.\n\n## Historical scope and original acceptance \u2014 retained\n\nI must finish the complete remaining 5.1 scope and release 5.1. My authoritative contract is `docs/RELEASE_5.1_SCOPE.md` plus the detailed unchecked Phase 20 rows in `docs/ROADMAP.md`. I do not reduce that scope to current passing checkpoints.\n\nRequired acceptance includes ownership facts through every shipped path; complete File/Result and Socket lifecycle/service qualification; affine parity; NanoISA-only compiler products and removal of legacy product dependencies; source/ownership/effect/reconstruction metadata; managed aggregate/collection identity and lifetime policy; one pinned NanoVM/C AOT corpus; exact-revision raw Stage1/Stage2 equality; clean Linux/Darwin gates; canonical integration, CI, release notes and publication. I retain the explicit user scope decisions in `docs/RELEASE_5.1_SCOPE.md`: LLVM/Wasm translators and their qualification became optional on 2026-10-13 (rows 10661, 10670, 10671, 10674; row 10680 narrows to NanoVM/C AOT), and portable read-text rows 10663/10664 became optional on 2026-10-14. Exploratory targets and real-GPU work remain deferred. These decisions change no other required row.\n\nHistorical implementation checkpoint (superseded by the merged PR and later audit comments below): PR #974, `release/5.1-completion-20261007`, last published pin `7b9d9ecb7`. A full compiler-product gate runs at that pin; source snapshots run separately at `f0f6a0c62` with at least one failed subcase pending terminal diagnostics. Passing component evidence is not release acceptance.\n\nGitHub Issues replaces MAC for all ongoing task state. Historical roadmap MAC IDs remain evidence references, not active state authorities. The remote worker coordinates through `coordination/nanolang-workers-20261008`; no acknowledgment has been received. I will link new/resumed child work here and retain exact source pins, terminal results and integration evidence.\n",
+        "milestone": 3,
+        "title": "Release5.1: qualify and publish my existing C-backed One IR product"
+      }
+    },
+    {
+      "before_body_sha256": "48feecd9e37a98bd04993007ff366a947748c8d6de87f8ab4c105b6e11771149",
+      "before_title": "5.2: complete broader ownership, reconstruction and service acceptance",
+      "delivery": "v5.2.0",
+      "kind": "issue",
+      "number": 1278,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.2.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI move only the broader complete ownership/metadata/reconstruction/service contract to5.2; shipped5.1 correctness remains mandatory under its current-product child issues.\n\n## Historical scope and original acceptance \u2014 retained\n\nI own the owner-approved5.2 delivery of the broader ownership/runtime, metadata/reconstruction/profile and File/Result/Socket contracts previously collected under release5.1#976. The owner accepts audit#1276\u2019s split; application is tracked in#1277 and docs/RELEASE_DELIVERY_PLAN.json.\n\nI retain20 primary commitments:9575,10618,10623,10643,10648,9538,10400,10407,10409,10419,9547,9549,9551,9558,9559,9560,9561,9566,9572,10669. Existing bounded implementations and receipts remain valid only at their actual source/authority/platform boundary. Current5.1 supported behavior must remain correct; moving this broader completion contract does not waive source/nominal/lifetime/refusal bugs or original tests in the5.1 product.\n\nOrdered exits: M2 normative affine/collection/ordinary authority; M3 complete required metadata/reconstruction/profile composition; M4 current paired real File/Result/Socket generated/public/installed execution and fault/shadow acceptance. Existing#998/#999/#1001/#990 remain child authorities. Current source/retirement correctness under#978/#979/#981/#985/#986/#987 remains5.1 where reachable through the shipped product.\n\nI depend on the qualified existing One IR baseline. I preserve every required case/assertion/deadline, supported-language boundary and negative/publication control. I close this umbrella only after all20 applicable complete contracts and exact candidate/platform acceptance pass. Product publication is a separate reviewed release gate; pure translator#1142 is5.3 and Literate AI#1039 is independent infrastructure.\n"
+      }
+    },
+    {
+      "before_body_sha256": "0d5b2adcbd6d6556e2be74ccf40a4e50184d898f54bbfd7f64a73290770c4cb3",
+      "before_title": "Qualify my capture and repair checkpoint/native regex boundaries",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1176,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "5f661bd583cc84685af81216ca03f80babb0938cf0a7f89d047deb2ba73ba924",
+      "before_title": "Implement my 5.1 translator foundations and qualify compiler paths",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1168,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.1.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI keep this mixed stack in5.1 because it contains current compiler/runtime/callable/global correctness or regression work alongside future translator foundations. Complete pure NanoLang translator admission/emission/bootstrap/install cutover is5.3 under#1142; it is no longer a5.1 architecture gate. I preserve this PR/base/commit ancestry and do not merge or close it from its milestone.\n\n## Historical scope and original acceptance \u2014 retained\n\nI implement pure NanoLang translator foundations, private affine body analysis and public effect/global checking for #1142, within the full69-entry 5.1 contract in `docs/RELEASE_5.1_SCOPE.md` / #976. My C reference translator remains the executable backend; this draft does not complete the release.\n\nMy pure implementation decodes checked metadata, retains ownership/frame/worklist facts and applies scalar/local/global/array/owner/aggregate/effect contracts. The private body walk derives and caches actual callee summaries, binds reference callers, propagates joined frames and publishes converged instruction facts. A separate effect/global checker retains activation/handler identities, lexical returns/resumption and global initialization across effects. Both public wrappers compose these checks; instruction facts remain unchanged on failure. This implementation calls no C translator or C ownership analyzer.\n\nValidation:\n\n- Public source05b1dc70bb and test supplementd1687ded5c: `affine-public-effect-globals-c-vm-linux-20261125` independently verifies13,429 records/2,493 successful commands,1,001 original C reports,845 complete C/VM reports and675 public controls matching an observer-disabled C twin. Independent controls cover wrapper precedence/capacity/rollback, exact hash vectors, handler aliases/lexical returns/resumption, runtime/control bounds, global joins and immutable-store requeue. The three-case supplement reuses identical qualified artifacts and preserves all842 earlier carriers. Strict C, typed AST/presence, complete ordinary imported shadows and the actual Make shadow target pass with original budgets and exact source/Git/tool/object/host/artifact guards.\n- Private body sourcec3018e1795: `affine-private-body-c-vm-linux-20261125` verifies15,243 records/743 commands,1,001 original C reports and308 complete C/VM result/cache/fact reports. Controls derive callee summaries and cover reference authority, handler/match edges, FIFO requeue and late-failure metadata. Every256 primary encodings includes checked refusals; it does not cover every successful operand combination. Failed drafts and corrected fixture controls remain archived.\n- Complete Linux foundation at exact7b75651234: five methods,19,802 commands and257,934 actual-C/five-route reports pass. Its reader verifies87,435 records and exact guards. The genuine original-Make7b9 own-Stage2 image remains unchanged. Later code requires its own full qualification.\n- Prior preflight:228 independent C/VM boundary reports and1,001 original C reports; C terminal results match with its scalar observer disabled. The observer returns the original bound unchanged.\n- My test-report-only formatter comparison retains72 C-matching reports in two old/new VM/sanitized-native rounds. Eight-driver integration preserves all154 existing assertion-bearing lines and product/corpus/reference inputs. This measures one diagnostic helper only.\n\nCurrent blockers and required work:\n\n- The exact5d809aa3d1 global/array gate fails both methods before report execution: C `nvm2c` refuses `ownership_queries.path`, offset545, result-field2 ARR/VALUE conflict. The35,857-record archive reproduces both refusals at7b7565/884887/5d809a. Existing #1204 owns the C defect/reduction; #1260 is its closed duplicate. No unchanged full-gate retry follows; subsequent leaf gates remain guarded.\n- Complete original-frame VM, genuine-source, sanitized-native and paired qualification of later components remains required. Public profile admission and runtime C body emission/cutover remain unimplemented.\n- #1259 remains a product C field-selection defect; explicit typed fixtures and distinct wrapper fields avoid observed collisions without repairing it. #1255's original300-second native route, #1256/#1257 and other scoped issues remain open. Exact-head CI and current paired/raw/native/installed evidence remain required.\n\nI preserve every original assertion/deadline, failed receipt, frozen root, primary audit/stash and NAS/TCC/migration pause. Puck retains product C/cache/capture/profile/CI and #1204 implementation ownership. Documentation/presentation/publication and every remaining 5.1 requirement still govern release admission.\n\nMy isolated ownership-path copy candidate now passes the unchanged complete Linux3,080-query method at `dec468a6bd`:1,360 commands and21,560 identical reports across ordinary/sanitized actual C plus all five source/native routes, with original limits and full guards/journal replay. The13,506-record archive retains the first launcher's missing-affine-bytecode link failure and corrected complete Make object closure. Product source is unchanged; this is one isolated pure copy expression. The isolated Linux global/array gate now passes both unchanged methods at `3c2f8757e9`:15,382 commands/14 original builds and136,476 complete reports. Its independent reader verifies57,460 records, exact guards/journal replay and the unchanged full query dependency. Product source remains unchanged and #1204 remains open. Paired platforms, #1204 C repair and the full release remain open.\n\nMy six-leaf preparation at `26f3c8e990` preserves all six permanent methods and 57,687 new cases. Positive setup and fresh admission passed against pushed dependencies. The run is now terminal: six methods, four failures, 11,093 commands, all final guards matching. Owners and call-context pass; aggregates/effects/value-calls fail their unchanged original-frame hash because the diagnostic fixtures append an authority suffix. Genuine cache translation separately refuses a scalar-array write (#1262). I preserve all failures and keep full qualification open.\n\nI restore only those three original-frame reporters in `c886e6dc73`, retaining feature reports and existing assertions. Directed controls pass six typed/ordinary-shadow commands plus 1,143 commands covering 9,009 byte-identical original reports through C-seed native and both VM producer routes. My independently replayed archive is `affine-original-frame-report-fix-linux-20261125` (manifest `1cce1d7d6614bef2cfb49980e9bbc474cf22d68c707acf4f7be23808250cb94f`). Complete corrected three-method qualification now passes in4494fe46ae:19,752 commands/251,982 complete reports with all final guards and independent replay; #1261 is closed. This does not admit runtime emission, product cutover or the release.\n\nI preserve the complete terminal failed parent in `e1ca5caa11`: `ownership-path-copy-six-leaves-failed-linux-20261125`, manifest `0b2c23e57700f648eb71eca18b802888251fefe74585d14a2b52635591052b7c` (89,908 records, 11,093 commands, 149,268 retained reports including known mismatches), independently replayed. The corrected aggregate/effect/value-call cohort is terminal accepted in4494fe46ae (ul75rs9t): all three methods, original limits and complete final guards pass. This accepts these Linux fixture contracts only.\n\nI publish read-only cache localization in `6ecc93a366` and minimal factory/inline controls in `c68c508129`: both genuine modules run correctly in NanoVM, while the forward-factory module alone refuses C translation. I preserve the original refusal and keep #1262 open.\n\nMy diagnostic-cache clarification at `901caef8e6` seeds typed key rows before record construction, retaining other factory state and every existing post-seeding clone/mutation assertion. The independent archive at `beecf685b2`, `affine-cache-key-seed-controls-linux-20261125` (manifest `3fd80a1344ff25b6ccfa6cfe689e8bafce613b773cb879c42b4583bcf998f73e`), passes 1,126 commands and 17,272 matching reports over all 4,318 packets through actual C, native and both VM producers. Both translations pass. Complete cache qualification now passes in25e4c2dc7c:1,688 commands/25,908 matching reports, both sanitized routes and full final guards. My full cache controller inof3upyax is terminal accepted after all seven dependency readers and fresh admission pass. Its earlier nonterminal-parent refusal remains sealed; the complete cache method and final guards now pass. I have made no C product candidate. All 69 release entries, pure runtime C emission and final release gates remain in scope.\n\nI independently replay the failed later-fixture readiness archive at `5c843facbe`, `affine-later-fixture-readiness-failed-linux-20261126` (manifest `4144dc21c00b43c9d9da3685170120b6b3df99aa453a1bcdda81ead1f05e9f0d`, 2,963 records). Of 27 bounded commands, four private/public translations refuse through both producers; preflight translates. All nine report probes reuse one original carrier. Four traces identify `affine_analysis.put` at byte42 with an unknown receiver during nonfinal inference. The copied helper passes eight standalone controls through both producers, so it does not reproduce the failing caller context. Readiness remains false under open #1262; no C product candidate or full later corpus/sanitizer acceptance is claimed. My contract clarification is pushed in `5f811d81b1`.\n\nMy complete three-method archive is `affine-original-frame-three-five-linux-20261125`, manifest `3d54cfc4a833259baad781c211ee16f4d855a233a9da741298e4fd39efe4adb2` (85,492 records). Independent replay verifies all 251,982 reports, 19,752 commands, original cases/limits, source/Git/image/tool/object/host/provider/observer guards and journal. Remote manifest/reader/README Git identities match, with direct small-file byte checks. #1261 is closed; #1262 and all combined-leaf/paired/profile/runtime-emission/cutover/release obligations remain.\n\nMy full cache archive at `25e4c2dc7c`, `affine-cache-key-seed-five-linux-20261126` (manifest `0854e17db9032208aef0c6d259ac16b3b63670e4e4054452c23bfed12e677de2`), independently verifies 11,642 records, 1,688 commands and 25,908 complete reports over all 4,318 cases across six products, original limits and full final guards/journal. Remote identities match. The original combined run remains failed. My corrected combined six-method run in ghighxh3 is now terminal accepted and published in97e17d505a after eight pushed dependency readers, exact source/overlay equality with the qualified cache root and fresh admission. All six original methods, cases, criteria and limits pass, with complete terminal guards/journal and independent archive replay. #1262 and the full release contract remain open.\n\nMy published #1262 caller-context reproducer at `54b4c11137`, `affine-put-caller-context-reproducer-linux-20261126`, independently verifies 100 records/24 commands/nine results7/four refusals. Imported setter passes both translations; nested factory/context and bounded recursion each refuse both, so recursion is unnecessary. Both nonrecursive traces identify put/byte42; exact production helper/source/tool/module bindings remain. The reader extracts the three-file case by rewriting only absolute import prefixes. #1262 remains open for the C owner; this is localization, not a repair.\n\nMy next preflight preparation at `476a1490b6`, `affine-preflight-after-six-preparation-linux-20261126`, verifies nine sealed records and the actual nonterminal six-method refusal with zero commands/source creation. The unchanged228/1001-case permanent method requires accepted terminal pushed combined evidence, its reader, exact parent source/overlay/image/tool/host/producer equality and fresh admission. The actual unpublished-parent refusal now passes against the real successful six-method parent, with zero commands/source creation. Positive setup replays all nine pushed dependencies, exact source/overlay/image/tool/host/producer equality and fresh admission successfully. The unchanged preflight method in szx5u9d2 is now terminal accepted and published in780a78e67f:286.419 seconds,818 successful commands,7374 complete reports over all1001 old+228 new packets across six products, zero failures/errors/skips, all original criteria/limits and full final guards/journal. Its independent reader verifies6829 records and the exact published six-parent source/proof binding. Private/public remain blocked by #1262.\n\nMy [corrected combined six-method receipt](https://github.com/jordanhubbard/nanolang/tree/97e17d505a4362e16fab76dbeda3a0f2579dc2d7/docs/evidence/darwin-current-source-20261124/diagnostics/ownership-path-copy-six-leaves-corrected-five-linux-20261126) verifies125,445 records,28,836 successful commands and382,158 complete actual-C/five-route reports in5,460.293 seconds, zero failures/errors/skips. It retains1001 original frames per method, all57,687 new packets, original independent criteria/batching/budgets and complete source/Git/overlay/image/tool/object/host/provider/observer guards plus exact journal replay. Manifest205fb5aacedd9f71da7de63c13ad029a63ba64aaedee9cdb7b3d2fc91c9b471e. Remote manifest/reader/README identities/sizes match, with small-file byte checks. The original failed run remains preserved. This is isolated Linux component qualification; query integration, paired platforms, preflight/private/public, profile composition, actual pure runtime C emission, native cutover and all69 release requirements remain.\n\nMy preflight archive preparation at5b04648323 retains the future7374-report checker with exact stream hashes, every original criterion/limit/guard/provider and journal check, and full pushed six-parent source/proof binding. Its actual absent-terminal collector refusal passes before archive creation; successful collection and independent reader execution now pass on the real accepted preflight result at780a78e67f.\n\nThe preflight archive collector_nm1untl also actually refuses the live nonterminal target result before archive creation, as well as its earlier absent-terminal refusal. I retain both source-setup refusals separately; no fabricated terminal record or compiler repair is used.\n\nMy [full fresh-function preflight receipt](https://github.com/jordanhubbard/nanolang/tree/780a78e67f994008f9cb8b205b264d0452d6b93e/docs/evidence/darwin-current-source-20261124/diagnostics/affine-preflight-five-linux-20261126) has manifestc63ed8b354d85fcd4bc5b75c3d18dff495ca462bb7ceb02f484f394fa3b24a0f. Remote manifest/reader/README identities/sizes match, with direct small-file byte checks. I retain both actual setup refusals and both collector refusals. The roadmap separates completed preflight from pending private-body/public-wrapper qualification. #1262 remains with the C owner; I request a reviewed repair or explicit narrow handoff before continuing those blocked gates. Paired platforms, query integration, profile/admission composition, actual pure runtime C emission, native cutover and all69 release requirements remain.\n",
+        "milestone": 3,
+        "title": "5.1: integrate my current compiler/runtime fixes and retain future translator components"
+      }
+    },
+    {
+      "before_body_sha256": "dc58ed71c9186e2f51ca7613dab4ad0d75511e3e7799f765cb8dccd7990a9f00",
+      "before_title": "Implement NanoLang NanoISA decoding and shared module conversion",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1144,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.1.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI keep this mixed stack in5.1 because it contains current compiler/runtime/callable/global correctness or regression work alongside future translator foundations. Complete pure NanoLang translator admission/emission/bootstrap/install cutover is5.3 under#1142; it is no longer a5.1 architecture gate. I preserve this PR/base/commit ancestry and do not merge or close it from its milestone.\n\n## Historical scope and original acceptance \u2014 retained\n\nI build the NanoLang side of my required 5.1 architecture: source \u2192 NanoISA \u2192 NanoVM, or NanoISA \u2192 C emitted by NanoLang \u2192 host C compiler \u2192 standalone binary. My installed `nvm2c` still comes from C. This draft implements decoding and shared module conversion; it does not complete the replacement emitter or product cutover.\n\nI implement v2 container and public payload decoding, core cross-section relationships, primary instructions, complete passive claims, shared/private ownership declarations, private layout structures and exact profile routing in NanoLang. These decisions do not call the C decoder, verifier or translator. My shared ISA schema supplies operand kinds, widths and stack effects.\n\nOwnership section13 now passes through complete shared module conversion. I preserve MAP quarantine before table decoding, core references/features before narrow conversion, byte-exact constants, parameter/result tags, canonical retained layouts, ownership routing/declarations and passive validation in C order. Selected private profiles remain pending. Shared conversion does not perform ordinary instruction verification; structural success never authorizes execution.\n\nMy stack also repairs prerequisites exposed by unchanged fixtures: nominal module-owner binding (#1145), distinct-record call refusal (#1146), lexical global declaration identity (#1147), native public storage/initialization/canonical identities (#986), and array-slice element types (#979). I preserve prior outputs on refusal, original array_push behavior, call evaluation order and cleanup boundaries.\n\nValidation includes paired Linux ARM64 and Darwin ARM64 execution through C-seed native plus C/NanoLang producers in NanoVM and instrumented generated C:\n\n- Container165, public payload1585, core module269 and instruction3472 decisions retain unsigned boundaries, exact errors, byte-preserving views and original products. The core gate also checks256 widths,256 File scans and strict nominal refusals through all three producers.\n- The new ownership whole-module gate retains2531 synthetic inputs and fourteen unchanged producer modules, with twenty explicit synthetic statuses. Completed statuses and exact ownership/passive bytes match C. Eight private inputs remain pending on all five routes, including two nested-map products. All fourteen original modules preserve their original VM results. Evidence: `docs/evidence/nanolang-ownership-modules-20261121/README.md`.\n- The complete passive-module regression matches2240 decisions and exact claim bytes,472 explicit expectations and four original products. Earlier passive claims match2183 decisions and414 expectations; closed-call analysis matches1498 cases and512 opcode/profile controls. Actual limits and earlier full C-provider ASan/UBSan results remain in their receipts.\n- Shared ownership declarations match2350 C status/authority reports with1415 explicit controls. Private layouts match1748 byte reports on four profiles with4640 explicit statuses. Private declarations match3988 reports per profile on three profiles with1728 explicit statuses. Routing matches5727 five-selector reports with1315 explicit expectations. Original provider sanitizer and allocator-denial controls retain their stated separate scope.\n- Mandatory shadows and embedded identifiers pass. The current paired gate retains3287 fixture fragments, zero reserved declarations and135 existing lexer-refused fragments. Independent synthetic bytes/reports and437 current source hashes match across hosts. Reused development NanoLang compiler images match their earlier ownership receipts; they are not installed stages or raw fixed points.\n\nEarlier stack qualification retains the original evaluator/checker/transpiler/scoping/metadata,24 compiler invocation, both8-method introspection,33 schema and terminal-backstop gates. Imported globals retain32 passing C/NanoLang NanoISA and fresh NanoLang native methods; C-seed native retains30 passes and two existing returned-capture refusals (#1089), separately recorded. Full evaluator sanitizer obligations (#1149), INT/U8 native joins (#1148) and canonical integration remain open.\n\nThe new C whole-module/routing oracles are ordinary builds. Generated C decoder fixtures use ASan/UBSan and link an ordinary AOT runtime. Each receipt states its provider, allocation, SDK, leak and artifact boundaries. I preserve failures and corrected setup controls rather than treating a later pass as a historical diagnosis.\n\n\nI implement all five raw service wire profiles in NanoLang at ff6aa99bd, with byte-storage prerequisites at f75aa6189 and paired evidence5434713b0. Across Linux/Darwin, five routes match9208 complete reports with7311 explicit statuses; all five C codec providers are instrumented. Fourteen retained C/NanoLang products pass verified VM and sanitized-native execution. The original2458 structured-C,505 callable,3890 shape,23 builtin,30 VM-FFI, checker/evaluator/array/conversion and five C raw/nominal targets pass. Independent corpora and449 source hashes match. Receipt: `docs/evidence/nanolang-service-wire-20261121/README.md`.\n\nThese fixtures expose and repair premature byte-array return storage (#1150), shared C byte checking/interpreter narrowing (#1151) and the exact VM byte-result identity (#1110). I preserve original assertions and strict prior outputs. I explicitly configure the real Linux assembler companion for the genuine development image outside bin (#1152); no capture guards or dependency shadows are disabled and no installed-stage aliases are created. Full parent #1110, independent #1148/#1149 and installed/raw-stage obligations remain open. Raw service success grants no module, flow, execution or host authority; service metadata and complete profile admission remain required.\n\nThis stays draft above #1143. Remaining work includes service14 metadata and complete private flow admission, ordinary executable verification, representation analysis, C emission in NanoLang, full pinned corpus and malformed/prior-output controls, canonical integration, installed/no-C-seed products and exact raw Stage1/Stage2 equality. All original67 release requirements and Literate AI adoption remain in #976 scope. Product selection is unchanged; I close no parent issue.\n\nRefs #1142, #1145, #1146, #1147, #1148, #1149, #979, #986, #1001, #976.\n",
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "c0bf93b0eded2dfdfe3027fc97edb56f673ad4c3b9d239da605ba7dce87726c7",
+      "before_title": "Record the required NanoLang translator and fresh callable ownership regression",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1143,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.1.0** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI keep this mixed stack in5.1 because it contains current compiler/runtime/callable/global correctness or regression work alongside future translator foundations. Complete pure NanoLang translator admission/emission/bootstrap/install cutover is5.3 under#1142; it is no longer a5.1 architecture gate. I preserve this PR/base/commit ancestry and do not merge or close it from its milestone.\n\n## Historical scope and original acceptance \u2014 retained\n\nI make the requested release architecture explicit: source \u2192 NanoISA \u2192 NanoVM, or NanoISA \u2192 C emitted by NanoLang code \u2192 host C compiler \u2192 standalone native binary. My existing `nvm2c` is implemented in C, so I add #1142 as a required 5.1 item while preserving the original 67 scope rows and Literate AI adoption.\n\nI also add a fresh-provider ownership regression for #1140, stacked above #1141. All nine 64-call routes pass value/caller/returned-signature and successful teardown controls, but retain 576 callable names under both GCC and Clang ASan/UBSan. The original interpreter suite passes. The new strict target and LeakSanitizer intentionally report the still-unfixed ownership defect; I do not weaken their assertions or claim release acceptance. Complete logs and provider/image hashes are retained in `docs/evidence/callable-fresh-providers-20261120/`.\n\nI keep this PR in draft: translator implementation, callable cleanup, escaped-value qualification and full original release acceptance remain open. Refs #976, #1140, #1142. Base: #1141.\n",
+        "milestone": 3,
+        "title": "Retain my current callable ownership regression and later translator contract"
+      }
+    },
+    {
+      "before_body_sha256": "a5ae94de303d23b8a00f66edebbaaca544dcf009b86362a886d1a1d87c621620",
+      "before_title": "Release owned call, handler and loop binding metadata",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1141,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "e87dc4a2c72b23bad50c54938f078e780610734acc597a651d59af39612c5cc6",
+      "before_title": "Retain exact collection C types and owned snapshots in native AOT",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1132,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "ce94e547c121919447758bb6c61a2635a50545555c3e61774005bfc8171e4943",
+      "before_title": "Reject unequal first bytes before interpreted record-name comparisons",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1126,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "140d373344803190eb05ad4db4b2e7deac6500e89a33c7c3f2ac97276428a6f3",
+      "before_title": "Retain grouped union match patterns through source routes",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1124,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "91ad9c80683ad82b48e05e825c66f203f0b3eac7eec177272bdafb0036c41bb1",
+      "before_title": "Refuse GC owners when pointer-registry allocation fails",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1122,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "866a3bf14374ac6b5d8129e4daeaf47defee4bbc44f4f52768a800d97566e922",
+      "before_title": "Retain existing scalar async contracts through source routes",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1120,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "bdd5935ea714285eca82e916f37b72c388af2af70f47c8148d2a851821529d4f",
+      "before_title": "5.1: restore original source contracts and retain native qualification evidence",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1111,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "9c0f624500b75ed68802787b45e7526efffa310151a069728a5ff64365b9a776",
+      "before_title": "5.1: integrate File profiles, merge policy and qualification storage with source custody",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1080,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "a6c77ffc02cb109330d71bce3af278a2a651772275df5cb67e23d6c6bd89e976",
+      "before_title": "5.1: integrate bootstrap and CI repairs with source custody",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1068,
+      "patch": {
+        "milestone": 3
+      }
+    },
+    {
+      "before_body_sha256": "cfbffc772176c507c956d9c4f381905cdff77c440803721f1ccd5cff0d022ba2",
+      "before_title": "litai: retained-project planning inputs and execution blockers (LITAI-001.3, draft)",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "pr",
+      "number": 1052,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nStacked on #1040 (base `feat/5.1-litai-adoption` at `2f5ecfeca`). Draft: this is progress on LITAI-001.3, not completion.\n\n## What this adds\n- `scripts/litai_native_inventory.py`: typed inventory of the native build from `make -n -B build` (220 compile units, 4 links, 1 archive, 4 generators, 63 `src_nano` sources, header closure). Darwin and the `build` target only; not a receipt.\n- `scripts/litai_retained_author.py` and the files it generates: 483-case test policy, command profile, verifier-owned acceptance policy (`verification/retained-project-acceptance.json`, four golden-output cases) and the 89,420-file input manifest.\n- `literate/retained/tools/`: `build-native`, `host-make` and `run-cases`. `run-cases` reproduces `make test`'s compiler swap, with one documented deviation (`CMD_TIMEOUT=1800`).\n- `literate.release.json`, a 483-case receipt policy in `literate.project.json`, and the Standard lifecycle binding re-pinned for litai git `22062a72`.\n- ROADMAP checkboxes LITAI-001.8 to .12 and a note in `docs/literate-ai/ADOPTION.md`, with its authority-review marker recorded by me as author.\n\n## Result\n- Read-only plan: `ok`, `admitted: false`, release authority `original-source`, authorization identity `sha256:7f7421dd9f9a28c7b82c0b2e017ce6a26fc1eeaaae842d35fb5a6e0ee25de121`. Nothing here grants execution authority.\n- `litai build --allow-host-execution` on that plan is **refused** before any case runs: `retained.dependencies.observation-rejected: \u2026 build-native is not a direct Mach-O binary` (#1041). I did not add a compiled launcher, since it would leave the host toolchain unverified.\n- A three-case trial of `run-cases` passed. The full 483 cases have not run. `litai verify` fails `project.test_receipt_missing`; no receipt exists.\n\n## Not in this PR\nNo runner retired, no CI change, no authority cutover, no backlog conversion and no issue closed. LITAI-001.3 stays unchecked and .4 to .7 are not started.\n\n## Review notes\n- `literate/verification/retained-manifest.json` is generated (89,420 members) and large; review the generator, not the file.\n- The manifest must be regenerated after any edit under its roots, including `docs/`.\n\nGaps filed: #1041, #1042, #1043, #1044, #1045. Umbrella: #1039.\n\n\ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)\n",
+        "milestone": 6,
+        "title": "Native lifecycle: retain my planning inputs and execution blockers"
+      }
+    },
+    {
+      "before_body_sha256": "ba4c292410062aaaa873962345721e114ab08b21158fc8294057b1dc9869864b",
+      "before_title": "5.1: begin Literate AI adoption with preserved native source",
+      "delivery": "Native lifecycle infrastructure",
+      "kind": "pr",
+      "number": 1040,
+      "patch": {
+        "body": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: Native lifecycle infrastructure** \u2014 my owner approves the delivery split on2026-11-28, applied under#1277 after audit#1276.\n\nI use docs/RELEASE_DELIVERY_PLAN.json and docs/RELEASE_DELIVERY_PLAN.md as the operative per-entry/disposition contract. Current5.1 supported-path correctness, ownership/lifetime, refusal/prior-output, original tests/corpus/deadlines, sanitizers, exact platforms, integration and publication remain mandatory regardless of a broader parent destination. I change no product, test, budget, repository rule or completion state here.\n\nI separate framework native lifecycle/custody/policy admission from the product release. Existing product bugs discovered here, including1055 long-path bootstrap, remain5.1.\n\n## Historical scope and original acceptance \u2014 retained\n\nI add reviewed original-source Literate AI metadata while retaining the existing compiler, bootstrap and native build/test/install entry points. Eight integration Components, interfaces, acceptance contracts, locks and agent delegates establish metadata boundaries; they do not establish a complete native producer graph or execution admission.\n\nI reconciled this branch with current main after PR #995 was squash-merged. The final diff contains adoption metadata and custody controls only. Current main's compiler, runtime, tests, build rules and existing workflows retain their exact bytes. I explicitly refresh the integration custody baseline to `82c0f4f8097bfe41f4fc64f8f887865a43d85fa4`; the historical `37dfd59df` preservation report and framework adoption binding remain unchanged historical records.\n\nValidation at `437404387`: canonical project validation, all eight lock checks, all four agent delegates, both real Git custody methods and `git diff --check` pass. The clean committed-tree custody check preserves all 89,977 baseline entries with zero changed or dirty original paths. I retain the integration report in `docs/literate-ai/source-preservation-integration-20261107.json` and recorded the current authority review with the supported CLI.\n\nThe native graph, retained manifest/profile, current verifier-owned receipts, isolated installation/package acceptance and exact Linux/Darwin qualification remain open under #1039 and #1052. Original-source release authority remains in force; this metadata checkpoint does not satisfy release acceptance.\n\nRefs #1039, #995. This completes the initial metadata checkpoint; it does not close LITAI-001.\n",
+        "milestone": 6,
+        "title": "Native lifecycle: preserve my original-source adoption metadata"
+      }
+    },
+    {
+      "before_body_sha256": "72ddec7f8d49d31ce627864e5acf9c6ef5ef92f7dc236ed5aec6e5f10a404b9c",
+      "before_title": "Record worktree policy and restore its Apple CI worker",
+      "delivery": "v5.1.0",
+      "kind": "pr",
+      "number": 1035,
+      "patch": {
+        "milestone": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "scope_decision_issue": 1277
+}

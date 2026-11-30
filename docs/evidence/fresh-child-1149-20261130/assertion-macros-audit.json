@@ -1,0 +1,7 @@
+{
+  "base": "94e6c9fef2a4504248307fa1cfb72979a7e67aab",
+  "plain_ASSERT_count": 326,
+  "all_ASSERT_macro_count": 465,
+  "all_unchanged_in_order": true,
+  "scope": "I supplement the original326 plainASSERT audit with all assertion macro variants; no product change."
+}

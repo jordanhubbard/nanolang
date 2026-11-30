@@ -1,0 +1,12 @@
+{
+  "merge": "e48781c122273e945a80f3afdb2577ae2f146872",
+  "parents": [
+    "bbff85ada6424ecd4857a9f3548c8f8088c15171",
+    "0c4e087fb38aac92ffb13bfa949291b5d4f08d9a"
+  ],
+  "exact_product_tree_equality": true,
+  "postmerge_parser_run": 46401887036,
+  "postmerge_parser_all_five_pass": true,
+  "postmerge_original_c_repair_run": 46401852366,
+  "broader_original_qualification_pending": true
+}

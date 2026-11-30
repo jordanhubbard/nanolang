@@ -12,7 +12,7 @@ establish these results.
 
 ## What's proved
 
-Current build status (2026-09-11): my fresh pinned Rocq 9.0.1 build passes
+Earlier checked build (2026-09-11): my fresh pinned Rocq 9.0.1 build passes
 for all eleven proof/test/contract modules and `Assumptions.v`. All 43 named assumption
 reports print `Closed under the global context`, and `rocqchk` independently
 checks all twelve compiled libraries and their dependencies successfully.
@@ -284,3 +284,93 @@ the bound slot after a let or match body. Array and record literal proofs
 follow their decreasing-fuel loops; tuple proofs follow their element lists.
 The final strong fuel induction connects all these cases without changing
 their fuel-consumption rules.
+
+## My first production-pass connection
+
+Historical first bridge build (2026-11-29): code ae7d618cfb passes all47 named
+assumption reports and independent checking of13 libraries. All67 bridge
+checks pass,including23 actual changed production pairs,23 corruptions,two
+arithmetic boundaries and19 wrapper/domain checks. I retain the complete
+source-bound [qualification artifact](../docs/evidence/coq-implementation-bridge-20261129/README.md).
+
+My independently reviewed revision 4df7e399b4 passes both fresh proof/bridge
+workflows: 47 closed reports, 13 independently checked libraries, 83 validator
+checks and seven C-harness admission refusals. All 19 proof/extraction gate
+controls pass. My [review and revised artifact](../docs/evidence/coq-bridge-review-20261129/README.md)
+retain the source-only Claude reviews, the corrected setup failure and complete
+source-bound execution evidence.
+
+I retain Coq/Rocq under owner-directed issue#1284. `TranslationValidation.v`
+defines `check_scalar_equiv`: it accepts only successful,empty-environment
+computations with exactly equal integer,boolean,string or unit results.
+Stuck computations,exhausted fuel,nonscalar values and different types refuse.
+`check_scalar_equiv_preserves` states that acceptance preserves every
+relational result and its output environment,using evaluator soundness and
+determinism. `Contracts.v` pins that statement; the extended assumption gate
+requires its report alongside the five original contracts.
+
+Run `make test-formal-bridge` to exercise the actual production parser,
+typechecker,`fold_constants` and NanoCore exporter. I export the same AST before
+and after the pass. The gate independently rebuilds/checks all NanoCore proof modules,discards
+stale checked-in extraction,extracts this checker and links a fresh OCaml CLI.
+The existing reference mode remains available; `--validate-pair [--fuel N]`
+requires exactly two complete expressions. Acceptance exits0,semantic refusal
+exits1 and malformed requests exit2. Output comparison preserves whitespace
+and type identity.
+
+My generated corpus contains 23 actual changed optimizer pairs, their 23
+corrupted results, six signed-arithmetic observations, six model witnesses,
+six captured-literal checks and 19 wrapper/domain controls. I also require seven
+specific production admission refusals. Every accepted production pair must record a real
+fold and changed export. I retain source/export/tool hashes,raw inputs and
+streams,assumption reports,fresh extracted source and the checker executable
+under a fresh `.test_output/formal-bridge-*` directory. This section describes
+the new contract and reproducible gate; its checked execution is recorded in
+issue#1284 and the corresponding CI artifact.
+
+The theorem concerns parsed NanoCore expressions. My production parser,
+exporter,OCaml transport,extraction configuration and host compiler/runtime
+remain trusted. Validation is fuel-bounded and incomplete. The model uses
+unbounded mathematical integers; production integers are64-bit and C signed
+division/remainder differ from `Z.div`/`Z.modulo` for negative inputs. The two
+boundary cases must refuse validation,not become silent passes or skipped
+comparisons. I do not change production arithmetic to fit the model here.
+This establishes no general C memory-safety,overflow,FFI,bytecode-decoder,
+lowering or VM-refinement theorem.
+
+Under #1288 I restrict production capture to a function body containing exactly
+one return of a closed integer/boolean literal/operator expression. I check this
+shape before and after folding. My legacy exporter erases print/assert statements
+and approximates other forms; this bridge refuses those forms before export.
+String/unit and broader expression controls exercise the model wrapper only.
+Seven typechecked production fixtures must reach the specific admission refusal.
+Six signed division/remainder observations each require a successful model-value
+witness, an exact assertion on the captured production literal, and a successful
+parse/evaluation check of that literal; four mismatch and two agree. The literal
+check does not prove C execution correspondence. Together
+with the unchanged positive, corruption and wrapper cases, the revised gate
+requires 83 validator checks. A stuck evaluation cannot substitute for a signed
+arithmetic mismatch.
+I enforce that complete count in both the generator and runner. My post-fold
+admission check is defensive; the seven refusal fixtures exercise pre-fold
+admission, while every accepted production case passes both shape checks.
+
+The new manifest separately hashes the proof, wrapper, runner, generator, workflow
+and Make inputs before and after capture. My historical 67-case receipt remains
+pinned to its recorded source; revised-code qualification uses its own CI head.
+The preservation contract guarantees soundness on acceptance. Positive cases
+establish tested usefulness; the theorem alone permits an always-refusing checker.
+
+I track integer correspondence under [#1286](https://github.com/jordanhubbard/nanolang/issues/1286) and the trusted representation/execution boundary under [#1287](https://github.com/jordanhubbard/nanolang/issues/1287).
+
+I compare the full freshly generated and versioned ML filename sets and bytes before
+building the CLI. Artifact inspection exposed an older eager-Boolean evaluator
+in the versioned files; I refresh those files from checked extraction and retain
+two short-circuit controls whose skipped operand is stuck. The gate refuses
+extraction drift as well as mismatched runtime observations. This is a CI
+validation gate for captured production transformations,not mandatory admission
+for every arbitrary user compilation. My pinned proof/checker container runs
+Linux AMD64; other hosts need compatible container execution or a separately
+qualified native proof toolchain.
+I compile freshly generated interfaces in that gate. Interfaces are not versioned;
+I refuse stray versioned MLI files that could alter a native reference build.

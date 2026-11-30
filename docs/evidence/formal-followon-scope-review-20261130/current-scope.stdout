@@ -1,0 +1,420 @@
+issue #1289: Review my new formal follow-ons against the approved release scope
+https://github.com/jordanhubbard/nanolang/issues/1289
+I require review of unregistered work before excluding it.
+issue #1280: Define my final release-root publication handoff without early closure
+https://github.com/jordanhubbard/nanolang/issues/1280
+I retain an explicit current release label or milestone.
+issue #1269: Preserve interpreter str_split segments beyond temporary and source lifetimes
+https://github.com/jordanhubbard/nanolang/issues/1269
+I retain an explicit current release label or milestone.
+issue #1267: Reject a shadow attached to a forbidden builtin redefinition without crashing
+https://github.com/jordanhubbard/nanolang/issues/1267
+I retain an explicit current release label or milestone.
+issue #1266: Retire ephemeral static-array arguments in legacy interpreter shadows
+https://github.com/jordanhubbard/nanolang/issues/1266
+I retain an explicit current release label or milestone.
+issue #1265: Localize my Darwin Stage 1 VM generation timeout at the original bootstrap limit
+https://github.com/jordanhubbard/nanolang/issues/1265
+I retain an explicit current release label or milestone.
+issue #1263: Localize aggregate string-to-optional storage refusal in symbol-prefix fixture
+https://github.com/jordanhubbard/nanolang/issues/1263
+I retain an explicit current release label or milestone.
+issue #1262: Localize my affine scalar-array write refusals across compiler producers
+https://github.com/jordanhubbard/nanolang/issues/1262
+I retain an explicit current release label or milestone.
+issue #1259: Localize BOOL_NOT type failure in affine local-transfer VM shadows
+https://github.com/jordanhubbard/nanolang/issues/1259
+I retain an explicit current release label or milestone.
+issue #1257: Restore imported-owner and recursive generic values in the legacy C-seed native route
+https://github.com/jordanhubbard/nanolang/issues/1257
+I retain an explicit current release label or milestone.
+issue #1256: Localize native record-array literal refusal in a VM-valid typechecker fixture
+https://github.com/jordanhubbard/nanolang/issues/1256
+I retain an explicit current release label or milestone.
+issue #1254: Preserve legal C-keyword local names in C-seed native emission
+https://github.com/jordanhubbard/nanolang/issues/1254
+I retain an explicit current release label or milestone.
+issue #1253: Restore shadow-only and source-only contracts in current native Stage2
+https://github.com/jordanhubbard/nanolang/issues/1253
+I retain an explicit current release label or milestone.
+issue #1252: Reject invalid hash-cache file sizes before sanitizer allocation
+https://github.com/jordanhubbard/nanolang/issues/1252
+I retain an explicit current release label or milestone.
+issue #1251: Retire owned NanoVirt extern lookup names after code generation
+https://github.com/jordanhubbard/nanolang/issues/1251
+I retain an explicit current release label or milestone.
+issue #1250: Audit service completion clocks after child reaping
+https://github.com/jordanhubbard/nanolang/issues/1250
+I retain an explicit current release label or milestone.
+issue #1249: Reject late shadow completion after parent polling delay
+https://github.com/jordanhubbard/nanolang/issues/1249
+I retain an explicit current release label or milestone.
+issue #1248: Preserve private record-list C type identity in module objects
+https://github.com/jordanhubbard/nanolang/issues/1248
+I retain an explicit current release label or milestone.
+issue #1247: Localize Darwin compiler-source timeout before shadow supervision
+https://github.com/jordanhubbard/nanolang/issues/1247
+I retain an explicit current release label or milestone.
+issue #1234: Recover missing qualification provider objects and retain new inputs outside /tmp
+https://github.com/jordanhubbard/nanolang/issues/1234
+I retain an explicit current release label or milestone.
+issue #1229: Diagnose compiler-source shadow terminal refusal after 1306 completed cases
+https://github.com/jordanhubbard/nanolang/issues/1229
+I retain an explicit current release label or milestone.
+issue #1228: Retain checked nominal annotations on live REPL bindings
+https://github.com/jordanhubbard/nanolang/issues/1228
+I retain an explicit current release label or milestone.
+issue #1227: Withdraw rejected REPL declaration and import publications
+https://github.com/jordanhubbard/nanolang/issues/1227
+I retain an explicit current release label or milestone.
+issue #1217: Preserve interpreter STRING operands across sibling binding mutation
+https://github.com/jordanhubbard/nanolang/issues/1217
+I retain an explicit current release label or milestone.
+issue #1213: Retire explicitly owned interpreter STRING temporaries before GC shutdown
+https://github.com/jordanhubbard/nanolang/issues/1213
+I retain an explicit current release label or milestone.
+issue #1211: Preserve typed-list record roots across owning binding replacement
+https://github.com/jordanhubbard/nanolang/issues/1211
+I retain an explicit current release label or milestone.
+issue #1209: Restore documented standalone interpreter tracing and automatic shadows
+https://github.com/jordanhubbard/nanolang/issues/1209
+I retain an explicit current release label or milestone.
+issue #1205: Restore strict standalone REPL build before callable display/load/reload qualification
+https://github.com/jordanhubbard/nanolang/issues/1205
+I retain an explicit current release label or milestone.
+issue #1204: Preserve nested-array record results across empty-return branches
+https://github.com/jordanhubbard/nanolang/issues/1204
+I retain an explicit current release label or milestone.
+issue #1203: Reject validation-only union sentinel before public query publication
+https://github.com/jordanhubbard/nanolang/issues/1203
+I retain an explicit current release label or milestone.
+issue #1199: Retain declared collection results through standard-root re-exports
+https://github.com/jordanhubbard/nanolang/issues/1199
+I retain an explicit current release label or milestone.
+issue #1198: Qualify GCC13 ThreadSanitizer entry on Linux ARM64 without weakening native gates
+https://github.com/jordanhubbard/nanolang/issues/1198
+I retain an explicit current release label or milestone.
+issue #1197: Reject distinct named opaque handles in record fields before publication
+https://github.com/jordanhubbard/nanolang/issues/1197
+I retain an explicit current release label or milestone.
+issue #1194: Preserve zero opaque construction in canonical C AOT
+https://github.com/jordanhubbard/nanolang/issues/1194
+I retain an explicit current release label or milestone.
+issue #1193: Match non-scalar CAST_STRING native results to the VM empty-text contract
+https://github.com/jordanhubbard/nanolang/issues/1193
+I retain an explicit current release label or milestone.
+issue #1192: Check StringBuilder handle kind and liveness before source-family admission
+https://github.com/jordanhubbard/nanolang/issues/1192
+I retain an explicit current release label or milestone.
+issue #1190: Export complete instrumented checkpoints within the existing manifest bound
+https://github.com/jordanhubbard/nanolang/issues/1190
+I retain an explicit current release label or milestone.
+issue #1189: Keep regex replacement growth within the original input bounds
+https://github.com/jordanhubbard/nanolang/issues/1189
+I retain an explicit current release label or milestone.
+issue #1188: Retain explicit root-module introspection facts before source flattening
+https://github.com/jordanhubbard/nanolang/issues/1188
+I retain an explicit current release label or milestone.
+issue #1187: Resolve canonical regex C-AOT exact builtin ABI refusal
+https://github.com/jordanhubbard/nanolang/issues/1187
+I retain an explicit current release label or milestone.
+issue #1186: Preserve exact builtin HashMap joins through contextual value checking
+https://github.com/jordanhubbard/nanolang/issues/1186
+I retain an explicit current release label or milestone.
+issue #1185: Build CI capture objects with the caller’s declared Clang compiler
+https://github.com/jordanhubbard/nanolang/issues/1185
+I retain an explicit current release label or milestone.
+issue #1184: Reject nonfunction lexical bindings in the pure source call checker
+https://github.com/jordanhubbard/nanolang/issues/1184
+I retain an explicit current release label or milestone.
+issue #1183: Bound NanoVirt emission parameter metadata to its function scope
+https://github.com/jordanhubbard/nanolang/issues/1183
+I retain an explicit current release label or milestone.
+issue #1182: Verify immutable CI images through OCI index and manifest hash edges
+https://github.com/jordanhubbard/nanolang/issues/1182
+I retain an explicit current release label or milestone.
+issue #1181: Retain own C headers while compiling SDL module NanoLang implementations
+https://github.com/jordanhubbard/nanolang/issues/1181
+I retain an explicit current release label or milestone.
+issue #1179: Reject distinct nominal record values at ordinary array_set source boundaries
+https://github.com/jordanhubbard/nanolang/issues/1179
+I retain an explicit current release label or milestone.
+issue #1178: Isolate user-guide PR validation concurrency during cooperative work
+https://github.com/jordanhubbard/nanolang/issues/1178
+I retain an explicit current release label or milestone.
+issue #1171: Retain and diagnose hosted user-guide compiler-input capture refusal
+https://github.com/jordanhubbard/nanolang/issues/1171
+I retain an explicit current release label or milestone.
+issue #1166: Diagnose public ARRAY allocation-prefix runtime exceeding its guest deadline
+https://github.com/jordanhubbard/nanolang/issues/1166
+I retain an explicit current release label or milestone.
+issue #1159: Qualify Ubuntu Clang 21.1.8 retained assembler capture
+https://github.com/jordanhubbard/nanolang/issues/1159
+I retain an explicit current release label or milestone.
+issue #1158: Preserve selected-driver response-file backslash semantics
+https://github.com/jordanhubbard/nanolang/issues/1158
+I retain an explicit current release label or milestone.
+issue #1157: Qualify GNU assembler 2.46 retained source capture
+https://github.com/jordanhubbard/nanolang/issues/1157
+I retain an explicit current release label or milestone.
+issue #1156: Set evaluator feature macros before system headers
+https://github.com/jordanhubbard/nanolang/issues/1156
+I retain an explicit current release label or milestone.
+issue #1154: Preserve tagged scalar record-field joins after typed array reads
+https://github.com/jordanhubbard/nanolang/issues/1154
+I retain an explicit current release label or milestone.
+issue #1153: Reject distinct nominal record returns before artifact publication
+https://github.com/jordanhubbard/nanolang/issues/1153
+I retain an explicit current release label or milestone.
+issue #1149: Account for effect metadata and original evaluator sanitizer leaks
+https://github.com/jordanhubbard/nanolang/issues/1149
+I retain an explicit current release label or milestone.
+issue #1148: Retain accepted byte-to-integer joins through native array writes
+https://github.com/jordanhubbard/nanolang/issues/1148
+I retain an explicit current release label or milestone.
+issue #1147: Preserve callee global bindings across caller-local shadowing
+https://github.com/jordanhubbard/nanolang/issues/1147
+I retain an explicit current release label or milestone.
+issue #1146: Reject distinct nominal record arguments before direct-call publication
+https://github.com/jordanhubbard/nanolang/issues/1146
+I retain an explicit current release label or milestone.
+issue #1145: Bind nominal annotations in the declared module namespace
+https://github.com/jordanhubbard/nanolang/issues/1145
+I retain an explicit current release label or milestone.
+issue #1140: Account for scalar first-class call allocations in the C interpreter
+https://github.com/jordanhubbard/nanolang/issues/1140
+I retain an explicit current release label or milestone.
+issue #1139: Release owned call-frame type metadata during interpreter cleanup
+https://github.com/jordanhubbard/nanolang/issues/1139
+I retain an explicit current release label or milestone.
+issue #1133: Use the actual DynArray C types in native artifact adapters
+https://github.com/jordanhubbard/nanolang/issues/1133
+I retain an explicit current release label or milestone.
+issue #1127: Preserve C-backed opaque collection wrappers through source routes
+https://github.com/jordanhubbard/nanolang/issues/1127
+I retain an explicit current release label or milestone.
+issue #1123: Retain existing grouped union or-patterns through source routes
+https://github.com/jordanhubbard/nanolang/issues/1123
+I retain an explicit current release label or milestone.
+issue #1121: Refuse managed allocation when pointer-registry allocation fails
+https://github.com/jordanhubbard/nanolang/issues/1121
+I retain an explicit current release label or milestone.
+issue #1119: Remove released owners from the GC registry during shutdown
+https://github.com/jordanhubbard/nanolang/issues/1119
+I retain an explicit current release label or milestone.
+issue #1118: Reject overflowing GC allocation sizes before allocating
+https://github.com/jordanhubbard/nanolang/issues/1118
+I retain an explicit current release label or milestone.
+issue #1117: Retain existing scalar async and await contracts in source routes
+https://github.com/jordanhubbard/nanolang/issues/1117
+I retain an explicit current release label or milestone.
+issue #1116: Account for C-interpreter record carriers across function frames
+https://github.com/jordanhubbard/nanolang/issues/1116
+I retain an explicit current release label or milestone.
+issue #1114: Restore length-aware bstring identity and execution through original source routes
+https://github.com/jordanhubbard/nanolang/issues/1114
+I retain an explicit current release label or milestone.
+issue #1113: Preserve existing environment mutation contracts through source and native routes
+https://github.com/jordanhubbard/nanolang/issues/1113
+I retain an explicit current release label or milestone.
+issue #1110: Preserve existing byte-string conversion contracts through source and native routes
+https://github.com/jordanhubbard/nanolang/issues/1110
+I retain an explicit current release label or milestone.
+issue #1109: Retain existing array_sort element identity and native semantics in source routes
+https://github.com/jordanhubbard/nanolang/issues/1109
+I retain an explicit current release label or milestone.
+issue #1108: Retain existing standalone bang token spelling in source lexer
+https://github.com/jordanhubbard/nanolang/issues/1108
+I retain an explicit current release label or milestone.
+issue #1107: Preserve existing uppercase condition and statement-block parsing in source frontend
+https://github.com/jordanhubbard/nanolang/issues/1107
+I retain an explicit current release label or milestone.
+issue #1106: Complete existing string stdlib contracts through source NanoISA and native C
+https://github.com/jordanhubbard/nanolang/issues/1106
+I retain an explicit current release label or milestone.
+issue #1105: Retain existing U8 and INT scalar arithmetic promotion in source NanoISA
+https://github.com/jordanhubbard/nanolang/issues/1105
+I retain an explicit current release label or milestone.
+issue #1104: Retain directed U8-to-INT conversion at typed source call boundaries
+https://github.com/jordanhubbard/nanolang/issues/1104
+I retain an explicit current release label or milestone.
+issue #1103: Retain exact character builtin contracts through source NanoISA and native C
+https://github.com/jordanhubbard/nanolang/issues/1103
+I retain an explicit current release label or milestone.
+issue #1102: Normalize the existing bare byte type alias to u8 in the source frontend
+https://github.com/jordanhubbard/nanolang/issues/1102
+I retain an explicit current release label or milestone.
+issue #1101: Retain declared nominal context for anonymous record literals
+https://github.com/jordanhubbard/nanolang/issues/1101
+I retain an explicit current release label or milestone.
+issue #1100: Share the existing reserved function-definition policy across source frontends
+https://github.com/jordanhubbard/nanolang/issues/1100
+I retain an explicit current release label or milestone.
+issue #1099: Retain void print results in legacy par-let stack accounting
+https://github.com/jordanhubbard/nanolang/issues/1099
+I retain an explicit current release label or milestone.
+issue #1098: Parse the existing bare opaque type token in self-hosted signatures
+https://github.com/jordanhubbard/nanolang/issues/1098
+I retain an explicit current release label or milestone.
+issue #1097: Complete runtime format source lowering and native acceptance
+https://github.com/jordanhubbard/nanolang/issues/1097
+I retain an explicit current release label or milestone.
+issue #1096: Retain typed dynamic array pop and removal through the self-hosted producer
+https://github.com/jordanhubbard/nanolang/issues/1096
+I retain an explicit current release label or milestone.
+issue #1095: Retain cast_float result and inline identity through the self-hosted producer
+https://github.com/jordanhubbard/nanolang/issues/1095
+I retain an explicit current release label or milestone.
+issue #1094: Complete typed array arithmetic through source NanoISA and native C
+https://github.com/jordanhubbard/nanolang/issues/1094
+I retain an explicit current release label or milestone.
+issue #1093: Preserve typed array reverse and first-match search through self-hosted NanoISA
+https://github.com/jordanhubbard/nanolang/issues/1093
+I retain an explicit current release label or milestone.
+issue #1092: Retain exact scalar math host contracts through both NanoISA frontends and C AOT
+https://github.com/jordanhubbard/nanolang/issues/1092
+I retain an explicit current release label or milestone.
+issue #1091: Preserve typed numeric min/max selection in the self-hosted NanoISA producer
+https://github.com/jordanhubbard/nanolang/issues/1091
+I retain an explicit current release label or milestone.
+issue #1090: Retain empty record-array storage in concrete generic union contexts
+https://github.com/jordanhubbard/nanolang/issues/1090
+I retain an explicit current release label or milestone.
+issue #1088: Execute CLI test contracts and isolate comprehensive runner outputs
+https://github.com/jordanhubbard/nanolang/issues/1088
+I retain an explicit current release label or milestone.
+issue #1087: Bound the instrumented VM test runner frame without weakening fixture coverage
+https://github.com/jordanhubbard/nanolang/issues/1087
+I retain an explicit current release label or milestone.
+issue #1086: Sequence computed C callees and argument evaluation before invocation
+https://github.com/jordanhubbard/nanolang/issues/1086
+I retain an explicit current release label or milestone.
+issue #1085: Bound C shadow interpreter argument storage beyond sixteen valid arguments
+https://github.com/jordanhubbard/nanolang/issues/1085
+I retain an explicit current release label or milestone.
+issue #1084: Retain cached builtin STRING operand contracts in the C source checker
+https://github.com/jordanhubbard/nanolang/issues/1084
+I retain an explicit current release label or milestone.
+issue #1083: Complete map constructor, enumeration and clear parity across source, VM and C AOT
+https://github.com/jordanhubbard/nanolang/issues/1083
+I retain an explicit current release label or milestone.
+issue #1082: Preserve source whole-float string conversion through both NanoISA producers
+https://github.com/jordanhubbard/nanolang/issues/1082
+I retain an explicit current release label or milestone.
+issue #1081: Classify and repair 64 nonblocking JUnit failures on the 5.1 integration tree
+https://github.com/jordanhubbard/nanolang/issues/1081
+I retain an explicit current release label or milestone.
+issue #1077: Stage 1 bootstrap republishes file_product host generation during long-path qualification
+https://github.com/jordanhubbard/nanolang/issues/1077
+I retain an explicit current release label or milestone.
+issue #1076: Resolve 234 GitGuardian findings in the combined 5.1 integration history
+https://github.com/jordanhubbard/nanolang/issues/1076
+I retain an explicit current release label or milestone.
+issue #1065: Tests hard-code compile timeouts that fail under load; 6 test-units members time out on a busy machine
+https://github.com/jordanhubbard/nanolang/issues/1065
+I retain an explicit current release label or milestone.
+issue #1061: nvm2c rejects scalar union match joins; generic-union tests also hold stale refusal expectations
+https://github.com/jordanhubbard/nanolang/issues/1061
+I retain an explicit current release label or milestone.
+issue #1055: nanoisa stage1 bootstrap fails when the work tree path is long (161 characters)
+https://github.com/jordanhubbard/nanolang/issues/1055
+I retain an explicit current release label or milestone.
+issue #1053: Restore blocking Memory Sanitizers after the 5.1 pipeline runs end to end
+https://github.com/jordanhubbard/nanolang/issues/1053
+I retain an explicit current release label or milestone.
+issue #1051: Merge ruleset does not require the 5.1 qualification, sanitizer or fast-gate jobs
+https://github.com/jordanhubbard/nanolang/issues/1051
+I retain an explicit current release label or milestone.
+issue #1050: Self-hosted compile time budgets are guesses: measure and set CMD_TIMEOUT from data
+https://github.com/jordanhubbard/nanolang/issues/1050
+I retain an explicit current release label or milestone.
+issue #1049: Restore blocking xcode-27 qualification legs: root-cause the remaining failures
+https://github.com/jordanhubbard/nanolang/issues/1049
+I retain an explicit current release label or milestone.
+issue #1048: Hosted CI infrastructure failures (apt mirror, snapshot image, runner loss) are indistinguishable from test failures
+https://github.com/jordanhubbard/nanolang/issues/1048
+I retain an explicit current release label or milestone.
+issue #1046: make check-fast misses GCC -Werror cases that hosted CI reports (union flag, test sources, fortify flags)
+https://github.com/jordanhubbard/nanolang/issues/1046
+I retain an explicit current release label or milestone.
+issue #1037: Use the native build budget for string-retention sanitized compilation
+https://github.com/jordanhubbard/nanolang/issues/1037
+I retain an explicit current release label or milestone.
+issue #1036: Bound disassembly round-trip fixture writes under sanitizer GCC
+https://github.com/jordanhubbard/nanolang/issues/1036
+I retain an explicit current release label or milestone.
+issue #1004: Carry contextual computed-u8 conversion through selfhosted producers
+https://github.com/jordanhubbard/nanolang/issues/1004
+I retain an explicit current release label or milestone.
+issue #1003: Restore large scalar reconstruction without excess literal locals
+https://github.com/jordanhubbard/nanolang/issues/1003
+I retain an explicit current release label or milestone.
+issue #987: Carry ordinary and resource records together through self-hosted NanoISA lowering
+https://github.com/jordanhubbard/nanolang/issues/987
+I retain an explicit current release label or milestone.
+issue #986: Bind public imported globals by module identity across all compiler producers
+https://github.com/jordanhubbard/nanolang/issues/986
+I retain an explicit current release label or milestone.
+issue #985: Carry imported C-header integer constants through both self-hosted stages
+https://github.com/jordanhubbard/nanolang/issues/985
+I retain an explicit current release label or milestone.
+issue #982: Repair GCC source admission and portable sanitizer harnesses for 5.1
+https://github.com/jordanhubbard/nanolang/issues/982
+I retain an explicit current release label or milestone.
+issue #981: Complete NanoISA scalar match guards before retiring the legacy fixture
+https://github.com/jordanhubbard/nanolang/issues/981
+I retain an explicit current release label or milestone.
+issue #980: Resolve two remaining recovered Darwin source-snapshot failures
+https://github.com/jordanhubbard/nanolang/issues/980
+I retain an explicit current release label or milestone.
+issue #979: Complete NanoISA array slicing and retire legacy helper extraction
+https://github.com/jordanhubbard/nanolang/issues/979
+I retain an explicit current release label or milestone.
+issue #978: Qualify File parser NanoISA fixture retirement with the full paired corpus
+https://github.com/jordanhubbard/nanolang/issues/978
+I retain an explicit current release label or milestone.
+issue #976: Release5.1: qualify and publish my existing C-backed One IR product
+https://github.com/jordanhubbard/nanolang/issues/976
+I retain an explicit current release label or milestone.
+pr #1176: Qualify my capture and repair checkpoint/native regex boundaries
+https://github.com/jordanhubbard/nanolang/pull/1176
+I retain an explicit current release label or milestone.
+pr #1168: 5.1: integrate my current compiler/runtime fixes and retain future translator components
+https://github.com/jordanhubbard/nanolang/pull/1168
+I retain an explicit current release label or milestone.
+pr #1144: Implement NanoLang NanoISA decoding and shared module conversion
+https://github.com/jordanhubbard/nanolang/pull/1144
+I retain an explicit current release label or milestone.
+pr #1143: Retain my current callable ownership regression and later translator contract
+https://github.com/jordanhubbard/nanolang/pull/1143
+I retain an explicit current release label or milestone.
+pr #1141: Release owned call, handler and loop binding metadata
+https://github.com/jordanhubbard/nanolang/pull/1141
+I retain an explicit current release label or milestone.
+pr #1132: Retain exact collection C types and owned snapshots in native AOT
+https://github.com/jordanhubbard/nanolang/pull/1132
+I retain an explicit current release label or milestone.
+pr #1126: Reject unequal first bytes before interpreted record-name comparisons
+https://github.com/jordanhubbard/nanolang/pull/1126
+I retain an explicit current release label or milestone.
+pr #1124: Retain grouped union match patterns through source routes
+https://github.com/jordanhubbard/nanolang/pull/1124
+I retain an explicit current release label or milestone.
+pr #1122: Refuse GC owners when pointer-registry allocation fails
+https://github.com/jordanhubbard/nanolang/pull/1122
+I retain an explicit current release label or milestone.
+pr #1120: Retain existing scalar async contracts through source routes
+https://github.com/jordanhubbard/nanolang/pull/1120
+I retain an explicit current release label or milestone.
+pr #1111: 5.1: restore original source contracts and retain native qualification evidence
+https://github.com/jordanhubbard/nanolang/pull/1111
+I retain an explicit current release label or milestone.
+pr #1080: 5.1: integrate File profiles, merge policy and qualification storage with source custody
+https://github.com/jordanhubbard/nanolang/pull/1080
+I retain an explicit current release label or milestone.
+pr #1068: 5.1: integrate bootstrap and CI repairs with source custody
+https://github.com/jordanhubbard/nanolang/pull/1068
+I retain an explicit current release label or milestone.
+pr #1035: Record worktree policy and restore its Apple CI worker
+https://github.com/jordanhubbard/nanolang/pull/1035
+I retain an explicit current release label or milestone.

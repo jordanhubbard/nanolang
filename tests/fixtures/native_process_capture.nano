@@ -1,0 +1,31 @@
+# I retain all three captured fields across native collection.
+fn capture(command: string) -> array<string> {
+    return (process_run command)
+}
+shadow capture {
+    let result: array<string> = (capture "printf out; printf err >&2; exit 7")
+    assert (== (array_length result) 3)
+    assert (== (at result 0) "7")
+    assert (== (at result 1) "out")
+    assert (== (at result 2) "err")
+}
+fn churn(limit: int) -> int {
+    let mut i: int = 0
+    while (< i limit) {
+        let text: string = (+ "capture-churn" (int_to_string i))
+        assert (> (str_length text) 12)
+        set i (+ i 1)
+    }
+    return i
+}
+shadow churn { assert (== (churn 3) 3) }
+fn main() -> int {
+    let result: array<string> = (capture "printf kept-out; printf kept-err >&2; exit 19")
+    assert (== (churn 8000) 8000)
+    assert (== (array_length result) 3)
+    assert (== (at result 0) "19")
+    assert (== (at result 1) "kept-out")
+    assert (== (at result 2) "kept-err")
+    return 0
+}
+shadow main { assert (== (main) 0) }

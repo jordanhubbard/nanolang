@@ -1,0 +1,49 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.294s
+
+OK
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 2.641s
+
+OK
+...................................E..sFE
+======================================================================
+ERROR: test_narrative_keeps_code_blocks_together (tests.test_document_pair.DocumentPairAcceptance.test_narrative_keeps_code_blocks_together)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_document_pair.py", line 20, in test_narrative_keeps_code_blocks_together
+    with ZipFile(ROOT / "docs/presentation/nanolang-developer-overview.docx") as archive:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/presentation/nanolang-developer-overview.docx'
+
+======================================================================
+ERROR: test_retained_deck_states_shadow_and_verifier_boundaries (tests.test_document_pair.DocumentPairAcceptance.test_retained_deck_states_shadow_and_verifier_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_document_pair.py", line 34, in test_retained_deck_states_shadow_and_verifier_boundaries
+    with ZipFile(ROOT / "docs/presentation/nanolang-developer-overview.pptx") as archive:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/presentation/nanolang-developer-overview.pptx'
+
+======================================================================
+FAIL: test_retained_artifacts_are_inspected_not_the_builder_source (tests.test_document_pair.DocumentPairAcceptance.test_retained_artifacts_are_inspected_not_the_builder_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/tests/test_document_pair.py", line 180, in test_retained_artifacts_are_inspected_not_the_builder_source
+    self.assertTrue(result["accepted"], result)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'schema': 'nanolang/document-pair-acceptance@1', 'accepted': False, 'visual_qa': 'not performed', 'errors': ['I could not verify the document pair (FileNotFoundError)']}
+
+----------------------------------------------------------------------
+Ran 41 tests in 15.321s
+
+FAILED (failures=1, errors=2, skipped=1)
+make: *** [Makefile.gnu:5391: test-release-gates] Error 1

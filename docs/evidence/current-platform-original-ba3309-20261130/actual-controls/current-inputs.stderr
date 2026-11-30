@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/verify.py", line 602, in <module>
+    print(json.dumps(verify(args.manifest, args.repo, args.current_inputs), indent=2))
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/darwin-publication-qkk55gi3/docs/evidence/current-platform-original-ba3309-20261130/verify.py", line 549, in verify
+    assert all(row.startswith(b'H ') for row in tracked.split(b'\0') if row), 'I require fully materialized inputs without skip/assume-unchanged flags'
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: I require fully materialized inputs without skip/assume-unchanged flags

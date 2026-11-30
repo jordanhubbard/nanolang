@@ -1,0 +1,24 @@
+{
+  "owner_approved": false,
+  "assignments": [
+    {
+      "kind": "issue",
+      "number": 1286,
+      "delivery": null,
+      "milestone_number": null,
+      "original_title": "State and prove my model-to-machine integer correspondence",
+      "reviewed_body_sha256": "5b839a276a741fabe7085abb51f4016e5d62689ea8f243ed21310b77497ccf62",
+      "rationale": "Proposed, owner approval pending: future formal correspondence work beyond the completed bounded bridge; current shipped-path correctness remains mandatory."
+    },
+    {
+      "kind": "issue",
+      "number": 1287,
+      "delivery": null,
+      "milestone_number": null,
+      "original_title": "Reduce my trusted AST export and execution correspondence boundary",
+      "reviewed_body_sha256": "4c57a68a85a379dda410468dfc81b3a44d38454255610c161795107d503d2aa2",
+      "rationale": "Proposed, owner approval pending: future formal correspondence work beyond the completed bounded bridge; current shipped-path correctness remains mandatory."
+    }
+  ],
+  "approval_needed": "I do not change the approved plan or live release classification until the owner approves this exact future-formal disposition."
+}

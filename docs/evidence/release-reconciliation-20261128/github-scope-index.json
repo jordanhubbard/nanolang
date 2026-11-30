@@ -1,0 +1,995 @@
+[
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1269,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1269"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1267,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1267"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1266,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1266"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1265,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1265"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1263,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1263"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1262,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1262"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1259,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1259"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1257,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1257"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1256,
+    "required_entries": [
+      "10260",
+      "NANOISA-NANOLANG-C-001"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1256"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1254,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1254"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1253,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1253"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1252,
+    "required_entries": [
+      "closeout-1"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1252"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1251,
+    "required_entries": [
+      "closeout-1"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1251"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1250,
+    "required_entries": [
+      "9558",
+      "9559"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1250"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1249,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1249"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1248,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1248"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1247,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1247"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1234,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1234"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1229,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1229"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1228,
+    "required_entries": [
+      "closeout-1"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1228"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1227,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1227"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1217,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1217"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1213,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1213"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1211,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1211"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1209,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1209"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1205,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1205"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1204,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1204"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1203,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1203"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1199,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1199"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1198,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1198"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1197,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1197"
+  },
+  {
+    "classification": "explicit_non_gate",
+    "kind": "issue",
+    "number": 1195,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1195"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1194,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1194"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1193,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1193"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1192,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1192"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1190,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1190"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1189,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1189"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1188,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1188"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1187,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1187"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1186,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1186"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1185,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1185"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1184,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1184"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1183,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1183"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1182,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1182"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1181,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1181"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1179,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1179"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1178,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1178"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1171,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1171"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1166,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1166"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1159,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1159"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1158,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1158"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1157,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1157"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1156,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1156"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1154,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1154"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1153,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1153"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1149,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1149"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1148,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1148"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1147,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1147"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1146,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1146"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1145,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1145"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1142,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1142"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1140,
+    "required_entries": [
+      "10623"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1140"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1139,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1139"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1133,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1133"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1127,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1127"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1123,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1123"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1121,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1121"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1119,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1119"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1118,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1118"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1117,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1117"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1116,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1116"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1114,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1114"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1113,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1113"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1110,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1110"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1109,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1109"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1108,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1108"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1107,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1107"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1106,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1106"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1105,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1105"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1104,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1104"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1103,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1103"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1102,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1102"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1101,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1101"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1100,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1100"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1099,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1099"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1098,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1098"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1097,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1097"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1096,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1096"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1095,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1095"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1094,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1094"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1093,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1093"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1092,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1092"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1091,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1091"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1090,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1090"
+  },
+  {
+    "classification": "explicit_non_gate",
+    "kind": "issue",
+    "number": 1089,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1089"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1088,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1088"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1087,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1087"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1086,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1086"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1085,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1085"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1084,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1084"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1083,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1083"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1082,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1082"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1081,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1081"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1077,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1077"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1076,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1076"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1065,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1065"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1061,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1061"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1056,
+    "required_entries": [
+      "LITAI-001"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1056"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1055,
+    "required_entries": [
+      "LITAI-001",
+      "10260"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1055"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1054,
+    "required_entries": [
+      "LITAI-001"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1054"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1053,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1053"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1051,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1051"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1050,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1050"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1049,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1049"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1048,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1048"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1046,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1046"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1044,
+    "required_entries": [
+      "LITAI-001"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1044"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1043,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1043"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1042,
+    "required_entries": [
+      "LITAI-001"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1042"
+  },
+  {
+    "classification": "linked_required_dependency",
+    "kind": "issue",
+    "number": 1041,
+    "required_entries": [
+      "LITAI-001"
+    ],
+    "review_basis": "I inspect the retained issue body and its source/CI/lifecycle obligation; this mapping does not add a headline requirement or establish a reproduced current defect.",
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1041"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1039,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1039"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1037,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1037"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1036,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1036"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1004,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1004"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1003,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1003"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 1001,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/1001"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 999,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/999"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 998,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/998"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 990,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/990"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 987,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/987"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 986,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/986"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 985,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/985"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 982,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/982"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 981,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/981"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 980,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/980"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 979,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/979"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 978,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/978"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "issue",
+    "number": 976,
+    "url": "https://github.com/jordanhubbard/nanolang/issues/976"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1274,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1274"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1272,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1272"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1271,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1271"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1176,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1176"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1168,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1168"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1144,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1144"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1143,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1143"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1141,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1141"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1132,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1132"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1126,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1126"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1124,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1124"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1122,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1122"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1120,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1120"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1111,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1111"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1080,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1080"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1068,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1068"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1052,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1052"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1040,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1040"
+  },
+  {
+    "classification": "explicit_5.1_or_parent",
+    "kind": "pr",
+    "number": 1035,
+    "url": "https://github.com/jordanhubbard/nanolang/pull/1035"
+  }
+]

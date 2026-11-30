@@ -1,0 +1,2786 @@
+{
+  "assessment_method": "I inspect pinned source/contracts, retained receipt indexes and current issue/PR/CI snapshots. I run no product or historical archive replay in this audit and infer no current acceptance from a historical label.",
+  "audit_issue": 1276,
+  "audited_revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+  "baseline_is_current_acceptance": false,
+  "captured_at_utc": "2026-11-29T02:57:13.364829+00:00",
+  "counts": {
+    "current_states": {
+      "implemented_pending_qualification": 6,
+      "mapped_locally_qualified": 2,
+      "partial": 20,
+      "recorded_complete": 16,
+      "release_gate": 10,
+      "unresolved_historical": 1
+    },
+    "deferred": 5,
+    "headline": 69,
+    "obsolete": 1,
+    "optional": 8,
+    "required": 55
+  },
+  "decision_required": "I recommend a smaller existing-One-IR release first and later ownership/services, pure-translator and independent build-lifecycle milestones. Version allocation and any removal from current5.1 require an explicit owner decision; the approved contract is unchanged.",
+  "entries": [
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "src/resource_flow.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "ed749f3cf912a6b21b92d74adb8de45f87c27bce726c66ca9f5f6ee239f4b5db"
+        },
+        {
+          "path": "docs/evidence/affine-c-seed-flow.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "0a90938b88f45bf6435eb40bbb3174bbca9466125640e2ebda75b4b6f1f1c269"
+        },
+        {
+          "path": "docs/evidence/affine-selfhost-flow.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "2240696100d1abd0ffb0783ac9b7d49fb5def5df130920d3e3c902376f44b91f"
+        }
+      ],
+      "id": "9511",
+      "implemented": "I have the growable path-sensitive frontend pass and paired bounded flow evidence.",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I preserve the original supported-form boundary; full IR ownership and the current full affine matrix remain separate9538/9575 obligations.",
+      "required": true,
+      "requirement": "Replace the C seed ownership prototype with path-sensitive analysis; both frontends need the same affine rules."
+    },
+    {
+      "acceptance_milestones": [
+        "M3",
+        "M4",
+        "M5",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/ORIGINAL_ACCEPTANCE_RECONCILIATION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "81493bd6ff9f69bb3dbe7dcb97ed18c09a82605450d56a24e4fcfe0f76612640"
+        },
+        {
+          "path": "src_nano/nvm2c/ownership.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "4e6dab6e90a8ce5a230118c448b17be38be6f5b17d9f7ec491ab7e89a1437137"
+        },
+        {
+          "path": "docs/NANOISA_RECONSTRUCTION_REQUIRED_SCOPE_MAP.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "c7c39c68a553f571e2d782d7c735b3bf679117be56ae0fa201934773e810f732"
+        }
+      ],
+      "id": "9538",
+      "implemented": "I have versioned ownership/layout/reference metadata and verified bounded profiles, codecs, linking/reconstruction components.",
+      "issues": [
+        998,
+        999,
+        1001,
+        1142
+      ],
+      "milestone": "M3",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I complete the conjunction across every required producer, serialization/link/reconstruction path and shipped translator, including M5; parent closure awaits downstream evidence even when the metadata milestone is implemented.",
+      "required": true,
+      "requirement": "Preserve verified ownership facts through the module, linker, reconstruction, and every shipped translator."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/NSI_FILE_OWNERSHIP_BOUNDARY.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "d179cc3851e3be213f99d19e90787f2aa72e4f7693e99c0b7d9af9a9c54137ec"
+        },
+        {
+          "path": "docs/NANOISA_FILE_PRIVATE_RUNTIME_RECONCILIATION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e4c694e5a5d7f5def2adf49defbb45a0dc78a92c4221d40ed2d66e1e7fab7fd8"
+        }
+      ],
+      "id": "9547",
+      "implemented": "I have File/Result descriptors, nominal transport/flow and matched private runtime components.",
+      "issues": [
+        978,
+        990
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I finish the full generated verified service-call boundary, including required public/source/installed routes; integer wrappers or private execution alone do not establish it.",
+      "required": true,
+      "requirement": "Connect generated File and Result descriptors to a verified service-call boundary; integer wrappers are not enough."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/evidence/nsi-file-plan.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "6e034115305245466ea86bec457e6bb030133799573cfd1ef6c38a9fe7e3e5f6"
+        },
+        {
+          "path": "docs/NANOISA_FILE_PRIVATE_RUNTIME_RECONCILIATION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e4c694e5a5d7f5def2adf49defbb45a0dc78a92c4221d40ed2d66e1e7fab7fd8"
+        }
+      ],
+      "id": "9549",
+      "implemented": "I have the reviewed exact five-method descriptor/query and later immutable catalog/runtime components.",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I reconcile canonical query/generator integration and its complete required tests against current schema before executable publication. I avoid reimplementing the existing private query.",
+      "required": true,
+      "requirement": "Integrate the reviewed five-method File descriptor query before executable service publication."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/evidence/file-value-lifetimes.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "1a8b3c04106655984cbf2eaf3c965a2c0c42b1b71fdbb3bb542afe65099268b8"
+        },
+        {
+          "path": "docs/NANOISA_FILE_PRIVATE_RUNTIME_RECONCILIATION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e4c694e5a5d7f5def2adf49defbb45a0dc78a92c4221d40ed2d66e1e7fab7fd8"
+        }
+      ],
+      "id": "9551",
+      "implemented": "I have private unique File/OpenResult provenance, arm transfer, finalization and host/allocation failure evidence.",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I close the whole required provenance/Result conjunction and current integrated qualification; bounded private child completion does not close the full public/source contract.",
+      "required": true,
+      "requirement": "Qualify private File provenance and Result transfer and cleanup before public admission."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/NANOISA_FILE_CONTROL_CALL_EXTENSION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "c2115652060575e65adebaa4ed6e12f55609aa83c8789f93522f221fc8fb49ca"
+        },
+        {
+          "path": "docs/NANOISA_FILE_PRIVATE_RUNTIME_RECONCILIATION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e4c694e5a5d7f5def2adf49defbb45a0dc78a92c4221d40ed2d66e1e7fab7fd8"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "60280188944ada2874cc808b1ef20b9761cdaffefaccfc62875f12eaba701356"
+        }
+      ],
+      "id": "9558",
+      "implemented": "I have acyclic/private dispatch and later bounded cyclic/indirect/source extensions recorded in the roadmap.",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I map every required loop/backedge, target/body, multi-borrow, cleanup, source publication and selected-shadow case to current paired acceptance; the old acyclic runtime alone is insufficient.",
+      "required": true,
+      "requirement": "Complete File loops, indirect calls, multi-borrow calls, cleanup, source publication, and selected shadows."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/NANOISA_FILE_PRIVATE_RUNTIME_RECONCILIATION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e4c694e5a5d7f5def2adf49defbb45a0dc78a92c4221d40ed2d66e1e7fab7fd8"
+        },
+        {
+          "path": "docs/evidence/file-private-native.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "5e596bb1bbaa0dff63ace4bb95405aa94f2cad6e00fd53f6d7b87e16d8d15ab6"
+        }
+      ],
+      "id": "9559",
+      "implemented": "I have matched checked private VM frames and generated native dispatch with real host lifecycles and bounded error/cleanup behavior.",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I retain review of the exact public/source grants and whole current File/Result path before default selection changes; original private runtime excludes several source/control boundaries.",
+      "required": true,
+      "requirement": "Review matched File and Result flow through VM and native dispatch before changing public selection."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/evidence/parser-paired-16eb3b1f9-20261019/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "7904594fd16126232a187cd4e175cd2ba2ee91fb28c393a265684bd0d178731a"
+        },
+        {
+          "path": "tests/test_file_service_parser.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "dcba1955d4006c52a274682f2485d984b4556a149bcc4c831edbb13b2658e5a7"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "60280188944ada2874cc808b1ef20b9761cdaffefaccfc62875f12eaba701356"
+        }
+      ],
+      "id": "9560",
+      "implemented": "I have fresh paired parser/source/shadow checks through C and installed stages at historical Darwin pins.",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I qualify complete current generated File sources and all selected shadows through C/Stage1/Stage2 on both Linux and Darwin, not only the two parser methods.",
+      "required": true,
+      "requirement": "Qualify paired File generation and all shadows through the C seed, Stage 1, and Stage 2 on Linux and Darwin."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/NSI_FILE_OWNERSHIP_BOUNDARY.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "d179cc3851e3be213f99d19e90787f2aa72e4f7693e99c0b7d9af9a9c54137ec"
+        },
+        {
+          "path": "docs/evidence/file-indirect-public-20261009/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "8c08030b012c6a5e36a5d6d59d1dbdd1f71fca5f99e5993bb0130c53a636b028"
+        }
+      ],
+      "id": "9561",
+      "implemented": "I have bounded public/indirect File source/runtime components and explicit grants.",
+      "issues": [
+        978
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I close full verifier/VM/C-AOT/generated binding/real-file equivalence at the selected candidate; no unconditional public admission follows from private carrier evidence.",
+      "required": true,
+      "requirement": "Admit File publicly only after verifier, VM, native, generated-binding, and real-file equivalence passes."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "docs/NSI_LOCAL_SOCKET_SERVICE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "23f615a3b97093e89498a4cbeeee19818a321ab02d6b4be6a8e9d1e38bec5c8d"
+        },
+        {
+          "path": "docs/evidence/socket-integration-20261009/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "5faaaccf8c5c47bcb68f202957fdd97a99c304909ce252211830a162b270f158"
+        }
+      ],
+      "id": "9563",
+      "implemented": "I have the reviewed private local socket pair, outcome/close policy and historical paired lifecycle controls.",
+      "issues": [
+        990
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I requalify current dependencies in M4/M7; private local-pair success does not establish public network/WebSocket admission.",
+      "required": true,
+      "requirement": "Qualify one real local Socket lifecycle; service-handle migration requires a tested socket owner."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "docs/NSI_LOCAL_SOCKET_SERVICE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "23f615a3b97093e89498a4cbeeee19818a321ab02d6b4be6a8e9d1e38bec5c8d"
+        },
+        {
+          "path": "docs/evidence/socket-integration-20261009/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "5faaaccf8c5c47bcb68f202957fdd97a99c304909ce252211830a162b270f158"
+        }
+      ],
+      "id": "9564",
+      "implemented": "I have the reviewed private local socket pair, outcome/close policy and historical paired lifecycle controls.",
+      "issues": [
+        990
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I requalify current dependencies in M4/M7; private local-pair success does not establish public network/WebSocket admission.",
+      "required": true,
+      "requirement": "Review the private Socket API and close/error policy before host operations."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "docs/NSI_LOCAL_SOCKET_SERVICE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "23f615a3b97093e89498a4cbeeee19818a321ab02d6b4be6a8e9d1e38bec5c8d"
+        },
+        {
+          "path": "docs/evidence/socket-integration-20261009/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "5faaaccf8c5c47bcb68f202957fdd97a99c304909ce252211830a162b270f158"
+        }
+      ],
+      "id": "9565",
+      "implemented": "I have the reviewed private local socket pair, outcome/close policy and historical paired lifecycle controls.",
+      "issues": [
+        990
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I requalify current dependencies in M4/M7; private local-pair success does not establish public network/WebSocket admission.",
+      "required": true,
+      "requirement": "Qualify Socket lifecycle, refusal, fault, and adjacent File/capability controls on both hosts."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/evidence/mixed-websocket-peer-20261017/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "95e7f5e5c77f3aa009463a1872c4c2211e57f3a7a0ddb1a2c2dfe835b11da1d2"
+        },
+        {
+          "path": "docs/SOCKET_HOST_API.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "aec65a4ae3cabd30ef7a188b5df62701d307509f204e7155cc9bc706430ec68e"
+        }
+      ],
+      "id": "9566",
+      "implemented": "I have public network/WebSocket and mixed-service components; the corrected live-peer Darwin fixture passes with numeric/DNS and VM/native checks.",
+      "issues": [
+        990
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I require matched current Linux/live-peer/platform/service outcomes and exact release acceptance. The historical fixture URL correction is complete; the full parent990 is not.",
+      "required": true,
+      "requirement": "Complete public network/WebSocket bindings and paired verified execution; the local pair alone is insufficient."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Deferred-to-later",
+      "classification": "deferred",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "9567",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Qualify a real CUDA GPU buffer lifecycle; this needs explicit GPU hardware and does not block the portable One IR cut."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Deferred-to-later",
+      "classification": "deferred",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "9568",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Review CUDA driver/context restoration on qualified hardware as part of the GPU lifecycle."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Deferred-to-later",
+      "classification": "deferred",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "9569",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Run real GPU allocation, copy, release, context, and fault gates on qualified hardware."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Deferred-to-later",
+      "classification": "deferred",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "9570",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Extend GPU acceptance to other platforms and public bindings after the portable 5.1 release."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/ROADMAP.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "60280188944ada2874cc808b1ef20b9761cdaffefaccfc62875f12eaba701356"
+        },
+        {
+          "path": "docs/ORIGINAL_ACCEPTANCE_RECONCILIATION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "81493bd6ff9f69bb3dbe7dcb97ed18c09a82605450d56a24e4fcfe0f76612640"
+        }
+      ],
+      "id": "9572",
+      "implemented": "I have real private File/Socket and capability identity/lifetime implementations plus bounded public migrations.",
+      "issues": [
+        990,
+        998,
+        1001
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I complete all required real-handle migration after ownership/IR/profile enforcement and current service evidence; GPU remains explicitly deferred.",
+      "required": true,
+      "requirement": "Migrate real File, Socket, and capability handles after ownership and IR enforcement; GPU follows its deferred hardware gate."
+    },
+    {
+      "acceptance_milestones": [
+        "M2",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/AFFINE_REMAINING_ACCEPTANCE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "59fe4decd9ff114118ca58ade354547551b30ee841b3f4c15cf6526f12792809"
+        },
+        {
+          "path": "docs/ORIGINAL_ACCEPTANCE_RECONCILIATION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "81493bd6ff9f69bb3dbe7dcb97ed18c09a82605450d56a24e4fcfe0f76612640"
+        }
+      ],
+      "id": "9575",
+      "implemented": "I have paired static flow, private/runtime ownership slices, full33 script and later module/generic component evidence.",
+      "issues": [
+        987,
+        998,
+        999,
+        1001
+      ],
+      "milestone": "M2",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I bind one complete normative matrix to current C/Stage1/Stage2/VM/C-AOT products on Linux/Darwin; supported-form bounds, cleanup and negative prior-output controls remain explicit.",
+      "required": true,
+      "requirement": "Pass one affine matrix across both frontends, NanoISA, NanoVM, and AOT C."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "docs/evidence/cseed-loop-element-metadata.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "89ff17109e49758b4d1d90fa8c54e4f7b995b6e443583e9dab36ea51aacf1e35"
+        },
+        {
+          "path": "tests/nl_control_array_elements.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "367f364c9559bf985918bf480796355dec8d4bf9ed6f4c204789f0ebeceec569"
+        }
+      ],
+      "id": "9707",
+      "implemented": "I infer inline/computed loop element metadata in the C frontend and retain execution controls.",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I include the original source cases in the final candidate suite; I do not reopen this bounded implementation from a later unrelated timeout.",
+      "required": true,
+      "requirement": "Infer C-seed loop element metadata for inline and computed arrays; compiler-source lowering depends on valid loops."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "src/module.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "25515d79d41fcae68c6594eb0f2ca1e812ce78937aae0a08a3ac6520883056f6"
+        },
+        {
+          "path": "src/module_builder.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc"
+        },
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "9879",
+      "implemented": "I have the recorded C-seed transitive header-path propagation.",
+      "issues": [
+        985,
+        1181
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I retain distinction from self-hosted header constant parity under985 and current SDL/header qualification1181.",
+      "required": true,
+      "requirement": "Propagate transitive foreign header paths through C-seed module compilation."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "src/eval.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "908762269f7b11b86153ae89a52a64a069ecc0e6a562be873b31d1ea6f19bfdf"
+        },
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "9882",
+      "implemented": "I retain the recorded bounded alias-safe static-array reclamation implementation.",
+      "issues": [
+        1266
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I retain the separate ephemeral argument leak1266 as an open extension/correctness boundary; this historical completion does not establish general interpreter leak freedom.",
+      "required": true,
+      "requirement": "Reclaim shared static arrays and owned elements at an alias-safe interpreter boundary."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "tests/nl_types_bool_list.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "88dcb05be86bb3175f2fc651516154edcdf235959d6dd1e65304390b18503d7f"
+        },
+        {
+          "path": "src/parser.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "833973005cf788f371622a4cefeb8b9576b76ea6dd402cbfaf5d37344fc8ea7e"
+        }
+      ],
+      "id": "9902",
+      "implemented": "I have Boolean List syntax and bounded interpreter/native/VM parity.",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I preserve the original test in final qualification; I claim no complete aggregate collection coverage from Boolean List.",
+      "required": true,
+      "requirement": "Define Boolean List syntax and backend parity before the compiler product claims list coverage. `List<bool>` now parses and the interpreter, native C and NanoVM backends share its boolean element contract (`tests/nl_types_bool_list.nano`)."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "tests/test_one_ir_compiler.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "69f409949a256bf6bc072ff83af588a08d818a1db55dc152ad5835578ca5f03d"
+        },
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "9941",
+      "implemented": "I retain the VM/AOT string_from_char alias contract and both-name test.",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I include the original alias behavior in the pinned candidate corpus.",
+      "required": true,
+      "requirement": "Reconcile the legacy `string_from_char` alias so VM and AOT resolve the same host contract; NanoVM exports the alias and `tests/test_one_ir_compiler.py` executes both names in both backends."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "tests/test_native_record_names.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "4e225d4e85bdc3863e56066b091e7e3bc7fbcae38de0af8421604b51c44ecbd5"
+        },
+        {
+          "path": "docs/evidence/native-record-names-20261010/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "a9e9690e401ca3a13cef62c31c45a8f824f954fba7d71e6ea5433905567a99fd"
+        }
+      ],
+      "id": "9978",
+      "implemented": "I have native record-name isolation and record/import/schema controls.",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I preserve the original cases through final candidate qualification; complete ordinary authority stays under10643/10648.",
+      "required": true,
+      "requirement": "Prevent ordinary record names from colliding with native runtime helper names. My [native record-name evidence](evidence/native-record-names-20261010/README.md) passes the original `NSType` fixture, record-array operations, imported records and external schema ABI."
+    },
+    {
+      "acceptance_milestones": [
+        "M1",
+        "M7"
+      ],
+      "baseline": "Implemented",
+      "classification": "required",
+      "current_state": "implemented_pending_qualification",
+      "evidence": [
+        {
+          "path": "docs/evidence/generic-results-global-audit-20261010/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "06d1bd34899f9739f546d7972202eef86dbc73cb3d35adaba746326408706531"
+        },
+        {
+          "path": "src/nanoisa/nvm2c.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "27002261f381650d922063b85731b7fab9484cca26f96608f406814a32435b96"
+        }
+      ],
+      "id": "10055",
+      "implemented": "I have record/map global storage and bounded runtime ownership/source/installed-stage evidence.",
+      "issues": [
+        976,
+        1083,
+        1127
+      ],
+      "milestone": "M1",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I close applicable collection/global/ownership countercases and run the current required producer/platform corpus.",
+      "required": true,
+      "requirement": "Carry record and map globals through standalone AOT with correct runtime ownership. My [current local audit](evidence/generic-results-global-audit-20261010/README.md) passes both installed stages, C-frontend source execution and record-retention/refusal controls; final candidate/platform qualification remains required."
+    },
+    {
+      "acceptance_milestones": [
+        "M1",
+        "M7"
+      ],
+      "baseline": "Implemented",
+      "classification": "required",
+      "current_state": "implemented_pending_qualification",
+      "evidence": [
+        {
+          "path": "docs/evidence/generic-results-global-audit-20261010/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "06d1bd34899f9739f546d7972202eef86dbc73cb3d35adaba746326408706531"
+        },
+        {
+          "path": "src_nano/compiler/module_bindings.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "62fc44d9322d2e9d8bd642730ec2d17c439e8e8a883c08a807dc24ddec55bd6f"
+        }
+      ],
+      "id": "10068",
+      "implemented": "I have imported/qualified global binding implementations and later component tests.",
+      "issues": [
+        986,
+        1147
+      ],
+      "milestone": "M1",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I require complete canonical module/global identity, initialization/alias behavior and current installed stages on both platforms; later component passes do not close986.",
+      "required": true,
+      "requirement": "Bind imported globals and selective or qualified aliases in the standalone product. My [28-method shared suite](evidence/generic-results-global-audit-20261010/README.md) passes all three producer routes locally; final candidate/platform qualification remains required."
+    },
+    {
+      "acceptance_milestones": [
+        "M1",
+        "M2",
+        "M4",
+        "M5",
+        "M7"
+      ],
+      "baseline": "Implemented",
+      "classification": "required",
+      "current_state": "implemented_pending_qualification",
+      "evidence": [
+        {
+          "path": "src_nano/nanoc_v06.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "fd54ffb26bc27143ab04f38f16a36a78d15270897a04dffa3a8986ed1cdf22af"
+        },
+        {
+          "path": "docs/evidence/native-driver-cutover-20261007/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "363e7d4f6487cc67a8ff931f606ccd7c6efa6b07b33286cc8b2bdf915ff69ad7"
+        }
+      ],
+      "id": "10153",
+      "implemented": "I already derive native output from NanoISA through nvm2c and the host compiler.",
+      "issues": [
+        1142,
+        1253
+      ],
+      "milestone": "M1",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I qualify all driver modes/current shadows/publication behavior and then replace the C translator in M5; a C-backed One IR pipeline is not that replacement.",
+      "required": true,
+      "requirement": "Make `--emit-nvm` the self-hosted compiler's only backend and make binary output an explicit `nvm2c` plus `cc` pipeline. My [driver implementation](evidence/native-driver-cutover-20261007/README.md) and [structural bootstrap](evidence/structural-bootstrap-0c501dc4b/README.md) establish the product path; the exact-candidate gates below remain required."
+    },
+    {
+      "acceptance_milestones": [
+        "M1",
+        "M2",
+        "M4",
+        "M5",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "src_nano/compiler/nanoisa_codegen.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "418e9cd9ad88bf9469c618a60bd01d6a3806199dff86dd41d366c97d2bd7cd4f"
+        },
+        {
+          "path": "docs/NANOLANG_NANOISA_C_TRANSLATOR.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "9ffa73b106cba161ce31ca1df9f778665d92f52cb15a89ff2dfd73dc4193c98a"
+        }
+      ],
+      "id": "10260",
+      "implemented": "I have extensive self-hosted NanoISA lowering and current compiler fixed-point component evidence.",
+      "issues": [
+        978,
+        979,
+        981,
+        985,
+        986,
+        987,
+        1081,
+        1127
+      ],
+      "milestone": "M1",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I close the complete required source compatibility/retirement matrix, including remaining imported/generic/collection/effect paths; the open child defects are not a single timeout fix.",
+      "required": true,
+      "requirement": "Finish the self-hosted NanoISA lowering dual for the full compiler subset."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "scripts/bootstrap_nanoisa.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "d099e1091831c5bcacb426e3c47d90b09c3be8b6ed49f6fd6d584c80b32b7dc7"
+        },
+        {
+          "path": "docs/evidence/shape-flow-pair-index-20261128/current-platform-receipts.json",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "144845bdd5d99df1e7261496b4bde055c0c645888405042f64a3e45a082a1839"
+        }
+      ],
+      "id": "10262",
+      "implemented": "I retain complete historical and sourceDDD17-phase compiler generation, raw Stage1/Stage2 equality, install and no-C-seed receipts.",
+      "issues": [
+        1253,
+        1265
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I do not transfer an earlier fixed point to the final pure-translator/release candidate; row10686 owns that final gate.",
+      "required": true,
+      "requirement": "Compile the compiler to `.nvm` through the C seed and then the self-hosted emitter."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "scripts/bootstrap_nanoisa.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "d099e1091831c5bcacb426e3c47d90b09c3be8b6ed49f6fd6d584c80b32b7dc7"
+        },
+        {
+          "path": "docs/evidence/shape-flow-pair-index-20261128/current-platform-receipts.json",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "144845bdd5d99df1e7261496b4bde055c0c645888405042f64a3e45a082a1839"
+        }
+      ],
+      "id": "10264",
+      "implemented": "I retain complete historical and sourceDDD17-phase compiler generation, raw Stage1/Stage2 equality, install and no-C-seed receipts.",
+      "issues": [
+        1253,
+        1265
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I do not transfer an earlier fixed point to the final pure-translator/release candidate; row10686 owns that final gate.",
+      "required": true,
+      "requirement": "Compare Stage 1 and Stage 2 module bytes; native binary comparison remains a translator test."
+    },
+    {
+      "acceptance_milestones": [
+        "M1",
+        "M7"
+      ],
+      "baseline": "Implemented",
+      "classification": "required",
+      "current_state": "implemented_pending_qualification",
+      "evidence": [
+        {
+          "path": "docs/evidence/legacy-extern-retirement-20261009/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e25f0b1ec3efa0a93a5d0909a575b4e9c53abd628127d3d6f71f6f3e4370572a"
+        },
+        {
+          "path": "tests/test_one_ir_product_invariants.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "2d1ee377a9f3883b51036da979cd5764026099d2433c2d7494dd412d5d058f9f"
+        }
+      ],
+      "id": "10266",
+      "implemented": "I removed transpiler.nano from product source while retaining historical test-only inputs.",
+      "issues": [
+        978,
+        979,
+        981
+      ],
+      "milestone": "M1",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I qualify all retirement fixtures and current installed compiler products, preserving their original selections.",
+      "required": true,
+      "requirement": "Freeze and remove `transpiler.nano` from the product after the compiler module builds itself. My [emitter retirement](evidence/legacy-extern-retirement-20261009/README.md) removes the product source and passes an isolated Darwin bootstrap. The historical helper closure remains test-only; exact-candidate Linux/Darwin gates remain required."
+    },
+    {
+      "acceptance_milestones": [
+        "M1",
+        "M7"
+      ],
+      "baseline": "Implemented",
+      "classification": "required",
+      "current_state": "implemented_pending_qualification",
+      "evidence": [
+        {
+          "path": "docs/evidence/compiler-phases-20261008/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "43e0947a9abf9ca46333625f0770955fc1c68cdaf70eb631283db830bf866e47"
+        }
+      ],
+      "id": "10269",
+      "implemented": "I renamed the frontend phase to NanoISA and separated backend failures without reusing its ordinal.",
+      "issues": [
+        976
+      ],
+      "milestone": "M1",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I verify current generated schemas/diagnostics and exact candidate products; stale unchecked roadmap text is not missing implementation.",
+      "required": true,
+      "requirement": "Rename the transpiler compiler phase so the language pipeline ends at NanoISA. My [phase evidence](evidence/compiler-phases-20261008/README.md) records the NanoISA ordinal and distinct backend phase, with 36 passing controls. Integration and final-candidate qualification remain required."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "src/nanoisa/nvm2c.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "27002261f381650d922063b85731b7fab9484cca26f96608f406814a32435b96"
+        },
+        {
+          "path": "src/nanoisa/nvm2c_main.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "3be8d23c8ebcf3b56711fb6535ea3372acd664d76a06fb962de366dd4f45fd28"
+        },
+        {
+          "path": "tests/nanoisa/test_nvm2c.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e8de94c64221ea1817dd9cc08ca522ed76db429541b338d89d30dabca0ba9e6c"
+        }
+      ],
+      "id": "10272",
+      "implemented": "I retain the C11 AOT reference, broad C lowering and declared CALL_EXTERN ABI/refusal implementation.",
+      "issues": [
+        1142,
+        1193
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I retain frozen CAST_STRING assertion reconciliation1193 and full candidate corpus; this C translator is not the required NanoLang replacement.",
+      "required": true,
+      "requirement": "Make C11 the canonical AOT consumer of NanoISA without a VM process dependency."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "src/nanoisa/nvm2c.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "27002261f381650d922063b85731b7fab9484cca26f96608f406814a32435b96"
+        },
+        {
+          "path": "src/nanoisa/nvm2c_main.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "3be8d23c8ebcf3b56711fb6535ea3372acd664d76a06fb962de366dd4f45fd28"
+        },
+        {
+          "path": "tests/nanoisa/test_nvm2c.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e8de94c64221ea1817dd9cc08ca522ed76db429541b338d89d30dabca0ba9e6c"
+        }
+      ],
+      "id": "10278",
+      "implemented": "I retain the C11 AOT reference, broad C lowering and declared CALL_EXTERN ABI/refusal implementation.",
+      "issues": [
+        1142,
+        1193
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I retain frozen CAST_STRING assertion reconciliation1193 and full candidate corpus; this C translator is not the required NanoLang replacement.",
+      "required": true,
+      "requirement": "Cover compiler functions, records, control flow, arrays, strings, modules, and declared host ABI in `nvm2c`; `STR_EQ` is now native (`make test-nvm2c`, 2,431 passed)."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "src/nanoisa/nvm2c.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "27002261f381650d922063b85731b7fab9484cca26f96608f406814a32435b96"
+        },
+        {
+          "path": "src/nanoisa/nvm2c_main.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "3be8d23c8ebcf3b56711fb6535ea3372acd664d76a06fb962de366dd4f45fd28"
+        },
+        {
+          "path": "tests/nanoisa/test_nvm2c.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e8de94c64221ea1817dd9cc08ca522ed76db429541b338d89d30dabca0ba9e6c"
+        }
+      ],
+      "id": "10280",
+      "implemented": "I retain the C11 AOT reference, broad C lowering and declared CALL_EXTERN ABI/refusal implementation.",
+      "issues": [
+        1142,
+        1193
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I retain frozen CAST_STRING assertion reconciliation1193 and full candidate corpus; this C translator is not the required NanoLang replacement.",
+      "required": true,
+      "requirement": "Lower `CALL_EXTERN` only through the declared host ABI and refuse unsupported imports; `make test-nvm2c` (2,431 passed) covers the builtin and artifact adapters and the refusal path."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Done",
+      "classification": "required",
+      "current_state": "recorded_complete",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        },
+        {
+          "path": "Makefile.gnu",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "9d0d11c9ff4dd6284522dcd37bd356333c169d6da0a6f8b0245125a5c7067f65"
+        }
+      ],
+      "id": "10282",
+      "implemented": "I distinguish wrapper_gen packaged interpretation from native AOT in CLI/docs and have its recorded gate.",
+      "issues": [
+        976
+      ],
+      "milestone": "B0",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I preserve the distinction in final product/docs checks.",
+      "required": true,
+      "requirement": "Keep `wrapper_gen` explicitly packaged-interpreter-only in the CLI and documentation; the `-o` help and verbose output name a packaged interpreter, never native AOT (`make test-wrapper-packaged-interpreter`)."
+    },
+    {
+      "acceptance_milestones": [
+        "M3",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "src/nanoisa/local_bindings.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "a6fd761203df731d088ef7f1f8e3e968a2477be366a1095ddcf5ff8e5fb3761b"
+        },
+        {
+          "path": "docs/evidence/nanoisa-local-bindings.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "fc71baefab8acdbe155160adf6f702c43735f239ff27de2811ce5c523dec3548"
+        },
+        {
+          "path": "docs/evidence/upvalue-names-20261011/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "8f555efe677cf6b5c91a77bdd03e78198bb44929a247e62a59e99516aa773ad5"
+        }
+      ],
+      "id": "10400",
+      "implemented": "I retain versioned function/slot/PC local names and later upvalue names.",
+      "issues": [
+        998
+      ],
+      "milestone": "M3",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I map and qualify every required producer family, lexical/reused-slot/capture identity and canonical transport instead of treating an advisory local-name slice as whole coverage.",
+      "required": true,
+      "requirement": "Store local names in module metadata for useful reconstruction and diagnostics."
+    },
+    {
+      "acceptance_milestones": [
+        "M3",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "mapped_locally_qualified",
+      "evidence": [
+        {
+          "path": "docs/evidence/checked-field-write-bootstrap-20261019/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "22a14dc6531d44c03244736203217edd6a661c4112ef26ab2b5972263ec30bbf"
+        },
+        {
+          "path": "src_nano/compiler/nanoisa_codegen.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "418e9cd9ad88bf9469c618a60bd01d6a3806199dff86dd41d366c97d2bd7cd4f"
+        }
+      ],
+      "id": "10407",
+      "implemented": "I retain the latest998 correction: combined282d fresh bootstrap,13 metadata methods,54 neighbors and subsequent field/borrow components complete mapped local/fresh-stage qualification.",
+      "issues": [
+        998
+      ],
+      "milestone": "M3",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I reconcile imported/generic/executable-profile exclusions and exact hosted/current-candidate coverage. Advisory metadata remains separate from verifier authority; the original full row stays open.",
+      "required": true,
+      "requirement": "Preserve purity, affine, generic, effect, and exhaustiveness frontend facts in module metadata."
+    },
+    {
+      "acceptance_milestones": [
+        "M3",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "mapped_locally_qualified",
+      "evidence": [
+        {
+          "path": "docs/NANOISA_RECONSTRUCTION_REQUIRED_SCOPE_MAP.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "c7c39c68a553f571e2d782d7c735b3bf679117be56ae0fa201934773e810f732"
+        },
+        {
+          "path": "docs/evidence/reconstruction-combined-852-20261020/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "6b9f057929cb5862e9aa35632f75859212c2efa78cbed394675c270f6ebfe8d4"
+        },
+        {
+          "path": "scripts/nanoisa_reconstruction.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "a3e60685718069ac4b18335e9885e0c79e0d76224fce46b03a25dd8cf7f98776"
+        }
+      ],
+      "id": "10409",
+      "implemented": "I have structured scalar/owned reconstruction and local qualification of the finite mapped accepted anchors, including wrappers/FLOAT/STRING/loop exits.",
+      "issues": [
+        999
+      ],
+      "milestone": "M3",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I retain explicit two-function/arity/depth/local/work/literal limits, reconcile the full required family map and run exact hosted candidate gates. I do not restart already-complete wrapper/anchor implementations from older notes.",
+      "required": true,
+      "requirement": "Recover structured `if`, `while`, and `return` from verified control flow for reconstruction."
+    },
+    {
+      "acceptance_milestones": [
+        "M3",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/NANOISA_VERIFIER_PROFILES.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "43081c3a28dc55119e7e19fa3d53aa4f62729c51ce3033f73c8466ab69563d2c"
+        },
+        {
+          "path": "docs/evidence/nanoisa-verifier-profiles.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "f4aef980fe4b4b922e7a193d988371dcf407d3dfed0d17137989bbcacca850a8"
+        },
+        {
+          "path": "tests/nanoisa/test_verifier_profiles.c",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "b11972d274641d1f6724107999ecdfa9a76534f851755a72f242ea0d371478e9"
+        }
+      ],
+      "id": "10419",
+      "implemented": "I have shared general and closed-scalar verifier preflight plus later profile components.",
+      "issues": [
+        976,
+        1142
+      ],
+      "milestone": "M3",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I reconcile the full required general/restricted contract and compose all required profiles. Deferred real GPU execution and optional translator expansion remain outside the required gate.",
+      "required": true,
+      "requirement": "Define verifier-enforced general and restricted compute profiles."
+    },
+    {
+      "acceptance_milestones": [
+        "M1",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "unresolved_historical",
+      "evidence": [
+        {
+          "path": "docs/evidence/legacy-binary64-parse.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "0c201358e3f606f1c1f82874a2c2968907bcba4620dfc8ab8ee0cff405e33096"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "60280188944ada2874cc808b1ef20b9761cdaffefaccfc62875f12eaba701356"
+        }
+      ],
+      "id": "10494",
+      "implemented": "I retain the separate historical evaluator SIGSEGV gate791a as unclosed; focused conversion evidence did not establish that full gate.",
+      "issues": [
+        976,
+        1253
+      ],
+      "milestone": "M1",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-existing-One-IR-release",
+      "release_accepted": false,
+      "remaining": "I identify and run the original applicable evaluator gate on the corrected candidate at its original assertions/budgets. The different VM deferred-cycle assertion repair is not evidence for this SIGSEGV; retrospective root cause is not mandatory if corrected acceptance passes.",
+      "required": true,
+      "requirement": "Resolve the retained evaluator shadow failure before complete compiler-product acceptance."
+    },
+    {
+      "acceptance_milestones": [
+        "M2",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/evidence/managed-split-arrays.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "4b2cc44703bcdda2b273cf07f80665557873e837c0f7565008bfcf264a5883c6"
+        },
+        {
+          "path": "docs/NANOISA_MANAGED_SPLIT_ARRAYS.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "ab5e9650b4cf626408579826e4c6d1589c99226d33fd930ca1901fbe5d8db51c"
+        }
+      ],
+      "id": "10618",
+      "implemented": "I have transactional string-array core and bounded SPLIT/GET/LEN VM/nativeLLVM/Wasm execution, including45 managed methods at its old pin.",
+      "issues": [
+        976,
+        1269
+      ],
+      "milestone": "M2",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I reconcile the whole required string-array ownership/target contract and current platform evidence. SPLIT-only opcode admission and a separate interpreter str_split repair do not complete this row; optional LLVM/Wasm status does not silently erase its ownership requirement.",
+      "required": true,
+      "requirement": "Finish managed string-array ownership and target execution."
+    },
+    {
+      "acceptance_milestones": [
+        "M2",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/evidence/managed-graph-safepoints.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "65b1c4896a93955d8efdc14a86233f22b5ba489157c77ce136fb07ebbef265da"
+        },
+        {
+          "path": "docs/NANOISA_MANAGED_ARRAY_GRAPHS.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "6dc739cd4a2dc0b924c59a5035ba11308ddcea51f14f610ee14b41a4d5f71676"
+        }
+      ],
+      "id": "10623",
+      "implemented": "I have managed graph storage, iterative release/cycle collection, mutable leaf/graph slices and bounded safe-point evidence.",
+      "issues": [
+        1001,
+        1083,
+        1127,
+        1266
+      ],
+      "milestone": "M2",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I complete applicable source/VM/C-AOT aggregate/collection identity, mutation and explicit cycle/lifetime policy, retaining remaining unsupported cases and allocator controls.",
+      "required": true,
+      "requirement": "Preserve aggregate and collection identity, mutation, and an explicit cycle policy on the managed runtime."
+    },
+    {
+      "acceptance_milestones": [
+        "M2",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "src/nanovirt/ordinary_authority.inc",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "2fba256534f3b3f826a789a7d22959249ac6c45c375c522caec98c04dfe5bcff"
+        },
+        {
+          "path": "docs/evidence/ordinary-record-producers.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "46c5e0a9cc0c17b0bb09d60bc27980a1f13beae7637084cd69acc309058cd72d"
+        }
+      ],
+      "id": "10643",
+      "implemented": "I have explicit bounded ordinary layout/storage/provenance and source authority publishers.",
+      "issues": [
+        1001
+      ],
+      "milestone": "M2",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I qualify the full required ordinary authority contract; current C publisher still declines enum/union/extern or existing layout/ownership contexts. Runtime record execution alone is not authority publication.",
+      "required": true,
+      "requirement": "Establish explicit ordinary heap-bearing record authority before nominal target admission."
+    },
+    {
+      "acceptance_milestones": [
+        "M2",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "src/nanovirt/ordinary_authority.inc",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "2fba256534f3b3f826a789a7d22959249ac6c45c375c522caec98c04dfe5bcff"
+        },
+        {
+          "path": "src_nano/compiler/nanoisa_codegen.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "418e9cd9ad88bf9469c618a60bd01d6a3806199dff86dd41d366c97d2bd7cd4f"
+        },
+        {
+          "path": "docs/evidence/ordinary-authority-ledger-20261107/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "13b18a436d5315f8e8ae6f360e1af1296d097605359012bf5c7c68e163c75efb"
+        }
+      ],
+      "id": "10648",
+      "implemented": "I have many generic/imported/forward record runtime and bounded private/public authority components.",
+      "issues": [
+        1001,
+        1197,
+        1199
+      ],
+      "milestone": "M2",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I implement/qualify the remaining exact module/declaration authority across enum/union/import/composite paths; current publisher guards remain visible. I retain opaque family and collection-root countercases.",
+      "required": true,
+      "requirement": "Cover array elements, generics, imports, forward order, and remaining nominal record authority."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Obsolete",
+      "classification": "obsolete",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10656",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "The shared checked record selection row duplicates completed prior-order and forward-record execution rows; remaining authority is tracked at 10643 and 10648."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Optional",
+      "classification": "optional",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10661",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Implement exact declared host/module capability linkage and owned results for LLVM and Wasm."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Optional",
+      "classification": "optional",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10663",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Review the portable read-text linkage proposal as the first concrete portable host capability."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Optional",
+      "classification": "optional",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10664",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Qualify the read-text query, adapters, opt-in lowering, source publication, and installed links in ordered checkpoints."
+    },
+    {
+      "acceptance_milestones": [
+        "M4",
+        "M7"
+      ],
+      "baseline": "Implemented",
+      "classification": "required",
+      "current_state": "implemented_pending_qualification",
+      "evidence": [
+        {
+          "path": "docs/evidence/portable-read-execution-20261010/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "a8479d92786357d90da752b137f903f2096c2f0043c19e172d9ecc5332a90044"
+        },
+        {
+          "path": "docs/evidence/portable-byte-execution-20261010/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "3a2acd4b87f3701ed309859c7a6038c44fac950460976bad1de26413dcb28069"
+        }
+      ],
+      "id": "10669",
+      "implemented": "I have allowlisted read-text/byte adapters, managed-copy behavior and installed/package component evidence.",
+      "issues": [
+        976
+      ],
+      "milestone": "M4",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-ownership-and-services-release",
+      "release_accepted": false,
+      "remaining": "I verify the remaining required exact native capability/candidate scope. Optional read-text proposal/LLVM/Wasm gates stay excluded, and I retain the historical implemented classification without manufacturing Wasmtime release authority.",
+      "required": true,
+      "requirement": "Implement the private allowlisted read-text adapters and managed-copy ownership checkpoint. My [portable execution](evidence/portable-read-execution-20261010/README.md) and [installed text/byte gate](evidence/portable-byte-execution-20261010/README.md) exercise the adapters. Wasmtime execution and full capability/candidate coverage remain required."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Optional",
+      "classification": "optional",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10670",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Qualify native, LLVM, Wasmtime, and Node adapters with real files and denial/fault cleanup. The native adapter check stays with row 10664."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Optional",
+      "classification": "optional",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10671",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Extend portable linkage to byte and aggregate results and the remaining compiler capabilities."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Done",
+      "classification": "optional",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10672",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Complete LLVM IR translation from NanoISA rather than from the NanoLang AST. I admit `ROT3` in the shared closed profile and lower it in `nvm2llvm`; VM/C/LLVM parity tests pass."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Done",
+      "classification": "optional",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10673",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Complete WebAssembly translation from NanoISA rather than from the NanoLang AST. I translate verified NanoISA through the shared `nvm2llvm` closed profile, including `ROT3`; VM/C/LLVM/Wasmtime/import-free Node parity tests pass."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Optional",
+      "classification": "optional",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10674",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Cover the applicable language in both translators before exposing them as release targets. Until then I do not expose them as release targets."
+    },
+    {
+      "acceptance_milestones": [],
+      "baseline": "Deferred-to-later",
+      "classification": "deferred",
+      "current_state": "excluded",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        }
+      ],
+      "id": "10676",
+      "implemented": "I preserve this explicit optional/deferred/obsolete disposition.",
+      "issues": [
+        976
+      ],
+      "milestone": null,
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "unchanged-exclusion",
+      "release_accepted": false,
+      "remaining": "I do not silently add this entry back to the required release gate.",
+      "required": false,
+      "requirement": "Evaluate JVM, SPIR-V, PTX, OpenCL, and Metal translators; 5.1 does not ship every evaluated optional target."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        },
+        {
+          "path": "tests/test_one_ir_compiler.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "69f409949a256bf6bc072ff83af588a08d818a1db55dc152ad5835578ca5f03d"
+        }
+      ],
+      "id": "10680",
+      "implemented": "I have many pinned VM/C-AOT and component equivalence corpora.",
+      "issues": [
+        976,
+        1142,
+        1081
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I freeze one complete required module corpus at the final source and compare semantics, ownership/lifetime/failure behavior on VM and C AOT on both platforms. Optional LLVM/Wasm parity stays optional.",
+      "required": true,
+      "requirement": "Run one pinned module corpus through NanoVM and C AOT and compare semantics. LLVM and Wasm are an optional cross-check, not a gate."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "tests/test_selfhost_product_derivation.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "ee4ecd5c0cbca3078085f99b0cf62d6131221aea84be7bb16305b6efbca34a3d"
+        },
+        {
+          "path": "src_nano/nanoc_v06.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "fd54ffb26bc27143ab04f38f16a36a78d15270897a04dffa3a8986ed1cdf22af"
+        }
+      ],
+      "id": "10684",
+      "implemented": "I have the One IR driver and small-product derivation controls.",
+      "issues": [
+        976,
+        1142
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I prove by tests that all required compiler outputs are derived from its verified NanoISA, including native/full-compiler routes; presence of --target c/native is not by itself a violation.",
+      "required": true,
+      "requirement": "Verify that `src_nano` emits `.nvm` as its only compiler product."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "tests/test_one_ir_product_invariants.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "2d1ee377a9f3883b51036da979cd5764026099d2433c2d7494dd412d5d058f9f"
+        },
+        {
+          "path": "Makefile.gnu",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "9d0d11c9ff4dd6284522dcd37bd356333c169d6da0a6f8b0245125a5c7067f65"
+        }
+      ],
+      "id": "10685",
+      "implemented": "I have no-VM-symbol checks for bounded native products and standalone C AOT.",
+      "issues": [
+        976,
+        1142
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I inspect the actual final compiler/translator installed native products for the forbidden VM execution dependency; one hello binary is insufficient.",
+      "required": true,
+      "requirement": "Verify that `nvm2c` products do not link `nano_vm`."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "scripts/bootstrap_nanoisa.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "d099e1091831c5bcacb426e3c47d90b09c3be8b6ed49f6fd6d584c80b32b7dc7"
+        },
+        {
+          "path": "docs/evidence/shape-flow-pair-index-20261128/current-platform-receipts.json",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "144845bdd5d99df1e7261496b4bde055c0c645888405042f64a3e45a082a1839"
+        }
+      ],
+      "id": "10686",
+      "implemented": "I have retained genuine raw fixed points at multiple exact component pins.",
+      "issues": [
+        976,
+        1253,
+        1265,
+        1142
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I require unchanged raw Stage1/Stage2 equality, immutable host closure and install/no-C-seed execution on the final source using the required pure translator; preserve1800/30/default10/300 budgets.",
+      "required": true,
+      "requirement": "Verify byte-identical Stage 1 and Stage 2 `.nvm` products at the release revision."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        },
+        {
+          "path": "tests/test_one_ir_compiler.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "69f409949a256bf6bc072ff83af588a08d818a1db55dc152ad5835578ca5f03d"
+        }
+      ],
+      "id": "10687",
+      "implemented": "I have many pinned VM/C-AOT and component equivalence corpora.",
+      "issues": [
+        976,
+        1142,
+        1081
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I freeze one complete required module corpus at the final source and compare semantics, ownership/lifetime/failure behavior on VM and C AOT on both platforms. Optional LLVM/Wasm parity stays optional.",
+      "required": true,
+      "requirement": "Verify the pinned NanoVM and C AOT equivalence suite at the release revision."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "tests/test_one_ir_product_invariants.py",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "2d1ee377a9f3883b51036da979cd5764026099d2433c2d7494dd412d5d058f9f"
+        },
+        {
+          "path": "docs/evidence/legacy-extern-retirement-20261009/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e25f0b1ec3efa0a93a5d0909a575b4e9c53abd628127d3d6f71f6f3e4370572a"
+        }
+      ],
+      "id": "10688",
+      "implemented": "I removed the legacy product emitter; test-only historical extraction inputs remain recorded.",
+      "issues": [
+        976,
+        978,
+        979,
+        981
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I qualify absence from the final compiler closure and complete retirement corpus, not just a source-tree filename search.",
+      "required": true,
+      "requirement": "Verify that `transpiler.nano` is absent from the product compiler."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "docs/RELEASE_5.1_SCOPE.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "60280188944ada2874cc808b1ef20b9761cdaffefaccfc62875f12eaba701356"
+        }
+      ],
+      "id": "1033",
+      "implemented": "I have this55-item current audit and prior bounded source/PR consolidation audits.",
+      "issues": [
+        976,
+        1276
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I reconcile the full detailed accepted contract, all scoped issue/PR states and real canonical landing before publication; this audit alone does not close every child.",
+      "required": true,
+      "requirement": "Reconcile completed roadmap rows with merged commits and authoritative GitHub issue states."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": ".github/workflows/c-repair-original-gates.yml",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "7d0977e4c4b5b64a5b51e452007e60d080ecd66e0c4e08bd21ea4bea979d8f5c"
+        },
+        {
+          "path": "skills/releasing/SKILL.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "5fd81f8037d7535f59c523d0d5a3d7a979d92bce0336e4a6b39735155ffcf637"
+        },
+        {
+          "path": "skills/release-readiness/SKILL.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "fa2e341cc0d9436bebb3ce0875cb4a83c8c11d5335908be78440876428495651"
+        }
+      ],
+      "id": "closeout-1",
+      "implemented": "I have current integration source60def, three reported passing original platform jobs and a retained Linux emitter-setup failure.",
+      "issues": [
+        976,
+        1049,
+        1051,
+        1053,
+        1252,
+        1253
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I correct/qualify the300-second Stage2 emitter refusal, required sanitizers and complete exact-candidate CI, close/explicitly disposition release-scoped work and land canonical integration. PR1168 remains draft; a small green workflow is not full release acceptance.",
+      "required": true,
+      "requirement": "Keep main CI green and run the clean release/platform gates on the exact candidate revision."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "skills/releasing/documentation/SKILL.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "1f0635984a514c3b92d9aca58eea1ef64fec62d5908b295f77c9f95fe95a76e7"
+        },
+        {
+          "path": "skills/releasing/presentation/SKILL.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "4799ab6a4f5576756326127ad0204c591a27697bcc2de4645dd61bc7d1672be1"
+        }
+      ],
+      "id": "closeout-2",
+      "implemented": "I have release process/docs/deck validation rules and previous-release formats.",
+      "issues": [
+        976
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I update actual release notes, README/CONTRIBUTING/userguide/roadmap/deck/narrative after implementation and pass release-docs-check before tagging.",
+      "required": true,
+      "requirement": "Draft `RELEASE_5.1.md` after the required implementation rows close, using `RELEASE_5.0.md` as the format."
+    },
+    {
+      "acceptance_milestones": [
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "release_gate",
+      "evidence": [
+        {
+          "path": "skills/releasing/SKILL.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "5fd81f8037d7535f59c523d0d5a3d7a979d92bce0336e4a6b39735155ffcf637"
+        },
+        {
+          "path": "scripts/release.sh",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "9030646f9c9fede646a2d4552f23b96310bed562ea3bfc9408c94eb4b7d073f9"
+        }
+      ],
+      "id": "closeout-3",
+      "implemented": "I retain the version/tag/publication mechanism.",
+      "issues": [
+        976
+      ],
+      "milestone": "M7",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "every-approved-release-closeout",
+      "release_accepted": false,
+      "remaining": "I tag and publish v5.1.0 only after all approved required acceptance and exact candidate gates pass; no source-scope change or publication is authorized by this audit.",
+      "required": true,
+      "requirement": "Tag and publish `v5.1.0` after the complete scope and exact-candidate release gates pass. My user's instruction to finish and release 5.1 includes publication; an implementation checkpoint alone does not complete that instruction."
+    },
+    {
+      "acceptance_milestones": [
+        "M6",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/literate-ai/ADOPTION.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "96ca775bc882ac1c4ec02090727df78915b2ed3690de143e970de5e2ff646ca4"
+        },
+        {
+          "path": "docs/evidence/litai-upstream-current-20261107/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "e7caa80ad862905896f8139bb926a826a3d6b749965e6aa9bfc69866739d67d3"
+        }
+      ],
+      "id": "LITAI-001",
+      "implemented": "I have reviewed Component metadata/locks, original-source adoption/custody and several native boundary prerequisites; original source remains release authority.",
+      "issues": [
+        1039,
+        1041,
+        1042,
+        1044,
+        1053
+      ],
+      "milestone": "M6",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-independent-infrastructure",
+      "release_accepted": false,
+      "remaining": "I qualify native unit/toolchain/SDK closure, complete build/test/install lifecycle/case fidelity and verifier-owned current receipts. Upstream22/74 remain open at this audit; I do not equate eight metadata Components with eight qualified native producers.",
+      "required": true,
+      "requirement": "I adopt Literate AI with native unit authority, locks, lifecycle parity and current independent receipts."
+    },
+    {
+      "acceptance_milestones": [
+        "M5",
+        "M7"
+      ],
+      "baseline": "Required",
+      "classification": "required",
+      "current_state": "partial",
+      "evidence": [
+        {
+          "path": "docs/NANOLANG_NANOISA_C_TRANSLATOR.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "9ffa73b106cba161ce31ca1df9f778665d92f52cb15a89ff2dfd73dc4193c98a"
+        },
+        {
+          "path": "Makefile.gnu",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "9d0d11c9ff4dd6284522dcd37bd356333c169d6da0a6f8b0245125a5c7067f65"
+        },
+        {
+          "path": "src_nano/nvm2c/module_verifier.nano",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "cd9ea3a2a4a121005f19fc8d1926b8c9781546be2de81714c209f5a3e8e05a79"
+        },
+        {
+          "path": "docs/evidence/representation-joins-20261128/paired-full33/README.md",
+          "revision": "60def698d74e1538ee8721cda58c1a03e1df0fe4",
+          "sha256": "ff2bdaac9d374a436f419938bfa4be413140474dc8cfb97e197936d1daa0c78a"
+        }
+      ],
+      "id": "NANOISA-NANOLANG-C-001",
+      "implemented": "I have65 NanoLang component source files, including paired full33 joins and broad loader/verifier/ownership/callable/representation helpers. The shipping nvm2c target still links C objects.",
+      "issues": [
+        1142,
+        1262,
+        1275
+      ],
+      "milestone": "M5",
+      "proposed_disposition_approved": false,
+      "proposed_release_lane": "proposed-pure-translator-release",
+      "release_accepted": false,
+      "remaining": "I compose complete module/profile admission and representation, emit complete C bodies/runtime/host/ownership behavior, translate the full corpus/compiler, then install/bootstrap the actual NanoLang-derived translator. Small C-text helpers are not full program emission.",
+      "required": true,
+      "requirement": "I implement and install my complete NanoISA-to-C translator in NanoLang, including compiler products and paired qualification."
+    }
+  ],
+  "milestone_states_changed": false,
+  "milestones": [
+    {
+      "depends_on": [],
+      "exit": "I retain the sixteen recorded bounded completions and their original limits; M7 owns final-candidate requalification.",
+      "id": "B0",
+      "primary_requirements": [
+        "9511",
+        "9563",
+        "9564",
+        "9565",
+        "9707",
+        "9879",
+        "9882",
+        "9902",
+        "9941",
+        "9978",
+        "10262",
+        "10264",
+        "10272",
+        "10278",
+        "10280",
+        "10282"
+      ],
+      "proposed": true,
+      "title": "I retain completed bounded foundations"
+    },
+    {
+      "depends_on": [
+        "B0"
+      ],
+      "exit": "I freeze the required source/retirement case list, repair current compiler/shadow regressions and qualify the admitted One IR baseline with unchanged budgets. I enumerate broader feature/profile work under M2-M5 rather than declaring the entire language or all consumers complete.",
+      "id": "M1",
+      "primary_requirements": [
+        "10055",
+        "10068",
+        "10153",
+        "10260",
+        "10266",
+        "10269",
+        "10494"
+      ],
+      "proposed": true,
+      "title": "I stabilize my existing One IR compiler"
+    },
+    {
+      "depends_on": [
+        "M1"
+      ],
+      "exit": "I close the complete required affine/record/collection identity and lifetime matrix, source authority and cycle policy on current producers and both platforms.",
+      "id": "M2",
+      "primary_requirements": [
+        "9575",
+        "10618",
+        "10623",
+        "10643",
+        "10648"
+      ],
+      "proposed": true,
+      "title": "I close ownership and ordinary runtime behavior"
+    },
+    {
+      "depends_on": [
+        "M2"
+      ],
+      "exit": "I resolve the finite required producer-family map and explicit limits, qualify metadata/reconstruction/profile transport, and hand the full ownership conjunction to downstream translator/service acceptance.",
+      "id": "M3",
+      "primary_requirements": [
+        "9538",
+        "10400",
+        "10407",
+        "10409",
+        "10419"
+      ],
+      "proposed": true,
+      "title": "I compose metadata, reconstruction and profiles"
+    },
+    {
+      "depends_on": [
+        "M3"
+      ],
+      "exit": "I qualify all required real service lifecycle/fault/public/generated-source/shadow paths with current C/Stage1/Stage2 and VM/C-AOT on Linux/Darwin.",
+      "id": "M4",
+      "primary_requirements": [
+        "9547",
+        "9549",
+        "9551",
+        "9558",
+        "9559",
+        "9560",
+        "9561",
+        "9566",
+        "9572",
+        "10669"
+      ],
+      "proposed": true,
+      "title": "I close File, Result and Socket integration"
+    },
+    {
+      "depends_on": [
+        "M4"
+      ],
+      "exit": "I implement complete C program emission and all required profiles, translate the pinned corpus and compiler, then pass installed/native/raw fixed-point/no-C-translator/no-VM product gates.",
+      "id": "M5",
+      "primary_requirements": [
+        "NANOISA-NANOLANG-C-001"
+      ],
+      "proposed": true,
+      "title": "I cut over to my NanoLang C translator"
+    },
+    {
+      "depends_on": [
+        "M1"
+      ],
+      "exit": "I qualify a real native unit/toolchain/SDK graph, original-source lifecycle/case fidelity, output custody and verifier-owned current receipts; metadata alone is insufficient.",
+      "id": "M6",
+      "primary_requirements": [
+        "LITAI-001"
+      ],
+      "proposed": true,
+      "title": "I qualify Literate AI native lifecycle"
+    },
+    {
+      "depends_on": [
+        "M5",
+        "M6"
+      ],
+      "exit": "I close all required current corpus/product/platform/sanitizer/CI/ledger/docs gates, land canonical integration, then tag and publish the approved version.",
+      "id": "M7",
+      "primary_requirements": [
+        "10680",
+        "10684",
+        "10685",
+        "10686",
+        "10687",
+        "10688",
+        "1033",
+        "closeout-1",
+        "closeout-2",
+        "closeout-3"
+      ],
+      "proposed": true,
+      "title": "I qualify and publish the exact release candidate"
+    }
+  ],
+  "parent_issue": 976,
+  "release_ready": false,
+  "schema": 1,
+  "scope_changed": false,
+  "scope_link_review": {
+    "audit_issue_created_after_snapshot": 1276,
+    "current_audit_added_scope_items": 0,
+    "explicit_non_gate_issues": [
+      1089,
+      1195
+    ],
+    "literal_scoped_issues": 124,
+    "manually_linked_required_dependencies": 12,
+    "scoped_open_issues_at_start": 136,
+    "start_open_issues": 138,
+    "start_open_prs": 19
+  },
+  "source_records": {
+    ".github/workflows/c-repair-original-gates.yml": {
+      "bytes": 12932,
+      "sha256": "7d0977e4c4b5b64a5b51e452007e60d080ecd66e0c4e08bd21ea4bea979d8f5c"
+    },
+    "Makefile.gnu": {
+      "bytes": 494716,
+      "sha256": "9d0d11c9ff4dd6284522dcd37bd356333c169d6da0a6f8b0245125a5c7067f65"
+    },
+    "docs/AFFINE_REMAINING_ACCEPTANCE.md": {
+      "bytes": 2692,
+      "sha256": "59fe4decd9ff114118ca58ade354547551b30ee841b3f4c15cf6526f12792809"
+    },
+    "docs/NANOISA_FILE_CONTROL_CALL_EXTENSION.md": {
+      "bytes": 8926,
+      "sha256": "c2115652060575e65adebaa4ed6e12f55609aa83c8789f93522f221fc8fb49ca"
+    },
+    "docs/NANOISA_FILE_PRIVATE_RUNTIME_RECONCILIATION.md": {
+      "bytes": 4388,
+      "sha256": "e4c694e5a5d7f5def2adf49defbb45a0dc78a92c4221d40ed2d66e1e7fab7fd8"
+    },
+    "docs/NANOISA_MANAGED_ARRAY_GRAPHS.md": {
+      "bytes": 7129,
+      "sha256": "6dc739cd4a2dc0b924c59a5035ba11308ddcea51f14f610ee14b41a4d5f71676"
+    },
+    "docs/NANOISA_MANAGED_SPLIT_ARRAYS.md": {
+      "bytes": 4696,
+      "sha256": "ab5e9650b4cf626408579826e4c6d1589c99226d33fd930ca1901fbe5d8db51c"
+    },
+    "docs/NANOISA_RECONSTRUCTION_REQUIRED_SCOPE_MAP.md": {
+      "bytes": 14903,
+      "sha256": "c7c39c68a553f571e2d782d7c735b3bf679117be56ae0fa201934773e810f732"
+    },
+    "docs/NANOISA_VERIFIER_PROFILES.md": {
+      "bytes": 4847,
+      "sha256": "43081c3a28dc55119e7e19fa3d53aa4f62729c51ce3033f73c8466ab69563d2c"
+    },
+    "docs/NANOLANG_NANOISA_C_TRANSLATOR.md": {
+      "bytes": 130770,
+      "sha256": "9ffa73b106cba161ce31ca1df9f778665d92f52cb15a89ff2dfd73dc4193c98a"
+    },
+    "docs/NSI_FILE_OWNERSHIP_BOUNDARY.md": {
+      "bytes": 20253,
+      "sha256": "d179cc3851e3be213f99d19e90787f2aa72e4f7693e99c0b7d9af9a9c54137ec"
+    },
+    "docs/NSI_LOCAL_SOCKET_SERVICE.md": {
+      "bytes": 12009,
+      "sha256": "23f615a3b97093e89498a4cbeeee19818a321ab02d6b4be6a8e9d1e38bec5c8d"
+    },
+    "docs/ORIGINAL_ACCEPTANCE_RECONCILIATION.md": {
+      "bytes": 8842,
+      "sha256": "81493bd6ff9f69bb3dbe7dcb97ed18c09a82605450d56a24e4fcfe0f76612640"
+    },
+    "docs/PERSONA.md": {
+      "bytes": 11986,
+      "sha256": "1752e3e7c5fc76153efdc373bcb5d9afbb8c02982a08ced9e705554f04af1c16"
+    },
+    "docs/RELEASE_5.1_SCOPE.md": {
+      "bytes": 14414,
+      "sha256": "efdccb6acb7cb2b15a7a96f34c7b11d81be4f93ff468af699ce33c2334b8d823"
+    },
+    "docs/RELEASE_5.1_STATUS.md": {
+      "bytes": 50620,
+      "sha256": "9e92f136fec7e0d5cd91a7f44741102033a1afa9be520d1ac920624b86cd2b34"
+    },
+    "docs/ROADMAP.md": {
+      "bytes": 2979071,
+      "sha256": "60280188944ada2874cc808b1ef20b9761cdaffefaccfc62875f12eaba701356"
+    },
+    "docs/SOCKET_HOST_API.md": {
+      "bytes": 2928,
+      "sha256": "aec65a4ae3cabd30ef7a188b5df62701d307509f204e7155cc9bc706430ec68e"
+    },
+    "docs/evidence/affine-c-seed-flow.md": {
+      "bytes": 2824,
+      "sha256": "0a90938b88f45bf6435eb40bbb3174bbca9466125640e2ebda75b4b6f1f1c269"
+    },
+    "docs/evidence/affine-selfhost-flow.md": {
+      "bytes": 4286,
+      "sha256": "2240696100d1abd0ffb0783ac9b7d49fb5def5df130920d3e3c902376f44b91f"
+    },
+    "docs/evidence/checked-field-write-bootstrap-20261019/README.md": {
+      "bytes": 1504,
+      "sha256": "22a14dc6531d44c03244736203217edd6a661c4112ef26ab2b5972263ec30bbf"
+    },
+    "docs/evidence/compiler-phases-20261008/README.md": {
+      "bytes": 1424,
+      "sha256": "43e0947a9abf9ca46333625f0770955fc1c68cdaf70eb631283db830bf866e47"
+    },
+    "docs/evidence/cseed-loop-element-metadata.md": {
+      "bytes": 1592,
+      "sha256": "89ff17109e49758b4d1d90fa8c54e4f7b995b6e443583e9dab36ea51aacf1e35"
+    },
+    "docs/evidence/file-indirect-public-20261009/README.md": {
+      "bytes": 4923,
+      "sha256": "8c08030b012c6a5e36a5d6d59d1dbdd1f71fca5f99e5993bb0130c53a636b028"
+    },
+    "docs/evidence/file-private-native.md": {
+      "bytes": 7710,
+      "sha256": "5e596bb1bbaa0dff63ace4bb95405aa94f2cad6e00fd53f6d7b87e16d8d15ab6"
+    },
+    "docs/evidence/file-value-lifetimes.md": {
+      "bytes": 4861,
+      "sha256": "1a8b3c04106655984cbf2eaf3c965a2c0c42b1b71fdbb3bb542afe65099268b8"
+    },
+    "docs/evidence/generic-results-global-audit-20261010/README.md": {
+      "bytes": 4132,
+      "sha256": "06d1bd34899f9739f546d7972202eef86dbc73cb3d35adaba746326408706531"
+    },
+    "docs/evidence/legacy-binary64-parse.md": {
+      "bytes": 3911,
+      "sha256": "0c201358e3f606f1c1f82874a2c2968907bcba4620dfc8ab8ee0cff405e33096"
+    },
+    "docs/evidence/legacy-extern-retirement-20261009/README.md": {
+      "bytes": 2383,
+      "sha256": "e25f0b1ec3efa0a93a5d0909a575b4e9c53abd628127d3d6f71f6f3e4370572a"
+    },
+    "docs/evidence/litai-upstream-current-20261107/README.md": {
+      "bytes": 1911,
+      "sha256": "e7caa80ad862905896f8139bb926a826a3d6b749965e6aa9bfc69866739d67d3"
+    },
+    "docs/evidence/managed-graph-safepoints.md": {
+      "bytes": 3432,
+      "sha256": "65b1c4896a93955d8efdc14a86233f22b5ba489157c77ce136fb07ebbef265da"
+    },
+    "docs/evidence/managed-split-arrays.md": {
+      "bytes": 3419,
+      "sha256": "4b2cc44703bcdda2b273cf07f80665557873e837c0f7565008bfcf264a5883c6"
+    },
+    "docs/evidence/mixed-websocket-peer-20261017/README.md": {
+      "bytes": 1174,
+      "sha256": "95e7f5e5c77f3aa009463a1872c4c2211e57f3a7a0ddb1a2c2dfe835b11da1d2"
+    },
+    "docs/evidence/nanoisa-local-bindings.md": {
+      "bytes": 4115,
+      "sha256": "fc71baefab8acdbe155160adf6f702c43735f239ff27de2811ce5c523dec3548"
+    },
+    "docs/evidence/nanoisa-verifier-profiles.md": {
+      "bytes": 2068,
+      "sha256": "f4aef980fe4b4b922e7a193d988371dcf407d3dfed0d17137989bbcacca850a8"
+    },
+    "docs/evidence/native-driver-cutover-20261007/README.md": {
+      "bytes": 2726,
+      "sha256": "363e7d4f6487cc67a8ff931f606ccd7c6efa6b07b33286cc8b2bdf915ff69ad7"
+    },
+    "docs/evidence/native-record-names-20261010/README.md": {
+      "bytes": 3302,
+      "sha256": "a9e9690e401ca3a13cef62c31c45a8f824f954fba7d71e6ea5433905567a99fd"
+    },
+    "docs/evidence/nsi-file-plan.md": {
+      "bytes": 3499,
+      "sha256": "6e034115305245466ea86bec457e6bb030133799573cfd1ef6c38a9fe7e3e5f6"
+    },
+    "docs/evidence/ordinary-authority-ledger-20261107/README.md": {
+      "bytes": 1395,
+      "sha256": "13b18a436d5315f8e8ae6f360e1af1296d097605359012bf5c7c68e163c75efb"
+    },
+    "docs/evidence/ordinary-record-producers.md": {
+      "bytes": 3497,
+      "sha256": "46c5e0a9cc0c17b0bb09d60bc27980a1f13beae7637084cd69acc309058cd72d"
+    },
+    "docs/evidence/parser-paired-16eb3b1f9-20261019/README.md": {
+      "bytes": 1001,
+      "sha256": "7904594fd16126232a187cd4e175cd2ba2ee91fb28c393a265684bd0d178731a"
+    },
+    "docs/evidence/portable-byte-execution-20261010/README.md": {
+      "bytes": 4342,
+      "sha256": "3a2acd4b87f3701ed309859c7a6038c44fac950460976bad1de26413dcb28069"
+    },
+    "docs/evidence/portable-read-execution-20261010/README.md": {
+      "bytes": 1408,
+      "sha256": "a8479d92786357d90da752b137f903f2096c2f0043c19e172d9ecc5332a90044"
+    },
+    "docs/evidence/reconstruction-combined-852-20261020/README.md": {
+      "bytes": 1228,
+      "sha256": "6b9f057929cb5862e9aa35632f75859212c2efa78cbed394675c270f6ebfe8d4"
+    },
+    "docs/evidence/representation-joins-20261128/paired-full33/README.md": {
+      "bytes": 2656,
+      "sha256": "ff2bdaac9d374a436f419938bfa4be413140474dc8cfb97e197936d1daa0c78a"
+    },
+    "docs/evidence/shape-flow-pair-index-20261128/current-platform-receipts.json": {
+      "bytes": 4600,
+      "sha256": "144845bdd5d99df1e7261496b4bde055c0c645888405042f64a3e45a082a1839"
+    },
+    "docs/evidence/socket-integration-20261009/README.md": {
+      "bytes": 1687,
+      "sha256": "5faaaccf8c5c47bcb68f202957fdd97a99c304909ce252211830a162b270f158"
+    },
+    "docs/evidence/upvalue-names-20261011/README.md": {
+      "bytes": 2226,
+      "sha256": "8f555efe677cf6b5c91a77bdd03e78198bb44929a247e62a59e99516aa773ad5"
+    },
+    "docs/literate-ai/ADOPTION.md": {
+      "bytes": 49690,
+      "sha256": "96ca775bc882ac1c4ec02090727df78915b2ed3690de143e970de5e2ff646ca4"
+    },
+    "scripts/bootstrap_nanoisa.py": {
+      "bytes": 15669,
+      "sha256": "d099e1091831c5bcacb426e3c47d90b09c3be8b6ed49f6fd6d584c80b32b7dc7"
+    },
+    "scripts/nanoisa_reconstruction.py": {
+      "bytes": 50638,
+      "sha256": "a3e60685718069ac4b18335e9885e0c79e0d76224fce46b03a25dd8cf7f98776"
+    },
+    "scripts/release.sh": {
+      "bytes": 15085,
+      "sha256": "9030646f9c9fede646a2d4552f23b96310bed562ea3bfc9408c94eb4b7d073f9"
+    },
+    "skills/release-readiness/SKILL.md": {
+      "bytes": 2437,
+      "sha256": "fa2e341cc0d9436bebb3ce0875cb4a83c8c11d5335908be78440876428495651"
+    },
+    "skills/releasing/SKILL.md": {
+      "bytes": 6834,
+      "sha256": "5fd81f8037d7535f59c523d0d5a3d7a979d92bce0336e4a6b39735155ffcf637"
+    },
+    "skills/releasing/documentation/SKILL.md": {
+      "bytes": 2457,
+      "sha256": "1f0635984a514c3b92d9aca58eea1ef64fec62d5908b295f77c9f95fe95a76e7"
+    },
+    "skills/releasing/presentation/SKILL.md": {
+      "bytes": 2932,
+      "sha256": "4799ab6a4f5576756326127ad0204c591a27697bcc2de4645dd61bc7d1672be1"
+    },
+    "src/eval.c": {
+      "bytes": 335083,
+      "sha256": "908762269f7b11b86153ae89a52a64a069ecc0e6a562be873b31d1ea6f19bfdf"
+    },
+    "src/module.c": {
+      "bytes": 129301,
+      "sha256": "25515d79d41fcae68c6594eb0f2ca1e812ce78937aae0a08a3ac6520883056f6"
+    },
+    "src/module_builder.c": {
+      "bytes": 313228,
+      "sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc"
+    },
+    "src/nanoisa/local_bindings.c": {
+      "bytes": 5627,
+      "sha256": "a6fd761203df731d088ef7f1f8e3e968a2477be366a1095ddcf5ff8e5fb3761b"
+    },
+    "src/nanoisa/nvm2c.c": {
+      "bytes": 550659,
+      "sha256": "27002261f381650d922063b85731b7fab9484cca26f96608f406814a32435b96"
+    },
+    "src/nanoisa/nvm2c_main.c": {
+      "bytes": 6794,
+      "sha256": "3be8d23c8ebcf3b56711fb6535ea3372acd664d76a06fb962de366dd4f45fd28"
+    },
+    "src/nanovirt/ordinary_authority.inc": {
+      "bytes": 17296,
+      "sha256": "2fba256534f3b3f826a789a7d22959249ac6c45c375c522caec98c04dfe5bcff"
+    },
+    "src/parser.c": {
+      "bytes": 288509,
+      "sha256": "833973005cf788f371622a4cefeb8b9576b76ea6dd402cbfaf5d37344fc8ea7e"
+    },
+    "src/resource_flow.c": {
+      "bytes": 58796,
+      "sha256": "ed749f3cf912a6b21b92d74adb8de45f87c27bce726c66ca9f5f6ee239f4b5db"
+    },
+    "src_nano/compiler/module_bindings.nano": {
+      "bytes": 14519,
+      "sha256": "62fc44d9322d2e9d8bd642730ec2d17c439e8e8a883c08a807dc24ddec55bd6f"
+    },
+    "src_nano/compiler/nanoisa_codegen.nano": {
+      "bytes": 600922,
+      "sha256": "418e9cd9ad88bf9469c618a60bd01d6a3806199dff86dd41d366c97d2bd7cd4f"
+    },
+    "src_nano/nanoc_v06.nano": {
+      "bytes": 103696,
+      "sha256": "fd54ffb26bc27143ab04f38f16a36a78d15270897a04dffa3a8986ed1cdf22af"
+    },
+    "src_nano/nvm2c/module_verifier.nano": {
+      "bytes": 19730,
+      "sha256": "cd9ea3a2a4a121005f19fc8d1926b8c9781546be2de81714c209f5a3e8e05a79"
+    },
+    "src_nano/nvm2c/ownership.nano": {
+      "bytes": 27467,
+      "sha256": "4e6dab6e90a8ce5a230118c448b17be38be6f5b17d9f7ec491ab7e89a1437137"
+    },
+    "src_nano/nvm2c/representation_joins.nano": {
+      "bytes": 24598,
+      "sha256": "eb8fb77b9326c950bd99efd20fc451392c6fa7555e0760b2170ad9bc7e6a784f"
+    },
+    "tests/nanoisa/test_nvm2c.c": {
+      "bytes": 301947,
+      "sha256": "e8de94c64221ea1817dd9cc08ca522ed76db429541b338d89d30dabca0ba9e6c"
+    },
+    "tests/nanoisa/test_verifier_profiles.c": {
+      "bytes": 2742,
+      "sha256": "b11972d274641d1f6724107999ecdfa9a76534f851755a72f242ea0d371478e9"
+    },
+    "tests/nl_control_array_elements.nano": {
+      "bytes": 3319,
+      "sha256": "367f364c9559bf985918bf480796355dec8d4bf9ed6f4c204789f0ebeceec569"
+    },
+    "tests/nl_types_bool_list.nano": {
+      "bytes": 2999,
+      "sha256": "88dcb05be86bb3175f2fc651516154edcdf235959d6dd1e65304390b18503d7f"
+    },
+    "tests/test_file_service_parser.py": {
+      "bytes": 12566,
+      "sha256": "dcba1955d4006c52a274682f2485d984b4556a149bcc4c831edbb13b2658e5a7"
+    },
+    "tests/test_native_record_names.py": {
+      "bytes": 6119,
+      "sha256": "4e225d4e85bdc3863e56066b091e7e3bc7fbcae38de0af8421604b51c44ecbd5"
+    },
+    "tests/test_one_ir_compiler.py": {
+      "bytes": 94888,
+      "sha256": "69f409949a256bf6bc072ff83af588a08d818a1db55dc152ad5835578ca5f03d"
+    },
+    "tests/test_one_ir_product_invariants.py": {
+      "bytes": 3253,
+      "sha256": "2d1ee377a9f3883b51036da979cd5764026099d2433c2d7494dd412d5d058f9f"
+    },
+    "tests/test_selfhost_product_derivation.py": {
+      "bytes": 2375,
+      "sha256": "ee4ecd5c0cbca3078085f99b0cf62d6131221aea84be7bb16305b6efbca34a3d"
+    }
+  }
+}
