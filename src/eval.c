@@ -57,6 +57,8 @@ void (*g_dap_statement_hook)(ASTNode *stmt, Environment *env) = NULL;
 static void eval_discard_callable_values(Value *values, int count);
 
 static Environment *g_value_owner;
+/* I propagate the actual STRING result reference, separately from Value ABI. */
+static const char *g_owned_string_result;
 static Environment *g_shadow_array_owner;
 static Environment *g_shadow_export_environment;
 
@@ -218,9 +220,11 @@ static bool eval_owns_shadow_array(Array *array) {
 }
 static Value eval_create_string(const char *text) {
     Value value = create_string(text);
+    g_owned_string_result = value.as.string_val;
     env_carrier_track_string(g_carrier_environment, value); return value;
 }
 static Value eval_owned_string(Value value) {
+    if (value.type == VAL_STRING) g_owned_string_result = value.as.string_val;
     env_carrier_track_string(g_carrier_environment, value); return value;
 }
 static Value eval_create_struct(const char *name, char **fields, Value *values, int count) {
@@ -253,10 +257,12 @@ static void eval_define_runtime_var(Environment *env, const char *name, Type typ
 static Value eval_expression_impl(ASTNode *expr, Environment *env);
 static Value eval_statement_impl(ASTNode *stmt, Environment *env);
 static Value eval_expression(ASTNode *expr, Environment *env) {
+    g_owned_string_result = NULL;
     Environment *saved_owner = g_value_owner;
     if (g_value_owner) g_value_owner = env;
     if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) {
         Value value = eval_expression_impl(expr, env);
+        if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
         g_value_owner = saved_owner;
         return value;
     }
@@ -265,13 +271,16 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
     if (!env_carrier_auto_collect(env)) { fputs("I cannot trace active interpreter roots.\n", stderr); exit(1); }
     Value value = eval_expression_impl(expr, env);
     env_carrier_leave_value(env, value, expr && expr->checked_record_list);
+    if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
     g_carrier_environment = saved; g_value_owner = saved_owner; return value;
 }
 static Value eval_statement(ASTNode *stmt, Environment *env) {
+    g_owned_string_result = NULL;
     Environment *saved_owner = g_value_owner;
     if (g_value_owner) g_value_owner = env;
     if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) {
         Value value = eval_statement_impl(stmt, env);
+        if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
         g_value_owner = saved_owner;
         return value;
     }
@@ -280,6 +289,7 @@ static Value eval_statement(ASTNode *stmt, Environment *env) {
     if (!env_carrier_auto_collect(env)) { fputs("I cannot trace active interpreter roots.\n", stderr); exit(1); }
     Value value = eval_statement_impl(stmt, env);
     env_carrier_leave_value(env, value, stmt && stmt->checked_record_list);
+    if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
     g_carrier_environment = saved; g_value_owner = saved_owner; return value;
 }
 static Value eval_expression(ASTNode *expr, Environment *env);
@@ -344,10 +354,10 @@ static bool eval_match_owns_empty_literal(const ASTNode *scrutinee, Value value)
 }
 
 static void eval_match_release_empty_literal(Value value, bool owned, Value result) {
-    if (env_carrier_owns(g_carrier_environment, value) ||
-        env_journal_owns(g_value_owner ? g_value_owner : g_shadow_export_environment, value)) return;
+    if (env_carrier_owns(g_carrier_environment, value)) return;
     if (!owned || (result.type == VAL_UNION &&
                    result.as.union_val == value.as.union_val)) return;
+    if (env_journal_discard_fresh(g_value_owner ? g_value_owner : g_shadow_export_environment, value)) return;
     UnionValue *u = value.as.union_val;
     free(u->union_name);
     free(u->variant_name);
@@ -5421,6 +5431,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
 
         Value result = call_function_at(func_name, args, node->as.call.arg_count, env,
                                         node->line, node->column);
+        if (result.type == VAL_STRING) g_owned_string_result = result.as.string_val;
         eval_release_call_arguments(args, inline_args, node->as.call.arg_count);
         free(func_name);
         discard_array_callable(func_val);
@@ -5574,23 +5585,49 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     /* I retain inline storage for small calls and check larger carriers. */
     Value inline_args[EVAL_CALL_INLINE_ARGUMENTS];
     Value *args = eval_call_arguments_acquire(inline_args, node->as.call.arg_count);
+    unsigned char inline_origins[EVAL_CALL_INLINE_ARGUMENTS] = {0};
+    unsigned char *origins = node->as.call.arg_count > EVAL_CALL_INLINE_ARGUMENTS
+        ? calloc((size_t)node->as.call.arg_count, 1) : inline_origins;
+    if (!origins) {
+        eval_release_call_arguments(args, inline_args, 0);
+        fputs("I cannot retain my call argument origins.\n", stderr); exit(1);
+    }
     for (int i = 0; i < node->as.call.arg_count; i++) {
         args[i] = eval_expression(node->as.call.args[i], env);
+        origins[i] = args[i].type == VAL_STRING && args[i].as.string_val == g_owned_string_result;
         if (args[i].is_return) {
             Value result = args[i];
             eval_release_call_arguments(args, inline_args, i);
+            if (origins != inline_origins) free(origins);
             return result;
         }
     }
 
     Value result = eval_evaluated_call(node, env, name, call_name, args);
+    if (result.type == VAL_STRING) {
+        bool alias = false, owned = false;
+        for (int i = 0; i < node->as.call.arg_count; ++i) {
+            if (args[i].type == VAL_STRING && args[i].as.string_val == result.as.string_val) {
+                alias = true; owned = owned || origins[i];
+            }
+        }
+        /* STRING calls return a fresh copy or an argument reference. I retain
+         * the actual selected argument origin for aliasing builtin calls. */
+        g_owned_string_result = !alias || owned ? result.as.string_val : NULL;
+    }
+    if (origins != inline_origins) free(origins);
     eval_release_call_arguments(args, inline_args, node->as.call.arg_count);
     return result;
 }
 
 /* I discard only record/string storage cloned by create_struct. Arrays and
  * other referenced fields remain borrowed, as in that constructor. */
-#define NANO_KEEP_OWNED_RECORD(record) eval_has_tracked_record(record)
+static bool eval_discard_journal_literal(StructValue *record) {
+    Value value = create_void(); value.type = VAL_STRUCT; value.as.struct_val = record;
+    if (env_carrier_owns(g_carrier_environment, value)) return true;
+    return env_journal_discard_fresh(g_value_owner ? g_value_owner : g_shadow_export_environment, value);
+}
+#define NANO_KEEP_OWNED_RECORD(record) eval_discard_journal_literal(record)
 #include "eval/record_carrier_cleanup.inc"
 #undef NANO_KEEP_OWNED_RECORD
 
@@ -5785,6 +5822,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
 
             Value result = call_function_at(qualified_name, args, arg_count, env,
                                             expr->line, expr->column);
+            if (result.type == VAL_STRING) g_owned_string_result = result.as.string_val;
             eval_discard_callable_values(args, arg_count);
             free(args);
             free(qualified_name);
@@ -5864,6 +5902,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                         Value copy = eval_create_struct(sv->struct_name, sv->field_names,
                                                    sv->field_values, sv->field_count);
                         ((StructValue**)arr.as.array_val->data)[i] = copy.as.struct_val;
+                        discard_record_literal_inputs(&expr->as.array_literal.elements[i], &elem, 1);
                         break;
                     }
                     default:
@@ -6156,7 +6195,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
             StructValue *sv = obj.as.struct_val;
             
             Value field = eval_record_field_value(sv, field_name);
-            if (field.type == VAL_STRING) { env_carrier_track_string(env, field); return field; }
+            if (field.type == VAL_STRING) { g_owned_string_result = field.as.string_val; env_carrier_track_string(env, field); return field; }
             return eval_borrowed_value(field);
         }
 
@@ -6600,10 +6639,7 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                     for (int i = 0; i < record->field_count; ++i) {
                         if (!strcmp(record->field_names[i], stmt->as.set.field_name)) {
                             bool owned = env_journal_owns(env, owner->value);
-                            ASTNode *rhs = stmt->as.set.value;
-                            bool fresh_string = rhs && (rhs->type == AST_STRING ||
-                                rhs->type == AST_FIELD_ACCESS || rhs->type == AST_TUPLE_INDEX ||
-                                (rhs->type == AST_PREFIX_OP && rhs->as.prefix_op.op == TOKEN_PLUS));
+                            bool fresh_string = value.type == VAL_STRING && value.as.string_val == g_owned_string_result;
                             env_journal_store_field(env, owner->value, i, value, fresh_string);
                             record->field_values[i] = value;
                             if (!owned || (g_shadow_export_environment && g_shadow_export_environment != env))
@@ -7368,6 +7404,7 @@ static bool run_program_scoped(ASTNode *program, Environment *env) {
 /* I keep public program evaluation outside a caller's shadow constructor
  * extent, while transferring existing shadow-owned values at actual writes. */
 bool run_program(ASTNode *program, Environment *env) {
+    const char *saved_string_origin = g_owned_string_result;
     Environment *saved_value_owner = g_value_owner;
     g_value_owner = NULL;
     Environment *saved_owner = g_shadow_array_owner;
@@ -7378,6 +7415,7 @@ bool run_program(ASTNode *program, Environment *env) {
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
     g_value_owner = saved_value_owner;
+    g_owned_string_result = saved_string_origin;
     return result;
 }
 
@@ -7597,6 +7635,7 @@ static Value call_function_scoped(const char *name, Value *args, int arg_count, 
 }
 
 Value eval_call_function_internal(const char *name, Value *args, int count, Environment *env) {
+    const char *saved_string_origin = g_owned_string_result;
     Environment *saved_value_owner = g_value_owner;
     g_value_owner = env;
     Environment *saved_export = g_shadow_export_environment;
@@ -7607,10 +7646,12 @@ Value eval_call_function_internal(const char *name, Value *args, int count, Envi
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
     g_value_owner = saved_value_owner;
+    g_owned_string_result = saved_string_origin;
     return result;
 }
 
 Value call_function(const char *name, Value *args, int count, Environment *env) {
+    const char *saved_string_origin = g_owned_string_result;
     Environment *saved_value_owner = g_value_owner;
     g_value_owner = env;
     Environment *saved_owner = g_shadow_array_owner;
@@ -7624,6 +7665,7 @@ Value call_function(const char *name, Value *args, int count, Environment *env) 
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
     g_value_owner = saved_value_owner;
+    g_owned_string_result = saved_string_origin;
     return result;
 }
 
@@ -7632,6 +7674,7 @@ Value call_function(const char *name, Value *args, int count, Environment *env) 
  * ========================================================================== */
 
 Value repl_eval_node(ASTNode *node, Environment *env) {
+    const char *saved_string_origin = g_owned_string_result;
     Environment *saved_value_owner = g_value_owner;
     g_value_owner = NULL;
     Environment *saved_owner = g_shadow_array_owner;
@@ -7643,6 +7686,7 @@ Value repl_eval_node(ASTNode *node, Environment *env) {
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
     g_value_owner = saved_value_owner;
+    g_owned_string_result = saved_string_origin;
     return result;
 }
 

@@ -1,0 +1,15 @@
+{
+  "base": "18cd923e221965ecaeec5e810ccc13a25f3e8bf6",
+  "original_evaluator_and_binding_units_unchanged": true,
+  "delivery_plan_unchanged": true,
+  "production_full_suite_hashes": {
+    "src/env.c": "f2c0427f8131b581ede49561537fee514596966ed4e357f33109cdb7186e6af4",
+    "src/eval.c": "eb1ce409926067a71637eba568c19aae2f6a49a31af59f6f2e5b5989051889fd",
+    "src/nanolang.h": "5ef6163e0fea7d7d21e7488b5009a09e305f6e7af358763217a5c9975cb8c05a",
+    "src/eval/value_journal.inc": "a8bb47b5003748ee800c4c2b01c3e2e0e30757ee2c623594670fa53ace388334"
+  },
+  "final_fixture": {
+    "sha256": "8c68a05b0284aa90e66335dc8f175b89cc0b77f46f8ff3ec41110fcbb56502f1"
+  },
+  "fixture_refinement": "Only additional nine-mode/17-argument/computed/async/extern/same-address generation controls and explicit owned FFI setup; original full tests/runtime unchanged."
+}

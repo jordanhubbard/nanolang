@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "digest",
+    "exit": 1,
+    "no_report_published": true,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/original-cohort-17eb-20261130/verify-current-cohorts.py\", line 29, in <module>\n    assert path.stat().st_size==artifact['size_in_bytes'] and 'sha256:'+digest==artifact['digest']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "mode": "job-source",
+    "exit": 1,
+    "no_report_published": true,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/original-cohort-17eb-20261130/verify-current-cohorts.py\", line 17, in <module>\n    artifact=next(a for a in metadata if a['id']==artifact_id);path=base/(str(artifact_id)+'.zip');job=json.loads((base/(label+'.job.json')).read_text());assert job['head_sha']==REV and job['conclusion']=='success'\n                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  }
+]

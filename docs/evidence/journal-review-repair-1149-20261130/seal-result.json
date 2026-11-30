@@ -1,0 +1,10 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/journal-review-repair-1149-20261130/observations.tar.gz",
+  "bytes": 314471392,
+  "sha256": "a83cb19ade53db4ac28d1d56a880ae1ba76f3869098e749870f788134905d9d7",
+  "raw_bytes": 1548062342,
+  "elf_objects_and_images": 509,
+  "whole_journal_not_accepted": true,
+  "verified": true,
+  "members": 9041
+}

@@ -1038,6 +1038,7 @@ Value env_create_owned_tuple(Environment *env, Value *values, int count);
 void env_journal_record(Environment *env, Value value, bool managed_strings);
 void env_journal_store_field(Environment *env, Value owner, int field, Value value, bool fresh_string);
 bool env_journal_owns(const Environment *env, Value value);
+bool env_journal_discard_fresh(Environment *env, Value value);
 size_t env_journal_reclaimed_values(void);
 void env_define_runtime_var(Environment *env, const char *name, Type type, bool is_mut, Value value);
 void env_define_evaluated_runtime_var(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, ASTNode *expression, bool runtime_binding);

@@ -1,0 +1,15 @@
+{
+  "source": "17eb29a50bcde959a9d0d7186d32d7db6d72f6c0",
+  "workflow_sha256": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+  "declared_job_minutes": 180,
+  "declared_step_minutes": {
+    "Build fresh production tools": 10,
+    "Execute the complete original cache and worker gates": 150,
+    "Execute the original bootstrap with its default limits": 150,
+    "Execute the original native compiler and emitter suites": 30,
+    "Check compiler line boundaries and native length work": 10
+  },
+  "no_workflow_job_budget_environment": true,
+  "emitter_setup_seconds_in_frozen_fixture": 300,
+  "scope": "I verify declared source configuration; manifest1800/30 and actual native/refusal methods are separate runtime evidence."
+}

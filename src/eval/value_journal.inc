@@ -10,17 +10,22 @@ typedef struct {
     JournalPart part;
     bool owned;
 } JournalResource;
+typedef struct { Value value; uint64_t generation; } JournalChild;
 typedef struct {
     Value value;
+    uint64_t generation;
     bool owned;
     JournalResource *resources;
     size_t count, capacity;
+    JournalChild *record_children;
+    size_t child_count;
 } JournalValue;
 struct EnvValueJournal {
     JournalValue *values;
     size_t count, capacity;
     size_t *slots;
     size_t slot_count;
+    uint64_t next_generation;
 };
 static size_t s_journal_reclaimed;
 
@@ -108,9 +113,14 @@ void env_journal_record(Environment *env, Value value, bool managed_strings) {
     }
     /* An exported/freed address can name a new constructor generation. I keep
      * the old immutable history and index only the new generation. */
-    size_t index = journal->count++;
+    size_t index;
+    old = journal_find(env, value);
+    if (old && !old->owned && !old->count && !old->child_count)
+        index = (size_t)(old - journal->values);
+    else index = journal->count++;
     JournalValue *entry = &journal->values[index];
-    *entry = (JournalValue){.value = value, .owned = true};
+    if (journal->next_generation == UINT64_MAX) journal_failure();
+    *entry = (JournalValue){.value = value, .generation = ++journal->next_generation, .owned = true};
     journal->slots[journal_slot(journal, journal_key(value))] = index + 1;
     journal_resource(entry, (void *)journal_key(value), -1, JOURNAL_FREE, JOURNAL_BODY);
     Value *fields; int count;
@@ -133,8 +143,20 @@ void env_journal_record(Environment *env, Value value, bool managed_strings) {
             journal_resource(entry, record->field_names[i], -1, JOURNAL_FREE, JOURNAL_BODY);
         journal_resource(entry, record->field_names, -1, JOURNAL_FREE, JOURNAL_BODY);
     }
+    if (managed_strings && value.type != VAL_TUPLE && count) {
+        if ((size_t)count > SIZE_MAX / sizeof *entry->record_children) journal_failure();
+        entry->record_children = malloc((size_t)count * sizeof *entry->record_children);
+        if (!entry->record_children) journal_failure();
+    }
     for (int i = 0; i < count; ++i) {
         Value field = fields[i];
+        /* Only the deep constructor variants clone record children. A tuple
+         * and a shallow return/list copy borrow their aggregate fields. */
+        if (entry->record_children && field.type == VAL_STRUCT) {
+            JournalValue *child = journal_find(env, field);
+            if (child && child->owned)
+                entry->record_children[entry->child_count++] = (JournalChild){field, child->generation};
+        }
         if (field.type == VAL_STRING)
             journal_resource(entry, field.as.string_val, i,
                              managed_strings ? JOURNAL_STRING : JOURNAL_FREE, JOURNAL_TEXT);
@@ -188,21 +210,61 @@ static void env_journal_export_node(Environment *env, Value value) {
     free(given);
     entry->owned = false;
 }
+/* I release immutable resources without dereferencing an aggregate body. */
+static void journal_retire_entry(JournalValue *entry) {
+    if (entry->owned) ++s_journal_reclaimed;
+    entry->owned = false;
+    for (size_t i = 0; i < entry->count; ++i) {
+        JournalResource resource = entry->resources[i];
+        if (!resource.owned) continue;
+        if (resource.release == JOURNAL_STRING) gc_release(resource.pointer);
+        else if (resource.release == JOURNAL_SIGNATURE) free_function_signature(resource.pointer);
+        else free(resource.pointer);
+    }
+    free(entry->resources); free(entry->record_children);
+    entry->resources = NULL; entry->count = entry->capacity = 0;
+    entry->record_children = NULL; entry->child_count = 0;
+}
+
+/* My caller proves this is a completed fresh literal whose owned graph was
+ * copied. I retire only constructor-recorded deep children, never live fields. */
+bool env_journal_discard_fresh(Environment *env, Value value) {
+    JournalValue *root = journal_find(env, value);
+    if (!root || !root->owned) return false;
+    JournalChild *pending = NULL;
+    JournalChild current = {value, root->generation};
+    size_t count = 0, capacity = 0;
+    for (;;) {
+        JournalValue *entry = journal_find(env, current.value);
+        if (entry && entry->owned && entry->generation == current.generation) {
+            size_t needed = count + entry->child_count;
+            if (needed < count || needed > SIZE_MAX / sizeof *pending) journal_failure();
+            if (needed > capacity) {
+                size_t next = capacity ? capacity : 16;
+                while (next < needed) {
+                    if (next > SIZE_MAX / 2) journal_failure();
+                    next *= 2;
+                }
+                if (next > SIZE_MAX / sizeof *pending) journal_failure();
+                JournalChild *grown = realloc(pending, next * sizeof *grown);
+                if (!grown) journal_failure();
+                pending = grown; capacity = next;
+            }
+            for (size_t i = 0; i < entry->child_count; ++i)
+                pending[count++] = entry->record_children[i];
+            journal_retire_entry(entry);
+        }
+        if (!count) break;
+        current = pending[--count];
+    }
+    free(pending);
+    return true;
+}
+
 static void env_journal_clear(Environment *env) {
     struct EnvValueJournal *journal = env->value_journal;
     if (!journal) return;
-    for (size_t i = 0; i < journal->count; ++i) {
-        JournalValue *entry = &journal->values[i];
-        if (entry->owned) ++s_journal_reclaimed;
-        for (size_t j = 0; j < entry->count; ++j) {
-            JournalResource resource = entry->resources[j];
-            if (!resource.owned) continue;
-            if (resource.release == JOURNAL_STRING) gc_release(resource.pointer);
-            else if (resource.release == JOURNAL_SIGNATURE) free_function_signature(resource.pointer);
-            else free(resource.pointer);
-        }
-        free(entry->resources);
-    }
+    for (size_t i = 0; i < journal->count; ++i) journal_retire_entry(&journal->values[i]);
     free(journal->slots); free(journal->values); free(journal);
     env->value_journal = NULL;
 }

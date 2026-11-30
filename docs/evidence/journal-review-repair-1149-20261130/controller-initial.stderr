@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/fixed.py", line 7, in <module>
+    B=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix');overlays=['src/env.c','src/eval.c','src/nanolang.h','src/eval/value_journal.inc','tests/test_eval_value_journal.c'];overlay={n:sha(W/n) for n in overlays};save(Q/'fixed-overlay.json',overlay)
+                                                                                                                                                                                                                                                           ^^^
+NameError: name 'sha' is not defined
