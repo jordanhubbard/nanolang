@@ -1,6 +1,12 @@
 # My 5.1 compiler architecture and release order
 
+## My current 5.1 platform prerequisite acceptance
+
+- [ ] Under #1265/#1253/#976 I independently qualify the existing original Linux/Darwin run 46328777603 at integration ba3309aa87a8ae7ba6815e8b4049e7a3553ca25f. I retain complete API-bound archives and verify all members, actual executable/host formats, source/tool/image guards, original 17-step bootstrap with raw equality/install/no-C-seed behavior, native36/emitter12/line and complete cache/worker/array observations before updating acceptance. All four jobs now record terminal success; I retain the completed Darwin cache handle141553543639 rather than restart it from an observation timeout. I preserve Puck-owned #1252, all original policies and the independent source/sanitizer/final-candidate/publication gates.
+
 ## My owner-directed Coq implementation bridge
+
+- [x] Under #1289 I apply my owner's explicit future-formal-backlog decision for #1286/#1287 after independent Claude review. I bind their exact issue identities and the unchanged original 161-item plan in a separate current scope supplement. I refuse baseline overrides, missing/stale approval, altered identities and unapproved selections, preserve every product/test/budget/ruleset gate, and verify the actual shell boundary before completing this row.
 
 - [x] Under #1288/#1284 I address my independent Claude review before landing: restrict production capture to one closed integer/boolean return expression, refuse erased statements and unsupported forms, pin signed-arithmetic observations with model witnesses and exact captured literals, compare generated/versioned ML sets in both directions, preserve older-Bash empty-mount behavior and record gate-source hashes. My first repair exposes a missing workflow input in the sparse CI checkout; I retain that actual failure, include the hashed workflow and enforce the complete case count. My [review and qualification receipt](evidence/coq-bridge-review-20261129/README.md) records Claude's final no-blocking-findings source review at 4df7e399b4, 19 passing gate controls, both passing fresh proof/bridge workflows, all 83 exact validator results and seven admission refusals. The historical qualification pin and broader #1286/#1287 proofs remain unchanged.
 

@@ -1,0 +1,12 @@
+{
+  "approved": true,
+  "owner_message": "Future formal backlog (Recommended)",
+  "source": "User reply to request_user_input_async call_8e635f8e8ee7460eaa2502afba703773, item 0",
+  "issue_numbers": [
+    1286,
+    1287
+  ],
+  "recorded_at_utc": "2026-11-30T02:01:09.912362+00:00",
+  "question": "Should #1286 (machine-integer correspondence) and #1287 (broader representation/VM proofs) stay in a future formal-assurance backlog, or become requirements for 5.1?",
+  "current_product_defects_waived": false
+}

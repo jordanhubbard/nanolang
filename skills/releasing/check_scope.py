@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -17,9 +18,15 @@ def main() -> int:
     parser.add_argument('--repo', required=True)
     parser.add_argument('--version', required=True)
     parser.add_argument('--plan', type=Path, required=True)
+    parser.add_argument('--supplement', type=Path,
+                        help='I otherwise load RELEASE_SCOPE_SUPPLEMENT.json beside the base plan when present.')
     args = parser.parse_args()
     try:
-        plan = json.loads(args.plan.read_text())
+        plan_raw = args.plan.read_bytes()
+        plan = json.loads(plan_raw)
+        supplement_path = args.supplement or args.plan.with_name('RELEASE_SCOPE_SUPPLEMENT.json')
+        supplement = (json.loads(supplement_path.read_bytes())
+                      if args.supplement or supplement_path.exists() else None)
         rows = []
         for command in ('issue', 'pr'):
             result = subprocess.run(
@@ -28,7 +35,8 @@ def main() -> int:
                 check=True, capture_output=True, text=True,
             )
             rows.append(json.loads(result.stdout))
-        found = blockers(rows[0], rows[1], args.version, plan, args.repo)
+        found = blockers(rows[0], rows[1], args.version, plan, args.repo,
+                         supplement, hashlib.sha256(plan_raw).hexdigest())
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         print(f'I could not verify release scope: {error}', file=sys.stderr)
         return 2

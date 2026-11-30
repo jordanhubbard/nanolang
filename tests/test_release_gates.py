@@ -14,6 +14,7 @@ installed.
 from __future__ import annotations
 
 import os
+import hashlib
 import json
 import shutil
 import subprocess
@@ -369,6 +370,110 @@ sys.exit(9)
         issue["body"] = "I retain an unrelated v15.4.0 contract."
         result = self.gate([issue], version="5.4.0")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def formal_item(self, number=90001):
+        return dict(number=number, title="My future formal-assurance theorem",
+                    body="I retain a future correspondence proof, with every existing product gate intact.",
+                    url="https://example.invalid/" + str(number), labels=[], milestone=None)
+
+    def write_formal_review(self, items):
+        data = dict(schema=1, repository="jordanhubbard/nanolang",
+                    base_plan_sha256=hashlib.sha256(self.plan_path.read_bytes()).hexdigest(),
+                    approval=dict(approved=True, owner_message="I approve this test fixture only.",
+                                  source="unit-test fixture", issue_numbers=[row["number"] for row in items]),
+                    primary_allocation_changed=False, current_product_defects_waived=False,
+                    test_selections_changed=False, assertions_changed=False,
+                    timeouts_changed=False, ruleset_changed=False,
+                    assignments=[dict(kind="issue", number=row["number"], delivery=None,
+                                      milestone_number=None, review_kind="future-formal-assurance",
+                                      original_title=row["title"], rationale="I retain future formal work.",
+                                      reviewed_body_sha256=hashlib.sha256(row["body"].encode()).hexdigest())
+                                 for row in items])
+        self.supplement_path = self.plan_path.with_name("RELEASE_SCOPE_SUPPLEMENT.json")
+        self.supplement_path.write_text(json.dumps(data))
+        return data
+
+    def test_exact_approved_formal_supplement_passes_actual_shell(self):
+        issue = self.formal_item()
+        self.write_formal_review([issue])
+        result = self.gate([issue])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_absent_formal_supplement_keeps_unknown_work_blocking(self):
+        result = self.gate([self.formal_item()])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unregistered work", result.stderr)
+
+    def test_changed_formal_identity_or_release_assignment_blocks(self):
+        original = self.formal_item()
+        self.write_formal_review([original])
+        changes = [dict(body=original["body"] + " I now report a product defect."),
+                   dict(title="My changed formal contract"),
+                   dict(milestone=dict(title="v5.2.0", number=4)),
+                   dict(labels=[dict(name="release/v5.1.0")])]
+        for change in changes:
+            with self.subTest(change=change):
+                result = self.gate([{**original, **change}])
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_formal_supplement_requires_approval_and_exact_base(self):
+        issue = self.formal_item()
+        original = self.write_formal_review([issue])
+        mutants = []
+        for key, value in [("approved", False), ("owner_message", ""), ("source", ""),
+                           ("issue_numbers", [90002])]:
+            data = json.loads(json.dumps(original)); data["approval"][key] = value; mutants.append(data)
+        for key, value in [("base_plan_sha256", "0" * 64), ("repository", "other/repository")]:
+            data = json.loads(json.dumps(original)); data[key] = value; mutants.append(data)
+        for key in ("primary_allocation_changed", "current_product_defects_waived",
+                    "test_selections_changed", "assertions_changed", "timeouts_changed", "ruleset_changed"):
+            data = json.loads(json.dumps(original)); data[key] = True; mutants.append(data)
+        for data in mutants:
+            with self.subTest(data=data):
+                self.supplement_path.write_text(json.dumps(data))
+                result = self.gate([issue])
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("I could not verify release scope", result.stderr)
+
+    def test_formal_supplement_cannot_override_a_baseline_blocker(self):
+        issue = self.formal_item(1252)
+        self.write_formal_review([issue])
+        result = self.gate([issue])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("baseline overrides", result.stderr)
+
+    def test_formal_supplement_cannot_duplicate_or_expand_the_approved_selection(self):
+        issue = self.formal_item()
+        original = self.write_formal_review([issue])
+        for change in ("duplicate", "new-issue"):
+            data = json.loads(json.dumps(original))
+            data["assignments"].append(dict(data["assignments"][0]))
+            if change == "new-issue": data["assignments"][-1]["number"] = 90002
+            with self.subTest(change=change):
+                self.supplement_path.write_text(json.dumps(data))
+                result = self.gate([issue])
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("I could not verify release scope", result.stderr)
+
+    def test_formal_review_preserves_unknown_and_current_product_blockers(self):
+        issue = self.formal_item()
+        self.write_formal_review([issue])
+        for other in (self.formal_item(90002), self.item(1252, "v5.1.0", 3)):
+            with self.subTest(number=other["number"]):
+                result = self.gate([issue, other])
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("issue #" + str(other["number"]), result.stderr)
+                self.assertNotIn("issue #90001:", result.stderr)
+
+    def test_formal_review_never_turns_query_failure_or_malformed_review_green(self):
+        issue = self.formal_item()
+        self.write_formal_review([issue])
+        result = self.gate([issue], NANO_SCOPE_QUERY_FAILURE="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.supplement_path.write_text("[]")
+        result = self.gate([issue])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("I could not verify release scope", result.stderr)
 
 
 if __name__ == "__main__":

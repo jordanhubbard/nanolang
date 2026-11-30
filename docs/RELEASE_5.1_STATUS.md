@@ -1,5 +1,15 @@
 # My 5.1 release ledger
 
+## My current integration observation — 2026-11-30 UTC
+
+My qualified-source checkpoint is ba3309aa87a8ae7ba6815e8b4049e7a3553ca25f after merged PR1285. The reviewed Coq bridge closes only #1284/#1288; my owner keeps broader formal follow-ons #1286/#1287 open in the future formal backlog under [#1289](https://github.com/jordanhubbard/nanolang/issues/1289). My [scope supplement](RELEASE_SCOPE_SUPPLEMENT.json) records that exact decision and preserves the historical plan bytes; all existing product gates remain required. My approved 33/20/1/1 primary allocation is unchanged.
+
+Existing original qualification [run46328777603](https://github.com/jordanhubbard/nanolang/actions/runs/46328777603) records successful Linux bootstrap141553543865, Linux cache141553543930 and Darwin bootstrap141553543948 jobs. Their terminal logs report fresh native36/emitter12/line results; Darwin cache141553543639 now also records terminal success. All four jobs pass at ba3309; complete independent artifact acceptance remains pending. I prepare [independent complete archive inspection](evidence/current-platform-original-ba3309-20261130/README.md) under #1265/#1253/#976 and retain the live job rather than restarting it. These API/log observations do not yet accept archived images, source guards or the whole candidate.
+
+Puck #1252/module_builder.c and sanitizer restoration #1053 remain required, followed by the full source/retirement/corpus/current-platform/CI/documentation/publication obligations. A read-only Puck inventory identifies no new committed owner repair and no uncommitted module_builder.c change in its 17 registered worktrees. Root PR1168 remains draft; the conservative release-scope gate still blocks release. No approval, proof completion or product acceptance is inferred from a pending response or queued worker.
+
+This section is my current observation. The dated checkpoints below retain their earlier sources and acceptance boundaries.
+
 ## My integrated native repair — 2026-11-29
 
 I merge [PR1283](https://github.com/jordanhubbard/nanolang/pull/1283) at81fe10501d with the exact qualified0717673390 tree,and close scoped repair1282. My [integration receipt](evidence/native-corpus-integration-1282-20261129/README.md) binds both preserved parents,all237 added-route passes on Linux ARM64/Linux X64/Darwin ARM64,all59 focused repair methods and passing exact-head proof/guide checks. The unchanged live delivery reader verifies161 registered items and the approved33/20/1/1 allocation. The owner supersedes the prior integration hold.

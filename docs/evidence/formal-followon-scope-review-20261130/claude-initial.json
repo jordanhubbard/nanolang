@@ -1,0 +1,11 @@
+{
+  "session_id": "63cadc71-dfaa-4a9b-bc0c-8eb377049ed1",
+  "num_turns": 32,
+  "duration_ms": 85128,
+  "is_error": false,
+  "permission_denials": [],
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "review_sha256": "cf5b7ed236f2060658aad514a72b15a406738ad158375f047aee5357b12679ab"
+}

@@ -50,6 +50,53 @@ def approved_assignments(plan: dict, repository: str) -> dict:
     return assignments
 
 
+def approved_supplement_assignments(supplement: dict, repository: str,
+                                    plan_sha256: str, baseline: dict) -> dict:
+    """I add only newly reviewed formal follow-ons to an unchanged base plan."""
+    if (not isinstance(supplement, dict) or supplement.get('schema') != 1
+            or not isinstance(supplement.get('repository'), str)
+            or supplement['repository'].casefold() != repository.casefold()
+            or not isinstance(plan_sha256, str)
+            or not re.fullmatch('[0-9a-f]{64}', plan_sha256)
+            or supplement.get('base_plan_sha256') != plan_sha256):
+        raise ScopeError('I require the exact approved base plan for supplemental reviews.')
+    approval = supplement.get('approval')
+    if (not isinstance(approval, dict) or approval.get('approved') is not True
+            or not isinstance(approval.get('owner_message'), str) or not approval['owner_message'].strip()
+            or not isinstance(approval.get('source'), str) or not approval['source'].strip()):
+        raise ScopeError('I require explicit owner approval for new formal-work dispositions.')
+    for field in ('primary_allocation_changed', 'current_product_defects_waived',
+                  'test_selections_changed', 'assertions_changed', 'timeouts_changed',
+                  'ruleset_changed'):
+        if supplement.get(field) is not False:
+            raise ScopeError('I retain every original product, test, budget and repository gate.')
+    rows = supplement.get('assignments')
+    numbers = approval.get('issue_numbers')
+    if (not isinstance(rows, list) or not rows or not isinstance(numbers, list)
+            or any(type(number) is not int or number <= 0 for number in numbers)
+            or len(numbers) != len(set(numbers))):
+        raise ScopeError('I require an explicit, nonempty approved formal follow-on selection.')
+    result = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ScopeError('I require structured supplemental reviews.')
+        key = (row.get('kind'), row.get('number'))
+        if (key[0] != 'issue' or type(key[1]) is not int or key[1] <= 0
+                or key in baseline or key in result or 'delivery' not in row
+                or 'milestone_number' not in row or row.get('delivery') is not None
+                or row.get('milestone_number') is not None
+                or row.get('review_kind') != 'future-formal-assurance'
+                or not isinstance(row.get('original_title'), str) or not row['original_title']
+                or not isinstance(row.get('rationale'), str) or not row['rationale']
+                or not isinstance(row.get('reviewed_body_sha256'), str)
+                or not re.fullmatch('[0-9a-f]{64}', row['reviewed_body_sha256'])):
+            raise ScopeError('I refuse baseline overrides, duplicates or unbound supplemental exceptions.')
+        result[key] = row
+    if {number for _, number in result} != set(numbers):
+        raise ScopeError('I require the supplemental selection to match the exact owner decision.')
+    return result
+
+
 def _mentions(text: str, version: str) -> bool:
     full = version.removeprefix('v')
     family = '.'.join(full.split('.')[:2])
@@ -91,8 +138,12 @@ def blocks_release(kind: str, item: dict, version: str, plan: dict, assignments:
     return False, 'I retain this approved later or infrastructure contract at its actual destination.'
 
 
-def blockers(issues: list, prs: list, version: str, plan: dict, repository: str) -> list[dict]:
+def blockers(issues: list, prs: list, version: str, plan: dict, repository: str,
+             supplement: dict | None = None, plan_sha256: str | None = None) -> list[dict]:
     assignments = approved_assignments(plan, repository)
+    if supplement is not None:
+        assignments.update(approved_supplement_assignments(
+            supplement, repository, plan_sha256, assignments))
     result = []
     for kind, rows in (('issue', issues), ('pr', prs)):
         if not isinstance(rows, list) or len(rows) >= 1000:
