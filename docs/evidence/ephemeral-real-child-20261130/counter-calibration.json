@@ -1,0 +1,18 @@
+[
+  {
+    "phase": "before",
+    "static": 0,
+    "carrier": 0,
+    "counter": 0
+  },
+  {
+    "phase": "after",
+    "static": 1,
+    "carrier": 1,
+    "counter": 2
+  },
+  {
+    "phase": "exited",
+    "exit": 0
+  }
+]

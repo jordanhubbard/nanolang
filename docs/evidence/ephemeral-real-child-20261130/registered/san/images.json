@@ -1,0 +1,74 @@
+{
+  "test_eval_ephemeral_arrays_default": {
+    "sha256": "f7f6b4f45ca5c4774bd7adb90e3939f7a4334e2ebc93e226e6d7d44ef91e1c32",
+    "bytes": 33186056,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  },
+  "test_eval_caller_root_handoff": {
+    "sha256": "0329575152d8aee249a26d80fdde05a19843e31bd3bf918ec36e976b550bf433",
+    "bytes": 33275952,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  },
+  "test_eval_shadow_array_boundaries": {
+    "sha256": "f01e5ef0650d223b825d417551e1ab791d372136781c3c155e85521b58b61298",
+    "bytes": 33263400,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  },
+  "test_eval_shadow_array_review": {
+    "sha256": "266d5f9548a8bcbf62c045d157f49c0dbc328271e9554b7b9e011d5b7ecb5e8e",
+    "bytes": 33287384,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  },
+  "test_eval_shadow_array_entries": {
+    "sha256": "a334e15c43f7b204eaa24679dbd5d4b76c773576531a1bbae78e265d9b7978ec",
+    "bytes": 33287616,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  },
+  "test_eval_shadow_array_partial": {
+    "sha256": "f1f39be65b648039bca187bb45467a3994a501fb852698a50ec8f8200fc66443",
+    "bytes": 33273664,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  },
+  "test_env_shadow_array_depth": {
+    "sha256": "871b760211780177d5d98cb8d81158dd1ae45eda1afc49ca453c0d4c1cf17792",
+    "bytes": 33185080,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  },
+  "test_env_shadow_array_width": {
+    "sha256": "cb0b51e821e249d0282389031a24f4e8b74502c256dd6fc135aa7c29af75b71d",
+    "bytes": 33178224,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  },
+  "test_env_shadow_array_refusals": {
+    "sha256": "033f7c9ca0b67c65603f9ecbe20b35a786505f621405fb100170dff41226d333",
+    "bytes": 33183008,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": true,
+    "ubsan": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+    "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+    "test-shadow-array-ownership"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/real-child-1266-20261130/san-registered-source",
+  "exit": 0,
+  "seconds": 23.593822814000305,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1"
+}

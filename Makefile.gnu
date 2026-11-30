@@ -8760,3 +8760,52 @@ test-formal-bridge: formal-bridge-producer
 	python3 scripts/formal_bridge_cases.py --producer $(OBJ_DIR)/formal_constant_fold_bridge --output "$$bridge_root/cases"; \
 	bash scripts/check_proofs_container.sh --bridge-cases "$$bridge_root/cases" --evidence "$$bridge_root/checked"; \
 	printf '%s\n' "$$bridge_root" > .test_output/formal-bridge-latest
+
+# I keep ordinary shadow ownership and every retained boundary executable.
+.PHONY: test-eval-shadow-array-review test-eval-shadow-array-entries test-eval-shadow-array-partial test-env-shadow-array-depth test-env-shadow-array-width test-shadow-array-ownership
+
+test-eval-shadow-array-review: build-eval-shadow-array-review
+	$(OBJ_DIR)/test_eval_shadow_array_review container
+	$(OBJ_DIR)/test_eval_shadow_array_review pending
+	$(OBJ_DIR)/test_eval_shadow_array_review completed
+	$(OBJ_DIR)/test_eval_shadow_array_review foreign-child
+	$(OBJ_DIR)/test_eval_shadow_array_review cross-environment
+	$(OBJ_DIR)/test_eval_shadow_array_review post-scope-return
+	$(OBJ_DIR)/test_eval_shadow_array_review post-scope-argument
+
+test-eval-shadow-array-entries: build-eval-shadow-array-entries
+	$(OBJ_DIR)/test_eval_shadow_array_entries repl-return
+	$(OBJ_DIR)/test_eval_shadow_array_entries repl-argument
+	$(OBJ_DIR)/test_eval_shadow_array_entries program-argument
+	$(OBJ_DIR)/test_eval_shadow_array_entries reentrant-repl-same
+	$(OBJ_DIR)/test_eval_shadow_array_entries reentrant-repl-cross
+	$(OBJ_DIR)/test_eval_shadow_array_entries reentrant-program-same
+	$(OBJ_DIR)/test_eval_shadow_array_entries reentrant-program-cross
+
+test-eval-shadow-array-partial: build-eval-shadow-array-partial
+	$(OBJ_DIR)/test_eval_shadow_array_partial scalar 1
+	$(OBJ_DIR)/test_eval_shadow_array_partial string 1
+	$(OBJ_DIR)/test_eval_shadow_array_partial record 1
+	$(OBJ_DIR)/test_eval_shadow_array_partial nested-record 1
+	$(OBJ_DIR)/test_eval_shadow_array_partial first-element 0
+	$(OBJ_DIR)/test_eval_shadow_array_partial map-normal 5
+	$(OBJ_DIR)/test_eval_shadow_array_partial map-escape 4
+	$(OBJ_DIR)/test_eval_shadow_array_partial filter-normal 5
+	$(OBJ_DIR)/test_eval_shadow_array_partial filter-escape 3
+	$(OBJ_DIR)/test_eval_shadow_array_partial reduce-normal 4
+	$(OBJ_DIR)/test_eval_shadow_array_partial reduce-escape 3
+
+test-env-shadow-array-depth: build-env-shadow-array-depth
+	$(OBJ_DIR)/test_env_shadow_array_depth 250000 registry
+	$(OBJ_DIR)/test_env_shadow_array_depth 250000 binding
+	$(OBJ_DIR)/test_env_shadow_array_depth graph
+
+test-env-shadow-array-width: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_shadow_array_width tests/test_env_shadow_array_width.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_env_shadow_array_width registry
+	$(OBJ_DIR)/test_env_shadow_array_width binding
+	$(OBJ_DIR)/test_env_shadow_array_width export
+
+test-shadow-array-ownership: test-eval-ephemeral-arrays-default test-eval-caller-root-handoff test-eval-shadow-array-boundaries test-repl-result-scopes test-eval-shadow-array-review test-eval-shadow-array-entries test-eval-shadow-array-partial test-env-shadow-array-depth test-env-shadow-array-width test-env-shadow-array-refusals
+
+test-units: test-shadow-array-ownership

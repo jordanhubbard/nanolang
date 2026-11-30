@@ -1,0 +1,16 @@
+{
+  "path": "tests/support/ephemeral_array_cases.inc",
+  "sha256": "5384240d0c832fb7b3cc5104d5533e22f7eb241cd39cd0545e9f67aa6f09f5bd",
+  "cases": [
+    "scalar-argument",
+    "string-argument",
+    "nested-argument",
+    "empty-local-argument",
+    "repeated-arguments",
+    "early-return",
+    "returned-local-alias",
+    "global-escape-and-replacement",
+    "shadow-only-argument",
+    "global-shared-positive"
+  ]
+}

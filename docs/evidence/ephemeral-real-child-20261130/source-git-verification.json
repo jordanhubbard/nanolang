@@ -1,0 +1,32 @@
+{
+  "prior": {
+    "revision": "bbff85ada6424ecd4857a9f3548c8f8088c15171",
+    "inputs": 3951,
+    "git_blobs_match": true,
+    "source_tar_sha256": "f7dcbd47adfe7766b4478b27e33a8c92d4c4ce883aed2f793d2a168117bab221"
+  },
+  "current": {
+    "revision": "67346c2b877ec1cb6a8648b762c6cbfe9fc2a4f7",
+    "inputs": 3961,
+    "git_blobs_match": true,
+    "source_tar_sha256": "08549a15c26dae9bd65385a7ea01c1e90d89af3f3a3eef15eb1b578e3fab928c"
+  },
+  "normal-registered": {
+    "base_revision": "67346c2b877ec1cb6a8648b762c6cbfe9fc2a4f7",
+    "inputs": 3962,
+    "base_git_blobs_and_overlays_match": true,
+    "overlay": {
+      "Makefile.gnu": "296a3ab5cb4f681fff9b19dfdfd0de0bdf3485c3b7134b8a7cc5d1cc1a524ae1",
+      "tests/test_env_shadow_array_width.c": "b7ac1b443eb145297049861eef4b613ce911739d5c44354d46e668a2d5deaff7"
+    }
+  },
+  "san-registered": {
+    "base_revision": "67346c2b877ec1cb6a8648b762c6cbfe9fc2a4f7",
+    "inputs": 3962,
+    "base_git_blobs_and_overlays_match": true,
+    "overlay": {
+      "Makefile.gnu": "296a3ab5cb4f681fff9b19dfdfd0de0bdf3485c3b7134b8a7cc5d1cc1a524ae1",
+      "tests/test_env_shadow_array_width.c": "b7ac1b443eb145297049861eef4b613ce911739d5c44354d46e668a2d5deaff7"
+    }
+  }
+}

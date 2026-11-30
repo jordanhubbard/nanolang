@@ -1,0 +1,15 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/ephemeral-real-child-20261130/native-artifacts.tar.gz",
+  "archive_sha256": "e23052c7012e7c8f883e995042789d10b58f2232b34d790840ae7d929f8d2651",
+  "archive_bytes": 151016967,
+  "member_count": 334,
+  "raw_bytes": 863843288,
+  "runtime_product": "d16ea227578bd8599667b06a3c420d1662c4d627",
+  "prototype_base": "67346c2b877ec1cb6a8648b762c6cbfe9fc2a4f7",
+  "overlay": {
+    "Makefile.gnu": "296a3ab5cb4f681fff9b19dfdfd0de0bdf3485c3b7134b8a7cc5d1cc1a524ae1",
+    "tests/test_env_shadow_array_width.c": "b7ac1b443eb145297049861eef4b613ce911739d5c44354d46e668a2d5deaff7"
+  },
+  "scope": "Linux ARM64 component and supervised-child observations; not full sanitizer/platform/release acceptance"
+}
+native_images 49
