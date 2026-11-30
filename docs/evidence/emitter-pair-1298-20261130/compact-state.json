@@ -1,0 +1,37 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "label": "compact-units",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE",
+        "test-env-shared-values",
+        "bin/nanoc_c"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/emitter-pair-1298-20261130/compact-source",
+      "exit": 0,
+      "seconds": 3.772716024017427,
+      "deadline_seconds": 600,
+      "shadow_seconds": 10
+    },
+    {
+      "label": "compact-emitter",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/emitter-pair-1298-20261130/compact-source/bin/nanoc_c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/emitter-pair-1298-20261130/compact-source/tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/emitter-pair-1298-20261130/products/compact-emitter"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/emitter-pair-1298-20261130/compact-source",
+      "exit": 0,
+      "seconds": 29.716897037025774,
+      "deadline_seconds": 300,
+      "shadow_seconds": 10
+    }
+  ]
+}

@@ -10,7 +10,7 @@ typedef struct {
     JournalPart part;
     bool owned;
 } JournalResource;
-typedef struct { Value value; uint64_t generation; } JournalChild;
+typedef struct { StructValue *record; uint64_t generation; } JournalChild;
 typedef struct JournalValue {
     Value value;
     uint64_t generation;
@@ -167,19 +167,25 @@ void env_journal_record(Environment *env, Value value, bool managed_strings) {
             journal_resource(entry, record->field_names[i], -1, JOURNAL_FREE, JOURNAL_BODY);
         journal_resource(entry, record->field_names, -1, JOURNAL_FREE, JOURNAL_BODY);
     }
-    if (managed_strings && value.type != VAL_TUPLE && count) {
-        if ((size_t)count > SIZE_MAX / sizeof *entry->record_children) journal_failure();
-        entry->record_children = malloc((size_t)count * sizeof *entry->record_children);
-        if (!entry->record_children) journal_failure();
+    size_t record_slots = 0;
+    if (managed_strings && value.type != VAL_TUPLE) {
+        for (int i = 0; i < count; ++i)
+            if (fields[i].type == VAL_STRUCT) ++record_slots;
     }
     for (int i = 0; i < count; ++i) {
         Value field = fields[i];
         /* Only the deep constructor variants clone record children. A tuple
          * and a shallow return/list copy borrow their aggregate fields. */
-        if (entry->record_children && field.type == VAL_STRUCT) {
+        if (record_slots && field.type == VAL_STRUCT) {
             JournalValue *child = journal_find(env, field);
-            if (child && child->owned)
-                entry->record_children[entry->child_count++] = (JournalChild){field, child->generation};
+            if (child && child->owned) {
+                if (!entry->record_children) {
+                    if (record_slots > SIZE_MAX / sizeof *entry->record_children) journal_failure();
+                    entry->record_children = malloc(record_slots * sizeof *entry->record_children);
+                    if (!entry->record_children) journal_failure();
+                }
+                entry->record_children[entry->child_count++] = (JournalChild){field.as.struct_val, child->generation};
+            }
         }
         if (field.type == VAL_STRING)
             journal_resource(entry, field.as.string_val, i,
@@ -280,11 +286,12 @@ bool env_journal_discard_fresh(Environment *env, Value value) {
     JournalValue *root = journal_find(env, value);
     if (!root || !root->owned) return false;
     JournalChild *pending = NULL;
-    JournalChild current = {value, root->generation};
+    Value current = value;
+    uint64_t generation = root->generation;
     size_t count = 0, capacity = 0;
     for (;;) {
-        JournalValue *entry = journal_find(env, current.value);
-        if (entry && entry->owned && entry->generation == current.generation && entry->owners.count <= 1) {
+        JournalValue *entry = journal_find(env, current);
+        if (entry && entry->owned && entry->generation == generation && entry->owners.count <= 1) {
             size_t needed = count + entry->child_count;
             if (needed < count || needed > SIZE_MAX / sizeof *pending) journal_failure();
             if (needed > capacity) {
@@ -303,7 +310,9 @@ bool env_journal_discard_fresh(Environment *env, Value value) {
             journal_retire_entry(entry);
         }
         if (!count) break;
-        current = pending[--count];
+        JournalChild child = pending[--count];
+        current = (Value){.type = VAL_STRUCT, .as.struct_val = child.record};
+        generation = child.generation;
     }
     free(pending);
     return true;

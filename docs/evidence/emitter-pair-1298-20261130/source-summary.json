@@ -1,0 +1,33 @@
+{
+  "prior": {
+    "git_revision": "17eb29a50bcde959a9d0d7186d32d7db6d72f6c0",
+    "input_count": 3951,
+    "production_overlay": []
+  },
+  "compact": {
+    "git_revision": "0cecb19ee5447ae68ac275471155112c65279875",
+    "input_count": 3968,
+    "production_overlay": [
+      "src/eval/value_journal.inc"
+    ]
+  },
+  "gates-normal": {
+    "git_revision": "0cecb19ee5447ae68ac275471155112c65279875",
+    "input_count": 3968,
+    "production_overlay": [
+      "src/eval/value_journal.inc"
+    ]
+  },
+  "gates-san": {
+    "git_revision": "0cecb19ee5447ae68ac275471155112c65279875",
+    "input_count": 3968,
+    "production_overlay": [
+      "src/eval/value_journal.inc"
+    ]
+  },
+  "full_source_pin_manifest": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/emitter-pair-1298-20261130/source-pins.json",
+    "bytes": 4723231,
+    "sha256": "55cdc4b4402ca54e854dba3033a9b3d3408f905ace014b9474100dacd7d7031b"
+  }
+}

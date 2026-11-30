@@ -1,0 +1,11 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/emitter-pair-1298-20261130/observations.tar.gz",
+  "bytes": 537811541,
+  "sha256": "118f7a09ed62cdb95e73d0ac29212bc266f83cbd861146915834132923d9a72f",
+  "raw_bytes": 3525324593,
+  "elf_objects_and_images": 3575,
+  "whole_journal_source_accepted": true,
+  "canonical_and_platform_acceptance_pending": true,
+  "verified": true,
+  "members": 48760
+}
