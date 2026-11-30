@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "wrong-artifact-digest",
+    "argv": [
+      "python3",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/original-cohort-46401852366-20261130/verify-current-cohorts.py",
+      "--root",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/original-cohort-46401852366-20261130/wrong-artifact-digest",
+      "--repo",
+      "/home/jkh/Src/nanolang"
+    ],
+    "exit": 1,
+    "refused": true,
+    "no_report_published": true
+  },
+  {
+    "mode": "wrong-job-source",
+    "argv": [
+      "python3",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/original-cohort-46401852366-20261130/verify-current-cohorts.py",
+      "--root",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/original-cohort-46401852366-20261130/wrong-job-source",
+      "--repo",
+      "/home/jkh/Src/nanolang"
+    ],
+    "exit": 1,
+    "refused": true,
+    "no_report_published": true
+  }
+]

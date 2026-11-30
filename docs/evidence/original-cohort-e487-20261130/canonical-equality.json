@@ -1,0 +1,20 @@
+{
+  "qualified_source": "e48781c122273e945a80f3afdb2577ae2f146872",
+  "canonical": "0ed2e3b6717213f9f57f09635864fbd2f87a855c",
+  "changed_paths": [
+    "docs/ROADMAP.md",
+    "docs/evidence/parser-canonical-1290-20261130/README.md",
+    "docs/evidence/parser-canonical-1290-20261130/artifact-verification.json",
+    "docs/evidence/parser-canonical-1290-20261130/artifacts-api.json",
+    "docs/evidence/parser-canonical-1290-20261130/claude-final.json",
+    "docs/evidence/parser-canonical-1290-20261130/claude-review.json",
+    "docs/evidence/parser-canonical-1290-20261130/fetch-failure.json",
+    "docs/evidence/parser-canonical-1290-20261130/git-object-storage.json",
+    "docs/evidence/parser-canonical-1290-20261130/landing.json",
+    "docs/evidence/parser-canonical-1290-20261130/postmerge-run.json",
+    "docs/evidence/parser-canonical-1290-20261130/pr.json",
+    "docs/evidence/parser-canonical-1290-20261130/run.json",
+    "docs/evidence/parser-canonical-1290-20261130/source-verification.json"
+  ],
+  "only_documentation_changed": true
+}

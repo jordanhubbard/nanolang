@@ -1,0 +1,145 @@
+{
+  "scope": "I retain the full original four ZIPs and independent-reader metadata; no whole-release acceptance.",
+  "files": {
+    "prior-verify-linux-bootstrap.py": {
+      "bytes": 13103,
+      "sha256": "4cf8c9ed99217973b6252263ccd8a51d1f7fb4631c7bfc4b013002650da3bd14"
+    },
+    "reader-correction.md": {
+      "bytes": 432,
+      "sha256": "bb4750dd552d3ff8b8d04a0a1c2c175e092ab353eaf6d55a4b42f13d48fdab76"
+    },
+    "workflow.yml": {
+      "bytes": 13557,
+      "sha256": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db"
+    },
+    "verify-current-cohorts.py": {
+      "bytes": 14598,
+      "sha256": "9e56649741d79bf4d646b014081e1f69b0424def49f156a1907ed58454af0906"
+    },
+    "claude-reader-review.json": {
+      "bytes": 10155,
+      "sha256": "13f430a9e3ce9506936120e141d2c40113fadc441602c8651384136a942cd8dc"
+    },
+    "reader-negative-controls.json": {
+      "bytes": 959,
+      "sha256": "e861275193e9d28a4b47d6207f9fb940a0ed94efd029c8b285b911df88071624"
+    },
+    "15371783183.zip": {
+      "bytes": 68918722,
+      "sha256": "cdb67441bf266f7ea563fae5fcdb2513acebcf38827bdd20c65d111237351963"
+    },
+    "15372316650.zip": {
+      "bytes": 127433175,
+      "sha256": "8a00e3922ced1a29767e347ce64bbceaff2426c2cf2b343b8a2b1b8c8414a045"
+    },
+    "15371638816.zip": {
+      "bytes": 75103560,
+      "sha256": "60457b16187322884b68a28947b09e9a749bdbc0326bedb4377312fcd7f31520"
+    },
+    "reader-initial.stderr": {
+      "bytes": 309,
+      "sha256": "d7dc2b14f72e98193d57feb14cd2955ff6bff084d70c437ba5344b8f84f7af79"
+    },
+    "workflow-policy.json": {
+      "bytes": 747,
+      "sha256": "8ea0447ad18aa760584a978536186d4b70a48367ecf58dde21e9b2bb3430c877"
+    },
+    "canonical-equality.json": {
+      "bytes": 1048,
+      "sha256": "b6086d5b8bba27a938dfa84d204f09d643066634e27574e35562cbc9d4d0b7cf"
+    },
+    "reader-refusals.json": {
+      "bytes": 1264,
+      "sha256": "f446f62a0e02c41b9ab8f410b064720d1f244a32904049f215081bc61e9e9e3b"
+    },
+    "linux-bootstrap.job.json": {
+      "bytes": 6796,
+      "sha256": "68f7e94655d4613cdf976bedcffe0da519a2bd2c514d911b556ebf564903eca0"
+    },
+    "reader.stdout": {
+      "bytes": 4944,
+      "sha256": "16bdd4c40e5587cb7c1e4abf22db673d37e80354d7576c6fc27aece0daafcca6"
+    },
+    "darwin-cache.job.json": {
+      "bytes": 6808,
+      "sha256": "a67163d41c4f0b2a14cc2a13232d5fa971eb0aa5b6b0ed531de664dbea438b11"
+    },
+    "claude-reader-review.stderr": {
+      "bytes": 276,
+      "sha256": "c5bc22c13b62433f96f2c67b08cf488ddb28fa06e950e0614b12bd15bffb524d"
+    },
+    "check-workflow-policy.py": {
+      "bytes": 1797,
+      "sha256": "a51d907ca4ea98a34577c20196017d4eb94734c209bff2857c131df3e83b712f"
+    },
+    "reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "member-manifest.json": {
+      "bytes": 1694754,
+      "sha256": "5e5bc08052dcd18ffe5153cd191f13576f574bc04b98495706d12f8435b6f705"
+    },
+    "15372316650-bootstrap.json": {
+      "bytes": 158834,
+      "sha256": "a8e9870163e7b70f0ad4032e37296f51da426edff099a5fa33386d58fadfb355"
+    },
+    "darwin-bootstrap.job.json": {
+      "bytes": 6812,
+      "sha256": "224f3a84eda3d95fa0a13f8390dc90889a4c1f1f5c98c8fb773ef1d854ad40c0"
+    },
+    "artifacts.json": {
+      "bytes": 5677,
+      "sha256": "7bd5f314f4ff0e144a6cc6d231181c2a4f3fb5bdb00a15bdcbb49ecce78fe7ef"
+    },
+    "downloads.json": {
+      "bytes": 922,
+      "sha256": "6aab8ec5f8c3026c7c9c32e12f63e8abcc07a06aa7ca2e050f900bef3dec84b6"
+    },
+    "reader-initial.py": {
+      "bytes": 12004,
+      "sha256": "2bf71310442077d78737b4c4beb8211cb012d502f9106b5d670e10825f9f1b25"
+    },
+    "run.json": {
+      "bytes": 14842,
+      "sha256": "52ff415c6cb3027ffd3857e7c9719af0fecfd964e42062bdf0628f14986e7431"
+    },
+    "verified-current-cohorts.json": {
+      "bytes": 5535,
+      "sha256": "fe670bd27a9e6b1964d368cd12d1a81f917934455faed551cd4342018b162a76"
+    },
+    "permanent-reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reader-initial.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "linux-cache.job.json": {
+      "bytes": 6792,
+      "sha256": "f041b90513523fc0129d41137c86f05623a55eb751d413bad04c2f819b04a843"
+    },
+    "15371783183-bootstrap.json": {
+      "bytes": 158845,
+      "sha256": "e0b9732740848d22fbc6fda13608cb54ca3a7fe690bf489398bd6e691bd4159a"
+    },
+    "jobs.json": {
+      "bytes": 30771,
+      "sha256": "2eb8f72e4a05639a0028c30a3d8b2bcc9dab695e692527950df6e32b0aedec04"
+    },
+    "15377718891.zip": {
+      "bytes": 38004863,
+      "sha256": "af6a2af810a288bf3c6080eaedf0e909ecddfd942363b400a3f943a851338051"
+    },
+    "permanent-reader.stdout": {
+      "bytes": 4944,
+      "sha256": "16bdd4c40e5587cb7c1e4abf22db673d37e80354d7576c6fc27aece0daafcca6"
+    },
+    "terminal-update.md": {
+      "bytes": 925,
+      "sha256": "de8bbefcc359ba1b700062a5674cb37a9401fcc5e445e738c64a91222c744cc2"
+    }
+  }
+}
