@@ -496,16 +496,41 @@ static void env_release_binding_value(Environment *env, Value value) {
 typedef struct {
     const void **freed;
     size_t freed_count, freed_cap;
+    Environment *env;
+    bool registered_only;
 } EnvArrayReclaim;
 
+typedef struct { Array *array; bool owned; } EnvShadowArray;
 struct EnvShadowArrays {
-    Array **arrays;
-    size_t count, capacity;
+    EnvShadowArray *arrays;
+    size_t count, capacity, owned_count;
 };
 
 static void env_array_ownership_failure(void) {
     fputs("I could not track array reclamation.\n", stderr);
     exit(1);
+}
+
+static size_t env_array_pointer_hash(const void *pointer, size_t capacity) {
+    uintptr_t bits = (uintptr_t)pointer >> 3;
+    bits ^= bits >> 16;
+    return (size_t)(bits * (uintptr_t)0x9e3779b1u) & (capacity - 1);
+}
+
+static size_t env_shadow_array_slot(const EnvShadowArray *arrays, size_t capacity,
+                                   const Array *array) {
+    size_t slot = env_array_pointer_hash(array, capacity);
+    while (arrays[slot].array && arrays[slot].array != array)
+        slot = (slot + 1) & (capacity - 1);
+    return slot;
+}
+
+static EnvShadowArray *env_shadow_array_entry(const Environment *env, const Array *array) {
+    if (!env || !env->shadow_arrays || !array) return NULL;
+    struct EnvShadowArrays *owner = env->shadow_arrays;
+    if (!owner->capacity) return NULL;
+    EnvShadowArray *entry = &owner->arrays[env_shadow_array_slot(owner->arrays, owner->capacity, array)];
+    return entry->array ? entry : NULL;
 }
 
 void env_register_shadow_array(Environment *env, Array *array) {
@@ -515,24 +540,36 @@ void env_register_shadow_array(Environment *env, Array *array) {
         if (!env->shadow_arrays) env_array_ownership_failure();
     }
     struct EnvShadowArrays *owner = env->shadow_arrays;
-    if (owner->count == owner->capacity) {
+    EnvShadowArray *existing = env_shadow_array_entry(env, array);
+    if (existing) {
+        /* A caller may retire an exported array and the allocator reuse its
+         * address. Constructor provenance grants this new allocation custody. */
+        if (!existing->owned) ++owner->owned_count;
+        existing->owned = true;
+        return;
+    }
+    if (!owner->capacity || owner->count >= owner->capacity / 2) {
         if (owner->capacity > SIZE_MAX / 2) env_array_ownership_failure();
-        size_t next = owner->capacity ? owner->capacity * 2 : 16;
+        size_t next = owner->capacity ? owner->capacity * 2 : 32;
         if (next > SIZE_MAX / sizeof *owner->arrays) env_array_ownership_failure();
-        Array **grown = realloc(owner->arrays, next * sizeof *grown);
+        EnvShadowArray *grown = calloc(next, sizeof *grown);
         if (!grown) env_array_ownership_failure();
+        for (size_t i = 0; i < owner->capacity; ++i)
+            if (owner->arrays[i].array)
+                grown[env_shadow_array_slot(grown, next, owner->arrays[i].array)] = owner->arrays[i];
+        free(owner->arrays);
         owner->arrays = grown;
         owner->capacity = next;
     }
-    owner->arrays[owner->count++] = array;
+    owner->arrays[env_shadow_array_slot(owner->arrays, owner->capacity, array)] =
+        (EnvShadowArray){array, true};
+    ++owner->count;
+    ++owner->owned_count;
 }
 
 bool env_owns_shadow_array(const Environment *env, const Array *array) {
-    if (!env || !env->shadow_arrays) return false;
-    /* I consult this list only on partial-construction rollback. */
-    for (size_t i = 0; i < env->shadow_arrays->count; ++i)
-        if (env->shadow_arrays->arrays[i] == array) return true;
-    return false;
+    EnvShadowArray *entry = env_shadow_array_entry(env, array);
+    return entry && entry->owned;
 }
 
 static size_t s_static_array_reclaims;
@@ -553,9 +590,7 @@ static bool env_is_checker_allocation(Environment *env, const void *ptr) {
 }
 
 static size_t env_ptrset_slot(const void **set, size_t capacity, const void *ptr) {
-    uintptr_t bits = (uintptr_t)ptr >> 3;
-    bits ^= bits >> 16;
-    size_t slot = (size_t)(bits * (uintptr_t)0x9e3779b1u) & (capacity - 1);
+    size_t slot = env_array_pointer_hash(ptr, capacity);
     while (set[slot] && set[slot] != ptr) slot = (slot + 1) & (capacity - 1);
     return slot;
 }
@@ -582,10 +617,82 @@ static void env_ptrset_add(const void ***set, size_t *count, size_t *cap, const 
     ++*count;
 }
 
+static void env_shadow_push_value(Value **pending, size_t *count, size_t *capacity,
+                                  Value value) {
+    if (value.type != VAL_ARRAY && value.type != VAL_STRUCT &&
+        value.type != VAL_UNION && value.type != VAL_TUPLE) return;
+    if (*count == *capacity) {
+        if (*capacity > SIZE_MAX / 2) env_array_ownership_failure();
+        size_t next = *capacity ? *capacity * 2 : 16;
+        if (next > SIZE_MAX / sizeof **pending) env_array_ownership_failure();
+        Value *grown = realloc(*pending, next * sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        *pending = grown; *capacity = next;
+    }
+    (*pending)[(*count)++] = value;
+}
+
+/* I transfer constructor custody at an actual unmanaged write. Integer fields
+ * are scalars here; typed list writes export their payload before hiding it. */
+void env_export_shadow_value(Environment *env, Value root) {
+    if (!env || !env->shadow_arrays || !env->shadow_arrays->owned_count) return;
+    Value *pending = NULL;
+    size_t count = 0, capacity = 0;
+    EnvArrayReclaim seen = {0};
+    env_shadow_push_value(&pending, &count, &capacity, root);
+    while (count) {
+        Value value = pending[--count];
+        const void *key = value.type == VAL_ARRAY ? (void *)value.as.array_val :
+            value.type == VAL_STRUCT ? (void *)value.as.struct_val :
+            value.type == VAL_UNION ? (void *)value.as.union_val : (void *)value.as.tuple_val;
+        if (!key || env_ptrset_has(seen.freed, seen.freed_cap, key)) continue;
+        env_ptrset_add(&seen.freed, &seen.freed_count, &seen.freed_cap, key);
+        Value *fields = NULL;
+        int field_count = 0;
+        if (value.type == VAL_ARRAY) {
+            Array *array = value.as.array_val;
+            EnvShadowArray *entry = env_shadow_array_entry(env, array);
+            if (entry && entry->owned) {
+                entry->owned = false;
+                --env->shadow_arrays->owned_count;
+            }
+            if (array->length < 0 || array->length > array->capacity ||
+                (array->length && !array->data)) env_array_ownership_failure();
+            for (int i = 0; i < array->length; ++i) {
+                Value child = create_void();
+                child.type = array->element_type;
+                switch (array->element_type) {
+                    case VAL_ARRAY: child = ((Value *)array->data)[i]; break;
+                    case VAL_STRUCT: child.as.struct_val = ((StructValue **)array->data)[i]; break;
+                    case VAL_UNION: child.as.union_val = ((UnionValue **)array->data)[i]; break;
+                    case VAL_TUPLE: child.as.tuple_val = ((TupleValue **)array->data)[i]; break;
+                    default: continue;
+                }
+                env_shadow_push_value(&pending, &count, &capacity, child);
+            }
+        } else if (value.type == VAL_STRUCT) {
+            fields = value.as.struct_val->field_values;
+            field_count = value.as.struct_val->field_count;
+        } else if (value.type == VAL_UNION) {
+            fields = value.as.union_val->field_values;
+            field_count = value.as.union_val->field_count;
+        } else {
+            fields = value.as.tuple_val->elements;
+            field_count = value.as.tuple_val->element_count;
+        }
+        if (field_count < 0 || (field_count && !fields)) env_array_ownership_failure();
+        for (int i = 0; i < field_count; ++i)
+            env_shadow_push_value(&pending, &count, &capacity, fields[i]);
+    }
+    free(pending);
+    free(seen.freed);
+}
+
 /* I release one static array's storage, its owned elements and any nested
  * arrays. The freed set keeps shared containers from being released twice. */
 static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
     if (!arr) return;
+    if (ctx->registered_only && !env_owns_shadow_array(ctx->env, arr)) return;
     if (env_ptrset_has(ctx->freed, ctx->freed_cap, arr)) return;
     env_ptrset_add(&ctx->freed, &ctx->freed_count, &ctx->freed_cap, arr);
     s_static_array_reclaims++;
@@ -666,6 +773,7 @@ void env_reclaim_static_arrays(Environment *env) {
     if (!env || env_carrier_enabled(env)) return;
     EnvArrayReclaim ctx;
     memset(&ctx, 0, sizeof ctx);
+    ctx.env = env;
     for (int i = 0; i < env->symbol_count; i++) {
         if (env_type_borrows_value(env->symbols[i].type)) continue;
         Value v = env->symbols[i].value;
@@ -674,8 +782,10 @@ void env_reclaim_static_arrays(Environment *env) {
         env_release_value_arrays(&ctx, v);
     }
     if (env->shadow_arrays) {
-        for (size_t i = 0; i < env->shadow_arrays->count; ++i)
-            env_release_array(&ctx, env->shadow_arrays->arrays[i]);
+        ctx.registered_only = true;
+        for (size_t i = 0; i < env->shadow_arrays->capacity; ++i)
+            if (env->shadow_arrays->arrays[i].owned)
+                env_release_array(&ctx, env->shadow_arrays->arrays[i].array);
         free(env->shadow_arrays->arrays);
         free(env->shadow_arrays);
         env->shadow_arrays = NULL;

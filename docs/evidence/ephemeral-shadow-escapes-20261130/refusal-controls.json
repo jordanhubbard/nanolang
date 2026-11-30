@@ -1,0 +1,17 @@
+{
+  "reader_sha256": "e0f3f02b029eaa9ef82bfae67a10176d8b800d5d9eeb3c483971932d226a7387",
+  "controls": [
+    {
+      "control": "manifest",
+      "exit": 1,
+      "reason": "I refuse a changed manifest.",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/docs/evidence/ephemeral-shadow-escapes-20261130/verify.py\", line 157, in <module>\n    print(json.dumps(verify(args.capsule,args.repo),indent=2))\n                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/docs/evidence/ephemeral-shadow-escapes-20261130/verify.py\", line 17, in verify\n    assert sha(raw) == PIN, 'I refuse a changed manifest.'\n           ^^^^^^^^^^^^^^^\nAssertionError: I refuse a changed manifest.\n"
+    },
+    {
+      "control": "part",
+      "exit": 1,
+      "reason": "I refuse a changed archive part.",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/docs/evidence/ephemeral-shadow-escapes-20261130/verify.py\", line 157, in <module>\n    print(json.dumps(verify(args.capsule,args.repo),indent=2))\n                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/docs/evidence/ephemeral-shadow-escapes-20261130/verify.py\", line 22, in verify\n    assert len(raw) == p['bytes'] and sha(raw) == p['sha256'], 'I refuse a changed archive part.'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: I refuse a changed archive part.\n"
+    }
+  ]
+}

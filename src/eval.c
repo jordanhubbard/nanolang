@@ -6,6 +6,7 @@
 
 #include "nanolang.h"
 #include "eval/carrier_runtime.h"
+#include "eval/call_context.h"
 #include "string_literal_decode.h"
 #include "binary64_bits.h"
 #include "binary64_format.h"
@@ -55,6 +56,9 @@ void (*g_dap_statement_hook)(ASTNode *stmt, Environment *env) = NULL;
 
 static void eval_discard_callable_values(Value *values, int count);
 
+static Environment *g_shadow_array_owner;
+static Environment *g_shadow_export_environment;
+
 /* Argument bundle for spawned coroutines */
 typedef struct {
     char *func_name;    /* Name of the async function to call */
@@ -62,15 +66,26 @@ typedef struct {
     int arg_count;
     bool owns_callable_args;
     Environment *env;   /* Shared environment */
+    Environment *array_owner; /* I retain the creator's ordinary shadow extent. */
 } CoroCallArgs;
+
+static void eval_export_shadow_value(Value value);
 
 /* Trampoline: called by the scheduler to run a spawned async function */
 static Value coro_trampoline(void *raw_arg, int coro_id) {
     (void)coro_id;
     CoroCallArgs *ca = (CoroCallArgs *)raw_arg;
-    extern Value call_function(const char *name, Value *args, int arg_count, Environment *env);
-    Value result = call_function(ca->func_name, ca->args, ca->arg_count, ca->env);
-    if (ca->owns_callable_args) eval_discard_callable_values(ca->args, ca->arg_count);
+    Environment *saved_owner = g_shadow_array_owner;
+    Environment *saved_export = g_shadow_export_environment;
+    g_shadow_array_owner = ca->array_owner;
+    g_shadow_export_environment = ca->env;
+    Value result = eval_call_function_internal(ca->func_name, ca->args, ca->arg_count, ca->env);
+    if (ca->owns_callable_args) {
+        eval_export_shadow_value(result);
+        eval_discard_callable_values(ca->args, ca->arg_count);
+    }
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
     free(ca->args);
     free(ca->func_name);
     free(ca);
@@ -190,7 +205,15 @@ char *nl_unescape_string(const char *raw) {
 
 /* Forward declarations */
 static Environment *g_carrier_environment;
-static Environment *g_shadow_array_owner;
+static void eval_export_shadow_value(Value value) {
+    env_export_shadow_value(g_shadow_export_environment ?
+                            g_shadow_export_environment : g_shadow_array_owner, value);
+}
+
+static bool eval_owns_shadow_array(Array *array) {
+    return env_owns_shadow_array(g_shadow_export_environment ?
+                                g_shadow_export_environment : g_shadow_array_owner, array);
+}
 static Value eval_create_string(const char *text) {
     Value value = create_string(text);
     env_carrier_track_string(g_carrier_environment, value); return value;
@@ -1371,6 +1394,7 @@ static Value builtin_array_set(Value *args) {
                 Value copy = eval_create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
                 StructValue *stored = copy.as.struct_val;
                 dyn_array_set_struct(arr, index, &stored, sizeof(stored));
+                eval_export_shadow_value(copy);
                 break;
             }
             default:
@@ -1415,6 +1439,8 @@ static Value builtin_array_set(Value *args) {
                 exit(1);
             }
             ((Value*)arr->data)[index] = args[2];
+            if (!eval_owns_shadow_array(arr))
+                eval_export_shadow_value(args[2]);
             break;
         case VAL_INT:
             if (args[2].type != VAL_INT) {
@@ -1460,6 +1486,8 @@ static Value builtin_array_set(Value *args) {
                     args[2].as.struct_val->field_values,
                     args[2].as.struct_val->field_count);
                 ((StructValue**)arr->data)[index] = copy.as.struct_val;
+                if (!eval_owns_shadow_array(arr))
+                    eval_export_shadow_value(copy);
             }
             break;
         default:
@@ -1566,6 +1594,7 @@ static Value builtin_array_slice(Value *args) {
                     Value copy = eval_create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
                     StructValue *sv_copy = copy.as.struct_val;
                     dyn_array_push_struct(out, &sv_copy, sizeof(StructValue*));
+                    eval_export_shadow_value(copy);
                     break;
                 }
                 default:
@@ -1725,6 +1754,7 @@ static Value builtin_array_push(Value *args) {
                 args[1].as.struct_val->field_count);
             StructValue *sv_copy = copy.as.struct_val;
             dyn_array_push_struct(arr, &sv_copy, sizeof(StructValue*));
+            eval_export_shadow_value(copy);
             break;
         }
         default:
@@ -2249,7 +2279,7 @@ static Value builtin_map(Value *args, Environment *env) {
             /* Call transform function with this element */
             Value call_args[1];
             call_args[0] = elem;
-            Value transformed = call_function(transform_fn_name, call_args, 1, env);
+            Value transformed = eval_call_function_internal(transform_fn_name, call_args, 1, env);
             if (elem.type == VAL_FUNCTION) discard_array_callable(elem);
             if (transformed.is_return) {
                 discard_partial_owned_array(output_arr, (int)i);
@@ -2413,7 +2443,7 @@ static Value builtin_map(Value *args, Environment *env) {
             /* Call transform function */
             Value call_args[1];
             call_args[0] = elem;
-            Value transformed = call_function(transform_fn_name, call_args, 1, env);
+            Value transformed = eval_call_function_internal(transform_fn_name, call_args, 1, env);
             if (transformed.is_return) {
                 if (binary_output) discard_partial_owned_array(binary_array.as.array_val, (int)i);
                 else gc_release(output_arr);
@@ -2476,6 +2506,7 @@ static Value builtin_map(Value *args, Environment *env) {
                     Value copy = eval_create_struct(record->struct_name, record->field_names,
                                                record->field_values, record->field_count);
                     dyn_array_push_struct(output_arr, &copy.as.struct_val, sizeof(StructValue*));
+                    eval_export_shadow_value(copy);
                     break;
                 }
                 case ELEM_ARRAY:
@@ -2520,7 +2551,7 @@ static Value builtin_filter(Value *args, Environment *env) {
                 return create_void();
             }
             Value element = copy_array_callable(((Value*)input->data)[i]);
-            Value predicate = call_function(pred_fn_name, &element, 1, env);
+            Value predicate = eval_call_function_internal(pred_fn_name, &element, 1, env);
             if (predicate.is_return || predicate.type != VAL_BOOL) {
                 discard_array_callable(element);
                 discard_partial_owned_array(output, output->length);
@@ -2584,7 +2615,7 @@ static Value builtin_filter(Value *args, Environment *env) {
 
             Value call_args[1];
             call_args[0] = elem;
-            Value pred = call_function(pred_fn_name, call_args, 1, env);
+            Value pred = eval_call_function_internal(pred_fn_name, call_args, 1, env);
             if (pred.is_return) {
                 free(keep);
                 return pred;
@@ -2689,7 +2720,7 @@ static Value builtin_filter(Value *args, Environment *env) {
 
             Value call_args[1];
             call_args[0] = elem;
-            Value pred = call_function(pred_fn_name, call_args, 1, env);
+            Value pred = eval_call_function_internal(pred_fn_name, call_args, 1, env);
             if (pred.is_return) {
                 gc_release(output_arr);
                 return pred;
@@ -2722,6 +2753,7 @@ static Value builtin_filter(Value *args, Environment *env) {
                     Value copy = eval_create_struct(record->struct_name, record->field_names,
                                                record->field_values, record->field_count);
                     dyn_array_push_struct(output_arr, &copy.as.struct_val, sizeof(StructValue*));
+                    eval_export_shadow_value(copy);
                     break;
                 }
                 case ELEM_ARRAY:
@@ -2803,7 +2835,7 @@ static Value builtin_reduce(Value *args, Environment *env) {
             Value call_args[2];
             call_args[0] = accumulator;
             call_args[1] = elem;
-            Value next = call_function(combine_fn_name, call_args, 2, env);
+            Value next = eval_call_function_internal(combine_fn_name, call_args, 2, env);
             if (elem.type == VAL_FUNCTION) discard_array_callable(elem);
             if (accumulator.type == VAL_FUNCTION) discard_array_callable(accumulator);
             accumulator = next;
@@ -2896,7 +2928,7 @@ static Value builtin_reduce(Value *args, Environment *env) {
             Value call_args[2];
             call_args[0] = accumulator;
             call_args[1] = elem;
-            accumulator = call_function(combine_fn_name, call_args, 2, env);
+            accumulator = eval_call_function_internal(combine_fn_name, call_args, 2, env);
             if (accumulator.is_return) return accumulator;
         }
 
@@ -4068,6 +4100,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     if (call_name == EVAL_CALL_list_int_push) {
         List_int *list = (List_int*)args[0].as.int_val;
         list_int_push(list, args[1].as.int_val);
+        eval_export_shadow_value(args[1]);
         return create_void();
     }
     if (call_name == EVAL_CALL_list_int_pop) {
@@ -4081,11 +4114,13 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     if (call_name == EVAL_CALL_list_int_set) {
         List_int *list = (List_int*)args[0].as.int_val;
         list_int_set(list, args[1].as.int_val, args[2].as.int_val);
+        eval_export_shadow_value(args[2]);
         return create_void();
     }
     if (call_name == EVAL_CALL_list_int_insert) {
         List_int *list = (List_int*)args[0].as.int_val;
         list_int_insert(list, args[1].as.int_val, args[2].as.int_val);
+        eval_export_shadow_value(args[2]);
         return create_void();
     }
     if (call_name == EVAL_CALL_list_int_remove) {
@@ -4379,9 +4414,11 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                     Value tracked = create_void(); tracked.type = VAL_STRUCT; tracked.as.struct_val = sv_copy;
                     env_carrier_track(g_carrier_environment, tracked, false);
                     list_int_push(list, (int64_t)sv_copy);
+                    eval_export_shadow_value(tracked);
                 } else {
                     /* For non-struct types, store as int */
                     list_int_push(list, args[1].as.int_val);
+                    eval_export_shadow_value(args[1]);
                 }
                 return create_void();
             }
@@ -4452,11 +4489,13 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             if (strcmp(operation, "set") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
                 list_int_set(list, args[1].as.int_val, args[2].as.int_val);
+                eval_export_shadow_value(args[2]);
                 return create_void();
             }
             if (strcmp(operation, "insert") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
                 list_int_insert(list, args[1].as.int_val, args[2].as.int_val);
+                eval_export_shadow_value(args[2]);
                 return create_void();
             }
             if (strcmp(operation, "remove") == 0) {
@@ -5074,6 +5113,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                     }
                     int64_t value_ptr = (int64_t)args[1].as.struct_val;  /* Store StructValue* as int64_t */
                     dyn_array_push_int(list, value_ptr);
+                    eval_export_shadow_value(args[1]);
                     free(type_name);
                     return create_void();
                 } else if (strcmp(func_suffix, "get") == 0) {
@@ -5136,6 +5176,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             /* I await synchronously while the source argument owner stays live. */
             ca->owns_callable_args = false;
             ca->env = env;
+            ca->array_owner = g_shadow_array_owner;
             int coro_id = nano_coro_spawn(coro_trampoline, ca);
             if (coro_id >= 0) {
                 Value result = nano_coro_await_id(coro_id);
@@ -5425,6 +5466,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         ca->arg_count = extra_args;
         ca->owns_callable_args = true;
         ca->env = env;
+        ca->array_owner = g_shadow_array_owner;
 
         if (!g_scheduler.initialized) nano_scheduler_init();
         int coro_id = nano_coro_spawn(coro_trampoline, ca);
@@ -5436,6 +5478,9 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             free(ca);
             return create_void();
         }
+
+        for (int i = 0; i < ca->arg_count; ++i)
+            eval_export_shadow_value(ca->args[i]);
 
         Value coro_val;
         memset(&coro_val, 0, sizeof(coro_val));
@@ -6489,6 +6534,7 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                             /* I defer field retirement until complete carrier ownership
                              * is established, including borrowed C/API records. */
                             record->field_values[i] = value;
+                            eval_export_shadow_value(value);
                             return create_void();
                         }
                     }
@@ -7025,7 +7071,9 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
     }
 
     Environment *saved_array_owner = g_shadow_array_owner;
+    Environment *saved_export_environment = g_shadow_export_environment;
     g_shadow_array_owner = env;
+    g_shadow_export_environment = env;
     bool all_passed = true;
     g_in_shadow_tests = true;
 
@@ -7190,6 +7238,7 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
     free(failures);
     g_in_shadow_tests = false;
     g_shadow_array_owner = saved_array_owner;
+    g_shadow_export_environment = saved_export_environment;
 
     return all_passed;
 }
@@ -7407,7 +7456,7 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     return return_value;
 }
 
-Value call_function(const char *name, Value *args, int arg_count, Environment *env) {
+static Value call_function_scoped(const char *name, Value *args, int arg_count, Environment *env) {
     /* A builtin callback inherits its invoking call. Host calls have no location. */
     if (!env_carrier_scopes_enabled(env) && !g_carrier_environment)
         return call_function_at(name, args, arg_count, env,
@@ -7448,6 +7497,31 @@ Value call_function(const char *name, Value *args, int arg_count, Environment *e
         env_carrier_export_call(env, value, list, !borrowed_get);
     }
     return value;
+}
+
+Value eval_call_function_internal(const char *name, Value *args, int count, Environment *env) {
+    Environment *saved_export = g_shadow_export_environment;
+    Environment *saved_owner = g_shadow_array_owner;
+    g_shadow_export_environment = env;
+    if (g_shadow_array_owner != env) g_shadow_array_owner = NULL;
+    Value result = call_function_scoped(name, args, count, env);
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
+    return result;
+}
+
+Value call_function(const char *name, Value *args, int count, Environment *env) {
+    Environment *saved_owner = g_shadow_array_owner;
+    Environment *saved_export = g_shadow_export_environment;
+    /* I keep fresh C-call values caller-owned, even when invoked reentrantly.
+     * Existing shadow-owned values cross at actual writes and this return. */
+    g_shadow_array_owner = NULL;
+    g_shadow_export_environment = env;
+    Value result = call_function_scoped(name, args, count, env);
+    env_export_shadow_value(env, result);
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
+    return result;
 }
 
 /* ============================================================================

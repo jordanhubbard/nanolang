@@ -1056,6 +1056,7 @@ void env_define_var_with_type_info(Environment *env, const char *name, Type type
 void env_reclaim_static_arrays(Environment *env);
 void env_register_shadow_array(Environment *env, Array *array);
 bool env_owns_shadow_array(const Environment *env, const Array *array);
+void env_export_shadow_value(Environment *env, Value value);
 
 /* Diagnostic: number of static-array containers reclaimed at teardown. */
 size_t env_static_array_reclaim_count(void);
