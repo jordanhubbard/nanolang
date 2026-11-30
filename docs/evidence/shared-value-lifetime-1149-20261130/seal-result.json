@@ -1,0 +1,10 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/shared-value-lifetime-1149-20261130/observations.tar.gz",
+  "bytes": 663690462,
+  "sha256": "89cc4922e469d56dd9b220116c92ef67cfcfc38191e991fb019af13510998089",
+  "raw_bytes": 9409136968,
+  "elf_objects_and_images": 3548,
+  "whole_journal_not_accepted": true,
+  "verified": true,
+  "members": 62621
+}

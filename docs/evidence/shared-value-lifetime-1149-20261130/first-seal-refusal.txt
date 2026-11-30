@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/shared-value-lifetime-1149-20261130/seal.py", line 39, in <module>
+    assert m.isfile();h=hashlib.sha256();size=0;prefix=b'';f=t.extractfile(m)
+           ~~~~~~~~^^
+AssertionError
