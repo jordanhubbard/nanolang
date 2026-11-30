@@ -25,5 +25,5 @@ while IFS=$'\t' read -r name expected fuel mode; do
     else test ! -s "$evidence/$name.stderr"; fi
     count=$((count + 1))
 done < "$cases/cases.tsv"
-test "$count" -gt 0
+test "$count" -eq 83
 printf 'I check all %s translation-validation cases with exact output and exit status.\n' "$count"

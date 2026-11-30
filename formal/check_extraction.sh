@@ -8,6 +8,8 @@ fresh_files=("$fresh"/*.ml)
 versioned_files=("$versioned"/*.ml)
 test -f "${fresh_files[0]}"
 test -f "${versioned_files[0]}"
+# I have no versioned interfaces: a stray one can alter a native CLI build.
+for interface in "$versioned"/*.mli; do test ! -e "$interface"; done
 names() {
     for source in "$@"; do printf '%s\n' "${source##*/}"; done | LC_ALL=C sort
 }

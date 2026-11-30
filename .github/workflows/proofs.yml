@@ -37,6 +37,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            .github
             formal
             scripts
             tests

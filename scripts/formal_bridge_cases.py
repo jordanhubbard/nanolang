@@ -22,7 +22,8 @@ def prepare(producer, output):
                   "tools/nanocore_ref/main.ml", "tools/nanocore_ref/Makefile",
                   "scripts/formal_bridge_cases.py", "scripts/run_formal_bridge_cases.sh",
                   "scripts/check_proofs_container.sh", "formal/Makefile",
-                  "formal/check_assumptions.sh", "formal/check_extraction.sh"]
+                  "formal/check_assumptions.sh", "formal/check_extraction.sh",
+                  "tests/test_proof_gate.py"]
     gate_files += [str(path.relative_to(root)) for pattern in ("*.v", "extracted/*.ml")
                    for path in sorted((root / "formal").glob(pattern))]
     gate_snapshot = lambda: {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
@@ -115,8 +116,10 @@ def prepare(producer, output):
              model_boundary=differs, signed_arithmetic=True)
         case(name + "_model", before + f"\n(EInt {model_value})\n", 0, "ACCEPT\n",
              arithmetic_witness_of=name)
-        case(name + "_production", after + f"\n(EInt {production_value})\n", 0, "ACCEPT\n",
-             arithmetic_witness_of=name)
+        # The exact export assertion above pins the C fold. This check only
+        # establishes that its captured literal parses/evaluates successfully.
+        case(name + "_captured_literal", after + f"\n(EInt {production_value})\n", 0, "ACCEPT\n",
+             captured_literal_of=name)
 
     # I typecheck these valid sources, then require the harness's specific
     # admission refusal, rather than counting parser/type errors as coverage.
@@ -163,6 +166,8 @@ def prepare(producer, output):
         case(name, text, status, stdout, control=True)
     case("fuel_exhausted", "(EInt 1)\n(EInt 1)\n", 1, "REJECT\n", fuel=0, control=True)
     case("legacy_cli", "(EBinOp OpAdd (EInt 40) (EInt 2))\n", 0, "(VInt 42)\n", mode="reference")
+    assert len(rows) == 83, "I require my complete validator corpus"
+    assert len(refusals) == 7, "I require my complete admission corpus"
     assert before_guards == snapshot(), "I refuse changed implementation inputs"
     assert before_gate_guards == gate_snapshot(), "I refuse changed gate inputs"
     assert producer_digest == hashlib.sha256(producer.read_bytes()).hexdigest()
@@ -170,9 +175,13 @@ def prepare(producer, output):
     manifest = dict(producer_sha256=producer_digest, input_guards=before_guards,
                     gate_guards=before_gate_guards, admission_refusals=len(refusals),
                     source_revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
-                    production_cases=len(samples), corrupted_production_cases=len(samples),
-                    production_model_boundaries=4, production_signed_agreements=2,
-                    arithmetic_witnesses=12,
+                    production_cases=sum("production_folds" in row for row in rows),
+                    corrupted_production_cases=sum("mutation_of" in row for row in rows),
+                    production_model_boundaries=sum(row.get("model_boundary", False) for row in rows),
+                    production_signed_agreements=sum(row.get("signed_arithmetic", False) and
+                                                     not row.get("model_boundary", False) for row in rows),
+                    arithmetic_witnesses=sum("arithmetic_witness_of" in row for row in rows),
+                    captured_literal_controls=sum("captured_literal_of" in row for row in rows),
                     cases=rows, whole_compiler_verified=False)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (output / "cases.tsv").write_text("".join(

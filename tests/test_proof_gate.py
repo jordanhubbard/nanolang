@@ -103,6 +103,10 @@ class ExtractionFreshnessTests(unittest.TestCase):
     def test_changed_ml_fails(self):
         self.assertNotEqual(self.check({"A.ml": "fresh"}, {"A.ml": "stale"}), 0)
 
+    def test_stray_versioned_interface_fails(self):
+        self.assertNotEqual(self.check({"A.ml": "same", "A.mli": "fresh"},
+                                       {"A.ml": "same", "A.mli": "stale"}), 0)
+
     def test_obsolete_versioned_module_fails(self):
         self.assertNotEqual(self.check({"A.ml": "same"},
                                        {"A.ml": "same", "Old.ml": "stale"}), 0)

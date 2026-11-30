@@ -337,11 +337,16 @@ shape before and after folding. My legacy exporter erases print/assert statement
 and approximates other forms; this bridge refuses those forms before export.
 String/unit and broader expression controls exercise the model wrapper only.
 Seven typechecked production fixtures must reach the specific admission refusal.
-Six signed division/remainder observations each require independent successful
-model-value and production-value witnesses; four mismatch and two agree. Together
+Six signed division/remainder observations each require a successful model-value
+witness, an exact assertion on the captured production literal, and a successful
+parse/evaluation check of that literal; four mismatch and two agree. The literal
+check does not prove C execution correspondence. Together
 with the unchanged positive, corruption and wrapper cases, the revised gate
 requires 83 validator checks. A stuck evaluation cannot substitute for a signed
 arithmetic mismatch.
+I enforce that complete count in both the generator and runner. My post-fold
+admission check is defensive; the seven refusal fixtures exercise pre-fold
+admission, while every accepted production case passes both shape checks.
 
 The new manifest separately hashes the proof, wrapper, runner, generator, workflow
 and Make inputs before and after capture. My historical 67-case receipt remains
@@ -360,5 +365,5 @@ validation gate for captured production transformations,not mandatory admission
 for every arbitrary user compilation. My pinned proof/checker container runs
 Linux AMD64; other hosts need compatible container execution or a separately
 qualified native proof toolchain.
-I compile freshly generated interfaces in that gate. Interfaces are not versioned,
-so the versioned-source comparison concerns ML implementations, not MLI files.
+I compile freshly generated interfaces in that gate. Interfaces are not versioned;
+I refuse stray versioned MLI files that could alter a native reference build.

@@ -2,7 +2,7 @@
 
 ## My owner-directed Coq implementation bridge
 
-- [ ] Under #1288/#1284 I address my independent Claude review before landing: restrict production capture to one closed integer/boolean return expression, refuse erased statements and unsupported forms, pin both sides of signed-arithmetic observations, compare generated/versioned ML sets in both directions, preserve older-Bash empty-mount behavior and record gate-source hashes. I retain the historical qualification pin and require fresh checks plus independent review of the repairs; broader #1286/#1287 proofs remain open.
+- [ ] Under #1288/#1284 I address my independent Claude review before landing: restrict production capture to one closed integer/boolean return expression, refuse erased statements and unsupported forms, pin signed-arithmetic observations with model witnesses and exact captured literals, compare generated/versioned ML sets in both directions, preserve older-Bash empty-mount behavior and record gate-source hashes. My first repair exposes a missing workflow input in the sparse CI checkout; I retain that actual failure, include the hashed workflow, enforce the complete case count and require fresh checks plus independent repair review. The historical qualification pin and broader #1286/#1287 proofs remain unchanged.
 
 I retain [the checked first bridge](evidence/coq-implementation-bridge-20261129/README.md) atae7d618cfb:47 closed reports,13 independently checked libraries and67 actual/negative/control checks. The following completed rows concern this bounded bridge; broader1286/1287 proofs remain open and no release acceptance follows.
 

@@ -78,7 +78,10 @@ int main(void) {
     before = nanocore_export_sexpr(body, env);
     if (!before) goto done;
     int folds = fold_constants(program, false);
-    if (!admitted_body(body)) goto done;
+    if (!admitted_body(body)) {
+        fputs("I refuse an out-of-fragment folded expression.\n", stderr);
+        goto done;
+    }
     after = nanocore_export_sexpr(body, env);
     if (!after) goto done;
     printf("%s\n%s\n", before, after);
