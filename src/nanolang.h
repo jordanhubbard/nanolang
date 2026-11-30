@@ -50,7 +50,8 @@ typedef enum {
     VAL_TUPLE,      /* Tuple values: (1, "hello", true) */
     VAL_COROUTINE,  /* Coroutine handle (int_val = scheduler id) */
     VAL_VOID,
-    VAL_BSTRING  /* I keep binary strings distinct from STRING and opaque integers. */
+    VAL_BSTRING, /* I keep binary strings distinct from STRING and opaque integers. */
+    VAL_HASHMAP /* I retain map provenance without changing the integer payload layout. */
 } ValueType;
 
 /* Array structure */
@@ -1073,6 +1074,7 @@ void env_reclaim_static_arrays(Environment *env);
 void env_register_shadow_array(Environment *env, Array *array);
 bool env_owns_shadow_array(const Environment *env, const Array *array);
 void env_export_shadow_value(Environment *env, Value value);
+void env_export_c_value(Environment *env, Value *value);
 
 /* Diagnostic: number of static-array containers reclaimed at teardown. */
 size_t env_static_array_reclaim_count(void);

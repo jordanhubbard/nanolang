@@ -52,5 +52,6 @@ void eval_hm_free_entry(NLHashMapCore *hm, NLHashMapEntry *e);
 void eval_hm_rehash(NLHashMapCore *hm, int64_t new_cap);
 void eval_hm_clear(NLHashMapCore *hm);
 void eval_hm_free(NLHashMapCore *hm);
+size_t eval_hm_freed_count(void);
 
 #endif /* EVAL_HASHMAP_H */

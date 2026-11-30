@@ -1,7 +1,7 @@
 /* I own only allocations registered by an explicit runtime constructor.
  * Resource snapshots survive field replacement; retirement never walks live
  * aggregate fields. Export transfers only resources still in the live value. */
-typedef enum { JOURNAL_FREE, JOURNAL_STRING, JOURNAL_SIGNATURE } JournalRelease;
+typedef enum { JOURNAL_FREE, JOURNAL_STRING, JOURNAL_SIGNATURE, JOURNAL_HASHMAP } JournalRelease;
 typedef enum { JOURNAL_BODY, JOURNAL_TEXT, JOURNAL_NAME, JOURNAL_SIG } JournalPart;
 typedef struct {
     void *pointer;
@@ -45,6 +45,7 @@ static const void *journal_key(Value value) {
         case VAL_STRUCT: return value.as.struct_val;
         case VAL_UNION: return value.as.union_val;
         case VAL_TUPLE: return value.as.tuple_val;
+        case VAL_HASHMAP: return (void *)(intptr_t)value.as.int_val;
         default: return NULL;
     }
 }
@@ -136,11 +137,15 @@ static JournalValue *journal_new_handle(Environment *env, Value value) {
     return entry;
 }
 void env_journal_record(Environment *env, Value value, bool managed_strings) {
-    if (!env || env_carrier_enabled(env) || !journal_key(value)) return;
+    if (!env || (env_carrier_enabled(env) && value.type != VAL_HASHMAP) || !journal_key(value)) return;
     JournalValue *entry = journal_new_handle(env, value);
     if (s_journal_generation == UINT64_MAX) journal_failure();
     entry->generation = ++s_journal_generation;
     entry->owned = true;
+    if (value.type == VAL_HASHMAP) {
+        journal_resource(entry, (void *)(intptr_t)value.as.int_val, -1, JOURNAL_HASHMAP, JOURNAL_BODY);
+        return;
+    }
     journal_resource(entry, (void *)journal_key(value), -1, JOURNAL_FREE, JOURNAL_BODY);
     Value *fields; int count;
     journal_fields(value, &fields, &count);
@@ -261,6 +266,7 @@ static void journal_retire_entry(JournalValue *entry) {
         if (!resource.owned) continue;
         if (resource.release == JOURNAL_STRING) gc_release(resource.pointer);
         else if (resource.release == JOURNAL_SIGNATURE) free_function_signature(resource.pointer);
+        else if (resource.release == JOURNAL_HASHMAP) eval_hm_free(resource.pointer);
         else free(resource.pointer);
     }
     free(entry->resources); free(entry->record_children);

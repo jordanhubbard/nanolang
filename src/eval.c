@@ -210,8 +210,8 @@ char *nl_unescape_string(const char *raw) {
 /* Forward declarations */
 static Environment *g_carrier_environment;
 static void eval_export_shadow_value(Value value) {
-    env_export_shadow_value(g_shadow_export_environment ?
-                            g_shadow_export_environment : g_shadow_array_owner, value);
+    env_export_c_value(g_shadow_export_environment ?
+                       g_shadow_export_environment : g_shadow_array_owner, &value);
 }
 
 static Environment *eval_store_environment(void) {
@@ -664,6 +664,7 @@ static DynArray* eval_dyn_array_scalar_left(Value scalar, DynArray *a, TokenType
 /* Print a value (used by println and eval) */
 static void print_value(Value val) {
     switch (val.type) {
+        case VAL_HASHMAP:
         case VAL_INT:
             printf("%lld", (long long)val.as.int_val);
             break;
@@ -683,6 +684,7 @@ static void print_value(Value val) {
             for (int i = 0; i < arr->length; i++) {
                 if (i > 0) printf(", ");
                 switch (arr->element_type) {
+                    case VAL_HASHMAP:
                     case VAL_INT:
                         printf("%lld", ((long long*)arr->data)[i]);
                         break;
@@ -969,6 +971,7 @@ static void eval_sb_append_dyn_array(EvalSB *sb, DynArray *arr) {
 
 static void eval_sb_append_value(EvalSB *sb, Value val) {
     switch (val.type) {
+        case VAL_HASHMAP:
         case VAL_INT: {
             char tmp[64];
             snprintf(tmp, sizeof(tmp), "%lld", (long long)val.as.int_val);
@@ -1004,6 +1007,7 @@ static void eval_sb_append_value(EvalSB *sb, Value val) {
             for (int i = 0; i < arr->length; i++) {
                 if (i > 0) eval_sb_append_cstr(sb, ", ");
                 switch (arr->element_type) {
+                    case VAL_HASHMAP:
                     case VAL_INT: {
                         char tmp[64];
                         snprintf(tmp, sizeof(tmp), "%lld", (long long)((long long*)arr->data)[i]);
@@ -1254,6 +1258,9 @@ static Value builtin_at(Value *args) {
                 return copy_array_callable(((Value *)arr->data)[index]);
             case VAL_ARRAY:
                 return ((Value*)arr->data)[index];
+            case VAL_HASHMAP: {
+                Value value = create_int(((long long*)arr->data)[index]); value.type = VAL_HASHMAP; return value;
+            }
             case VAL_INT:
                 return create_int(((long long*)arr->data)[index]);
             case VAL_FLOAT:
@@ -1353,6 +1360,7 @@ static Value builtin_array_new(Value *args) {
             case VAL_FUNCTION:
                 ((Value *)arr.as.array_val->data)[i] = copy_array_callable(args[1]);
                 break;
+            case VAL_HASHMAP:
             case VAL_INT:
                 ((long long*)arr.as.array_val->data)[i] = args[1].as.int_val;
                 break;
@@ -1408,6 +1416,10 @@ static Value builtin_array_set(Value *args) {
             exit(1);
         }
         switch (args[2].type) {
+            case VAL_HASHMAP:
+                eval_export_shadow_value(args[2]);
+                dyn_array_set_int(arr, index, args[2].as.int_val);
+                break;
             case VAL_INT:
                 if (byte_value) dyn_array_set_u8(arr, index, (uint8_t)args[2].as.int_val);
                 else dyn_array_set_int(arr, index, args[2].as.int_val);
@@ -1475,8 +1487,24 @@ static Value builtin_array_set(Value *args) {
                 eval_export_shadow_value(args[2]);
             else env_share_owned_store(eval_store_environment(), args[0], args[2]);
             break;
+        case VAL_HASHMAP:
+            if (args[2].type != VAL_HASHMAP && args[2].type != VAL_INT) return create_void();
+            ((long long *)arr->data)[index] = args[2].as.int_val;
+            if (!eval_owns_shadow_array(arr)) eval_export_shadow_value(args[2]);
+            else env_share_owned_store(eval_store_environment(), args[0], args[2]);
+            break;
         case VAL_INT:
-            if (args[2].type != VAL_INT) {
+            if (args[2].type == VAL_HASHMAP && arr->is_byte_array) {
+                fputs("I require an integer byte-array element.\n", stderr);
+                return create_void();
+            }
+            if (args[2].type == VAL_HASHMAP) {
+                if (eval_owns_shadow_array(arr)) {
+                    arr->element_type = VAL_HASHMAP;
+                    env_share_owned_store(eval_store_environment(), args[0], args[2]);
+                } else eval_export_shadow_value(args[2]);
+            }
+            if (args[2].type != VAL_INT && args[2].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: Type mismatch in array_set\n");
                 return create_void();
             }
@@ -1567,6 +1595,7 @@ static Value builtin_array_slice(Value *args) {
                 for (int64_t i = 0; i < out_len; i++)
                     ((Value*)out.as.array_val->data)[i] = ((Value*)arr->data)[start + i];
                 break;
+            case VAL_HASHMAP:
             case VAL_INT:
                 for (int64_t i = 0; i < out_len; i++) {
                     ((long long*)out.as.array_val->data)[i] = ((long long*)arr->data)[start + i];
@@ -1678,6 +1707,7 @@ static size_t static_array_element_width(ValueType type) {
     switch (type) {
         case VAL_ARRAY:
         case VAL_FUNCTION: return sizeof(Value);
+        case VAL_HASHMAP:
         case VAL_INT: return sizeof(long long);
         case VAL_FLOAT: return sizeof(double);
         case VAL_BOOL: return sizeof(bool);
@@ -1713,10 +1743,15 @@ static Value builtin_array_push(Value *args) {
     
     if (args[0].type == VAL_ARRAY) {
         Array *arr = args[0].as.array_val;
+        /* An owned map store supplies explicit element provenance; integer bits do not. */
+        if (!arr->is_byte_array && arr->element_type == VAL_INT && args[1].type == VAL_HASHMAP && eval_owns_shadow_array(arr))
+            arr->element_type = VAL_HASHMAP;
         /* I keep the shared Array identity when its first value establishes
          * storage. Empty literals start with an integer placeholder type. */
+        ValueType pushed_type = args[1].type;
+        if (pushed_type == VAL_HASHMAP && !eval_owns_shadow_array(arr)) pushed_type = VAL_INT;
         ValueType element_type = arr->length == 0 && !arr->is_byte_array
-            ? (args[1].type == VAL_DYN_ARRAY ? VAL_ARRAY : args[1].type)
+            ? (pushed_type == VAL_DYN_ARRAY ? VAL_ARRAY : pushed_type)
             : arr->element_type;
         size_t width = static_array_element_width(element_type);
         if (arr->length == 0 && element_type != arr->element_type) {
@@ -1727,7 +1762,10 @@ static Value builtin_array_push(Value *args) {
         }
         bool nested_value = arr->element_type == VAL_ARRAY &&
             (args[1].type == VAL_ARRAY || args[1].type == VAL_DYN_ARRAY);
-        if ((!nested_value && args[1].type != arr->element_type) || arr->length == INT_MAX ||
+        bool map_view = !arr->is_byte_array &&
+            ((arr->element_type == VAL_HASHMAP && args[1].type == VAL_INT) ||
+             (arr->element_type == VAL_INT && args[1].type == VAL_HASHMAP));
+        if ((!nested_value && !map_view && args[1].type != arr->element_type) || arr->length == INT_MAX ||
             (size_t)arr->length + 1 > SIZE_MAX / width) {
             fprintf(stderr, "I cannot append this value to the array.\n");
             exit(1);
@@ -1765,6 +1803,10 @@ static Value builtin_array_push(Value *args) {
     
     /* Push element */
     switch (value_type) {
+        case VAL_HASHMAP:
+            eval_export_shadow_value(args[1]);
+            dyn_array_push_int(arr, args[1].as.int_val);
+            break;
         case VAL_INT:
             if (byte_value) dyn_array_push_u8(arr, (uint8_t)args[1].as.int_val);
             else dyn_array_push_int(arr, args[1].as.int_val);
@@ -1913,6 +1955,7 @@ static DynArray *builtin_scalar_array(Value value) {
     if (source->length < 0 || (source->length && !source->data)) return NULL;
     ElementType type;
     switch (source->element_type) {
+        case VAL_HASHMAP: type = ELEM_INT; break;
         case VAL_INT: type = source->is_byte_array ? ELEM_U8 : ELEM_INT; break;
         case VAL_FLOAT: type = ELEM_FLOAT; break;
         case VAL_BOOL: type = ELEM_BOOL; break;
@@ -1923,6 +1966,9 @@ static DynArray *builtin_scalar_array(Value value) {
     if (!result) return NULL;
     for (int i = 0; i < source->length; i++) {
         switch (source->element_type) {
+            case VAL_HASHMAP:
+                dyn_array_push_int(result, ((long long *)source->data)[i]);
+                break;
             case VAL_INT:
                 if (source->is_byte_array) dyn_array_push_u8(result, (uint8_t)((long long *)source->data)[i]);
                 else dyn_array_push_int(result, ((long long *)source->data)[i]);
@@ -1987,7 +2033,7 @@ static Value builtin_array_contains(Value *args) {
     for (int64_t i = 0; i < len; i++) {
         switch (t) {
             case ELEM_INT:
-                if (args[1].type == VAL_INT && dyn_array_get_int(arr, i) == args[1].as.int_val)
+                if ((args[1].type == VAL_INT || args[1].type == VAL_HASHMAP) && dyn_array_get_int(arr, i) == args[1].as.int_val)
                     return create_bool(true);
                 break;
             case ELEM_U8:
@@ -2024,7 +2070,7 @@ static Value builtin_array_index_of(Value *args) {
     for (int64_t i = 0; i < len; i++) {
         switch (t) {
             case ELEM_INT:
-                if (args[1].type == VAL_INT && dyn_array_get_int(arr, i) == args[1].as.int_val)
+                if ((args[1].type == VAL_INT || args[1].type == VAL_HASHMAP) && dyn_array_get_int(arr, i) == args[1].as.int_val)
                     return create_int(i);
                 break;
             case ELEM_U8:
@@ -2246,6 +2292,7 @@ static Value builtin_map(Value *args, Environment *env) {
         switch (signature ? signature->return_type : transform->return_type) {
             case TYPE_U8: result_type = VAL_INT; byte_result = true; break;
             case TYPE_BSTRING: result_type = VAL_BSTRING; break;
+            case TYPE_HASHMAP: result_type = VAL_HASHMAP; break;
             case TYPE_INT: result_type = VAL_INT; break;
             case TYPE_FLOAT: result_type = VAL_FLOAT; break;
             case TYPE_BOOL: result_type = VAL_BOOL; break;
@@ -2279,6 +2326,7 @@ static Value builtin_map(Value *args, Environment *env) {
                 case VAL_BSTRING:
                     elem = eval_bstring_borrow(((void **)input_arr->data)[i]);
                     break;
+                case VAL_HASHMAP:
                 case VAL_INT:
                     elem.as.int_val = ((long long*)input_arr->data)[i];
                     break;
@@ -2337,6 +2385,10 @@ static Value builtin_map(Value *args, Environment *env) {
                         return create_void();
                     }
                     ((Value*)output_arr->data)[i] = transformed;
+                    break;
+                case VAL_HASHMAP:
+                    if (transformed.type != VAL_HASHMAP && transformed.type != VAL_INT) return create_void();
+                    ((long long *)output_arr->data)[i] = transformed.as.int_val;
                     break;
                 case VAL_INT:
                     if (transformed.type != VAL_INT) {
@@ -2424,12 +2476,14 @@ static Value builtin_map(Value *args, Environment *env) {
 
         ElementType output_type = byte_result ? ELEM_U8 : result_type == VAL_VOID ? elem_type : value_type_to_elem_type(result_type);
         bool binary_output = result_type == VAL_BSTRING;
-        if (binary_output && len > INT_MAX) {
-            fprintf(stderr, "I cannot represent this interpreted binary-string array length.\n");
+        bool map_output = result_type == VAL_HASHMAP;
+        bool typed_output = binary_output || map_output;
+        if (typed_output && len > INT_MAX) {
+            fprintf(stderr, "I cannot represent this interpreted typed array length.\n");
             return create_void();
         }
-        Value binary_array = binary_output ? eval_create_array(VAL_BSTRING, (int)len, (int)len) : create_void();
-        DynArray *output_arr = binary_output ? NULL : dyn_array_new(output_type);
+        Value typed_array = typed_output ? eval_create_array(result_type, (int)len, (int)len) : create_void();
+        DynArray *output_arr = typed_output ? NULL : dyn_array_new(output_type);
 
         /* Apply transform to each element */
         for (int64_t i = 0; i < len; i++) {
@@ -2479,18 +2533,27 @@ static Value builtin_map(Value *args, Environment *env) {
             call_args[0] = elem;
             Value transformed = eval_call_function_internal(transform_fn_name, call_args, 1, env);
             if (transformed.is_return) {
-                if (binary_output) discard_partial_owned_array(binary_array.as.array_val, (int)i);
+                if (typed_output) discard_partial_owned_array(typed_array.as.array_val, (int)i);
                 else gc_release(output_arr);
                 return transformed;
             }
             
+            if (map_output) {
+                if (transformed.type != VAL_HASHMAP && transformed.type != VAL_INT) {
+                    discard_partial_owned_array(typed_array.as.array_val, (int)i);
+                    fputs("I require the transform's declared map result.\n", stderr);
+                    return create_void();
+                }
+                ((long long *)typed_array.as.array_val->data)[i] = transformed.as.int_val;
+                continue;
+            }
             if (binary_output) {
                 if (transformed.type != VAL_BSTRING) {
-                    discard_partial_owned_array(binary_array.as.array_val, (int)i);
+                    discard_partial_owned_array(typed_array.as.array_val, (int)i);
                     fprintf(stderr, "I require a binary-string result in map.\n");
                     return create_void();
                 }
-                ((void **)binary_array.as.array_val->data)[i] = transformed.as.bstring_val;
+                ((void **)typed_array.as.array_val->data)[i] = transformed.as.bstring_val;
                 continue;
             }
             /* Push transformed value to output array */
@@ -2555,7 +2618,7 @@ static Value builtin_map(Value *args, Environment *env) {
             }
         }
         
-        return binary_output ? binary_array : create_dyn_array(output_arr);
+        return typed_output ? typed_array : create_dyn_array(output_arr);
     }
     
     fprintf(stderr, "Error: map() requires an array as first argument\n");
@@ -2623,6 +2686,7 @@ static Value builtin_filter(Value *args, Environment *env) {
                 case VAL_BSTRING:
                     elem = eval_bstring_borrow(((void **)input_arr->data)[i]);
                     break;
+                case VAL_HASHMAP:
                 case VAL_INT:
                     elem.as.int_val = ((long long*)input_arr->data)[i];
                     break;
@@ -2675,6 +2739,7 @@ static Value builtin_filter(Value *args, Environment *env) {
                 case VAL_BSTRING:
                     ((void **)output_arr->data)[out_i] = ((void **)input_arr->data)[i];
                     break;
+                case VAL_HASHMAP:
                 case VAL_INT:
                     ((long long*)output_arr->data)[out_i] = ((long long*)input_arr->data)[i];
                     break;
@@ -2834,6 +2899,7 @@ static Value builtin_reduce(Value *args, Environment *env) {
                 case VAL_BSTRING:
                     elem = eval_bstring_borrow(((void **)arr->data)[i]);
                     break;
+                case VAL_HASHMAP:
                 case VAL_INT:
                     elem.as.int_val = ((long long*)arr->data)[i];
                     break;
@@ -2982,6 +3048,7 @@ static bool is_truthy(Value val) {
     switch (val.type) {
         case VAL_BOOL:
             return val.as.bool_val;
+        case VAL_HASHMAP:
         case VAL_INT:
             return val.as.int_val != 0;
         case VAL_FLOAT:
@@ -3436,8 +3503,12 @@ static Value eval_prefix_op(ASTNode *node, Environment *env) {
         }
 
         bool equal = false;
-        if (left.type == right.type) {
+        if ((left.type == VAL_HASHMAP && right.type == VAL_INT) ||
+            (left.type == VAL_INT && right.type == VAL_HASHMAP)) {
+            equal = left.as.int_val == right.as.int_val;
+        } else if (left.type == right.type) {
             switch (left.type) {
+                case VAL_HASHMAP:
                 case VAL_INT: equal = left.as.int_val == right.as.int_val; break;
                 case VAL_FLOAT: equal = left.as.float_val == right.as.float_val; break;
                 case VAL_BOOL: equal = left.as.bool_val == right.as.bool_val; break;
@@ -3455,9 +3526,12 @@ static Value eval_prefix_op(ASTNode *node, Environment *env) {
                             Value left_field = left_sv->field_values[i];
                             Value right_field = right_sv->field_values[i];
                             /* Recursively compare field values (simplified - only int/float/bool/string) */
-                            if (left_field.type != right_field.type) {
+                            if ((left_field.type == VAL_HASHMAP && right_field.type == VAL_INT) ||
+                                (left_field.type == VAL_INT && right_field.type == VAL_HASHMAP)) {
+                                equal = left_field.as.int_val == right_field.as.int_val;
+                            } else if (left_field.type != right_field.type) {
                                 equal = false;
-                            } else if (left_field.type == VAL_INT) {
+                            } else if ((left_field.type == VAL_INT || left_field.type == VAL_HASHMAP)) {
                                 equal = left_field.as.int_val == right_field.as.int_val;
                             } else if (left_field.type == VAL_FLOAT) {
                                 equal = left_field.as.float_val == right_field.as.float_val;
@@ -3482,6 +3556,7 @@ static Value eval_prefix_op(ASTNode *node, Environment *env) {
                         equal = true;
                         for (int i = 0; i < left_arr->length && equal; i++) {
                             switch (left_arr->element_type) {
+                                case VAL_HASHMAP:
                                 case VAL_INT:
                                     equal = ((long long*)left_arr->data)[i] == ((long long*)right_arr->data)[i];
                                     break;
@@ -4906,7 +4981,9 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             }
 
             NLHashMapCore *hm = eval_hm_alloc(kt, vt, 16);
-            return create_int((long long)hm);
+            Value value = create_int((long long)(intptr_t)hm); value.type = VAL_HASHMAP;
+            if (hm) env_journal_record(env, value, false);
+            return value;
         }
 
         if (call_name == EVAL_CALL_map_put || call_name == EVAL_CALL_map_set) {
@@ -4914,7 +4991,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: %s requires 3 arguments\n", name);
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: %s expects HashMap as first argument\n", name);
                 return create_void();
             }
@@ -4980,7 +5057,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: map_get requires 2 arguments\n");
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: map_get expects HashMap as first argument\n");
                 return create_void();
             }
@@ -5004,7 +5081,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: map_has requires 2 arguments\n");
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: map_has expects HashMap as first argument\n");
                 return create_void();
             }
@@ -5020,7 +5097,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: map_remove requires 2 arguments\n");
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: map_remove expects HashMap as first argument\n");
                 return create_void();
             }
@@ -5042,7 +5119,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: %s requires 1 argument\n", name);
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: %s expects HashMap as first argument\n", name);
                 return create_void();
             }
@@ -5055,13 +5132,15 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: %s requires 1 argument\n", name);
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: %s expects HashMap as first argument\n", name);
                 return create_void();
             }
             NLHashMapCore *hm = (NLHashMapCore*)args[0].as.int_val;
             if (!hm) return create_void();
             if (call_name == EVAL_CALL_map_free) {
+                Value owned = create_int((long long)(intptr_t)hm); owned.type = VAL_HASHMAP;
+                env_export_shadow_value(env, owned);
                 eval_hm_free(hm);
             } else {
                 eval_hm_clear(hm);
@@ -5074,7 +5153,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: %s requires 1 argument\n", name);
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: %s expects HashMap as first argument\n", name);
                 return create_void();
             }
@@ -5873,6 +5952,10 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                     return elem;
                 }
                 
+                if (elem_type == VAL_INT && elem.type == VAL_HASHMAP) {
+                    elem_type = VAL_HASHMAP;
+                    arr.as.array_val->element_type = VAL_HASHMAP;
+                }
                 /* Store element in array data */
                 switch (elem_type) {
                     case VAL_BSTRING:
@@ -5889,6 +5972,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                         }
                         ((Value*)arr.as.array_val->data)[i] = elem;
                         break;
+                    case VAL_HASHMAP:
                     case VAL_INT:
                         ((long long*)arr.as.array_val->data)[i] = elem.as.int_val;
                         break;
@@ -6544,7 +6628,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                 fputs("I do not support foreign handler environments with private carriers.\n", stderr);
                 return create_void();
             }
-            if (foreign_handler && (saved_value_owner || saved_array_owner))
+            if (foreign_handler)
                 for (int i = 0; i < count; ++i) env_share_value_graph(env, henv, args[i]);
             if (foreign_handler) {
                 /* I construct and export in the captured environment. I keep
@@ -6572,7 +6656,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                     discard_array_callable(henv->symbols[i].value);
             }
             eval_pop_binding_metadata(henv, saved_sym);
-            if (foreign_handler && (saved_value_owner || saved_array_owner))
+            if (foreign_handler)
                 env_share_value_graph(henv, env, handler_result);
             if (foreign_handler) {
                 g_value_owner = saved_value_owner;
@@ -6793,6 +6877,7 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                         switch (arr->element_type) {
                             case VAL_ARRAY: elem = ((Value *)arr->data)[idx]; break;
                             case VAL_BSTRING: elem = eval_bstring_borrow(((void **)arr->data)[idx]); break;
+                            case VAL_HASHMAP: elem = create_int(((long long*)arr->data)[idx]); elem.type = VAL_HASHMAP; break;
                             case VAL_INT:    elem = create_int(((long long*)arr->data)[idx]); break;
                             case VAL_FLOAT:  elem = create_float(((double*)arr->data)[idx]); break;
                             case VAL_BOOL:   elem = create_bool(((bool*)arr->data)[idx]); break;
@@ -7691,7 +7776,7 @@ Value call_function(const char *name, Value *args, int count, Environment *env) 
     g_shadow_array_owner = env;
     g_shadow_export_environment = env;
     Value result = call_function_scoped(name, args, count, env);
-    env_export_shadow_value(env, result);
+    env_export_c_value(env, &result);
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
     g_value_owner = saved_value_owner;
@@ -7712,7 +7797,7 @@ Value repl_eval_node(ASTNode *node, Environment *env) {
     g_shadow_array_owner = NULL;
     g_shadow_export_environment = env;
     Value result = eval_statement(node, env);
-    env_export_shadow_value(env, result);
+    env_export_c_value(env, &result);
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
     g_value_owner = saved_value_owner;

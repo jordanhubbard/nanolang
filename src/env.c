@@ -1,4 +1,5 @@
 #include "nanolang.h"
+#include "eval/eval_hashmap.h"
 #include "eval/carrier_runtime.h"
 #include "checked_borrow_facts.h"
 #include "nanoisa/file_source_snapshot.h"
@@ -728,7 +729,7 @@ static void env_ptrset_add(const void ***set, size_t *count, size_t *cap, const 
 static void env_shadow_push_value(Value **pending, size_t *count, size_t *capacity,
                                   Value value) {
     if (value.type != VAL_ARRAY && value.type != VAL_STRUCT &&
-        value.type != VAL_UNION && value.type != VAL_TUPLE) return;
+        value.type != VAL_UNION && value.type != VAL_TUPLE && value.type != VAL_HASHMAP) return;
     if (*count == *capacity) {
         if (*capacity > SIZE_MAX / 2) env_array_ownership_failure();
         size_t next = *capacity ? *capacity * 2 : 16;
@@ -752,11 +753,12 @@ static void env_transfer_shadow_graph(Environment *env, Environment *to, Value r
         Value value = pending[--count];
         const void *key = value.type == VAL_ARRAY ? (void *)value.as.array_val :
             value.type == VAL_STRUCT ? (void *)value.as.struct_val :
-            value.type == VAL_UNION ? (void *)value.as.union_val : (void *)value.as.tuple_val;
+            value.type == VAL_UNION ? (void *)value.as.union_val :
+            value.type == VAL_HASHMAP ? (void *)(intptr_t)value.as.int_val : (void *)value.as.tuple_val;
         if (!key || env_ptrset_has(seen.freed, seen.freed_cap, key)) continue;
         env_ptrset_add(&seen.freed, &seen.freed_count, &seen.freed_cap, key);
         if (to) env_journal_share_node(env, to, value);
-        else env_journal_export_node(env, value);
+        else if (value.type != VAL_HASHMAP || export_arrays) env_journal_export_node(env, value);
         Value *fields = NULL;
         int field_count = 0;
         if (value.type == VAL_ARRAY) {
@@ -774,6 +776,7 @@ static void env_transfer_shadow_graph(Environment *env, Environment *to, Value r
                     case VAL_STRUCT: child.as.struct_val = ((StructValue **)array->data)[i]; break;
                     case VAL_UNION: child.as.union_val = ((UnionValue **)array->data)[i]; break;
                     case VAL_TUPLE: child.as.tuple_val = ((TupleValue **)array->data)[i]; break;
+                    case VAL_HASHMAP: child.as.int_val = ((long long *)array->data)[i]; break;
                     default: continue;
                 }
                 env_shadow_push_value(&pending, &count, &capacity, child);
@@ -784,7 +787,7 @@ static void env_transfer_shadow_graph(Environment *env, Environment *to, Value r
         } else if (value.type == VAL_UNION) {
             fields = value.as.union_val->field_values;
             field_count = value.as.union_val->field_count;
-        } else {
+        } else if (value.type == VAL_TUPLE) {
             fields = value.as.tuple_val->elements;
             field_count = value.as.tuple_val->element_count;
         }
@@ -812,7 +815,7 @@ void env_share_value_graph(Environment *from, Environment *to, Value value) {
 }
 void env_share_owned_store(Environment *env, Value container, Value value) {
     if (!env || (value.type != VAL_ARRAY && value.type != VAL_STRUCT &&
-                 value.type != VAL_UNION && value.type != VAL_TUPLE)) return;
+                 value.type != VAL_UNION && value.type != VAL_TUPLE && value.type != VAL_HASHMAP)) return;
     EnvValueOwners *owners = NULL;
     if (container.type == VAL_ARRAY) {
         EnvShadowArray *entry = env_shadow_array_entry(env, container.as.array_val);
@@ -829,6 +832,47 @@ void env_share_owned_store(Environment *env, Value container, Value value) {
 
 void env_export_shadow_value(Environment *env, Value value) {
     env_export_shadow_graph(env, value, true);
+}
+
+/* I preserve legacy C integer map views after transferring their typed graph. */
+void env_export_c_value(Environment *env, Value *root) {
+    if (!env || !root) return;
+    env_export_shadow_value(env, *root);
+    if (root->type == VAL_HASHMAP) { root->type = VAL_INT; return; }
+    Value *pending = NULL; size_t count = 0, capacity = 0;
+    EnvArrayReclaim seen = {0};
+    env_shadow_push_value(&pending, &count, &capacity, *root);
+    while (count) {
+        Value value = pending[--count];
+        const void *key = value.type == VAL_ARRAY ? (void *)value.as.array_val : journal_key(value);
+        if (!key || env_ptrset_has(seen.freed, seen.freed_cap, key)) continue;
+        env_ptrset_add(&seen.freed, &seen.freed_count, &seen.freed_cap, key);
+        if (value.type == VAL_ARRAY) {
+            Array *array = value.as.array_val;
+            if (array->length < 0 || array->length > array->capacity ||
+                (array->length && !array->data)) env_array_ownership_failure();
+            if (array->element_type == VAL_HASHMAP) { array->element_type = VAL_INT; continue; }
+            for (int i = 0; i < array->length; ++i) {
+                Value child = create_void();
+                switch (array->element_type) {
+                    case VAL_ARRAY: child = ((Value *)array->data)[i]; break;
+                    case VAL_STRUCT: child.type = VAL_STRUCT; child.as.struct_val = ((StructValue **)array->data)[i]; break;
+                    case VAL_UNION: child.type = VAL_UNION; child.as.union_val = ((UnionValue **)array->data)[i]; break;
+                    case VAL_TUPLE: child.type = VAL_TUPLE; child.as.tuple_val = ((TupleValue **)array->data)[i]; break;
+                    default: continue;
+                }
+                env_shadow_push_value(&pending, &count, &capacity, child);
+            }
+        } else {
+            Value *fields; int fields_count; journal_fields(value, &fields, &fields_count);
+            if (fields_count < 0 || (fields_count && !fields)) env_array_ownership_failure();
+            for (int i = 0; i < fields_count; ++i) {
+                if (fields[i].type == VAL_HASHMAP) fields[i].type = VAL_INT;
+                else env_shadow_push_value(&pending, &count, &capacity, fields[i]);
+            }
+        }
+    }
+    free(pending); free(seen.freed);
 }
 
 /* A retained global/C binding preserves the old environment-owned array
@@ -1415,6 +1459,8 @@ static Symbol *env_get_var_same_file(Environment *env, const char *name) {
 }
 
 static void env_define_var_impl(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, bool retain_string_aliases, bool adopt_record_literal, bool runtime_binding) {
+    /* A declared map view does not register or adopt its C-owned payload. */
+    if (type == TYPE_HASHMAP && value.type == VAL_INT) value.type = VAL_HASHMAP;
     /* Borrowed parameters retain their caller's identity and do not own its storage. */
     if (value.type == VAL_STRUCT && value.as.struct_val &&
         type != TYPE_BORROW_SHARED && type != TYPE_BORROW_MUT) {
@@ -2039,6 +2085,7 @@ Value create_array(ValueType elem_type, int length, int capacity) {
     /* Allocate data based on element type */
     size_t elem_size;
     switch (elem_type) {
+        case VAL_HASHMAP:
         case VAL_INT:    elem_size = sizeof(long long); break;
         case VAL_FLOAT:  elem_size = sizeof(double); break;
         case VAL_BOOL:   elem_size = sizeof(bool); break;

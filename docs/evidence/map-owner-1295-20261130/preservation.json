@@ -1,0 +1,33 @@
+{
+  "base": "9a92090099ee236cbbe474e06a21a4c41356bf6b",
+  "unchanged": {
+    "tests/test_eval.c": "7ea385a4aad392e639f5c41db3e41399d712a41d639fc4211e0454ffe2ce48eb",
+    "tests/test_parser.c": "e81f79c3a1ef7e54e1ddea721d5e03df6af18a3acbfd964641560810a198e22d",
+    "tests/test_eval_record_binding_ownership.c": "3539d2b72dce5e33c2dc953717e78174674b9ced0d4abd34477099604e40044a",
+    "tests/test_env_shadow_array_refusals.c": "a039ce34d2b54091804576e08a6b9c0eb5f5f37bf2228b37d0e0548191740975",
+    "tests/test_eval_cross_environment.c": "fba35f64efebc11b5acde476e136d6ea3162ae7f23e23e4377a7d648bb8d5ee4",
+    "tests/test_env_shared_values.c": "77bd20e840856961ede45ee342ec853d412bab8bf465f4e420681ceab78ca613",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "docs/RELEASE_DELIVERY_PLAN.json": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+    "tests/test_eval_result_lifetime.c": "359779b5038267d4619f09f9bea873e02ac16ea4c9970e15f926beec3cc96f8c"
+  },
+  "final_production_sha256": {
+    "src/env.c": "e4807065eee820fe1a2e1262e60ab527aa7aa09057624773a201e0b79bb50f4b",
+    "src/eval.c": "5167c52dad8379052571bbde812a1f10548025bdb10c37c53a41b6eccf2a32ce",
+    "src/eval/value_journal.inc": "82182bb94e9bb0d0564d455ec15501c8626d53fbacee7e4f8ce95f2c2379a626",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/eval/eval_hashmap.c": "8321f02b28f1fe1e0f7784b0be260cb205febd46be0ace06f29edea728d1287f",
+    "src/eval/eval_hashmap.h": "5de2870f18401fed6f3938e7c64ee1b41403fbeb3d89311267cfa3ab435b5aac",
+    "src/tracing.c": "3ab871f8eff1cda1212c0e00902619ee9eda548e19361c73051f443bc9b1c257",
+    "src/dap_server.c": "8767e14f865f32507f5c0aedf0c74c616b1f23db32af8d2ecb02f4a901b81988",
+    "src/eval/eval_io.c": "52b5655f42b03a00edf42be840999e8a20c3439b43ea1f06ba4f617a46a76455"
+  },
+  "final_control_sha256": {
+    "Makefile.gnu": "cb8803c473ea3c357d82c69d1b2bc7d09b6ca467d949abcc0f12ad2da4c47b29",
+    "tests/test_eval_hashmap_ownership.c": "21e35bee100abf1c09e185305e83c7d2e4c67586f1c098558de058e3bd43d5d2"
+  },
+  "final_full_original_and_map_controls_share_production_bytes": true,
+  "native_layout_before_after": "32 16 8 32 16 0 12 13",
+  "native_layout_equal": true,
+  "original_full_san_0_bytes_0_allocations": true
+}

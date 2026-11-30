@@ -527,13 +527,13 @@ Value builtin_result_and_then_internal(Value *args, Environment *env) {
  * receives custody of the actual returned graph, including borrowed aliases. */
 Value builtin_result_map(Value *args, Environment *env) {
     Value result = builtin_result_map_internal(args, env);
-    env_export_shadow_value(env, result);
+    env_export_c_value(env, &result);
     return result;
 }
 
 Value builtin_result_and_then(Value *args, Environment *env) {
     Value result = builtin_result_and_then_internal(args, env);
-    env_export_shadow_value(env, result);
+    env_export_c_value(env, &result);
     return result;
 }
 

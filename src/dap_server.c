@@ -347,6 +347,7 @@ static bool should_stop_at(const char *file, int line) {
 
 static void format_value(Value val, char *buf, size_t bufsz) {
     switch (val.type) {
+        case VAL_HASHMAP:
         case VAL_INT:
             snprintf(buf, bufsz, "%lld", val.as.int_val);
             break;

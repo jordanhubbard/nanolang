@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 174977,
+  "stop_reason": "end_turn",
+  "session_id": "25adceaa-eb5a-4033-812d-874d41a14b13",
+  "total_cost_usd": 0.6527208600000001,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 63974,
+    "cache_read_input_tokens": 1316366,
+    "output_tokens": 20579,
+    "output_tokens_details": {
+      "thinking_tokens": 12538
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 63974,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 10136,
+        "cache_read_input_tokens": 110824,
+        "cache_creation_input_tokens": 4735,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4735
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 20579,
+      "cacheReadInputTokens": 1316366,
+      "cacheCreationInputTokens": 63974,
+      "webSearchRequests": 0,
+      "costUSD": 0.6527208600000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12538,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 63974,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 30,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# #1295 repair design audit (read-only, nothing built or run)\n\n**Recommendation:** use your tagged-map idea, but narrow it: **demote-at-store**. A tagged `VAL_HASHMAP` only ever exists as a scalar (local, parameter, return value, builtin argument). It never enters an array, struct, union, tuple or closure. At each such store the map is exported from the journal and retagged to legacy `VAL_INT`, which is today's borrowed behaviour. That removes the three most expensive parts of the proposal: the new array element kind, the `VAL_INT` audit across eval.c's array paths, and the aggregate-field question for the C ABI.\n\nI couldn't find \"original2map\" anywhere. I took it to mean `tests/test_eval.c:1015` (`test_eval_hashmap_operations`) and `:1038` (`test_eval_hashmap_has_and_remove`). Both return an int, so their maps never escape.\n\n## Why a tag, and why not a plain-`VAL_INT` registry\n- Ownership has to be identified from the value. A `VAL_INT` can also be an FFI opaque or a C-borrowed map, and an exact-pointer lookup can't tell those apart. That is the ambiguity you flagged, and I agree it's unsound.\n- An unhandled `VAL_HASHMAP` fails closed. Array literals hit the \"Unsupported array element type\" default at `eval.c:5912`, and the `args[2].type != VAL_INT` checks reject it. A provenance flag on `Value` would fail open: it would be silently dropped wherever a `Value` is rebuilt from raw storage, such as `create_int(((long long*)arr->data)[idx])` at `eval.c:6796`. That gives a use-after-free at teardown.\n- The enum is appended after `VAL_BSTRING` at `nanolang.h:53`, so old ordinals and the `Value` layout are unchanged. The map pointer stays in `as.int_val`.\n- `eval_hm_rehash` (`eval_hashmap.c:161-197`) swaps the entries into the same core, so the pointer is a stable journal key.\n\n## Why demote-at-store beats the full proposal\nYour full proposal needs a `VAL_HASHMAP` case at every array read, write, slice and higher-order site. Those are the `VAL_INT` sites at `eval.c` ~520, 598, 667-686, 972-1007, 1231-1570, 1664-1681, 1760-1926, 2247-2931, 3040-3246 and 6796, plus the `elem.type = VAL_INT` rebuilds at 2447, 2725 and 2931. Missing any read site fails open.\n\nWith demote-at-store only the write sites need a hook. Reads only ever see legacy `VAL_INT`, so existing map arrays, struct fields and C-borrowed maps behave exactly as before. The cost is that maps stored in aggregates keep today's leak, which I'd treat as out of scope for #1295's 852/6.\n\n## Minimal hooks\n1. **`nanolang.h:53`**: append `VAL_HASHMAP`.\n2. **`eval.c:4908-4909` (`map_new`)**: allocate, then call a new `env_journal_record_map(env, hm)`. Return `VAL_HASHMAP` only if registration happened; otherwise return `VAL_INT`. That makes \"tagged implies registered\" an invariant. Global initializers have `g_value_owner == NULL` (`eval.c:6624`), and carrier-mode environments are skipped by the same early return as `env_journal_record` (`value_journal.inc:139`). Both stay legacy and borrowed.\n3. **`value_journal.inc`**:\n   - Extend `journal_key` (line 43) with `VAL_HASHMAP`, keyed on `int_val`.\n   - Add a `JOURNAL_HASHMAP` release kind to `journal_retire_entry` (lines 256-269).\n   - Write a dedicated record function with exactly one resource, the core pointer. Do not reuse `env_journal_record`: its body resource at line 144 would `free()` the core and leak `entries`.\n   - `journal_find_handle` already compares `value.type`, and the address-reuse handling at lines 126-135 covers a freed map's address being reused.\n4. **Destructor linkage**: `env.c` can't safely call `eval_hm_free` if some target links `env.c` without `eval_hashmap.c`. I couldn't confirm this from the build files. Use a function pointer that `eval.c` sets when the first map is created; no map can be registered before then.\n5. **Map builtins, `eval.c:4917, 4983, 5007, 5023, 5045, 5058, 5077`**: replace `args[0].type != VAL_INT` with one helper that accepts `VAL_HASHMAP` or legacy `VAL_INT`. The key and value checks at 4930-4945 stay as they are. `map_free` (5064) must export the registered node first, then call `eval_hm_free`, so teardown can't free it twice.\n6. **Demote hooks**: one helper, `eval_demote_map(env, &v)`, which exports the journal node and retags to `VAL_INT`. Call it at:\n   - array literal elements (`eval.c:5865-5914`);\n   - the array set, push and fill builtins;\n   - struct, union and tuple construction and field stores (`env.c` ~2133, 2189, 3218 and `env_journal_store_field`);\n   - extern/FFI call arguments (marshalling code not read);\n   - globals and C bindings: `env.c:1545` and `:1758` (`env_export_journal_value`) only walk aggregates today, so add a direct scalar case;\n   - cross-environment shares (`env_share_value_graph`, `env.c:802`): demote conservatively rather than extending the graph walk.\n7. **`call_function` at `eval.c:7683-7699`**: after `env_export_shadow_value`, if `result.type == VAL_HASHMAP`, export it and retag to `VAL_INT`. Do the same in `repl_eval_node`. This preserves the C root ABI. Because aggregates never hold tagged maps, there is no aggregate contract to define.\n8. **Printing and tracing**: add the new tag to `tracing.c` and `dap_server.c` (the only other `VAL_*` switches in the non-test sources I grepped), printing it as an int. `env_free_value` (`env.c:434`) needs no change, since the journal owns the map.\n\n## Known limits\n- Maps are reclaimed at environment teardown (`env_journal_clear`, `env.c:971`), not at scope exit. That fixes the strictSAN leaks, but a hot function that creates maps grows until the environment is cleared. Structs behave the same way.\n- Things I did not read, so check them first: the FFI marshal and unmarshal code, closure capture, spawn and coroutine argument copying, the assignment type check against `TYPE_HASHMAP`, and the build linkage for item 4.\n\n## Controls\nDon't edit the two original tests or any deadlines. Add new tests that run under ASan and LSan, each of which would fail if its hook were missing:\n- the two originals, leak-clean;\n- a map returned from `call_function` has type `VAL_INT`, can be reused by a second call, and is freed by the test itself;\n- a map stored in an array, then read back and `map_put` after the function returns;\n- a map stored in a struct field;\n- a global map;\n- `map_free` followed by environment teardown (no double free);\n- `map_put` forcing a rehash, then teardown;\n- `let a = m` with `map_free a`;\n- a C-allocated `eval_hm_alloc` map passed as `VAL_INT`, which must not be freed by the environment;\n- `map_keys` and `map_values` output outliving `map_free`.\n\nFor each hook, disable it once and confirm its test fails. I have not done any of this.",
+  "ttft_ms": 1763,
+  "type": "result",
+  "duration_ms": 176471,
+  "uuid": "84bf4a83-5497-4b3f-8611-2e2fa261a5a9",
+  "ttft_stream_ms": 1471,
+  "time_to_request_ms": 488,
+  "first_content_frame_ms": 1471,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}
