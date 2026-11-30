@@ -56,6 +56,7 @@ void (*g_dap_statement_hook)(ASTNode *stmt, Environment *env) = NULL;
 
 static void eval_discard_callable_values(Value *values, int count);
 
+static Environment *g_value_owner;
 static Environment *g_shadow_array_owner;
 static Environment *g_shadow_export_environment;
 
@@ -80,8 +81,9 @@ static Value coro_trampoline(void *raw_arg, int coro_id) {
     g_shadow_array_owner = ca->array_owner;
     g_shadow_export_environment = ca->env;
     Value result = eval_call_function_internal(ca->func_name, ca->args, ca->arg_count, ca->env);
+    /* I transfer every cached coroutine result before its environment can clear. */
+    eval_export_shadow_value(result);
     if (ca->owns_callable_args) {
-        eval_export_shadow_value(result);
         eval_discard_callable_values(ca->args, ca->arg_count);
     }
     g_shadow_array_owner = saved_owner;
@@ -222,46 +224,63 @@ static Value eval_owned_string(Value value) {
     env_carrier_track_string(g_carrier_environment, value); return value;
 }
 static Value eval_create_struct(const char *name, char **fields, Value *values, int count) {
-    Value value = create_struct(name, fields, values, count);
+    Value value = env_create_owned_struct(g_value_owner, name, fields, values, count);
     env_carrier_track(g_carrier_environment, value, true); return value;
 }
 static Value eval_create_union(const char *name, int variant, const char *tag,
                                 char **fields, Value *values, int count) {
-    Value value = create_union(name, variant, tag, fields, values, count);
+    Value value = env_create_owned_union(g_value_owner, name, variant, tag, fields, values, count);
     env_carrier_track(g_carrier_environment, value, true); return value;
 }
 static Value eval_create_tuple(Value *values, int count) {
-    Value value = create_tuple(values, count);
+    Value value = env_create_owned_tuple(g_value_owner, values, count);
     env_carrier_track(g_carrier_environment, value, false); return value;
 }
 static Value eval_create_array(ValueType type, int length, int capacity) {
     Value value = create_array(type, length, capacity);
-    env_register_shadow_array(g_shadow_array_owner, value.as.array_val);
+    env_register_shadow_array(g_value_owner ? g_value_owner : g_shadow_array_owner, value.as.array_val);
     env_carrier_track(g_carrier_environment, value, false); return value;
 }
 static bool eval_has_tracked_record(StructValue *record) {
     Value value = create_void(); value.type = VAL_STRUCT; value.as.struct_val = record;
-    return env_carrier_owns(g_carrier_environment, value);
+    return env_carrier_owns(g_carrier_environment, value) ||
+        env_journal_owns(g_value_owner ? g_value_owner : g_shadow_export_environment, value);
+}
+static void eval_define_runtime_var(Environment *env, const char *name, Type type, bool is_mut, Value value) {
+    if (g_value_owner == env) env_define_runtime_var(env, name, type, is_mut, value);
+    else env_define_var(env, name, type, is_mut, value);
 }
 static Value eval_expression_impl(ASTNode *expr, Environment *env);
 static Value eval_statement_impl(ASTNode *stmt, Environment *env);
 static Value eval_expression(ASTNode *expr, Environment *env) {
-    if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) return eval_expression_impl(expr, env);
+    Environment *saved_owner = g_value_owner;
+    if (g_value_owner) g_value_owner = env;
+    if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) {
+        Value value = eval_expression_impl(expr, env);
+        g_value_owner = saved_owner;
+        return value;
+    }
     Environment *saved = g_carrier_environment; g_carrier_environment = env;
     env_carrier_enter(env);
     if (!env_carrier_auto_collect(env)) { fputs("I cannot trace active interpreter roots.\n", stderr); exit(1); }
     Value value = eval_expression_impl(expr, env);
     env_carrier_leave_value(env, value, expr && expr->checked_record_list);
-    g_carrier_environment = saved; return value;
+    g_carrier_environment = saved; g_value_owner = saved_owner; return value;
 }
 static Value eval_statement(ASTNode *stmt, Environment *env) {
-    if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) return eval_statement_impl(stmt, env);
+    Environment *saved_owner = g_value_owner;
+    if (g_value_owner) g_value_owner = env;
+    if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) {
+        Value value = eval_statement_impl(stmt, env);
+        g_value_owner = saved_owner;
+        return value;
+    }
     Environment *saved = g_carrier_environment; g_carrier_environment = env;
     env_carrier_enter(env);
     if (!env_carrier_auto_collect(env)) { fputs("I cannot trace active interpreter roots.\n", stderr); exit(1); }
     Value value = eval_statement_impl(stmt, env);
     env_carrier_leave_value(env, value, stmt && stmt->checked_record_list);
-    g_carrier_environment = saved; return value;
+    g_carrier_environment = saved; g_value_owner = saved_owner; return value;
 }
 static Value eval_expression(ASTNode *expr, Environment *env);
 static Value eval_statement(ASTNode *stmt, Environment *env);
@@ -325,7 +344,8 @@ static bool eval_match_owns_empty_literal(const ASTNode *scrutinee, Value value)
 }
 
 static void eval_match_release_empty_literal(Value value, bool owned, Value result) {
-    if (env_carrier_owns(g_carrier_environment, value)) return;
+    if (env_carrier_owns(g_carrier_environment, value) ||
+        env_journal_owns(g_value_owner ? g_value_owner : g_shadow_export_environment, value)) return;
     if (!owned || (result.type == VAL_UNION &&
                    result.as.union_val == value.as.union_val)) return;
     UnionValue *u = value.as.union_val;
@@ -4414,6 +4434,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                         }
                     }
                     Value tracked = create_void(); tracked.type = VAL_STRUCT; tracked.as.struct_val = sv_copy;
+                    env_journal_record(g_value_owner, tracked, false);
                     env_carrier_track(g_carrier_environment, tracked, false);
                     list_int_push(list, (int64_t)sv_copy);
                     eval_export_shadow_value(tracked);
@@ -5217,6 +5238,8 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     if (param_names) free(param_names);
 
     /* Create new environment for function */
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = env;
     int old_symbol_count = env->symbol_count;
 
     /* Bind parameters with copies of string values */
@@ -5234,7 +5257,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             param_value = create_function(param_value.as.function_val.function_name, sig_copy);
         }
 
-        env_define_var(env, func->params[i].name, func->params[i].type, false, param_value);
+        eval_define_runtime_var(env, func->params[i].name, func->params[i].type, false, param_value);
         /* I retire a fresh literal only after this binding copied its fields. */
         discard_copied_binding_literal(node->as.call.args[i], args[i],
                                        &env->symbols[env->symbol_count - 1]);
@@ -5299,6 +5322,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
         return_value.is_break = false;
         return_value.is_continue = false;
         return_value.as.struct_val = dst;
+        env_journal_record(g_value_owner, return_value, false);
         env_carrier_track(g_carrier_environment, return_value, false);
     }
 
@@ -5335,6 +5359,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
         }
     }
     env->symbol_count = old_symbol_count;
+    g_value_owner = saved_value_owner;
 
     return return_value;
 }
@@ -5607,7 +5632,7 @@ static void discard_copied_binding_literal(ASTNode *expression, Value value, con
 static void discard_partial_owned_array(Array *array, int initialized) {
     Value tracked = create_void(); tracked.type = VAL_ARRAY; tracked.as.array_val = array;
     if (env_carrier_owns(g_carrier_environment, tracked)) return;
-    bool shadow_owned = env_owns_shadow_array(g_shadow_array_owner, array);
+    bool shadow_owned = env_owns_shadow_array(g_value_owner, array) || eval_owns_shadow_array(array);
     for (int i = 0; i < initialized; i++) {
         if (array->element_type == VAL_FUNCTION) discard_array_callable(((Value *)array->data)[i]);
         else if (array->element_type == VAL_STRING) free(((char **)array->data)[i]);
@@ -6232,7 +6257,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                         } else {
                             binding_value = create_void();
                         }
-                        env_define_var(env, binding, TYPE_STRUCT, false, binding_value);
+                        eval_define_runtime_var(env, binding, TYPE_STRUCT, false, binding_value);
                         /* I copied this fresh payload template into the binding. */
                         if (binding_value.type == VAL_STRUCT) {
                             discard_literal_callable_fields(binding_value.as.struct_val);
@@ -6470,7 +6495,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
             for (int i = 0; i < count; i++) {
                 const char *param = frame->handler_param_groups
                     ? frame->handler_param_groups[arm_idx][i] : legacy_param;
-                env_define_var(henv, param, TYPE_UNKNOWN, false, args[i]);
+                eval_define_runtime_var(henv, param, TYPE_UNKNOWN, false, args[i]);
             }
             free(args);
 
@@ -6526,20 +6551,24 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                 }
             }
 
+            Environment *binding_owner = g_value_owner;
+            if (stmt->checked_global) g_value_owner = NULL;
             Value value = eval_expression(stmt->as.let.value, env);
             /* If the RHS propagates a return (e.g. via the ? operator), forward it. */
             if (value.is_return || value.is_break || value.is_continue) {
+                g_value_owner = binding_owner;
                 return value;
             }
             if (value.type == VAL_ARRAY && stmt->as.let.element_type == TYPE_U8)
                 value.as.array_val->is_byte_array = true;
-            env_define_evaluated_var(env,
+            env_define_evaluated_runtime_var(env,
                                          stmt->as.let.name,
                                          stmt->as.let.var_type,
                                          stmt->as.let.element_type,
                                          stmt->as.let.type_info,
                                          stmt->as.let.is_mut,
-                                         value, stmt->as.let.value);
+                                         value, stmt->as.let.value, g_value_owner == env);
+            g_value_owner = binding_owner;
             if (stmt->checked_global) {
                 Symbol *global = &env->symbols[env->symbol_count - 1];
                 global->is_global = true;
@@ -6570,10 +6599,15 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                     StructValue *record = owner->value.as.struct_val;
                     for (int i = 0; i < record->field_count; ++i) {
                         if (!strcmp(record->field_names[i], stmt->as.set.field_name)) {
-                            /* I defer field retirement until complete carrier ownership
-                             * is established, including borrowed C/API records. */
+                            bool owned = env_journal_owns(env, owner->value);
+                            ASTNode *rhs = stmt->as.set.value;
+                            bool fresh_string = rhs && (rhs->type == AST_STRING ||
+                                rhs->type == AST_FIELD_ACCESS || rhs->type == AST_TUPLE_INDEX ||
+                                (rhs->type == AST_PREFIX_OP && rhs->as.prefix_op.op == TOKEN_PLUS));
+                            env_journal_store_field(env, owner->value, i, value, fresh_string);
                             record->field_values[i] = value;
-                            eval_export_shadow_value(value);
+                            if (!owned || (g_shadow_export_environment && g_shadow_export_environment != env))
+                                eval_export_shadow_value(value);
                             return create_void();
                         }
                     }
@@ -6645,7 +6679,7 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                 long long end = end_val.as.int_val;
 
                 int loop_var_index = env->symbol_count;
-                env_define_var(env, loop_var, TYPE_INT, false, create_int(start));
+                eval_define_runtime_var(env, loop_var, TYPE_INT, false, create_int(start));
 
                 Value result = create_void();
                 NlCarrierScopeMark root_mark = env_carrier_scopes_enabled(env) ? env_carrier_root_mark(env) : (NlCarrierScopeMark){0};
@@ -6678,7 +6712,7 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                 if (iter_val.is_return) return iter_val;
 
                 int loop_var_index = env->symbol_count;
-                env_define_var(env, loop_var, TYPE_INT, true, create_void());
+                eval_define_runtime_var(env, loop_var, TYPE_INT, true, create_void());
 
                 Value result = create_void();
                 NlCarrierScopeMark root_mark = env_carrier_scopes_enabled(env) ? env_carrier_root_mark(env) : (NlCarrierScopeMark){0};
@@ -6894,9 +6928,9 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
             for (int i = 0; i < stmt->as.par_let.count; i++) {
                 Value v = eval_expression(stmt->as.par_let.values[i], env);
                 if (v.is_return || v.is_break || v.is_continue) return v;
-                env_define_var_with_type_info(env,
+                env_define_evaluated_runtime_var(env,
                     stmt->as.par_let.names[i],
-                    TYPE_UNKNOWN, TYPE_UNKNOWN, NULL, false, v);
+                    TYPE_UNKNOWN, TYPE_UNKNOWN, NULL, false, v, stmt->as.par_let.values[i], g_value_owner == env);
             }
             /* Evaluate body with all bindings in scope */
             return eval_expression(stmt->as.par_let.body, env);
@@ -7109,6 +7143,8 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
         fprintf(stdout, "Running shadow tests...\n");
     }
 
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = NULL;
     Environment *saved_array_owner = g_shadow_array_owner;
     Environment *saved_export_environment = g_shadow_export_environment;
     g_shadow_array_owner = env;
@@ -7203,7 +7239,9 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
                 bool trace_clock = trace_shadows && clock_gettime(CLOCK_MONOTONIC, &trace_start) == 0;
                 if (trace_shadows)
                     shadow_trace_event("shadow-start", func_name, file, item->line, 0, 0);
+                g_value_owner = env;
                 Value shadow_result = eval_statement(item->as.shadow.body, env);
+                g_value_owner = NULL;
                 if (shadow_result.type == VAL_FUNCTION) discard_array_callable(shadow_result);
                 if (trace_shadows) {
                     double elapsed = -1;
@@ -7276,6 +7314,7 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
     }
     free(failures);
     g_in_shadow_tests = false;
+    g_value_owner = saved_value_owner;
     g_shadow_array_owner = saved_array_owner;
     g_shadow_export_environment = saved_export_environment;
 
@@ -7329,6 +7368,8 @@ static bool run_program_scoped(ASTNode *program, Environment *env) {
 /* I keep public program evaluation outside a caller's shadow constructor
  * extent, while transferring existing shadow-owned values at actual writes. */
 bool run_program(ASTNode *program, Environment *env) {
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = NULL;
     Environment *saved_owner = g_shadow_array_owner;
     Environment *saved_export = g_shadow_export_environment;
     g_shadow_array_owner = NULL;
@@ -7336,6 +7377,7 @@ bool run_program(ASTNode *program, Environment *env) {
     bool result = run_program_scoped(program, env);
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
+    g_value_owner = saved_value_owner;
     return result;
 }
 
@@ -7440,6 +7482,8 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     }
 
     /* Save original symbol count to restore environment after function call */
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = env;
     int original_symbol_count = env->symbol_count;
 
     /* Add function parameters to environment with copies of string values */
@@ -7454,7 +7498,7 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
         }
 
         if (param_value.type == VAL_FUNCTION) param_value = copy_array_callable(param_value);
-        env_define_var(env, func->params[i].name, func->params[i].type, false, param_value);
+        eval_define_runtime_var(env, func->params[i].name, func->params[i].type, false, param_value);
     }
 
     /* Execute the function body */
@@ -7504,6 +7548,7 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
         }
     }
     env->symbol_count = original_symbol_count;
+    g_value_owner = saved_value_owner;
 
     return return_value;
 }
@@ -7552,6 +7597,8 @@ static Value call_function_scoped(const char *name, Value *args, int arg_count, 
 }
 
 Value eval_call_function_internal(const char *name, Value *args, int count, Environment *env) {
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = env;
     Environment *saved_export = g_shadow_export_environment;
     Environment *saved_owner = g_shadow_array_owner;
     g_shadow_export_environment = env;
@@ -7559,10 +7606,13 @@ Value eval_call_function_internal(const char *name, Value *args, int count, Envi
     Value result = call_function_scoped(name, args, count, env);
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
+    g_value_owner = saved_value_owner;
     return result;
 }
 
 Value call_function(const char *name, Value *args, int count, Environment *env) {
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = env;
     Environment *saved_owner = g_shadow_array_owner;
     Environment *saved_export = g_shadow_export_environment;
     /* I collect fresh activation temporaries in this environment and transfer
@@ -7573,6 +7623,7 @@ Value call_function(const char *name, Value *args, int count, Environment *env) 
     env_export_shadow_value(env, result);
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
+    g_value_owner = saved_value_owner;
     return result;
 }
 
@@ -7581,6 +7632,8 @@ Value call_function(const char *name, Value *args, int count, Environment *env) 
  * ========================================================================== */
 
 Value repl_eval_node(ASTNode *node, Environment *env) {
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = NULL;
     Environment *saved_owner = g_shadow_array_owner;
     Environment *saved_export = g_shadow_export_environment;
     g_shadow_array_owner = NULL;
@@ -7589,6 +7642,7 @@ Value repl_eval_node(ASTNode *node, Environment *env) {
     env_export_shadow_value(env, result);
     g_shadow_array_owner = saved_owner;
     g_shadow_export_environment = saved_export;
+    g_value_owner = saved_value_owner;
     return result;
 }
 

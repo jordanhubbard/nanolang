@@ -1,0 +1,7 @@
+{
+  "status": "released",
+  "fence": 132,
+  "record_id": "6b84ba5d495a02bfcf912ff8cebf746373b1ab4c6a90512af8b52ccc2ffe8f26",
+  "native_controllers_reviews_sealing_terminal": true,
+  "prior131": "Released after terminal syntax check before the Sparky discovery observation; no active native job was interrupted."
+}

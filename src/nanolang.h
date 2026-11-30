@@ -639,6 +639,7 @@ typedef struct {
     TypeInfo *type_info;     /* For complex types (tuples, generics, etc.) - full type information */
     bool is_mut;
     Value value;
+    bool runtime_binding; /* Explicit evaluator binding; raw C/checker bindings stay separate. */
     bool is_global;     /* Top-level binding, not a retained function local */
     ASTNode *global_declaration; /* Borrowed checked declaration; aliases share this identity. */
     bool is_used;        /* Track if variable is ever used (for warnings) */
@@ -868,6 +869,7 @@ typedef struct {
     int symbol_count;
     int symbol_capacity;
     struct NlEvalCarrierSession *carrier_session; /* Private, explicitly enabled qualification ownership. */
+    struct EnvValueJournal *value_journal; /* Constructor-proven default runtime allocations. */
     struct EnvShadowArrays *shadow_arrays; /* I own arrays constructed by ordinary shadows until clear. */
     struct EnvCheckerAllocation *checker_allocations; /* Explicit checker-owned storage, independent of slots. */
     struct EnvSymbolIndex *symbol_index; /* Owned optional name index; slots remain authoritative. */
@@ -1030,6 +1032,16 @@ const char *env_current_file(Environment *env);
 void free_environment(Environment *env);
 /* I retain functions/types while clearing variables between evaluations. */
 void env_clear_variables(Environment *env);
+Value env_create_owned_struct(Environment *env, const char *name, char **fields, Value *values, int count);
+Value env_create_owned_union(Environment *env, const char *name, int variant, const char *tag, char **fields, Value *values, int count);
+Value env_create_owned_tuple(Environment *env, Value *values, int count);
+void env_journal_record(Environment *env, Value value, bool managed_strings);
+void env_journal_store_field(Environment *env, Value owner, int field, Value value, bool fresh_string);
+bool env_journal_owns(const Environment *env, Value value);
+size_t env_journal_reclaimed_values(void);
+void env_define_runtime_var(Environment *env, const char *name, Type type, bool is_mut, Value value);
+void env_define_evaluated_runtime_var(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, ASTNode *expression, bool runtime_binding);
+
 /* I publish module declarations only after their checker succeeds. */
 struct EnvModuleCheckpoint;
 struct EnvModuleCheckpoint *env_module_checkpoint(Environment *env, const char *owner, const char *path);

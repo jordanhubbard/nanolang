@@ -480,9 +480,11 @@ static void env_free_value(Value v) {
     }
 }
 
+#include "eval/value_journal.inc"
+
 /* I defer only explicitly registered binding storage to its owner. */
 static void env_release_binding_value(Environment *env, Value value) {
-    if (!env_carrier_owns(env, value)) env_free_value(value);
+    if (!env_carrier_owns(env, value) && !env_journal_owns(env, value)) env_free_value(value);
 }
 
 /* ── Alias-safe static-array reclamation ─────────────────────────────────
@@ -636,8 +638,8 @@ static void env_shadow_push_value(Value **pending, size_t *count, size_t *capaci
 
 /* I transfer constructor custody at an actual unmanaged write. Integer fields
  * are scalars here; typed list writes export their payload before hiding it. */
-void env_export_shadow_value(Environment *env, Value root) {
-    if (!env || !env->shadow_arrays || !env->shadow_arrays->owned_count) return;
+static void env_export_shadow_graph(Environment *env, Value root, bool export_arrays) {
+    if (!env || ((!env->shadow_arrays || !env->shadow_arrays->owned_count) && !env->value_journal)) return;
     Value *pending = NULL;
     size_t count = 0, capacity = 0;
     EnvArrayReclaim seen = {0};
@@ -649,12 +651,13 @@ void env_export_shadow_value(Environment *env, Value root) {
             value.type == VAL_UNION ? (void *)value.as.union_val : (void *)value.as.tuple_val;
         if (!key || env_ptrset_has(seen.freed, seen.freed_cap, key)) continue;
         env_ptrset_add(&seen.freed, &seen.freed_count, &seen.freed_cap, key);
+        env_journal_export_node(env, value);
         Value *fields = NULL;
         int field_count = 0;
         if (value.type == VAL_ARRAY) {
             Array *array = value.as.array_val;
             EnvShadowArray *entry = env_shadow_array_entry(env, array);
-            if (entry && entry->owned) {
+            if (export_arrays && entry && entry->owned) {
                 entry->owned = false;
                 --env->shadow_arrays->owned_count;
             }
@@ -688,6 +691,16 @@ void env_export_shadow_value(Environment *env, Value root) {
     }
     free(pending);
     free(seen.freed);
+}
+
+void env_export_shadow_value(Environment *env, Value value) {
+    env_export_shadow_graph(env, value, true);
+}
+
+/* A retained global/C binding preserves the old environment-owned array
+ * lifetime. Its record/union/tuple views keep their separate C lifetime. */
+static void env_export_journal_value(Environment *env, Value value) {
+    if (env && env->value_journal) env_export_shadow_graph(env, value, false);
 }
 
 /* I release one static array's storage, its owned elements and any nested
@@ -728,6 +741,8 @@ static void env_release_array(EnvArrayReclaim *ctx, Array *root) {
                     if (sv->field_values[j].type == VAL_ARRAY)
                         env_queue_array(ctx, sv->field_values[j].as.array_val);
                 }
+                Value element = create_void(); element.type = VAL_STRUCT; element.as.struct_val = sv;
+                if (env_journal_owns(ctx->env, element)) continue;
                 for (int j = 0; j < sv->field_count; j++) {
 
                     Value f = sv->field_values[j];
@@ -756,35 +771,24 @@ static void env_release_array(EnvArrayReclaim *ctx, Array *root) {
 /* I release arrays reachable through an owning value without freeing that
  * value's own container; the ordinary value teardown still owns the record,
  * union or tuple header. */
-static void env_release_value_arrays(EnvArrayReclaim *ctx, Value v) {
-    switch (v.type) {
-        case VAL_ARRAY:
-            env_release_array(ctx, v.as.array_val);
-            break;
-        case VAL_STRUCT: {
-            StructValue *sv = v.as.struct_val;
-            if (!sv) break;
-            for (int j = 0; j < sv->field_count; j++)
-                env_release_value_arrays(ctx, sv->field_values[j]);
-            break;
-        }
-        case VAL_UNION: {
-            UnionValue *uv = v.as.union_val;
-            if (!uv) break;
-            for (int j = 0; j < uv->field_count; j++)
-                env_release_value_arrays(ctx, uv->field_values[j]);
-            break;
-        }
-        case VAL_TUPLE: {
-            TupleValue *tv = v.as.tuple_val;
-            if (!tv) break;
-            for (int j = 0; j < tv->element_count; j++)
-                env_release_value_arrays(ctx, tv->elements[j]);
-            break;
-        }
-        default:
-            break;
+static void env_release_value_arrays(EnvArrayReclaim *ctx, Value root) {
+    Value *pending = NULL;
+    size_t count = 0, capacity = 0;
+    const void **seen = NULL;
+    size_t seen_count = 0, seen_capacity = 0;
+    env_shadow_push_value(&pending, &count, &capacity, root);
+    while (count) {
+        Value value = pending[--count];
+        if (value.type == VAL_ARRAY) { env_release_array(ctx, value.as.array_val); continue; }
+        const void *key = journal_key(value);
+        if (!key || env_ptrset_has(seen, seen_capacity, key)) continue;
+        env_ptrset_add(&seen, &seen_count, &seen_capacity, key);
+        Value *fields; int fields_count;
+        journal_fields(value, &fields, &fields_count);
+        for (int i = 0; i < fields_count; ++i)
+            env_shadow_push_value(&pending, &count, &capacity, fields[i]);
     }
+    free(pending); free(seen);
 }
 
 void env_reclaim_static_arrays(Environment *env) {
@@ -824,6 +828,7 @@ void env_clear_variables(Environment *env) {
             env_release_binding_value(env, env->symbols[i].value);
     }
     env->symbol_count = 0;
+    env_journal_clear(env);
 }
 
 /* Free environment */
@@ -1269,13 +1274,14 @@ static Symbol *env_get_var_same_file(Environment *env, const char *name) {
     return symbol_lookup(env, name, true);
 }
 
-static void env_define_var_impl(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, bool retain_string_aliases, bool adopt_record_literal) {
+static void env_define_var_impl(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, bool retain_string_aliases, bool adopt_record_literal, bool runtime_binding) {
     /* Borrowed parameters retain their caller's identity and do not own its storage. */
     if (value.type == VAL_STRUCT && value.as.struct_val &&
         type != TYPE_BORROW_SHARED && type != TYPE_BORROW_MUT) {
         if (!adopt_record_literal) {
             StructValue *sv = value.as.struct_val;
-            value = create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
+            value = runtime_binding ? env_create_owned_struct(env, sv->struct_name, sv->field_names, sv->field_values, sv->field_count) :
+                create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
         }
         if (adopt_record_literal && env_carrier_owns(env, value))
             env_carrier_hold(env, nl_carrier_value(value));
@@ -1297,6 +1303,7 @@ static void env_define_var_impl(Environment *env, const char *name, Type type, T
     sym.type_info = type_info;  /* Store full type info for complex types (tuples, etc.) */
     sym.is_mut = is_mut;
     sym.value = value;
+    sym.runtime_binding = runtime_binding;
     sym.is_global = false;
     sym.global_declaration = NULL;
     sym.is_used = false;  /* Initialize as unused */
@@ -1371,19 +1378,31 @@ static bool evaluated_record_is_fresh(ASTNode *expression, Value value) {
 }
 
 void env_define_var_with_type_info(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value) {
-    env_define_var_impl(env, name, type, element_type, type_info, is_mut, value, true, false);
+    env_define_var_impl(env, name, type, element_type, type_info, is_mut, value, true, false, false);
 }
 
 void env_define_evaluated_var(Environment *env, const char *name, Type type, Type element_type,
                               TypeInfo *type_info, bool is_mut, Value value, ASTNode *expression) {
     env_define_var_impl(env, name, type, element_type, type_info, is_mut, value,
                         !evaluated_string_is_fresh(expression, value),
-                        evaluated_record_is_fresh(expression, value));
+                        evaluated_record_is_fresh(expression, value), false);
 }
 
 /* I construct a fresh allocation here; an existing binding cannot alias it. */
 void env_define_string_copy(Environment *env, const char *name, Type type, bool is_mut, const char *text) {
-    env_define_var_impl(env, name, type, TYPE_UNKNOWN, NULL, is_mut, create_string(text), false, false);
+    env_define_var_impl(env, name, type, TYPE_UNKNOWN, NULL, is_mut, create_string(text), false, false, false);
+}
+
+void env_define_runtime_var(Environment *env, const char *name, Type type, bool is_mut, Value value) {
+    env_define_var_impl(env, name, type, TYPE_UNKNOWN, NULL, is_mut, value, true, false, true);
+}
+
+void env_define_evaluated_runtime_var(Environment *env, const char *name, Type type, Type element_type,
+                                     TypeInfo *info, bool is_mut, Value value, ASTNode *expression, bool runtime_binding) {
+    env_define_var_impl(env, name, type, element_type, info, is_mut, value,
+                        !evaluated_string_is_fresh(expression, value),
+                        evaluated_record_is_fresh(expression, value), runtime_binding);
+    if (!runtime_binding) env_export_journal_value(env, env->symbols[env->symbol_count - 1].value);
 }
 
 /* Get variable */
@@ -1589,12 +1608,14 @@ static void env_set_binding_impl(Environment *env, Symbol *sym, Value value, boo
          * and a record field borrowed from that binding. */
         if (value.type == VAL_STRUCT && value.as.struct_val) {
             StructValue *sv = value.as.struct_val;
-            value = create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
+            value = sym->runtime_binding ? env_create_owned_struct(env, sv->struct_name, sv->field_names, sv->field_values, sv->field_count) :
+                create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
         env_carrier_track_binding(env, value);
         }
         if (env_carrier_retain_string(env, value)) retain_string_aliases = false;
         env_release_binding_value(env, sym->value);
         sym->value = value;
+        if (!sym->runtime_binding) env_export_journal_value(env, value);
 
         /* GC refcount fix: If the new string value is already referenced by
          * another variable, increment refcount to prevent use-after-free.
@@ -1944,7 +1965,7 @@ void release_struct_carrier_names(StructValue *record) {
     free(record->field_names);
 }
 
-Value create_struct(const char *struct_name, char **field_names, Value *field_values, int field_count) {
+static Value create_struct_owned_impl(Environment *owner, const char *struct_name, char **field_names, Value *field_values, int field_count) {
     Value v;
     v.type = VAL_STRUCT;
     v.is_return = false;
@@ -1962,17 +1983,25 @@ Value create_struct(const char *struct_name, char **field_names, Value *field_va
                 copy_function_signature(field_values[i].as.function_val.signature));
         } else if (field_values[i].type == VAL_STRUCT && field_values[i].as.struct_val) {
             StructValue *nested = field_values[i].as.struct_val;
-            v.as.struct_val->field_values[i] = create_struct(nested->struct_name,
+            v.as.struct_val->field_values[i] = create_struct_owned_impl(owner, nested->struct_name,
                 nested->field_names, nested->field_values, nested->field_count);
         } else {
             v.as.struct_val->field_values[i] = field_values[i];
         }
     }
     
+    env_journal_record(owner, v, true);
     return v;
 }
 
-Value create_union(const char *union_name, int variant_index, const char *variant_name, 
+Value create_struct(const char *name, char **fields, Value *values, int count) {
+    return create_struct_owned_impl(NULL, name, fields, values, count);
+}
+Value env_create_owned_struct(Environment *env, const char *name, char **fields, Value *values, int count) {
+    return create_struct_owned_impl(env, name, fields, values, count);
+}
+
+static Value create_union_owned_impl(Environment *owner, const char *union_name, int variant_index, const char *variant_name,
                    char **field_names, Value *field_values, int field_count) {
     Value v;
     v.type = VAL_UNION;
@@ -2006,7 +2035,7 @@ Value create_union(const char *union_name, int variant_index, const char *varian
                     copy_function_signature(field_values[i].as.function_val.signature));
             } else if (field_values[i].type == VAL_STRUCT && field_values[i].as.struct_val) {
                 StructValue *nested = field_values[i].as.struct_val;
-                v.as.union_val->field_values[i] = create_struct(nested->struct_name,
+                v.as.union_val->field_values[i] = create_struct_owned_impl(owner, nested->struct_name,
                     nested->field_names, nested->field_values, nested->field_count);
             } else {
                 v.as.union_val->field_values[i] = field_values[i];
@@ -2017,7 +2046,14 @@ Value create_union(const char *union_name, int variant_index, const char *varian
         v.as.union_val->field_values = NULL;
     }
     
+    env_journal_record(owner, v, true);
     return v;
+}
+Value create_union(const char *name, int variant, const char *tag, char **fields, Value *values, int count) {
+    return create_union_owned_impl(NULL, name, variant, tag, fields, values, count);
+}
+Value env_create_owned_union(Environment *env, const char *name, int variant, const char *tag, char **fields, Value *values, int count) {
+    return create_union_owned_impl(env, name, variant, tag, fields, values, count);
 }
 
 /* I test declaration identity without importing another module's fallback. */
@@ -3011,7 +3047,7 @@ Value create_function(const char *function_name, FunctionSignature *signature) {
 }
 
 /* Create tuple value */
-Value create_tuple(Value *elements, int element_count) {
+static Value create_tuple_owned_impl(Environment *owner, Value *elements, int element_count) {
     Value val;
     val.type = VAL_TUPLE;
     val.is_return = false;
@@ -3039,7 +3075,15 @@ Value create_tuple(Value *elements, int element_count) {
         val.as.tuple_val->elements = NULL;
     }
     
+    env_journal_record(owner, val, false);
     return val;
+}
+
+Value create_tuple(Value *values, int count) {
+    return create_tuple_owned_impl(NULL, values, count);
+}
+Value env_create_owned_tuple(Environment *env, Value *values, int count) {
+    return create_tuple_owned_impl(env, values, count);
 }
 
 /* Free tuple value */
