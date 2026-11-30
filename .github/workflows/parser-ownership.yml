@@ -193,6 +193,8 @@ jobs:
             obj/test_eval_result_lifetime
             obj/test_eval_value_journal
             obj/test_eval_hashmap_ownership
+            tests/test_eval
+            tests/test_eval_match_miss_child
             bin/nanoc_c
             bin/nanoc-ffi
           if-no-files-found: error

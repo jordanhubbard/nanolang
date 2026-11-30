@@ -1,0 +1,97 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "label": "controls-build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/clang-18",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "tests/test_eval_match_miss_child",
+        "build-fatal-observer"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 0,
+      "seconds": 6.3883494889887515,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "fixed-direct-child",
+      "argv": [
+        "./tests/test_eval_match_miss_child"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 1,
+      "seconds": 0.025765134021639824,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "fixed-observer",
+      "argv": [
+        "./tests/test_fatal_observer"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 0,
+      "seconds": 0.03608048698515631,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "negative-build",
+      "argv": [
+        "/usr/bin/clang-18",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-std=c99",
+        "-g",
+        "-O1",
+        "-fPIC",
+        "-Isrc",
+        "-D_GNU_SOURCE",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-o",
+        "tests/test_eval_match_miss_child",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/fatal_leak_control.c",
+        "-fsanitize=address,undefined",
+        "-lm",
+        "-lcrypto"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 0,
+      "seconds": 0.18623848701827228,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "negative-direct-child",
+      "argv": [
+        "./tests/test_eval_match_miss_child"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 1,
+      "seconds": 11.179507499997271,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "negative-observer",
+      "argv": [
+        "./tests/test_fatal_observer"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 1,
+      "seconds": 6.328393862000667,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "five_original_profiles_and_timeouts_preserved": true,
+  "all_existing_steps_exactly_unchanged_except_added_artifact_paths": true,
+  "retained_extra_paths": [
+    "tests/test_eval",
+    "tests/test_eval_match_miss_child"
+  ],
+  "all_shell_blocks_parse": true
+}

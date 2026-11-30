@@ -1946,6 +1946,8 @@ void test_eval_unchecked_match_child(void) {
     function.return_type = TYPE_INT;
     function.body = definition->as.function.body;
     env_define_function(env, function);
+    /* I have copied the parsed names into my AST before this terminal call. */
+    free_tokens(tokens, token_count);
     (void)call_function("unchecked_miss", NULL, 0, env);
     _exit(91);
 }
