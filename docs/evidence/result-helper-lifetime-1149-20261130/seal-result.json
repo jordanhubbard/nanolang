@@ -1,0 +1,10 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/result-helper-lifetime-1149-20261130/observations.tar.gz",
+  "bytes": 923799809,
+  "sha256": "6d37cb7087b5a4f78c8ae077bbc2529837399f11f2e14d45edafb72619a66e2f",
+  "raw_bytes": 4548284265,
+  "elf_objects_and_images": 1522,
+  "whole_journal_not_accepted": true,
+  "verified": true,
+  "members": 27076
+}

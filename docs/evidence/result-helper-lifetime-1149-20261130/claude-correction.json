@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 21009,
+  "stop_reason": "end_turn",
+  "session_id": "687f95f6-6790-4ef8-8199-404635b079f8",
+  "total_cost_usd": 0.21388664000000002,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 34189,
+    "cache_read_input_tokens": 282104,
+    "output_tokens": 2946,
+    "output_tokens_details": {
+      "thinking_tokens": 453
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34189,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1212,
+        "cache_read_input_tokens": 85131,
+        "cache_creation_input_tokens": 643,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 643
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2946,
+      "cacheReadInputTokens": 282104,
+      "cacheCreationInputTokens": 34189,
+      "webSearchRequests": 0,
+      "costUSD": 0.21388664000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 453,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34189,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Correction.** My earlier statement that journal ownership and frame ownership never double-count the same string was too broad, and I withdraw it as written. The accurate rule is narrower.\n\n- `env_carrier_enabled` is `scopes_enabled && session->values` (`carrier_runtime.c:167`). `env_carrier_enable_strings` (`carrier_runtime.c:161`) creates a session with `values == NULL`.\n- So in a STRING-only session, `env_carrier_enabled` is false. The early return in `env_journal_record` does not fire, and the journal stays active.\n- Both ownership systems can then be live at once, but for different pointers. They are disjoint, so nothing is double-counted. This matches your 2 \u2192 1 \u2192 0 count, as follows:\n  - **Journal-owned:** the result union and its copied STRING (`create_union_owned_impl` records both).\n  - **Frame-owned:** the original callback STRING, tracked in the private frame.\n  - **Before the wrapper exports:** `num_objects` is `before + 2`, which is the callback STRING plus the copied STRING.\n  - **After `env_carrier_leave_value`:** the frame retires the callback STRING, leaving `before + 1`.\n  - **After export:** the copied STRING has `ref_count == 1` and is caller-owned, which is what the test asserts at line 153.\n- The invariant that holds is this: a given STRING pointer is owned by either the journal or a frame reference, never both. That follows from how each one is created.\n  - The copy is created inside the union and never enters `strings`.\n  - The callback result is fresh from `eval_create_string` and is the one tracked in `strings`.\n- The helper's `env_carrier_retain_string` plus `gc_release` on the callback result only touches the frame-tracked pointer, so it is a no-op there. That is why the helper still frees the right thing.\n- In full carrier mode (`values` set), `env_journal_record` returns early because the carrier graph owns the copy. That is the case my original sentence described.\n\n**Does scoped acceptance change?** No. The behavior I accepted is unchanged, and the test pins it exactly. The change is that the explanation now covers the STRING-only mixed case, and `carrier_callback_string` is the control for that case rather than something my wording ruled out. One consequence: the mixed-ownership path is now tested only by this one fixture, so I'd treat it as a pinned case, not a general guarantee. Everything else from my review stands, including the open items outside this scope.\n\n**Makefile dependency line (`Makefile.gnu:1848`).** The line is `eval_io.c`, `eval_io.h`, `carrier_runtime.h`, `gc.h`, `file_write.h`, the fault header and `Makefile.gnu`, with the same recipe. This closes the stale-object gap I raised. I accept it.\n\n- Remaining quibbles, none blocking:\n  - `eval_io.c` also includes `call_context.h`, `../nanolang.h` and the other `../runtime/*.h` headers, and `directory_walk.h` at line 371. Those are still undeclared, but they were already undeclared before this change.\n  - `carrier_runtime.h` may pull in `carrier_values.h` and `carrier_heap.h`, which `eval.o` lists separately at line 1851. I did not read `carrier_runtime.h` to check, so I can't say whether this object needs them too.\n  - If you want the line complete, `-MMD`/`-MP` would be the durable fix. That is a separate cleanup.\n\nI read code only and ran nothing. The \"in flight\" native observation stays unclaimed, and this is not release approval.",
+  "ttft_ms": 1582,
+  "type": "result",
+  "duration_ms": 22211,
+  "uuid": "78675576-bebb-4276-9144-2eccf75b2704",
+  "ttft_stream_ms": 899,
+  "time_to_request_ms": 228,
+  "first_content_frame_ms": 899,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

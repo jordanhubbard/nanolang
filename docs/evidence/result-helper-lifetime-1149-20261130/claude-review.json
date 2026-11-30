@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 123071,
+  "stop_reason": "end_turn",
+  "session_id": "6884df6c-d6cc-4c73-8141-25694bf5d440",
+  "total_cost_usd": 0.7679811700000001,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 117569,
+    "cache_read_input_tokens": 748227,
+    "output_tokens": 15303,
+    "output_tokens_details": {
+      "thinking_tokens": 10520
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 117569,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2852,
+        "cache_read_input_tokens": 116952,
+        "cache_creation_input_tokens": 617,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 617
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 15303,
+      "cacheReadInputTokens": 748227,
+      "cacheCreationInputTokens": 117569,
+      "webSearchRequests": 0,
+      "costUSD": 0.7679811700000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 10520,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 117569,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Verdict: scoped source acceptance for the Result-helper lifetime change. I found no blocking defect.** This is not whole-journal or release acceptance, and I did not run anything. The review is read-only against `src/eval/eval_io.c`/`.h`, the `src/eval.c` dispatch, `src/env.c`, `value_journal.inc`, `Makefile.gnu` and the new fixture.\n\n## Why it holds\n\n- **Internal/C split.** `eval.c:3664-3665` now calls only the `_internal` variants. Nothing else in `src/` calls the public `builtin_result_map` or `builtin_result_and_then`, so they have no production callers. The internal path keeps its results journal-owned and retires them at teardown. That matches the measured 3 retirements, against 2 for the old `create_union(NULL\u2026)`.\n- **Constructor owner.** `env_create_owned_union(env, \u2026)` (`env.c:2004-2057`) uses the same copy policy as before: strings, functions and structs are copied, and union, tuple and array fields are borrowed. `env_journal_record` registers exactly that. The new `Ok` copies only strings, functions and structs, so borrowed `mapped` unions, tuples and arrays keep their own entries and are not double-registered.\n- **Export at the C boundary.** The wrappers call `env_export_shadow_value`, the same transfer `call_function` performs at `eval.c:7664`.\n  - `env_export_shadow_graph` walks the whole result graph with a seen-set. It disowns each journal node (body, name and field arrays, per-name allocations, one live string reference per field) and, because `export_arrays=true`, un-owns registered arrays.\n  - It also traverses `Err` or non-`Ok` aliases of `args[0]`, which have no journal entry of their own.\n  - `journal_retire_entry` skips resources whose `owned` flag is cleared, so teardown after export cannot double free.\n- **Array registration in mode 3.** `eval_call_function_internal` sets `g_value_owner = env`. `eval_create_array` therefore registers the callback's array with `env`, and the export genuinely un-owns it. The `!env_owns_shadow_array` assertion alone is weak, but the use-after-`run_ctx_free` reads and manual free supply the real check.\n- **Freeing exact allocations.** `release_result` matches the constructor's allocations for unions, tuples and int arrays. For unions that is `union_name`, `variant_name`, each `field_names[i]`, the name array, the value array and the body. For tuples it is `elements` and the body. For arrays it is `data` and the header.\n- **Borrowed C inputs.** C-owned packets, children and `Err` values have no journal entry, so export transfers nothing from them. The alias test asserts exact pointer identity for `and_then`, `map` and `Err`. `eval_release_call_arguments` only discards callables and the argument buffer, so a literal `Err` argument is not retired under its returned alias.\n- **Private opt-in carrier mode.** `env_journal_record` and `env_register_shadow_array` are no-ops there. The export early-returns when there is no journal and no owned arrays, so the wrappers cannot disturb that mode. The result union was already untracked by the carrier before this change.\n- **Build.** `eval_io_faults.o` is built from `src/eval/eval_io.c`, so it picks up the change. The new target follows the existing pattern and links the same replacement objects.\n\n## Nonblocking evidence gaps\n\n1. **No string, struct or function payloads.** The fixture is int-only. The paths that carry the most risk are untested:\n   - Transfer of a gc-managed `JOURNAL_STRING` reference to a C caller, and how the caller releases it.\n   - The `record_children` deep struct copy under export.\n   - Function-field `NAME` and `SIG` resources.\n   - The new `Ok` copying a fresh string while the callback's original is orphaned. That is unchanged from before, but it is the leak the SAN run should report.\n2. **Owner parity.** The internal path always uses the explicit `env`. Other evaluator constructors use `g_value_owner`, which is NULL in `repl_eval_node` and in unowned contexts. In those contexts `result_map` yields a journal-owned union while its neighbours are C-owned. I think this is benign, because the REPL export and `env_define_var` export disown it. It belongs with the REPL/coro/global boundary work and should be recorded as an open item.\n3. **Carrier mode.** The new fixture does not exercise it. The no-op reasoning above is source-only.\n4. **Public wrapper contract.** Export steals custody of any journal-owned node reachable from the result. If a future C caller passes graphs still referenced by environment bindings or globals, ownership would be duplicated. The in-tree contract is safe; this belongs to the accepted-FFI work.\n5. **Test-source admission.** The fixture is accepted only on your normal-run evidence. By source reading I could not confirm that the type checker accepts `result_map` with a user `ResultBoundary` and a function-name argument (`typechecker.c:3467`), or that `(pair 7).0` shadow-parses. Your passing normal run covers this; the SAN run does not add to it.\n6. **Header dependency.** The `eval_io_faults.o` rule lists `eval_io.c` but not `eval_io.h`, so a header-only change would not rebuild it. This is minor and pre-existing in style.\n\nThe SAN run you have in flight is the outstanding evidence for the string/struct leak and double-free questions above. I would hold the scoped acceptance as \"source accepted, SAN pending\" until it comes back clean, and add a string/struct payload case before treating the C-boundary contract as covered.",
+  "ttft_ms": 1294,
+  "type": "result",
+  "duration_ms": 125599,
+  "uuid": "31e4ba22-2d7f-44ae-b372-5f7deb0e7f3c",
+  "ttft_stream_ms": 1136,
+  "time_to_request_ms": 295,
+  "first_content_frame_ms": 1136,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

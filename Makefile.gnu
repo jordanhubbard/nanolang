@@ -1714,6 +1714,13 @@ test-eval-value-journal: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_in
 
 test-units: test-eval-value-journal
 
+.PHONY: test-eval-result-lifetime
+test-eval-result-lifetime: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_result_lifetime tests/test_eval_result_lifetime.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_result_lifetime
+
+test-units: test-eval-result-lifetime
+
 .PHONY: test-eval-carrier-heap
 test-eval-carrier-heap:
 	@mkdir -p $(OBJ_DIR)
@@ -1838,7 +1845,7 @@ test-eval-scalar-projection-sources: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_
 test-units: test-eval-scalar-projection-sources
 
 
-$(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
+$(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/eval/eval_io.h src/eval/carrier_runtime.h src/runtime/gc.h src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
 
 $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_trace_metadata_test.o: src/eval/carrier_runtime.h src/eval/carrier_values.h src/eval/carrier_heap.h

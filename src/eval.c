@@ -3661,8 +3661,8 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     if (call_name == EVAL_CALL_result_unwrap) return eval_copy_projected_value(builtin_result_unwrap(args));
     if (call_name == EVAL_CALL_result_unwrap_err) return eval_copy_projected_value(builtin_result_unwrap_err(args));
     if (call_name == EVAL_CALL_result_unwrap_or) return eval_result_unwrap_or(args, env);
-    if (call_name == EVAL_CALL_result_map) return builtin_result_map(args, env);
-    if (call_name == EVAL_CALL_result_and_then) return builtin_result_and_then(args, env);
+    if (call_name == EVAL_CALL_result_map) return builtin_result_map_internal(args, env);
+    if (call_name == EVAL_CALL_result_and_then) return builtin_result_and_then_internal(args, env);
 
     /* GPU built-in stubs — return 0 in interpreter; real impl is in PTX backend */
     if (call_name == EVAL_CALL_thread_id_x) return create_int(0);
