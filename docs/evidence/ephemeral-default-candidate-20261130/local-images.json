@@ -1,0 +1,44 @@
+{
+  "normal-default": {
+    "retained_local_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/obj/test_eval_ephemeral_arrays_default",
+    "bytes": 16602888,
+    "sha256": "b21dc6939cd00ed3906f1052ea75e52cea0e4fb53f77e6733d7d6fecab1991bf",
+    "arch_machine": 183,
+    "asan_marker": false
+  },
+  "normal-boundaries": {
+    "retained_local_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/obj/test_eval_shadow_array_boundaries",
+    "bytes": 16609192,
+    "sha256": "2e16f4a5bdcd90c15e99acfa8e83a9b55b6a586b0ae55d80a31d816c55d6cbfc",
+    "arch_machine": 183,
+    "asan_marker": false
+  },
+  "san-default": {
+    "retained_local_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-shadow-1266-20261130/candidate-boundaries/san-obj/test_eval_ephemeral_arrays_default",
+    "bytes": 33157256,
+    "sha256": "378a01fab434281f92c10b93fc95e0d97c51db35cd1f3c3d3bb8f1670aa72021",
+    "arch_machine": 183,
+    "asan_marker": true
+  },
+  "san-boundaries": {
+    "retained_local_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-shadow-1266-20261130/candidate-boundaries/san-obj/test_eval_shadow_array_boundaries",
+    "bytes": 33168920,
+    "sha256": "22596e9d636d02c5321ff318d93e048c31935cfd06d0f84e828b1df0f82ca2f8",
+    "arch_machine": 183,
+    "asan_marker": true
+  },
+  "san-candidate-eval": {
+    "retained_local_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-shadow-1266-20261130/candidate-boundaries/test_eval-failed-san",
+    "bytes": 33935560,
+    "sha256": "3ca2ef976c5e8a7cb312c478f10f2216c988abd6b0d8e3fff5a318945c43a6c3",
+    "arch_machine": 183,
+    "asan_marker": true
+  },
+  "san-prior-eval": {
+    "retained_local_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-shadow-1266-20261130/prior-eval-source/tests/test_eval",
+    "bytes": 33924496,
+    "sha256": "1303f0898aac305b2ebe9af3c9f772c5eac97d8055557cfc9ac50a5f662ea12e",
+    "arch_machine": 183,
+    "asan_marker": true
+  }
+}

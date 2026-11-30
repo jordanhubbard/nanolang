@@ -190,6 +190,7 @@ char *nl_unescape_string(const char *raw) {
 
 /* Forward declarations */
 static Environment *g_carrier_environment;
+static Environment *g_shadow_array_owner;
 static Value eval_create_string(const char *text) {
     Value value = create_string(text);
     env_carrier_track_string(g_carrier_environment, value); return value;
@@ -212,6 +213,7 @@ static Value eval_create_tuple(Value *values, int count) {
 }
 static Value eval_create_array(ValueType type, int length, int capacity) {
     Value value = create_array(type, length, capacity);
+    env_register_shadow_array(g_shadow_array_owner, value.as.array_val);
     env_carrier_track(g_carrier_environment, value, false); return value;
 }
 static bool eval_has_tracked_record(StructValue *record) {
@@ -5541,6 +5543,10 @@ static void discard_copied_binding_literal(ASTNode *expression, Value value, con
 static void discard_partial_owned_array(Array *array, int initialized) {
     Value tracked = create_void(); tracked.type = VAL_ARRAY; tracked.as.array_val = array;
     if (env_carrier_owns(g_carrier_environment, tracked)) return;
+    if (env_owns_shadow_array(g_shadow_array_owner, array)) {
+        array->length = initialized;
+        return;
+    }
     for (int i = 0; i < initialized; i++) {
         if (array->element_type == VAL_FUNCTION) discard_array_callable(((Value *)array->data)[i]);
         else if (array->element_type == VAL_STRING) free(((char **)array->data)[i]);
@@ -7018,6 +7024,8 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
         fprintf(stdout, "Running shadow tests...\n");
     }
 
+    Environment *saved_array_owner = g_shadow_array_owner;
+    g_shadow_array_owner = env;
     bool all_passed = true;
     g_in_shadow_tests = true;
 
@@ -7181,6 +7189,7 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
     }
     free(failures);
     g_in_shadow_tests = false;
+    g_shadow_array_owner = saved_array_owner;
 
     return all_passed;
 }

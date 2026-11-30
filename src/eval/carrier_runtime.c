@@ -168,6 +168,8 @@ bool env_carrier_enabled(const Environment *env) {
     return env_carrier_scopes_enabled(env) && env->carrier_session->values;
 }
 bool env_carrier_enable(Environment *env) {
+    /* I do not replace a live ordinary-shadow owner with private custody. */
+    if (env && env->shadow_arrays) return false;
     bool existing = env_carrier_scopes_enabled(env);
     if (!env_carrier_enable_strings(env)) return false;
     struct NlEvalCarrierSession *session = env->carrier_session;

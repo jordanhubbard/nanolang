@@ -498,6 +498,43 @@ typedef struct {
     size_t freed_count, freed_cap;
 } EnvArrayReclaim;
 
+struct EnvShadowArrays {
+    Array **arrays;
+    size_t count, capacity;
+};
+
+static void env_array_ownership_failure(void) {
+    fputs("I could not track array reclamation.\n", stderr);
+    exit(1);
+}
+
+void env_register_shadow_array(Environment *env, Array *array) {
+    if (!env || !array || env_carrier_enabled(env)) return;
+    if (!env->shadow_arrays) {
+        env->shadow_arrays = calloc(1, sizeof *env->shadow_arrays);
+        if (!env->shadow_arrays) env_array_ownership_failure();
+    }
+    struct EnvShadowArrays *owner = env->shadow_arrays;
+    if (owner->count == owner->capacity) {
+        if (owner->capacity > SIZE_MAX / 2) env_array_ownership_failure();
+        size_t next = owner->capacity ? owner->capacity * 2 : 16;
+        if (next > SIZE_MAX / sizeof *owner->arrays) env_array_ownership_failure();
+        Array **grown = realloc(owner->arrays, next * sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        owner->arrays = grown;
+        owner->capacity = next;
+    }
+    owner->arrays[owner->count++] = array;
+}
+
+bool env_owns_shadow_array(const Environment *env, const Array *array) {
+    if (!env || !env->shadow_arrays) return false;
+    /* I consult this list only on partial-construction rollback. */
+    for (size_t i = 0; i < env->shadow_arrays->count; ++i)
+        if (env->shadow_arrays->arrays[i] == array) return true;
+    return false;
+}
+
 static size_t s_static_array_reclaims;
 
 size_t env_static_array_reclaim_count(void) {
@@ -515,33 +552,41 @@ static bool env_is_checker_allocation(Environment *env, const void *ptr) {
     return false;
 }
 
-static bool env_ptrset_has(const void **set, size_t count, const void *ptr) {
-    for (size_t i = 0; i < count; i++) {
-        if (set[i] == ptr) return true;
-    }
-    return false;
+static size_t env_ptrset_slot(const void **set, size_t capacity, const void *ptr) {
+    uintptr_t bits = (uintptr_t)ptr >> 3;
+    bits ^= bits >> 16;
+    size_t slot = (size_t)(bits * (uintptr_t)0x9e3779b1u) & (capacity - 1);
+    while (set[slot] && set[slot] != ptr) slot = (slot + 1) & (capacity - 1);
+    return slot;
+}
+
+static bool env_ptrset_has(const void **set, size_t capacity, const void *ptr) {
+    return capacity && ptr && set[env_ptrset_slot(set, capacity, ptr)] == ptr;
 }
 
 static void env_ptrset_add(const void ***set, size_t *count, size_t *cap, const void *ptr) {
-    if (!ptr || env_ptrset_has(*set, *count, ptr)) return;
-    if (*count == *cap) {
-        size_t next = *cap ? *cap * 2 : 16;
-        const void **grown = realloc((void *)*set, next * sizeof(**set));
-        if (!grown) {
-            fprintf(stderr, "I could not track array reclamation.\n");
-            exit(1);
-        }
+    if (!ptr || env_ptrset_has(*set, *cap, ptr)) return;
+    if (!*cap || *count >= *cap / 2) {
+        if (*cap > SIZE_MAX / 2) env_array_ownership_failure();
+        size_t next = *cap ? *cap * 2 : 32;
+        if (next > SIZE_MAX / sizeof(**set)) env_array_ownership_failure();
+        const void **grown = calloc(next, sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        for (size_t i = 0; i < *cap; ++i)
+            if ((*set)[i]) grown[env_ptrset_slot(grown, next, (*set)[i])] = (*set)[i];
+        free((void *)*set);
         *set = grown;
         *cap = next;
     }
-    (*set)[(*count)++] = ptr;
+    (*set)[env_ptrset_slot(*set, *cap, ptr)] = ptr;
+    ++*count;
 }
 
 /* I release one static array's storage, its owned elements and any nested
  * arrays. The freed set keeps shared containers from being released twice. */
 static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
     if (!arr) return;
-    if (env_ptrset_has(ctx->freed, ctx->freed_count, arr)) return;
+    if (env_ptrset_has(ctx->freed, ctx->freed_cap, arr)) return;
     env_ptrset_add(&ctx->freed, &ctx->freed_count, &ctx->freed_cap, arr);
     s_static_array_reclaims++;
 
@@ -627,6 +672,13 @@ void env_reclaim_static_arrays(Environment *env) {
         if (v.type == VAL_ARRAY && env_is_checker_allocation(env, v.as.array_val))
             continue;
         env_release_value_arrays(&ctx, v);
+    }
+    if (env->shadow_arrays) {
+        for (size_t i = 0; i < env->shadow_arrays->count; ++i)
+            env_release_array(&ctx, env->shadow_arrays->arrays[i]);
+        free(env->shadow_arrays->arrays);
+        free(env->shadow_arrays);
+        env->shadow_arrays = NULL;
     }
     free(ctx.freed);
 }

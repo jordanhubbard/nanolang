@@ -737,3 +737,13 @@ production O3/Werror flags. Existing evaluator134/checker88 retain their stated
 broad LSan exclusions; borrowed/active/record/STRING/native-byte, allocation
 failure, default REPL34 and private REPL41 controls pass. My active peak remains
 16 and my second 128-call native allocation batch grows by zero bytes.
+
+## My ordinary shadow array owner
+
+Under #1266 my candidate records fresh static arrays constructed while my ordinary legacy shadow runner is executing. The environment retains those owners until variable clear or teardown, including arrays no longer reachable from a binding. Constructor provenance grants registration; a direct C caller's create_array does not. I restore the previous shadow extent on return. Later host-created return values and argument descendants retain the existing C caller boundary.
+
+I use the existing legacy array destructor and one shared pointer hash set for binding roots and registered owners. Aliases and nested arrays are reclaimed once. Partial construction retains only its initialized prefix for that same owner. I leave private carrier custody disabled, preserve its qualified fixture and refuse activating it over a pending ordinary owner registry. Clear retires and removes the registry so the environment can be reused.
+
+My supervised ordinary C-seed child clears variables before writing successful completion; _exit alone does not establish explicit retirement. I preserve its original alarm, parent deadline, selected shadows and foreign/callback dispatch. This owner does not enable early collection or change static-array FFI admission. It retains temporaries until clear; I claim no lower peak memory use.
+
+My initial default ten cases and unchanged private caller-root/REPL checks pass normally and under isolated leak-enabled ASan/UBSan. Expanded normal lifetime/host/interpreter checks pass. The expanded sanitizer command fails original test-eval with5745bytes/149allocations; isolated prior source reports5920bytes/158allocations and contains every reported candidate leak record. Independent source review51144147 flags retained-container and coroutine lifetimes for executable investigation. This remains a candidate on work/5.1-default-shadow-lifetime-1266; #1266 and all original affected runtime/sanitizer/platform/release obligations stay open until complete acceptance.

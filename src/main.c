@@ -597,6 +597,8 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         bool passed = callback_status != 0 ? callback_status > 0 :
             run_shadow_tests_scope(program, env, modules, input,
                                    opts->test_imports, opts->verbose);
+        /* I retire ordinary shadow arrays before publishing child completion. */
+        if (callback_status == 0) env_clear_variables(env);
         nl_shadow_observe_phase(observe, "dispatch-returned", passed);
         if (callback_status != 0 && opts->llm_shadow_json_path) {
             FILE *report = fopen(opts->llm_shadow_json_path, "w");
