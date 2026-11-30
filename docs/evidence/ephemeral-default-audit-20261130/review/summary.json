@@ -1,0 +1,11 @@
+{
+  "claude_session": "ff74a1aa-4339-4c69-bda5-909103c78178",
+  "source_review_only": true,
+  "accepted": "Missing default activation and unwrapped acceptance are blocking.",
+  "recommendation_implemented": false,
+  "files": {
+    "prompt.txt.gz": "846c10eb71fa45b86b610298cfba8dd1bf33c04d2f5fd01c86f61f8d1ff8aec5",
+    "review.stderr.gz": "5387a4569a86297f32405506b4f24285aa7f434c2f4fcadb75329d24bb2387f1",
+    "review.json.gz": "94598d3712cc02b64c0a160f1ee88bb3dcd009532cb1e48aeac4845369025b5d"
+  }
+}
