@@ -1,0 +1,14 @@
+[
+  {
+    "case": "wrong-digest",
+    "refused": true
+  },
+  {
+    "case": "wrong-source",
+    "refused": true
+  },
+  {
+    "case": "wrong-profile",
+    "refused": true
+  }
+]

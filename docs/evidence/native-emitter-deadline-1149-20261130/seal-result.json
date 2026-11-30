@@ -1,0 +1,11 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/native-emitter-deadline-1149-20261130/observations.tar.gz",
+  "bytes": 49522431,
+  "sha256": "6fb304941a14e7914ddfa27b6d97803f80d757d4141531125f6cbb04911e8604",
+  "raw_bytes": 205794025,
+  "elf_objects_and_images": 363,
+  "whole_journal_source_accepted": true,
+  "canonical_and_platform_acceptance_pending": true,
+  "verified": true,
+  "members": 4955
+}
