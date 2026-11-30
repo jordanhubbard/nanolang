@@ -331,9 +331,27 @@ comparisons. I do not change production arithmetic to fit the model here.
 This establishes no general C memory-safety,overflow,FFI,bytecode-decoder,
 lowering or VM-refinement theorem.
 
+Under #1288 I restrict production capture to a function body containing exactly
+one return of a closed integer/boolean literal/operator expression. I check this
+shape before and after folding. My legacy exporter erases print/assert statements
+and approximates other forms; this bridge refuses those forms before export.
+String/unit and broader expression controls exercise the model wrapper only.
+Seven typechecked production fixtures must reach the specific admission refusal.
+Six signed division/remainder observations each require independent successful
+model-value and production-value witnesses; four mismatch and two agree. Together
+with the unchanged positive, corruption and wrapper cases, the revised gate
+requires 83 validator checks. A stuck evaluation cannot substitute for a signed
+arithmetic mismatch.
+
+The new manifest separately hashes the proof, wrapper, runner, generator, workflow
+and Make inputs before and after capture. My historical 67-case receipt remains
+pinned to its recorded source; revised-code qualification uses its own CI head.
+The preservation contract guarantees soundness on acceptance. Positive cases
+establish tested usefulness; the theorem alone permits an always-refusing checker.
+
 I track integer correspondence under [#1286](https://github.com/jordanhubbard/nanolang/issues/1286) and the trusted representation/execution boundary under [#1287](https://github.com/jordanhubbard/nanolang/issues/1287).
 
-I compare the freshly generated ML against the versioned extraction before
+I compare the full freshly generated and versioned ML filename sets and bytes before
 building the CLI. Artifact inspection exposed an older eager-Boolean evaluator
 in the versioned files; I refresh those files from checked extraction and retain
 two short-circuit controls whose skipped operand is stuck. The gate refuses
@@ -342,3 +360,5 @@ validation gate for captured production transformations,not mandatory admission
 for every arbitrary user compilation. My pinned proof/checker container runs
 Linux AMD64; other hosts need compatible container execution or a separately
 qualified native proof toolchain.
+I compile freshly generated interfaces in that gate. Interfaces are not versioned,
+so the versioned-source comparison concerns ML implementations, not MLI files.

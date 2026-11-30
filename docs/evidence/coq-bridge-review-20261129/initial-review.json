@@ -1,0 +1,37 @@
+{
+  "session_id": "573a521f-93ee-47d0-850c-0d1fe63e4e4f",
+  "duration_ms": 204274,
+  "num_turns": 26,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "permission_denials": [],
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "reviewed_head": "a3ebbbd39c38be15b15262bae2b65648dda15e33",
+  "review_sha256": "11336ee014e3d64b0e5eda4b2759ec1712f81ee593383e34830d54b14e976d2f"
+}

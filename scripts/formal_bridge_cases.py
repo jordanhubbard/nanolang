@@ -18,6 +18,16 @@ def prepare(producer, output):
     snapshot = lambda: {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
                         for name in guarded}
     before_guards = snapshot()
+    gate_files = ["Makefile.gnu", ".github/workflows/proofs.yml",
+                  "tools/nanocore_ref/main.ml", "tools/nanocore_ref/Makefile",
+                  "scripts/formal_bridge_cases.py", "scripts/run_formal_bridge_cases.sh",
+                  "scripts/check_proofs_container.sh", "formal/Makefile",
+                  "formal/check_assumptions.sh", "formal/check_extraction.sh"]
+    gate_files += [str(path.relative_to(root)) for pattern in ("*.v", "extracted/*.ml")
+                   for path in sorted((root / "formal").glob(pattern))]
+    gate_snapshot = lambda: {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+                             for name in gate_files}
+    before_gate_guards = gate_snapshot()
     producer_digest = hashlib.sha256(producer.read_bytes()).hexdigest()
     rows = []
 
@@ -76,21 +86,59 @@ def prepare(producer, output):
         case(name + "_corrupt", before + "\n" + wrong + "\n", 1, "REJECT\n",
              mutation_of=name)
 
-    # These production/model boundaries must refuse qualification. I do not
-    # classify C truncation as a runtime defect merely because Coq uses Z.div.
-    for name, expression, expected in [("negative_division", "(/ -7 3)", "-2"),
-                                        ("negative_remainder", "(% -7 3)", "-1")]:
+    # I witness both values independently before accepting a designated
+    # arithmetic mismatch. A stuck evaluation cannot stand in for Z semantics.
+    signed = [("negative_division", "/", -7, 3, -2, -3),
+              ("negative_remainder", "%", -7, 3, -1, 2),
+              ("negative_divisor", "/", 7, -3, -2, -3),
+              ("negative_modulus", "%", 7, -3, 1, -2),
+              ("both_negative_division", "/", -7, -3, 2, 2),
+              ("both_negative_remainder", "%", -7, -3, -1, -1)]
+    for name, op, left, right, production_value, model_value in signed:
+        expression, expected = f"({op} {left} {right})", str(production_value)
         source = (f"fn model_value() -> int {{ return {expression} }}\n"
                   f"shadow model_value {{ assert (== (model_value) {expected}) }}\n")
         result = subprocess.run([str(producer)], input=source.encode(),
                                 capture_output=True, timeout=30, check=True)
         result.stdout = result.stdout.decode("utf-8")
         result.stderr = result.stderr.decode("utf-8")
-        assert len(result.stdout.splitlines()) == 2
+        parts = result.stdout.splitlines()
+        assert len(parts) == 2
+        before, after = parts
+        assert after == f"(EInt {production_value})", (name, after)
+        assert before != after and re.fullmatch(r"folds=[1-9][0-9]*\n", result.stderr)
         (output / (name + ".nano")).write_text(source)
         (output / (name + ".producer.stdout")).write_text(result.stdout)
         (output / (name + ".producer.stderr")).write_text(result.stderr)
-        case(name, result.stdout, 1, "REJECT\n", model_boundary=True)
+        differs = production_value != model_value
+        case(name, result.stdout, int(differs), "REJECT\n" if differs else "ACCEPT\n",
+             model_boundary=differs, signed_arithmetic=True)
+        case(name + "_model", before + f"\n(EInt {model_value})\n", 0, "ACCEPT\n",
+             arithmetic_witness_of=name)
+        case(name + "_production", after + f"\n(EInt {production_value})\n", 0, "ACCEPT\n",
+             arithmetic_witness_of=name)
+
+    # I typecheck these valid sources, then require the harness's specific
+    # admission refusal, rather than counting parser/type errors as coverage.
+    refusals = [("assert", "int", "assert true return (+ 40 2)", "42"),
+                ("print", "int", '(println "hidden") return (+ 40 2)', "42"),
+                ("let", "int", "let value: int = 1 return (+ value 41)", "42"),
+                ("control_flow", "int", "if true { return 42 } return 42", "42"),
+                ("call", "int", 'return (str_length "x")', "1"),
+                ("float", "float", "return 1.5", "1.5"),
+                ("string", "string", 'return "x"', '"x"')]
+    admission = output / "admission"
+    admission.mkdir()
+    for name, ty, body, expected in refusals:
+        source = (f"fn model_value() -> {ty} {{ {body} }}\n"
+                  f"shadow model_value {{ assert (== (model_value) {expected}) }}\n")
+        result = subprocess.run([str(producer)], input=source.encode(), capture_output=True, timeout=30)
+        (admission / (name + ".nano")).write_text(source)
+        (admission / (name + ".stdout")).write_bytes(result.stdout)
+        (admission / (name + ".stderr")).write_bytes(result.stderr)
+        (admission / (name + ".status")).write_text(str(result.returncode) + "\n")
+        assert result.returncode == 2 and not result.stdout
+        assert result.stderr == b"I require one return of a closed integer/boolean expression.\n", (name, result.stderr)
 
     controls = [
         ("empty_request", "", 2, ""),
@@ -116,17 +164,20 @@ def prepare(producer, output):
     case("fuel_exhausted", "(EInt 1)\n(EInt 1)\n", 1, "REJECT\n", fuel=0, control=True)
     case("legacy_cli", "(EBinOp OpAdd (EInt 40) (EInt 2))\n", 0, "(VInt 42)\n", mode="reference")
     assert before_guards == snapshot(), "I refuse changed implementation inputs"
+    assert before_gate_guards == gate_snapshot(), "I refuse changed gate inputs"
     assert producer_digest == hashlib.sha256(producer.read_bytes()).hexdigest()
     shutil.copy2(producer, output / "producer")
     manifest = dict(producer_sha256=producer_digest, input_guards=before_guards,
+                    gate_guards=before_gate_guards, admission_refusals=len(refusals),
                     source_revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
                     production_cases=len(samples), corrupted_production_cases=len(samples),
-                    production_model_boundaries=2,
+                    production_model_boundaries=4, production_signed_agreements=2,
+                    arithmetic_witnesses=12,
                     cases=rows, whole_compiler_verified=False)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (output / "cases.tsv").write_text("".join(
         f"{r['name']}\t{r['status']}\t{r['fuel']}\t{r['mode']}\n" for r in rows))
-    print(f"I retain {len(samples)} actual optimizer pairs, their corrupted results, 2 production/model boundaries and {len(controls)+2} wrapper/domain controls.")
+    print(f"I retain {len(rows)} validator checks and {len(refusals)} production admission refusals.")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
 ## My owner-directed Coq implementation bridge
 
+- [ ] Under #1288/#1284 I address my independent Claude review before landing: restrict production capture to one closed integer/boolean return expression, refuse erased statements and unsupported forms, pin both sides of signed-arithmetic observations, compare generated/versioned ML sets in both directions, preserve older-Bash empty-mount behavior and record gate-source hashes. I retain the historical qualification pin and require fresh checks plus independent review of the repairs; broader #1286/#1287 proofs remain open.
+
 I retain [the checked first bridge](evidence/coq-implementation-bridge-20261129/README.md) atae7d618cfb:47 closed reports,13 independently checked libraries and67 actual/negative/control checks. The following completed rows concern this bounded bridge; broader1286/1287 proofs remain open and no release acceptance follows.
 
 - [x] Under #1284 I correct current README proof claims: determinism is uniqueness of successful evaluation,simulation is restricted to the pure fragment,and model proofs do not certify the production compiler/VM. I retain executable references to fresh proof and implementation-bridge gates.

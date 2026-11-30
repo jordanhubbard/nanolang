@@ -21,7 +21,7 @@ if [[ $# != 0 ]]; then
 fi
 docker run --rm --platform linux/amd64 \
     --mount "type=bind,source=$repo_root/formal,target=/source,readonly" \
-    "${mounts[@]}" \
+    ${mounts[@]+"${mounts[@]}"} \
     "$proof_image" bash -lc '
         set -euo pipefail
         mkdir -p /tmp/nanolang
@@ -41,9 +41,7 @@ docker run --rm --platform linux/amd64 \
             mkdir -p /evidence/extracted /evidence/checked-libraries
             cp *.vo /evidence/checked-libraries/
             cp extracted/*.ml extracted/*.mli /evidence/extracted/
-            for source in extracted/*.ml; do
-                cmp "$source" "/source/$source"
-            done
+            bash /tmp/nanolang/formal/check_extraction.sh extracted /source/extracted
             make -C /tmp/nanolang/tools/nanocore_ref
             cp /tmp/nanolang/tools/nanocore_ref/nanocore-ref /evidence/
             bash /bridge-runner.sh /tmp/nanolang/tools/nanocore_ref/nanocore-ref /cases /evidence/results
