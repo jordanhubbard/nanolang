@@ -5976,6 +5976,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                         Value result = merged_values[merged_count];
                         eval_discard_callable_values(merged_values + borrowed_fields,
                                                      merged_count - borrowed_fields);
+                        discard_record_literal_inputs(expr->as.struct_literal.field_values,
+                            merged_values + borrowed_fields, merged_count - borrowed_fields);
                         free(merged_names);
                         free(merged_values);
                         return result;
@@ -5984,6 +5986,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                             &merged_values[merged_count])) {
                         eval_discard_callable_values(merged_values + borrowed_fields,
                                                      merged_count - borrowed_fields + 1);
+                        discard_record_literal_inputs(expr->as.struct_literal.field_values,
+                            merged_values + borrowed_fields, merged_count - borrowed_fields + 1);
                         free(merged_names);
                         free(merged_values);
                         return create_void();
@@ -5999,6 +6003,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                                              merged_names, merged_values, merged_count);
                 eval_discard_callable_values(merged_values + borrowed_fields,
                                              merged_count - borrowed_fields);
+                discard_record_literal_inputs(expr->as.struct_literal.field_values,
+                    merged_values + borrowed_fields, merged_count - borrowed_fields);
                 free(merged_names);
                 free(merged_values);
                 return result;

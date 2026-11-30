@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/baseline.py", line 43, in <module>
+    assert 's_metadata_allocated == s_metadata_released' in (out/'stdout').read_text(),(r,(out/'stdout').read_text())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'argv': ['/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/normal-baseline', 'success'], 'cwd': '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/normal-source', 'exit': 1, 'seconds': 0.002450033003697172, 'deadline_seconds': 600, 'ASAN_OPTIONS': 'detect_leaks=1', 'leaked_bytes': 0, 'leaked_allocations': 0, 'asan_or_ubsan_error': False}, '\n    FAILED: run_ctx_init(&ctx, source) at line 220\n')

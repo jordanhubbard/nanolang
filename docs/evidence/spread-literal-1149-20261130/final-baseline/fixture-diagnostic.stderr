@@ -1,0 +1,2 @@
+Error: 'main' function must return int
+  Hint: Change the return type declaration to '-> int'.

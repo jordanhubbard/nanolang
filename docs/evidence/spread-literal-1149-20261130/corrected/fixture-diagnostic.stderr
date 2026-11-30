@@ -1,0 +1,21 @@
+Error at line 8, column 30: Expected field name in struct literal
+Error at line 8, column 30: Expected '}' at end of struct literal (got DOT)
+Error at line 8, column 30: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 31: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 32: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 36: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 38: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 43: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 45: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 50: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 52: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 58: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 60: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 73: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 75: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 79: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 81: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 87: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 89: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+Error at line 8, column 94: Expected import, struct, enum, union, extern, function, constant or shadow-test definition
+... stopping after 20 errors

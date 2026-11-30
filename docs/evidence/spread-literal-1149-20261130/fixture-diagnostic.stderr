@@ -1,0 +1,14 @@
+Error at line 8, column 22: Anonymous struct literal requires type context
+Error at line 8, column 1: Constant 'holder' type mismatch (declared struct, got unknown)
+-- E024 UNDEFINED VARIABLE ------------ <spread-diagnostic>
+I cannot find a variable named `holder`.
+
+Hint: Check spelling or ensure the variable is in scope.
+-- E001 TYPE MISMATCH ----------------- <spread-diagnostic>
+Field access requires a struct value.
+
+Hint: Ensure the object before '.' is a struct type.
+-- E001 TYPE MISMATCH ----------------- <spread-diagnostic>
+Field access requires a struct value.
+
+Hint: Ensure the object before '.' is a struct type.

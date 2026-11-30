@@ -1,0 +1,14 @@
+{
+  "normal": {
+    "source_inputs": 3965,
+    "native_inputs": 236,
+    "unchanged_before_after": true,
+    "fixture_sha256": "577cfe55672aa8daefac187fdbd079c389e1a8af75fb3b60d302fafe734a0e0e"
+  },
+  "san": {
+    "source_inputs": 3965,
+    "native_inputs": 236,
+    "unchanged_before_after": true,
+    "fixture_sha256": "577cfe55672aa8daefac187fdbd079c389e1a8af75fb3b60d302fafe734a0e0e"
+  }
+}

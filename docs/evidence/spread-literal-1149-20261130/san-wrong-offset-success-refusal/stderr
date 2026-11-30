@@ -1,0 +1,95 @@
+=================================================================
+==2719551==ERROR: AddressSanitizer: heap-use-after-free on address 0x5030000008b0 at pc 0xae13e64994ec bp 0xffffce4d43a0 sp 0xffffce4d4390
+READ of size 8 at 0x5030000008b0 thread T0
+    #0 0xae13e64994e8 in create_struct src/env.c:1965
+    #1 0xae13e641a090 in eval_create_struct /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:225
+    #2 0xae13e6457ab0 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:6002
+    #3 0xae13e645e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:249
+    #4 0xae13e645e91c in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:6525
+    #5 0xae13e6466c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:258
+    #6 0xae13e6468ef4 in eval_scoped_block /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:360
+    #7 0xae13e64637dc in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:6829
+    #8 0xae13e6466c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:258
+    #9 0xae13e646a53c in call_function_at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:7464
+    #10 0xae13e646b074 in call_function_scoped /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:7510
+    #11 0xae13e6472194 in call_function /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:7568
+    #12 0xae13e6101da4 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:227
+    #13 0xae13e6125010 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:422
+    #14 0xe4689d2b84c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #15 0xe4689d2b8594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #16 0xae13e60ff26c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success+0x53f26c) (BuildId: 014e4ddb582afb4e6b3da3619bec3eb0c4a7475a)
+
+0x5030000008b0 is located 0 bytes inside of 32-byte region [0x5030000008b0,0x5030000008d0)
+freed by thread T0 here:
+    #0 0xe4689e1361b4 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0xae13e610008c in nano_test_metadata_free /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/tests/test_eval.c:98
+    #2 0xae13e6418978 in discard_literal_record src/eval/record_carrier_cleanup.inc:17
+    #3 0xae13e641941c in discard_record_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:5593
+    #4 0xae13e6457bac in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:6006
+    #5 0xae13e645e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:249
+    #6 0xae13e645e91c in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:6525
+    #7 0xae13e6466c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:258
+    #8 0xae13e6468ef4 in eval_scoped_block /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:360
+    #9 0xae13e64637dc in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:6829
+    #10 0xae13e6466c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:258
+    #11 0xae13e646a53c in call_function_at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:7464
+    #12 0xae13e646b074 in call_function_scoped /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:7510
+    #13 0xae13e6472194 in call_function /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:7568
+    #14 0xae13e6101d40 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:226
+    #15 0xae13e6125010 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:422
+    #16 0xe4689d2b84c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xe4689d2b8594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xae13e60ff26c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success+0x53f26c) (BuildId: 014e4ddb582afb4e6b3da3619bec3eb0c4a7475a)
+
+previously allocated by thread T0 here:
+    #0 0xe4689e1376d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xae13e647f698 in allocate_struct_carrier src/env.c:1917
+    #2 0xae13e6498e9c in create_struct src/env.c:1953
+    #3 0xae13e64995d8 in create_struct src/env.c:1965
+    #4 0xae13e641a090 in eval_create_struct /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:225
+    #5 0xae13e64582f4 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:6049
+    #6 0xae13e645e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:249
+    #7 0xae13e645e91c in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:6525
+    #8 0xae13e6466c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:258
+    #9 0xae13e646bc90 in run_program_scoped /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:7294
+    #10 0xae13e646bc90 in run_program /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success.c:7332
+    #11 0xae13e60ffa5c in run_ctx_init /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/tests/test_eval.c:156
+    #12 0xae13e6101adc in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:220
+    #13 0xae13e6125010 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:422
+    #14 0xe4689d2b84c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #15 0xe4689d2b8594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #16 0xae13e60ff26c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-success+0x53f26c) (BuildId: 014e4ddb582afb4e6b3da3619bec3eb0c4a7475a)
+
+SUMMARY: AddressSanitizer: heap-use-after-free src/env.c:1965 in create_struct
+Shadow bytes around the buggy address:
+  0x503000000600: fa fa fd fd fd fd fa fa 00 00 00 fa fa fa 00 00
+  0x503000000680: 00 fa fa fa 00 00 00 fa fa fa 00 00 00 fa fa fa
+  0x503000000700: 00 00 00 fa fa fa fd fd fd fd fa fa 00 00 00 00
+  0x503000000780: fa fa fd fd fd fa fa fa 00 00 00 00 fa fa fd fd
+  0x503000000800: fd fa fa fa fd fd fd fd fa fa 00 00 00 00 fa fa
+=>0x503000000880: 00 00 00 00 fa fa[fd]fd fd fd fa fa fd fd fd fd
+  0x503000000900: fa fa fd fd fd fa fa fa 00 00 00 00 fa fa 00 00
+  0x503000000980: 00 00 fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa
+  0x503000000a00: 00 00 00 00 fa fa fd fd fd fa fa fa 00 00 00 00
+  0x503000000a80: fa fa 00 00 00 00 fa fa fa fa fa fa fa fa fa fa
+  0x503000000b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2719551==ABORTING

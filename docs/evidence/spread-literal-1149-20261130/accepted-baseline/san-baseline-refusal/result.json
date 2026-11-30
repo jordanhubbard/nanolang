@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/accepted-baseline/san-baseline",
+    "refusal"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-child-1149-20261130/san-source",
+  "exit": 1,
+  "seconds": 0.09828540700254962,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "leaked_bytes": 426,
+  "leaked_allocations": 14,
+  "asan_or_ubsan_error": false
+}

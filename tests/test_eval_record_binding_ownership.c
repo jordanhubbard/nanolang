@@ -191,6 +191,158 @@ static void nested_literal_unwind(void) {
     puts("I retire initialized nested literal inputs when a later field returns to its handler.");
 }
 
+/* I preserve both generations of nested C views while retiring only inputs. */
+static void spread_literal_inputs(void) {
+    const char *prefix =
+        "struct Leaf { action: fn(int) -> int, text: string, items: array<int> }\n"
+        "struct Holder { child: Leaf, extra: Leaf }\n"
+        "fn spread_target(x: int) -> int { return x }\n"
+        "shadow spread_target { assert (== (spread_target 7) 7) }\n"
+        "let shared: array<int> = [71]\n"
+        "let leaf: Leaf = Leaf { action: spread_target, text: \"kept\", items: shared }\n"
+        "let base: Holder = Holder { child: Leaf { action: spread_target, text: \"base\", items: shared }, extra: leaf }\n";
+    const char *inputs[] = {
+        "fn give() -> Holder { let holder: Holder = {..base, child: Leaf { action: spread_target, text: \"kept\", items: shared }} return holder }\n",
+        "fn give() -> Holder { let holder: Holder = {..base, child: leaf} return holder }\n"
+    };
+    const char *suffix =
+        "shadow give { assert (== (give).child.text \"kept\") }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n";
+    s_metadata_allocated = s_metadata_released = 0;
+    s_metadata_target = "spread_target";
+    s_metadata_tracking = true;
+    for (size_t i = 0; i < sizeof inputs / sizeof inputs[0]; ++i) {
+        char source[3072];
+        int length = snprintf(source, sizeof source, "%s%s%s", prefix, inputs[i], suffix);
+        ASSERT(length > 0 && (size_t)length < sizeof source);
+        RunCtx ctx;
+        ASSERT(run_ctx_init(&ctx, source));
+        Value base = eval_test_record_field(env_get_var(ctx.env, "base")->value, "child");
+        Value extra = eval_test_record_field(env_get_var(ctx.env, "base")->value, "extra");
+        Value leaf = env_get_var(ctx.env, "leaf")->value;
+        /* I exercise the public C return boundary, with each result still live. */
+        Value retained[] = {
+            call_function("give", NULL, 0, ctx.env),
+            call_function("give", NULL, 0, ctx.env)
+        };
+        ASSERT(retained[0].as.struct_val != retained[1].as.struct_val);
+        for (size_t j = 0; j < sizeof retained / sizeof retained[0]; ++j) {
+            ASSERT_EQ(retained[j].type, VAL_STRUCT);
+            Value child = eval_test_record_field(retained[j], "child");
+            ASSERT(child.as.struct_val != leaf.as.struct_val);
+            ASSERT(base.as.struct_val != child.as.struct_val);
+            ASSERT(strcmp(eval_test_record_field(leaf, "text").as.string_val, "kept") == 0);
+            Array *items = eval_test_record_field(child, "items").as.array_val;
+            ASSERT(items == eval_test_record_field(base, "items").as.array_val);
+            ASSERT_EQ(((long long *)items->data)[0], 71);
+            ASSERT(strcmp(eval_test_record_field(extra, "text").as.string_val, "kept") == 0);
+            Value kept = eval_test_record_field(retained[j], "extra");
+            ASSERT(kept.as.struct_val != extra.as.struct_val);
+            ASSERT(strcmp(eval_test_record_field(kept, "text").as.string_val, "kept") == 0);
+        }
+        run_ctx_free(&ctx);
+        for (size_t j = 0; j < sizeof retained / sizeof retained[0]; ++j) {
+            Value child = eval_test_record_field(retained[j], "child");
+            ASSERT(strcmp(eval_test_record_field(child, "action").as.function_val.function_name, "spread_target") == 0);
+            ASSERT(strcmp(eval_test_record_field(child, "text").as.string_val, "kept") == 0);
+            release_caller_record(retained[j]);
+        }
+        ASSERT(strcmp(eval_test_record_field(base, "text").as.string_val, "base") == 0);
+        release_caller_record(base);
+        ASSERT(strcmp(eval_test_record_field(extra, "action").as.function_val.function_name, "spread_target") == 0);
+        release_caller_record(extra);
+    }
+    s_metadata_tracking = false;
+    ASSERT(s_metadata_allocated > 0);
+    printf("I balance spread literal callbacks: %zu allocations, %zu releases.\n", s_metadata_allocated, s_metadata_released);
+    ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+}
+
+static void spread_literal_unwind(void) {
+    const char *source =
+        "struct Leaf { action: fn(int) -> int, text: string }\n"
+        "struct Holder { child: Leaf, stamp: int, extra: Leaf }\n"
+        "effect Stop { stop : void -> int }\n"
+        "fn spread_unwind_target(x: int) -> int { return x }\n"
+        "shadow spread_unwind_target { assert (== (spread_unwind_target 7) 7) }\n"
+        "let base: Holder = Holder { child: Leaf { action: spread_unwind_target, text: \"base\" }, stamp: 0, extra: Leaf { action: spread_unwind_target, text: \"extra\" } }\n"
+        "fn main() -> int { let result = handle { let holder: Holder = {..base, "
+        "child: Leaf { action: spread_unwind_target, text: \"temporary\" }, stamp: perform Stop.stop() } "
+        "99 } with { stop -> { return 7 } } return 99 }\n"
+        "shadow main { assert (== (main) 7) assert (== base.child.text \"base\") }\n";
+    s_metadata_allocated = s_metadata_released = 0;
+    s_metadata_target = "spread_unwind_target";
+    s_metadata_tracking = true;
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx, source));
+    Value first_base = eval_test_record_field(env_get_var(ctx.env, "base")->value, "child");
+    Value first_extra = eval_test_record_field(env_get_var(ctx.env, "base")->value, "extra");
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    Value result = call_function("main", NULL, 0, ctx.env);
+    ASSERT_EQ(result.type, VAL_INT);
+    ASSERT_EQ(result.as.int_val, 7);
+    Value base = eval_test_record_field(env_get_var(ctx.env, "base")->value, "child");
+    Value extra = eval_test_record_field(env_get_var(ctx.env, "base")->value, "extra");
+    ASSERT(strcmp(eval_test_record_field(extra, "text").as.string_val, "extra") == 0);
+    ASSERT(strcmp(eval_test_record_field(base, "text").as.string_val, "base") == 0);
+    run_ctx_free(&ctx);
+    ASSERT(first_base.as.struct_val != base.as.struct_val);
+    ASSERT(strcmp(eval_test_record_field(first_base, "text").as.string_val, "base") == 0);
+    ASSERT(strcmp(eval_test_record_field(base, "action").as.function_val.function_name, "spread_unwind_target") == 0);
+    release_caller_record(first_base);
+    release_caller_record(base);
+    ASSERT(first_extra.as.struct_val != extra.as.struct_val);
+    ASSERT(strcmp(eval_test_record_field(first_extra, "text").as.string_val, "extra") == 0);
+    ASSERT(strcmp(eval_test_record_field(extra, "action").as.function_val.function_name, "spread_unwind_target") == 0);
+    release_caller_record(first_extra);
+    release_caller_record(extra);
+    s_metadata_tracking = false;
+    ASSERT(s_metadata_allocated > 0);
+    printf("I balance spread unwind callbacks: %zu allocations, %zu releases.\n", s_metadata_allocated, s_metadata_released);
+    ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+}
+
+/* I inject a runtime context refusal after checking a valid source program. */
+static void spread_literal_refusal(void) {
+    const char *source =
+        "struct Leaf { action: fn(int) -> int, text: string }\n"
+        "struct Holder { child: Leaf, extra: Leaf }\n"
+        "fn spread_refusal_target(x: int) -> int { return x }\n"
+        "shadow spread_refusal_target { assert (== (spread_refusal_target 7) 7) }\n"
+        "let base: Holder = Holder { child: Leaf { action: spread_refusal_target, text: \"base\" }, extra: Leaf { action: spread_refusal_target, text: \"extra\" } }\n"
+        "fn main() -> int { let holder: Holder = {..base, "
+        "child: Leaf { action: spread_refusal_target, text: \"temporary\" }} return 7 }\n"
+        "shadow main { assert (== (main) 7) }\n";
+    s_metadata_allocated = s_metadata_released = 0;
+    s_metadata_target = "spread_refusal_target";
+    s_metadata_tracking = true;
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx, source));
+    Value base = eval_test_record_field(env_get_var(ctx.env, "base")->value, "child");
+    Value extra = eval_test_record_field(env_get_var(ctx.env, "base")->value, "extra");
+    StructDef *definition = env_get_struct(ctx.env, "Holder");
+    ASSERT(definition && definition->field_count == 2);
+    ASSERT(strcmp(definition->field_names[0], "child") == 0);
+    definition->field_types[0] = TYPE_U8;
+    for (int i = 0; i < 2; ++i) {
+        Value result = call_function("main", NULL, 0, ctx.env);
+        ASSERT_EQ(result.type, VAL_INT);
+        ASSERT_EQ(result.as.int_val, 7);
+        ASSERT(strcmp(eval_test_record_field(extra, "text").as.string_val, "extra") == 0);
+        ASSERT(strcmp(eval_test_record_field(base, "text").as.string_val, "base") == 0);
+    }
+    run_ctx_free(&ctx);
+    ASSERT(strcmp(eval_test_record_field(base, "action").as.function_val.function_name, "spread_refusal_target") == 0);
+    release_caller_record(base);
+    ASSERT(strcmp(eval_test_record_field(extra, "action").as.function_val.function_name, "spread_refusal_target") == 0);
+    release_caller_record(extra);
+    s_metadata_tracking = false;
+    ASSERT(s_metadata_allocated > 0);
+    printf("I balance spread refusal callbacks: %zu allocations, %zu releases.\n", s_metadata_allocated, s_metadata_released);
+    ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+}
+
 static void copied_literal_arguments(void) {
     const char *source =
         "struct Leaf { action: fn(int) -> int, text: string }\n"
@@ -261,5 +413,8 @@ int main(void) {
     nested_literal_inputs();
     nested_literal_unwind();
     copied_literal_arguments();
+    spread_literal_inputs();
+    spread_literal_unwind();
+    spread_literal_refusal();
     return 0;
 }

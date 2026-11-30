@@ -1,0 +1,21 @@
+{
+  "base": "b824b2f05736d01c9e9896a03823d2ac7aad8e17",
+  "original_full": {
+    "bytes": 170924,
+    "allocations": 4486
+  },
+  "original_spread_override_stacks": {
+    "bytes": 13158,
+    "allocations": 306,
+    "blocks": 9
+  },
+  "predicted_full_after": {
+    "bytes": 157766,
+    "allocations": 4180
+  },
+  "predicted_original_record_method_after": {
+    "bytes": 97212,
+    "allocations": 2375
+  },
+  "scope": "I predict only the same original full evaluator selection and spread constructor input stacks; the permanent fixture has callback metadata and separate shapes, so I do not compare its bytes with this reduction."
+}

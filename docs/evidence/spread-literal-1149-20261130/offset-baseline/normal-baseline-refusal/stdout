@@ -1,0 +1,3 @@
+I balance spread refusal callbacks: 10 allocations, 8 releases.
+
+    FAILED: s_metadata_allocated == s_metadata_released at line 343 (got 10, expected 8)
