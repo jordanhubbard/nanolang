@@ -1,0 +1,9 @@
+{
+  "old_objects_preserved": "/home/jkh/Src/nanolang/.git/objects-internal-preserved-20261130",
+  "new_writable_objects": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/git-object-writes-20261130",
+  "git_objects_symlink": "/home/jkh/Src/nanolang/.git/objects",
+  "head_unchanged": "82c0f4f8097bfe41f4fc64f8f887865a43d85fa4",
+  "refs_unchanged": true,
+  "six_stashes_unchanged": true,
+  "rollback": "remove objects symlink and rename preserved directory only after accounting for any newly written volume objects"
+}
