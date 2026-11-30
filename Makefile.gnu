@@ -8709,6 +8709,10 @@ test-eval-shadow-array-boundaries: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 build-eval-shadow-array-review: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_shadow_array_review tests/test_eval_shadow_array_review.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 
+.PHONY: build-eval-shadow-array-entries
+build-eval-shadow-array-entries: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_shadow_array_entries tests/test_eval_shadow_array_entries.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
 .PHONY: build-env-shadow-array-depth
 build-env-shadow-array-depth: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_shadow_array_depth tests/test_env_shadow_array_depth.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)

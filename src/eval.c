@@ -7244,7 +7244,7 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
 }
 
 /* Run the entire program (interpreter mode) */
-bool run_program(ASTNode *program, Environment *env) {
+static bool run_program_scoped(ASTNode *program, Environment *env) {
     if (!program || program->type != AST_PROGRAM) {
         fprintf(stderr, "Error: Invalid program\n");
         return false;
@@ -7285,6 +7285,19 @@ bool run_program(ASTNode *program, Environment *env) {
     }
 
     return true;
+}
+
+/* I keep public program evaluation outside a caller's shadow constructor
+ * extent, while transferring existing shadow-owned values at actual writes. */
+bool run_program(ASTNode *program, Environment *env) {
+    Environment *saved_owner = g_shadow_array_owner;
+    Environment *saved_export = g_shadow_export_environment;
+    g_shadow_array_owner = NULL;
+    g_shadow_export_environment = env;
+    bool result = run_program_scoped(program, env);
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
+    return result;
 }
 
 /* Call a function by name with arguments */
@@ -7529,7 +7542,15 @@ Value call_function(const char *name, Value *args, int count, Environment *env) 
  * ========================================================================== */
 
 Value repl_eval_node(ASTNode *node, Environment *env) {
-    return eval_statement(node, env);
+    Environment *saved_owner = g_shadow_array_owner;
+    Environment *saved_export = g_shadow_export_environment;
+    g_shadow_array_owner = NULL;
+    g_shadow_export_environment = env;
+    Value result = eval_statement(node, env);
+    env_export_shadow_value(env, result);
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
+    return result;
 }
 
 void repl_print_value(Value val) {
