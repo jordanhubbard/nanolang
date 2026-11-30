@@ -117,10 +117,86 @@ static void nested_copy_aliases(void) {
     puts("I preserve nested record lifetime and shared array identity without broad reclamation.");
 }
 
+static void nested_literal_inputs(void) {
+    const char *prefix =
+        "struct Leaf { action: fn(int) -> int, text: string }\n"
+        "struct Holder { child: Leaf }\n"
+        "fn literal_target(x: int) -> int { return x }\n"
+        "shadow literal_target { assert (== (literal_target 7) 7) }\n";
+    const char *inputs[] = {
+        "let holder: Holder = Holder { child: Leaf { action: literal_target, text: \"kept\" } }\n",
+        "let leaf: Leaf = Leaf { action: literal_target, text: \"kept\" }\n"
+        "let holder: Holder = Holder { child: leaf }\n"
+    };
+    const char *suffix =
+        "fn main() -> int { let action: fn(int) -> int = holder.child.action return (action 7) }\n"
+        "shadow main { assert (== (main) 7) assert (== holder.child.text \"kept\") }\n";
+    s_metadata_allocated = s_metadata_released = 0;
+    s_metadata_target = "literal_target";
+    s_metadata_tracking = true;
+    for (size_t i = 0; i < sizeof inputs / sizeof inputs[0]; ++i) {
+        char source[2048];
+        int length = snprintf(source, sizeof source, "%s%s%s", prefix, inputs[i], suffix);
+        ASSERT(length > 0 && (size_t)length < sizeof source);
+        RunCtx ctx;
+        ASSERT(run_ctx_init(&ctx, source));
+        Value first_child = eval_test_record_field(env_get_var(ctx.env, "holder")->value, "child");
+        ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+        Value child = eval_test_record_field(env_get_var(ctx.env, "holder")->value, "child");
+        ASSERT(strcmp(eval_test_record_field(child, "text").as.string_val, "kept") == 0);
+        if (i == 1) {
+            Value leaf = env_get_var(ctx.env, "leaf")->value;
+            ASSERT(leaf.as.struct_val != child.as.struct_val);
+            ASSERT(strcmp(eval_test_record_field(leaf, "text").as.string_val, "kept") == 0);
+            ASSERT(strcmp(eval_test_record_field(leaf, "action").as.function_val.function_name, "literal_target") == 0);
+        }
+        run_ctx_free(&ctx);
+        /* I preserve the existing C-caller lifetime of the copied nested child. */
+        ASSERT(strcmp(eval_test_record_field(child, "action").as.function_val.function_name, "literal_target") == 0);
+        ASSERT(strcmp(eval_test_record_field(child, "text").as.string_val, "kept") == 0);
+        ASSERT(first_child.as.struct_val != child.as.struct_val);
+        ASSERT(strcmp(eval_test_record_field(first_child, "text").as.string_val, "kept") == 0);
+        release_caller_record(first_child);
+        release_caller_record(child);
+    }
+    s_metadata_tracking = false;
+    ASSERT(s_metadata_allocated > 0);
+    printf("I balance literal-input callbacks: %zu allocations, %zu releases.\n", s_metadata_allocated, s_metadata_released);
+    ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+    puts("I retire copied literal inputs and preserve identifier inputs and exposed children.");
+}
+
+static void nested_literal_unwind(void) {
+    const char *source =
+        "struct Leaf { action: fn(int) -> int, text: string }\n"
+        "struct Holder { child: Leaf, stamp: int }\n"
+        "effect Stop { stop : void -> int }\n"
+        "fn unwind_target(x: int) -> int { return x }\n"
+        "shadow unwind_target { assert (== (unwind_target 7) 7) }\n"
+        "fn main() -> int { let result = handle { let holder = Holder { child: Leaf { action: unwind_target, text: \"temporary\" }, stamp: perform Stop.stop() } 99 } with { stop -> { return 7 } } return 99 }\n"
+        "shadow main { assert (== (main) 7) }\n";
+    s_metadata_allocated = s_metadata_released = 0;
+    s_metadata_target = "unwind_target";
+    s_metadata_tracking = true;
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx, source));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    Value result = call_function("main", NULL, 0, ctx.env);
+    ASSERT_EQ(result.type, VAL_INT);
+    ASSERT_EQ(result.as.int_val, 7);
+    run_ctx_free(&ctx);
+    s_metadata_tracking = false;
+    ASSERT(s_metadata_allocated > 0);
+    ASSERT_EQ(s_metadata_allocated, s_metadata_released);
+    puts("I retire initialized nested literal inputs when a later field returns to its handler.");
+}
+
 int main(void) {
     ASSERT_EQ(setvbuf(stdout, NULL, _IONBF, 0), 0);
     source_globals();
     caller_and_legacy_inputs();
     nested_copy_aliases();
+    nested_literal_inputs();
+    nested_literal_unwind();
     return 0;
 }

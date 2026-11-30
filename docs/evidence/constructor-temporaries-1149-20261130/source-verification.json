@@ -1,0 +1,26 @@
+{
+  "baseline-san": {
+    "base": "a270463bf105da1975822ebabfe4134775b3ed8d",
+    "git_inputs": 3963,
+    "observed_inputs": 3964,
+    "git_blobs_match": true,
+    "initial_and_corrected_maps_valid": true,
+    "only_fixture_changed_between_runs": true
+  },
+  "fixed-normal": {
+    "base": "a270463bf105da1975822ebabfe4134775b3ed8d",
+    "git_inputs": 3963,
+    "observed_inputs": 3964,
+    "git_blobs_match": true,
+    "initial_and_corrected_maps_valid": true,
+    "only_fixture_changed_between_runs": true
+  },
+  "fixed-san": {
+    "base": "a270463bf105da1975822ebabfe4134775b3ed8d",
+    "git_inputs": 3963,
+    "observed_inputs": 3964,
+    "git_blobs_match": true,
+    "initial_and_corrected_maps_valid": true,
+    "only_fixture_changed_between_runs": true
+  }
+}

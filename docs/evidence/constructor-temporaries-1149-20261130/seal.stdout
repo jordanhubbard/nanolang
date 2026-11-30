@@ -1,0 +1,40 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/constructor-temporaries-1149-20261130/observations.tar.gz",
+  "sha256": "6331a48398b154719559f4a46b5fe5c6da26103f66bee6717a33b4aa05699e12",
+  "bytes": 226148185,
+  "member_count": 141,
+  "raw_bytes": 1056156865,
+  "source_verification": {
+    "baseline-san": {
+      "base": "a270463bf105da1975822ebabfe4134775b3ed8d",
+      "git_inputs": 3963,
+      "observed_inputs": 3964,
+      "git_blobs_match": true,
+      "initial_and_corrected_maps_valid": true,
+      "only_fixture_changed_between_runs": true
+    },
+    "fixed-normal": {
+      "base": "a270463bf105da1975822ebabfe4134775b3ed8d",
+      "git_inputs": 3963,
+      "observed_inputs": 3964,
+      "git_blobs_match": true,
+      "initial_and_corrected_maps_valid": true,
+      "only_fixture_changed_between_runs": true
+    },
+    "fixed-san": {
+      "base": "a270463bf105da1975822ebabfe4134775b3ed8d",
+      "git_inputs": 3963,
+      "observed_inputs": 3964,
+      "git_blobs_match": true,
+      "initial_and_corrected_maps_valid": true,
+      "only_fixture_changed_between_runs": true
+    }
+  },
+  "overlay": {
+    "tests/test_eval_record_binding_ownership.c": "d78012962bb0a9425745e5dacea7f0ddcd75ce916968f4e9f6dc345121524060",
+    "src/eval.c": "3bc549b78168760ef118568e69d4838a471c12b3b202ab4a60da627b91f314e6"
+  },
+  "base": "a270463bf105da1975822ebabfe4134775b3ed8d",
+  "scope": "Private Linux ARM64 constructor/match temporary repair; original effect/evaluator sanitizer failures remain. Initial fixture refusal and correction retained. External assembler-capture helper follows original unsanitized flags."
+}
+actual_native_images 45

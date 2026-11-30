@@ -5575,6 +5575,20 @@ static void discard_literal_callable_fields(StructValue *record) {
     }
 }
 
+/* I retire only completed literal inputs whose owned fields were copied.
+ * Identifier and call results retain their existing caller/borrowed lifetime. */
+static void discard_record_literal_inputs(ASTNode **expressions, Value *values, int count) {
+    for (int i = 0; i < count; ++i) {
+        Value value = values[i];
+        if (!expressions[i] || expressions[i]->type != AST_STRUCT_LITERAL ||
+            value.type != VAL_STRUCT || !value.as.struct_val ||
+            value.is_return || value.is_break || value.is_continue)
+            continue;
+        discard_literal_callable_fields(value.as.struct_val);
+        discard_literal_record(value.as.struct_val);
+    }
+}
+
 static void discard_copied_binding_literal(ASTNode *expression, Value value, const Symbol *binding) {
     if (!expression || expression->type != AST_STRUCT_LITERAL ||
         value.type != VAL_STRUCT || !value.as.struct_val || !binding ||
@@ -6005,12 +6019,14 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                 if (field_values[i].is_return) {
                     Value result = field_values[i];
                     eval_discard_callable_values(field_values, i);
+                    discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, i);
                     free(field_names);
                     free(field_values);
                     return result;
                 }
                 if (!eval_record_field_context(struct_def, field_names[i], &field_values[i])) {
                     eval_discard_callable_values(field_values, i + 1);
+                    discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, i + 1);
                     free(field_names);
                     free(field_values);
                     return create_void();
@@ -6024,6 +6040,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
             
             /* I retire copied callable expression inputs, not borrowed containers. */
             eval_discard_callable_values(field_values, field_count);
+            discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, field_count);
             free(field_names);
             free(field_values);
             
@@ -6201,6 +6218,11 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                             binding_value = create_void();
                         }
                         env_define_var(env, binding, TYPE_STRUCT, false, binding_value);
+                        /* I copied this fresh payload template into the binding. */
+                        if (binding_value.type == VAL_STRUCT) {
+                            discard_literal_callable_fields(binding_value.as.struct_val);
+                            discard_literal_record(binding_value.as.struct_val);
+                        }
                     }
                 }
 
