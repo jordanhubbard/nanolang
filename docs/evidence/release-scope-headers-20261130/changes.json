@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "issue",
+    "number": 976,
+    "prefix_added": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.1.0**\n\n",
+    "before_body_sha256": "7fe020ad8250511aaaf935e77e84cc48719bbbb2eb3531bd200b85e7d8cfaf84",
+    "after_body_sha256": "a06637f6b1c73ee9f29e64b846a791855af4c114d68c04e6d4bc9d581bb3ea95",
+    "old_body_preserved_exactly": true,
+    "title_preserved": true,
+    "milestone_preserved": true
+  },
+  {
+    "kind": "pr",
+    "number": 1168,
+    "prefix_added": "<!-- approved-delivery-split-20261128 -->\n**Current delivery: v5.1.0**\n\n",
+    "before_body_sha256": "fcb51a4970c124ca28e46e1477ba6ed09d1ab82926d431b1c978eadf03fadd4a",
+    "after_body_sha256": "908bee0b5f3fba5649d8ba0f704a2864b97389fdb3f46b1274f37e2a1acee44c",
+    "old_body_preserved_exactly": true,
+    "title_preserved": true,
+    "milestone_preserved": true
+  }
+]

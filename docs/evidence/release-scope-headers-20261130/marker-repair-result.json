@@ -1,0 +1,25 @@
+{
+  "base_revision": "4b0d1daf6a387ce8bfb1dd855e648ec0cf4f2e29",
+  "approved_plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "original_live_disposition_check": "pass",
+  "historical_full_verifier": "refuses six later unregistered entries after passing live marker checks",
+  "restored_headers": [
+    [
+      "issue",
+      976
+    ],
+    [
+      "pr",
+      1168
+    ]
+  ],
+  "old_text_title_milestone_preserved": true,
+  "original_classifier_blocker_set_preserved": true,
+  "current_open_blockers": 139,
+  "blocker_reasons": {
+    "I require review of unregistered work before excluding it.": 3,
+    "I retain an explicit current release label or milestone.": 136
+  },
+  "release_ready": false,
+  "product_tests_changed": false
+}

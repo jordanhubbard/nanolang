@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/release-scope-refresh-4b0d-20261130/docs/evidence/delivery-split-20261128/verify.py",
+    "--repo",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/release-scope-refresh-4b0d-20261130/docs/evidence/delivery-split-20261128",
+    "--live"
+  ],
+  "exit": 1,
+  "seconds": 6.888058798009297,
+  "source": "4b0d1daf6a387ce8bfb1dd855e648ec0cf4f2e29",
+  "plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+}
