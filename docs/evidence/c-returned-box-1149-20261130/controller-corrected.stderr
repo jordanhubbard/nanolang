@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/c-returned-box-1149-20261130/run-corrected.py", line 53, in <module>
+    out,r=run(profile+'-caller-controls',root,[unit]);assert r['exit']==0 and not r['asan_or_ubsan_error'] and not r['leaked_bytes'],r
+          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/c-returned-box-1149-20261130/run-corrected.py", line 15, in run
+    guard();out=Q/label;out.mkdir();start=time.monotonic()
+                        ~~~~~~~~~^^
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/pathlib/__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/c-returned-box-1149-20261130/normal-caller-controls'

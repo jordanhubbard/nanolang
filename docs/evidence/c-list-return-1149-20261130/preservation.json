@@ -1,0 +1,10 @@
+{
+  "base": "8a0509caeaabd0343893d475844700ce542c6c05",
+  "original_assertions": 465,
+  "final_assertions": 471,
+  "all_original_assertions_in_order": true,
+  "all_original_Cstring_tokens_in_order": true,
+  "original_registration_order": 134,
+  "runtime_changes": false,
+  "scope": "Only101 known fresh C-returned graphs are retired after their final assertions; no user program or runtime destructor changes."
+}

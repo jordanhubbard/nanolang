@@ -18,6 +18,7 @@
 #include "../src/interpreter_ffi.h"
 #include "../src/runtime/ffi_loader.h"
 #include "../src/runtime/dyn_array.h"
+#include "../src/runtime/gc.h"
 #include "../src/runtime/list_int.h"
 #include "../src/runtime/list_string.h"
 #include "../src/runtime/list_bool.h"
@@ -3083,6 +3084,22 @@ void test_eval_record_literal_copy_and_escape(void) {
         ASSERT_EQ(rows->element_type, VAL_INT);
         ASSERT_EQ(rows->length, 2);
         ASSERT_EQ(((long long *)rows->data)[1], 42);
+        /* I own this returned graph: its Item, exported rows and Box. */
+        ASSERT(gc_is_managed(label.as.string_val));
+        GCStats before = gc_get_stats();
+        size_t label_bytes = gc_get_header(label.as.string_val)->size;
+        gc_release(label.as.string_val);
+        GCStats after = gc_get_stats();
+        ASSERT_EQ(after.num_objects + 1, before.num_objects);
+        ASSERT_EQ(after.total_freed - before.total_freed, label_bytes);
+        release_struct_carrier_names(item.as.struct_val);
+        free(item.as.struct_val->field_values);
+        free(item.as.struct_val);
+        free(rows->data);
+        free(rows);
+        release_struct_carrier_names(result.as.struct_val);
+        free(result.as.struct_val->field_values);
+        free(result.as.struct_val);
     }
     ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
     run_ctx_free(&ctx);
@@ -3161,6 +3178,17 @@ void test_eval_record_call_and_list_escape(void) {
     ASSERT_EQ(label.type, VAL_STRING);
     ASSERT(strcmp(label.as.string_val, "keepme") == 0);
     gc_release((DynArray *)(intptr_t)list.as.int_val);
+    /* My C caller retires the Item only after every raw-list alias assertion. */
+    ASSERT(gc_is_managed(label.as.string_val));
+    GCStats before = gc_get_stats();
+    size_t label_bytes = gc_get_header(label.as.string_val)->size;
+    gc_release(label.as.string_val);
+    GCStats after = gc_get_stats();
+    ASSERT_EQ(after.num_objects + 1, before.num_objects);
+    ASSERT_EQ(after.total_freed - before.total_freed, label_bytes);
+    release_struct_carrier_names(original.as.struct_val);
+    free(original.as.struct_val->field_values);
+    free(original.as.struct_val);
     run_ctx_free(&ctx);
 }
 

@@ -1,0 +1,9 @@
+{
+  "old_assertions": 465,
+  "new_assertions": 468,
+  "all_original_assertions_in_order": true,
+  "all_original_C_string_tokens_in_order": true,
+  "original_TEST_selection_order": 134,
+  "runtime_changes": false,
+  "only_added_assertions": "managed returned label is actually reclaimed, one object and exact header/payload bytes"
+}

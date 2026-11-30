@@ -1,0 +1,7 @@
+{
+  "scope": "My first controller observed the archive before its producer completed and stopped before any native command. I retain that ReadError and require the separate archive command to return terminal0 before starting corrected validation. Both completed source archives are identical.",
+  "archives": {
+    "source.tar": "5726419f737a87c68d85994f48698cb64419455234dde67016709110ffb57066",
+    "source-complete.tar": "5726419f737a87c68d85994f48698cb64419455234dde67016709110ffb57066"
+  }
+}

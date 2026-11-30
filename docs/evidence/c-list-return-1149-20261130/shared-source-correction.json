@@ -1,0 +1,10 @@
+{
+  "changed": "normal-source/tests/returned_box_slice.c",
+  "restored_from_verified_archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/c-returned-box-1149-20261130/observations.tar.gz",
+  "restored_sha256": "7570dcd70a9d803093612cc6d8e1ebf3fe710191047db6bde635f2110a99638e",
+  "old_provider_source_checks": {
+    "normal": true,
+    "san": true
+  },
+  "scope": "My first list controller used shared source inodes and overwrote one generated observer source. Its after-check refused the run. I preserve that refusal and changed source, restore exact sealed bytes, and use independent copied trees plus a unique new driver path for corrected validation."
+}

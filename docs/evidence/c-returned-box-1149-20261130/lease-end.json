@@ -1,0 +1,6 @@
+{
+  "lease_expiry": "2026-11-30T15:19:14.701522868Z",
+  "seal_terminal_mtime_utc": "2026-11-30T15:16:39.860634+00:00",
+  "all_native_before_expiry": true,
+  "release_status": "lease-lost after expiry; all native/controller/sealing work already terminal; I run nothing under the expired lease"
+}
