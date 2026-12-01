@@ -1,0 +1,19 @@
+{
+  "product_revision": "5be26e7477bbca021c9d37b459a835bf267773c5",
+  "parent_pid": 7871,
+  "child_pid": 13826,
+  "selected_tests": 1139,
+  "aggregate_success": true,
+  "times_from_parent_start_seconds": {
+    "dispatch-start": 0.00097,
+    "report-start": 16.386341,
+    "report-returned": 16.386356,
+    "dispatch-returned": 27.776574,
+    "completion-written": 27.776668,
+    "flush-start": 27.77667,
+    "flush-end": 27.776672,
+    "supervisor-status": 27.966081
+  },
+  "qualification": false,
+  "original_release_gate_passed": false
+}

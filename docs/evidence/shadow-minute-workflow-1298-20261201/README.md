@@ -1,5 +1,7 @@
 # My one-minute Darwin completion diagnostic
 
+I retain the subsequent [verified hosted result](../shadow60-darwin-hosted-1298-20261201/README.md): all1139 shadows pass under diagnostic60, with28-second observed child completion. My original10-second release gate stays failed. The preparation record below keeps its original boundary.
+
 My owner authorizes a diagnostic shadow cap of60 seconds. I retain the
 original release shadow limit10 and factory command bound300. My separate
 workflow builds the original six production tools at failed product source
