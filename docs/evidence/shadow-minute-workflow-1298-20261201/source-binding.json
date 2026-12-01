@@ -1,0 +1,11 @@
+{
+  "product_revision": "5be26e7477bbca021c9d37b459a835bf267773c5",
+  "controller_base": "44f108bfffcaa52ae572479be900722125913a55",
+  "workflow_sha256": "25e8f953e7a7e8b31aa894b66a812b89f7579b504cfdd32653f8bbd7676984d8",
+  "original_release_workflow_blob": "a31f5402ef06fd128953b1d98fd4a581b75d5ab3",
+  "source_corpus_unchanged_from_faeddf": true,
+  "diagnostic_shadow_seconds": 60,
+  "original_release_shadow_seconds": 10,
+  "command_seconds": 300,
+  "qualification": false
+}
