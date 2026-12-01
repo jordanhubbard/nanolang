@@ -1,0 +1,200 @@
+{
+  "original-reference": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 11356,
+      "clock_ok": true,
+      "monotonic_seconds": 455,
+      "monotonic_nanoseconds": 913390000,
+      "value": 10,
+      "parent_elapsed_seconds": 0.0006690000000162399
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 7080,
+      "child_pid": 11356,
+      "clock_ok": true,
+      "monotonic_seconds": 466,
+      "monotonic_nanoseconds": 927931000,
+      "wait_result": 11356,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 455,
+      "parent_start_nanoseconds": 912721000,
+      "parent_elapsed_seconds": 11.015210000000025
+    }
+  ],
+  "final-only-observed": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 614,
+      "monotonic_nanoseconds": 521063000,
+      "value": 10,
+      "parent_elapsed_seconds": 0.002091000000064014
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 9056000,
+      "value": 1139,
+      "parent_elapsed_seconds": 9.490084000000024
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 9182000,
+      "value": 1,
+      "parent_elapsed_seconds": 9.490210000000047
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-start",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 9193000,
+      "value": 8504,
+      "parent_elapsed_seconds": 9.49022100000002
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-index-done",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 9219000,
+      "value": 8504,
+      "parent_elapsed_seconds": 9.490247000000068
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-array-roots-done",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 11867000,
+      "value": 8504,
+      "parent_elapsed_seconds": 9.49289500000009
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-array-registry-start",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 11888000,
+      "value": 262144,
+      "parent_elapsed_seconds": 9.492916000000037
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-array-retire-done",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 127714000,
+      "value": 262144,
+      "parent_elapsed_seconds": 9.608742000000007
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-array-detach-done",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 128230000,
+      "value": 262144,
+      "parent_elapsed_seconds": 9.609258000000068
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-arrays-done",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 128248000,
+      "value": 8504,
+      "parent_elapsed_seconds": 9.609276000000023
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-bindings-done",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 144339000,
+      "value": 8504,
+      "parent_elapsed_seconds": 9.625366999999983
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-journal-start",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 144403000,
+      "value": 1615170,
+      "parent_elapsed_seconds": 9.625431000000049
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-journal-progress",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 144411000,
+      "value": 0,
+      "parent_elapsed_seconds": 9.625439000000028
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-journal-progress",
+      "pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 624,
+      "monotonic_nanoseconds": 368944000,
+      "value": 65536,
+      "parent_elapsed_seconds": 9.849972000000093
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 13995,
+      "child_pid": 17061,
+      "clock_ok": true,
+      "monotonic_seconds": 625,
+      "monotonic_nanoseconds": 361019000,
+      "wait_result": 17061,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 614,
+      "parent_start_nanoseconds": 518972000,
+      "parent_elapsed_seconds": 10.842047000000093
+    }
+  ]
+}

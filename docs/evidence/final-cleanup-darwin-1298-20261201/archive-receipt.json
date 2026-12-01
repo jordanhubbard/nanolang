@@ -1,0 +1,11 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/current-1298-observations-20261201/observations.tar.gz",
+  "bytes": 107126050,
+  "sha256": "a65c49d9441cb6c5b21cd4c81d70b2442f0a75131f824170441370105cc45a63",
+  "members": 169,
+  "all_members_verified": true,
+  "complete_Darwin_zip_included": true,
+  "raw_hardware_profile_and_actual_child_DSO_images_included": true,
+  "private_candidate_image_and_original_tests_included": true,
+  "qualification": false
+}

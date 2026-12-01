@@ -1,0 +1,2 @@
+[ perf record: Woken up 165 times to write data ]
+[ perf record: Captured and wrote 43.625 MB /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-shadow-cpu-hardware-1298-20261201/diagnostic/command/cpu-profile/perf.data (3802 samples) ]
