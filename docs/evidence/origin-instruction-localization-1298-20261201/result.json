@@ -1,0 +1,1601 @@
+{
+  "qualification": false,
+  "product_executions": 0,
+  "source": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "binary": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c",
+  "binary_sha256": "2643fafeb8ebeaba63b8631dd7d9a8a7fd2d7dbcd3d9f6fa6077a4f254f5b1a5",
+  "tools": {
+    "nm": {
+      "path": "/usr/bin/aarch64-linux-gnu-nm",
+      "sha256": "338d018c73ef394539da2566405a1f2f50a808e3c15ef72e9b48dd2f0b0d262f"
+    },
+    "addr2line": {
+      "path": "/usr/bin/aarch64-linux-gnu-addr2line",
+      "sha256": "ed4a2a90659b5a37a0c5b11cabb87cf98dfc1b3ece62ef11d66758bbb0af8d5c"
+    },
+    "objdump": {
+      "path": "/usr/bin/aarch64-linux-gnu-objdump",
+      "sha256": "f2e917a5d118ebf5679b24740e20d30338308e7f3f0630527c469de452d5a250"
+    }
+  },
+  "commands": [
+    {
+      "label": "nm",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-nm",
+        "-n",
+        "-S",
+        "--defined-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "addr2line",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-addr2line",
+        "-a",
+        "-f",
+        "-i",
+        "-e",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "objdump-journal_new_handle",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-objdump",
+        "-d",
+        "-l",
+        "--disassemble=journal_new_handle",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "objdump-eval_expression_impl",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-objdump",
+        "-d",
+        "-l",
+        "--disassemble=eval_expression_impl",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "objdump-gc_alloc",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-objdump",
+        "-d",
+        "-l",
+        "--disassemble=gc_alloc",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "objdump-gc_is_managed",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-objdump",
+        "-d",
+        "-l",
+        "--disassemble=gc_is_managed",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "objdump-symbol_lookup",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-objdump",
+        "-d",
+        "-l",
+        "--disassemble=symbol_lookup",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "child_samples": 594,
+  "child_cycle_periods": 29426019265,
+  "targets": {
+    "journal_new_handle": {
+      "samples": 54,
+      "cycle_periods": 2427693269,
+      "offsets": [
+        {
+          "offset": "0x334",
+          "address": "0x69cf4",
+          "cycle_periods": 1179593536,
+          "samples": 25,
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80 (discriminator 1)",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:139 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x2dc",
+          "address": "0x69c9c",
+          "cycle_periods": 695600662,
+          "samples": 15,
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:139"
+          ]
+        },
+        {
+          "offset": "0x2e0",
+          "address": "0x69ca0",
+          "cycle_periods": 239038310,
+          "samples": 5,
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:139"
+          ]
+        },
+        {
+          "offset": "0x118",
+          "address": "0x69ad8",
+          "cycle_periods": 135323006,
+          "samples": 3,
+          "dwarf": [
+            "journal_key",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:65",
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:160"
+          ]
+        },
+        {
+          "offset": "0xd8",
+          "address": "0x69a98",
+          "cycle_periods": 85806692,
+          "samples": 4,
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:160"
+          ]
+        },
+        {
+          "offset": "0xe4",
+          "address": "0x69aa4",
+          "cycle_periods": 53170231,
+          "samples": 1,
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80 (discriminator 1)",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:160 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0xa4",
+          "address": "0x69a64",
+          "cycle_periods": 39160832,
+          "samples": 1,
+          "dwarf": [
+            "journal_key",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:65",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:160"
+          ]
+        }
+      ],
+      "callers": [
+        {
+          "frame": "env_journal_record+0x8f (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 2427693269,
+          "samples": 54
+        }
+      ],
+      "locations": [
+        {
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80 (discriminator 1)",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:139 (discriminator 1)"
+          ],
+          "cycle_periods": 1179593536
+        },
+        {
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:139"
+          ],
+          "cycle_periods": 934638972
+        },
+        {
+          "dwarf": [
+            "journal_key",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:65",
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:160"
+          ],
+          "cycle_periods": 135323006
+        },
+        {
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:160"
+          ],
+          "cycle_periods": 85806692
+        },
+        {
+          "dwarf": [
+            "journal_slot",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:80 (discriminator 1)",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:160 (discriminator 1)"
+          ],
+          "cycle_periods": 53170231
+        },
+        {
+          "dwarf": [
+            "journal_key",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:65",
+            "journal_new_handle",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/value_journal.inc:160"
+          ],
+          "cycle_periods": 39160832
+        }
+      ]
+    },
+    "eval_expression_impl": {
+      "samples": 105,
+      "cycle_periods": 5049100520,
+      "offsets": [
+        {
+          "offset": "0x38",
+          "address": "0x8b0f8",
+          "cycle_periods": 1335220898,
+          "samples": 27,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5798"
+          ]
+        },
+        {
+          "offset": "0xdf4",
+          "address": "0x8beb4",
+          "cycle_periods": 337112042,
+          "samples": 7,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6247"
+          ]
+        },
+        {
+          "offset": "0xb04",
+          "address": "0x8bbc4",
+          "cycle_periods": 232339919,
+          "samples": 5,
+          "dwarf": [
+            "eval_binding",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:126",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5817"
+          ]
+        },
+        {
+          "offset": "0x2310",
+          "address": "0x8d3d0",
+          "cycle_periods": 176218209,
+          "samples": 4,
+          "dwarf": [
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5683",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ]
+        },
+        {
+          "offset": "0x2314",
+          "address": "0x8d3d4",
+          "cycle_periods": 171520004,
+          "samples": 4,
+          "dwarf": [
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5683",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ]
+        },
+        {
+          "offset": "0xdec",
+          "address": "0x8beac",
+          "cycle_periods": 161615217,
+          "samples": 3,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6248"
+          ]
+        },
+        {
+          "offset": "0x2c50",
+          "address": "0x8dd10",
+          "cycle_periods": 160272721,
+          "samples": 3,
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:20",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307"
+          ]
+        },
+        {
+          "offset": "0x2c54",
+          "address": "0x8dd14",
+          "cycle_periods": 148505761,
+          "samples": 3,
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:19 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x2010",
+          "address": "0x8d0d0",
+          "cycle_periods": 146265712,
+          "samples": 3,
+          "dwarf": [
+            "eval_record_field_context",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:6",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6214"
+          ]
+        },
+        {
+          "offset": "0xde4",
+          "address": "0x8bea4",
+          "cycle_periods": 99018364,
+          "samples": 2,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6239"
+          ]
+        },
+        {
+          "offset": "0xafc",
+          "address": "0x8bbbc",
+          "cycle_periods": 97511329,
+          "samples": 2,
+          "dwarf": [
+            "eval_binding",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:126",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5817"
+          ]
+        },
+        {
+          "offset": "0x2c64",
+          "address": "0x8dd24",
+          "cycle_periods": 92613698,
+          "samples": 2,
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:20",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307"
+          ]
+        },
+        {
+          "offset": "0x37e0",
+          "address": "0x8e8a0",
+          "cycle_periods": 89684467,
+          "samples": 2,
+          "dwarf": [
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5702",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ]
+        },
+        {
+          "offset": "0x2cc0",
+          "address": "0x8dd80",
+          "cycle_periods": 86254450,
+          "samples": 2,
+          "dwarf": [
+            "eval_borrowed_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1163",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6309"
+          ]
+        },
+        {
+          "offset": "0x2244",
+          "address": "0x8d304",
+          "cycle_periods": 59502921,
+          "samples": 1,
+          "dwarf": [
+            "eval_call_name",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/call_dispatch.h:25",
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5546",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ]
+        },
+        {
+          "offset": "0x84",
+          "address": "0x8b144",
+          "cycle_periods": 53882643,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6698"
+          ]
+        },
+        {
+          "offset": "0x2d2c",
+          "address": "0x8ddec",
+          "cycle_periods": 53373337,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6248"
+          ]
+        },
+        {
+          "offset": "0x70",
+          "address": "0x8b130",
+          "cycle_periods": 51055407,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6698"
+          ]
+        },
+        {
+          "offset": "0x23e0",
+          "address": "0x8d4a0",
+          "cycle_periods": 50737306,
+          "samples": 1,
+          "dwarf": [
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3660",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ]
+        },
+        {
+          "offset": "0x2018",
+          "address": "0x8d0d8",
+          "cycle_periods": 50697441,
+          "samples": 1,
+          "dwarf": [
+            "eval_record_field_context",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:6",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6214"
+          ]
+        },
+        {
+          "offset": "0x28",
+          "address": "0x8b0e8",
+          "cycle_periods": 50328206,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5795"
+          ]
+        },
+        {
+          "offset": "0xad4",
+          "address": "0x8bb94",
+          "cycle_periods": 50328037,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5813"
+          ]
+        },
+        {
+          "offset": "0x2d30",
+          "address": "0x8ddf0",
+          "cycle_periods": 50280570,
+          "samples": 1,
+          "dwarf": [
+            "eval_binding",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:126",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6248"
+          ]
+        },
+        {
+          "offset": "0xde0",
+          "address": "0x8bea0",
+          "cycle_periods": 49689490,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6239"
+          ]
+        },
+        {
+          "offset": "0x5b0",
+          "address": "0x8b670",
+          "cycle_periods": 49565537,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5885"
+          ]
+        },
+        {
+          "offset": "0xb40",
+          "address": "0x8bc00",
+          "cycle_periods": 49438049,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5838"
+          ]
+        },
+        {
+          "offset": "0x2c4c",
+          "address": "0x8dd0c",
+          "cycle_periods": 49030412,
+          "samples": 1,
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:20",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307"
+          ]
+        },
+        {
+          "offset": "0x3d50",
+          "address": "0x8ee10",
+          "cycle_periods": 48997361,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6283"
+          ]
+        },
+        {
+          "offset": "0x22e0",
+          "address": "0x8d3a0",
+          "cycle_periods": 48794005,
+          "samples": 1,
+          "dwarf": [
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5681 (discriminator 3)",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657 (discriminator 3)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889 (discriminator 3)"
+          ]
+        },
+        {
+          "offset": "0x23fc",
+          "address": "0x8d4bc",
+          "cycle_periods": 48723627,
+          "samples": 1,
+          "dwarf": [
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3660",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ]
+        },
+        {
+          "offset": "0x3ab4",
+          "address": "0x8eb74",
+          "cycle_periods": 48402535,
+          "samples": 1,
+          "dwarf": [
+            "eval_discard_callable_values",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1230 (discriminator 1)",
+            "eval_release_call_arguments",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1236 (discriminator 1)",
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5724 (discriminator 1)",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x2ce8",
+          "address": "0x8dda8",
+          "cycle_periods": 48202201,
+          "samples": 1,
+          "dwarf": [
+            "eval_borrowed_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1164 (discriminator 2)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6309 (discriminator 2)"
+          ]
+        },
+        {
+          "offset": "0xe44",
+          "address": "0x8bf04",
+          "cycle_periods": 48020489,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6297"
+          ]
+        },
+        {
+          "offset": "0x2c40",
+          "address": "0x8dd00",
+          "cycle_periods": 47847619,
+          "samples": 1,
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:20",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307"
+          ]
+        },
+        {
+          "offset": "0x1fcc",
+          "address": "0x8d08c",
+          "cycle_periods": 47096436,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6204"
+          ]
+        },
+        {
+          "offset": "0x2248",
+          "address": "0x8d308",
+          "cycle_periods": 46940719,
+          "samples": 1,
+          "dwarf": [
+            "eval_call_name",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/call_dispatch.h:26",
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5546",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ]
+        },
+        {
+          "offset": "0x2a88",
+          "address": "0x8db48",
+          "cycle_periods": 46813546,
+          "samples": 1,
+          "dwarf": [
+            "is_truthy",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3057",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6030"
+          ]
+        },
+        {
+          "offset": "0x128",
+          "address": "0x8b1e8",
+          "cycle_periods": 46592676,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5888"
+          ]
+        },
+        {
+          "offset": "0x2020",
+          "address": "0x8d0e0",
+          "cycle_periods": 46552211,
+          "samples": 1,
+          "dwarf": [
+            "eval_record_field_context",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:5 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6214 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x3e0",
+          "address": "0x8b4a0",
+          "cycle_periods": 46357676,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:284",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6028"
+          ]
+        },
+        {
+          "offset": "0x10ac",
+          "address": "0x8c16c",
+          "cycle_periods": 46115296,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6692"
+          ]
+        },
+        {
+          "offset": "0x2250",
+          "address": "0x8d310",
+          "cycle_periods": 46016365,
+          "samples": 1,
+          "dwarf": [
+            "eval_call_name",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/call_dispatch.h:27",
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5546",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ]
+        },
+        {
+          "offset": "0xaf4",
+          "address": "0x8bbb4",
+          "cycle_periods": 45720251,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5817"
+          ]
+        },
+        {
+          "offset": "0x2c70",
+          "address": "0x8dd30",
+          "cycle_periods": 44119128,
+          "samples": 1,
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:20 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0xb54",
+          "address": "0x8bc14",
+          "cycle_periods": 43793808,
+          "samples": 1,
+          "dwarf": [
+            "eval_borrowed_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1163",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5847"
+          ]
+        },
+        {
+          "offset": "0x2c60",
+          "address": "0x8dd20",
+          "cycle_periods": 43705234,
+          "samples": 1,
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:20",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307"
+          ]
+        },
+        {
+          "offset": "0xa0",
+          "address": "0x8b160",
+          "cycle_periods": 42892630,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5798"
+          ]
+        },
+        {
+          "offset": "0x2c28",
+          "address": "0x8dce8",
+          "cycle_periods": 41868501,
+          "samples": 1,
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:19 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x300",
+          "address": "0x8b3c0",
+          "cycle_periods": 41328823,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5847"
+          ]
+        },
+        {
+          "offset": "0x8e8",
+          "address": "0x8b9a8",
+          "cycle_periods": 32137236,
+          "samples": 1,
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5800"
+          ]
+        }
+      ],
+      "callers": [
+        {
+          "frame": "eval_expression_with_record_origin+0x13b (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 5049100520,
+          "samples": 105
+        }
+      ],
+      "locations": [
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5798"
+          ],
+          "cycle_periods": 1378113528
+        },
+        {
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:20",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307"
+          ],
+          "cycle_periods": 393469684
+        },
+        {
+          "dwarf": [
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5683",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ],
+          "cycle_periods": 347738213
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6247"
+          ],
+          "cycle_periods": 337112042
+        },
+        {
+          "dwarf": [
+            "eval_binding",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:126",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5817"
+          ],
+          "cycle_periods": 329851248
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6248"
+          ],
+          "cycle_periods": 214988554
+        },
+        {
+          "dwarf": [
+            "eval_record_field_context",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:6",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6214"
+          ],
+          "cycle_periods": 196963153
+        },
+        {
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:19 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307 (discriminator 1)"
+          ],
+          "cycle_periods": 190374262
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6239"
+          ],
+          "cycle_periods": 148707854
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6698"
+          ],
+          "cycle_periods": 104938050
+        },
+        {
+          "dwarf": [
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3660",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ],
+          "cycle_periods": 99460933
+        },
+        {
+          "dwarf": [
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5702",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ],
+          "cycle_periods": 89684467
+        },
+        {
+          "dwarf": [
+            "eval_borrowed_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1163",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6309"
+          ],
+          "cycle_periods": 86254450
+        },
+        {
+          "dwarf": [
+            "eval_call_name",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/call_dispatch.h:25",
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5546",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ],
+          "cycle_periods": 59502921
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5795"
+          ],
+          "cycle_periods": 50328206
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5813"
+          ],
+          "cycle_periods": 50328037
+        },
+        {
+          "dwarf": [
+            "eval_binding",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:126",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6248"
+          ],
+          "cycle_periods": 50280570
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5885"
+          ],
+          "cycle_periods": 49565537
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5838"
+          ],
+          "cycle_periods": 49438049
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6283"
+          ],
+          "cycle_periods": 48997361
+        },
+        {
+          "dwarf": [
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5681 (discriminator 3)",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657 (discriminator 3)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889 (discriminator 3)"
+          ],
+          "cycle_periods": 48794005
+        },
+        {
+          "dwarf": [
+            "eval_discard_callable_values",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1230 (discriminator 1)",
+            "eval_release_call_arguments",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1236 (discriminator 1)",
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5724 (discriminator 1)",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889 (discriminator 1)"
+          ],
+          "cycle_periods": 48402535
+        },
+        {
+          "dwarf": [
+            "eval_borrowed_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1164 (discriminator 2)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6309 (discriminator 2)"
+          ],
+          "cycle_periods": 48202201
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6297"
+          ],
+          "cycle_periods": 48020489
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6204"
+          ],
+          "cycle_periods": 47096436
+        },
+        {
+          "dwarf": [
+            "eval_call_name",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/call_dispatch.h:26",
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5546",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ],
+          "cycle_periods": 46940719
+        },
+        {
+          "dwarf": [
+            "is_truthy",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3057",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6030"
+          ],
+          "cycle_periods": 46813546
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5888"
+          ],
+          "cycle_periods": 46592676
+        },
+        {
+          "dwarf": [
+            "eval_record_field_context",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:5 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6214 (discriminator 1)"
+          ],
+          "cycle_periods": 46552211
+        },
+        {
+          "dwarf": [
+            "eval_expression",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:284",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6028"
+          ],
+          "cycle_periods": 46357676
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6692"
+          ],
+          "cycle_periods": 46115296
+        },
+        {
+          "dwarf": [
+            "eval_call_name",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/call_dispatch.h:27",
+            "eval_call_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5546",
+            "eval_call",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:3657",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5889"
+          ],
+          "cycle_periods": 46016365
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5817"
+          ],
+          "cycle_periods": 45720251
+        },
+        {
+          "dwarf": [
+            "eval_record_field_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/record_fields.inc:20 (discriminator 1)",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:6307 (discriminator 1)"
+          ],
+          "cycle_periods": 44119128
+        },
+        {
+          "dwarf": [
+            "eval_borrowed_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:1163",
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5847"
+          ],
+          "cycle_periods": 43793808
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5847"
+          ],
+          "cycle_periods": 41328823
+        },
+        {
+          "dwarf": [
+            "eval_expression_impl",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c:5800"
+          ],
+          "cycle_periods": 32137236
+        }
+      ]
+    },
+    "gc_alloc": {
+      "samples": 55,
+      "cycle_periods": 2571491443,
+      "offsets": [
+        {
+          "offset": "0x19c",
+          "address": "0x239eec",
+          "cycle_periods": 2360161228,
+          "samples": 50,
+          "dwarf": [
+            "gc_hash_add",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:106",
+            "gc_alloc",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:282"
+          ]
+        },
+        {
+          "offset": "0xfc",
+          "address": "0x239e4c",
+          "cycle_periods": 211330215,
+          "samples": 5,
+          "dwarf": [
+            "gc_hash_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:33",
+            "gc_hash_prepare_insert",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:81",
+            "gc_hash_add",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:103",
+            "gc_alloc",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:282"
+          ]
+        }
+      ],
+      "callers": [
+        {
+          "frame": "gc_alloc_string+0x23 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 2571491443,
+          "samples": 55
+        }
+      ],
+      "locations": [
+        {
+          "dwarf": [
+            "gc_hash_add",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:106",
+            "gc_alloc",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:282"
+          ],
+          "cycle_periods": 2360161228
+        },
+        {
+          "dwarf": [
+            "gc_hash_value",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:33",
+            "gc_hash_prepare_insert",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:81",
+            "gc_hash_add",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:103",
+            "gc_alloc",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:282"
+          ],
+          "cycle_periods": 211330215
+        }
+      ]
+    },
+    "gc_is_managed": {
+      "samples": 45,
+      "cycle_periods": 2588967517,
+      "offsets": [
+        {
+          "offset": "0x5c",
+          "address": "0x23a140",
+          "cycle_periods": 2363136003,
+          "samples": 41,
+          "dwarf": [
+            "gc_hash_contains",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:135",
+            "gc_is_managed",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:397"
+          ]
+        },
+        {
+          "offset": "0x68",
+          "address": "0x23a14c",
+          "cycle_periods": 225831514,
+          "samples": 4,
+          "dwarf": [
+            "gc_hash_contains",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:134",
+            "gc_is_managed",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:397"
+          ]
+        }
+      ],
+      "callers": [
+        {
+          "frame": "gc_release+0x17 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 2588967517,
+          "samples": 45
+        }
+      ],
+      "locations": [
+        {
+          "dwarf": [
+            "gc_hash_contains",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:135",
+            "gc_is_managed",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:397"
+          ],
+          "cycle_periods": 2363136003
+        },
+        {
+          "dwarf": [
+            "gc_hash_contains",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:134",
+            "gc_is_managed",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/runtime/gc.c:397"
+          ],
+          "cycle_periods": 225831514
+        }
+      ]
+    },
+    "symbol_lookup": {
+      "samples": 37,
+      "cycle_periods": 1753961769,
+      "offsets": [
+        {
+          "offset": "0xe0",
+          "address": "0x6a610",
+          "cycle_periods": 282709435,
+          "samples": 6,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:121 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x104",
+          "address": "0x6a634",
+          "cycle_periods": 194630376,
+          "samples": 4,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:122 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0xd8",
+          "address": "0x6a608",
+          "cycle_periods": 185804973,
+          "samples": 4,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:121"
+          ]
+        },
+        {
+          "offset": "0xb8",
+          "address": "0x6a5e8",
+          "cycle_periods": 184262057,
+          "samples": 4,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:117"
+          ]
+        },
+        {
+          "offset": "0xcc",
+          "address": "0x6a5fc",
+          "cycle_periods": 152304396,
+          "samples": 3,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:120"
+          ]
+        },
+        {
+          "offset": "0xc0",
+          "address": "0x6a5f0",
+          "cycle_periods": 144566908,
+          "samples": 3,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:119 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x88",
+          "address": "0x6a5b8",
+          "cycle_periods": 96208674,
+          "samples": 2,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:118 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x58",
+          "address": "0x6a588",
+          "cycle_periods": 94804063,
+          "samples": 2,
+          "dwarf": [
+            "symbol_name_hash",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:37",
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:113"
+          ]
+        },
+        {
+          "offset": "0x84",
+          "address": "0x6a5b4",
+          "cycle_periods": 93877580,
+          "samples": 2,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:115"
+          ]
+        },
+        {
+          "offset": "0x38",
+          "address": "0x6a568",
+          "cycle_periods": 92565306,
+          "samples": 2,
+          "dwarf": [
+            "symbol_name_hash",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:36 (discriminator 1)",
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:113 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x64",
+          "address": "0x6a594",
+          "cycle_periods": 90336606,
+          "samples": 2,
+          "dwarf": [
+            "symbol_name_hash",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:38",
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:113"
+          ]
+        },
+        {
+          "offset": "0xd0",
+          "address": "0x6a600",
+          "cycle_periods": 48767208,
+          "samples": 1,
+          "dwarf": [
+            "safe_strcmp",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/nanolang.h:1265",
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:120"
+          ]
+        },
+        {
+          "offset": "0xd4",
+          "address": "0x6a604",
+          "cycle_periods": 46585256,
+          "samples": 1,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:120 (discriminator 1)"
+          ]
+        },
+        {
+          "offset": "0x14",
+          "address": "0x6a544",
+          "cycle_periods": 46538931,
+          "samples": 1,
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:111"
+          ]
+        }
+      ],
+      "callers": [
+        {
+          "frame": "eval_expression_impl+0x2d47 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 454893856,
+          "samples": 10
+        },
+        {
+          "frame": "env_define_evaluated_runtime_var_with_record_origin+0x1a3 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 382909980,
+          "samples": 8
+        },
+        {
+          "frame": "eval_expression_impl+0xb1b (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 340454137,
+          "samples": 7
+        },
+        {
+          "frame": "env_define_runtime_var+0xd7 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 336072596,
+          "samples": 7
+        },
+        {
+          "frame": "env_define_string_copy+0xc3 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c)",
+          "cycle_periods": 239631200,
+          "samples": 5
+        }
+      ],
+      "locations": [
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:121 (discriminator 1)"
+          ],
+          "cycle_periods": 282709435
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:122 (discriminator 1)"
+          ],
+          "cycle_periods": 194630376
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:121"
+          ],
+          "cycle_periods": 185804973
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:117"
+          ],
+          "cycle_periods": 184262057
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:120"
+          ],
+          "cycle_periods": 152304396
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:119 (discriminator 1)"
+          ],
+          "cycle_periods": 144566908
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:118 (discriminator 1)"
+          ],
+          "cycle_periods": 96208674
+        },
+        {
+          "dwarf": [
+            "symbol_name_hash",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:37",
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:113"
+          ],
+          "cycle_periods": 94804063
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:115"
+          ],
+          "cycle_periods": 93877580
+        },
+        {
+          "dwarf": [
+            "symbol_name_hash",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:36 (discriminator 1)",
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:113 (discriminator 1)"
+          ],
+          "cycle_periods": 92565306
+        },
+        {
+          "dwarf": [
+            "symbol_name_hash",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:38",
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:113"
+          ],
+          "cycle_periods": 90336606
+        },
+        {
+          "dwarf": [
+            "safe_strcmp",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/nanolang.h:1265",
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:120"
+          ],
+          "cycle_periods": 48767208
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:120 (discriminator 1)"
+          ],
+          "cycle_periods": 46585256
+        },
+        {
+          "dwarf": [
+            "symbol_lookup",
+            "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c:111"
+          ],
+          "cycle_periods": 46538931
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Sample skid can attribute stalls to a nearby instruction; no exclusive instruction latency",
+    "DWARF optimized inline locations can be approximate",
+    "Immediate callers can be absent/truncated; leaf roles are preserved",
+    "One user-only ARM PMU profile, not cross-host timing or acceptance"
+  ]
+}
