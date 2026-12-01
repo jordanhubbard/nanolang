@@ -1,0 +1,57 @@
+{
+  "observations": {
+    "baseline": [
+      {
+        "carrier": 0,
+        "metadata": 563,
+        "journal_reclaimed": 421,
+        "registered": 0,
+        "destroyed": 0,
+        "transferred": 0,
+        "remaining_gc_objects": 414,
+        "remaining_gc_bytes": 20254,
+        "escaped_string_managed": false
+      },
+      {
+        "carrier": 1,
+        "metadata": 563,
+        "journal_reclaimed": 0,
+        "registered": 424,
+        "destroyed": 422,
+        "transferred": 2,
+        "remaining_gc_objects": 0,
+        "remaining_gc_bytes": 0,
+        "escaped_string_managed": false
+      }
+    ],
+    "candidate": [
+      {
+        "carrier": 0,
+        "metadata": 424,
+        "journal_reclaimed": 281,
+        "registered": 0,
+        "destroyed": 0,
+        "transferred": 0,
+        "remaining_gc_objects": 414,
+        "remaining_gc_bytes": 20254,
+        "escaped_string_managed": true
+      },
+      {
+        "carrier": 1,
+        "metadata": 424,
+        "journal_reclaimed": 0,
+        "registered": 284,
+        "destroyed": 282,
+        "transferred": 2,
+        "remaining_gc_objects": 0,
+        "remaining_gc_bytes": 0,
+        "escaped_string_managed": true
+      }
+    ]
+  },
+  "engagement_observed": true,
+  "remaining_GC_objects_and_bytes_equal": true,
+  "metadata_balance_assertions_passed": true,
+  "scope": "default mutations and carrier readonly/array-alias/in-flight pressure/C-escape; carrier string-field mutation remains failed under1213",
+  "qualification": false
+}

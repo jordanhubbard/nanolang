@@ -1,0 +1,6 @@
+{
+  "baseline_v3_failure": "carrier metadata allocated563 versus observedfree543; production source unchanged",
+  "demonstrated_hook_gap": "control-v3.mk linked ordinary obj/eval/carrier_values.o, where release_scalar frees function_name directly at carrier_values.c:342. The tracking free wrapper only covered eval/env test objects. Missing observed frees cannot establish a leak.",
+  "correction": "For both controls compile the identical carrier_values.c with the existing private test free hook and replace only that object in the control link. Retain all original numeric assertions and fixture. Product Cseed and original tests are untouched.",
+  "qualification": false
+}

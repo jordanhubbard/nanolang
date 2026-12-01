@@ -1,0 +1,16 @@
+{
+  "label": "original-storage",
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "test-journal-resource-storage"
+  ],
+  "limit": 600,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 3.3361804460000712
+}

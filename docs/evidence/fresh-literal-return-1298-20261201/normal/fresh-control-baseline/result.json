@@ -1,0 +1,10 @@
+{
+  "label": "fresh-control-baseline",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+  ],
+  "limit": 60,
+  "exit_code": 1,
+  "timeout": false,
+  "seconds": 0.002068166999379173
+}

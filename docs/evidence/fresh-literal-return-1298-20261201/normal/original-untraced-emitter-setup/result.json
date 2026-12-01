@@ -1,0 +1,13 @@
+{
+  "label": "original-untraced-emitter-setup",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/emitter-program"
+  ],
+  "limit": 300,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 83.67071478499565
+}

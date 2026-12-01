@@ -1,0 +1,10 @@
+{
+  "label": "fresh-control-candidate-v4",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-candidate"
+  ],
+  "limit": 60,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 0.005745053989812732
+}

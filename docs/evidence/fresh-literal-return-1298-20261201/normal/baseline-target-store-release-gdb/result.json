@@ -1,0 +1,15 @@
+{
+  "label": "baseline-target-store-release-gdb",
+  "argv": [
+    "gdb",
+    "--batch",
+    "-x",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/target-store-release.gdb",
+    "--args",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+  ],
+  "limit": 30,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 0.17317777598509565
+}

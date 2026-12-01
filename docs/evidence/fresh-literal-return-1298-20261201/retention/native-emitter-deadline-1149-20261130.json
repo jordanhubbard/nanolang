@@ -1,0 +1,58 @@
+{
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/bin/nano_as_capture.so": {
+    "bytes": 102712,
+    "sha256": "39876dd0f1d091a2543850a9019e5f35cf074abd640a76ef43a400752e98754d",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/bin/nano_as_capture.so.retained.gz",
+    "compressed_bytes": 22774,
+    "compressed_sha256": "c0e1fd856680a65a062545031ceac8ae6ddf4f5574e5f14edb7b7bbab7c673f0",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/bin/nanoc_c": {
+    "bytes": 28187320,
+    "sha256": "bb253939aebc3ae6d914bc5955084ec3565a188fd12bb8099b6e1da1d5ce3eca",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/bin/nanoc_c.retained.gz",
+    "compressed_bytes": 9069605,
+    "compressed_sha256": "ba23572ab84ec6158f975318a67a3fe5c5ea3339c0aed7782e597b95df5d3c6a",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_compiler_inputs.a": {
+    "bytes": 1761236,
+    "sha256": "12364465cbe79eeea766c24ed231fb56cc1496aff58ae1dde6dcee0beb7feb8e",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_compiler_inputs.a.retained.gz",
+    "compressed_bytes": 610566,
+    "compressed_sha256": "33a357f47ff39b99cd39efd7617c81d75fe43396b479f750826ec8d14df40147",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_file_runtime.a": {
+    "bytes": 7565086,
+    "sha256": "a5580fc4ebe049228482eb81cf40afd5566621ea3b5877610a117b4245d68c7f",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_file_runtime.a.retained.gz",
+    "compressed_bytes": 2705872,
+    "compressed_sha256": "f6b26732922e515167484ea4340594388c72ccb0f59ab5243e56413f0e7cfc53",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_services_runtime.a": {
+    "bytes": 7891054,
+    "sha256": "158bdd18fde281b4dd6d73bf9a4871ed5e3b88b729ba25fcddd8fe505ada617d",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_services_runtime.a.retained.gz",
+    "compressed_bytes": 2837144,
+    "compressed_sha256": "f5270b935dccc0291695d366c14b4849ba65424c2b1759ca0e7840794c7de19f",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_socket_runtime.a": {
+    "bytes": 7209014,
+    "sha256": "04c75fb5ca91e997689a077121d4cba4522b25d952c78abe4462a47f22b5e05e",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_socket_runtime.a.retained.gz",
+    "compressed_bytes": 2585641,
+    "compressed_sha256": "10922b127f78221fa63c5e31b5ab948e34e34a676c58e6c038f6130e6c4e2ec3",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_websocket_runtime.a": {
+    "bytes": 8227654,
+    "sha256": "b7fb4c99dac0f5203feb4ef6ff6fa7864a5c7115b22cb3d3710f1197549e0443",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/lib/libnano_websocket_runtime.a.retained.gz",
+    "compressed_bytes": 2958239,
+    "compressed_sha256": "846eb221ba63870f3240b1f93a9f968570559bd1e6f23a4d5d23849a5c6b8004",
+    "exact_roundtrip_verified": true
+  }
+}

@@ -1,0 +1,2 @@
+
+    FAILED: gc_get_stats().num_objects == objects at line 46 (got 20, expected 0)

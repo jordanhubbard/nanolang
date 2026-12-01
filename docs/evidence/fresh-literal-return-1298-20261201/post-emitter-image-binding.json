@@ -1,0 +1,17 @@
+{
+  "cold_build_sha256": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "pre_emitter_component_readback_sha256": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "post_emitter_sha256": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "equal": true,
+  "original_full_untraced_setup_exit": 0,
+  "shadow_deadline_seconds": 10,
+  "command_limit_seconds": 300,
+  "emitter_image": {
+    "bytes": 21444792,
+    "sha256": "2593451dcdc4fe018163ad2ca5ef5440331e2f60ef28b63b6df1d0e8879d8f49",
+    "ELF64_ARM64": true,
+    "original_setup_passed": true,
+    "whole_release": false
+  },
+  "qualification": false
+}

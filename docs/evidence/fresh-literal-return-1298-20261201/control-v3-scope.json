@@ -1,0 +1,8 @@
+{
+  "known_field_store_bug": "Retained under existing release-scoped#1213; actual same-record store/frame-release/invalid-free trace; repro source control-v2-field-store-repro.c is unchanged.",
+  "default_lane": "All field mutations and assertions remain.",
+  "carrier_lane": "Only the two field-store operations are blanked; every assertion remains, plus host-level distinct root/string/callable identities, release-one/read-other,128-call sibling pressure, explicit collection, C escape and carrier accounting. This lane makes no mutation acceptance claim.",
+  "setup": "Enable carrier before run_program, as existing original controls do.",
+  "original_tests_or_production_changed": false,
+  "qualification": false
+}

@@ -1,0 +1,27 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+{"carrier":0,"metadata":563,"journal_reclaimed":421,"registered":0,"destroyed":0,"transferred":0,"remaining_gc_objects":414,"remaining_gc_bytes":20254,"escaped_string_managed":false}
+I preserve fresh-return snapshots, nested/shared fields and post-close C custody in carrier mode 0.
+
+Program received signal SIGABRT, Aborted.
+__pthread_kill_implementation (threadid=281474834452512, signo=signo@entry=6, no_tid=no_tid@entry=0) at ./nptl/pthread_kill.c:44
+#0  __pthread_kill_implementation (threadid=281474834452512, signo=signo@entry=6, no_tid=no_tid@entry=0) at ./nptl/pthread_kill.c:44
+#1  0x0000fffff78f7540 in __pthread_kill_internal (signo=6, threadid=<optimized out>) at ./nptl/pthread_kill.c:78
+#2  0x0000fffff78acb3c in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
+#3  0x0000fffff7897e00 in __GI_abort () at ./stdlib/abort.c:79
+#4  0x0000fffff78eaac4 in __libc_message_impl (fmt=fmt@entry=0xfffff79d4c68 "%s\n") at ../sysdeps/posix/libc_fatal.c:134
+#5  0x0000fffff7901fdc in malloc_printerr (str=str@entry=0xfffff79d0068 "free(): invalid pointer") at ./malloc/malloc.c:5775
+#6  0x0000fffff790439c in _int_free (av=0xfffff7a20a50 <main_arena>, p=p@entry=0xaaaaab513a08, have_lock=have_lock@entry=0) at ./malloc/malloc.c:4507
+#7  0x0000fffff7906e68 in __GI___libc_free (mem=mem@entry=0xaaaaab513a18) at ./malloc/malloc.c:3398
+#8  0x0000aaaaaabbded0 in release_scalar (value=...) at src/eval/carrier_values.c:340
+#9  release_fields (count=<optimized out>, fields=<optimized out>) at src/eval/carrier_values.c:347
+#10 destroy_value (object=0xaaaaab503890, context=0xaaaaab5039a0) at src/eval/carrier_values.c:355
+#11 0x0000aaaaaabbd72c in carrier_destroy_slot (slot=18, heap=0xaaaaab502d20) at src/eval/carrier_heap.c:168
+#12 nl_carrier_heap_collect (heap=0xaaaaab502d20, roots=<optimized out>, root_count=<optimized out>) at src/eval/carrier_heap.c:205
+#13 0x0000aaaaaabbf804 in nl_carrier_values_collect (heap=0xaaaaab502c70, roots=roots@entry=0xaaaaab502100, count=count@entry=0) at src/eval/carrier_values.c:431
+#14 0x0000aaaaaabc1a44 in env_carrier_collect (env=env@entry=0xaaaaab514b30) at src/eval/carrier_runtime.c:378
+#15 0x0000aaaaaabc1ce4 in env_carrier_auto_collect (env=env@entry=0xaaaaab514b30) at src/eval/carrier_runtime.c:405
+#16 0x0000aaaaaac2a5e4 in eval_statement (stmt=0xaaaaab4ff5d0, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:293
+#17 0x0000aaaaaac2b060 in run_shadow_tests_scope (verbose=false, include_imports=<optimized out>, input_file=0x0, modules=0x0, env=0xaaaaab514b30, program=<optimized out>) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7398
+#18 run_shadow_tests_scope (program=0xaaaaab514a60, env=0xaaaaab514b30, modules=0x0, input_file=0x0, include_imports=<optimized out>, verbose=false) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7289
+#19 0x0000aaaaaaac8c04 in main () at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.c:44

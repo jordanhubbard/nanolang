@@ -1,0 +1,95 @@
+Breakpoint 1 at 0x16c820: file src/runtime/gc.c, line 317.
+Breakpoint 2 at 0x188928: file /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c, line 6762.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/aarch64-linux-gnu/libthread_db.so.1".
+OBSERVED_FIELD_STORE
+$1 = (StructValue *) 0xaaaaab513120
+$2 = 0
+$3 = {type = VAL_STRING, is_return = <optimized out>, is_break = <optimized out>, is_continue = <optimized out>, return_target = <optimized out>, as = {int_val = 187649995389464, float_val = 9.2711416164202468e-310, bool_val = 24, string_val = 0xaaaaab513a18 "changed", bstring_val = 0xaaaaab513a18, array_val = 0xaaaaab513a18, dyn_array_val = 0xaaaaab513a18, struct_val = 0xaaaaab513a18, gc_struct_val = 0xaaaaab513a18, union_val = 0xaaaaab513a18, function_val = {function_name = 0xaaaaab513a18 "changed", signature = <optimized out>}, tuple_val = 0xaaaaab513a18}}
+OBSERVED_FIELD_STORE
+$4 = (StructValue *) 0xaaaaab518520
+$5 = 0
+$6 = {type = VAL_STRING, is_return = <optimized out>, is_break = <optimized out>, is_continue = <optimized out>, return_target = <optimized out>, as = {int_val = 187649995409352, float_val = 9.2711416174028445e-310, bool_val = 200, string_val = 0xaaaaab5187c8 "changed", bstring_val = 0xaaaaab5187c8, array_val = 0xaaaaab5187c8, dyn_array_val = 0xaaaaab5187c8, struct_val = 0xaaaaab5187c8, gc_struct_val = 0xaaaaab5187c8, union_val = 0xaaaaab5187c8, function_val = {function_name = 0xaaaaab5187c8 "changed", signature = <optimized out>}, tuple_val = 0xaaaaab5187c8}}
+TARGET_GC_RELEASE
+#0  gc_release (ptr=0xaaaaab513a18) at src/runtime/gc.c:317
+#1  0x0000aaaaaabf33f4 in journal_retire_entry (env=env@entry=0xaaaaab509f10, entry=0xaaaaab549550) at src/eval/value_journal.inc:396
+#2  0x0000aaaaaabf43f4 in env_journal_clear (env=0xaaaaab509f10) at src/eval/value_journal.inc:452
+#3  env_clear_variables (env=0xaaaaab509f10) at src/env.c:1015
+#4  env_clear_variables (env=0xaaaaab509f10) at src/env.c:1004
+#5  0x0000aaaaaabf4480 in free_environment (env=0xaaaaab509f10) at src/env.c:1027
+#6  0x0000aaaaaaac8e2c in run_ctx_free (ctx=0xfffffffff878) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/tests/test_eval.c:163
+#7  main () at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.c:53
+{"carrier":0,"metadata":563,"journal_reclaimed":421,"registered":0,"destroyed":0,"transferred":0,"remaining_gc_objects":414,"remaining_gc_bytes":20254,"escaped_string_managed":false}
+I preserve fresh-return snapshots, nested/shared fields and post-close C custody in carrier mode 0.
+TARGET_GC_RELEASE
+#0  gc_release (ptr=ptr@entry=0xaaaaab513a18) at src/runtime/gc.c:317
+#1  0x0000aaaaaabbdca0 in release_scalar (value=...) at src/eval/carrier_values.c:339
+#2  release_fields (count=<optimized out>, fields=<optimized out>) at src/eval/carrier_values.c:347
+#3  destroy_value (object=0xaaaaab515690, context=0xaaaaab504490) at src/eval/carrier_values.c:355
+#4  0x0000aaaaaabbd72c in carrier_destroy_slot (slot=21, heap=0xaaaaab502d20) at src/eval/carrier_heap.c:168
+#5  nl_carrier_heap_collect (heap=0xaaaaab502d20, roots=<optimized out>, root_count=<optimized out>) at src/eval/carrier_heap.c:205
+#6  0x0000aaaaaabbf804 in nl_carrier_values_collect (heap=0xaaaaab502c70, roots=roots@entry=0xaaaaab502f80, count=count@entry=2) at src/eval/carrier_values.c:431
+#7  0x0000aaaaaabc1a44 in env_carrier_collect (env=env@entry=0xaaaaab514b30) at src/eval/carrier_runtime.c:378
+#8  0x0000aaaaaabc1ce4 in env_carrier_auto_collect (env=env@entry=0xaaaaab514b30) at src/eval/carrier_runtime.c:405
+#9  0x0000aaaaaac2a5e4 in eval_statement (stmt=0xaaaaab4f2290, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:293
+#10 0x0000aaaaaac2b8d0 in eval_scoped_block (statements=<optimized out>, count=<optimized out>, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:394
+#11 0x0000aaaaaac27ec8 in eval_statement_impl (stmt=stmt@entry=0xaaaaab4fe550, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7096
+#12 0x0000aaaaaac2a5fc in eval_statement (stmt=0xaaaaab4fe550, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:294
+#13 0x0000aaaaaac2b060 in run_shadow_tests_scope (verbose=false, include_imports=<optimized out>, input_file=0x0, modules=0x0, env=0xaaaaab514b30, program=<optimized out>) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7398
+#14 run_shadow_tests_scope (program=0xaaaaab514a60, env=0xaaaaab514b30, modules=0x0, input_file=0x0, include_imports=<optimized out>, verbose=false) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7289
+#15 0x0000aaaaaaac8c04 in main () at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.c:44
+OBSERVED_FIELD_STORE
+$7 = (StructValue *) 0xaaaaab503890
+$8 = 0
+$9 = {type = VAL_STRING, is_return = <optimized out>, is_break = <optimized out>, is_continue = <optimized out>, return_target = <optimized out>, as = {int_val = 187649995389464, float_val = 9.2711416164202468e-310, bool_val = 24, string_val = 0xaaaaab513a18 "changed", bstring_val = 0xaaaaab513a18, array_val = 0xaaaaab513a18, dyn_array_val = 0xaaaaab513a18, struct_val = 0xaaaaab513a18, gc_struct_val = 0xaaaaab513a18, union_val = 0xaaaaab513a18, function_val = {function_name = 0xaaaaab513a18 "changed", signature = <optimized out>}, tuple_val = 0xaaaaab513a18}}
+TARGET_GC_RELEASE
+#0  gc_release (ptr=0xaaaaab513a18) at src/runtime/gc.c:317
+#1  0x0000aaaaaabc14b0 in retire_strings (result=0x0, first=0, s=0xaaaaab502b90) at src/eval/carrier_runtime.c:257
+#2  finish_frame (env=<optimized out>, result=0xfffffffff0c0) at src/eval/carrier_runtime.c:286
+#3  finish_frame (result=0xfffffffff0c0, env=0xaaaaab514b30) at src/eval/carrier_runtime.c:280
+#4  env_carrier_leave_value (env=env@entry=0xaaaaab514b30, result=..., record_list=false) at src/eval/carrier_runtime.c:290
+#5  0x0000aaaaaac2a61c in eval_statement (stmt=0xaaaaab4f2290, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:295
+#6  0x0000aaaaaac2b8d0 in eval_scoped_block (statements=<optimized out>, count=<optimized out>, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:394
+#7  0x0000aaaaaac27ec8 in eval_statement_impl (stmt=stmt@entry=0xaaaaab4fe550, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7096
+#8  0x0000aaaaaac2a5fc in eval_statement (stmt=0xaaaaab4fe550, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:294
+#9  0x0000aaaaaac2b060 in run_shadow_tests_scope (verbose=false, include_imports=<optimized out>, input_file=0x0, modules=0x0, env=0xaaaaab514b30, program=<optimized out>) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7398
+#10 run_shadow_tests_scope (program=0xaaaaab514a60, env=0xaaaaab514b30, modules=0x0, input_file=0x0, include_imports=<optimized out>, verbose=false) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7289
+#11 0x0000aaaaaaac8c04 in main () at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.c:44
+TARGET_GC_RELEASE
+#0  gc_release (ptr=0xaaaaab513a18) at src/runtime/gc.c:317
+#1  0x0000aaaaaabc14b0 in retire_strings (result=0x0, first=0, s=0xaaaaab502b90) at src/eval/carrier_runtime.c:257
+#2  finish_frame (env=<optimized out>, result=0xffffffffecd0) at src/eval/carrier_runtime.c:286
+#3  finish_frame (result=0xffffffffecd0, env=0xaaaaab514b30) at src/eval/carrier_runtime.c:280
+#4  env_carrier_leave_value (env=env@entry=0xaaaaab514b30, result=..., record_list=false) at src/eval/carrier_runtime.c:290
+#5  0x0000aaaaaac27ccc in eval_expression (expr=0xaaaaab4f2690, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:277
+#6  0x0000aaaaaac28444 in eval_statement_impl (stmt=stmt@entry=0xaaaaab4f2760, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7047
+#7  0x0000aaaaaac2a5fc in eval_statement (stmt=0xaaaaab4f2760, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:294
+#8  0x0000aaaaaac2b8d0 in eval_scoped_block (statements=<optimized out>, count=<optimized out>, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:394
+#9  0x0000aaaaaac27ec8 in eval_statement_impl (stmt=stmt@entry=0xaaaaab4fe550, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7096
+#10 0x0000aaaaaac2a5fc in eval_statement (stmt=0xaaaaab4fe550, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:294
+#11 0x0000aaaaaac2b060 in run_shadow_tests_scope (verbose=false, include_imports=<optimized out>, input_file=0x0, modules=0x0, env=0xaaaaab514b30, program=<optimized out>) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7398
+#12 run_shadow_tests_scope (program=0xaaaaab514a60, env=0xaaaaab514b30, modules=0x0, input_file=0x0, include_imports=<optimized out>, verbose=false) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7289
+#13 0x0000aaaaaaac8c04 in main () at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.c:44
+
+Program received signal SIGABRT, Aborted.
+__pthread_kill_implementation (threadid=281474834452512, signo=signo@entry=6, no_tid=no_tid@entry=0) at ./nptl/pthread_kill.c:44
+#0  __pthread_kill_implementation (threadid=281474834452512, signo=signo@entry=6, no_tid=no_tid@entry=0) at ./nptl/pthread_kill.c:44
+#1  0x0000fffff78f7540 in __pthread_kill_internal (signo=6, threadid=<optimized out>) at ./nptl/pthread_kill.c:78
+#2  0x0000fffff78acb3c in __GI_raise (sig=sig@entry=6) at ../sysdeps/posix/raise.c:26
+#3  0x0000fffff7897e00 in __GI_abort () at ./stdlib/abort.c:79
+#4  0x0000fffff78eaac4 in __libc_message_impl (fmt=fmt@entry=0xfffff79d4c68 "%s\n") at ../sysdeps/posix/libc_fatal.c:134
+#5  0x0000fffff7901fdc in malloc_printerr (str=str@entry=0xfffff79d0068 "free(): invalid pointer") at ./malloc/malloc.c:5775
+#6  0x0000fffff790439c in _int_free (av=0xfffff7a20a50 <main_arena>, p=p@entry=0xaaaaab513a08, have_lock=have_lock@entry=0) at ./malloc/malloc.c:4507
+#7  0x0000fffff7906e68 in __GI___libc_free (mem=mem@entry=0xaaaaab513a18) at ./malloc/malloc.c:3398
+#8  0x0000aaaaaabbded0 in release_scalar (value=...) at src/eval/carrier_values.c:340
+#9  release_fields (count=<optimized out>, fields=<optimized out>) at src/eval/carrier_values.c:347
+#10 destroy_value (object=0xaaaaab503890, context=0xaaaaab5039a0) at src/eval/carrier_values.c:355
+#11 0x0000aaaaaabbd72c in carrier_destroy_slot (slot=18, heap=0xaaaaab502d20) at src/eval/carrier_heap.c:168
+#12 nl_carrier_heap_collect (heap=0xaaaaab502d20, roots=<optimized out>, root_count=<optimized out>) at src/eval/carrier_heap.c:205
+#13 0x0000aaaaaabbf804 in nl_carrier_values_collect (heap=0xaaaaab502c70, roots=roots@entry=0xaaaaab502100, count=count@entry=0) at src/eval/carrier_values.c:431
+#14 0x0000aaaaaabc1a44 in env_carrier_collect (env=env@entry=0xaaaaab514b30) at src/eval/carrier_runtime.c:378
+#15 0x0000aaaaaabc1ce4 in env_carrier_auto_collect (env=env@entry=0xaaaaab514b30) at src/eval/carrier_runtime.c:405
+#16 0x0000aaaaaac2a5e4 in eval_statement (stmt=0xaaaaab4ff5d0, env=env@entry=0xaaaaab514b30) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:293
+#17 0x0000aaaaaac2b060 in run_shadow_tests_scope (verbose=false, include_imports=<optimized out>, input_file=0x0, modules=0x0, env=0xaaaaab514b30, program=<optimized out>) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7398
+#18 run_shadow_tests_scope (program=0xaaaaab514a60, env=0xaaaaab514b30, modules=0x0, input_file=0x0, include_imports=<optimized out>, verbose=false) at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/original-eval.c:7289
+#19 0x0000aaaaaaac8c04 in main () at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.c:44

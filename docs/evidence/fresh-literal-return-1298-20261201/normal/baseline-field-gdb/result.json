@@ -1,0 +1,27 @@
+{
+  "label": "baseline-field-gdb",
+  "argv": [
+    "gdb",
+    "--batch",
+    "-ex",
+    "run",
+    "-ex",
+    "bt",
+    "-ex",
+    "frame 10",
+    "-ex",
+    "p *(StructValue *)object",
+    "-ex",
+    "p ((StructValue *)object)->field_names[0]",
+    "-ex",
+    "p ((StructValue *)object)->field_values[0]",
+    "-ex",
+    "x/s ((StructValue *)object)->field_values[0].as.string_val",
+    "--args",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+  ],
+  "limit": 30,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 0.1244091090047732
+}

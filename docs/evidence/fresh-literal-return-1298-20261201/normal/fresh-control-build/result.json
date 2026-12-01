@@ -1,0 +1,18 @@
+{
+  "label": "fresh-control-build",
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "-f",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.mk",
+    "__fresh_controls"
+  ],
+  "limit": 120,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 6.628810848982539
+}

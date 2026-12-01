@@ -1,0 +1,72 @@
+{
+  "original_matches_faeddf_git": true,
+  "candidate_matches_compiled_lane": true,
+  "applied_diff_matches_candidate": true,
+  "files": {
+    "original-eval.c": {
+      "sha256": "de529b0a56aca153341b7cfe8e107cbce9908ab044b822cd8eb5b06cdeca5d04",
+      "bytes": 355238
+    },
+    "candidate-eval.c": {
+      "sha256": "604ef187d370c1d2a5e24f2aa4531693b0a159405da2bffe0f528584a9ba2c6d",
+      "bytes": 355708
+    },
+    "candidate.diff": {
+      "sha256": "1a377bec34d1c3b62e7941c5eb44c0b6659eec30f9a04a87ea53128beb5abfe1",
+      "bytes": 1593
+    },
+    "control-initial.c": {
+      "sha256": "257db4e79f5d3453a8d503b6d16c87249760caa7a10dfe2fa8ac78d413a97ade",
+      "bytes": 4052
+    },
+    "control-v2-field-store-repro.c": {
+      "sha256": "ccbe20af36b9d4e9622c937d2d87ed6a58c044ce543c8c2038e1ddf23dc9c51f",
+      "bytes": 6074
+    },
+    "control.c": {
+      "sha256": "ca74f97bd572c05b5c0a43b1b9477bebabf0ab8b041cf16a49c383083cb5692e",
+      "bytes": 6671
+    },
+    "control.mk": {
+      "sha256": "1c09e89359aed803cec494254fc3bb420f90c307b4c44d0faf1ecc5e521c69d9",
+      "bytes": 1154
+    },
+    "control-v3.mk": {
+      "sha256": "740547f71be87965de154baf785ee86c0e030d4a087c48438aadfcb52db3d541",
+      "bytes": 953
+    },
+    "run-stage.py": {
+      "sha256": "9f728395239a3d61e651c2649a843cedc664ec060b0d2c43bf4068f2cbf28f12",
+      "bytes": 7512
+    },
+    "control-baseline": {
+      "sha256": "30ccfa36e7b45e8eacd9fc0c385d3a7aa1d4ede69abe6021aa0771100c5abb92",
+      "bytes": 17259328
+    },
+    "control-candidate": {
+      "sha256": "01177b7070709c51d2b4a7e5347882754ab970d2299128d8a7a83f79622e2802",
+      "bytes": 17258672
+    },
+    "baseline-eval.o": {
+      "sha256": "9363fa54304454e6d10eb6f11fab759f2fdad45dfd2840c95075e26226b08e65",
+      "bytes": 1204256
+    },
+    "carrier-values-metadata.o": {
+      "sha256": "5071ed24616807b7685a6040e515d1deefb7e433c81bf4a2846e8a62433dc392",
+      "bytes": 99296
+    },
+    "normal/source/src/eval.c": {
+      "sha256": "604ef187d370c1d2a5e24f2aa4531693b0a159405da2bffe0f528584a9ba2c6d",
+      "bytes": 355708
+    },
+    "normal/source/bin/nanoc_c": {
+      "sha256": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+      "bytes": 28190696
+    },
+    "normal/emitter-program": {
+      "sha256": "2593451dcdc4fe018163ad2ca5ef5440331e2f60ef28b63b6df1d0e8879d8f49",
+      "bytes": 21444792
+    }
+  },
+  "qualification": false
+}
