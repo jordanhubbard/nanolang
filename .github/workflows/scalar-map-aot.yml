@@ -2,7 +2,7 @@ name: Exact scalar map AOT diagnosis
 
 on:
   push:
-    branches: [fix/5.1-map-aot-parity, fix/5.1-map-aot-allocation, fix/5.1-map-tagged-snapshots, fix/5.1-stage-source-contracts, work/5.1-checked-map-key-views-1263-20261201]
+    branches: [fix/5.1-map-aot-parity, fix/5.1-map-aot-allocation, fix/5.1-map-tagged-snapshots, fix/5.1-stage-source-contracts, work/5.1-checked-map-key-views-1263-20261201, work/5.1-absent-map-read-keys-1083-20261201]
     paths:
       - '.github/workflows/scalar-map-aot.yml'
       - 'src/nanoisa/nvm2c.c'
@@ -13,6 +13,8 @@ on:
       - 'tests/test_map_scalar_runtime.py'
       - 'tests/nanoisa/test_nvm2c.c'
       - 'tests/test_late_map_key_storage.py'
+      - 'tests/test_native_absent_map_keys.py'
+      - 'tests/nanoisa/native_map_alloc_probe.h'
       - 'tests/fixtures/late-map-key-storage/**'
   workflow_dispatch:
 
@@ -75,7 +77,7 @@ jobs:
           python3 -m unittest -v tests.test_scalar_map_aot tests.test_map_scalar_runtime \
             tests.test_native_map_key_storage tests.test_native_map_lifetimes \
             tests.test_native_map_byte_debt tests.test_native_collection_debt \
-            tests.test_native_optional_array_reads \
+            tests.test_native_optional_array_reads tests.test_native_absent_map_keys \
             2>&1 | tee .test_output/scalar-map-aot/tests.log
       - name: Verify unchanged sources and providers
         if: always()
@@ -93,6 +95,7 @@ jobs:
           path: |
             .test_output/scalar-map-aot/
             .test_output/scalar-map-aot-prefixes/
+            .test_output/absent-map-keys/
             bin/nanoisa
             bin/nano_vm
             bin/nvm2c

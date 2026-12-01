@@ -5804,6 +5804,12 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                     snprintf(key_expression, sizeof key_expression, "(nmap_value){5, 0, (char *)s[%d]}", key);
                 else if (key_kind == NVM2C_VK_INT)
                     snprintf(key_expression, sizeof key_expression, "(nmap_value){1, t[%d], NULL}", key);
+                else if (key_kind == NVM2C_VK_VALUE && ins.opcode != OP_HM_SET)
+                    /* I preserve exactly VOID as a raw missing lookup key.
+                     * Every present key still passes the declaration guard. */
+                    snprintf(key_expression, sizeof key_expression,
+                        "(v[%d].kind == 0 ? v[%d] : (nmap_key_kind(m[%d]) == 5 ? (nmap_value){5, 0, (char *)nvalue_require_string(v[%d])} : (nmap_value){1, nvalue_require_int(v[%d]), NULL}))",
+                        key, key, map, key, key);
                 else if (key_kind == NVM2C_VK_VALUE)
                     snprintf(key_expression, sizeof key_expression,
                         "(nmap_key_kind(m[%d]) == 5 ? (nmap_value){5, 0, (char *)nvalue_require_string(v[%d])} : (nmap_value){1, nvalue_require_int(v[%d]), NULL})",

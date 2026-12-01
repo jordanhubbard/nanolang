@@ -1,0 +1,90 @@
+{
+  "base": "77cd8090f95e00bc8327f42064f928cc1484e36d",
+  "source_sha256": {
+    "src/nanoisa/nvm2c.c": "3ec88be2739efdbc7d926c77aa6d45712f60540c27699047babd7c16a28a45c2",
+    "src/nanoisa/nvm2c_map_runtime.inc": "e2da6d0176344ba44e8719bd2198b37b0f81d720696cdbfde4aa65c45f0ce31b",
+    "tests/test_native_absent_map_keys.py": "4f47dea0936b989c8b13bfad5b5b66bc11d3337c68e25c251347e6ee4fe5114c",
+    "tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e",
+    "tests/test_map_scalar_runtime.py": "8e687222d0e4edbafe1f0bb0d56bd586bcac276c646d4810adc8e0b8e09eb782"
+  },
+  "build": {
+    "image_sha256": "5db98bfe34fdc1ffe647d4fbb26236ff9cb607960aef19d48b53b41f7e9ac628",
+    "input_count": 917,
+    "guards_unchanged": true,
+    "full_qualification": false
+  },
+  "runs": [
+    {
+      "run": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/absent-map-read-keys-1083-20261201/evidence/absent-map-keys/run-ch11d6gi",
+      "commands": 192,
+      "unexpected_results": [],
+      "guards": {
+        "unchanged": true,
+        "after": {
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/test_native_absent_map_keys.py": "ce908b02bc5d7f069d47e1aa282b0f31b87e9a8190eb9f021672ce699da29cc8",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/test_map_scalar_runtime.py": "8e687222d0e4edbafe1f0bb0d56bd586bcac276c646d4810adc8e0b8e09eb782",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/nanoisa/native_map_alloc_probe.h": "94ab7150ab6c4b2d74cf7540b272da715b942aefd34c863591c5c540ff73aa00",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/src/nanoisa/nvm2c.c": "3ec88be2739efdbc7d926c77aa6d45712f60540c27699047babd7c16a28a45c2",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/src/nanoisa/nvm2c_map_runtime.inc": "e2da6d0176344ba44e8719bd2198b37b0f81d720696cdbfde4aa65c45f0ce31b",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nanoisa": "21214a0dc535334e2fccf2d1699652ed0126d52e73519aff6945dd6b4d4089d2",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nano_vm": "6ab05677787ecd6e7825b2c1acfe58ecb3fc99fdf6a7074cd70444439506987b",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nvm2c": "5db98bfe34fdc1ffe647d4fbb26236ff9cb607960aef19d48b53b41f7e9ac628"
+        },
+        "release_accepted": false
+      }
+    },
+    {
+      "run": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/absent-map-read-keys-1083-20261201/evidence/absent-map-keys/run-e0jbjyeo",
+      "commands": 156,
+      "unexpected_results": [
+        26,
+        53,
+        80,
+        107
+      ],
+      "guards": {
+        "unchanged": true,
+        "after": {
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/test_native_absent_map_keys.py": "4d9b4dc2d174ca739198656495c1233a7c06a231e289352898a57559a38d4fe0",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/test_map_scalar_runtime.py": "8e687222d0e4edbafe1f0bb0d56bd586bcac276c646d4810adc8e0b8e09eb782",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/nanoisa/native_map_alloc_probe.h": "94ab7150ab6c4b2d74cf7540b272da715b942aefd34c863591c5c540ff73aa00",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/src/nanoisa/nvm2c.c": "3ec88be2739efdbc7d926c77aa6d45712f60540c27699047babd7c16a28a45c2",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/src/nanoisa/nvm2c_map_runtime.inc": "e2da6d0176344ba44e8719bd2198b37b0f81d720696cdbfde4aa65c45f0ce31b",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nanoisa": "21214a0dc535334e2fccf2d1699652ed0126d52e73519aff6945dd6b4d4089d2",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nano_vm": "6ab05677787ecd6e7825b2c1acfe58ecb3fc99fdf6a7074cd70444439506987b",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nvm2c": "5db98bfe34fdc1ffe647d4fbb26236ff9cb607960aef19d48b53b41f7e9ac628"
+        },
+        "release_accepted": false
+      }
+    },
+    {
+      "run": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/absent-map-read-keys-1083-20261201/evidence/absent-map-keys/run-pty4ztkr",
+      "commands": 32,
+      "unexpected_results": [],
+      "guards": {
+        "unchanged": true,
+        "after": {
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/test_native_absent_map_keys.py": "4f47dea0936b989c8b13bfad5b5b66bc11d3337c68e25c251347e6ee4fe5114c",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/test_map_scalar_runtime.py": "8e687222d0e4edbafe1f0bb0d56bd586bcac276c646d4810adc8e0b8e09eb782",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/tests/nanoisa/native_map_alloc_probe.h": "94ab7150ab6c4b2d74cf7540b272da715b942aefd34c863591c5c540ff73aa00",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/src/nanoisa/nvm2c.c": "3ec88be2739efdbc7d926c77aa6d45712f60540c27699047babd7c16a28a45c2",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/src/nanoisa/nvm2c_map_runtime.inc": "e2da6d0176344ba44e8719bd2198b37b0f81d720696cdbfde4aa65c45f0ce31b",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nanoisa": "21214a0dc535334e2fccf2d1699652ed0126d52e73519aff6945dd6b4d4089d2",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nano_vm": "6ab05677787ecd6e7825b2c1acfe58ecb3fc99fdf6a7074cd70444439506987b",
+          "/home/jkh/.worktrees/nanolang/absent-map-read-keys-1083-20261201/bin/nvm2c": "5db98bfe34fdc1ffe647d4fbb26236ff9cb607960aef19d48b53b41f7e9ac628"
+        },
+        "release_accepted": false
+      }
+    }
+  ],
+  "new_method_execution": "Three methods pass in16.068s; subsequently added present boxed-call-branch method passes in3.295s. No claim of a single four-method invocation before hosted CI.",
+  "adjacent_methods_passed": 14,
+  "adjacent_seconds": 14.255,
+  "full_worker_admitted": false,
+  "full24_reports_qualified": false,
+  "source_bounds_qualified": false,
+  "release_accepted": false
+}

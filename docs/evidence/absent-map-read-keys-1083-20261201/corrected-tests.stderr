@@ -1,0 +1,8 @@
+test_raw_absent_set_still_refuses (tests.test_native_absent_map_keys.NativeAbsentMapKeys.test_raw_absent_set_still_refuses) ... ok
+test_raw_missing_key_producers_match_vm (tests.test_native_absent_map_keys.NativeAbsentMapKeys.test_raw_missing_key_producers_match_vm) ... ok
+test_runtime_absence_preserves_custody_and_rejects_malformed_keys (tests.test_native_absent_map_keys.NativeAbsentMapKeys.test_runtime_absence_preserves_custody_and_rejects_malformed_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 16.068s
+
+OK

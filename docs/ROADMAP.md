@@ -1,5 +1,7 @@
 # My 5.1 compiler architecture and release order
 
+- [ ] Under #1083 I match raw VM absent-key GET/HAS/DELETE results for exactly VOID while preserving native receiver/map-declaration, wrong nonvoid key, NULL-string and SET guards. I retain identity/count/owned-string/allocation invariants, add absent/present/projected/call/branch and malformed controls, and require normal/strictSAN plus hosted GCC/Clang checks. Raw ARR_GET absence does not establish source at bounds-panic lowering; my existing NANOISA/STDLIB distinction remains. I keep PR #1302 frozen during its qualification and claim no broader cross-tag or source parity. My [component receipt](evidence/absent-map-read-keys-1083-20261201/README.md) retains the initial invalid helper failures, corrected three-method/added present-method passes,14 original adjacent passes and actual Claude review; hosted acceptance remains pending.
+
 - [ ] Under #1263 I promote the independently reviewed key-only checked-use fix to an isolated proposal branch, preserve exact map storage and runtime guards, and add the immutable814560-byte Symbol-prefix regression with its archived source provenance. I require current VM entry and full ordinary/SAN generated-C entry checks at the original600-second translation/build and60-second execution limits; no diagnostic limit changes.
 
 - [ ] Under #1263 I run the unchanged complete scalar-map, allocation-failure, storage/lifetime and optional-array suites plus the retained module on admitted hosted GCC/Clang workers. I retain exact source/providers/commands/products and full results. Original24-report/genuine-producer/platform/canonical/release gates and the existing1083 absent-key read boundary stay open; this proposal does not waive them. My prior trace and bounded reviews are retained at23c76344d2b.
@@ -3506,7 +3508,9 @@ their individual acceptance evidence closes them.
 
 - [ ] **Source versus raw array-read policy.** I establish how source bounds
       panics and static native reads relate to raw/dynamic missing-read void
-      results before changing either contract. MAC `task_c9561b3912a84a67a491cf9a78c1cc4b`.
+      results before changing either contract. I resume this existing requirement
+      in #1303; raw absent-map-key controls under #1083 do not establish source
+      bounds acceptance. MAC `task_c9561b3912a84a67a491cf9a78c1cc4b` remains provenance.
 
 - [x] **Tagged native array-read bounds.** I preserve missing reads as void
       while checking full signed indices before narrowing. I retain strict
