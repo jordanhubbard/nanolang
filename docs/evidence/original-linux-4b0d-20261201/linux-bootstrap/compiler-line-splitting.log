@@ -1,0 +1,10 @@
+I retain compiler-line-splitting temporary evidence at /home/runner/work/_temp/nano-qualification-2at1dkov
+python3 scripts/embed_binary64_parser.py --check
+python3 -m unittest -v tests.test_compiler_line_splitting
+test_boundaries_through_all_five_routes (tests.test_compiler_line_splitting.CompilerLineSplitting.test_boundaries_through_all_five_routes) ... ok
+test_native_length_work_against_prior_algorithm (tests.test_compiler_line_splitting.CompilerLineSplitting.test_native_length_work_against_prior_algorithm) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 11.355s
+
+OK

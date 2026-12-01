@@ -44,6 +44,12 @@ jobs:
             sdl2_image sdl2_mixer sdl2_ttf utf8proc
       - name: Select the unchanged pinned compiler and SDK
         run: python3 scripts/ci_select_capture_clang.py
+      - name: Install the original Python build prerequisite
+        run: |
+          python3 -c 'import yaml' 2>/dev/null && exit 0
+          python3 -m pip install --user pyyaml \
+            || python3 -m pip install --user --break-system-packages pyyaml
+          python3 -c 'import yaml'
       - name: Measure final cleanup in an explicitly instrumented C seed
         timeout-minutes: 15
         env:

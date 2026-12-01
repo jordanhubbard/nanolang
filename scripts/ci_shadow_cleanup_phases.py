@@ -157,8 +157,12 @@ def main():
         target = saved / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / name, target)
+    cached_objects = {}
     for name in ('obj/env.o', 'obj/main.o'):
-        (root / name).unlink()
+        path = root / name
+        cached_objects[name] = path.exists()
+        path.unlink(missing_ok=True)
+    lifecycle.save(out / 'cached-objects-before-build.json', cached_objects)
     environment = dict(os.environ)
     for name in ('GH_TOKEN', 'GITHUB_TOKEN'):
         environment.pop(name, None)

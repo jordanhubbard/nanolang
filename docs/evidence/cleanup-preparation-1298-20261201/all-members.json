@@ -1,0 +1,74 @@
+{
+  "archive-members.json": {
+    "bytes": 440996,
+    "sha256": "90dce8ee14bcd42b42972804f0631c118450e2e3cb305c66f53d0efe12bd4979"
+  },
+  "artifact-metadata.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "artifact-metadata.stdout": {
+    "bytes": 782,
+    "sha256": "ccd4aacf643b2dab24005da0e7b4200bb20cc4929199a917274aa81238b620df"
+  },
+  "baseline-identities.json": {
+    "bytes": 198898,
+    "sha256": "7e5947b0db8fd2f3891475dfc1fd374fd6a3eb516093aa3b05058af66292a3b4"
+  },
+  "download.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "host-libraries-before.json": {
+    "bytes": 4450,
+    "sha256": "46b2b259f036bb456ae3e73a44742d01966e8bd3089ec882b500723d6335e97a"
+  },
+  "instrumented-identities.json": {
+    "bytes": 589,
+    "sha256": "b42a7ff76f439f5c3ba50a80798c282495692af5e626afa98e380b8686d04067"
+  },
+  "observation-only.diff": {
+    "bytes": 4682,
+    "sha256": "b13fd152879905f27a60b9c4cbfc07b32e76719be1e75282561aecd03ebb0039"
+  },
+  "observation-sources/ci_darwin_shadow_lifecycle.py": {
+    "bytes": 13994,
+    "sha256": "2ea44e7bfffddbd053ffbfbb87da6608e1b6600eaddc3a3fc43d224aed24f48e"
+  },
+  "observation-sources/ci_shadow_cleanup_phases.py": {
+    "bytes": 12719,
+    "sha256": "b20e928b04b530acea3b09b67a0d98510f79fb541acc84c7a2a0e62ade916ad9"
+  },
+  "observation-sources/cseed-shadow-cleanup.yml": {
+    "bytes": 2000,
+    "sha256": "7cffc538363c9d60a70300e71550fbbe4fbcffee0fcec4e290a968d0cfbe5b05"
+  },
+  "observation-sources/src/env.c": {
+    "bytes": 157856,
+    "sha256": "edbf3fac6076a21482992e0f957a87be19bdc4394497bb1ae2a33e2dffb7e964"
+  },
+  "observation-sources/src/eval/value_journal.inc": {
+    "bytes": 16756,
+    "sha256": "3d2d550308e075fe452911397744fbd4dff87d13d5922f5c9ad28a499e8c97ef"
+  },
+  "observation-sources/src/main.c": {
+    "bytes": 110674,
+    "sha256": "339df5fb00a34db27fd1a1a0f243743a22b4de88fbcdb8a7e2c4b7c2c4735289"
+  },
+  "observer-identities.json": {
+    "bytes": 339,
+    "sha256": "4e533ae9da2e551b360648f6feddf77fcc030da32f34a2af33b021ddbaa31b57"
+  },
+  "original-artifact.zip": {
+    "bytes": 72808168,
+    "sha256": "29523ab0194f9c6e3f9d4775e2949eb0a993a2dc368f3ea900d42908c07550af"
+  },
+  "product-tree-guard.json": {
+    "bytes": 355,
+    "sha256": "579c4e27ff41a2b43276934c59f323613a303cf96e7422d20ae5555340ddd41e"
+  },
+  "selected-toolchain-before-restore.json": {
+    "bytes": 1532,
+    "sha256": "04cee879fc23e8799e56ba5e5b1f587b724cedc28fd5990755cd04c510523129"
+  }
+}

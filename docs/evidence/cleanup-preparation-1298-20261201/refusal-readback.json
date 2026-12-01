@@ -1,0 +1,20 @@
+{
+  "run": 46547550295,
+  "job": 142302180007,
+  "observer_source": "edfd1e0f822058559815a93270743dd37c23aa6e",
+  "artifact": 15439577054,
+  "bytes": 71867305,
+  "sha256": "e44bbff40a6ae8dcaa54145462654ec212431ea3110aae1613b3b5a86e3f0686",
+  "members": 18,
+  "all_members_verified": true,
+  "baseline_cached_objects_present": {
+    "obj/env.o": false,
+    "obj/main.o": false
+  },
+  "failure": "FileNotFoundError unlink obj/env.o before make",
+  "product_build_started": false,
+  "product_emitter_started": false,
+  "cleanup_measured": false,
+  "qualification": false,
+  "embedded_original_zip_sha256": "29523ab0194f9c6e3f9d4775e2949eb0a993a2dc368f3ea900d42908c07550af"
+}
