@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-field-1298-20261201/source/bin/nanoc_c",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-field-1298-20261201/source/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-field-1298-20261201/output/emitter"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-field-1298-20261201/source",
+  "command_seconds": 300,
+  "shadow_seconds": 10,
+  "untraced": true,
+  "selection": "full original default dependencies and root",
+  "run_count": 1,
+  "candidate": "two production getter calls",
+  "qualification": false
+}

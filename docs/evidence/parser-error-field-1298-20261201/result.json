@@ -1,0 +1,10 @@
+{
+  "returncode": 1,
+  "command_timeout": false,
+  "elapsed_seconds": 45.59710733901011,
+  "output_exists": false,
+  "output_sha256": null,
+  "guard_equal": true,
+  "qualification": false,
+  "complete": true
+}

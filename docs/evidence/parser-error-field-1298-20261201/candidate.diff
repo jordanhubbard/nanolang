@@ -1,0 +1,20 @@
+--- a/src_nano/parser.nano
++++ b/src_nano/parser.nano
+@@ -5857,7 +5857,7 @@
+ fn parse_block_recursive(p: Parser, stmts: List<ASTStmtRef>, start_line: int, start_column: int) -> Parser {
+     let mut cursor: Parser = p
+     while true {
+-        if (parser_has_error cursor) { return cursor }
++        if cursor.has_error { return cursor }
+         if (parser_starts_owned_pattern cursor) {
+             set cursor (parse_owned_pattern cursor stmts)
+         } else {
+@@ -6069,7 +6069,7 @@
+ fn parse_unsafe_block_recursive(p: Parser, stmts: List<ASTStmtRef>, start_line: int, start_column: int) -> Parser {
+     let mut cursor: Parser = p
+     while true {
+-        if (parser_has_error cursor) { return cursor }
++        if cursor.has_error { return cursor }
+         if (parser_starts_owned_pattern cursor) {
+             set cursor (parse_owned_pattern cursor stmts)
+         } else {

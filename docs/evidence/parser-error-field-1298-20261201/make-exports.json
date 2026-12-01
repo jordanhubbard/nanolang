@@ -1,0 +1,5 @@
+{
+  "CC": "cc",
+  "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+  "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-field-1298-20261201/source/obj/module_cache"
+}
