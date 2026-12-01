@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/completed-test-image-retention-1298-20261201/restore.py", line 15, in <module>
+    if target.exists():assert digest(target)==e['sha256'],'I refuse to overwrite a mismatching existing file.';continue
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: I refuse to overwrite a mismatching existing file.

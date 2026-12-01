@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/completed-test-image-retention-1298-20261201/restore.py", line 16, in <module>
+    packed=Path(str(archive_root/rel)+'.retained.gz');assert packed.resolve().is_relative_to(archive_root);assert digest(packed)==e['packed_sha256'] and digest(packed,True)==e['sha256'];needed+=e['bytes']
+                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

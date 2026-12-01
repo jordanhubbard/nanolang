@@ -1,0 +1,12 @@
+{
+  "images": 70,
+  "raw_bytes": 1779514784,
+  "packed_bytes": 379637770,
+  "logical_bytes_reclaimed": 1399877014,
+  "allocated_bytes_reclaimed": 1397764096,
+  "filesystem_free_before": 14068047872,
+  "filesystem_free_after": 15465803776,
+  "elapsed_seconds": 27.39591541601112,
+  "source_objects_libraries_producers_untouched": true,
+  "qualification": false
+}

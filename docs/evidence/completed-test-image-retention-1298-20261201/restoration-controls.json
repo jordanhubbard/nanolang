@@ -1,0 +1,27 @@
+{
+  "selected": "normal/source/obj/test_parser_spread_ownership",
+  "bytes": 16773648,
+  "mode_and_mtime_match": true,
+  "matching_existing_inode_preserved": true,
+  "mismatching_existing_bytes_preserved": true,
+  "corrupt_archive_produces_no_output": true,
+  "cases": [
+    {
+      "case": "restore-valid",
+      "exit_code": 0
+    },
+    {
+      "case": "restore-existing-matching",
+      "exit_code": 0
+    },
+    {
+      "case": "restore-existing-mismatch",
+      "exit_code": 1
+    },
+    {
+      "case": "restore-corrupt-archive",
+      "exit_code": 1
+    }
+  ],
+  "images_executed": 0
+}

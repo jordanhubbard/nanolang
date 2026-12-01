@@ -1,0 +1,5 @@
+{
+  "accessible_processes_checked": 708,
+  "references": [],
+  "scope": "I inspect accessible local process command/cwd/exe/fd references; this is not a global filesystem lock."
+}

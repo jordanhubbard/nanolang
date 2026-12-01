@@ -1,0 +1,11 @@
+{
+  "images_retained_and_reverified": 70,
+  "protected_inputs_byte_equal": 6357,
+  "terminal_receipts_unchanged": 4,
+  "restore_controls": 4,
+  "images_executed": 0,
+  "original_acceptance_unchanged": true,
+  "full_worker_admission_established": false,
+  "all_filesystem_capacity_increase_attributed_to_this_action": false,
+  "qualification": false
+}
