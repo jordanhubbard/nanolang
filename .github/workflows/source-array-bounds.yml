@@ -1,0 +1,132 @@
+name: Source array bounds qualification
+
+on:
+  push:
+    branches: [work/5.1-source-array-bounds-1303-20261201]
+    paths:
+      - '.github/workflows/source-array-bounds.yml'
+      - 'Makefile.gnu'
+      - 'src/nanovirt/**'
+      - 'src_nano/compiler/nanoisa_codegen.nano'
+      - 'src_nano/compiler/nanoisa_borrows.nano'
+      - 'tests/test_source_array_bounds.py'
+      - 'tests/native_process.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-array-bounds:
+    name: Source array bounds (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    timeout-minutes: 150
+    env:
+      CC: ${{ matrix.compiler }}
+      NANO_NATIVE_TEST_CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 15
+      - name: Require worker headroom before provisioning or building
+        run: |
+          mkdir -p .test_output/source-array-bounds-qualification
+          cat > .test_output/source-array-bounds-qualification/require-headroom.py <<'PY'
+          import json, os, shutil, tempfile, sys
+          from pathlib import Path
+          output = Path('.test_output/source-array-bounds-qualification')
+          output.mkdir(parents=True, exist_ok=True)
+          disks = []
+          for location in ['.', tempfile.gettempdir(), os.environ['RUNNER_TEMP'], '/var/cache/apt']:
+              usage = shutil.disk_usage(location)
+              disks.append({'path': location, 'free': usage.free, 'total': usage.total})
+          memory = {line.split(':')[0]: int(line.split()[1]) * 1024
+                    for line in Path('/proc/meminfo').read_text().splitlines()
+                    if line.startswith(('MemTotal:', 'MemAvailable:'))}
+          report = {'cpus': os.cpu_count(), 'disks': disks, 'memory': memory}
+          (output / (sys.argv[1] + '.json')).write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report, indent=2))
+          if any(row['free'] < 20 * 1024**3 or row['free'] / row['total'] < .10 for row in disks):
+              raise SystemExit('I hold native compilation for insufficient disk headroom.')
+          if memory['MemAvailable'] / memory['MemTotal'] <= .10:
+              raise SystemExit('I hold native compilation for memory pressure.')
+          PY
+          python3 .test_output/source-array-bounds-qualification/require-headroom.py initial-worker
+      - name: Install my existing native compiler prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Build my actual source and native providers
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          python3 .test_output/source-array-bounds-qualification/require-headroom.py before-provider-build
+          make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_c nano_virt nanoisa_dump nano_vm nvm2c bin/nanoisa \
+            2>&1 | tee .test_output/source-array-bounds-qualification/build.log
+          git rev-parse HEAD > .test_output/source-array-bounds-qualification/revision.txt
+          git ls-tree -r HEAD > .test_output/source-array-bounds-qualification/source-tree.txt
+          sha256sum bin/nanoisa bin/nano_vm bin/nvm2c bin/nanoc_c bin/nano_virt > .test_output/source-array-bounds-qualification/providers.sha256
+          "$CC" --version > .test_output/source-array-bounds-qualification/compiler.txt
+      - name: Execute my source bounds and unchanged raw-read controls
+        timeout-minutes: 20
+        run: |
+          set -o pipefail
+          python3 .test_output/source-array-bounds-qualification/require-headroom.py before-c-source-tests
+          python3 scripts/ci_qualification_storage.py run --label source-array-bounds -- \
+            python3 -m unittest -v tests.test_source_array_bounds \
+              tests.test_native_optional_array_reads tests.test_native_map_key_storage \
+              2>&1 | tee .test_output/source-array-bounds-qualification/tests.log
+      - name: Preserve my existing allocation and local metadata checks
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          python3 .test_output/source-array-bounds-qualification/require-headroom.py before-allocation-checks
+          make -f Makefile.gnu -j1 CC="$CC" test-borrow-contract-allocation test-local-binding-metadata \
+            2>&1 | tee .test_output/source-array-bounds-qualification/allocation-metadata.log
+      - name: Build my changed NanoLang emitter with original shadow and command limits
+        timeout-minutes: 7
+        run: |
+          set -o pipefail
+          python3 .test_output/source-array-bounds-qualification/require-headroom.py before-nanolang-build
+          make -f Makefile.gnu -j1 CC="$CC" CMD_TIMEOUT=300 nanoisa_emit \
+            2>&1 | tee .test_output/source-array-bounds-qualification/nanoisa-emitter-build.log
+          sha256sum bin/nanoisa_emit > .test_output/source-array-bounds-qualification/nanoisa-emitter.sha256
+      - name: Execute the same cases through my NanoLang emitter
+        timeout-minutes: 20
+        env:
+          NANO_SOURCE_BOUNDS_PRODUCERS: nanoisa_emit
+        run: |
+          set -o pipefail
+          python3 .test_output/source-array-bounds-qualification/require-headroom.py before-nanolang-tests
+          python3 scripts/ci_qualification_storage.py run --label source-array-bounds-nanolang -- \
+            python3 -m unittest -v tests.test_source_array_bounds \
+              2>&1 | tee .test_output/source-array-bounds-qualification/nanolang-tests.log
+      - name: Verify unchanged sources and providers
+        timeout-minutes: 5
+        if: always()
+        run: |
+          git diff --exit-code
+          if test -f .test_output/source-array-bounds-qualification/providers.sha256; then
+            sha256sum --check .test_output/source-array-bounds-qualification/providers.sha256 \
+              > .test_output/source-array-bounds-qualification/providers-after.log
+          fi
+      - name: Retain my original failures, source results and actual providers
+        if: always()
+        uses: actions/upload-artifact@v4
+        timeout-minutes: 10
+        with:
+          name: source-array-bounds-qualification-${{ matrix.compiler }}-${{ github.sha }}
+          path: |
+            .test_output/source-array-bounds-qualification/
+            .test_output/source-array-bounds/
+            .test_output/retirement/storage/
+            bin/nanoc_c
+            bin/nano_virt
+            bin/nanoisa_emit
+            .test_output/absent-map-keys/
+            bin/nanoisa
+            bin/nano_vm
+            bin/nvm2c
+          if-no-files-found: error

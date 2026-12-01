@@ -63,6 +63,7 @@ typedef struct {
     bool ordinary[MAX_STRUCT_DEFS];
     uint32_t result_layout, expression_layout;
     unsigned record_count, union_count, count, control_depth;
+    unsigned source_read_slot_plus_one;
     unsigned depths[MAX_STRUCT_DEFS], path_count;
     uint16_t paths[256][32], path_lengths[256];
     int projection_parent[256], projection_field[256];
@@ -390,6 +391,17 @@ static int borrow_slot(BorrowCG *b,const char *name,uint8_t tag,uint32_t layout,
     if(b->count==256){borrow_error(b,NULL,"at most 256 local slots");return 0;}
     unsigned i=b->count++;b->projection_parent[i]=-1;b->projection_field[i]=-1;b->advisory_names[i]=NULL;b->name_open[i]=false;b->names[i]=name;b->tags[i]=tag;b->layouts[i]=layout;
     b->variants[i]=-1;b->modes[i]=mode;b->live[i]=true;b->disposal_pending[i]=false;b->mutable[i]=mutable;return (int)i;
+}
+static bool borrow_source_array_read(BorrowCG *b) {
+    if(!b->source_read_slot_plus_one) {
+        int slot=borrow_slot(b,NULL,TAG_INT,NVM_V2_NO_INDEX,0,false);
+        if(b->cg->had_error)return false;
+        b->source_read_slot_plus_one=(unsigned)slot+1;
+    }
+    emit_source_array_read(b->cg,(uint16_t)(b->source_read_slot_plus_one-1),
+        (NanoOpcode)borrow_scalar_opcode(b,OP_GT,TAG_INT),
+        (NanoOpcode)borrow_scalar_opcode(b,OP_GE,TAG_INT));
+    return !b->cg->had_error;
 }
 /* I retain lexical positions, not runtime owner liveness. */
 static void borrow_name_begin(BorrowCG *b,unsigned slot,const char *name) {
@@ -896,8 +908,9 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
        borrow_function_index(b,"at")<0 && !borrow_value_bound(b,"at")) {
         if(n->as.call.arg_count!=2 || borrow_expr(b,n->as.call.args[0])!=TAG_ARRAY ||
            borrow_expr(b,n->as.call.args[1])!=TAG_INT) {borrow_error(b,n,"an exact FLOAT array and integer index");return TAG_VOID;}
-        /* ARR_GET may produce VOID; the complete mixed verifier retains that obligation. */
-        emit_op(cg,OP_ARR_GET);return TAG_FLOAT;
+        /* I keep conservative FLOAT-or-VOID facts while guarding this source read. */
+        if(!borrow_source_array_read(b))return TAG_VOID;
+        return TAG_FLOAT;
     }
     if(n->type==AST_CALL && b->value_graph && !n->as.call.func_expr &&
        !n->as.call.borrow_mode && n->as.call.name &&
@@ -1570,7 +1583,7 @@ static void borrow_body(BorrowCG *b,ASTNode *body,bool shadow) {
 #include "borrow_effect_codegen.inc"
 
 static void borrow_function(BorrowCG *b,ASTNode *function,bool shadows,unsigned index) {
-    CG *cg=b->cg;b->count=0;b->control_depth=0;b->handler_depth=0;b->returned=false;b->transferred=false;b->loop=NULL;b->helper_body=index!=0;
+    CG *cg=b->cg;b->count=0;b->source_read_slot_plus_one=0;b->control_depth=0;b->handler_depth=0;b->returned=false;b->transferred=false;b->loop=NULL;b->helper_body=index!=0;
     b->current_program=borrow_defining_program(b,function);
     b->current_function=index;b->current_source=function;b->affine_synthetic=shadows;if(b->value_graph)b->helper=function;
     b->result=index?borrow_result_tag(b,function):TAG_INT;

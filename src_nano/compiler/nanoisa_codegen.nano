@@ -247,6 +247,7 @@ let mut nisa_str_names: array<string> = []
 let mut nisa_ok: bool = true
 let mut nisa_err: string = ""
 let mut nisa_label: int = 0
+let mut nisa_source_read_slot: string = ""
 let mut nisa_param_count: int = 0
 let mut nisa_has_par: bool = false
 let mut nisa_effect_depth: int = 0
@@ -798,6 +799,7 @@ shadow nisa_ordinary_publication {
 }
 
 fn nisa_reset() -> int {
+    set nisa_source_read_slot ""
     (nisa_function_index_clear)
     set nisa_native_owner -1
     set nisa_native_artifact ""
@@ -965,6 +967,7 @@ fn nisa_emit_lambda(parser: Parser, index: int) -> string {
         let saved_names: array<string> = nisa_names
         let saved_types: array<string> = nisa_types
         let saved_slots: array<int> = nisa_named_slots
+        let saved_source_read_slot: string = nisa_source_read_slot
         let saved_params: int = nisa_param_count
         let saved_par: bool = nisa_has_par
         let saved_effect_depth: int = nisa_effect_depth
@@ -992,6 +995,7 @@ fn nisa_emit_lambda(parser: Parser, index: int) -> string {
         set nisa_names saved_names
         set nisa_types saved_types
         set nisa_named_slots saved_slots
+        set nisa_source_read_slot saved_source_read_slot
         set nisa_param_count saved_params
         set nisa_has_par saved_par
         set nisa_effect_depth saved_effect_depth
@@ -3344,6 +3348,7 @@ fn nisa_emit_globals(parser: Parser) -> string {
     if (>= (nisa_fn_index parser "__init__") 0) {
         return (nisa_fail "I reserve __init__ for global initialization")
     }
+    set nisa_source_read_slot ""
     set nisa_names []
     set nisa_types []
     set nisa_named_slots []
@@ -3357,6 +3362,7 @@ fn nisa_emit_globals(parser: Parser) -> string {
     }
     let locals: int = (array_length nisa_names)
     set nisa_ordinary_init (nisa_ordinary_contract parser "void" 0 nisa_types)
+    set nisa_source_read_slot ""
     set nisa_names []
     set nisa_types []
     set nisa_named_slots []
@@ -3384,6 +3390,16 @@ shadow nisa_emit_globals {
     assert (== (array_length nisa_names) 0)
     assert (== (array_length nisa_types) 0)
     let _3: int = (nisa_reset)
+    let read_source: string = (+ "let first: int = (at [7] 0) let second: int = (at [9] 0) f" "n earlier() -> int { let pad: int = 9 let xs: array<int> = [1] return (at xs 0) }")
+    let read_tokens: List<LexerToken> = (tokenize_string read_source "read-globals.nano" diagnostics)
+    let read_parser: Parser = (parse_program read_tokens (list_LexerToken_length read_tokens) "read-globals.nano")
+    let prior_function: string = (nisa_emit_function read_parser (parser_get_function read_parser 0))
+    assert (str_contains prior_function ".function earlier 0 3 0 int 1")
+    let read_output: string = (nisa_emit_globals read_parser)
+    assert nisa_ok
+    assert (str_contains read_output ".function __init__ 0 1 0 void 0")
+    assert (== nisa_source_read_slot "")
+    let _4: int = (nisa_reset)
 }
 
 # I preserve each supported scalar key/value pair through my map operations.
@@ -5145,13 +5161,15 @@ fn nisa_access_result(parser: Parser, call: ASTCall) -> string {
     if (!= call.arg_count 2) { return (nisa_fail "I require a container and integer index") }
     let object: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
     let index: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start 1))
-    if (!= (nisa_expr_type parser index.node_id index.node_type) "int") {
+    let name: string = (nisa_call_name parser call)
+    let index_type: string = (nisa_expr_type parser index.node_id index.node_type)
+    let byte_index: bool = (and (== index_type "u8") (and (< (nisa_call_index parser call) 0) (or (== name "at") (== name "array_get"))))
+    if (and (!= index_type "int") (not byte_index)) {
         return (nisa_fail "I require an integer index")
     }
     let container: string = (nisa_expr_type parser object.node_id object.node_type)
     let element: string = (nisa_element_type parser container)
     if (== element "") { return (nisa_fail "I require a supported typed container for element access") }
-    let name: string = (nisa_call_name parser call)
     if (nisa_is_list_call name) {
         let declared: string = (str_substring name 5 (- (str_length name) 9))
         if (!= declared element) { return (nisa_fail "I require the list accessor to match its element type") }
@@ -5166,6 +5184,11 @@ shadow nisa_access_result {
     set nisa_names ["words"]
     set nisa_types ["array<string>"]
     assert (== (nisa_access_result parser (parser_get_call parser 0)) "string")
+    let byte_tokens: List<LexerToken> = (tokenize_string (+ "f" "n first(words: array<string>, position: u8) -> string { return (at words position) }") "byte-index.nano" diagnostics)
+    let byte_parser: Parser = (parse_program byte_tokens (list_LexerToken_length byte_tokens) "byte-index.nano")
+    set nisa_names ["words", "position"]
+    set nisa_types ["array<string>", "u8"]
+    assert (== (nisa_access_result byte_parser (parser_get_call byte_parser 0)) "string")
     let _2: int = (nisa_reset)
 }
 
@@ -7806,6 +7829,32 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
                 return (nisa_fail "array_get needs 2 arguments")
             } else {
                 if (== (nisa_access_result parser call) "") { return "" }
+                if (and (< declared_index 0) (or (== function_name "at") (== function_name "array_get"))) {
+                    let mut text: string = (nisa_emit_call_args parser call)
+                    let argument: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start 1))
+                    if (== (nisa_expr_type parser argument.node_id argument.node_type) "u8") {
+                        set text (+ text (nisa_line "CAST_INT"))
+                    }
+                    if (== nisa_source_read_slot "") { set nisa_source_read_slot (nisa_temp_local "int") }
+                    let index: string = nisa_source_read_slot
+                    let missing: string = (nisa_fresh)
+                    let valid: string = (nisa_fresh)
+                    # I check after both operands and preserve the index in an
+                    # anonymous slot, with no success-path assertion trap.
+                    set text (+ text (nisa_line_imm "STORE_LOCAL" index))
+                    set text (+ text (nisa_line "DUP\n  ARR_LEN"))
+                    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+                    set text (+ text (nisa_line "I64_GT_S"))
+                    set text (+ text (nisa_line_imm "JMP_FALSE" missing))
+                    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+                    set text (+ text (nisa_line "PUSH_I64 0\n  I64_GE_S"))
+                    set text (+ text (nisa_line_imm "JMP_TRUE" valid))
+                    set text (+ text (nisa_label_line missing))
+                    set text (+ text (nisa_line "PUSH_BOOL 0\n  ASSERT"))
+                    set text (+ text (nisa_label_line valid))
+                    set text (+ text (nisa_line_imm "LOAD_LOCAL" index))
+                    return (+ text (nisa_line "ARR_GET"))
+                }
                 return (+ (nisa_emit_call_args parser call) (nisa_line "ARR_GET"))
             }
         } else {
@@ -9366,6 +9415,7 @@ fn nisa_emit_function(parser: Parser, func: ASTFunction) -> string {
 
 fn nisa_emit_function_effects(parser: Parser, func: ASTFunction, advisory: int) -> string {
     if (not nisa_ok) { return "" }
+    set nisa_source_read_slot ""
     set nisa_capture_frame (array_length nisa_capture_frames)
     set nisa_capture_frames (array_push nisa_capture_frames (NisaCaptureFrame {
         parent: nisa_capture_parent, names: [], types: [], captures: [], capture_types: [], sources: []
@@ -9696,12 +9746,13 @@ shadow nisa_emit_function {
     let diff_text: string = (nisa_emit_function p20 diff_fn)
     assert (str_contains diff_text ".function diff 2 2 0 bool 1")
     assert (str_contains diff_text "NE")
-    let src21: string = (+ "f" "n via_at() -> int { let xs: array<int> = [7, 8] return (at xs 0) } shadow via_at { assert true }")
+    let src21: string = (+ "f" "n via_at() -> int { let xs: array<int> = [7, 8] (at xs 0) return (at xs 1) } shadow via_at { assert true }")
     let toks21: List<LexerToken> = (tokenize_string src21 "t.nano" diags)
     let p21: Parser = (parse_program toks21 (list_LexerToken_length toks21) "t.nano")
     let at_fn: ASTFunction = (parser_get_function p21 0)
     let at_text: string = (nisa_emit_function p21 at_fn)
-    assert (str_contains at_text ".function via_at 0 1 0 int 1")
+    # I include the anonymous INT index slot in my exact frame declaration.
+    assert (str_contains at_text ".function via_at 0 2 0 int 1")
     assert (str_contains at_text "ARR_GET")
     let src22: string = (+ "f" "n slen(s: string) -> int { return (str_length s) } shadow slen { assert true }")
     let toks22: List<LexerToken> = (tokenize_string src22 "t.nano" diags)

@@ -168,6 +168,7 @@ struct CG {
     /* Local variables for current function */
     Local locals[MAX_LOCALS];
     uint16_t local_count;
+    uint16_t source_read_slot_plus_one;
     uint16_t local_binding_count;
     uint16_t param_count;
     uint32_t current_fn_idx;
@@ -286,6 +287,31 @@ static void patch_jump(CG *cg, uint32_t patch_off, uint32_t instr_off, uint32_t 
     cg->code[patch_off + 1] = (uint8_t)((rel >> 8) & 0xFF);
     cg->code[patch_off + 2] = (uint8_t)((rel >> 16) & 0xFF);
     cg->code[patch_off + 3] = (uint8_t)((rel >> 24) & 0xFF);
+}
+
+/* I check source reads after both operands have run. An anonymous INT slot
+ * preserves the index without permuting array authority or copying either
+ * source expression. My raw ARR_GET missing-value semantics stay separate. */
+static void emit_source_array_read(CG *cg, uint16_t index, NanoOpcode greater,
+                                   NanoOpcode greater_equal) {
+    emit_op(cg, OP_STORE_LOCAL, (int)index);
+    emit_op(cg, OP_DUP);
+    emit_op(cg, OP_ARR_LEN);
+    emit_op(cg, OP_LOAD_LOCAL, (int)index);
+    emit_op(cg, greater);
+    uint32_t upper_pc = cg->code_size;
+    uint32_t upper = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+    emit_op(cg, OP_LOAD_LOCAL, (int)index);
+    emit_op(cg, OP_PUSH_I64, (int64_t)0);
+    emit_op(cg, greater_equal);
+    uint32_t valid_pc = cg->code_size;
+    uint32_t valid = emit_op(cg, OP_JMP_TRUE, (int32_t)0);
+    patch_jump(cg, upper + 1, upper_pc, cg->code_size);
+    emit_op(cg, OP_PUSH_BOOL, 0);
+    emit_op(cg, OP_ASSERT);
+    patch_jump(cg, valid + 1, valid_pc, cg->code_size);
+    emit_op(cg, OP_LOAD_LOCAL, (int)index);
+    emit_op(cg, OP_ARR_GET);
 }
 
 /* ── Local variable management ──────────────────────────────────── */
@@ -1558,9 +1584,19 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         return true;
     }
     if ((strcmp(name, "at") == 0 || strcmp(name, "array_get") == 0) && argc == 2) {
+        Type index_type = check_expression(args[1], cg->env);
         compile_expr(cg, args[0]);
         compile_expr(cg, args[1]);
-        emit_op(cg, OP_ARR_GET);
+        if (index_type == TYPE_U8)
+            emit_op(cg, OP_CAST_INT);
+        if (!cg->source_read_slot_plus_one) {
+            uint16_t slot = local_add(cg, "", node->line);
+            local_name_begin(cg, slot, NULL, TYPE_INT, node->line);
+            cg->source_read_slot_plus_one = slot + 1;
+        }
+        if (!cg->had_error)
+            emit_source_array_read(cg, cg->source_read_slot_plus_one - 1,
+                                   OP_I64_GT_S, OP_I64_GE_S);
         return true;
     }
 
@@ -3777,6 +3813,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     uint32_t saved_code_cap = cg->code_cap;
     memcpy(st->locals, cg->locals, sizeof(cg->locals));
     uint16_t saved_local_count = cg->local_count;
+    uint16_t saved_source_read_slot = cg->source_read_slot_plus_one;
     uint16_t saved_local_binding_count = cg->local_binding_count;
     bool saved_names_enabled = cg->names_enabled;
     cg->names_enabled = true;
@@ -3808,6 +3845,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     cg->code_size = 0;
     cg->code_cap = CODE_INITIAL;
     cg->local_count = 0;
+    cg->source_read_slot_plus_one = 0;
     cg->local_binding_count = 0;
     cg->param_count = (uint16_t)node->as.function.param_count;
     cg->loop_depth = 0;
@@ -3883,6 +3921,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     cg->code_cap = saved_code_cap;
     memcpy(cg->locals, st->locals, sizeof(cg->locals));
     cg->local_count = saved_local_count;
+    cg->source_read_slot_plus_one = saved_source_read_slot;
     cg->local_binding_count = saved_local_binding_count;
     cg->names_enabled = saved_names_enabled;
     cg->param_count = saved_param_count;
@@ -4737,6 +4776,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     /* Reset per-function state */
     cg->code_size = 0;
     cg->local_count = 0;
+    cg->source_read_slot_plus_one = 0;
     cg->local_binding_count = 0;
     cg->param_count = (uint16_t)fn_node->as.function.param_count;
     cg->loop_depth = 0;
@@ -5407,6 +5447,7 @@ static CodegenResult codegen_compile_internal(ASTNode *program, Environment *env
         uint32_t index = function->fn_idx;
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.source_read_slot_plus_one = 0;
         cg.local_binding_count = 0;
         cg.names_enabled = false;
         cg.current_fn_idx = index;
@@ -5440,6 +5481,7 @@ static CodegenResult codegen_compile_internal(ASTNode *program, Environment *env
 
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.source_read_slot_plus_one = 0;
         cg.local_binding_count = 0;
         cg.loop_depth = 0;
 
@@ -5588,6 +5630,7 @@ static CodegenResult codegen_compile_internal(ASTNode *program, Environment *env
             uint32_t index = nvm_add_function(cg.module, &entry);
             cg.code_size = 0;
             cg.local_count = 0;
+        cg.source_read_slot_plus_one = 0;
             cg.loop_depth = 0;
             cg.upvalue_count = 0;
             cg.current_fn_idx = index;
@@ -5646,6 +5689,7 @@ static CodegenResult codegen_compile_internal(ASTNode *program, Environment *env
 
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.source_read_slot_plus_one = 0;
         cg.local_binding_count = 0;
         cg.loop_depth = 0;
         emit_op(&cg, OP_PUSH_I64, (int64_t)0);
