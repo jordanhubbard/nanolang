@@ -1,0 +1,25 @@
+{
+  "review": "a918f533-3b5d-4290-bf26-8493075aae0e",
+  "changes": [
+    "Rename supervisor-start-to-report-returned interval; no helper-duration claim",
+    "Pin exact job ids; artifact ids remain explicit CLI selections with exact API/run/source/name binding",
+    "Derive declared12 emitter methods from frozen AST and actual36/0 suite counts from logs",
+    "Derive9 split cases from checked labels; remove unsupported hard-coded48 GC failure total without weakening original assertions",
+    "Record exact outer launcher as a post-execution tool receipt, not a pre-existing wrapper",
+    "Add actual no-inline decode producer and hash-bound metadata",
+    "Identify audit producer and scope Git validation to non-docs blobs"
+  ],
+  "prior_receipts_preserved": true,
+  "preserved_files": {
+    "verified-darwin-bootstrap-failure-before-evidence-corrections.json": "e13cb3a3152fbc6f14213b0856d186e4d6100a42ae3ecd5b2c81a4245c991726",
+    "verified-linux-cache-before-evidence-corrections.json": "13e314ca8aaba5915889b03fd3ffdac17ea829722f4879531e32e476aa790813",
+    "verify-original-before-evidence-corrections.py": "d8974ade5bebc1d4d3c66e810849cf5318f2083c1f9d903ffa01eb297fc79599",
+    "verify-darwin-failure-before-evidence-corrections.py": "15589faff78eb817bcd523f855122788e3aeb91854be7a3329629697ffcd54d4"
+  },
+  "limits": [
+    "Metadata hashes identify recorded API snapshots, not an independent second fetch.",
+    "Tool/image guards establish recorded before/after consistency and archive identity, not bit-reproducible builds.",
+    "1139 is observed failure-only trace completions, not a new source-derived total.",
+    "Original product assertions/deadlines/cohorts are unchanged."
+  ]
+}

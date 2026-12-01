@@ -1,0 +1,10 @@
+{
+  "source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "image_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "qualification": false,
+  "event": "armv8_pmuv3_1/cycles/u",
+  "source_export": "Complete Git archive excluding docs",
+  "compiler_origin": "Actual retained original O3 candidate image; no rebuild; normal original cohort and five hosted profiles separately passed",
+  "cold_qualification": false,
+  "provider_state": "Fresh source export, reused exact bin/lib, empty obj/module cache before run"
+}

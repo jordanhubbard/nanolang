@@ -1,0 +1,15 @@
+{
+  "PATH": "/usr/bin:/bin",
+  "LANG": "C.UTF-8",
+  "PERF_BUILDID_DIR": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/perf-buildids",
+  "DEBUGINFOD_CACHE_PATH": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/debuginfod",
+  "XDG_CACHE_HOME": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/cache",
+  "HOME": "/home/jkh",
+  "USER": "jkh",
+  "LOGNAME": "jkh",
+  "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/obj/module_cache",
+  "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+  "CC": "cc",
+  "TMPDIR": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/product-tmp",
+  "NANO_SHADOW_PHASE_TRACE": "1"
+}

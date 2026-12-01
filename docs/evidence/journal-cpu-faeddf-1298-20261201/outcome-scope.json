@@ -1,0 +1,31 @@
+{
+  "qualification": false,
+  "attempted_shadow_count_at_reporting": 1139,
+  "per_body_trace_collected": false,
+  "all_shadow_bodies_passed_proven": false,
+  "report_file_proven": false,
+  "parent_start_to_report_returned_seconds": 9.821196053,
+  "report_return_value": 1,
+  "supervisor": {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 3892819,
+    "child_pid": 3896243,
+    "clock_ok": true,
+    "monotonic_seconds": 236770,
+    "monotonic_nanoseconds": 837704765,
+    "wait_result": 3896243,
+    "wait_status": 14,
+    "reaped": true,
+    "signal": 14,
+    "exit_code": -1,
+    "parent_timeout": true,
+    "clock_failure": false,
+    "completed": false,
+    "deadline_seconds": 10,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 236760,
+    "parent_start_nanoseconds": 233750153
+  },
+  "correction": "The report-start count is attempted bodies; report-returned is not a per-body success receipt or proof of a report file."
+}

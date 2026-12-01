@@ -1,0 +1,32 @@
+{
+  "image_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "retained_original_candidate_emitter_result": {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/bin/nanoc_c",
+      "tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/emitter/emitter-diagnostic"
+    ],
+    "qualification": false,
+    "command_timeout_seconds": 300,
+    "shadow_seconds": 10,
+    "terminal": true,
+    "phase_trace": true,
+    "per_shadow_trace": false,
+    "module_build_evidence_trace": false,
+    "original_test_make_exports": {
+      "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/obj/module_cache",
+      "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+      "CC": "cc"
+    },
+    "census_required_for_observer": false,
+    "image_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+    "pid": 3437044,
+    "exit_code": 1,
+    "elapsed_seconds": 49.12551977302064,
+    "leader_exit": 1,
+    "journal_census_complete": false
+  },
+  "incremental_normal_origin_not_cold": true,
+  "compiler_build_log_sha256": "a23d6383cfd269c18a8c248efd750d658740a280d979c803a60da68a13a0b59d"
+}

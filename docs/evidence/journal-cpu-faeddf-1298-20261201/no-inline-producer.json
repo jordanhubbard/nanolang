@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+    "script",
+    "--no-inline",
+    "-i",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/diagnostic/command/cpu-profile/perf.data"
+  ],
+  "exit_code": 0,
+  "seconds": 0.2623920410114806,
+  "producer_script_sha256": "e0d156cfab2bd0026ff01d8cfe24e8419eb161e1ffcd11dc37d286b5a646f44d",
+  "inputs_before": {
+    "perf": "a619a5f64865b83ff9847704527ccdb55019fce1847df3d4e39a979a642da209",
+    "data": "6da868466f67fd12e804bfad2ece47b913cc04c04e6f53346400e37814f6d619"
+  },
+  "inputs_after": {
+    "perf": "a619a5f64865b83ff9847704527ccdb55019fce1847df3d4e39a979a642da209",
+    "data": "6da868466f67fd12e804bfad2ece47b913cc04c04e6f53346400e37814f6d619"
+  },
+  "stdout_sha256": "8976ccea44e1bfbdacb05ccaf8612442e33b7e9bff0c710cb0f95555471c8610",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "analysis_only_no_product_reexecution": true
+}

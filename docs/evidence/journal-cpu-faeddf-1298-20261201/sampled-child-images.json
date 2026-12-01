@@ -1,0 +1,12 @@
+{
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c": {
+    "sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+    "bytes": 28190776,
+    "copy": "sampled-child-images/0-nanoc_c"
+  },
+  "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+    "sha256": "0f1905dc27dbc6715875c70527bc8da846a10084c9c483e9d8ff76dce8d69d0e",
+    "bytes": 1722920,
+    "copy": "sampled-child-images/1-libc.so.6"
+  }
+}

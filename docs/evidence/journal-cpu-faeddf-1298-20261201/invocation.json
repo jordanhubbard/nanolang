@@ -1,0 +1,23 @@
+{
+  "qualification": false,
+  "source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/diagnostic/emitter"
+  ],
+  "command_seconds": 300,
+  "shadow_seconds": 10,
+  "module_trace": false,
+  "per_shadow_trace": false,
+  "phase_trace": true,
+  "make_exports": {
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "CC": "cc"
+  },
+  "sampling_changes_timing": true,
+  "product_uid": 1000,
+  "privileged_observer_controller": true
+}

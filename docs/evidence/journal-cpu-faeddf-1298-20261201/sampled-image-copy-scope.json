@@ -1,0 +1,10 @@
+{
+  "sampled_absolute_paths": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c",
+    "/usr/lib/aarch64-linux-gnu/libc.so.6"
+  ],
+  "absolute_path_count": 2,
+  "copied_count": 2,
+  "missing_absolute_paths": [],
+  "note": "Only sampled absolute DSO paths are copied; unresolved/nonabsolute frames are not closed by this inventory."
+}

@@ -1,0 +1,503 @@
+{
+  "qualification": false,
+  "same_sample_identities_and_periods": true,
+  "unique_event_identities": true,
+  "samples": 469,
+  "child_cycle_periods": 23855311287,
+  "physical_leaf_percent": {
+    "journal_new_handle": 18.04275158775881,
+    "gc_alloc": 14.37137145583289,
+    "eval_expression_impl": 14.101627669110364,
+    "symbol_lookup": 7.896612181399449,
+    "strcmp": 7.663573524593932,
+    "[unknown] ([unknown])": 3.2610318500598825,
+    "allocate_struct_carrier": 2.3361623258452346,
+    "eval_expression": 2.1483624247623507,
+    "function_named": 1.9185140973172161,
+    "eval_statement_impl": 1.869649541077481,
+    "eval_evaluated_call": 1.865598351015976,
+    "function_import_binding.isra.0": 1.547254594833743,
+    "_int_malloc": 1.426072394978092,
+    "malloc": 1.4229806306698143,
+    "env_get_function_at": 1.3639581185315095,
+    "env_journal_record": 1.2701666490729118,
+    "eval_statement": 1.2648984889349852,
+    "env_release_array": 1.0747638457340916,
+    "gc_is_managed": 1.0196296249236196,
+    "eval_prefix_op": 0.950119213592134,
+    "__strlen_asimd": 0.9300268997994736,
+    "symbol_index_sync": 0.8669233468049526,
+    "__memcpy_generic": 0.8536612603792596,
+    "env_define_evaluated_runtime_var": 0.8533448235107911,
+    "create_struct_owned_impl": 0.8343317494601846,
+    "__memcpy_chk": 0.7798102349700854,
+    "env_shadow_array_new_handle": 0.5988134310276041,
+    "env_get_struct": 0.5684785009445766,
+    "_int_free": 0.5664286010538697,
+    "builtin_is_array_operation": 0.5525261373211608,
+    "env_define_string_copy": 0.4561825611527599,
+    "__strlen_generic": 0.45583587106347534,
+    "journal_resource": 0.44285844661172624,
+    "eval_scoped_block": 0.4313239628781206,
+    "env_define_runtime_var": 0.41120866049422344,
+    "malloc_consolidate": 0.33503495317436727,
+    "env_set_evaluated_binding": 0.24974404770172387,
+    "env_carrier_borrow_string": 0.2470929609378943,
+    "nl_unescape_string": 0.23503741923734553,
+    "env_get_declared_global": 0.23164985078234748,
+    "env_get_enum": 0.22638848996881672,
+    "__aarch64_swp8_acq": 0.22607287891225078,
+    "env_note_string_binding": 0.22380408856410325,
+    "strcmp@plt": 0.20704163280784943,
+    "strncmp": 0.19033113613043923,
+    "strncpy": 0.1881729039707081,
+    "env_transfer_shadow_graph": 0.180705371987712,
+    "gc_alloc_string": 0.1782765250402578,
+    "env_get_var_visible_at": 0.1742266554394093,
+    "strchr": 0.16558186361427044,
+    "eval_define_runtime_var": 0.16477411058316657,
+    "alloc_perturb": 0.15921205363057897
+  },
+  "physical_to_innermost_inline_mapping": [
+    {
+      "physical": "journal_new_handle",
+      "inline": "journal_slot",
+      "cycles": 4024195998,
+      "percent_child_cycles": 16.869182504413573
+    },
+    {
+      "physical": "gc_alloc",
+      "inline": "gc_hash_add",
+      "cycles": 3159440007,
+      "percent_child_cycles": 13.24417849337285
+    },
+    {
+      "physical": "strcmp",
+      "inline": "strcmp",
+      "cycles": 1828169320,
+      "percent_child_cycles": 7.663573524593932
+    },
+    {
+      "physical": "symbol_lookup",
+      "inline": "symbol_lookup",
+      "cycles": 1673833299,
+      "percent_child_cycles": 7.0166064020810275
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_expression_impl",
+      "cycles": 1507039609,
+      "percent_child_cycles": 6.317417496124916
+    },
+    {
+      "physical": "[unknown] ([unknown])",
+      "inline": "[unknown] ([unknown])",
+      "cycles": 777929299,
+      "percent_child_cycles": 3.2610318500598825
+    },
+    {
+      "physical": "allocate_struct_carrier",
+      "inline": "allocate_struct_carrier",
+      "cycles": 557298795,
+      "percent_child_cycles": 2.3361623258452346
+    },
+    {
+      "physical": "eval_expression",
+      "inline": "eval_expression",
+      "cycles": 512498544,
+      "percent_child_cycles": 2.1483624247623507
+    },
+    {
+      "physical": "eval_evaluated_call",
+      "inline": "eval_evaluated_call",
+      "cycles": 445044294,
+      "percent_child_cycles": 1.865598351015976
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_record_field_value",
+      "cycles": 414028010,
+      "percent_child_cycles": 1.7355799931465385
+    },
+    {
+      "physical": "eval_statement_impl",
+      "inline": "eval_statement_impl",
+      "cycles": 401281258,
+      "percent_child_cycles": 1.682146391519439
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_record_field_context",
+      "cycles": 374158478,
+      "percent_child_cycles": 1.5684493633243781
+    },
+    {
+      "physical": "function_named",
+      "inline": "function_named",
+      "cycles": 364926914,
+      "percent_child_cycles": 1.5297512139314133
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_binding",
+      "cycles": 350467809,
+      "percent_child_cycles": 1.4691395336810722
+    },
+    {
+      "physical": "_int_malloc",
+      "inline": "_int_malloc",
+      "cycles": 340194009,
+      "percent_child_cycles": 1.426072394978092
+    },
+    {
+      "physical": "malloc",
+      "inline": "__libc_malloc",
+      "cycles": 339456459,
+      "percent_child_cycles": 1.4229806306698143
+    },
+    {
+      "physical": "env_get_function_at",
+      "inline": "env_get_function_at",
+      "cycles": 325376455,
+      "percent_child_cycles": 1.3639581185315095
+    },
+    {
+      "physical": "journal_new_handle",
+      "inline": "journal_key",
+      "cycles": 279958558,
+      "percent_child_cycles": 1.1735690833452421
+    },
+    {
+      "physical": "function_import_binding.isra.0",
+      "inline": "function_import_binding",
+      "cycles": 272865692,
+      "percent_child_cycles": 1.1438362246343803
+    },
+    {
+      "physical": "env_journal_record",
+      "inline": "env_journal_record",
+      "cycles": 256010257,
+      "percent_child_cycles": 1.0731792761786902
+    },
+    {
+      "physical": "eval_statement",
+      "inline": "eval_statement",
+      "cycles": 249185154,
+      "percent_child_cycles": 1.0445688635209467
+    },
+    {
+      "physical": "gc_is_managed",
+      "inline": "gc_hash_contains",
+      "cycles": 243235821,
+      "percent_child_cycles": 1.0196296249236196
+    },
+    {
+      "physical": "gc_alloc",
+      "inline": "gc_hash_value",
+      "cycles": 238698279,
+      "percent_child_cycles": 1.0006085275025487
+    },
+    {
+      "physical": "eval_prefix_op",
+      "inline": "eval_prefix_op",
+      "cycles": 226653896,
+      "percent_child_cycles": 0.950119213592134
+    },
+    {
+      "physical": "__strlen_asimd",
+      "inline": "__strlen_asimd",
+      "cycles": 221860812,
+      "percent_child_cycles": 0.9300268997994736
+    },
+    {
+      "physical": "symbol_lookup",
+      "inline": "symbol_name_hash",
+      "cycles": 209928118,
+      "percent_child_cycles": 0.8800057793184226
+    },
+    {
+      "physical": "env_release_array",
+      "inline": "env_release_array",
+      "cycles": 207838925,
+      "percent_child_cycles": 0.8712480105563001
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_call_impl",
+      "cycles": 207481520,
+      "percent_child_cycles": 0.8697497907439483
+    },
+    {
+      "physical": "symbol_index_sync",
+      "inline": "symbol_index_sync",
+      "cycles": 206807263,
+      "percent_child_cycles": 0.8669233468049526
+    },
+    {
+      "physical": "__memcpy_generic",
+      "inline": "__memcpy_generic",
+      "cycles": 203643551,
+      "percent_child_cycles": 0.8536612603792596
+    },
+    {
+      "physical": "env_define_evaluated_runtime_var",
+      "inline": "env_define_var_impl",
+      "cycles": 203568064,
+      "percent_child_cycles": 0.8533448235107911
+    },
+    {
+      "physical": "create_struct_owned_impl",
+      "inline": "create_struct_owned_impl",
+      "cycles": 199032436,
+      "percent_child_cycles": 0.8343317494601846
+    },
+    {
+      "physical": "__memcpy_chk",
+      "inline": "__memcpy_chk",
+      "cycles": 186026159,
+      "percent_child_cycles": 0.7798102349700854
+    },
+    {
+      "physical": "env_shadow_array_new_handle",
+      "inline": "env_shadow_array_slot",
+      "cycles": 142848808,
+      "percent_child_cycles": 0.5988134310276041
+    },
+    {
+      "physical": "env_get_struct",
+      "inline": "env_get_struct",
+      "cycles": 135612316,
+      "percent_child_cycles": 0.5684785009445766
+    },
+    {
+      "physical": "_int_free",
+      "inline": "_int_free",
+      "cycles": 135123306,
+      "percent_child_cycles": 0.5664286010538697
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_borrowed_value",
+      "cycles": 131916119,
+      "percent_child_cycles": 0.5529842700979046
+    },
+    {
+      "physical": "builtin_is_array_operation",
+      "inline": "builtin_is_array_operation",
+      "cycles": 131806830,
+      "percent_child_cycles": 0.5525261373211608
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_call_name",
+      "cycles": 112970055,
+      "percent_child_cycles": 0.4735635332562743
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "is_truthy",
+      "cycles": 109870633,
+      "percent_child_cycles": 0.4605709465626392
+    },
+    {
+      "physical": "__strlen_generic",
+      "inline": "__strlen_generic",
+      "cycles": 108741066,
+      "percent_child_cycles": 0.45583587106347534
+    },
+    {
+      "physical": "journal_resource",
+      "inline": "journal_resource",
+      "cycles": 105645261,
+      "percent_child_cycles": 0.44285844661172624
+    },
+    {
+      "physical": "eval_scoped_block",
+      "inline": "eval_scoped_block",
+      "cycles": 102893674,
+      "percent_child_cycles": 0.4313239628781206
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_create_string",
+      "cycles": 100767598,
+      "percent_child_cycles": 0.42241158284492186
+    },
+    {
+      "physical": "env_define_runtime_var",
+      "inline": "env_define_var_impl",
+      "cycles": 98095106,
+      "percent_child_cycles": 0.41120866049422344
+    },
+    {
+      "physical": "function_import_binding.isra.0",
+      "inline": "symbol_name_hash",
+      "cycles": 96236708,
+      "percent_child_cycles": 0.40341837019936266
+    },
+    {
+      "physical": "function_named",
+      "inline": "symbol_name_hash",
+      "cycles": 92740596,
+      "percent_child_cycles": 0.38876288338580256
+    },
+    {
+      "physical": "malloc_consolidate",
+      "inline": "malloc_consolidate",
+      "cycles": 79923631,
+      "percent_child_cycles": 0.33503495317436727
+    },
+    {
+      "physical": "env_define_string_copy",
+      "inline": "env_define_var_impl",
+      "cycles": 73067145,
+      "percent_child_cycles": 0.3062929849078016
+    },
+    {
+      "physical": "env_set_evaluated_binding",
+      "inline": "env_set_binding_impl",
+      "cycles": 59577220,
+      "percent_child_cycles": 0.24974404770172387
+    },
+    {
+      "physical": "env_carrier_borrow_string",
+      "inline": "env_carrier_scopes_enabled",
+      "cycles": 58944795,
+      "percent_child_cycles": 0.2470929609378943
+    },
+    {
+      "physical": "nl_unescape_string",
+      "inline": "nl_decode_string_literal",
+      "cycles": 56068908,
+      "percent_child_cycles": 0.23503741923734553
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_call",
+      "cycles": 55287346,
+      "percent_child_cycles": 0.2317611593277718
+    },
+    {
+      "physical": "env_get_declared_global",
+      "inline": "env_get_declared_global",
+      "cycles": 55260793,
+      "percent_child_cycles": 0.23164985078234748
+    },
+    {
+      "physical": "env_get_enum",
+      "inline": "env_get_enum",
+      "cycles": 54005679,
+      "percent_child_cycles": 0.22638848996881672
+    },
+    {
+      "physical": "__aarch64_swp8_acq",
+      "inline": "__aarch64_swp8_acq",
+      "cycles": 53930389,
+      "percent_child_cycles": 0.22607287891225078
+    },
+    {
+      "physical": "env_note_string_binding",
+      "inline": "env_note_string_binding",
+      "cycles": 53389162,
+      "percent_child_cycles": 0.22380408856410325
+    },
+    {
+      "physical": "eval_statement",
+      "inline": "env_carrier_scopes_enabled",
+      "cycles": 52560318,
+      "percent_child_cycles": 0.22032962541403872
+    },
+    {
+      "physical": "strcmp@plt",
+      "inline": "strcmp@plt",
+      "cycles": 49390426,
+      "percent_child_cycles": 0.20704163280784943
+    },
+    {
+      "physical": "env_release_array",
+      "inline": "env_shadow_array_slot",
+      "cycles": 48549336,
+      "percent_child_cycles": 0.20351583517779145
+    },
+    {
+      "physical": "env_journal_record",
+      "inline": "journal_reserve_constructor_resources",
+      "cycles": 46991951,
+      "percent_child_cycles": 0.19698737289422152
+    },
+    {
+      "physical": "strncmp",
+      "inline": "strncmp",
+      "cycles": 45404085,
+      "percent_child_cycles": 0.19033113613043923
+    },
+    {
+      "physical": "strncpy",
+      "inline": "strncpy",
+      "cycles": 44889232,
+      "percent_child_cycles": 0.1881729039707081
+    },
+    {
+      "physical": "eval_statement_impl",
+      "inline": "is_truthy",
+      "cycles": 44729460,
+      "percent_child_cycles": 0.18750314955804165
+    },
+    {
+      "physical": "env_transfer_shadow_graph",
+      "inline": "env_transfer_shadow_graph",
+      "cycles": 43107829,
+      "percent_child_cycles": 0.180705371987712
+    },
+    {
+      "physical": "gc_alloc_string",
+      "inline": "gc_alloc_string",
+      "cycles": 42528420,
+      "percent_child_cycles": 0.1782765250402578
+    },
+    {
+      "physical": "env_get_var_visible_at",
+      "inline": "env_get_var_visible_at",
+      "cycles": 41562311,
+      "percent_child_cycles": 0.1742266554394093
+    },
+    {
+      "physical": "strchr",
+      "inline": "strchr",
+      "cycles": 39500069,
+      "percent_child_cycles": 0.16558186361427044
+    },
+    {
+      "physical": "eval_define_runtime_var",
+      "inline": "eval_define_runtime_var",
+      "cycles": 39307377,
+      "percent_child_cycles": 0.16477411058316657
+    },
+    {
+      "physical": "alloc_perturb",
+      "inline": "alloc_perturb",
+      "cycles": 37980531,
+      "percent_child_cycles": 0.15921205363057897
+    },
+    {
+      "physical": "env_define_string_copy",
+      "inline": "env_define_string_copy",
+      "cycles": 35756625,
+      "percent_child_cycles": 0.14988957624495827
+    },
+    {
+      "physical": "gc_alloc",
+      "inline": "gc_hash_prepare_insert",
+      "cycles": 30197111,
+      "percent_child_cycles": 0.126584434957493
+    }
+  ],
+  "configured_event": "armv8_pmuv3_1/cycles/u",
+  "denominator": "Selected child sampled user-cycle period weights",
+  "limits": [
+    "Unresolved leaves remain unattributed; no kernel-cost claim",
+    "One PMU core type at49Hz; no affinity and no universal coverage or speedup claim",
+    "Perf and product monotonic clocks are not cross-calibrated",
+    "Inclusive stacks overlap; no exclusive wall-time attribution"
+  ]
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "cohort": "darwin-bootstrap",
+    "revision": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+    "job_success": false,
+    "observed_native_emitter_failure": true,
+    "zip_bytes": 72817275,
+    "zip_sha256": "398f7824b7487d673c2ed71d6fdd089cff821ae0a470bf18adc756e4cb302c77",
+    "zip_members": 1912,
+    "source_tree_sha256": "b939b669685d14b8bc17ef7e4897616a83e6ea2c85468838daac07df9a3379d5",
+    "source_tool_image_guards_verified": true,
+    "direct_split_lifetime_cases": 9,
+    "whole_release": false,
+    "gc_working_set_epochs": 12,
+    "gc_growth_boundary_reports": 8,
+    "original_gc_sources_unchanged": true,
+    "producer_script_sha256": "c7b6b91c9c769152b7164901cd29d0d7bc607f9b239ad252549fe5d49cee62d7",
+    "artifact_id": 15452934749,
+    "job_id": 142395609216,
+    "run_id": 46575133287,
+    "metadata_inputs": {
+      "artifact_snapshot": "metadata-artifacts-7719dd63d6e92c10.json",
+      "artifact_snapshot_sha256": "7719dd63d6e92c10ddf71d68ca2f24d34c318a5bb72c57cd88b300280a7467d4",
+      "job_snapshot": "darwin-bootstrap.job.json",
+      "job_snapshot_sha256": "d98438c7a8d5e9f676e5a25870238cef708ce8a41cc6aeb6a05a609363abcca5"
+    },
+    "native_architecture": "Mach-O64 ARM64",
+    "actual_host_library_architectures": {
+      "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f/.nano-gen-bqV64H/libnanoisa.dylib": "Mach-O64 ARM64",
+      "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-5bd17f08f966499131391000880b97edf2e6f4947fa4b6628ea2264ff8174936/.nano-gen-tbXRtw/libfile_product.dylib": "Mach-O64 ARM64",
+      "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281/.nano-gen-k7eV50/libstd.dylib": "Mach-O64 ARM64",
+      "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-65ca85d8510a2c13efe6a716496e77b77c5f191b2d356183d19ef0d7ba66461d/.nano-gen-iTLf2T/libfile_source_catalog.dylib": "Mach-O64 ARM64",
+      "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788/.nano-gen-AoYqvU/libcompiler_support.dylib": "Mach-O64 ARM64",
+      "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-dc95d46b243587a75dc6fe3403406dc92b203d19c75c570a69559869a5ed5bb3/.nano-gen-mrG9t9/libfile_source_inputs.dylib": "Mach-O64 ARM64"
+    },
+    "failure_only_diagnostic": {
+      "shadow_complete_events": 1139,
+      "all_zero_failures": true,
+      "ordered_start_complete_pairs": true,
+      "parent_start_to_report_returned_seconds": 9.249951,
+      "report_return_value": 1,
+      "report_file_proven": false,
+      "supervisor": {
+        "event": "cseed-shadow-phase",
+        "phase": "supervisor-status",
+        "pid": 58739,
+        "child_pid": 61560,
+        "clock_ok": true,
+        "monotonic_seconds": 1913,
+        "monotonic_nanoseconds": 844206000,
+        "wait_result": 61560,
+        "wait_status": 9,
+        "reaped": true,
+        "signal": 9,
+        "exit_code": -1,
+        "parent_timeout": true,
+        "clock_failure": false,
+        "completed": false,
+        "deadline_seconds": 10,
+        "parent_start_clock_ok": true,
+        "parent_start_seconds": 1903,
+        "parent_start_nanoseconds": 683561000
+      },
+      "invocation": {
+        "exit_code": 1,
+        "command_timeout": false,
+        "elapsed_seconds": 82.55099854199989,
+        "qualification": false,
+        "shadow_seconds": 10
+      }
+    },
+    "bootstrap_steps": 17,
+    "raw_module_equal": true,
+    "raw_module_sha256": "1cd724c412cf4144d79d5ffd46d191549441f30e6d1b26b9070a6befc2c870c8",
+    "installed_image_matches_stage2": true,
+    "no_c_seed_probe": true,
+    "host_libraries": 6,
+    "all_recorded_source_bytes_verified": true,
+    "git_source_files": 1388,
+    "retained_generated_sources": [
+      "modules/index.json"
+    ],
+    "native_methods": 36,
+    "emitter_methods": 0,
+    "declared_emitter_methods": 12,
+    "full_original_native_gate_passed": false,
+    "original_bootstrap_component_passed": true,
+    "line_splitting_methods": 0,
+    "actual_selected_architectures": {
+      "nano_aot_runtime.o": "Mach-O64 ARM64",
+      "nano_virt": "Mach-O64 ARM64",
+      "nano_vm": "Mach-O64 ARM64",
+      "nanoc_c": "Mach-O64 ARM64",
+      "nanoisa": "Mach-O64 ARM64",
+      "nvm2c": "Mach-O64 ARM64"
+    },
+    "original_tests_unchanged_except_added_storage_regression": true,
+    "member_manifest_sha256": "a075d6521b7abd3b500e1c54743bd212f6c3400f588d695af6adce7dc2f6ffad"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "pid": 3892819,
+  "uids": [
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "capabilities": {
+    "CapPrm": "0000000000000000",
+    "CapEff": "0000000000000000",
+    "CapAmb": "0000000000000000"
+  },
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/diagnostic/emitter"
+  ]
+}
