@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-clear-phases-corrected-1298-20261201/source/bin/nanoc_c",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-clear-phases-corrected-1298-20261201/source/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-clear-phases-corrected-1298-20261201/emitter"
+  ],
+  "exit_code": 0,
+  "seconds": 44.57217650703387,
+  "shadow_seconds": 60,
+  "command_seconds": 300,
+  "qualification": false,
+  "original10_passed": false,
+  "cache_context": "New empty private cache; changed observer source paths and two derived objects; no paired speedup."
+}

@@ -1,0 +1,111 @@
+{
+  "phases": [
+    {
+      "phase": "dispatch-start",
+      "seconds": 0.000122098,
+      "count": 60
+    },
+    {
+      "phase": "report-start",
+      "seconds": 8.468769662,
+      "count": 1139
+    },
+    {
+      "phase": "report-returned",
+      "seconds": 8.46878083,
+      "count": 1
+    },
+    {
+      "phase": "cleanup-start",
+      "seconds": 8.468787166,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-index-done",
+      "seconds": 8.468800558,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-array-roots-done",
+      "seconds": 8.472085248,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-array-registry-start",
+      "seconds": 8.472088944,
+      "count": 262144
+    },
+    {
+      "phase": "cleanup-array-retire-done",
+      "seconds": 8.532106075,
+      "count": 262144
+    },
+    {
+      "phase": "cleanup-array-detach-done",
+      "seconds": 8.532770261,
+      "count": 262144
+    },
+    {
+      "phase": "cleanup-arrays-done",
+      "seconds": 8.537929027,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-bindings-done",
+      "seconds": 8.541491753,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-journal-start",
+      "seconds": 8.541495737,
+      "count": 1537492
+    },
+    {
+      "phase": "cleanup-journal-retire-done",
+      "seconds": 11.259183381,
+      "count": 1537492
+    },
+    {
+      "phase": "cleanup-journal-chunks-done",
+      "seconds": 11.307350989,
+      "count": 1537492
+    },
+    {
+      "phase": "cleanup-journal-free-done",
+      "seconds": 11.339977962,
+      "count": 0
+    },
+    {
+      "phase": "cleanup-end",
+      "seconds": 11.33998777,
+      "count": 0
+    },
+    {
+      "phase": "dispatch-returned",
+      "seconds": 11.339992522,
+      "count": 1
+    },
+    {
+      "phase": "completion-written",
+      "seconds": 11.340004138,
+      "count": 1
+    },
+    {
+      "phase": "flush-start",
+      "seconds": 11.34000529,
+      "count": 0
+    },
+    {
+      "phase": "flush-end",
+      "seconds": 11.340008826,
+      "count": 0
+    },
+    {
+      "phase": "supervisor-status",
+      "seconds": 11.80879175,
+      "count": null
+    }
+  ],
+  "qualification": false,
+  "paired_speedup": false
+}

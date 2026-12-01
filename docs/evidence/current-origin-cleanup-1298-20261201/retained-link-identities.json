@@ -1,0 +1,40 @@
+[
+  {
+    "observation": "origin-clear-phases-corrected-1298-20261201",
+    "retained_link_map": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-clear-phases-corrected-1298-20261201/link-inputs.json",
+    "link_map_sha256": "9c3021f299e2f80bbe8db6effac89843ee95887e0cf815fbdbf6ac8c22ce8d3c",
+    "link_objects": 169,
+    "retained_controller_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-clear-phases-corrected-1298-20261201",
+    "actual_images": {
+      "source/bin/nanoc_c": {
+        "bytes": 28221304,
+        "sha256": "1c3ea97cc6ab430f94364dce033f3f3f89641a295398a7ed29d27396c0f790f6",
+        "architecture": "ELF64 ARM64"
+      },
+      "emitter": {
+        "bytes": 21389536,
+        "sha256": "8d0d980df2ba3253ac9bee9e142afe468c4e15d91f0020ab30f2829077ce60fd",
+        "architecture": "ELF64 ARM64"
+      }
+    }
+  },
+  {
+    "observation": "origin-parameter-census-1298-20261201",
+    "retained_link_map": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-parameter-census-1298-20261201/link-inputs.json",
+    "link_map_sha256": "ff4b2ac39389337b6a5fca42e9bdb46a84621e8023bef08d0f88d81f92ce00df",
+    "link_objects": 169,
+    "retained_controller_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-parameter-census-1298-20261201",
+    "actual_images": {
+      "source/bin/nanoc_c": {
+        "bytes": 28223336,
+        "sha256": "a88a48fa4fa47f9bce928a61d177d2c32ce7584797ba5a055815d549f70f0eaa",
+        "architecture": "ELF64 ARM64"
+      },
+      "emitter": {
+        "bytes": 21389536,
+        "sha256": "8301ee3f0b93dd28748519511b6a59d1731c6fbedf5e2571f68b4e837502d0e1",
+        "architecture": "ELF64 ARM64"
+      }
+    }
+  }
+]

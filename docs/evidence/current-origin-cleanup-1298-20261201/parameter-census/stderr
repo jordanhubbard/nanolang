@@ -1,0 +1,89 @@
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3893, column 9: Unused variable 'rejected'
+Warning at line 4291, column 9: Unused variable 'rejected'
+Warning at line 4298, column 13: Unused variable 'rejected'
+Warning at line 4303, column 9: Unused variable 'rejected'
+Warning at line 4307, column 9: Unused variable 'rejected'
+Warning at line 4311, column 9: Unused variable 'rejected'
+Warning at line 4318, column 13: Unused variable 'rejected'
+Warning at line 4580, column 9: Unused variable 'rejected'
+Warning at line 4584, column 9: Unused variable 'rejected'
+Warning at line 4589, column 13: Unused variable 'rejected'
+Warning at line 4643, column 9: Unused variable 'rejected'
+Warning at line 4649, column 9: Unused variable 'rejected'
+Warning at line 4653, column 9: Unused variable 'rejected'
+Warning at line 4660, column 13: Unused variable 'rejected'
+Warning at line 10514, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3893, column 9: Unused variable 'rejected'
+Warning at line 4291, column 9: Unused variable 'rejected'
+Warning at line 4298, column 13: Unused variable 'rejected'
+Warning at line 4303, column 9: Unused variable 'rejected'
+Warning at line 4307, column 9: Unused variable 'rejected'
+Warning at line 4311, column 9: Unused variable 'rejected'
+Warning at line 4318, column 13: Unused variable 'rejected'
+Warning at line 4580, column 9: Unused variable 'rejected'
+Warning at line 4584, column 9: Unused variable 'rejected'
+Warning at line 4589, column 13: Unused variable 'rejected'
+Warning at line 4643, column 9: Unused variable 'rejected'
+Warning at line 4649, column 9: Unused variable 'rejected'
+Warning at line 4653, column 9: Unused variable 'rejected'
+Warning at line 4660, column 13: Unused variable 'rejected'
+Warning at line 10514, column 17: Unused variable 'imported'
+{"event":"cseed-shadow-phase","phase":"dispatch-start","pid":2956849,"clock_ok":true,"monotonic_seconds":274018,"monotonic_nanoseconds":102982078,"value":60}
+{"event":"cseed-shadow-phase","phase":"report-start","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":571629642,"value":1139}
+{"event":"cseed-shadow-phase","phase":"report-returned","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":571640810,"value":1}
+{"event":"parameter-journal-census","class":"literal","calls":5,"added_entries":5}
+{"event":"parameter-journal-census","class":"snapshot-call","calls":3235,"added_entries":3525}
+{"event":"parameter-journal-census","class":"other-call","calls":1838,"added_entries":1838}
+{"event":"parameter-journal-census","class":"identifier","calls":587760,"added_entries":590980}
+{"event":"parameter-journal-census","class":"field","calls":3034,"added_entries":3034}
+{"event":"parameter-journal-census","class":"other","calls":0,"added_entries":0}
+{"event":"parameter-journal-census","class":"borrowed","calls":0,"added_entries":0}
+{"event":"parameter-journal-census","class":"async-fallback","calls":0,"added_entries":0}
+{"event":"cseed-shadow-phase","phase":"cleanup-start","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":571647146,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-index-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":571660538,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-roots-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":574945228,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-registry-start","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":574948924,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-retire-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":634966055,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-detach-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":635630241,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-arrays-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":640789007,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-bindings-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":644351733,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-start","pid":2956849,"clock_ok":true,"monotonic_seconds":274026,"monotonic_nanoseconds":644355717,"value":1537492}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-retire-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":362043361,"value":1537492}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-chunks-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":410210969,"value":1537492}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-free-done","pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":442837942,"value":0}
+{"event":"cseed-shadow-phase","phase":"cleanup-end","pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":442847750,"value":0}
+{"event":"cseed-shadow-phase","phase":"dispatch-returned","pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":442852502,"value":1}
+{"event":"cseed-shadow-phase","phase":"completion-written","pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":442864118,"value":1}
+{"event":"cseed-shadow-phase","phase":"flush-start","pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":442865270,"value":0}
+{"event":"cseed-shadow-phase","phase":"flush-end","pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":442868806,"value":0}
+
+{"event":"cseed-shadow-phase","phase":"supervisor-status","pid":2953582,"child_pid":2956849,"clock_ok":true,"monotonic_seconds":274029,"monotonic_nanoseconds":911651730,"wait_result":2956849,"wait_status":0,"reaped":true,"signal":0,"exit_code":0,"parent_timeout":false,"clock_failure":false,"completed":true,"deadline_seconds":60,"parent_start_clock_ok":true,"parent_start_seconds":274018,"parent_start_nanoseconds":102859980}

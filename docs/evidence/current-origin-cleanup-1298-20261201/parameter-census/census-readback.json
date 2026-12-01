@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "event": "parameter-journal-census",
+      "class": "literal",
+      "calls": 5,
+      "added_entries": 5
+    },
+    {
+      "event": "parameter-journal-census",
+      "class": "snapshot-call",
+      "calls": 3235,
+      "added_entries": 3525
+    },
+    {
+      "event": "parameter-journal-census",
+      "class": "other-call",
+      "calls": 1838,
+      "added_entries": 1838
+    },
+    {
+      "event": "parameter-journal-census",
+      "class": "identifier",
+      "calls": 587760,
+      "added_entries": 590980
+    },
+    {
+      "event": "parameter-journal-census",
+      "class": "field",
+      "calls": 3034,
+      "added_entries": 3034
+    },
+    {
+      "event": "parameter-journal-census",
+      "class": "other",
+      "calls": 0,
+      "added_entries": 0
+    },
+    {
+      "event": "parameter-journal-census",
+      "class": "borrowed",
+      "calls": 0,
+      "added_entries": 0
+    },
+    {
+      "event": "parameter-journal-census",
+      "class": "async-fallback",
+      "calls": 0,
+      "added_entries": 0
+    }
+  ],
+  "journal_entries_at_final_clear": 1537492,
+  "snapshot_call_added_fraction_of_final_count": 0.0022926948562984393,
+  "scope": "ordinary synchronous source-call STRUCT parameter sites; vector-count delta may miss reused slots; no constructor-event counter; firstclass/CAPI/async trampoline paths uninstrumented",
+  "qualification": false,
+  "paired_speedup": false
+}

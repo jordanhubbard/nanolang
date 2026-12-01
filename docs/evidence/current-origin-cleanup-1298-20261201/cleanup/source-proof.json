@@ -1,0 +1,17 @@
+{
+  "revision": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "before": {
+    "src/env.c": "331efb90d676b79f91f0eb4a32a3ae8ebf5f6575fee70f448ca7182fd5a8d771",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/eval/value_journal.inc": "786820e63c17a733039f2ea2bf901a9ccbd3ff8c364a33002d44cf0786724007"
+  },
+  "derived": {
+    "src/env.c": "bb2668415c5520f17d9c4d8a7c31e4388ed0020dc2a40e12bbe07e0268cad85b",
+    "src/main.c": "3856f43a3bd7b1810c43adad4a317e4fb8f945f05d95871e339f052a5b52f716"
+  },
+  "ordinary_cleanup_bodies_unchanged": true,
+  "derived_bodies_equal_after_removing_phase_calls_and_renames": true,
+  "journal_include_unchanged": true,
+  "no_per_constructor_or_loop_logging": true,
+  "qualification": false
+}

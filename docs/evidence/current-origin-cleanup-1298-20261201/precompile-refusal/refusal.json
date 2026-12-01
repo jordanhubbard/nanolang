@@ -1,0 +1,7 @@
+{
+  "phase": "source-equivalence-precompile",
+  "reason": "My observer-only array clone adds static linkage; my inverse transform initially failed to remove that qualifier.",
+  "compiler_invoked": false,
+  "product_executed": false,
+  "correction_changes_observer_code": false
+}

@@ -1,0 +1,5 @@
+{
+  "phase": "before-link",
+  "reason": "My original Make recipe hides the link command; no matching stdout line exists. I obtain its exact expanded production variables through Make instead.",
+  "product_executed": false
+}

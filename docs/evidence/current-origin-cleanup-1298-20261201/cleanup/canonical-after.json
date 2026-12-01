@@ -1,0 +1,32 @@
+{
+  "revision": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "non_document_git_inputs_verified": 4803,
+  "only_changed_tracked_files": [
+    "src/env.c",
+    "src/main.c"
+  ],
+  "actual_images": {
+    "source/bin/nanoc_c": {
+      "bytes": 28221304,
+      "sha256": "1c3ea97cc6ab430f94364dce033f3f3f89641a295398a7ed29d27396c0f790f6",
+      "architecture": "ELF64 ARM64"
+    },
+    "emitter": {
+      "bytes": 21389536,
+      "sha256": "8d0d980df2ba3253ac9bee9e142afe468c4e15d91f0020ab30f2829077ce60fd",
+      "architecture": "ELF64 ARM64"
+    }
+  },
+  "host": [
+    "Linux",
+    "sparky",
+    "7.0.0-1025-nvidia",
+    "#26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov  3 19:27:25 UTC 2",
+    "aarch64",
+    "aarch64"
+  ],
+  "phase_clock_and_reported_pid_consistency": true,
+  "independent_launched_parent_pid_recorded": false,
+  "qualification": false,
+  "paired_speedup": false
+}

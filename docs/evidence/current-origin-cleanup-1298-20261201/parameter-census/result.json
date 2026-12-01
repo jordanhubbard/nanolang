@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-parameter-census-1298-20261201/source/bin/nanoc_c",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-parameter-census-1298-20261201/source/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-parameter-census-1298-20261201/emitter"
+  ],
+  "exit_code": 0,
+  "seconds": 45.463111442979425,
+  "shadow_seconds": 60,
+  "command_seconds": 300,
+  "qualification": false,
+  "original10_passed": false,
+  "cache_context": "New empty private cache; source path aliases and three derived objects; no paired speedup."
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "incident": 42490735,
+    "file": "docs/evidence/fresh-call-record-origin-1298-20261201/san/fresh-record-controls/result.json",
+    "line": 229,
+    "object": "obj/runtime/list_LexerToken.o",
+    "recomputed_matching_files": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/san/source/obj/runtime/list_LexerToken.o"
+    ],
+    "classification": "I recomputed this compiler-object SHA256; it is not a credential.",
+    "provider_status": "Triggered"
+  },
+  {
+    "incident": 42490736,
+    "file": "docs/evidence/fresh-call-record-origin-1298-20261201/san/fresh-record-controls/result.json",
+    "line": 267,
+    "object": "obj/runtime/token_helpers.o",
+    "recomputed_matching_files": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/san/source/obj/runtime/token_helpers.o"
+    ],
+    "classification": "I recomputed this compiler-object SHA256; it is not a credential.",
+    "provider_status": "Triggered"
+  },
+  {
+    "incident": 42490737,
+    "file": "docs/evidence/fresh-call-record-origin-1298-20261201/normal/fresh-record-controls/result.json",
+    "line": 226,
+    "object": "obj/runtime/list_token.o",
+    "recomputed_matching_files": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/obj/runtime/list_token.o"
+    ],
+    "classification": "I recomputed this compiler-object SHA256; it is not a credential.",
+    "provider_status": "Triggered"
+  },
+  {
+    "incident": 42490738,
+    "file": "docs/evidence/fresh-call-record-origin-1298-20261201/san/fresh-record-controls/result.json",
+    "line": 230,
+    "object": "obj/runtime/list_token.o",
+    "recomputed_matching_files": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/san/source/obj/runtime/list_token.o"
+    ],
+    "classification": "I recomputed this compiler-object SHA256; it is not a credential.",
+    "provider_status": "Triggered"
+  },
+  {
+    "incident": 42490739,
+    "file": "docs/evidence/fresh-call-record-origin-1298-20261201/normal/fresh-record-controls/result.json",
+    "line": 263,
+    "object": "obj/runtime/token_helpers.o",
+    "recomputed_matching_files": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/obj/runtime/token_helpers.o"
+    ],
+    "classification": "I recomputed this compiler-object SHA256; it is not a credential.",
+    "provider_status": "Triggered"
+  },
+  {
+    "incident": 42490740,
+    "file": "docs/evidence/fresh-call-record-origin-1298-20261201/normal/fresh-record-controls/result.json",
+    "line": 225,
+    "object": "obj/runtime/list_LexerToken.o",
+    "recomputed_matching_files": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/obj/runtime/list_LexerToken.o"
+    ],
+    "classification": "I recomputed this compiler-object SHA256; it is not a credential.",
+    "provider_status": "Triggered"
+  }
+]

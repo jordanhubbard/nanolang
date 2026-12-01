@@ -1,0 +1,132 @@
+{
+  "phases": [
+    {
+      "phase": "dispatch-start",
+      "seconds": 4.1649e-05,
+      "since_previous_seconds": 4.1649e-05,
+      "count": 60
+    },
+    {
+      "phase": "report-start",
+      "seconds": 8.126531745,
+      "since_previous_seconds": 8.126490096,
+      "count": 1139
+    },
+    {
+      "phase": "report-returned",
+      "seconds": 8.126542433,
+      "since_previous_seconds": 1.068799999970338e-05,
+      "count": 1
+    },
+    {
+      "phase": "cleanup-start",
+      "seconds": 8.126544785,
+      "since_previous_seconds": 2.352000000982457e-06,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-index-done",
+      "seconds": 8.126560242,
+      "since_previous_seconds": 1.545699999994099e-05,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-array-roots-done",
+      "seconds": 8.129762563,
+      "since_previous_seconds": 0.0032023209999998414,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-array-registry-start",
+      "seconds": 8.129766739,
+      "since_previous_seconds": 4.1760000009105624e-06,
+      "count": 262144
+    },
+    {
+      "phase": "cleanup-array-retire-done",
+      "seconds": 8.196110569,
+      "since_previous_seconds": 0.06634382999999922,
+      "count": 262144
+    },
+    {
+      "phase": "cleanup-array-detach-done",
+      "seconds": 8.196931574,
+      "since_previous_seconds": 0.0008210050000005964,
+      "count": 262144
+    },
+    {
+      "phase": "cleanup-arrays-done",
+      "seconds": 8.205114261,
+      "since_previous_seconds": 0.008182686999999689,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-bindings-done",
+      "seconds": 8.207801487,
+      "since_previous_seconds": 0.0026872259999990433,
+      "count": 8504
+    },
+    {
+      "phase": "cleanup-journal-start",
+      "seconds": 8.207804463,
+      "since_previous_seconds": 2.9760000010981003e-06,
+      "count": 1537492
+    },
+    {
+      "phase": "cleanup-journal-retire-done",
+      "seconds": 10.990561368,
+      "since_previous_seconds": 2.7827569049999994,
+      "count": 1537492
+    },
+    {
+      "phase": "cleanup-journal-chunks-done",
+      "seconds": 11.042176537,
+      "since_previous_seconds": 0.05161516899999974,
+      "count": 1537492
+    },
+    {
+      "phase": "cleanup-journal-free-done",
+      "seconds": 11.076503021,
+      "since_previous_seconds": 0.034326484000001045,
+      "count": 0
+    },
+    {
+      "phase": "cleanup-end",
+      "seconds": 11.076511262,
+      "since_previous_seconds": 8.240999999742371e-06,
+      "count": 0
+    },
+    {
+      "phase": "dispatch-returned",
+      "seconds": 11.076514526,
+      "since_previous_seconds": 3.2640000000583314e-06,
+      "count": 1
+    },
+    {
+      "phase": "completion-written",
+      "seconds": 11.07652347,
+      "since_previous_seconds": 8.943999999289076e-06,
+      "count": 1
+    },
+    {
+      "phase": "flush-start",
+      "seconds": 11.07652459,
+      "since_previous_seconds": 1.1200000002986599e-06,
+      "count": 0
+    },
+    {
+      "phase": "flush-end",
+      "seconds": 11.076526686,
+      "since_previous_seconds": 2.0959999993408474e-06,
+      "count": 0
+    },
+    {
+      "phase": "supervisor-status",
+      "seconds": 11.566722053,
+      "since_previous_seconds": 0.4901953670000001,
+      "count": null
+    }
+  ],
+  "qualification": false,
+  "original10_passed": false
+}

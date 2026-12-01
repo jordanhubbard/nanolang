@@ -1,0 +1,18 @@
+{
+  "base_revision": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "base_observer": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-clear-phases-corrected-1298-20261201",
+  "before": {
+    "src/eval.c": "cc63b08de48305ef01af6d4f8dabf3992f8747be56183b96121a281ff0dd42a1",
+    "src/env.c": "bb2668415c5520f17d9c4d8a7c31e4388ed0020dc2a40e12bbe07e0268cad85b",
+    "src/main.c": "3856f43a3bd7b1810c43adad4a317e4fb8f945f05d95871e339f052a5b52f716"
+  },
+  "derived": {
+    "src/eval.c": "17482c5a6973c69b52e086c9c9074054b90008ecd4f09859f54424bc0786b15f",
+    "src/env.c": "a43e13e8512d0f1f192a29a55bd3a1a5cb546b13573ec96c9c9b32dccf4c2a2a",
+    "src/main.c": "7919df6e1047bf253f3011874ba1256829e6681971da860555c70b584760810e"
+  },
+  "parameter_binding_copy_call_unchanged": true,
+  "policy": "I count struct parameter sites and changes to journal vector count. I perform no copy elision, no early retirement and no per-entry output. Reused journal slots may undercount constructor events.",
+  "qualification": false,
+  "matching_unchanged_call_occurrences": 2
+}
