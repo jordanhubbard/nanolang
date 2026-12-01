@@ -2542,16 +2542,14 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
                 }
                 if (key.kind == NVM2C_VK_STR && !mark_string_operand(b, local_kind, nloc, key)) return 0;
                 if (key.kind == NVM2C_VK_INT) mark_origin(local_kind, nloc, key.origin, NVM2C_VK_INT);
-                NvmShapeId key_shape = key.shape;
-                if (key.kind == NVM2C_VK_VALUE || key.kind == NVM2C_VK_UNK) {
-                    /* I constrain this checked use without rewriting optional
-                     * producer storage. Emission extracts the exact runtime tag. */
-                    NvmShapeId checked = 0;
-                    key_shape = shape_variable(b, &checked);
-                    if (b->track_shapes &&
-                        (!nvm_shape_checked_payload(&b->shapes, key.shape, key_shape) ||
-                         !shape_ok(b))) return 0;
-                }
+                /* I separate this checked use even when early facts say STR
+                 * or INT: a producer field can acquire optional storage later.
+                 * Field projection and VALUE emission retain their tag guards. */
+                NvmShapeId checked = 0;
+                NvmShapeId key_shape = shape_variable(b, &checked);
+                if (b->track_shapes &&
+                    (!nvm_shape_checked_payload(&b->shapes, key.shape, key_shape) ||
+                     !shape_ok(b))) return 0;
                 if (!shape_equal(b, shape_child(b, map.shape, 0), key_shape)) return 0;
             }
             if (ins.opcode == OP_HM_SET) {

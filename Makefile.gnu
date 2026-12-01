@@ -5664,6 +5664,12 @@ test-scalar-map-aot: nano_vm nvm2c nanoisa_dump $(BIN_DIR)/nanoisa
 
 test-units: test-scalar-map-aot
 
+.PHONY: test-late-map-key-storage
+test-late-map-key-storage: nano_vm nvm2c
+	python3 -m unittest -v tests.test_late_map_key_storage
+
+test-units: test-late-map-key-storage
+
 .PHONY: test-map-scalar-runtime
 test-map-scalar-runtime:
 	python3 -m unittest -v tests.test_map_scalar_runtime
