@@ -1,0 +1,32 @@
+{
+  "unit_cases": 9,
+  "native_errno_preserved": true,
+  "explicit_helper_and_journal_calls": 2,
+  "actual_gc_rows": [
+    {
+      "event": "cseed-cleanup-gc",
+      "pid": 1535702,
+      "num_objects": 1,
+      "current_usage": 49
+    },
+    {
+      "event": "cseed-cleanup-gc",
+      "pid": 1535702,
+      "num_objects": 1,
+      "current_usage": 49
+    }
+  ],
+  "ordered_phases": [
+    "cleanup-journal-start",
+    "cleanup-journal-progress",
+    "cleanup-journal-retire-done",
+    "cleanup-journal-free-done"
+  ],
+  "final_image_sha256": "9016b42bdc63843f25b48dbfa7a7aeb48b5c59d526dbf3d5db8771f407c889b6",
+  "derived_sources": {
+    "src/env.c": "53ab4bf50b25bbf2040d8f13c4f369b87ad65280af2c62b6b68f245375ce7778",
+    "src/main.c": "88b9f2eccb9dee0fb7a4d6e3b82d83a25c147eab5f858ffe80a700cecb0f2689"
+  },
+  "retained_non_env_objects_reused": true,
+  "whole_release": false
+}

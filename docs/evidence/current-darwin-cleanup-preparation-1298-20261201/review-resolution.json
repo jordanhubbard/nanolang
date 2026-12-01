@@ -1,0 +1,10 @@
+{
+  "claude_session": "b4f5a7ef-fb29-4cac-9749-bf604614fbdc",
+  "followup_no_concrete_blockers": true,
+  "baseline_helpers": "five original helper/workflow blobs present in faeddf and unchanged; sparse absence needs no guard exemption",
+  "calibrations": "required positive witnesses retained; cache snapshots before calibrations and before emitter",
+  "clock_race": "signed child-minus-parent start offset, with child-first control; original timers unchanged",
+  "counter": "errno preserved; generated source pinned and stream order checked; native control passes",
+  "no_retry": "one initial push planned; no manual dispatch; source trigger paths stay frozen while pending",
+  "scope": "static review and local controls only; no Darwin measurement/release acceptance yet"
+}

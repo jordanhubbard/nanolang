@@ -1,0 +1,69 @@
+name: Current C seed cleanup diagnostic
+
+on:
+  push:
+    branches: [work/5.1-default-value-journal-1149]
+    paths:
+      - '.github/workflows/cseed-current-shadow-cleanup.yml'
+      - 'scripts/ci_current_shadow_cleanup.py'
+      - 'tests/test_current_shadow_cleanup.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  cleanup:
+    name: Current final-only cleanup (xcode-27)
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require a hosted diagnostic worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Preserve original storage admission
+        run: |
+          python3 - <<'PY'
+          import os, shutil, tempfile
+          for name in ['.', tempfile.gettempdir(), os.environ['RUNNER_TEMP']]:
+              disk=shutil.disk_usage(name)
+              assert disk.free>=20*1024**3 and disk.free/disk.total>=.10,(name,disk)
+          PY
+      - name: Check source equivalence and observation reader refusals
+        run: python3 -m unittest discover -s tests -p test_current_shadow_cleanup.py
+      - name: Install original Darwin dependencies
+        timeout-minutes: 20
+        run: |
+          ./scripts/ci-brew-install.sh pkg-config openssl sqlite sdl2 \
+            sdl2_image sdl2_mixer sdl2_ttf utf8proc
+      - name: Select unchanged pinned compiler and SDK
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Install original Python build prerequisite
+        run: |
+          python3 -c 'import yaml' 2>/dev/null && exit 0
+          python3 -m pip install --user pyyaml \
+            || python3 -m pip install --user --break-system-packages pyyaml
+          python3 -c 'import yaml'
+      - name: Observe final cleanup once at original ten-second deadline
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci_current_shadow_cleanup.py
+      - name: Retain exact inputs and terminal observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-cseed-cleanup-${{ github.sha }}
+          path: .test_output/current-shadow-cleanup/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
