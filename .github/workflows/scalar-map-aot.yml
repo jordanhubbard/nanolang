@@ -2,7 +2,7 @@ name: Exact scalar map AOT diagnosis
 
 on:
   push:
-    branches: [fix/5.1-map-aot-parity, fix/5.1-map-aot-allocation, fix/5.1-map-tagged-snapshots, fix/5.1-stage-source-contracts]
+    branches: [fix/5.1-map-aot-parity, fix/5.1-map-aot-allocation, fix/5.1-map-tagged-snapshots, fix/5.1-stage-source-contracts, work/5.1-checked-map-key-views-1263-20261201]
     paths:
       - '.github/workflows/scalar-map-aot.yml'
       - 'src/nanoisa/nvm2c.c'
@@ -12,6 +12,8 @@ on:
       - 'tests/test_scalar_map_aot.py'
       - 'tests/test_map_scalar_runtime.py'
       - 'tests/nanoisa/test_nvm2c.c'
+      - 'tests/test_late_map_key_storage.py'
+      - 'tests/fixtures/late-map-key-storage/**'
   workflow_dispatch:
 
 permissions:
@@ -91,4 +93,105 @@ jobs:
           path: |
             .test_output/scalar-map-aot/
             .test_output/scalar-map-aot-prefixes/
+            bin/nanoisa
+            bin/nano_vm
+            bin/nvm2c
+          if-no-files-found: error
+
+  retained-map-key:
+    name: Retained late map key (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    timeout-minutes: 90
+    env:
+      CC: ${{ matrix.compiler }}
+      NANO_NATIVE_TEST_CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require worker headroom before provisioning or building
+        run: |
+          python3 - <<'PY'
+          import json, os, shutil, tempfile
+          from pathlib import Path
+          output = Path('.test_output/late-map-key-qualification')
+          output.mkdir(parents=True)
+          disks = []
+          for location in ['.', tempfile.gettempdir(), os.environ['RUNNER_TEMP'], '/var/cache/apt']:
+              usage = shutil.disk_usage(location)
+              disks.append({'path': location, 'free': usage.free, 'total': usage.total})
+          memory = {line.split(':')[0]: int(line.split()[1]) * 1024
+                    for line in Path('/proc/meminfo').read_text().splitlines()
+                    if line.startswith(('MemTotal:', 'MemAvailable:'))}
+          report = {'cpus': os.cpu_count(), 'disks': disks, 'memory': memory}
+          (output / 'worker.json').write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report, indent=2))
+          if any(row['free'] < 20 * 1024**3 or row['free'] / row['total'] < .10 for row in disks):
+              raise SystemExit('I hold native compilation for insufficient disk headroom.')
+          if memory['MemAvailable'] / memory['MemTotal'] <= .10:
+              raise SystemExit('I hold native compilation for memory pressure.')
+          PY
+      - name: Install my existing native compiler prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Build actual fresh VM and C AOT providers
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu -j2 CC="$CC" nanoisa_dump nano_vm nvm2c bin/nanoisa \
+            2>&1 | tee .test_output/late-map-key-qualification/build.log
+          git rev-parse HEAD > .test_output/late-map-key-qualification/revision.txt
+          git ls-tree -r HEAD > .test_output/late-map-key-qualification/source-tree.txt
+          sha256sum bin/nanoisa bin/nano_vm bin/nvm2c > .test_output/late-map-key-qualification/providers.sha256
+          "$CC" --version > .test_output/late-map-key-qualification/compiler.txt
+      - name: Execute the retained late map-key counterexample completely
+        timeout-minutes: 40
+        env:
+          CMD_TIMEOUT: '600'
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:abort_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+        run: |
+          set -o pipefail
+          python3 - <<'PY'
+          import json, os, shutil, tempfile
+          from pathlib import Path
+          disks = []
+          for location in ['.', tempfile.gettempdir(), os.environ['RUNNER_TEMP'], '/var/cache/apt']:
+              usage = shutil.disk_usage(location)
+              disks.append({'path': location, 'free': usage.free, 'total': usage.total})
+          memory = {line.split(':')[0]: int(line.split()[1]) * 1024
+                    for line in Path('/proc/meminfo').read_text().splitlines()
+                    if line.startswith(('MemTotal:', 'MemAvailable:'))}
+          Path('.test_output/late-map-key-qualification/late-worker.json').write_text(
+              json.dumps({'disks': disks, 'memory': memory}, indent=2) + '\n')
+          if any(row['free'] < 20 * 1024**3 or row['free'] / row['total'] < .10 for row in disks):
+              raise SystemExit('I hold native compilation for insufficient disk headroom.')
+          if memory['MemAvailable'] / memory['MemTotal'] <= .10:
+              raise SystemExit('I hold native compilation for memory pressure.')
+          PY
+          python3 scripts/ci_qualification_storage.py run --label late-map-key-storage -- \
+            python3 -m unittest -v tests.test_late_map_key_storage \
+            2>&1 | tee .test_output/late-map-key-qualification/late-map-key.log
+      - name: Verify unchanged sources and providers
+        if: always()
+        run: |
+          git diff --exit-code
+          if test -f .test_output/late-map-key-qualification/providers.sha256; then
+            sha256sum --check .test_output/late-map-key-qualification/providers.sha256 \
+              > .test_output/late-map-key-qualification/providers-after.log
+          fi
+      - name: Retain full counterexample results and actual providers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: late-map-key-${{ matrix.compiler }}-${{ github.sha }}
+          path: |
+            .test_output/late-map-key-qualification/
+            .test_output/late-map-key/
+            .test_output/retirement/storage/
+            bin/nanoisa
+            bin/nano_vm
+            bin/nvm2c
           if-no-files-found: error
