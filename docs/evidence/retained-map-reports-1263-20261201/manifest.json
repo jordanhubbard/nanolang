@@ -1,0 +1,23 @@
+{
+  "files": {
+    "README.md": "dd7e91de0ac0774dcbdc4be94ba81637b17b5261f1ec12a2adf0a21ac13ee1ec",
+    "claude-final.md": "4da6ca8be8618f10fcf2f18927008db1d18d593f7b46dfc85ca64a6bef10997c",
+    "claude-followup.md": "6a235f8bee04e4cbbf41f3a64f92b1f152783374cbdf5e73d8bcd770835d355b",
+    "claude-review.md": "5fc5c0203388a32156b25f497b0aa0fab298336d8a0d5da29590c971f85d4640",
+    "hosted/15546059688-members.json.gz": "44d2fd5a7170c8fa61a391903861589ffcf25cdf74983645c47d49b7e2afea10",
+    "hosted/15547012975-members.json.gz": "d4c0f6c58ce7e57b5e0108e2077318e7ecb043fc56258020c79dc79a31e9e17d",
+    "hosted/15547568126-members.json.gz": "822c89d87c7af8e1c66e3155c66d147a6d381b0dd0a56dee143303aa7d8982bb",
+    "hosted/15548266990-members.json.gz": "fe5f15cbcf1b656c7cee072a5760dd78532068350a703a641d2b0899fce67e49",
+    "hosted/artifacts-terminal.json.gz": "e4df1ecd3a903b48ce7dc16376a488c7f211b88e00f88c8e50aa979b2422b37c",
+    "hosted/initial-reader.py.gz": "d6392fb7bcfc331e4f55e7f8822eff12129d5c1e0931a43b2b4617d3f4773dd7",
+    "hosted/readback.json.gz": "0fb4253d10b7fd63cf2109ac365e089f8d943bda25c463541679db4d62d612b7",
+    "hosted/readback.py": "b6bebb25c37a4d0e4f1f990d88e721266734b7e54d41a4f236d690026901a51a",
+    "hosted/reader-initial-refusal.json.gz": "f1cef617efd1dac85bcedf5b4962fbd1dd5449b6195ecb40ca04d66186fc184e",
+    "hosted/run-current.json.gz": "4d73416a279830bd198e7095cd971ab414031a3863fdf366eea575f62b46680f",
+    "hosted/run-identity.json.gz": "5c58b503ddbf978a61fd6c2711d80e28c2ade52abfae2ced759cda41a19dfc4c",
+    "hosted/zip-checks.json.gz": "c3a12846e9f412e8f3263d217779abb19712d51e7aaa0a7f192ecef1b7622980",
+    "observations-index.json.gz": "18cb6f7467b16f0b7b3b35da5735368e90b0b0bd1a6163232043100d52a5ffcc",
+    "observations.tar.gz": "d528ab55ae0c02c7c06b73f60915c299ce7282326dd5f1e2edfe28bb790428fb",
+    "preparation-refusals.json": "66b97761b2f0eeb050f4cdbec3e5a1ae8775ef40cccaa7506265cfe1a139411f"
+  }
+}
