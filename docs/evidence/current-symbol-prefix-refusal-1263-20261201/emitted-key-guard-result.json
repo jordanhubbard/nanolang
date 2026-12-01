@@ -1,0 +1,32 @@
+{
+  "commands": [
+    {
+      "label": "guard-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-guard.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-guard",
+        "-lm"
+      ],
+      "exit_code": -9,
+      "expected": 0,
+      "timeout": true,
+      "seconds": 60.11296181700891,
+      "limit": 60
+    }
+  ],
+  "qualification": false,
+  "full_module_compilation": false,
+  "vm_comparison": false,
+  "exact_emitted_function_included": true
+}

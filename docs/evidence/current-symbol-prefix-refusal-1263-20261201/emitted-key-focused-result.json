@@ -1,0 +1,80 @@
+{
+  "commands": [
+    {
+      "label": "focused-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-focused.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-focused",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "timeout": false,
+      "seconds": 0.4985856580315158,
+      "limit": 60
+    },
+    {
+      "label": "focused-present",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-focused",
+        "present"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "timeout": false,
+      "seconds": 0.009236251004040241,
+      "limit": 60
+    },
+    {
+      "label": "focused-direct-string",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-focused",
+        "direct-string"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "timeout": false,
+      "seconds": 0.008256606000941247,
+      "limit": 60
+    },
+    {
+      "label": "focused-absent",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-focused",
+        "absent"
+      ],
+      "exit_code": -6,
+      "expected": -6,
+      "timeout": false,
+      "seconds": 0.10495616402477026,
+      "limit": 60
+    },
+    {
+      "label": "focused-wrong-tag",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-focused",
+        "wrong-tag"
+      ],
+      "exit_code": -6,
+      "expected": -6,
+      "timeout": false,
+      "seconds": 0.08512145298300311,
+      "limit": 60
+    }
+  ],
+  "qualification": false,
+  "full_module_compilation": false,
+  "vm_comparison": false,
+  "exact_emitted_function_included": true
+}

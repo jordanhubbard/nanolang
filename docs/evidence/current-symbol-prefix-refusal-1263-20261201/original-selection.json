@@ -1,0 +1,25 @@
+{
+  "manifest_sha256": "d22a3e68664b7de7f3645f6b7f9e47e5eade80a3ec76e053601a794a544fcbbe",
+  "source_commit": "8fa1025477ca2b7db9266f1019b7192de20175d1",
+  "files": {
+    "failed/qualification-result.json": {
+      "path": "failed/qualification-result.json",
+      "bytes": 921897,
+      "sha256": "0432e1fb1401ed588e50069c267dd54ac1fae2b5a3736b33128763e961238130",
+      "chunks": [
+        "0432e1fb1401ed588e50069c267dd54ac1fae2b5a3736b33128763e961238130"
+      ],
+      "mode": 420
+    },
+    "failed/baseline/products/c-producer.nvm": {
+      "path": "failed/baseline/products/c-producer.nvm",
+      "bytes": 814560,
+      "sha256": "a094d39de11b0351b5cfe8e416abb41550e8f9e8d8520ab5c5b795c52e436ae8",
+      "chunks": [
+        "a094d39de11b0351b5cfe8e416abb41550e8f9e8d8520ab5c5b795c52e436ae8"
+      ],
+      "mode": 420
+    }
+  },
+  "full_19000_archive_reverified": false
+}

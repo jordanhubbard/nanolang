@@ -1,0 +1,72 @@
+{
+  "nvm2c": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+    "bytes": 6694800,
+    "sha256": "e0159d506ccf82dbb70bafb9869443ee2e9e986c821705b74beda2fed46702b6",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "candidate/nvm2c": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+    "bytes": 6695032,
+    "sha256": "89e8a740249963607da82ad5a05f06966c9964cf3d896271e5b4aaee8781d38b",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "nanoisa": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+    "bytes": 4761368,
+    "sha256": "21214a0dc535334e2fccf2d1699652ed0126d52e73519aff6945dd6b4d4089d2",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "nvm2c_main.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c_main.o",
+    "bytes": 41136,
+    "sha256": "bcc0b8acc2d12f491f96b7715b9fb1671f3f6dbd541e3525bc46c449187eb9b9",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "file_cli.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/file_cli.o",
+    "bytes": 29368,
+    "sha256": "da64baad3c964bfc2680ed2e7639723587de5ac9d0bf31f79cff400dcaaf8c86",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "dump_main.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/dump_main.o",
+    "bytes": 28416,
+    "sha256": "fe1e7e17f2a96a27f30b430fc8cd4f35fb5b98e42027a5b46309690f55e6d90a",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "candidate/nvm2c.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c.o",
+    "bytes": 2275152,
+    "sha256": "6178f2c8e68b567291d39aca29c361f928b31878d8e0fe4a7c12a5a15868d2e0",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "graph-control": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/graph-control",
+    "bytes": 116328,
+    "sha256": "2bf3217b843f49b2e3944bc343f6c31c011cbc003ea9270b4249d65e29f5d773",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "graph-control-san": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/graph-control-san",
+    "bytes": 288552,
+    "sha256": "af1806b912b701992136a4611b3dfcec296440ec3d611e511729d68dd9a40d35",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "emitted-key-focused": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-focused",
+    "bytes": 295640,
+    "sha256": "1d71c23bcb9204b805ff72722615da89682c997dcb04a88ed09f4aa0a33619a2",
+    "elf_machine": 183,
+    "asan_marker": true
+  }
+}

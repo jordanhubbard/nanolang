@@ -1,0 +1,5 @@
+checked=0 bad_kind=0 nested=0 ok=0 error=I cannot convert aggregate storage string to optional at nodes 7/10
+checked=1 bad_kind=0 nested=0 ok=1 error=none
+checked=1 bad_kind=1 nested=0 ok=0 error=I cannot convert aggregate storage int to string at nodes 3/11
+checked=1 bad_kind=0 nested=1 ok=0 error=I cannot convert aggregate storage optional to string at nodes 15/11
+I preserve map key invariants and unwrap only one checked payload in four shape controls.

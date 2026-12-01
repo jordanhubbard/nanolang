@@ -1,0 +1,12 @@
+{
+  "failed/baseline/products/c-producer.nvm": {
+    "retained": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/c-producer.nvm",
+    "sha256": "a094d39de11b0351b5cfe8e416abb41550e8f9e8d8520ab5c5b795c52e436ae8",
+    "bytes": 814560
+  },
+  "failed/baseline/result.json": {
+    "retained": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/result.json",
+    "sha256": "017b0b4279b693c5fd50fc79d391e45f5523f0121226392bb5285ba6c1c1149d",
+    "bytes": 1321506
+  }
+}

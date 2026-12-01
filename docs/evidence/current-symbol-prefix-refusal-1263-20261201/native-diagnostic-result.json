@@ -1,0 +1,29 @@
+{
+  "commands": [
+    {
+      "label": "native-compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate-output.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate-native",
+        "-lm"
+      ],
+      "limit": 60,
+      "exit_code": -9,
+      "timeout": true,
+      "seconds": 60.06238712603226
+    }
+  ],
+  "qualification": false,
+  "full_original_corpus": false,
+  "sanitizer_profile": false,
+  "original_600_gate_executed": false,
+  "generated_c_sha256": "3b5d15d4a707f7be4e891304b95ab959ef8e2cf4d61ffcf55e4729f8f346297e",
+  "generated_c_unchanged": true
+}

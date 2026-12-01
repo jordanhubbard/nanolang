@@ -1,0 +1,29 @@
+In file included from /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/emitted-key-focused.c:2:
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:1745:16: error: 'nsarr_lit' defined but not used [-Werror=unused-function]
+ 1745 | static nsarr_t nsarr_lit(const char *const *elems, size_t n) {
+      |                ^~~~~~~~~
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:1725:20: error: 'nstr_from_f64' defined but not used [-Werror=unused-function]
+ 1725 | static const char *nstr_from_f64(double value) {
+      |                    ^~~~~~~~~~~~~
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:1709:16: error: 'nstr_starts_with' defined but not used [-Werror=unused-function]
+ 1709 | static int64_t nstr_starts_with(const char *s, const char *pre) {
+      |                ^~~~~~~~~~~~~~~~
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:1702:16: error: 'nstr_char_at' defined but not used [-Werror=unused-function]
+ 1702 | static int64_t nstr_char_at(const char *s, int64_t idx) {
+      |                ^~~~~~~~~~~~
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:1691:20: error: 'nstr_substr' defined but not used [-Werror=unused-function]
+ 1691 | static const char *nstr_substr(const char *s, int64_t start, int64_t len) {
+      |                    ^~~~~~~~~~~
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:1680:20: error: 'nstr_concat' defined but not used [-Werror=unused-function]
+ 1680 | static const char *nstr_concat(const char *a, const char *b) {
+      |                    ^~~~~~~~~~~
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:804:15: error: 'nmap_delete' defined but not used [-Werror=unused-function]
+  804 | static nmap_t nmap_delete(nmap_t map, const char *key) { return nmap_delete_key(map, (nmap_value){5, 0, (char *)key}); }
+      |               ^~~~~~~~~~~
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:792:15: error: 'nmap_len' defined but not used [-Werror=unused-function]
+  792 | static size_t nmap_len(nmap_t map) { if (!map) NVM2C_ABORT(); return map->count; }
+      |               ^~~~~~~~
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/focused-emitted-prefix.c:789:15: error: 'nmap_set' defined but not used [-Werror=unused-function]
+  789 | static nmap_t nmap_set(nmap_t map, const char *key, nmap_value value) { return nmap_set_key(map, (nmap_value){5, 0, (char *)key}, value); }
+      |               ^~~~~~~~
+cc1: all warnings being treated as errors

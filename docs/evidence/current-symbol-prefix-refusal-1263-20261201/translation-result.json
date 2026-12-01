@@ -1,0 +1,28 @@
+{
+  "source": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "module_sha256": "a094d39de11b0351b5cfe8e416abb41550e8f9e8d8520ab5c5b795c52e436ae8",
+  "image_sha256": "e0159d506ccf82dbb70bafb9869443ee2e9e986c821705b74beda2fed46702b6",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/c-producer.nvm",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/current-output.c"
+  ],
+  "pid": 3521249,
+  "exit_code": 1,
+  "diagnostic_limit_seconds": 60,
+  "original_translation_limit_seconds": 600,
+  "timed_out": false,
+  "terminal": true,
+  "elapsed_seconds": 9.000060918973759,
+  "prior_output_preserved": true,
+  "output_bytes": 59,
+  "output_sha256": "82f5661deec806e9812bd00e24671a5b0a800d1f970a1ae79f651ac7abcf4c21",
+  "guard_equal": true,
+  "source_inputs": 882,
+  "retained_link_inputs": 43,
+  "qualification": false,
+  "full_19000_archive_verified": false,
+  "only_selected_archive_objects_verified": true,
+  "original_comparison_accepted": false
+}

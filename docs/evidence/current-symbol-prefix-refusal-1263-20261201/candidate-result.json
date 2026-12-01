@@ -1,0 +1,18 @@
+{
+  "source": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "original_source_sha256": "dd3bd17921880e829356142893e067b3b759538aa842512f02776f0a9da11390",
+  "candidate_source_sha256": "21373da9b2e4abc0eb6de22729b4d93c34c8a7230a2949ea1d06fa66740a69e3",
+  "candidate_binary_sha256": "89e8a740249963607da82ad5a05f06966c9964cf3d896271e5b4aaee8781d38b",
+  "key_only_inverse_equal": true,
+  "exit_code": 0,
+  "prior_output_preserved": false,
+  "output_bytes": 11418605,
+  "output_sha256": "3b5d15d4a707f7be4e891304b95ab959ef8e2cf4d61ffcf55e4729f8f346297e",
+  "original_module_unchanged": true,
+  "original_source_link_guards_equal": true,
+  "qualification": false,
+  "native_output_compiled": false,
+  "native_output_executed": false,
+  "candidate_integrated": false,
+  "runtime_guard_safety_established": false
+}

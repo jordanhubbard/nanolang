@@ -1,0 +1,479 @@
+{
+  "commands": [
+    {
+      "label": "assembler-compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-std=c99",
+        "-g",
+        "-O3",
+        "-ftree-vectorize",
+        "-fPIC",
+        "-Isrc",
+        "-D_GNU_SOURCE",
+        "-Isrc/nanoisa",
+        "-Imodules/nanoisa",
+        "-c",
+        "modules/nanoisa/dump_main.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/dump_main.o"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.04326379101257771,
+      "limit": 60
+    },
+    {
+      "label": "assembler-link",
+      "argv": [
+        "/usr/bin/cc",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-std=c99",
+        "-g",
+        "-O3",
+        "-ftree-vectorize",
+        "-fPIC",
+        "-Isrc",
+        "-D_GNU_SOURCE",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/dump_main.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/file_flow.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/service_file_nominal.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/service_file_nominal_plan.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/service_bindings.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/service_bindings_module.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/mixed_float_proof.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/managed_array_shapes.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/local_bindings.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/affine_bytecode.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/affine_state.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/ownership_contracts.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/retained_layouts.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/reference_places.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/passive.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/isa.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/verifier_types.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_format.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_format_v2.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_v2_cursor.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_v2_constants.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_v2_signatures.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_v2_layouts.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_v2_functions.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_v2_imports.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_v2_module.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm_v2_convert.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/assembler.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/disassembler.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/verifier.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm2c.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm2c_shape.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nvm2c_callables.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/frontend.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanoisa/nanoisa_facade.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanovm/vm_decode.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/nanovm/vm_dispatch.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/lib/libnano_compiler_inputs.a",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/obj/utf8.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/file_cli.o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/lib/libnano_file_runtime.a",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/lib/libnano_socket_runtime.a",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/lib/libnano_services_runtime.a",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/lib/libnano_websocket_runtime.a",
+        "-lm",
+        "-lcrypto",
+        "-lffi",
+        "-rdynamic"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.05704599502496421,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-1-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.00187828199705109,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-1-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0029910170123912394,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-1-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0012209609849378467,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-5-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0007267299806699157,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-5-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0013825949863530695,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-5-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0010142059763893485,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-1-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0008236760040745139,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-1-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0009646369726397097,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-1-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0014851560117676854,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-5-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0009450690122321248,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-5-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0018804739811457694,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-5-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0008621559827588499,
+      "limit": 60
+    },
+    {
+      "label": "string-map-int-key-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-map-int-key.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-map-int-key.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0008834520122036338,
+      "limit": 60
+    },
+    {
+      "label": "string-map-int-key-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-map-int-key.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-map-int-key-baseline.c"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.0006525209755636752,
+      "limit": 60
+    },
+    {
+      "label": "string-map-int-key-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-map-int-key.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-map-int-key-candidate.c"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.0014059710083529353,
+      "limit": 60
+    },
+    {
+      "label": "int-map-string-key-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-key.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-key.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.000655048992484808,
+      "limit": 60
+    },
+    {
+      "label": "int-map-string-key-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-key.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-key-baseline.c"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.0008814839529804885,
+      "limit": 60
+    },
+    {
+      "label": "int-map-string-key-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-key.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-key-candidate.c"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.0005201189778745174,
+      "limit": 60
+    },
+    {
+      "label": "int-map-string-value-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-value.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-value.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001190992014016956,
+      "limit": 60
+    },
+    {
+      "label": "int-map-string-value-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-value.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-value-baseline.c"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.0007757860003039241,
+      "limit": 60
+    },
+    {
+      "label": "int-map-string-value-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-value.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/int-map-string-value-candidate.c"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.0005482310079969466,
+      "limit": 60
+    },
+    {
+      "label": "string-value-int-value-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-value-int-value.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-value-int-value.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0010889589902944863,
+      "limit": 60
+    },
+    {
+      "label": "string-value-int-value-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-value-int-value.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-value-int-value-baseline.c"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.0006155440350994468,
+      "limit": 60
+    },
+    {
+      "label": "string-value-int-value-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-value-int-value.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/string-value-int-value-candidate.c"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.0013631709734909236,
+      "limit": 60
+    }
+  ],
+  "cases": [
+    {
+      "case": "pair-1-1",
+      "module_sha256": "de9c08c0f4fd4416cce75ba2530d8a513d394cc1003ada87326763aa1ce87874",
+      "both_translate": true,
+      "generated_c_byte_equal": true,
+      "c_sha256": "33b3e86f780a682065b9050404d1a588c6a8f774ac323858be8c014745fd8bb8"
+    },
+    {
+      "case": "pair-1-5",
+      "module_sha256": "fe4ea918d0768e4aea00e6022c5a64241ca898c60f8e96120c9a9a44d3286963",
+      "both_translate": true,
+      "generated_c_byte_equal": true,
+      "c_sha256": "4a48c37de634e1bed9606e1b9b6f5fff201e0b5ecd68014a3fdf76556e9ca1a1"
+    },
+    {
+      "case": "pair-5-1",
+      "module_sha256": "ebb420206b676e061f3f470938538b023de5b6513342eda2fda43541ab1f5fc3",
+      "both_translate": true,
+      "generated_c_byte_equal": true,
+      "c_sha256": "c9c117097ffd7cffd257daeff72a62ab7736c9f1f373476d840287b62f927fec"
+    },
+    {
+      "case": "pair-5-5",
+      "module_sha256": "de58ee4534101074a09fc11a78410a8135d5006f3502e544048b10023bdd32f0",
+      "both_translate": true,
+      "generated_c_byte_equal": true,
+      "c_sha256": "052137375e4cdf846521abb0eaa6de0b4a9dfe5cdceb5a1f1e1175eaa685c990"
+    },
+    {
+      "case": "string-map-int-key",
+      "module_sha256": "c2b5318b9da6eb2840e7149c3b2bc8246374c09dd287aa214161259f7dda4138",
+      "both_refuse": true,
+      "both_prior_outputs_preserved": true
+    },
+    {
+      "case": "int-map-string-key",
+      "module_sha256": "0d49d25994d45bc811d9e63eba49d755fc06105d3df0747f901c79a8f7acf4fa",
+      "both_refuse": true,
+      "both_prior_outputs_preserved": true
+    },
+    {
+      "case": "int-map-string-value",
+      "module_sha256": "576afd17b30e81f55df40f65109ec491e7cbd0752099d32c32845096555e9b9f",
+      "both_refuse": true,
+      "both_prior_outputs_preserved": true
+    },
+    {
+      "case": "string-value-int-value",
+      "module_sha256": "2245a3996f47e10077008476366e410cce9fcf2a382ad15c7012386359d8403e",
+      "both_refuse": true,
+      "both_prior_outputs_preserved": true
+    }
+  ],
+  "qualification": false,
+  "native_execution": false,
+  "vm_execution": false,
+  "assembler_sha256": "21214a0dc535334e2fccf2d1699652ed0126d52e73519aff6945dd6b4d4089d2",
+  "product_source_unchanged": true
+}

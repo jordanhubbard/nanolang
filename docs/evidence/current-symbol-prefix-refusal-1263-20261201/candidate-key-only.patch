@@ -1,0 +1,11 @@
+--- a/src/nanoisa/nvm2c.c
++++ b/src/nanoisa/nvm2c.c
+@@ -2543,7 +2543,7 @@
+                 if (key.kind == NVM2C_VK_STR && !mark_string_operand(b, local_kind, nloc, key)) return 0;
+                 if (key.kind == NVM2C_VK_INT) mark_origin(local_kind, nloc, key.origin, NVM2C_VK_INT);
+                 NvmShapeId key_shape = key.shape;
+-                if (key.kind == NVM2C_VK_VALUE || key.kind == NVM2C_VK_UNK) {
++                { /* I isolate this checked key use from later producer widening. */
+                     /* I constrain this checked use without rewriting optional
+                      * producer storage. Emission extracts the exact runtime tag. */
+                     NvmShapeId checked = 0;

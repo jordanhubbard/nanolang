@@ -1,0 +1,28 @@
+{
+  "generated_c_sha256": "3b5d15d4a707f7be4e891304b95ab959ef8e2cf4d61ffcf55e4729f8f346297e",
+  "runtime_prefix_sha256": "b18880745cdee6c009ed3632d990f2e955f9b092aa37745cd29898e2f04440e3",
+  "runtime_prefix_bytes": 90130,
+  "functions": [
+    {
+      "name": "nl_tc_global_prefix_clear",
+      "start_line": 313599,
+      "bytes": 853,
+      "sha256": "cb4ec255d9d251153aba90318a8bad8ff26af69173947dc53edc67e7205dff0c"
+    },
+    {
+      "name": "nl_tc_global_prefix_begin",
+      "start_line": 313626,
+      "bytes": 2415,
+      "sha256": "1a54dc94c8b22e5de8e025f5ab554b8142343cdb8d80291c923fd1c0d59c567e"
+    },
+    {
+      "name": "nl_tc_global_prefix_last",
+      "start_line": 313714,
+      "bytes": 1300,
+      "sha256": "aee916902855cb4fe26b928f0bad51c7c42fc6eefb67b3449a4f6c63fb08391b"
+    }
+  ],
+  "function_bodies_verbatim": true,
+  "full_fixture_entry_included": false,
+  "vm_comparison": false
+}
