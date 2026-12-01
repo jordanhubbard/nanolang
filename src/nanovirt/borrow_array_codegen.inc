@@ -95,7 +95,8 @@ static bool borrow_array_builtin(BorrowCG *b,ASTNode *n,uint8_t *out) {
         type=b->expression_layout;
     }
     NvmOwnershipEffectValue element=b->array_types.items[type];
-    if((op==OP_ARR_GET || op==OP_ARR_REMOVE || op==OP_ARR_SET) && borrow_expr(b,n->as.call.args[1])!=TAG_INT) {
+    if((op==OP_ARR_GET || op==OP_ARR_REMOVE || op==OP_ARR_SET) &&
+       !(op==OP_ARR_GET && n->as.call.args[1]->type==AST_NUMBER && n->as.call.args[1]->as.number==0) && borrow_expr(b,n->as.call.args[1])!=TAG_INT) {
         borrow_error(b,n,"an exact integer array index");return true;
     }
     if(op==OP_ARR_PUSH || op==OP_ARR_SET) {
@@ -104,7 +105,7 @@ static bool borrow_array_builtin(BorrowCG *b,ASTNode *n,uint8_t *out) {
     }
     if(b->cg->had_error)return true;
     if(op==OP_ARR_GET) {
-        if(!borrow_source_array_read(b))return true;
+        if(!borrow_source_array_read(b,n->as.call.args[1]))return true;
     }
     else emit_op(b->cg,op);
     b->expression_layout=type;*out=TAG_ARRAY;

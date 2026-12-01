@@ -293,7 +293,22 @@ static void patch_jump(CG *cg, uint32_t patch_off, uint32_t instr_off, uint32_t 
  * preserves the index without permuting array authority or copying either
  * source expression. My raw ARR_GET missing-value semantics stay separate. */
 static void emit_source_array_read(CG *cg, uint16_t index, NanoOpcode greater,
-                                   NanoOpcode greater_equal) {
+                                   NanoOpcode greater_equal, bool zero_index) {
+    if (zero_index) {
+        /* I fold only a pure literal zero, with no runtime index side effects. */
+        emit_op(cg, OP_DUP);
+        emit_op(cg, OP_ARR_LEN);
+        emit_op(cg, OP_PUSH_I64, (int64_t)0);
+        emit_op(cg, greater);
+        uint32_t valid_pc = cg->code_size;
+        uint32_t valid = emit_op(cg, OP_JMP_TRUE, (int32_t)0);
+        emit_op(cg, OP_PUSH_BOOL, 0);
+        emit_op(cg, OP_ASSERT);
+        patch_jump(cg, valid + 1, valid_pc, cg->code_size);
+        emit_op(cg, OP_PUSH_I64, (int64_t)0);
+        emit_op(cg, OP_ARR_GET);
+        return;
+    }
     emit_op(cg, OP_STORE_LOCAL, (int)index);
     emit_op(cg, OP_DUP);
     emit_op(cg, OP_ARR_LEN);
@@ -1585,18 +1600,20 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
     }
     if ((strcmp(name, "at") == 0 || strcmp(name, "array_get") == 0) && argc == 2) {
         Type index_type = check_expression(args[1], cg->env);
+        bool zero_index = args[1]->type == AST_NUMBER && args[1]->as.number == 0;
         compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        if (index_type == TYPE_U8)
-            emit_op(cg, OP_CAST_INT);
-        if (!cg->source_read_slot_plus_one) {
-            uint16_t slot = local_add(cg, "", node->line);
-            local_name_begin(cg, slot, NULL, TYPE_INT, node->line);
-            cg->source_read_slot_plus_one = slot + 1;
+        if (!zero_index) {
+            compile_expr(cg, args[1]);
+            if (index_type == TYPE_U8) emit_op(cg, OP_CAST_INT);
+            if (!cg->source_read_slot_plus_one) {
+                uint16_t slot = local_add(cg, "", node->line);
+                local_name_begin(cg, slot, NULL, TYPE_INT, node->line);
+                cg->source_read_slot_plus_one = slot + 1;
+            }
         }
         if (!cg->had_error)
-            emit_source_array_read(cg, cg->source_read_slot_plus_one - 1,
-                                   OP_I64_GT_S, OP_I64_GE_S);
+            emit_source_array_read(cg, cg->source_read_slot_plus_one ? cg->source_read_slot_plus_one - 1 : 0,
+                                   OP_I64_GT_S, OP_I64_GE_S, zero_index);
         return true;
     }
 

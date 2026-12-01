@@ -2,7 +2,7 @@ name: Source array bounds qualification
 
 on:
   push:
-    branches: [work/5.1-source-array-bounds-1303-20261201]
+    branches: [work/5.1-source-array-bounds-1303-20261201, work/5.1-source-bounds-qualification-1303-20261201]
     paths:
       - '.github/workflows/source-array-bounds.yml'
       - 'Makefile.gnu'
@@ -29,8 +29,14 @@ jobs:
       CC: ${{ matrix.compiler }}
       NANO_NATIVE_TEST_CC: ${{ matrix.compiler }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
       - name: Require worker headroom before provisioning or building
         run: |
           mkdir -p .test_output/source-array-bounds-qualification
