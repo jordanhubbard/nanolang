@@ -1,0 +1,37 @@
+{
+  "bootstrap-steps/00-seed.log": {
+    "stored_as": "bootstrap-steps/00-seed.log.gz",
+    "raw_bytes": 4774,
+    "raw_sha256": "0b79c405f15c8f7178df2521f818eef88cc60b79ed580ff51bc0c5942e80e9bc",
+    "compressed_sha256": "bee1616ccdaa35b5a282a9076b174de9b8bced103eac305a5b0759b02311bbad",
+    "exact_roundtrip_verified": true
+  },
+  "bootstrap-steps/02-stage1.log": {
+    "stored_as": "bootstrap-steps/02-stage1.log.gz",
+    "raw_bytes": 3417,
+    "raw_sha256": "4c0f8e3386d1c5e997ae6719557655827027886fa4fb77fb914f032be5de6c97",
+    "compressed_sha256": "164fd24c729328f00126a66965daaa4160839fee0128fdef7e5c2076e2616f53",
+    "exact_roundtrip_verified": true
+  },
+  "bootstrap-steps/08-stage2.log": {
+    "stored_as": "bootstrap-steps/08-stage2.log.gz",
+    "raw_bytes": 3417,
+    "raw_sha256": "2306b0d80de8c16f2aa5ddd97c1753af9fa5723ae5f0dd5923dbd8a0035f9cf4",
+    "compressed_sha256": "1d324a58a4c6b71205f92b78872557513b0eceace112923dfb7e7df118b30d8b",
+    "exact_roundtrip_verified": true
+  },
+  "final-draft.patch": {
+    "stored_as": "final-draft.patch.gz",
+    "raw_bytes": 16014,
+    "raw_sha256": "6a951d348d28fd4bdc3017411141a6116376087dca3b2c93f86c5858bc02bbb0",
+    "compressed_sha256": "0655d8cfb24fcb88b03c8c51db5d644ae52a91525b0e3a20188b336c14b9c823",
+    "exact_roundtrip_verified": true
+  },
+  "proposed-public.patch": {
+    "stored_as": "proposed-public.patch.gz",
+    "raw_bytes": 12716,
+    "raw_sha256": "bc1e1aafd1027873c3b4db0ca51e40a0e75742f28798aad5d1116616f6b46744",
+    "compressed_sha256": "4c3eab67b19958e0766d2bc9d34e3a9d3964a2a82ec5067fb547a067aa893052",
+    "exact_roundtrip_verified": true
+  }
+}

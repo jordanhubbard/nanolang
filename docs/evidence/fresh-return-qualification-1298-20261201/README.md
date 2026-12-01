@@ -31,3 +31,5 @@ I retain the exact prior SAN producer bytes that match its recorded input hash. 
 ## My storage recovery
 
 I recover5558667592bytes from941 expanded build artifacts only after each matches its exact member in the existing sealed map-owner archive. I verify the whole archive SHA before and after, retain every removed byte there, and preserve source and logs. I stop scanning once sufficient working headroom is recovered; I do not claim every duplicate was removed. Retention JSON maps each removed path to its archive member and raw SHA. No product process runs during that recovery.
+
+I store raw patches and logs with significant terminal whitespace in gzip files; `raw-file-storage.json` records each original filename and byte hash. Round trips are byte-exact. I change no failure evidence to satisfy source whitespace checks.
