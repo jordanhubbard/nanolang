@@ -1,0 +1,32 @@
+{
+  "nanoc_c": {
+    "bytes": 12875160,
+    "sha256": "9bc70ba1d1ca8ab95c14eb940449618f85a2875fa909f65c6ab48ae7c853a36d",
+    "MachO64_ARM64": true
+  },
+  "nano_virt": {
+    "bytes": 12841800,
+    "sha256": "625b0e9c7521e48c9e4b705c08a2261e4cb30b4566ee2e12508e3c5243a75370",
+    "MachO64_ARM64": true
+  },
+  "nano_vm": {
+    "bytes": 12489800,
+    "sha256": "9514e1b302642105464961eb54311355e74fa029438386f7bf8eab824f4b0bb0",
+    "MachO64_ARM64": true
+  },
+  "nvm2c": {
+    "bytes": 1720824,
+    "sha256": "cfec06f6db32822d10b57a88633781d3e887a59809810b9f6d0d7846e4b278ff",
+    "MachO64_ARM64": true
+  },
+  "nanoisa": {
+    "bytes": 1300072,
+    "sha256": "37e5ba5eea8c27ae9606c6fdc655cbd61fc7ba657ffd0c5a457a58c7ac2b95d7",
+    "MachO64_ARM64": true
+  },
+  "nano_aot_runtime.o": {
+    "bytes": 8447640,
+    "sha256": "2eebd27f8a811d76429f5ef8e5ccad293e325efdebec8fa07d6d55b535dd141b",
+    "MachO64_ARM64": true
+  }
+}

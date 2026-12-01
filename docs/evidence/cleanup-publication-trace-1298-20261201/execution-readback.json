@@ -1,0 +1,20 @@
+{
+  "run": 46551460274,
+  "job": 142315615593,
+  "observer_revision": "50f702768e4913541279439eb1cf275f9d0a1ab0",
+  "artifact": 15441985876,
+  "bytes": 80654439,
+  "sha256": "7c5f162acd10a0e373f410eb2e8ebd61add43aadba3fda7acb0193bf1ded456b",
+  "members": 638,
+  "all_members_verified": true,
+  "actual_ARM64_image_and_objects": true,
+  "all_strict_before_after_identities_pass": true,
+  "six_alias_restorations_pass": true,
+  "604_mirror_files_preserved": true,
+  "compiler_seconds": 1.245436208000001,
+  "compiler_exit": 1,
+  "shadow_dispatch_seen": false,
+  "cleanup_measured": false,
+  "std_publication_still_refused": true,
+  "qualification": false
+}

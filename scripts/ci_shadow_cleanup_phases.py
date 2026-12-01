@@ -105,7 +105,7 @@ def product_guard(root, out):
 
 def observe(root, out):
     assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS', '10') == '10'
-    environment = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1',
+    environment = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1', NANO_TRACE_BUILD='1',
                        TMPDIR=str(out / 'scratch'))
     for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'NANO_SHADOW_TRACE'):
         environment.pop(name, None)
@@ -114,7 +114,7 @@ def observe(root, out):
                '-o', str(out / 'emitter-diagnostic')]
     result = {'argv': command, 'qualification': False, 'command_timeout_seconds': 300,
               'shadow_seconds': 10, 'terminal': False, 'phase_trace': True,
-              'per_shadow_trace': False}
+              'per_shadow_trace': False, 'module_build_evidence_trace': True}
     start = time.monotonic()
     with (out / 'compiler.stdout').open('wb') as stdout, (out / 'compiler.stderr').open('wb') as stderr:
         process = subprocess.Popen(command, cwd=root, env=environment,
@@ -137,8 +137,13 @@ def observe(root, out):
             result.update(terminal=True, elapsed_seconds=time.monotonic() - start,
                           leader_exit=process.returncode)
             lifecycle.save(out / 'result.json', result)
+    # I print retained diagnostics only after the original command has stopped.
+    # This changes neither its pipes nor either of its deadlines.
+    stderr_text = (out / 'compiler.stderr').read_text()
+    print(json.dumps(result), flush=True)
+    print(stderr_text, end='', flush=True)
     records = []
-    for line in (out / 'compiler.stderr').read_text().splitlines():
+    for line in stderr_text.splitlines():
         if line.startswith('{"event":"cseed-shadow-phase"') or line.startswith('{"event":"cseed-shadow-supervisor"'):
             records.append(json.loads(line))
     lifecycle.save(out / 'phases.json', records)
