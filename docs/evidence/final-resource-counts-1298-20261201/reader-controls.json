@@ -1,0 +1,11 @@
+{
+  "known_control_reports": 6,
+  "all_valid": true,
+  "prefix_without_newline_accepted": true,
+  "truncated_row_refused": true,
+  "wrong_totals_refused": [
+    "resource-total",
+    "release-total",
+    "reference-total"
+  ]
+}

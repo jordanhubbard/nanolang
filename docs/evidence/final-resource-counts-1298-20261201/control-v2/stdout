@@ -1,0 +1,4 @@
+I count metadata without following invalid pointees.
+I preserve exact ordinary/observed free order and the caller's borrowed storage.
+I count null, unmanaged, stale and managed GC boundaries and preserve errno.
+I refuse overflowing counters and invalid resource tags.

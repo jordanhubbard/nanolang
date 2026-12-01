@@ -1,0 +1,16 @@
+{
+  "label": "original-spread",
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "test-parser-spread-ownership"
+  ],
+  "limit": 600,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 0.3690452659793664
+}

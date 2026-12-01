@@ -1,0 +1,19 @@
+{
+  "demonstrated_precondition_failure": "Configured private TMPDIR and output directory were not created",
+  "TMPDIR": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/tmp",
+  "tmp_existed": false,
+  "output_existed": false,
+  "product_result": {
+    "terminal": true,
+    "returncode": 1,
+    "command_timeout": false,
+    "whole_command_seconds": 44.11554796400014,
+    "output_exists": false,
+    "output_sha256": null,
+    "qualification": false,
+    "original_release_gate_passed": false
+  },
+  "source_tool_image_guard_equal": true,
+  "failure_scope": "16 shadow names/17 assertions fail before final cleanup; count row is retained as failed-workload evidence, not successful selection",
+  "correction": "Create and verify writable private TMPDIR/output before launching; retain original assertions and all failed evidence"
+}

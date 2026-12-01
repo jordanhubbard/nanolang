@@ -1,0 +1,16 @@
+{
+  "label": "original-parser",
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "test-parser"
+  ],
+  "limit": 600,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 1.073181151994504
+}

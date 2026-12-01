@@ -1,0 +1,172 @@
+{
+  "aggregate_success": false,
+  "diagnostic_harness_failure": "Missing private TMPDIR; filesystem shadows failed before cleanup",
+  "failed_shadows": [
+    [
+      "walkdir",
+      "1"
+    ],
+    [
+      "canonical",
+      "1"
+    ],
+    [
+      "glob",
+      "1"
+    ],
+    [
+      "read",
+      "1"
+    ],
+    [
+      "write",
+      "1"
+    ],
+    [
+      "append",
+      "1"
+    ],
+    [
+      "exists",
+      "1"
+    ],
+    [
+      "delete",
+      "1"
+    ],
+    [
+      "mkdir_p",
+      "1"
+    ],
+    [
+      "copy_file",
+      "1"
+    ],
+    [
+      "copy_dir",
+      "1"
+    ],
+    [
+      "native_shadow_cleanup",
+      "2"
+    ],
+    [
+      "load_print",
+      "1"
+    ],
+    [
+      "load_pretty",
+      "1"
+    ],
+    [
+      "assemble_save",
+      "1"
+    ],
+    [
+      "last_error",
+      "1"
+    ]
+  ],
+  "failed_assertions": 17,
+  "counts_row": {
+    "event": "cseed-shadow-resource-counts",
+    "pid": 3886684,
+    "retire_calls": 1615170,
+    "owned_entries": 1561501,
+    "pooled_entries": 1512293,
+    "resource_items": 6520141,
+    "child_items": 48300,
+    "string_calls": 1319126,
+    "managed_hits": 1319126,
+    "unmanaged_misses": 0,
+    "null_calls": 0,
+    "ref_zero": 0,
+    "ref_one": 1319126,
+    "ref_many": 0,
+    "owned": [
+      4679934,
+      0,
+      0,
+      311681,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1319126,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1523,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unowned": [
+      160950,
+      0,
+      0,
+      45216,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1711,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cleanup_start": {
+      "num_objects": 2811015,
+      "current_usage": 137428645,
+      "total_freed": 266806116
+    },
+    "journal_start": {
+      "num_objects": 2810210,
+      "current_usage": 137394981,
+      "total_freed": 266839780
+    },
+    "journal_end": {
+      "num_objects": 1491084,
+      "current_usage": 71364844,
+      "total_freed": 332869917
+    }
+  },
+  "not_used_as_successful_full_workload": true,
+  "product_rerun_justification": "Corrected demonstrated missing-directory prerequisite, without weakening fixtures or assertions"
+}

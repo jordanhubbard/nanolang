@@ -1,0 +1,28 @@
+{
+  "label": "original-interpreter-ownership",
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "test-eval-record-binding-ownership",
+    "test-env-shared-values",
+    "test-eval-cross-environment-lifetime",
+    "test-eval-result-lifetime",
+    "test-eval-value-journal",
+    "test-eval-hashmap-ownership",
+    "stage1",
+    "test-shadow-array-ownership",
+    "test-eval-public-temporary-arrays",
+    "test-eval-scalar-projection-ownership",
+    "test-eval-carrier-string-scopes",
+    "test-eval-effect-metadata-ownership",
+    "test-eval"
+  ],
+  "limit": 600,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 14.340381913003512
+}

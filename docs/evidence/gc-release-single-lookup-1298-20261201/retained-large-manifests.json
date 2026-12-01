@@ -1,0 +1,32 @@
+{
+  "normal/build-controls-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/build-controls-source-before.json",
+    "bytes": 519190,
+    "sha256": "bd1dabc8ec326027dc83d437441ab9cda00a9ba232a9fa197f16f45e2d302b71"
+  },
+  "normal/cohort-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/cohort-source-after.json",
+    "bytes": 519190,
+    "sha256": "bd1dabc8ec326027dc83d437441ab9cda00a9ba232a9fa197f16f45e2d302b71"
+  },
+  "normal/emitter-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/emitter-source-after.json",
+    "bytes": 519190,
+    "sha256": "bd1dabc8ec326027dc83d437441ab9cda00a9ba232a9fa197f16f45e2d302b71"
+  },
+  "normal/cohort-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/cohort-source-before.json",
+    "bytes": 519190,
+    "sha256": "bd1dabc8ec326027dc83d437441ab9cda00a9ba232a9fa197f16f45e2d302b71"
+  },
+  "normal/emitter-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/emitter-source-before.json",
+    "bytes": 519190,
+    "sha256": "bd1dabc8ec326027dc83d437441ab9cda00a9ba232a9fa197f16f45e2d302b71"
+  },
+  "normal/build-controls-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/build-controls-source-after.json",
+    "bytes": 519190,
+    "sha256": "bd1dabc8ec326027dc83d437441ab9cda00a9ba232a9fa197f16f45e2d302b71"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "bin/nanoc_c"
+  ],
+  "exit_code": 0,
+  "seconds": 37.75520212599076,
+  "limit": 120,
+  "diagnostic": true,
+  "qualification": false
+}

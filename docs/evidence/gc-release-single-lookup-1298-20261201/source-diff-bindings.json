@@ -1,0 +1,48 @@
+{
+  "baseline_matches_faeddf_git": true,
+  "reviewed_candidate_equals_compiled_lane_source": true,
+  "patch_application_matches_candidate": true,
+  "bindings": {
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/original-gc.c": {
+      "bytes": 16810,
+      "sha256": "08ffb8e1736d2d46a4a4553711d6f83adbc171058ed248b08c0d2b3506400ffa"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/candidate-gc.c": {
+      "bytes": 17065,
+      "sha256": "f8c5d5faebdab8c429786cb02bc01e217be228e51968a63391af85f4725c5ae0"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/candidate.diff": {
+      "bytes": 1535,
+      "sha256": "4fb73d47416dfa7c7b4d048ba12708d0c0f85d06a4565649a90a2a7e1606faa8"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control.c": {
+      "bytes": 5675,
+      "sha256": "45211bc17c6060d18e19234b8564a91b2424a687f9be44f88d466af3b11b0915"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control.mk": {
+      "bytes": 1005,
+      "sha256": "c441dcb922dbd72dc1fa1057b23c9d8192052be65c3be9be81ff9fd2c1911921"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/run-stage.py": {
+      "bytes": 5576,
+      "sha256": "2010f6c4e045b74004ad903bcb5a9f97fdca46933a90b649ae2027a8145732ca"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control-baseline": {
+      "bytes": 8542616,
+      "sha256": "92cc8ed1ccba6f0d3af3012e98e9d4894c9a3b5a4cd0fe20ae87cc7ab1543bc1"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control-candidate": {
+      "bytes": 8542552,
+      "sha256": "30b3a80fb9d92fd21091faba074d80f6fd1e57137146e1b9270f38f66ce48565"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/source/src/runtime/gc.c": {
+      "bytes": 17065,
+      "sha256": "f8c5d5faebdab8c429786cb02bc01e217be228e51968a63391af85f4725c5ae0"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/source/bin/nanoc_c": {
+      "bytes": 28190744,
+      "sha256": "e87c4ea688375f17e963f7bdd3223320f75970f738849005c0b2554795ee7dfb"
+    }
+  },
+  "scope": "Supplemental exact source/diff/control/binary binding after successful build/controls; source guards separately bracket each original command stage"
+}

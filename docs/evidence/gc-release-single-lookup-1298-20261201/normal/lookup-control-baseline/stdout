@@ -1,0 +1,1 @@
+I preserve collision removal, retained owners, exact GC allocation/free traces and recursive finalizer growth.

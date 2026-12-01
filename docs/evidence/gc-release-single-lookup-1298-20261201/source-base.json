@@ -1,0 +1,8 @@
+{
+  "head": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "changed": {
+    "src/runtime/gc.c": "f8c5d5faebdab8c429786cb02bc01e217be228e51968a63391af85f4725c5ae0"
+  },
+  "qualification": false,
+  "candidate": "Reuse exact registry link on zero-refcount release; no ABI/allocation/destructor/order or table-layout change"
+}

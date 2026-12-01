@@ -1,0 +1,18 @@
+{
+  "label": "lookup-control-build",
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "-f",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control.mk",
+    "__gc_lookup_controls"
+  ],
+  "limit": 60,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 1.1223769189964514
+}

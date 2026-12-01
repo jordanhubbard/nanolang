@@ -1,0 +1,21 @@
+{
+  "original_retire_sha256": "7bfd88bab64d665a03b99b843568de41b7f476c3ac5c2302de1b2a2a438b35e9",
+  "normalized_counted_retire_sha256": "7bfd88bab64d665a03b99b843568de41b7f476c3ac5c2302de1b2a2a438b35e9",
+  "retire_clone_equal": true,
+  "journal_include_unchanged": true,
+  "ordinary_cleanup_functions_equal": {
+    "env_clear_variables": "923e375553c9f87d0d270359b39117812941b7a2edbff4aeaffe3fed67831ae2",
+    "env_reclaim_static_arrays": "f9e0885a996105dc8260df23ca07589162234b5050ec0eed6e547e1d2b68308d"
+  },
+  "ordinary_retire_in_include_unchanged": true,
+  "existing_final_only_clones_equal_after_counter_normalization": {
+    "observer_journal_clear": "49423c165fd9e1a201ed58720efa3b68e9935f3c42c3bea035b674cb6684b3b7",
+    "observer_reclaim_static_arrays": "fec9fb77b312a787b2e62f206a7fa024046389b77a1a24094b7b9e54ae638a81",
+    "env_cleanup_observe_final": "6fc431a92c94acefc1da10e39bb2f692fe875cadcd5b46e71939a80f5e7c5fcb"
+  },
+  "journal_include_git_ref": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "journal_include_sha256": "786820e63c17a733039f2ea2bf901a9ccbd3ff8c364a33002d44cf0786724007",
+  "journal_include_compared_to_git": true,
+  "written_counted_retire_normalized_equal": true,
+  "written_counted_retire_normalized_sha256": "7bfd88bab64d665a03b99b843568de41b7f476c3ac5c2302de1b2a2a438b35e9"
+}

@@ -1,0 +1,11 @@
+# My final-retirement resource counts
+
+I completed one corrected diagnostic on Linux ARM64 at the authorized 60-second shadow ceiling. All 1,139 selected shadows report aggregate success; the parent reaps the matching child with exit 0. This is diagnostic evidence, not acceptance of my unchanged ten-second release gate.
+
+I count 1,615,171 retired journal entries and 6,520,141 resource items. Owned resources include 4,991,615 plain FREE releases, 1,319,126 STRING releases and 1,523 HASHMAP releases. Every counted STRING is managed at reference count one. Journal-phase GC objects fall from 2,810,466 to 1,491,340, a delta of 1,319,126; freed bytes increase by 66,030,137. I do not infer the identities of the survivors or unmeasured hash-chain lengths.
+
+My counters inspect immutable resource metadata and read headers only after registry membership succeeds. They do not follow borrowed/stale payloads. The ordinary journal include equals its actual faeddf Git blob; normalized written retirement and ordinary cleanup functions are checked. Metadata-only invalid pointers, owned/borrowed strings, both shared-owner clear orders, GC boundary/refcount cases, exact non-null free order and overflow/tag refusal controls pass. Actual Claude review identified source-proof and reader gaps; the published source proof and substring/truncation/refusal reader address them before the accepted run.
+
+I preserve an initial harness failure under `missing-private-directories/`: TMPDIR and the private output directory were absent, causing 16 filesystem shadows and 17 assertions to fail. I keep that failed run separate. I created and checked the missing directories, added fail-closed preconditions, then made one corrected attempt with unchanged assertions. I use no counts from the failed workload as successful-workload evidence.
+
+The cold O3 image is `ce0fb20a935b24ca6231a94eedd9ea98f3cab5a6fd948fbbc1fc3d265619176d`. All 4,809 source/tool/image identities remain equal. Cache grows from 456 to 912 files. The counter adds a metadata pass and another membership lookup, so I compare no timing against uninstrumented runs. Full large guards/cache manifests remain at SHA-bound paths in `retained-large-manifests.json`. Puck's loader source is untouched.
