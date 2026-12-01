@@ -1,0 +1,230 @@
+{
+  "base": "5be26e7477bbca021c9d37b459a835bf267773c5",
+  "profiles": [
+    {
+      "profile": "normal",
+      "string_only_full_fresh_components": {
+        "command": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=/usr/bin/cc",
+          "test-parser",
+          "test-parser-spread-ownership",
+          "test-eval-record-binding-ownership",
+          "test-env-shared-values",
+          "test-eval-cross-environment-lifetime",
+          "test-eval-result-lifetime",
+          "test-eval-value-journal",
+          "test-eval-hashmap-ownership",
+          "stage1",
+          "test-shadow-array-ownership",
+          "test-eval-public-temporary-arrays",
+          "test-eval-scalar-projection-ownership",
+          "test-eval-carrier-string-scopes",
+          "test-eval-effect-metadata-ownership",
+          "test-eval",
+          "test-journal-resource-storage",
+          "test-eval-fresh-record-returns"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 51.26692683104193,
+        "fresh_all_dependencies": true,
+        "source_before_after_equal": true,
+        "profile": "normal"
+      },
+      "string_only_source_inputs": 4761,
+      "string_only_actual_images": {
+        "bin/nanoc_c": {
+          "bytes": 28192112,
+          "sha256": "540c9d7013e0a3a035a20de0bb7cf147ad97d9f69f326e95bd495f46824f8cd0"
+        },
+        "bin/nanoc-ffi": {
+          "bytes": 104056,
+          "sha256": "df9887951cec4c8017dccf6cc362dc5f113756955eff9ba2d078e4fe62ef6894"
+        },
+        "obj/test_parser_spread_ownership": {
+          "bytes": 16774912,
+          "sha256": "0becd4c726290466c6163d5df847b43f086327f56d5806b1f80133b973ec844e"
+        },
+        "obj/test_eval_record_binding_ownership": {
+          "bytes": 17310456,
+          "sha256": "53898062f33f82879fa3773c12ebbbcde84336a39baa1c3307256af56de8b5c5"
+        },
+        "obj/test_env_shared_values": {
+          "bytes": 17281496,
+          "sha256": "07854de096bc0e1a01ffb3003d37cc93a661d67c9057c416cb4a0cbcc439866c"
+        },
+        "obj/test_eval_cross_environment": {
+          "bytes": 17196040,
+          "sha256": "7923432bf43fa202327e27f4021243b83497c6c4ea39e3697e5775264c6fb968"
+        },
+        "obj/test_eval_result_lifetime": {
+          "bytes": 17269224,
+          "sha256": "90bb9e086661aac84805e7b8a712446b763da432b27768e0c327f40870599a05"
+        },
+        "obj/test_eval_value_journal": {
+          "bytes": 17277920,
+          "sha256": "5720c79bfc791696daf6b6058c9b83e1c102a005dcc7bc6c16669d9a831db098"
+        },
+        "obj/test_eval_hashmap_ownership": {
+          "bytes": 17280112,
+          "sha256": "38ebe3a267d77cd8ad6ff2d2e8b44b66d33f8bd491a890bd7336e276f3e39492"
+        },
+        "obj/test_journal_resource_storage": {
+          "bytes": 16793000,
+          "sha256": "fc49e27fb8582b4504d0dc07988a4cefe273c974befe48222350ee5507cc7327"
+        },
+        "obj/test_eval_fresh_record_returns": {
+          "bytes": 17273536,
+          "sha256": "25dce5943a7f6832cdc93c4b2c4bc989e5987612810f129460dd50e9a85a13b6"
+        }
+      },
+      "string_only_original_eval_methods": 134,
+      "string_only_original_parser_methods": 75,
+      "string_only_original_neighbors": 12,
+      "final_combined_focused_rows": [
+        {
+          "carrier": 0,
+          "metadata": 433,
+          "journal_reclaimed": 288,
+          "registered": 0,
+          "destroyed": 0,
+          "transferred": 0,
+          "remaining_gc_objects": 418,
+          "remaining_gc_bytes": 20462,
+          "escaped_string_managed": true
+        },
+        {
+          "carrier": 1,
+          "metadata": 433,
+          "journal_reclaimed": 0,
+          "registered": 294,
+          "destroyed": 290,
+          "transferred": 4,
+          "remaining_gc_objects": 0,
+          "remaining_gc_bytes": 0,
+          "escaped_string_managed": true
+        }
+      ],
+      "final_combined_focused_image_sha256": "429036141cf8f1e965c3d509bef313988432a2e8ed0b6b0f6450e1168e2aca7c",
+      "final_combined_all_dependencies_fresh": false
+    },
+    {
+      "profile": "san",
+      "string_only_full_fresh_components": {
+        "command": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=/usr/bin/cc",
+          "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+          "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+          "test-parser",
+          "test-parser-spread-ownership",
+          "test-eval-record-binding-ownership",
+          "test-env-shared-values",
+          "test-eval-cross-environment-lifetime",
+          "test-eval-result-lifetime",
+          "test-eval-value-journal",
+          "test-eval-hashmap-ownership",
+          "stage1",
+          "test-shadow-array-ownership",
+          "test-eval-public-temporary-arrays",
+          "test-eval-scalar-projection-ownership",
+          "test-eval-carrier-string-scopes",
+          "test-eval-effect-metadata-ownership",
+          "test-eval",
+          "test-journal-resource-storage",
+          "test-eval-fresh-record-returns"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 81.74892196198925,
+        "fresh_all_dependencies": true,
+        "source_before_after_equal": true,
+        "profile": "san"
+      },
+      "string_only_source_inputs": 4761,
+      "string_only_actual_images": {
+        "bin/nanoc_c": {
+          "bytes": 66870112,
+          "sha256": "36b3a8629d7f231fb0de92759c5d63db27045a7f1b00399470b9aae8079a5f3c"
+        },
+        "bin/nanoc-ffi": {
+          "bytes": 236536,
+          "sha256": "d8f189632b8d23ffb1142a358ab460a887f5e4840b9f5a1db47de0fd1693f557"
+        },
+        "obj/test_parser_spread_ownership": {
+          "bytes": 33387712,
+          "sha256": "78e3e76019182f4baa37738dd63f02c5dd79ca746f115915112b537dec38fb22"
+        },
+        "obj/test_eval_record_binding_ownership": {
+          "bytes": 34527680,
+          "sha256": "97a643c59ec3a4c1b518450689f91d83891bc18a29cad3fde5a19910e25e3301"
+        },
+        "obj/test_env_shared_values": {
+          "bytes": 34382264,
+          "sha256": "6830674c6facd41681e91c95e21dfd01c048aff5342522fe77fb991966ebb2c9"
+        },
+        "obj/test_eval_cross_environment": {
+          "bytes": 34287160,
+          "sha256": "ad1177b6c4af8dcd6c320ac84c53d60ed4a76a1138dc449c2a786f3adde1a60b"
+        },
+        "obj/test_eval_result_lifetime": {
+          "bytes": 34293328,
+          "sha256": "1ce1d2c7aadb18fdc1775261437424448ae33ef33e91fd84342dc6fde01b7add"
+        },
+        "obj/test_eval_value_journal": {
+          "bytes": 34376536,
+          "sha256": "bed9d9e0a257741d5353ee508450835d2e0c26363ebde265ca8f5a7770989467"
+        },
+        "obj/test_eval_hashmap_ownership": {
+          "bytes": 34388736,
+          "sha256": "203bc01ff12e3834dad44703475358d1d96d1f893d671b5afc4f6273000e378a"
+        },
+        "obj/test_journal_resource_storage": {
+          "bytes": 33464984,
+          "sha256": "428fccf20c870dc3742d1e4ebe2dda40b36248f70491a26b1032b93a2de6ca01"
+        },
+        "obj/test_eval_fresh_record_returns": {
+          "bytes": 34376384,
+          "sha256": "de30cd6276026e91777af2e062b2dd64d0139a16c811ac824ca8db67467cd180"
+        }
+      },
+      "string_only_original_eval_methods": 134,
+      "string_only_original_parser_methods": 75,
+      "string_only_original_neighbors": 12,
+      "final_combined_focused_rows": [
+        {
+          "carrier": 0,
+          "metadata": 433,
+          "journal_reclaimed": 288,
+          "registered": 0,
+          "destroyed": 0,
+          "transferred": 0,
+          "remaining_gc_objects": 418,
+          "remaining_gc_bytes": 20462,
+          "escaped_string_managed": true
+        },
+        {
+          "carrier": 1,
+          "metadata": 433,
+          "journal_reclaimed": 0,
+          "registered": 294,
+          "destroyed": 290,
+          "transferred": 4,
+          "remaining_gc_objects": 0,
+          "remaining_gc_bytes": 0,
+          "escaped_string_managed": true
+        }
+      ],
+      "final_combined_focused_image_sha256": "a0ce49134f3857e4b9c658df7241db4e69a0e191b16342a8a82cc491a43dd727",
+      "final_combined_all_dependencies_fresh": false
+    }
+  ],
+  "final_whole_compiler_qualified": false,
+  "hosted_ci_required": true,
+  "release_accepted": false
+}

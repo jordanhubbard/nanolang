@@ -1,0 +1,1 @@
+{"failure":"My first reader treated the combined parser/evaluator log as evaluator-only; it correctly refused 209 methods against 134. I must verify both original source selections and their separate order.","product_rerun":false}

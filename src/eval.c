@@ -6762,6 +6762,17 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                     StructValue *record = owner->value.as.struct_val;
                     for (int i = 0; i < record->field_count; ++i) {
                         if (!strcmp(record->field_names[i], stmt->as.set.field_name)) {
+                            if (env_carrier_store_string_field(env, owner->value, i, value))
+                                return create_void();
+                            if (value.type == VAL_FUNCTION &&
+                                record->field_values[i].type == VAL_FUNCTION &&
+                                env_carrier_owns(env, owner->value)) {
+                                /* My evaluated callable already owns independent metadata. */
+                                Value previous = record->field_values[i];
+                                record->field_values[i] = value;
+                                discard_array_callable(previous);
+                                return create_void();
+                            }
                             bool owned = env_journal_owns(env, owner->value);
                             bool fresh_string = value.type == VAL_STRING && value.as.string_val == g_owned_string_result;
                             env_journal_store_field(env, owner->value, i, value, fresh_string);

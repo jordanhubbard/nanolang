@@ -1,0 +1,6 @@
+struct Cell { text: string }
+struct Holder { cell: Cell }
+fn mutated() -> Holder { let cell: Cell = Cell { text: "before" } set cell.text "after" return Holder { cell: cell } }
+shadow mutated { assert (== (mutated).cell.text "after") }
+fn main() -> int { return 0 }
+shadow main { assert (== (main) 0) }

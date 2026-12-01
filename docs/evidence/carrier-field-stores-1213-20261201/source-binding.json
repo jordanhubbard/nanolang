@@ -1,0 +1,15 @@
+{
+  "base": "5be26e7477bbca021c9d37b459a835bf267773c5",
+  "branch": "work/5.1-carrier-field-stores-1213-20261201",
+  "source_sha256": {
+    "src/eval.c": "25c96d90872bb57306d4cbaca652dc6c01da06e86c7facedbcad3ce67fd8cd5c",
+    "src/eval/carrier_runtime.c": "7982d336790d7bc4ae9edb330dd44794fc8f2aba8bb610aa75f4f128aa7942f1",
+    "src/eval/carrier_runtime.h": "d5b3ba747b5795d93fc31e1694a229b358e2b22c3905c386d2b411c87cd1d255",
+    "tests/test_eval_fresh_record_returns.c": "4b9b5714a25f2bf7bd58e27f64ffdffae55405d358ac0e4a0e6b145affbe7d09",
+    "docs/ROADMAP.md": "2bd34e0ed8674d8f4a7b091a5c314def7b29ad552228085f5791fd653b542941"
+  },
+  "patch_sha256": "05a2369eaaacb9203ba7b919f7b8856bfedf8a910b81e3b27672d7a8d3214c24",
+  "release_accepted": false,
+  "exact_head_hosted_ci_pending": true,
+  "puck_module_builder_changed": false
+}

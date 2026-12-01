@@ -1,0 +1,434 @@
+[
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/verification.json",
+    "published": "verification.json",
+    "raw_bytes": 8395,
+    "raw_sha256": "3102ede9bd24ce579c885ad722ce045496482cd4057593b1f57d5228e11b2fd8",
+    "published_bytes": 8395,
+    "published_sha256": "3102ede9bd24ce579c885ad722ce045496482cd4057593b1f57d5228e11b2fd8"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/implementation-review.md",
+    "published": "implementation-review.md",
+    "raw_bytes": 6332,
+    "raw_sha256": "62075c222daeca217248ad0303d677b00ce79245d526d1c253e0e46ffbb1638d",
+    "published_bytes": 6332,
+    "published_sha256": "62075c222daeca217248ad0303d677b00ce79245d526d1c253e0e46ffbb1638d"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/final-implementation-review.md",
+    "published": "final-implementation-review.md",
+    "raw_bytes": 5335,
+    "raw_sha256": "dbff8d4889d21440ddaf00065eb32e117f08cd28578cb354472b2057b6ff6cfd",
+    "published_bytes": 5335,
+    "published_sha256": "dbff8d4889d21440ddaf00065eb32e117f08cd28578cb354472b2057b6ff6cfd"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/restored-mutation-baseline.c",
+    "published": "restored-mutation-baseline.c",
+    "raw_bytes": 9091,
+    "raw_sha256": "c4179c955737438e6dd74e7ba19d834f6653fa220c593ecaa2073a6319e4394d",
+    "published_bytes": 9091,
+    "published_sha256": "c4179c955737438e6dd74e7ba19d834f6653fa220c593ecaa2073a6319e4394d"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/callable-red-test.c",
+    "published": "callable-red-test.c",
+    "raw_bytes": 14329,
+    "raw_sha256": "4b9b5714a25f2bf7bd58e27f64ffdffae55405d358ac0e4a0e6b145affbe7d09",
+    "published_bytes": 14329,
+    "published_sha256": "4b9b5714a25f2bf7bd58e27f64ffdffae55405d358ac0e4a0e6b145affbe7d09"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/failed-default-api-on-private-carrier.c",
+    "published": "failed-default-api-on-private-carrier.c",
+    "raw_bytes": 13839,
+    "raw_sha256": "b77a29e1ecaf75aaa7df73f1f290c45c6011e079ea655b2ffefcf91a4e07b7ff",
+    "published_bytes": 13839,
+    "published_sha256": "b77a29e1ecaf75aaa7df73f1f290c45c6011e079ea655b2ffefcf91a4e07b7ff"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/rejected-owned-source-mutation.nano",
+    "published": "rejected-owned-source-mutation.nano",
+    "raw_bytes": 303,
+    "raw_sha256": "78a12e5dc0ed45e64209b816aae49fa761e3b88df14bcaa3da8e2652e20348e6",
+    "published_bytes": 303,
+    "published_sha256": "78a12e5dc0ed45e64209b816aae49fa761e3b88df14bcaa3da8e2652e20348e6"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/initial-reader-selection-refusal.json",
+    "published": "initial-reader-selection-refusal.json",
+    "raw_bytes": 231,
+    "raw_sha256": "968280e53de27e3c0737b8cbbcc7413dd804494b4185e3ef6721fe4f46ecf49e",
+    "published_bytes": 231,
+    "published_sha256": "968280e53de27e3c0737b8cbbcc7413dd804494b4185e3ef6721fe4f46ecf49e"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal-object-retention.jsonl",
+    "published": "normal-object-retention.jsonl",
+    "raw_bytes": 147520,
+    "raw_sha256": "4f098161a944c18cf25d6aa04713859c3e32f53e761b2fc62fb796a206f7dad2",
+    "published_bytes": 147520,
+    "published_sha256": "4f098161a944c18cf25d6aa04713859c3e32f53e761b2fc62fb796a206f7dad2"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal-image-retention.jsonl",
+    "published": "normal-image-retention.jsonl",
+    "raw_bytes": 25129,
+    "raw_sha256": "9ffa0fc81e906fbf7dfb0456afe3160a1df74ef1ec201c785d75fc4682ca6e84",
+    "published_bytes": 25129,
+    "published_sha256": "9ffa0fc81e906fbf7dfb0456afe3160a1df74ef1ec201c785d75fc4682ca6e84"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/baseline/result.json",
+    "published": "normal/baseline/result.json",
+    "raw_bytes": 15913,
+    "raw_sha256": "016222dd86381baa832aa5f5b1d7ee5a527aad5ad8f3647fcca84889c50a73d8",
+    "published_bytes": 15913,
+    "published_sha256": "016222dd86381baa832aa5f5b1d7ee5a527aad5ad8f3647fcca84889c50a73d8"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/baseline/stdout",
+    "published": "normal/baseline/stdout.gz",
+    "raw_bytes": 282,
+    "raw_sha256": "45da68863e5986492190fe6e94d437d0c62e49a796a3ddf17476f5e7b4285b8e",
+    "published_bytes": 224,
+    "published_sha256": "e19b3622daa1446309e87a5e7dedef69a89f9021f50c151a0db4dfcbb9d33a74"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/baseline/stderr",
+    "published": "normal/baseline/stderr.gz",
+    "raw_bytes": 24,
+    "raw_sha256": "ad2b75d820ade3deb7f5a2fca85c60bb393158497e88c3e01896864541a69dbd",
+    "published_bytes": 51,
+    "published_sha256": "98d1b5559be25e575599cad6a4eabfd22b2ad5297e7bb3ab821caaba34551bd0"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/callable-red/result.json",
+    "published": "normal/callable-red/result.json",
+    "raw_bytes": 4574,
+    "raw_sha256": "5cfc2f16a07528f0b4d5e0ad428896713968afd8f7afda7f167f415f18ea91d1",
+    "published_bytes": 4574,
+    "published_sha256": "5cfc2f16a07528f0b4d5e0ad428896713968afd8f7afda7f167f415f18ea91d1"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/callable-red/stdout",
+    "published": "normal/callable-red/stdout.gz",
+    "raw_bytes": 375,
+    "raw_sha256": "17ad86248e6e28812381516946189d13d875f82c69b7d8147f3534b7d5b614a2",
+    "published_bytes": 282,
+    "published_sha256": "2048fa60d14ff2a6532f3f7e153d8809376c64199fb404c21376b86fa6c29043"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/callable-red/stderr",
+    "published": "normal/callable-red/stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_bytes": 27,
+    "published_sha256": "436fd7f194fb519587d9aab90d3e68bd522284ee578f0fc7b9001ace074ac6aa"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-callable-fix/result.json",
+    "published": "normal/candidate-with-callable-fix/result.json",
+    "raw_bytes": 16092,
+    "raw_sha256": "8cd313228f6228b30328b5ee21bbfa5af5cc08371dfa42c84789cf0a760604da",
+    "published_bytes": 16092,
+    "published_sha256": "8cd313228f6228b30328b5ee21bbfa5af5cc08371dfa42c84789cf0a760604da"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-callable-fix/stdout",
+    "published": "normal/candidate-with-callable-fix/stdout.gz",
+    "raw_bytes": 754,
+    "raw_sha256": "73ebf084253e7a5f143923edb0d52733d262e311c7e788c413a55eac71c182c0",
+    "published_bytes": 362,
+    "published_sha256": "1ec409a77a56940bc6d140fd193f813487057612427fa94bc121badc79a92992"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-callable-fix/stderr",
+    "published": "normal/candidate-with-callable-fix/stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_bytes": 27,
+    "published_sha256": "436fd7f194fb519587d9aab90d3e68bd522284ee578f0fc7b9001ace074ac6aa"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/fresh-local/result.json",
+    "published": "normal/string-only-fresh/result.json",
+    "raw_bytes": 828,
+    "raw_sha256": "d8e8e06a9c4757186345a640c6357d163473f8845b7c0730e391c34a8e12db3d",
+    "published_bytes": 828,
+    "published_sha256": "d8e8e06a9c4757186345a640c6357d163473f8845b7c0730e391c34a8e12db3d"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/fresh-local/source-before.json",
+    "published": "normal/string-only-fresh/source-before.json.gz",
+    "raw_bytes": 515037,
+    "raw_sha256": "82add6659d9ab382165dcd0539b78c97d1982d610a070c52756349e3d62c3159",
+    "published_bytes": 230179,
+    "published_sha256": "838361144b3928374a8cb4059df02b80fc54f9bee3068a3f93fc4037155fc9b1"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/fresh-local/source-after.json",
+    "published": "normal/string-only-fresh/source-after.json.gz",
+    "raw_bytes": 515037,
+    "raw_sha256": "82add6659d9ab382165dcd0539b78c97d1982d610a070c52756349e3d62c3159",
+    "published_bytes": 230178,
+    "published_sha256": "ee04090948e166253d8e88db4e34b1ab8982c5d532ecf66aaea06dec04a97c17"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/fresh-local/stdout",
+    "published": "normal/string-only-fresh/stdout.gz",
+    "raw_bytes": 140817,
+    "raw_sha256": "62df53d440aac6b28df1495480a26bf874f577144841b0e06abeabc999bd4fe2",
+    "published_bytes": 10218,
+    "published_sha256": "860577e0fe2180c499aea4f68a934a7a5a7687250acdd8077fa88241dca10962"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/fresh-local/stderr",
+    "published": "normal/string-only-fresh/stderr.gz",
+    "raw_bytes": 5746,
+    "raw_sha256": "69bf7ce9ca345406fa8f4e7d5aea66b96fce5ee8ffa78885f679e92c5d54912b",
+    "published_bytes": 572,
+    "published_sha256": "559aacbe34e5fee488b80f776612413a3eb7d43270a376b850ced41fafd3a1c7"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/fresh-local/neighbors/result.json",
+    "published": "normal/string-only-fresh/neighbors/result.json",
+    "raw_bytes": 600,
+    "raw_sha256": "dfca9a2467ce836fd72dfa371a759db16e9a0b82e878b3816e6b46aa32b4d4aa",
+    "published_bytes": 600,
+    "published_sha256": "dfca9a2467ce836fd72dfa371a759db16e9a0b82e878b3816e6b46aa32b4d4aa"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/fresh-local/neighbors/stdout",
+    "published": "normal/string-only-fresh/neighbors/stdout.gz",
+    "raw_bytes": 36326,
+    "raw_sha256": "97b23970bb6fdcd62c2a222196a7be7e154e7ac51ff5179419a78843dd9ffa46",
+    "published_bytes": 2399,
+    "published_sha256": "5e7a2209ab4918863012c9c6ff6677df2dc60d438e5d281fd5fb517b9675d932"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/fresh-local/neighbors/stderr",
+    "published": "normal/string-only-fresh/neighbors/stderr.gz",
+    "raw_bytes": 622,
+    "raw_sha256": "b235a2e853c09c7b9b3acfc7dc8dbd7f3964c55c99d898faf101c1591cbe7d32",
+    "published_bytes": 160,
+    "published_sha256": "03c25799c22ae2d0fb8e06070af5069baba43b064342366409155a50435f7d91"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/baseline/result.json",
+    "published": "san/baseline/result.json",
+    "raw_bytes": 16035,
+    "raw_sha256": "a5e9cd4385f9f550f7b23d62f482605dfb71108df8bd4ee87f8af36a1109b285",
+    "published_bytes": 16035,
+    "published_sha256": "a5e9cd4385f9f550f7b23d62f482605dfb71108df8bd4ee87f8af36a1109b285"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/baseline/stdout",
+    "published": "san/baseline/stdout.gz",
+    "raw_bytes": 282,
+    "raw_sha256": "45da68863e5986492190fe6e94d437d0c62e49a796a3ddf17476f5e7b4285b8e",
+    "published_bytes": 224,
+    "published_sha256": "e19b3622daa1446309e87a5e7dedef69a89f9021f50c151a0db4dfcbb9d33a74"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/baseline/stderr",
+    "published": "san/baseline/stderr.gz",
+    "raw_bytes": 4674,
+    "raw_sha256": "3cd3a898acd5f2ccc1e2aea55372cafa0d514ea25f5bf56e367d01601804cdd4",
+    "published_bytes": 1166,
+    "published_sha256": "4fa4cf8ecd207bd6f999ce5445b72e3fc206719f355ecee9b74a93ab2be6b6cb"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/callable-red/result.json",
+    "published": "san/callable-red/result.json",
+    "raw_bytes": 4690,
+    "raw_sha256": "7101a101d271bbcb011e86425f3224fdcbd7badcc2a2b77a3964117752e6809e",
+    "published_bytes": 4690,
+    "published_sha256": "7101a101d271bbcb011e86425f3224fdcbd7badcc2a2b77a3964117752e6809e"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/callable-red/stdout",
+    "published": "san/callable-red/stdout.gz",
+    "raw_bytes": 282,
+    "raw_sha256": "15ecd760f721463643c196eae48e2b7e840caac2f6e5744f98af09f2bcad4bee",
+    "published_bytes": 224,
+    "published_sha256": "e63aad0efc95e54a8a78a5db22581f04955828cf22834639ae58db57b005b620"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/callable-red/stderr",
+    "published": "san/callable-red/stderr.gz",
+    "raw_bytes": 11714,
+    "raw_sha256": "ee86fbfbe931befe6c74ce4b4013b7acd538538c2ade1b1112698b049cb072b7",
+    "published_bytes": 1102,
+    "published_sha256": "44844c5f07090545852bc464613132128b08aadbd32842cd2426736753048933"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/candidate-with-callable-fix/result.json",
+    "published": "san/candidate-with-callable-fix/result.json",
+    "raw_bytes": 16207,
+    "raw_sha256": "050978a0c578eb9afb143ebc59d43b5270c1950e4464684500f1c62f6b06bba8",
+    "published_bytes": 16207,
+    "published_sha256": "050978a0c578eb9afb143ebc59d43b5270c1950e4464684500f1c62f6b06bba8"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/candidate-with-callable-fix/stdout",
+    "published": "san/candidate-with-callable-fix/stdout.gz",
+    "raw_bytes": 754,
+    "raw_sha256": "73ebf084253e7a5f143923edb0d52733d262e311c7e788c413a55eac71c182c0",
+    "published_bytes": 362,
+    "published_sha256": "1ec409a77a56940bc6d140fd193f813487057612427fa94bc121badc79a92992"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/candidate-with-callable-fix/stderr",
+    "published": "san/candidate-with-callable-fix/stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_bytes": 27,
+    "published_sha256": "436fd7f194fb519587d9aab90d3e68bd522284ee578f0fc7b9001ace074ac6aa"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/fresh-local/result.json",
+    "published": "san/string-only-fresh/result.json",
+    "raw_bytes": 1039,
+    "raw_sha256": "163bc14080c1d0f9767f0fc751c4c1e72b574aabe100beb3bba969acefd23593",
+    "published_bytes": 1039,
+    "published_sha256": "163bc14080c1d0f9767f0fc751c4c1e72b574aabe100beb3bba969acefd23593"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/fresh-local/source-before.json",
+    "published": "san/string-only-fresh/source-before.json.gz",
+    "raw_bytes": 515037,
+    "raw_sha256": "b4f624f443de2fea6f7cb230340cd160e302901fcfaa42d5ed936eec33a9b82c",
+    "published_bytes": 230178,
+    "published_sha256": "b93aedbe44e92ad2ac0393c3cd732f7ff34eacd1c15f726a9702c12eb1acf1e0"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/fresh-local/source-after.json",
+    "published": "san/string-only-fresh/source-after.json.gz",
+    "raw_bytes": 515037,
+    "raw_sha256": "b4f624f443de2fea6f7cb230340cd160e302901fcfaa42d5ed936eec33a9b82c",
+    "published_bytes": 230177,
+    "published_sha256": "5ca694cbec0123c942ede9cf83d3bc37219b93568dff68a521b7db19d2e4097d"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/fresh-local/stdout",
+    "published": "san/string-only-fresh/stdout.gz",
+    "raw_bytes": 157950,
+    "raw_sha256": "e41df8a71cdf1f923d4f09945765afb82e3fb58e984f1d4f39de08c1b664b10a",
+    "published_bytes": 10396,
+    "published_sha256": "e4c3a08962bfc1f7b6e4c35561065096c7e81f34df6bf15e8b79a9e5a0f5cbb5"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/fresh-local/stderr",
+    "published": "san/string-only-fresh/stderr.gz",
+    "raw_bytes": 5746,
+    "raw_sha256": "c4d2b4bcde9fd28909edbec1e792aa99dcdb1400e18ea5fc200b0019f3ffedef",
+    "published_bytes": 572,
+    "published_sha256": "669d5b034305607b1e323f958c32b85888a6dc3f1f3c1120043890a2d3f8d8c6"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/fresh-local/neighbors/result.json",
+    "published": "san/string-only-fresh/neighbors/result.json",
+    "raw_bytes": 814,
+    "raw_sha256": "573ca5c05a5d4e75813d620f8c3c3c97dcc71cbf3094f5d540b908dc5137e518",
+    "published_bytes": 814,
+    "published_sha256": "573ca5c05a5d4e75813d620f8c3c3c97dcc71cbf3094f5d540b908dc5137e518"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/fresh-local/neighbors/stdout",
+    "published": "san/string-only-fresh/neighbors/stdout.gz",
+    "raw_bytes": 37588,
+    "raw_sha256": "fa4b9ba66cf5d645d1d0166dc361a3b439fbce7ed8dc6726c40985a27703f100",
+    "published_bytes": 2458,
+    "published_sha256": "9070433acc7309e52caebc430441c26ccf90dec2cebb94da90bf10e995065616"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/san/fresh-local/neighbors/stderr",
+    "published": "san/string-only-fresh/neighbors/stderr.gz",
+    "raw_bytes": 622,
+    "raw_sha256": "b235a2e853c09c7b9b3acfc7dc8dbd7f3964c55c99d898faf101c1591cbe7d32",
+    "published_bytes": 160,
+    "published_sha256": "03c25799c22ae2d0fb8e06070af5069baba43b064342366409155a50435f7d91"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/callable-store-probe/probe.c",
+    "published": "callable-store-probe/probe.c",
+    "raw_bytes": 14307,
+    "raw_sha256": "e6f62402dcdd53b92ea62dd89b794108aa544c97a7f468fe284c30b97de00539",
+    "published_bytes": 14307,
+    "published_sha256": "e6f62402dcdd53b92ea62dd89b794108aa544c97a7f468fe284c30b97de00539"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/callable-store-probe/result.json",
+    "published": "callable-store-probe/result.json",
+    "raw_bytes": 4301,
+    "raw_sha256": "1c0cdc8fb54fb61f2bf4ad6b1cd7c1497fd58948bb97adb746cf8ed2d95a8ac3",
+    "published_bytes": 4301,
+    "published_sha256": "1c0cdc8fb54fb61f2bf4ad6b1cd7c1497fd58948bb97adb746cf8ed2d95a8ac3"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/callable-store-probe/stdout",
+    "published": "callable-store-probe/stdout.gz",
+    "raw_bytes": 282,
+    "raw_sha256": "01c4a1675281467f19e3cf5e1e0fc71b96e44313b9157e8fcf0e58d0731d05ee",
+    "published_bytes": 223,
+    "published_sha256": "bbfbff005cb4a94d8de509dfb856ba5473fde04195557552f679d39e49cfa35a"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/callable-store-probe/stderr",
+    "published": "callable-store-probe/stderr.gz",
+    "raw_bytes": 6514,
+    "raw_sha256": "b2a41f52ae3a9bb1f381483cbbfaa4a791b3e14fc50d7d1f5ab51bb9334e498f",
+    "published_bytes": 899,
+    "published_sha256": "b8beb60579d6452721515d86d9743067b2576b419bf7615c2fa03f21ea2329e7"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-mutated-escape/result.json",
+    "published": "initial-control-failures/candidate-with-mutated-escape/result.json",
+    "raw_bytes": 4704,
+    "raw_sha256": "f07566a5ce06fe8fe3ff733e0a66a61aff62e14f11973cb50589ee0a0ee278b6",
+    "published_bytes": 4704,
+    "published_sha256": "f07566a5ce06fe8fe3ff733e0a66a61aff62e14f11973cb50589ee0a0ee278b6"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-mutated-escape/stdout",
+    "published": "initial-control-failures/candidate-with-mutated-escape/stdout.gz",
+    "raw_bytes": 729,
+    "raw_sha256": "86ca8cd85083ba727d984da12f36c4b1c5b970820fa7a0e31abedc6735991202",
+    "published_bytes": 366,
+    "published_sha256": "a6ba5edcfa8af46cac08c18bf6fa316ee57eae3e23d71543a1bac49681ac3cd2"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-mutated-escape/stderr",
+    "published": "initial-control-failures/candidate-with-mutated-escape/stderr.gz",
+    "raw_bytes": 57,
+    "raw_sha256": "fdbbb3e53ec985b6338822a659449c8f6cc08fedb9972e6a002d2658ca5df914",
+    "published_bytes": 81,
+    "published_sha256": "5970eb2bf02a1e189aca061d722c6fcf3bb0e32db36906ea54e61e157229930b"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-c-api-escape/result.json",
+    "published": "initial-control-failures/candidate-with-c-api-escape/result.json",
+    "raw_bytes": 4704,
+    "raw_sha256": "0e066e3e91b399846de12351d8e08923ca0da2803ba461223395bd23a372ad61",
+    "published_bytes": 4704,
+    "published_sha256": "0e066e3e91b399846de12351d8e08923ca0da2803ba461223395bd23a372ad61"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-c-api-escape/stdout",
+    "published": "initial-control-failures/candidate-with-c-api-escape/stdout.gz",
+    "raw_bytes": 282,
+    "raw_sha256": "45da68863e5986492190fe6e94d437d0c62e49a796a3ddf17476f5e7b4285b8e",
+    "published_bytes": 224,
+    "published_sha256": "e19b3622daa1446309e87a5e7dedef69a89f9021f50c151a0db4dfcbb9d33a74"
+  },
+  {
+    "source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/carrier-string-field-stores-1213-20261201/normal/candidate-with-c-api-escape/stderr",
+    "published": "initial-control-failures/candidate-with-c-api-escape/stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "published_bytes": 27,
+    "published_sha256": "436fd7f194fb519587d9aab90d3e68bd522284ee578f0fc7b9001ace074ac6aa"
+  }
+]
