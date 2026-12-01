@@ -1,0 +1,21 @@
+{
+  "exact_desired_body": true,
+  "issue_metadata_unchanged": [
+    "assignees",
+    "labels",
+    "milestone",
+    "number",
+    "state",
+    "title",
+    "url"
+  ],
+  "historical_tail_equal": true,
+  "old_body_sha256": "b7fa600fa6ed0fc8d7fede86bfd28427f51306b3b57eac5527abf131e654c5d4",
+  "new_body_sha256": "6198a57ee38456783ce058158505f26462ede296ee53de7cadfbe0c935349bf2",
+  "diagnostic_ceiling_seconds": 60,
+  "original_release_ceiling_seconds": 10,
+  "current_diagnostic_authorization_recorded": true,
+  "native_release_gate_remains_failed": true,
+  "retained_before": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/completion-gap-60s-1298-20261201/issue-before-result.json",
+  "retained_after": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/completion-gap-60s-1298-20261201/issue-after-result.json"
+}
