@@ -1,0 +1,7 @@
+{
+  "ordinary_array_cleanup_definition_unchanged": true,
+  "ordinary_variable_cleanup_definition_unchanged": true,
+  "entire_journal_include_unchanged": true,
+  "census_after_completed_constructor_only_when_enabled_for_target": true,
+  "counter_and_ownership_helpers_shared_with_original": true
+}

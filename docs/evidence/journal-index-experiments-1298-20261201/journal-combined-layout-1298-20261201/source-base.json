@@ -1,0 +1,11 @@
+{
+  "head": "89e85d48c39eaca0f665a19a879a47f2160a7e0d",
+  "runtime_base": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "changes": [
+    "src/eval/value_journal.inc",
+    "scripts/ci_shadow_cleanup_phases.py"
+  ],
+  "proposed_sha256": "007c6127a3c961b822b1021883f9a2d5f1d86ccad8648599323e58f73bd8fff6",
+  "observer_sha256": "62d5b3cd0a2fbfd5afcaa608bfab4437c5ab2a8428e3a76ac64014d5f991cc6d",
+  "qualification": false
+}

@@ -1,0 +1,28 @@
+{
+  "synthetic_control_passed": true,
+  "instrumented_main_syntax_passed": true,
+  "actual_instrumentation_proof": {
+    "ordinary_array_cleanup_definition_unchanged": true,
+    "ordinary_variable_cleanup_definition_unchanged": true,
+    "entire_journal_include_unchanged": true,
+    "census_after_completed_constructor_only_when_enabled_for_target": true,
+    "counter_and_ownership_helpers_shared_with_original": true
+  },
+  "complete_row": {
+    "event": "cseed-journal-census",
+    "kind": "complete",
+    "entries": 5,
+    "shared_handles_excluded": 1,
+    "rows": 3,
+    "resource_bytes": 768,
+    "used_child_bytes": 112,
+    "value_capacity_bytes": 832,
+    "slot_bytes": 128,
+    "array_reference_bytes": 64,
+    "sizeof_value": 104,
+    "sizeof_resource": 16,
+    "sizeof_child": 16,
+    "bytes_ok": true
+  },
+  "scope": "observer compatibility only; retained normal non-env objects reused; no emitter or full platform acceptance"
+}

@@ -1,0 +1,97 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "cold-build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 56.132928940001875,
+      "limit": 120
+    },
+    {
+      "label": "control-build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/control.mk",
+        "observer-probe-control"
+      ],
+      "exit": 0,
+      "seconds": 2.5175580990035087,
+      "limit": 120
+    },
+    {
+      "label": "control-execute",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/control"
+      ],
+      "exit": 0,
+      "seconds": 0.03667695398326032,
+      "limit": 30
+    },
+    {
+      "label": "array",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/source/bin/nanoc_c",
+        "tests/test_nested_array_shadows.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/array-product"
+      ],
+      "exit": 0,
+      "seconds": 2.057146081002429,
+      "limit": 30
+    },
+    {
+      "label": "record",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/source/bin/nanoc_c",
+        "tests/user_guide/ug_canonical_struct.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/record-product"
+      ],
+      "exit": 0,
+      "seconds": 2.0437458740198053,
+      "limit": 30
+    }
+  ],
+  "phase": "terminal",
+  "resumed_unexecuted_commands_only": true,
+  "emitter": {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/source/bin/nanoc_c",
+      "tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/emitter/emitter-diagnostic"
+    ],
+    "qualification": false,
+    "command_timeout_seconds": 300,
+    "shadow_seconds": 10,
+    "terminal": true,
+    "phase_trace": true,
+    "per_shadow_trace": false,
+    "module_build_evidence_trace": false,
+    "original_test_make_exports": {
+      "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-index-probes-1298-20261201/source/obj/module_cache",
+      "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+      "CC": "cc"
+    },
+    "census_required_for_observer": false,
+    "image_sha256": "a15fe4c71880069e974505816117702dd977ead56beb45222d4e0fcbaa212847",
+    "pid": 671454,
+    "exit_code": 1,
+    "elapsed_seconds": 43.21607989500626,
+    "leader_exit": 1,
+    "journal_census_complete": false
+  }
+}

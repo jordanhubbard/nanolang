@@ -1,0 +1,124 @@
+--- original.inc
++++ combined.inc
+@@ -1,18 +1,21 @@
+ /* I own only allocations registered by an explicit runtime constructor.
+  * Resource snapshots survive field replacement; retirement never walks live
+  * aggregate fields. Export transfers only resources still in the live value. */
+-typedef enum { JOURNAL_FREE, JOURNAL_STRING, JOURNAL_SIGNATURE, JOURNAL_HASHMAP } JournalRelease;
+-typedef enum { JOURNAL_BODY, JOURNAL_TEXT, JOURNAL_NAME, JOURNAL_SIG } JournalPart;
++typedef enum { JOURNAL_FREE, JOURNAL_STRING, JOURNAL_SIGNATURE, JOURNAL_HASHMAP, JOURNAL_RELEASE_COUNT } JournalRelease;
++typedef enum { JOURNAL_BODY, JOURNAL_TEXT, JOURNAL_NAME, JOURNAL_SIG, JOURNAL_PART_COUNT } JournalPart;
++/* I keep tag-count sentinels last so my byte storage has a checked range. */
++typedef char JournalResourceTagsFit[(JOURNAL_RELEASE_COUNT - 1 <= UINT8_MAX && JOURNAL_PART_COUNT - 1 <= UINT8_MAX) ? 1 : -1];
+ typedef struct {
+     void *pointer;
+     int field;
+-    JournalRelease release;
+-    JournalPart part;
++    uint8_t release;
++    uint8_t part;
+     bool owned;
+ } JournalResource;
+ typedef struct { StructValue *record; uint64_t generation; } JournalChild;
+ typedef struct JournalValue {
+-    Value value;
++    const void *key;
++    ValueType type;
+     uint64_t generation;
+     bool owned;
+     bool resources_pooled;
+@@ -71,13 +74,18 @@
+     }
+ }
+ static size_t journal_hash(const void *pointer, size_t capacity) {
+-    uintptr_t bits = (uintptr_t)pointer >> 3;
++    /* I mix aligned pointer bits before masking my private journal index. */
++    size_t bits = (size_t)pointer;
+     bits ^= bits >> 16;
+-    return (size_t)(bits * (uintptr_t)0x9e3779b1u) & (capacity - 1);
++    bits *= 0x85ebca6b;
++    bits ^= bits >> 13;
++    bits *= 0xc2b2ae35;
++    bits ^= bits >> 16;
++    return bits & (capacity - 1);
+ }
+ static size_t journal_slot(struct EnvValueJournal *journal, const void *key) {
+     size_t slot = journal_hash(key, journal->slot_count);
+-    while (journal->slots[slot] && journal_key(journal->values[journal->slots[slot] - 1].value) != key)
++    while (journal->slots[slot] && journal->values[journal->slots[slot] - 1].key != key)
+         slot = (slot + 1) & (journal->slot_count - 1);
+     return slot;
+ }
+@@ -87,7 +95,7 @@
+     struct EnvValueJournal *journal = env->value_journal;
+     if (!journal->slot_count) return NULL;
+     size_t index = journal->slots[journal_slot(journal, key)];
+-    if (!index || journal->values[index - 1].value.type != value.type) return NULL;
++    if (!index || journal->values[index - 1].type != value.type) return NULL;
+     return &journal->values[index - 1];
+ }
+ static JournalValue *journal_resolve(JournalValue *handle) {
+@@ -138,7 +146,7 @@
+     const void *key = journal_key(value);
+     size_t slot = journal->slot_count ? journal_slot(journal, key) : 0;
+     size_t encoded = journal->slot_count ? journal->slots[slot] : 0;
+-    JournalValue *old = encoded && journal->values[encoded - 1].value.type == value.type ?
++    JournalValue *old = encoded && journal->values[encoded - 1].type == value.type ?
+                         &journal->values[encoded - 1] : NULL;
+     if (old && journal_resolve(old)->owned) journal_failure();
+     size_t old_index = old ? (size_t)(old - journal->values) : 0;
+@@ -157,11 +165,11 @@
+         if (!slots) journal_failure();
+         free(journal->slots); journal->slots = slots; journal->slot_count = next;
+         for (size_t i = 0; i < journal->count; ++i)
+-            journal->slots[journal_slot(journal, journal_key(journal->values[i].value))] = i + 1;
++            journal->slots[journal_slot(journal, journal->values[i].key)] = i + 1;
+         /* I preserve the original post-rehash selection, including history. */
+         slot = journal_slot(journal, key);
+         encoded = journal->slots[slot];
+-        old = encoded && journal->values[encoded - 1].value.type == value.type ?
++        old = encoded && journal->values[encoded - 1].type == value.type ?
+               &journal->values[encoded - 1] : NULL;
+         old_index = old ? (size_t)(old - journal->values) : 0;
+         reuse = old && !old->shared && !old->owned && !old->count && !old->child_count;
+@@ -169,7 +177,7 @@
+     /* Only scalar indices and reuse facts span a value-vector relocation. */
+     size_t index = reuse ? old_index : journal->count++;
+     JournalValue *entry = &journal->values[index];
+-    *entry = (JournalValue){.value = value};
++    *entry = (JournalValue){.key = journal_key(value), .type = value.type};
+     journal->slots[slot] = index + 1;
+     return entry;
+ }
+@@ -334,12 +342,12 @@
+         }
+         shared->owners = (EnvValueOwners){0};
+         env_value_owner_add(&shared->owners, from);
+-        *source = (JournalValue){.value = value, .generation = shared->generation, .shared = shared};
++        *source = (JournalValue){.key = journal_key(value), .type = value.type, .generation = shared->generation, .shared = shared};
+         if (pooled) journal_return_resource_slot(from, pooled);
+         body = shared;
+     }
+     env_value_owner_add(&body->owners, to);
+-    *target = (JournalValue){.value = value, .generation = body->generation, .shared = body};
++    *target = (JournalValue){.key = journal_key(value), .type = value.type, .generation = body->generation, .shared = body};
+ }
+ /* A field write acquires only explicit references. I never adopt a borrowed
+  * plain string or infer ownership of a nested aggregate from this store. */
+--- original-observer
++++ combined-observer
+@@ -216,10 +216,10 @@
+     for (size_t i = 0; i < journal->count; ++i) {
+         const JournalValue *entry = &journal->values[i];
+         if (entry->shared) { ++shared; continue; }
+-        size_t kind = entry->value.type == VAL_STRUCT ? 0 :
+-                      entry->value.type == VAL_UNION ? 1 :
+-                      entry->value.type == VAL_TUPLE ? 2 :
+-                      entry->value.type == VAL_HASHMAP ? 3 : 4;
++        size_t kind = entry->type == VAL_STRUCT ? 0 :
++                      entry->type == VAL_UNION ? 1 :
++                      entry->type == VAL_TUPLE ? 2 :
++                      entry->type == VAL_HASHMAP ? 3 : 4;
+         struct Row *row = &rows[kind];
+         ++row->entries;
+         row->owned += entry->owned;

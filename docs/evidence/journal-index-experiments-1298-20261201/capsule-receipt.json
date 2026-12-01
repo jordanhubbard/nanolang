@@ -1,0 +1,9 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/sealed-index-experiments-1298-20261201/observations.tar.gz",
+  "bytes": 69573688,
+  "sha256": "d38dfa617e422158cd04a71e4e17ac922a7bab43bfbbcd5fddb0f66aa3e4709d",
+  "members": 222,
+  "every_member_reread": true,
+  "scope": "selected raw logs/guards/producers/reviews/control and compiler/storage images; not all objects, caches or full source exports; four private candidates remain performance failures",
+  "whole_release": false
+}

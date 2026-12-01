@@ -1,0 +1,9 @@
+{
+  "review": "3b938e23-fd8f-4e66-bec6-2bf9e2464df7",
+  "controller_collision_fixed": true,
+  "original_build_retained_not_repeated": true,
+  "native_control_array_record_and_emitter_unexecuted_at_refusal": true,
+  "resumed_commands_completed": true,
+  "source_before_after_equal": true,
+  "scope": "The original core build is cold; resumed execution retains that build and is not a new cold build. No original product acceptance gate is retried."
+}

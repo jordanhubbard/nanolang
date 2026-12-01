@@ -1,0 +1,42 @@
+[
+  {
+    "cohort": "darwin-cache",
+    "revision": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+    "job_success": true,
+    "zip_bytes": 38094541,
+    "zip_sha256": "c665fd1b3583681bdafd1ebd12f01320e0d06a685369090c061f84e923cd1413",
+    "zip_members": 164,
+    "source_tree_sha256": "b939b669685d14b8bc17ef7e4897616a83e6ea2c85468838daac07df9a3379d5",
+    "source_tool_image_guards_verified": true,
+    "direct_split_lifetime_cases": 9,
+    "whole_release": false,
+    "gc_working_set_epochs": 12,
+    "gc_growth_boundary_reports": 8,
+    "original_gc_sources_unchanged": true,
+    "producer_script_sha256": "64b6aab249693734fbbdd8b70cee11195c4883ceeb28bf2a9dc837e115bcd44e",
+    "artifact_id": 15457626933,
+    "job_id": 142395609237,
+    "run_id": 46575133287,
+    "metadata_inputs": {
+      "artifact_snapshot": "metadata-artifacts-c75d62da1b980957.json",
+      "artifact_snapshot_sha256": "c75d62da1b98095754e1e6183cedc43cf688025e89b49b91b0b378b50e0c5c98",
+      "job_snapshot": "darwin-cache.job.json",
+      "job_snapshot_sha256": "b591f1b6c1daa65a56a76cd45d22ba81eee4da1beb30a106425e8581107e10a3"
+    },
+    "cache_reported_methods": 284,
+    "existing_skips": 26,
+    "worker_methods": 3,
+    "array_methods": 6,
+    "full_original_cache_worker_gate_passed": true,
+    "actual_selected_architectures": {
+      "nano_aot_runtime.o": "Mach-O64 ARM64",
+      "nano_virt": "Mach-O64 ARM64",
+      "nano_vm": "Mach-O64 ARM64",
+      "nanoc_c": "Mach-O64 ARM64",
+      "nanoisa": "Mach-O64 ARM64",
+      "nvm2c": "Mach-O64 ARM64"
+    },
+    "original_tests_unchanged_except_added_storage_regression": true,
+    "member_manifest_sha256": "9dc52399cad4379a3dfec2c3f866bd757fb4ec2ec873d020a1559f36f3e492c7"
+  }
+]

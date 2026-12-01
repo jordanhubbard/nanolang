@@ -1,0 +1,90 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "cold-build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 64.99797691698768,
+      "limit": 120
+    },
+    {
+      "label": "original-parser",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-parser"
+      ],
+      "exit": 0,
+      "seconds": 1.295184986985987,
+      "limit": 600
+    },
+    {
+      "label": "original-spread",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-parser-spread-ownership"
+      ],
+      "exit": 0,
+      "seconds": 0.5319366950134281,
+      "limit": 600
+    },
+    {
+      "label": "original-interpreter-ownership",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-eval-record-binding-ownership",
+        "test-env-shared-values",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-result-lifetime",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes",
+        "test-eval-effect-metadata-ownership",
+        "test-eval"
+      ],
+      "exit": 0,
+      "seconds": 18.160808963992167,
+      "limit": 600
+    },
+    {
+      "label": "storage",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-journal-resource-storage"
+      ],
+      "exit": 0,
+      "seconds": 7.331498321000254,
+      "limit": 600
+    }
+  ],
+  "phase": "terminal",
+  "failed_phase": "original-untraced-emitter-setup",
+  "error_type": "CalledProcessError"
+}
