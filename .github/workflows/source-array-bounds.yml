@@ -2,7 +2,7 @@ name: Source array bounds qualification
 
 on:
   push:
-    branches: [work/5.1-source-array-bounds-1303-20261201, work/5.1-source-bounds-qualification-1303-20261201]
+    branches: [work/5.1-source-array-bounds-1303-20261201, work/5.1-source-bounds-qualification-1303-20261201, work/5.1-source-bounds-capture-1303-20261201]
     paths:
       - '.github/workflows/source-array-bounds.yml'
       - 'Makefile.gnu'
@@ -11,6 +11,16 @@ on:
       - 'src_nano/compiler/nanoisa_borrows.nano'
       - 'tests/test_source_array_bounds.py'
       - 'tests/native_process.py'
+      - '.github/actions/setup-capture-assembler/**'
+      - 'scripts/ci_select_capture_assembler.py'
+      - 'scripts/ci_capture_assembler_profile.py'
+      - 'scripts/ci_build_capture_assembler.py'
+      - 'scripts/ci_qualify_as246.py'
+      - 'scripts/ci_userguide_capture_diagnostics.py'
+      - 'src/module_builder.c'
+      - 'src/runtime/assembler_capture.*'
+      - 'tests/test_capture_assembler_profile.py'
+      - 'tests/test_ci_select_capture_assembler.py'
   workflow_dispatch:
 
 permissions:
@@ -36,7 +46,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
-            !/docs/evidence/
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
       - name: Require worker headroom before provisioning or building
         run: |
           mkdir -p .test_output/source-array-bounds-qualification
@@ -91,6 +104,12 @@ jobs:
           python3 .test_output/source-array-bounds-qualification/require-headroom.py before-allocation-checks
           make -f Makefile.gnu -j1 CC="$CC" test-borrow-contract-allocation test-local-binding-metadata \
             2>&1 | tee .test_output/source-array-bounds-qualification/allocation-metadata.log
+      - name: Require headroom before native capture selection
+        timeout-minutes: 1
+        run: python3 .test_output/source-array-bounds-qualification/require-headroom.py before-capture-selection
+      - name: Select my verified native capture assembler
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-capture-assembler
       - name: Build my changed NanoLang emitter with original shadow and command limits
         timeout-minutes: 7
         run: |
