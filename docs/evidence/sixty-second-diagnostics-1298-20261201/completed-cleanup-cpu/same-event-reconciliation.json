@@ -1,0 +1,102 @@
+{
+  "same_child_event_identities_and_periods": true,
+  "child_samples": 591,
+  "positive_final_cleanup_samples": 149,
+  "period_denominator": 9309852288,
+  "physical_to_inline_mapping": [
+    {
+      "physical": "gc_is_managed",
+      "inline": "gc_hash_contains",
+      "period": 2126152031,
+      "percent_positive_cleanup_period": 22.837655907178235
+    },
+    {
+      "physical": "malloc_consolidate",
+      "inline": "malloc_consolidate",
+      "period": 1739828559,
+      "percent_positive_cleanup_period": 18.68803612751799
+    },
+    {
+      "physical": "unlink_chunk.isra.0",
+      "inline": "unlink_chunk",
+      "period": 1692585721,
+      "percent_positive_cleanup_period": 18.18058620738452
+    },
+    {
+      "physical": "cfree@GLIBC_2.17",
+      "inline": "__libc_free",
+      "period": 1194856041,
+      "percent_positive_cleanup_period": 12.83431792510949
+    },
+    {
+      "physical": "_int_free_create_chunk",
+      "inline": "_int_free_create_chunk",
+      "period": 953270790,
+      "percent_positive_cleanup_period": 10.239376098681234
+    },
+    {
+      "physical": "_int_free_merge_chunk",
+      "inline": "_int_free_merge_chunk",
+      "period": 711786417,
+      "percent_positive_cleanup_period": 7.64551783402044
+    },
+    {
+      "physical": "_int_free",
+      "inline": "_int_free",
+      "period": 404866148,
+      "percent_positive_cleanup_period": 4.348792391925005
+    },
+    {
+      "physical": "journal_retire_entry",
+      "inline": "journal_retire_entry",
+      "period": 197241925,
+      "percent_positive_cleanup_period": 2.118636460583122
+    },
+    {
+      "physical": "env_journal_owns",
+      "inline": "env_journal_owns",
+      "period": 67570775,
+      "percent_positive_cleanup_period": 0.7257985724123232
+    },
+    {
+      "physical": "gc_release",
+      "inline": "gc_release",
+      "period": 63058749,
+      "percent_positive_cleanup_period": 0.6773335070125658
+    },
+    {
+      "physical": "env_clear_variables",
+      "inline": "env_journal_clear",
+      "period": 59144025,
+      "percent_positive_cleanup_period": 0.6352842469502348
+    },
+    {
+      "physical": "env_release_array",
+      "inline": "env_release_array",
+      "period": 52477810,
+      "percent_positive_cleanup_period": 0.5636803718963581
+    },
+    {
+      "physical": "env_reclaim_static_arrays",
+      "inline": "env_is_checker_allocation",
+      "period": 47013297,
+      "percent_positive_cleanup_period": 0.5049843493284863
+    }
+  ],
+  "calibrated": true,
+  "cpu_sampler_terminal_valid": true,
+  "cache_equal": true,
+  "unresolved_leaf_correction": {
+    "all_child_events": 21,
+    "positive_cleanup_events": 0,
+    "previous_cleanup_weights_equal": true,
+    "scope": "Preserve raw unresolved leaf as unresolved rather than promote a named ancestor; no product rerun"
+  },
+  "limits": [
+    "One sampled run; PMU core-type/event coverage not whole-host or elapsed-time coverage",
+    "Positive final-cleanup identification by exact sampled image compile_file+0x1fdf callsite; absent/truncated frames remain unclassified",
+    "No application/perf timestamp alignment or inferred wall-time share",
+    "Optimized/skidding samples and stack8192 limitations; no speedup/release acceptance",
+    "Unresolved leaf frames remain unattributed; named ancestors are not promoted to physical leaves"
+  ]
+}

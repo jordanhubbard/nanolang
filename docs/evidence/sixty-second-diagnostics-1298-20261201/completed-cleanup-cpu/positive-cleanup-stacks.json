@@ -1,0 +1,2754 @@
+[
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.044899",
+      "47013297",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 47013297,
+    "leaf": "env_reclaim_static_arrays",
+    "stack": [
+      "env_reclaim_static_arrays+0x3fc",
+      "env_clear_variables+0x33",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.062732",
+      "52477810",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 52477810,
+    "leaf": "env_release_array",
+    "stack": [
+      "env_release_array+0x230",
+      "env_reclaim_static_arrays+0x44b",
+      "env_clear_variables+0x33",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.081424",
+      "59722957",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59722957,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x70",
+      "_int_malloc+0x4d3",
+      "__libc_calloc+0x187",
+      "env_ptrset_add+0x157",
+      "env_release_array+0x1e3",
+      "env_reclaim_static_arrays+0x44b",
+      "env_clear_variables+0x33",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.102825",
+      "67570775",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67570775,
+    "leaf": "env_journal_owns",
+    "stack": [
+      "env_journal_owns+0x28",
+      "env_release_array+0x3a3",
+      "env_reclaim_static_arrays+0x44b",
+      "env_clear_variables+0x33",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.123313",
+      "67834864",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67834864,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xbc",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "env_reclaim_static_arrays+0x29f",
+      "env_clear_variables+0x33",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.144483",
+      "68075413",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68075413,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.164707",
+      "67209903",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67209903,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.184840",
+      "67963178",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67963178,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x60",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.206150",
+      "69871071",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 69871071,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.226082",
+      "66634388",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66634388,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.246586",
+      "68261919",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68261919,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.266410",
+      "67667058",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67667058,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.287738",
+      "69894018",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 69894018,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.307496",
+      "66191139",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66191139,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.328572",
+      "68734424",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68734424,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xec",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.348492",
+      "66287298",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66287298,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x70",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.368926",
+      "67819042",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67819042,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.389707",
+      "67626422",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67626422,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xbc",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.410132",
+      "66007679",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66007679,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.430476",
+      "65614269",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65614269,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x60",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.450743",
+      "66055175",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66055175,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.470587",
+      "66579056",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66579056,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.490812",
+      "69754605",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 69754605,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.511089",
+      "70730686",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 70730686,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.531591",
+      "70861251",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 70861251,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.552503",
+      "70418343",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 70418343,
+    "leaf": "_int_free",
+    "stack": [
+      "_int_free+0x84",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.574190",
+      "69783170",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 69783170,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.595537",
+      "66140320",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66140320,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.615686",
+      "62476504",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 62476504,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xec",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.635713",
+      "62810811",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 62810811,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x10c",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.656006",
+      "63905306",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63905306,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x34",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.675307",
+      "64895401",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 64895401,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xf0",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.695605",
+      "70066200",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 70066200,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.716936",
+      "69573129",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 69573129,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.738182",
+      "66636468",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66636468,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.758397",
+      "64071585",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 64071585,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.777845",
+      "65072936",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65072936,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x98",
+      "gc_release+0xc3",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.799035",
+      "68577222",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68577222,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.819104",
+      "64619726",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 64619726,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.839767",
+      "65103385",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65103385,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "gc_release+0xc3",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.859484",
+      "64598642",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 64598642,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.880690",
+      "68065160",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68065160,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.902391",
+      "65733416",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65733416,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.922072",
+      "61531831",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61531831,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x68",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.941427",
+      "63058749",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63058749,
+    "leaf": "gc_release",
+    "stack": [
+      "gc_release+0xc4",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.961625",
+      "66513560",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66513560,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254122.981790",
+      "67131106",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67131106,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.001371",
+      "68570279",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68570279,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.022176",
+      "71803813",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 71803813,
+    "leaf": "journal_retire_entry",
+    "stack": [
+      "journal_retire_entry+0x64",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.044142",
+      "70325241",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 70325241,
+    "leaf": "_int_free",
+    "stack": [
+      "_int_free+0xc4",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.064511",
+      "66161751",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66161751,
+    "leaf": "_int_free",
+    "stack": [
+      "_int_free+0xc4",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.085954",
+      "65122381",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65122381,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.104468",
+      "60897833",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60897833,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.125984",
+      "65379567",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65379567,
+    "leaf": "journal_retire_entry",
+    "stack": [
+      "journal_retire_entry+0x64",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.145476",
+      "65347277",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65347277,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.166002",
+      "69019137",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 69019137,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.186500",
+      "68894791",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68894791,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.229038",
+      "64623221",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 64623221,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.249065",
+      "63528569",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63528569,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x68",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.268591",
+      "65478026",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65478026,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.289381",
+      "68670341",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68670341,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.309184",
+      "67788190",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67788190,
+    "leaf": "_int_free",
+    "stack": [
+      "_int_free+0x90",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.330272",
+      "70841476",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 70841476,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.350432",
+      "68210573",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68210573,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.370934",
+      "68880981",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68880981,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x70",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.391509",
+      "68540011",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 68540011,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xbc",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.411978",
+      "67777566",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67777566,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xc8",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.432146",
+      "67449848",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67449848,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xbc",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.453025",
+      "67213218",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 67213218,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xf0",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.476432",
+      "66979963",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66979963,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x15f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.496044",
+      "57149860",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 57149860,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.517621",
+      "61259054",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61259054,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xbc",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.537912",
+      "58443837",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 58443837,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x15f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.558810",
+      "59342899",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59342899,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.578803",
+      "59603775",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59603775,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x70",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.598461",
+      "61517056",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61517056,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x108",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.619051",
+      "64803350",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 64803350,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.640431",
+      "63858498",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63858498,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.661637",
+      "61160083",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61160083,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x70",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.682009",
+      "57913461",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 57913461,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x108",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.702299",
+      "56971956",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 56971956,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.720665",
+      "58528463",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 58528463,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.741294",
+      "65101738",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 65101738,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.763039",
+      "63998317",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63998317,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.783882",
+      "61321513",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61321513,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.804352",
+      "60122046",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60122046,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.825701",
+      "59854343",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59854343,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.844074",
+      "55912834",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 55912834,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x88",
+      "gc_release+0xc3",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.864643",
+      "62642753",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 62642753,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.886924",
+      "62273858",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 62273858,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.907206",
+      "56707923",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 56707923,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.927319",
+      "56501968",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 56501968,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.945737",
+      "57121850",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 57121850,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.966370",
+      "64710996",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 64710996,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254123.986382",
+      "61740215",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61740215,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.008045",
+      "63514583",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63514583,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.028664",
+      "59796860",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59796860,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.049631",
+      "60007905",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60007905,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xc0",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.070581",
+      "58276669",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 58276669,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xc4",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.090564",
+      "56168602",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 56168602,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x70",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.113098",
+      "60031986",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60031986,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.132863",
+      "54795322",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 54795322,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x15f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.151933",
+      "55342507",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 55342507,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x10c",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.172089",
+      "60381726",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60381726,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x70",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.193003",
+      "59251624",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59251624,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xac",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.214906",
+      "58558890",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 58558890,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.233658",
+      "55813373",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 55813373,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x15f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.255036",
+      "60058545",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60058545,
+    "leaf": "journal_retire_entry",
+    "stack": [
+      "journal_retire_entry+0x64",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.275500",
+      "57468420",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 57468420,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x68",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.297722",
+      "56816231",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 56816231,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.319173",
+      "53902470",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 53902470,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.338125",
+      "52206267",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 52206267,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.357232",
+      "54033704",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 54033704,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.377127",
+      "60093878",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60093878,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.397481",
+      "61314920",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61314920,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x68",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.418708",
+      "63607723",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63607723,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.439026",
+      "61336622",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61336622,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.458946",
+      "61568035",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61568035,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.478931",
+      "63588070",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63588070,
+    "leaf": "_int_free",
+    "stack": [
+      "_int_free+0x90",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.498636",
+      "64760455",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 64760455,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x5c",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.520382",
+      "66584553",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 66584553,
+    "leaf": "_int_free",
+    "stack": [
+      "_int_free+0x90",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.540170",
+      "61251289",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 61251289,
+    "leaf": "cfree@GLIBC_2.17",
+    "stack": [
+      "cfree@GLIBC_2.17+0x40",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.560953",
+      "63368523",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 63368523,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.582339",
+      "62053774",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 62053774,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x84",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.602318",
+      "59144025",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59144025,
+    "leaf": "env_clear_variables",
+    "stack": [
+      "env_clear_variables+0x124",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.622898",
+      "60942302",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60942302,
+    "leaf": "_int_free_merge_chunk",
+    "stack": [
+      "_int_free_merge_chunk+0x3c",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.644212",
+      "59561833",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59561833,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.665434",
+      "56165407",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 56165407,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x10c",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.688944",
+      "55622320",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 55622320,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.708777",
+      "48390971",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 48390971,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.729164",
+      "49475015",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 49475015,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.746239",
+      "51536856",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 51536856,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.766878",
+      "58446981",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 58446981,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xc4",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.785948",
+      "57318391",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 57318391,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.807039",
+      "59297012",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59297012,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.827676",
+      "57840781",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 57840781,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.848590",
+      "59441160",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59441160,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x4c",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.869032",
+      "59409587",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59409587,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0x70",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.890505",
+      "60480434",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60480434,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x34",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.910157",
+      "58249431",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 58249431,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.930559",
+      "60447149",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 60447149,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x34",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.951543",
+      "59521123",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59521123,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.972682",
+      "57895988",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 57895988,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x24",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254124.992816",
+      "56405055",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 56405055,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x34",
+      "malloc_consolidate+0x11f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254125.014555",
+      "59625108",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 59625108,
+    "leaf": "_int_free_create_chunk",
+    "stack": [
+      "_int_free_create_chunk+0x34",
+      "_int_free_merge_chunk+0xa7",
+      "cfree@GLIBC_2.17+0xd7",
+      "journal_retire_entry+0x47",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254125.034392",
+      "52510897",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 52510897,
+    "leaf": "gc_is_managed",
+    "stack": [
+      "gc_is_managed+0x68",
+      "gc_release+0x17",
+      "journal_retire_entry+0xf3",
+      "env_clear_variables+0x203",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254125.054305",
+      "54673817",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 54673817,
+    "leaf": "malloc_consolidate",
+    "stack": [
+      "malloc_consolidate+0xc4",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "env_clear_variables+0x19b",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254125.072839",
+      "53764673",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 53764673,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x7c",
+      "malloc_consolidate+0x15f",
+      "_int_free_maybe_consolidate.part.0+0x257",
+      "cfree@GLIBC_2.17+0xd7",
+      "env_clear_variables+0x19b",
+      "compile_file+0x1fdf"
+    ]
+  },
+  {
+    "identity": [
+      "nanoc_c",
+      "3364037",
+      "254125.093202",
+      "58425080",
+      "armv8_pmuv3_1/cycles/u"
+    ],
+    "period": 58425080,
+    "leaf": "unlink_chunk.isra.0",
+    "stack": [
+      "unlink_chunk.isra.0+0x30",
+      "_int_free_merge_chunk+0x8f",
+      "cfree@GLIBC_2.17+0xd7",
+      "env_clear_variables+0x19b",
+      "compile_file+0x1fdf"
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "disjoint_stack_partition": {
+    "other": {
+      "samples": 9,
+      "period": 520627298,
+      "allocator_leaf_samples": 5,
+      "percent_positive_cleanup_period": 5.5922186721594525
+    },
+    "gc_release_0xf3": {
+      "samples": 37,
+      "period": 2375299935,
+      "allocator_leaf_samples": 3,
+      "percent_positive_cleanup_period": 25.513830526201364
+    },
+    "plain_resource_free_0x47": {
+      "samples": 100,
+      "period": 6216683130,
+      "allocator_leaf_samples": 100,
+      "percent_positive_cleanup_period": 66.77531434105606
+    },
+    "journal_loop_0x64": {
+      "samples": 3,
+      "period": 197241925,
+      "allocator_leaf_samples": 0,
+      "percent_positive_cleanup_period": 2.118636460583122
+    }
+  },
+  "total_positive_samples": 149,
+  "total_allocator_leaf_samples": 108,
+  "allocator_leaves_outside_plain_free": 8,
+  "unresolved_child_samples": 21,
+  "unresolved_child_period": 962175725,
+  "unresolved_positive_cleanup_samples": 0,
+  "denominators": {
+    "positive_cleanup_period": 9309852288,
+    "all_child_period": 29861055688,
+    "all_child_samples": 591,
+    "all_process_samples": 2058
+  },
+  "limits": [
+    "Positive classified stacks conditional on correct unwind; groups include callers, not exclusive helper CPU time",
+    "Named inclusive subtrees overlap and must not be summed",
+    "Unresolved events retain period weight in the child denominator"
+  ]
+}

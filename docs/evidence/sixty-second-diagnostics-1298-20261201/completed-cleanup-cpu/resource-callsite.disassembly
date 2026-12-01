@@ -1,0 +1,75 @@
+
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000000738e0 <journal_retire_entry>:
+   738e0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   738e4:	910003fd 	mov	x29, sp
+   738e8:	f90013f5 	str	x21, [sp, #32]
+   738ec:	aa0003f5 	mov	x21, x0
+   738f0:	3940a020 	ldrb	w0, [x1, #40]
+   738f4:	a90153f3 	stp	x19, x20, [sp, #16]
+   738f8:	aa0103f4 	mov	x20, x1
+   738fc:	360000a0 	tbz	w0, #0, 73910 <journal_retire_entry+0x30>
+   73900:	f00061e1 	adrp	x1, cb2000 <g_scheduler+0x1190>
+   73904:	f9414820 	ldr	x0, [x1, #656]
+   73908:	91000400 	add	x0, x0, #0x1
+   7390c:	f9014820 	str	x0, [x1, #656]
+   73910:	a9431280 	ldp	x0, x4, [x20, #48]
+   73914:	3900a29f 	strb	wzr, [x20, #40]
+   73918:	b4000344 	cbz	x4, 73980 <journal_retire_entry+0xa0>
+   7391c:	d2800013 	mov	x19, #0x0                   	// #0
+   73920:	14000006 	b	73938 <journal_retire_entry+0x58>
+   73924:	97ff4693 	bl	45370 <free@plt>
+   73928:	a9431280 	ldp	x0, x4, [x20, #48]
+   7392c:	91000673 	add	x19, x19, #0x1
+   73930:	eb04027f 	cmp	x19, x4
+   73934:	54000262 	b.cs	73980 <journal_retire_entry+0xa0>  // b.hs, b.nlast
+   73938:	8b130661 	add	x1, x19, x19, lsl #1
+   7393c:	8b010c02 	add	x2, x0, x1, lsl #3
+   73940:	39405043 	ldrb	w3, [x2, #20]
+   73944:	3607ff43 	tbz	w3, #0, 7392c <journal_retire_entry+0x4c>
+   73948:	b9400c42 	ldr	w2, [x2, #12]
+   7394c:	f8617800 	ldr	x0, [x0, x1, lsl #3]
+   73950:	7100045f 	cmp	w2, #0x1
+   73954:	540003e0 	b.eq	739d0 <journal_retire_entry+0xf0>  // b.none
+   73958:	7100085f 	cmp	w2, #0x2
+   7395c:	54000400 	b.eq	739dc <journal_retire_entry+0xfc>  // b.none
+   73960:	71000c5f 	cmp	w2, #0x3
+   73964:	54fffe01 	b.ne	73924 <journal_retire_entry+0x44>  // b.any
+   73968:	9400a5ce 	bl	9d0a0 <eval_hm_free>
+   7396c:	91000673 	add	x19, x19, #0x1
+   73970:	a9431280 	ldp	x0, x4, [x20, #48]
+   73974:	eb04027f 	cmp	x19, x4
+   73978:	54fffe03 	b.cc	73938 <journal_retire_entry+0x58>  // b.lo, b.ul, b.last
+   7397c:	d503201f 	nop
+   73980:	3940a681 	ldrb	w1, [x20, #41]
+   73984:	36000321 	tbz	w1, #0, 739e8 <journal_retire_entry+0x108>
+   73988:	b4000355 	cbz	x21, 739f0 <journal_retire_entry+0x110>
+   7398c:	f94012a1 	ldr	x1, [x21, #32]
+   73990:	f100001f 	cmp	x0, #0x0
+   73994:	fa401824 	ccmp	x1, #0x0, #0x4, ne	// ne = any
+   73998:	540002c0 	b.eq	739f0 <journal_retire_entry+0x110>  // b.none
+   7399c:	f9402422 	ldr	x2, [x1, #72]
+   739a0:	f9000002 	str	x2, [x0]
+   739a4:	f9002420 	str	x0, [x1, #72]
+   739a8:	f9402680 	ldr	x0, [x20, #72]
+   739ac:	97ff4671 	bl	45370 <free@plt>
+   739b0:	3900a69f 	strb	wzr, [x20, #41]
+   739b4:	f94013f5 	ldr	x21, [sp, #32]
+   739b8:	f9001a9f 	str	xzr, [x20, #48]
+   739bc:	a903fe9f 	stp	xzr, xzr, [x20, #56]
+   739c0:	a904fe9f 	stp	xzr, xzr, [x20, #72]
+   739c4:	a94153f3 	ldp	x19, x20, [sp, #16]
+   739c8:	a8c37bfd 	ldp	x29, x30, [sp], #48
+   739cc:	d65f03c0 	ret
+   739d0:	940717ec 	bl	239980 <gc_release>
+   739d4:	a9431280 	ldp	x0, x4, [x20, #48]
+   739d8:	17ffffd5 	b	7392c <journal_retire_entry+0x4c>
+   739dc:	97ffff82 	bl	737e4 <free_function_signature>
+   739e0:	a9431280 	ldp	x0, x4, [x20, #48]
+   739e4:	17ffffd2 	b	7392c <journal_retire_entry+0x4c>
+   739e8:	97ff4662 	bl	45370 <free@plt>
+   739ec:	17ffffef 	b	739a8 <journal_retire_entry+0xc8>

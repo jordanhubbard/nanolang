@@ -1,0 +1,92 @@
+{
+  "qualification": false,
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/diagnostic/emitter"
+  ],
+  "pid": 3356306,
+  "deadline_seconds": 300,
+  "command_timeout": false,
+  "output_complete": true,
+  "terminal": true,
+  "exit_code": 0,
+  "elapsed_seconds": 40.72492161401897,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "26b3593ecd1a704d3359d7c481751fc9214f0a570e30f1adc09002ef9607b655",
+  "observer_errors": [],
+  "sampler_stopped": true,
+  "cpu_profile": {
+    "qualification": false,
+    "target_pid": 3356306,
+    "perf": "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+    "perf_sha256_before": "a619a5f64865b83ff9847704527ccdb55019fce1847df3d4e39a979a642da209",
+    "sampling_changes_timing": true,
+    "sample_frequency_hz": 49,
+    "event": "armv8_pmuv3_1/cycles/u",
+    "stack_bytes": 8192,
+    "perf_version": "perf version 7.0.14\n",
+    "argv": [
+      "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+      "record",
+      "-e",
+      "armv8_pmuv3_1/cycles/u",
+      "-F",
+      "49",
+      "--call-graph",
+      "dwarf,8192",
+      "-p",
+      "3356306",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/diagnostic/command/cpu-profile/perf.data"
+    ],
+    "interrupt_sent": true,
+    "exit_code": -2,
+    "perf_sha256_after": "a619a5f64865b83ff9847704527ccdb55019fce1847df3d4e39a979a642da209",
+    "data_sha256": "036369bf656edab88e835cc671430d77cd84da7c306d383536e2c10160a916c8",
+    "data_bytes": 28090716,
+    "report": {
+      "argv": [
+        "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+        "report",
+        "--stdio",
+        "--header",
+        "--no-children",
+        "--sort",
+        "dso,symbol",
+        "--percent-limit",
+        "0.1",
+        "-i",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/diagnostic/command/cpu-profile/perf.data"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fb1381e011432da2f58003407242316372d0a03447497bbbc6d44acc8cd2469c",
+      "stderr_sha256": "19c9d979c84b0b2c6a4b0f74732c4fd4129b8235cae31732597b0b52984abe95"
+    },
+    "script": {
+      "argv": [
+        "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+        "script",
+        "-i",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/diagnostic/command/cpu-profile/perf.data"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a556b668e251e82cf19728466315d8bb40e152aad8b46d1406c45d5bdbc12bc4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "buildids": {
+      "argv": [
+        "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+        "buildid-list",
+        "-i",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/diagnostic/command/cpu-profile/perf.data"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ab835259c4c45555ea5243bc7b22bdc9f4b02bad0b47f543f08e9a36e0e1ac93",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "actual_samples": 2058,
+    "valid": true
+  }
+}

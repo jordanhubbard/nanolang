@@ -1,0 +1,38 @@
+{
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/cleanup-analysis.json": {
+    "bytes": 2461364,
+    "sha256": "f6f121f17e705a124709fea199b839c67bfe750ed08129a9ca79a8635839be21"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/cleanup-analysis-before-unresolved-leaf-fix.json": {
+    "bytes": 2335795,
+    "sha256": "3879be3b585e9e77555b9e75c422960e9962bf2a4e77f791db3507d6d3ffc16b"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/identities-before.json": {
+    "bytes": 1102919,
+    "sha256": "ba9e8971e8e620c948b7919629825e54cffdc25e4b663ae92b2d8a6d133fac27"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/identities-after.json": {
+    "bytes": 1102919,
+    "sha256": "ba9e8971e8e620c948b7919629825e54cffdc25e4b663ae92b2d8a6d133fac27"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/cache-before.json": {
+    "bytes": 99281,
+    "sha256": "34c80b1e0ede4aaa4fcee33506b03791c6a172b23aa25e54b901d5b116af6ef3"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/cache-after.json": {
+    "bytes": 99281,
+    "sha256": "34c80b1e0ede4aaa4fcee33506b03791c6a172b23aa25e54b901d5b116af6ef3"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/diagnostic/command/cpu-profile/perf.data": {
+    "bytes": 28090716,
+    "sha256": "036369bf656edab88e835cc671430d77cd84da7c306d383536e2c10160a916c8"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/diagnostic/command/cpu-profile/script.stdout": {
+    "bytes": 3232897,
+    "sha256": "a556b668e251e82cf19728466315d8bb40e152aad8b46d1406c45d5bdbc12bc4"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/diagnostic/command/cpu-profile/script-no-inline.stdout": {
+    "bytes": 3146478,
+    "sha256": "cbb2e5a5dcfdf5be92bd26169bd9eb74793d9f9c62236c50a7457d8d39840a01"
+  }
+}
