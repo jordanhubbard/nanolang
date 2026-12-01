@@ -1,0 +1,8 @@
+{
+  "source": "/home/jkh/.worktrees/nanolang/source-bounds-qualification-1303-20261201/tests/native_process.py",
+  "original_timeout_stdout_retained": true,
+  "original_timeout_stderr_retained": true,
+  "elapsed_seconds": 1.0050532019813545,
+  "postkill_output_completeness_established": false,
+  "qualification": false
+}

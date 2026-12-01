@@ -1,0 +1,13 @@
+{
+  "initial_profile_controls": {
+    "result": "7 pass, 1 error",
+    "reason": "Sparse checkout omitted gas246-regression-20261121 referenced by the immutable retained-profile manifest.",
+    "correction": "Include capture-complete-hosted-20261122 and both referenced gas246 profile directories; all8 controls then pass."
+  },
+  "initial_yaml_check": {
+    "result": "ModuleNotFoundError: yaml",
+    "reason": "Default Homebrew Python has no PyYAML.",
+    "correction": "Use installed /usr/bin/python3 with existing PyYAML; YAML, bash syntax and148/150 step budget checks pass."
+  },
+  "runtime_qualification": false
+}
