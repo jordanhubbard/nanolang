@@ -1,0 +1,143 @@
+{
+  "commands": [
+    {
+      "label": "unused-key-parameter-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-key-parameter.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-key-parameter.nvm"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0014135079691186547,
+      "limit": 60
+    },
+    {
+      "label": "unused-key-parameter-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-key-parameter.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-key-parameter-baseline.c"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0015839749830774963,
+      "limit": 60
+    },
+    {
+      "label": "unused-key-parameter-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-key-parameter.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-key-parameter-candidate.c"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0010044790105894208,
+      "limit": 60
+    },
+    {
+      "label": "uninitialized-global-key-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/uninitialized-global-key.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/uninitialized-global-key.nvm"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0009129729587584734,
+      "limit": 60
+    },
+    {
+      "label": "uninitialized-global-key-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/uninitialized-global-key.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/uninitialized-global-key-baseline.c"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0016001350013539195,
+      "limit": 60
+    },
+    {
+      "label": "uninitialized-global-key-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/uninitialized-global-key.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/uninitialized-global-key-candidate.c"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0007352749817073345,
+      "limit": 60
+    },
+    {
+      "label": "unused-record-field-key-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-record-field-key.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-record-field-key.nvm"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0008911649929359555,
+      "limit": 60
+    },
+    {
+      "label": "unused-record-field-key-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-record-field-key.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-record-field-key-baseline.c"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0012464990140870214,
+      "limit": 60
+    },
+    {
+      "label": "unused-record-field-key-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-record-field-key.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/unknown-controls/unused-record-field-key-candidate.c"
+      ],
+      "exit_code": 0,
+      "seconds": 0.00131848402088508,
+      "limit": 60
+    }
+  ],
+  "cases": [
+    {
+      "case": "unused-key-parameter",
+      "module_sha256": "8dcd87e0f0bfc9cb5180919607c19f8bc2ae240026d7f06587192cecd0864342",
+      "baseline_exit": 0,
+      "candidate_exit": 0,
+      "output_byte_equal": true,
+      "prior_output_preserved_if_refused": true
+    },
+    {
+      "case": "uninitialized-global-key",
+      "module_sha256": "a14f69d7b76e2e6172b4dfda9923abbe9792e74aed84cd0933e1dac9dcc54f95",
+      "baseline_exit": 0,
+      "candidate_exit": 0,
+      "output_byte_equal": true,
+      "prior_output_preserved_if_refused": true
+    },
+    {
+      "case": "unused-record-field-key",
+      "module_sha256": "83c452e941067a58e2bfe81ecaaabc946aae6bacff412f7be7005c583e0cf19c",
+      "baseline_exit": 0,
+      "candidate_exit": 0,
+      "output_byte_equal": true,
+      "prior_output_preserved_if_refused": true
+    }
+  ],
+  "qualification": false,
+  "paths_executed": false
+}

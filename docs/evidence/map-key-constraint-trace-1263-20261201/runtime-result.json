@@ -1,0 +1,2011 @@
+{
+  "commands": [
+    {
+      "label": "key-1-missing-0-set-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0021377429948188365,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-set-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003382978029549122,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-set-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003538674965966493,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-set-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001740809006150812,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-set-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002023421984631568,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-set-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.2407154809916392,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-set-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.010342902038246393,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-get-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0015611429698765278,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-get-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002502147981431335,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-get-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003181069972924888,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-get-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002222704002633691,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-get-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002241039997898042,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-get-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.2612063870183192,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-get-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.009430985024664551,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-has-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0018147139926441014,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-has-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003154317964799702,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-has-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.004039291001390666,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-has-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0016666959854774177,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-has-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0023252019891515374,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-has-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.2351913859602064,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-has-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.009285095031373203,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-delete-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0012843389995396137,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-delete-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0027964889886789024,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-delete-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.00384400796610862,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-delete-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001919083995744586,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-delete-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0016472400166094303,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-delete-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.23627397703239694,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-0-delete-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.00894173001870513,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-set-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001794201962184161,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-set-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0025067880051210523,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-set-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set.nvm"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.003564660029951483,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-set-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0028048729873262346,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-set-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002161310985684395,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-set-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.2255912940017879,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-set-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set-native"
+      ],
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.13400223501957953,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-get-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0021839190158061683,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-get-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0028030970133841038,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-get-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0038634800002910197,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-get-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0024186590453609824,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-get-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0017913380288518965,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-get-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.24327046296093613,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-get-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get-native"
+      ],
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.11072514503030106,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-has-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0016542479861527681,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-has-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0021777600049972534,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-has-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0032350390101782978,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-has-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0015877829864621162,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-has-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001949723984580487,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-has-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.2447384360129945,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-has-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has-native"
+      ],
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.10090641002170742,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-delete-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0013819889863952994,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-delete-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0033414719509892166,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-delete-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0032795200240798295,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-delete-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001821034005843103,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-delete-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0016075589810498059,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-delete-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.23235390504123643,
+      "limit": 60
+    },
+    {
+      "label": "key-1-missing-1-delete-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete-native"
+      ],
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.11639039602596313,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-set-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0014612849918194115,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-set-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0028110650018788874,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-set-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0025880690081976354,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-set-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0018972920370288193,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-set-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0024037150433287024,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-set-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.19673540303483605,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-set-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.010679099010303617,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-get-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0018247939879074693,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-get-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002456243964843452,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-get-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003918824950233102,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-get-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0017369050183333457,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-get-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0018135780119337142,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-get-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.2522830900270492,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-get-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.010530377039685845,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-has-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001484901993535459,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-has-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0030857730307616293,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-has-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.00320254301186651,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-has-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002091454982291907,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-has-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0013526920229196548,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-has-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.22146513895131648,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-has-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.010035857965704054,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-delete-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0012878109700977802,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-delete-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0028933219728060067,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-delete-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002743431949056685,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-delete-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0016841199831105769,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-delete-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0017012720345519483,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-delete-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.21836779703153297,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-0-delete-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0077771529904566705,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-set-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0014951259945519269,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-set-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002206736011430621,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-set-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set.nvm"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.003141933004371822,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-set-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0015697350027039647,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-set-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001230817986652255,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-set-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.22482750803465024,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-set-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set-native"
+      ],
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.11650372605072334,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-get-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0013291070354171097,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-get-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.00285124103538692,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-get-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0034401299781166017,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-get-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0020308620296418667,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-get-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001438228995539248,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-get-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.21831091796047986,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-get-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get-native"
+      ],
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.1052762339822948,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-has-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001952524995431304,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-has-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0033638410386629403,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-has-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003123180998954922,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-has-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001829514978453517,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-has-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0022631370229646564,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-has-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.20701051299693063,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-has-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has-native"
+      ],
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.10616287199081853,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-delete-assemble",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa",
+        "asm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete.nasm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0017475769855082035,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-delete-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002642614010255784,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-delete-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0036551410448737442,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-delete-baseline-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete-baseline.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.001956253021489829,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-delete-candidate-translate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete.nvm",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete-candidate.c"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.00200887699611485,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-delete-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.2435836369986646,
+      "limit": 60
+    },
+    {
+      "label": "key-5-missing-1-delete-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete-native"
+      ],
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.1118472900125198,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-1-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0015768869780004025,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-1-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0030075160320848227,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-1-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-1-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-1-1-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.25915573502425104,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-1-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-1-1-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.008962051011621952,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-5-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0031043009948916733,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-5-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003127182018943131,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-5-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-1-5-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-1-5-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.20280509197618812,
+      "limit": 60
+    },
+    {
+      "label": "pair-1-5-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-1-5-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.009851392009295523,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-1-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0031245420104824007,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-1-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003960969974286854,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-1-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-1-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-5-1-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.23162474296987057,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-1-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-5-1-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.00832504901336506,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-5-verify",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "--verify-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0023863870301283896,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-5-vm",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5.nvm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.002750920015387237,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-5-native-build",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/scalar-controls/pair-5-5-candidate.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-5-5-native",
+        "-lm"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.19300077302614227,
+      "limit": 60
+    },
+    {
+      "label": "pair-5-5-native",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-5-5-native"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.008862368995323777,
+      "limit": 60
+    }
+  ],
+  "cases": [
+    {
+      "case": "key-1-missing-0-set",
+      "key_tag": 1,
+      "missing": false,
+      "operation": "SET",
+      "module_sha256": "8dbb558ab31b919ab1293c90cf9a141657aa901109563134ed14ae010cd3f2a2",
+      "c_sha256": "baf9a98408bfc18010c90f5cc39616ae5e516877158da112f85abc56225fc429",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-1-missing-0-get",
+      "key_tag": 1,
+      "missing": false,
+      "operation": "GET",
+      "module_sha256": "c09046b8bbb4589e61ede3849f6e6f6e3f508cdd4ff30406c15c6caeb8096b09",
+      "c_sha256": "806e9b429184437ac6e62c1f1a7cd0caddf7e8a35a24f3d2a3b4e966bbbf9c66",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-1-missing-0-has",
+      "key_tag": 1,
+      "missing": false,
+      "operation": "HAS",
+      "module_sha256": "68a3f8752dc3b11e5d2667251784aa046fb03f7bf8176fdfca9915c62de65997",
+      "c_sha256": "2442d456000aee70da8a876b393227c18b99bd8b7649044b19617fb6ad623966",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-1-missing-0-delete",
+      "key_tag": 1,
+      "missing": false,
+      "operation": "DELETE",
+      "module_sha256": "72b3c9a2a961318093559baa4fb2fc4dce4f0c661f2edb7b6642c7be4347b87e",
+      "c_sha256": "1879b0aefb0dabbdc5389d8cbb05d268f6995356640d73e773c54cccb2901fe6",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-1-missing-1-set",
+      "key_tag": 1,
+      "missing": true,
+      "operation": "SET",
+      "module_sha256": "07fd1842e86832072856ba8fc858726b0b2c63c5d420a78ad317b34761f6a03a",
+      "c_sha256": "64dcc6adec08c5fc357de4df726ba256b563049e50df87a6d84e881a5be36815",
+      "generated_c_byte_equal": true,
+      "vm_exit": 1,
+      "native_exit": -6,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-1-missing-1-get",
+      "key_tag": 1,
+      "missing": true,
+      "operation": "GET",
+      "module_sha256": "0335de6c5e82c5b2695782972f14a81e3a2c125e0c30a901e57bbc8bcdf22837",
+      "c_sha256": "c8903951c4c85b2ef108e7daec4c8b096281eb96b7e635f87c9198da1b86488b",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": -6,
+      "same_acceptance": false,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-1-missing-1-has",
+      "key_tag": 1,
+      "missing": true,
+      "operation": "HAS",
+      "module_sha256": "9264748c208a3f1c014f63c4ee400bea675807a1ffa4ed56b070447276e00f88",
+      "c_sha256": "3519b022d53a396d91872b5d74ba1db0653fe36e9ced18839b249bdc9a795e0f",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": -6,
+      "same_acceptance": false,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-1-missing-1-delete",
+      "key_tag": 1,
+      "missing": true,
+      "operation": "DELETE",
+      "module_sha256": "f98db6febfdeb1bd92740311b3eecd9131519cb92bd9f3a15ae5cad880f603d0",
+      "c_sha256": "036bebdf72c27c16216682703b019c51ec56f795b6a69b292b7cbbe64a7334ea",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": -6,
+      "same_acceptance": false,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-5-missing-0-set",
+      "key_tag": 5,
+      "missing": false,
+      "operation": "SET",
+      "module_sha256": "2311c21459a103c1399d08241c2716af6500d3899c8c80a76044d4c1c3fe5f20",
+      "c_sha256": "7e5eabc0053d9a00c70833a64dffeb7dc56fd1859358a6f3072e290e882b7f72",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-5-missing-0-get",
+      "key_tag": 5,
+      "missing": false,
+      "operation": "GET",
+      "module_sha256": "2fc2cfd2075ac8c7dc1d3197282ebe12aa1c546a4e5740dc5b67f2ba18728078",
+      "c_sha256": "bf83f864f384b5df981e9899729d6dc9493366f8dd10918a4fcad46dadf96b9e",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-5-missing-0-has",
+      "key_tag": 5,
+      "missing": false,
+      "operation": "HAS",
+      "module_sha256": "a40704debc3b9427c66aa25a3254e8489ebdd96c1ace07979b1d8dac41aecf06",
+      "c_sha256": "5cf743f412bb71eef327a04c29e6ceddc44837668c7e0fb520cd0658c352194d",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-5-missing-0-delete",
+      "key_tag": 5,
+      "missing": false,
+      "operation": "DELETE",
+      "module_sha256": "6b8d2ad5199d4bcaee175c4dbd741806cbcbab159d5c4819a46cdbe898ebd887",
+      "c_sha256": "d307a3567b6f4f8294cf0da4b88015ab10f22756bae13b7fc3caa438acc6747d",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-5-missing-1-set",
+      "key_tag": 5,
+      "missing": true,
+      "operation": "SET",
+      "module_sha256": "09fad92afe0becc4b0b0a0b25ea8297ce4136d5d69741575007375b19f8df056",
+      "c_sha256": "43af7ca45a41b51f784e9e85f2140994dde62fc6537cded9786615ab1e46a7a2",
+      "generated_c_byte_equal": true,
+      "vm_exit": 1,
+      "native_exit": -6,
+      "same_acceptance": true,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-5-missing-1-get",
+      "key_tag": 5,
+      "missing": true,
+      "operation": "GET",
+      "module_sha256": "bf6e37b8230d61ad2f1a86cad7f317201b5b96445ad0d065e8a64ff4ea5ad497",
+      "c_sha256": "73e9fad005f561c4e0b0d4c83499dbc0282535ef6874c74730212603ed40c550",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": -6,
+      "same_acceptance": false,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-5-missing-1-has",
+      "key_tag": 5,
+      "missing": true,
+      "operation": "HAS",
+      "module_sha256": "2ee251fb1384ce52cf1c362c7f7ee230a7f4eab8a9f0721999650b8682c554bf",
+      "c_sha256": "7358d12e69ca67fa6fab75560dedf99846f8fbc4d3da8424203fb639f43c30dd",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": -6,
+      "same_acceptance": false,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "key-5-missing-1-delete",
+      "key_tag": 5,
+      "missing": true,
+      "operation": "DELETE",
+      "module_sha256": "00a3c109e4f0fb6bbb059eed729504deec722c4c4e81426e25a625bf5dee230b",
+      "c_sha256": "6f56aa0bc2d9fc18ff8ee0f02c328de13b738bcdb9d59359e1881dd057a98f9f",
+      "generated_c_byte_equal": true,
+      "vm_exit": 0,
+      "native_exit": -6,
+      "same_acceptance": false,
+      "no_asan_ubsan_report": true
+    },
+    {
+      "case": "pair-1-1",
+      "static_key_value_pair": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true
+    },
+    {
+      "case": "pair-1-5",
+      "static_key_value_pair": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true
+    },
+    {
+      "case": "pair-5-1",
+      "static_key_value_pair": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true
+    },
+    {
+      "case": "pair-5-5",
+      "static_key_value_pair": true,
+      "vm_exit": 0,
+      "native_exit": 0,
+      "same_acceptance": true
+    }
+  ],
+  "images_before": {
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm": "6ab05677787ecd6e7825b2c1acfe58ecb3fc99fdf6a7074cd70444439506987b",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nanoisa": "21214a0dc535334e2fccf2d1699652ed0126d52e73519aff6945dd6b4d4089d2",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/nvm2c": "e0159d506ccf82dbb70bafb9869443ee2e9e986c821705b74beda2fed46702b6",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/candidate/nvm2c": "89e8a740249963607da82ad5a05f06966c9964cf3d896271e5b4aaee8781d38b"
+  },
+  "images_unchanged": true,
+  "qualification": false,
+  "full_original_corpus": false
+}

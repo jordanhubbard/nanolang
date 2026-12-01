@@ -1,0 +1,12 @@
+{
+  "src/nanoisa/nvm2c.c": {
+    "original_sha256": "dd3bd17921880e829356142893e067b3b759538aa842512f02776f0a9da11390",
+    "observed_sha256": "d09b48c79e16d05273fe486680e555873cfda891a7f512e973b89d273dfe162e",
+    "inverse_equal": true
+  },
+  "src/nanoisa/nvm2c_shape.c": {
+    "original_sha256": "068e4924091ec7858d105b18581abf1a8605b2dc6c1dcb5cfde94d6ccbb2f587",
+    "observed_sha256": "ae3b09cd07e3be4adf8ed970da24923cf181364dd62b35ca2688fb81ae69bded",
+    "inverse_equal": true
+  }
+}

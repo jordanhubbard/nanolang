@@ -1,0 +1,11 @@
+{
+  "source": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "module_sha256": "a094d39de11b0351b5cfe8e416abb41550e8f9e8d8520ab5c5b795c52e436ae8",
+  "image_sha256": "22c6d474dbc4fdcc6dddadcafe1f131ef0afd9cbc2e54649d8f1f79b63be6c45",
+  "expected_original_refusal": true,
+  "prior_output_preserved": true,
+  "qualification": false,
+  "candidate_integrated": false,
+  "metadata_capacity": 8192,
+  "metadata_overflow": false
+}

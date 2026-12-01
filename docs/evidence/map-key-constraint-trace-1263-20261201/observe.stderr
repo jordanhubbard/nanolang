@@ -1,0 +1,3 @@
+I trace conversion source=732507 target=732550 pair_source=791584 pair_target=732546 exact=1 alias=0 optional_payload=0 final=0 uses=31 overflow=0
+I trace key-use function=663 name=tc_global_prefix_begin offset=93 opcode=122 kind=1 operand=732546 operand_root=732546 checked=732546 checked_root=732546 map_key=732552 map_key_root=732546
+I cannot translate '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-symbol-prefix-refusal-1263-20261201/c-producer.nvm': I cannot solve aggregate storage shape conversions: I cannot convert aggregate storage string to optional at nodes 791584/732546

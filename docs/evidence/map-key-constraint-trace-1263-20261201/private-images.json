@@ -1,0 +1,205 @@
+{
+  "nvm2c": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nvm2c",
+    "bytes": 6700136,
+    "sha256": "22c6d474dbc4fdcc6dddadcafe1f131ef0afd9cbc2e54649d8f1f79b63be6c45",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "vm-vmd_client.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/vm-vmd_client.o",
+    "bytes": 35704,
+    "sha256": "eaae5162e8873d96852d01a0e1e13d5879048dc054f8dbf977e837e68f78714d",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "nano_vm": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nano_vm",
+    "bytes": 26083472,
+    "sha256": "6ab05677787ecd6e7825b2c1acfe58ecb3fc99fdf6a7074cd70444439506987b",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "nvm2c_shape.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nvm2c_shape.o",
+    "bytes": 134520,
+    "sha256": "fab74d7e8da17f597526f70c68af61ec988aab52137dc19f4910f4ebccb2ac1b",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "nvm2c.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/nvm2c.o",
+    "bytes": 2275776,
+    "sha256": "32ed986be612ed6ed2ce8b13e9b72a6eb775bc3deb06b11a23b86f89528505d4",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "vm-main.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/vm-main.o",
+    "bytes": 153552,
+    "sha256": "9f6abe56f88e3c0253ca3ace78945c17a8626118114c778a1bc823d59f98a623",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "vm-vmd_protocol.o": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/vm-vmd_protocol.o",
+    "bytes": 21104,
+    "sha256": "dc6843afd900ba8f0efe4a31a89f372b090450ff80cfaa901a732ef78c75ec0b",
+    "elf_machine": 183,
+    "asan_marker": false
+  },
+  "runtime-controls/key-5-missing-0-get-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-get-native",
+    "bytes": 147752,
+    "sha256": "4824d13bfb1dc14ae4623bb74a623b6c248d1c2e34a6945c2faa3aa3d90b7b52",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/pair-5-1-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-5-1-native",
+    "bytes": 131120,
+    "sha256": "d606788ff856bee224c9f84fb2b34bd06055434c9423f334162a843542221d1d",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-5-missing-1-delete-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-delete-native",
+    "bytes": 143016,
+    "sha256": "0bf29e30ec01541a4bc91b39761487443c548f21de4756f2ba6cce8efef56eb0",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/pair-5-5-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-5-5-native",
+    "bytes": 130368,
+    "sha256": "3013bd3ed639bf1f0f814fc2f79b70b0c737061d9e79f9e51fde86d28cbd1e41",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-1-missing-0-delete-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-delete-native",
+    "bytes": 142528,
+    "sha256": "863219b176d824073db3c8443953568042d82f864e886e4ba32103733f0edbd9",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-5-missing-0-has-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-has-native",
+    "bytes": 141840,
+    "sha256": "fa7a3106a2c7b8f7cbe5b85e6eac0263fc868c16ea0ee9410159127e4e843bde",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-5-missing-1-set-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-set-native",
+    "bytes": 142040,
+    "sha256": "be990b306489fc0190198601c623358b7d91f282f3c701749c083743327c377e",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/pair-1-1-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-1-1-native",
+    "bytes": 127576,
+    "sha256": "e18d9de7a36f533a93fdba17b6c7bb95db16073394d9f5b25e5ec3306c0fd132",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-1-missing-1-has-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-has-native",
+    "bytes": 139720,
+    "sha256": "e087c1bdcaf9b8863a689acbcd92a0a96d7a3d2b087d07d2c1d4184fe023cf7a",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-5-missing-0-set-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-set-native",
+    "bytes": 143248,
+    "sha256": "35d2fc175e7eee8b37bf2e2d4ffd2502c7aa0d218376ff3e03dd41e18221b286",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-1-missing-1-delete-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-delete-native",
+    "bytes": 141312,
+    "sha256": "613668a011ff8338c3c5f4fc668da9e62631efbcbba6bb9ab72a108c5ee96b15",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-1-missing-1-set-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-set-native",
+    "bytes": 142568,
+    "sha256": "0b2d93a002878e7178d49f3ff763fb7b4a4be3b9bc85764d5bdda74fc1cc8340",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-1-missing-0-get-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-get-native",
+    "bytes": 148048,
+    "sha256": "3ccf3ce17744ae018e2ca9634c06234e26f74e4bde85860eca01c232f2091db6",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-1-missing-0-set-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-set-native",
+    "bytes": 143776,
+    "sha256": "b13fdfeac36eb3fb87902bca61d39bc2c59989c9029b755f59a1165b1423362f",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-1-missing-0-has-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-0-has-native",
+    "bytes": 140928,
+    "sha256": "6dfc88b907f888bedc6e4549b86c0cd4a3ad606d9125f481787f4afce5182df4",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-1-missing-1-get-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-1-missing-1-get-native",
+    "bytes": 144960,
+    "sha256": "828ba964b1381caebff782f9812ee227d60fec42551cc17c813312632b0b6d84",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/pair-1-5-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/pair-1-5-native",
+    "bytes": 127016,
+    "sha256": "ba3dfda37d5e545b260f57d3f2439c41d6355e6b4d5b48c55ed010f3d68b7fe4",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-5-missing-1-get-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-get-native",
+    "bytes": 144672,
+    "sha256": "b0894a4339f3104cd61436770d1505b73aa7848a3ce21056a5f671ca877a5e17",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-5-missing-0-delete-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-0-delete-native",
+    "bytes": 144200,
+    "sha256": "c208c6f5ff2531c59434aba3a9bfeadd93bc881e5ff8b8aff592e19ee59a7ec0",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "runtime-controls/key-5-missing-1-has-native": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/runtime-controls/key-5-missing-1-has-native",
+    "bytes": 140656,
+    "sha256": "db56d2d12cd92367963ed52333a90bac4ab1cdb0d73635e2db02f5003e62d379",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "static-field-controls-final/field-5-guard": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/static-field-controls-final/field-5-guard",
+    "bytes": 137440,
+    "sha256": "5b0414c1161b78351dfe1bb4ed171f120f67e8d864a145879aeab4021e87967d",
+    "elf_machine": 183,
+    "asan_marker": true
+  },
+  "static-field-controls-final/field-1-guard": {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/map-key-constraint-trace-1263-20261201/static-field-controls-final/field-1-guard",
+    "bytes": 133960,
+    "sha256": "f48600188d0ad152d1e9f425f93222230dfc12df68586bfa0de2267c7310914a",
+    "elf_machine": 183,
+    "asan_marker": true
+  }
+}

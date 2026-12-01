@@ -1,0 +1,9 @@
+{
+  "source": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "image_sha256": "6ab05677787ecd6e7825b2c1acfe58ecb3fc99fdf6a7074cd70444439506987b",
+  "input_guard_equal": true,
+  "retained_inputs": 162,
+  "new_entry_objects": 3,
+  "qualification": false,
+  "cold_build": false
+}
