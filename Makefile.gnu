@@ -5676,6 +5676,15 @@ test-native-absent-map-keys: nano_vm nvm2c bin/nanoisa
 
 test-units: test-native-absent-map-keys
 
+.PHONY: test-source-array-bounds test-source-array-bounds-all-producers
+test-source-array-bounds: $(COMPILER_C) nano_virt nano_vm nvm2c $(BIN_DIR)/nanoisa
+	python3 -m unittest -v tests.test_source_array_bounds
+
+test-source-array-bounds-all-producers: bootstrap3 nanoisa_emit nano_virt nano_vm nvm2c $(BIN_DIR)/nanoisa
+	NANO_SOURCE_BOUNDS_PRODUCERS=nano_virt,nanoisa_emit,nanoc_stage1,nanoc_stage2 python3 -m unittest -v tests.test_source_array_bounds
+
+test-units: test-source-array-bounds
+
 .PHONY: test-map-scalar-runtime
 test-map-scalar-runtime:
 	python3 -m unittest -v tests.test_map_scalar_runtime

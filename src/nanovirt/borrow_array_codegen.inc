@@ -103,7 +103,11 @@ static bool borrow_array_builtin(BorrowCG *b,ASTNode *n,uint8_t *out) {
         if(!borrow_array_value_matches(b,tag,element)){borrow_error(b,n,"the exact array mutation element");return true;}
     }
     if(b->cg->had_error)return true;
-    emit_op(b->cg,op);b->expression_layout=type;*out=TAG_ARRAY;
+    if(op==OP_ARR_GET) {
+        if(!borrow_source_array_read(b))return true;
+    }
+    else emit_op(b->cg,op);
+    b->expression_layout=type;*out=TAG_ARRAY;
     if(op==OP_ARR_LEN){*out=TAG_INT;b->expression_layout=NVM_V2_NO_INDEX;}
     if(op==OP_ARR_GET || op==OP_ARR_POP){*out=element.tag;b->expression_layout=element.layout;}
     if(op==OP_ARR_SET){emit_op(b->cg,OP_POP);*out=TAG_VOID;b->expression_layout=NVM_V2_NO_INDEX;}

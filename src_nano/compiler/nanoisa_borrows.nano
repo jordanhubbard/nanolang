@@ -85,6 +85,7 @@ let mut nb_loop_pending: array<bool> = []
 let mut nb_loop_breaks: int = 0
 let mut nb_transfers_owner: bool = false
 let mut nb_control_depth: int = 0
+let mut nb_source_read_slot: int = -1
 let mut nb_next_label: int = 0
 let mut nb_result: int = 1
 
@@ -371,6 +372,7 @@ fn nb_slot(name: string, tag: int, layout: int, mode: int, mutable: bool) -> int
     return index
 }
 fn nb_reset_locals() -> int {
+    set nb_source_read_slot -1
     set nb_borrow_calls [] set nb_borrow_arguments [] set nb_borrow_ordinals [] set nb_read_ids [] set nb_write_ids []
     set nb_affine_function -1 set nb_affine_enabled false set nb_affine_ids []
     set nb_control_depth 0 set nb_handler_depth 0 set nb_loop_handler_depth 0
@@ -381,7 +383,7 @@ fn nb_reset_locals() -> int {
     set nb_live [] set nb_disposal_pending [] set nb_mutable [] set nb_code "" set nb_returned false set nb_transfers_owner false
     return 0
 }
-shadow nb_reset_locals { let _: int = (nb_reset_locals) assert (== (array_length nb_names) 0) assert (== (array_length nb_disposal_pending) 0) assert (not nb_returned) }
+shadow nb_reset_locals { set nb_source_read_slot 7 let _: int = (nb_reset_locals) assert (== nb_source_read_slot -1) assert (== (array_length nb_names) 0) assert (== (array_length nb_disposal_pending) 0) assert (not nb_returned) }
 shadow nb_slot { let _: int = (nb_reset_locals) assert (== (nb_slot "answer" 1 4294967295 0 true) 0) assert (at nb_mutable 0) assert (not (at nb_disposal_pending 0)) assert (== (at nb_tags 0) 1) let _: int = (nb_reset_locals) }
 # I emit zero-width name markers; names remain advisory lexical facts.
 fn nb_name_begin(slot: int, name: string) -> int {
@@ -1903,7 +1905,25 @@ fn nb_expr(parser: Parser, id: int, kind: int) -> int {
                 let index: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start 1))
                 if (!= (nb_expr parser values_arg.node_id values_arg.node_type) 7) { return (nb_fail "an exact FLOAT array") }
                 if (!= (nb_expr parser index.node_id index.node_type) 1) { return (nb_fail "an integer array index") }
-                # I retain the runtime FLOAT-or-VOID obligation at this raw projection.
+                # I guard this source read; the raw opcode and conservative
+                # FLOAT-or-VOID analysis remain unchanged.
+                if (< nb_source_read_slot 0) { set nb_source_read_slot (nb_slot "" 1 4294967295 0 false) }
+                let scratch: int = nb_source_read_slot
+                let missing: string = (nb_label)
+                let valid: string = (nb_label)
+                let _: int = (nb_op1 "STORE_LOCAL" scratch)
+                let _: int = (nb_emit "DUP\n  ARR_LEN")
+                let _: int = (nb_op1 "LOAD_LOCAL" scratch)
+                let _: int = (nb_emit (nb_profile_opcode "GT" 1))
+                let _: int = (nb_emit (+ "JMP_FALSE " missing))
+                let _: int = (nb_op1 "LOAD_LOCAL" scratch)
+                let _: int = (nb_emit "PUSH_I64 0")
+                let _: int = (nb_emit (nb_profile_opcode "GE" 1))
+                let _: int = (nb_emit (+ "JMP_TRUE " valid))
+                let _: int = (nb_emit (+ missing ":"))
+                let _: int = (nb_emit "PUSH_BOOL 0\n  ASSERT")
+                let _: int = (nb_emit (+ valid ":"))
+                let _: int = (nb_op1 "LOAD_LOCAL" scratch)
                 let _: int = (nb_emit "ARR_GET") return 3
             }
             if (and (== (parser_get_identifier parser call.function).name "not") (and (not (nb_value_bound "not")) (< (nb_function_index parser "not") 0))) {
