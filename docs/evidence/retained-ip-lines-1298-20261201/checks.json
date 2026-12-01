@@ -1,0 +1,13 @@
+{
+  "new_product_runs": 0,
+  "mapped_child_image_samples": 381,
+  "original_child_samples": 469,
+  "original_denominator_equal": true,
+  "hotspot_counts_equal": true,
+  "explicit_final_cleanup_samples": 9,
+  "caller_offset": "0x1fdf",
+  "elf_caller": "0xab27f",
+  "call_instruction": "0xab27c bl env_clear_variables",
+  "main_source_bound": true,
+  "source_files_bound": 9
+}

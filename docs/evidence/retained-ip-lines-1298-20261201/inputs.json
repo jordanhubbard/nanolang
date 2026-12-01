@@ -1,0 +1,22 @@
+{
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/diagnostic/command/cpu-profile/script-no-inline.stdout": {
+    "bytes": 3538777,
+    "sha256": "8976ccea44e1bfbdacb05ccaf8612442e33b7e9bff0c710cb0f95555471c8610"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c": {
+    "bytes": 28190776,
+    "sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/child-analysis.json": {
+    "bytes": 14051,
+    "sha256": "050823cd6ed9089bf84e0e7f8bd1b34831708a2d4c6ce9c125e3c35cc78dc0b6"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/symbolization-reconciliation.json": {
+    "bytes": 14921,
+    "sha256": "9e3a3af42cc7057b132bb38d98fca47317d98fae5b6718108a4f972396711fd9"
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/outcome-scope.json": {
+    "bytes": 978,
+    "sha256": "d6476355cca9a84f4432a3c6c6e2bb3ac410f271083ea5f3ceca9aa5e98a92b9"
+  }
+}

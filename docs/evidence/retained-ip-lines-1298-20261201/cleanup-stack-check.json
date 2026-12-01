@@ -1,0 +1,138 @@
+{
+  "matching_stack_counts": {
+    "run_shadow_tests_scope": 14,
+    "env_clear_variables": 9,
+    "journal_retire_entry": 4
+  },
+  "explicit_cleanup_rows": [
+    {
+      "identity": [
+        "3896243",
+        "236766.372852",
+        "48549336"
+      ],
+      "names": [
+        "env_release_array",
+        "env_reclaim_static_arrays",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    },
+    {
+      "identity": [
+        "3896243",
+        "236766.390165",
+        "62714913"
+      ],
+      "names": [
+        "env_release_array",
+        "env_reclaim_static_arrays",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    },
+    {
+      "identity": [
+        "3896243",
+        "236766.409792",
+        "72414038"
+      ],
+      "names": [
+        "env_release_array",
+        "env_reclaim_static_arrays",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    },
+    {
+      "identity": [
+        "3896243",
+        "236766.428707",
+        "72709974"
+      ],
+      "names": [
+        "env_release_array",
+        "env_reclaim_static_arrays",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    },
+    {
+      "identity": [
+        "3896243",
+        "236766.449886",
+        "79923631"
+      ],
+      "names": [
+        "malloc_consolidate",
+        "_int_free_maybe_consolidate.part.0",
+        "cfree@GLIBC_2.17",
+        "env_reclaim_static_arrays",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    },
+    {
+      "identity": [
+        "3896243",
+        "236766.471226",
+        "79434046"
+      ],
+      "names": [
+        "gc_is_managed",
+        "gc_release",
+        "journal_retire_entry",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    },
+    {
+      "identity": [
+        "3896243",
+        "236766.491591",
+        "77774638"
+      ],
+      "names": [
+        "_int_free",
+        "cfree@GLIBC_2.17",
+        "gc_release",
+        "journal_retire_entry",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    },
+    {
+      "identity": [
+        "3896243",
+        "236766.512954",
+        "81711934"
+      ],
+      "names": [
+        "gc_is_managed",
+        "gc_release",
+        "journal_retire_entry",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    },
+    {
+      "identity": [
+        "3896243",
+        "236766.534420",
+        "82089841"
+      ],
+      "names": [
+        "gc_is_managed",
+        "gc_release",
+        "journal_retire_entry",
+        "env_clear_variables",
+        "compile_file"
+      ]
+    }
+  ],
+  "limits": [
+    "Truncated8192byte DWARF stacks; absent frames do not prove no cleanup",
+    "An env_clear_variables frame can occur inside callbacks; do not equate it with final supervised cleanup",
+    "Perf/app clocks not cross-calibrated; no time-window partition"
+  ]
+}
