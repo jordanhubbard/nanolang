@@ -1903,27 +1903,37 @@ fn nb_expr(parser: Parser, id: int, kind: int) -> int {
                 if (!= call.arg_count 2) { return (nb_fail "an exact FLOAT array and integer index") }
                 let values_arg: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
                 let index: ASTStmtRef = (parser_get_call_arg parser (+ call.arg_start 1))
+                let mut zero_index: bool = false
+                if (== index.node_type ParseNodeType.PNODE_NUMBER) {
+                    set zero_index (== (parser_get_number parser index.node_id).value "0")
+                }
                 if (!= (nb_expr parser values_arg.node_id values_arg.node_type) 7) { return (nb_fail "an exact FLOAT array") }
-                if (!= (nb_expr parser index.node_id index.node_type) 1) { return (nb_fail "an integer array index") }
-                # I guard this source read; the raw opcode and conservative
-                # FLOAT-or-VOID analysis remain unchanged.
-                if (< nb_source_read_slot 0) { set nb_source_read_slot (nb_slot "" 1 4294967295 0 false) }
+                if (not zero_index) {
+                    if (!= (nb_expr parser index.node_id index.node_type) 1) { return (nb_fail "an integer array index") }
+                    if (< nb_source_read_slot 0) { set nb_source_read_slot (nb_slot "" 1 4294967295 0 false) }
+                }
                 let scratch: int = nb_source_read_slot
                 let missing: string = (nb_label)
                 let valid: string = (nb_label)
-                let _: int = (nb_op1 "STORE_LOCAL" scratch)
+                if (not zero_index) { let _: int = (nb_op1 "STORE_LOCAL" scratch) }
                 let _: int = (nb_emit "DUP\n  ARR_LEN")
-                let _: int = (nb_op1 "LOAD_LOCAL" scratch)
+                if zero_index { let _: int = (nb_emit "PUSH_I64 0") }
+                else { let _: int = (nb_op1 "LOAD_LOCAL" scratch) }
                 let _: int = (nb_emit (nb_profile_opcode "GT" 1))
-                let _: int = (nb_emit (+ "JMP_FALSE " missing))
-                let _: int = (nb_op1 "LOAD_LOCAL" scratch)
-                let _: int = (nb_emit "PUSH_I64 0")
-                let _: int = (nb_emit (nb_profile_opcode "GE" 1))
-                let _: int = (nb_emit (+ "JMP_TRUE " valid))
-                let _: int = (nb_emit (+ missing ":"))
+                if zero_index {
+                    let _: int = (nb_emit (+ "JMP_TRUE " valid))
+                } else {
+                    let _: int = (nb_emit (+ "JMP_FALSE " missing))
+                    let _: int = (nb_op1 "LOAD_LOCAL" scratch)
+                    let _: int = (nb_emit "PUSH_I64 0")
+                    let _: int = (nb_emit (nb_profile_opcode "GE" 1))
+                    let _: int = (nb_emit (+ "JMP_TRUE " valid))
+                    let _: int = (nb_emit (+ missing ":"))
+                }
                 let _: int = (nb_emit "PUSH_BOOL 0\n  ASSERT")
                 let _: int = (nb_emit (+ valid ":"))
-                let _: int = (nb_op1 "LOAD_LOCAL" scratch)
+                if zero_index { let _: int = (nb_emit "PUSH_I64 0") }
+                else { let _: int = (nb_op1 "LOAD_LOCAL" scratch) }
                 let _: int = (nb_emit "ARR_GET") return 3
             }
             if (and (== (parser_get_identifier parser call.function).name "not") (and (not (nb_value_bound "not")) (< (nb_function_index parser "not") 0))) {

@@ -392,15 +392,17 @@ static int borrow_slot(BorrowCG *b,const char *name,uint8_t tag,uint32_t layout,
     unsigned i=b->count++;b->projection_parent[i]=-1;b->projection_field[i]=-1;b->advisory_names[i]=NULL;b->name_open[i]=false;b->names[i]=name;b->tags[i]=tag;b->layouts[i]=layout;
     b->variants[i]=-1;b->modes[i]=mode;b->live[i]=true;b->disposal_pending[i]=false;b->mutable[i]=mutable;return (int)i;
 }
-static bool borrow_source_array_read(BorrowCG *b) {
-    if(!b->source_read_slot_plus_one) {
+static bool borrow_source_array_read(BorrowCG *b, ASTNode *source_index) {
+    bool zero_index=source_index->type==AST_NUMBER && source_index->as.number==0;
+    if(!zero_index && !b->source_read_slot_plus_one) {
         int slot=borrow_slot(b,NULL,TAG_INT,NVM_V2_NO_INDEX,0,false);
         if(b->cg->had_error)return false;
         b->source_read_slot_plus_one=(unsigned)slot+1;
     }
-    emit_source_array_read(b->cg,(uint16_t)(b->source_read_slot_plus_one-1),
+    emit_source_array_read(b->cg,(uint16_t)(b->source_read_slot_plus_one?b->source_read_slot_plus_one-1:0),
         (NanoOpcode)borrow_scalar_opcode(b,OP_GT,TAG_INT),
-        (NanoOpcode)borrow_scalar_opcode(b,OP_GE,TAG_INT));
+        (NanoOpcode)borrow_scalar_opcode(b,OP_GE,TAG_INT),
+        zero_index);
     return !b->cg->had_error;
 }
 /* I retain lexical positions, not runtime owner liveness. */
@@ -907,9 +909,10 @@ static uint8_t borrow_expr(BorrowCG *b,ASTNode *n) {
        n->as.call.name && !strcmp(n->as.call.name,"at") &&
        borrow_function_index(b,"at")<0 && !borrow_value_bound(b,"at")) {
         if(n->as.call.arg_count!=2 || borrow_expr(b,n->as.call.args[0])!=TAG_ARRAY ||
-           borrow_expr(b,n->as.call.args[1])!=TAG_INT) {borrow_error(b,n,"an exact FLOAT array and integer index");return TAG_VOID;}
+           (!(n->as.call.args[1]->type==AST_NUMBER && n->as.call.args[1]->as.number==0) &&
+            borrow_expr(b,n->as.call.args[1])!=TAG_INT)) {borrow_error(b,n,"an exact FLOAT array and integer index");return TAG_VOID;}
         /* I keep conservative FLOAT-or-VOID facts while guarding this source read. */
-        if(!borrow_source_array_read(b))return TAG_VOID;
+        if(!borrow_source_array_read(b,n->as.call.args[1]))return TAG_VOID;
         return TAG_FLOAT;
     }
     if(n->type==AST_CALL && b->value_graph && !n->as.call.func_expr &&

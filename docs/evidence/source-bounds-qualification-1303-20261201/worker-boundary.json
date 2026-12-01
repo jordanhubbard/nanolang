@@ -1,0 +1,8 @@
+{
+  "fence": 194,
+  "last_native_guards_utc": "2026-12-01T21:27:27.074204+00:00",
+  "last_renewed_expiry_utc": "2026-12-01T21:39:44.930917+00:00",
+  "all_native_jobs_terminal_before_expiry": true,
+  "late_release_result": "lease-lost after idle expiry",
+  "may_reuse_lease": false
+}
