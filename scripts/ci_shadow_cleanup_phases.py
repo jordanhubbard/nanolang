@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 from pathlib import Path
 import shutil
 import signal
@@ -103,10 +104,37 @@ def product_guard(root, out):
         'excluded_observer_files': sorted(OBSERVERS), 'qualification': False})
 
 
-def observe(root, out):
+def original_test_environment(root, out):
+    """I read the original recipe's exports through its unchanged Makefile."""
+    reporter = out / 'original-test-environment.py'
+    reporter.write_text('import json, os\nprint(json.dumps({name: os.environ.get(name) '
+                        'for name in ("NANO_BUILD_CACHE", "LDFLAGS", "CC")}))\n')
+    extension = out / 'original-test-environment.mk'
+    target = '__nano_observe_original_test_environment'
+    extension.write_text('.PHONY: ' + target + '\n' + target + ':\n\t@python3 ' +
+                         shlex.quote(str(reporter)) + '\n')
+    environment = dict(os.environ)
+    for name in ('GH_TOKEN', 'GITHUB_TOKEN'):
+        environment.pop(name, None)
+    command = ['make', '--no-print-directory', '-f', 'Makefile.gnu', '-f', str(extension),
+               'CC=' + (environment.get('CC') or 'cc'), target]
+    lifecycle.captured(command, out, 'original-test-environment', cwd=root,
+                       env=environment, timeout=30)
+    selected = json.loads((out / 'original-test-environment.stdout').read_text())
+    lifecycle.save(out / 'original-test-environment.json', {'argv': command, 'exports': selected})
+    assert set(selected) == {'NANO_BUILD_CACHE', 'LDFLAGS', 'CC'}
+    assert all(isinstance(value, str) for value in selected.values())
+    assert selected['NANO_BUILD_CACHE'] == str(root / 'obj/module_cache'), selected
+    assert selected['CC'] == (environment.get('CC') or 'cc'), selected
+    print(json.dumps({'original_test_make_exports': selected}), flush=True)
+    return selected
+
+
+def observe(root, out, test_environment):
     assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS', '10') == '10'
     environment = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1', NANO_TRACE_BUILD='1',
                        TMPDIR=str(out / 'scratch'))
+    environment.update(test_environment)
     for name in ('GH_TOKEN', 'GITHUB_TOKEN', 'NANO_SHADOW_TRACE'):
         environment.pop(name, None)
     (out / 'scratch').mkdir()
@@ -114,7 +142,8 @@ def observe(root, out):
                '-o', str(out / 'emitter-diagnostic')]
     result = {'argv': command, 'qualification': False, 'command_timeout_seconds': 300,
               'shadow_seconds': 10, 'terminal': False, 'phase_trace': True,
-              'per_shadow_trace': False, 'module_build_evidence_trace': True}
+              'per_shadow_trace': False, 'module_build_evidence_trace': True,
+              'original_test_make_exports': test_environment}
     start = time.monotonic()
     with (out / 'compiler.stdout').open('wb') as stdout, (out / 'compiler.stderr').open('wb') as stderr:
         process = subprocess.Popen(command, cwd=root, env=environment,
@@ -247,7 +276,8 @@ def main():
     assert observed_before == expected
     lifecycle.save(out / 'observed-before.json', observed_before)
     try:
-        observe(root, out)
+        test_environment = original_test_environment(root, out)
+        observe(root, out, test_environment)
     finally:
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:

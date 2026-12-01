@@ -1,0 +1,26 @@
+{
+  "run": 46553473710,
+  "job": 142322540077,
+  "artifact": 15442437233,
+  "bytes": 80654757,
+  "sha256": "a4219a1b25fe63b959503cd8b38143de0899f07595cc51f16e0b316410110507",
+  "members": 638,
+  "all_members_verified": true,
+  "strict_identities_and_actual_ARM64_images_verified": true,
+  "six_alias_restorations_verified": true,
+  "all604_mirror_files_verified": true,
+  "accepted_publication_prerequisites": [
+    "I checked build evidence: phase=publish-preprocessing expected=10430729377168146643 observed=10430729377168146643 accepted=1",
+    "I checked build evidence: phase=publish-context expected=34632250244791477 observed=34632250244791477 accepted=1",
+    "I checked build evidence: phase=record-dependencies expected=1 observed=1 accepted=1",
+    "I checked build evidence: phase=record-link-inputs expected=1 observed=1 accepted=1",
+    "I checked build evidence: phase=record-write expected=1 observed=1 accepted=1"
+  ],
+  "remaining_failure_interval": "generation sync through pointer rename, before published=true",
+  "exclusive_failing_syscall_proven": false,
+  "effective_prior_cache_recorded": false,
+  "compiler_exit": 1,
+  "compiler_seconds": 1.5389889170000401,
+  "cleanup_measured": false,
+  "qualification": false
+}

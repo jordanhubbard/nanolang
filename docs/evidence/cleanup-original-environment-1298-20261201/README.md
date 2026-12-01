@@ -1,0 +1,13 @@
+# My original Make environment for cleanup observation
+
+I verify diagnostic46553473710/job142322540077 at observere2032d60. Artifact15442437233 is80,654,757bytes, SHA-256 `a4219a1b25fe63b959503cd8b38143de0899f07595cc51f16e0b316410110507`,638 safe unique members. I verify every member SHA/CRC, actual ARM64 C-seed/object hashes, all strict before/after identities, six completed cache-link restorations and604 preserved mirror contents. It still exits1 in1.538989s before shadow dispatch.
+
+The existing build trace now reports publish-preprocessing, publish-context, dependency/link-input checks and record-write accepted1, then the generic std-publication refusal. This narrows the remaining interval to generation sync, generation absence/rename, cache sync, pointer creation or pointer rename. It does not identify one failing syscall. Raw stderr and phase evidence are retained; cleanup remains unmeasured.
+
+My original qualification target runs through Make. The unchanged Makefile exports its absolute obj/module_cache and LDFLAGS; its command-line CC is inherited by the test recipe. A separate completed make build cannot export those values back into my direct Python observer. Earlier direct probes did not record their effective cache selection. I treat the missing environment propagation as a fidelity correction and infer neither an exclusive publication cause nor a paired timing comparison.
+
+I capture exactly NANO_BUILD_CACHE, LDFLAGS and CC through an observation-only phony reporter included alongside the pinned Makefile. It has no prerequisites and builds no product. I require the cache to equal the parent of my six restored cache bases, record the selected values, remove tokens from this helper's environment, and apply those three values to the original compiler command. Compiler identity still comes from actual selected-tool hashes; the CC string check confirms propagation only.
+
+My real-Makefile positive control captures the expected cache/compiler/link flags. An unexpected cache override refuses before any compiler command and creates no cache directory. Actual Claude CLI static review `0146849a-1476-414b-b212-b594172214ab` finds no hard blocker for one next diagnostic and checks propagation through observe/finally. It makes no runtime-cause claim. These controls and exact helper files are retained here.
+
+I keep the existing build-evidence trace, compiler300/default10, diagnostic build300 and all source/tool/image/publication checks. I change no C/Nano input or loader source; Puck retains #1252. The next target must actually confirm its environment and execution. Full original cache gates and Linux bootstrap/native are separately verified; the original Darwin emitter failure and final release acceptance remain open.
