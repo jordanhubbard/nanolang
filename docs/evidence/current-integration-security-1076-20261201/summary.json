@@ -1,0 +1,32 @@
+{
+  "captured_head_count": 20,
+  "current_release_prs_in_dated_scope_snapshot": 18,
+  "provider_conclusions": {
+    "failure": 8,
+    "success": 5,
+    "neutral": 7
+  },
+  "visible_occurrence_rows": 105,
+  "distinct_visible_incidents": 10,
+  "classification": {
+    "visible_occurrences": 105,
+    "unique_incidents": 10,
+    "classifications": {
+      "recomputed compiler-object SHA256": 12,
+      "recomputed Git source SHA256": 16,
+      "declared object digest metadata": 77
+    },
+    "locally_closed_object_payloads": 6,
+    "full_historical_report_coverage": false,
+    "integrated_security_acceptance": false
+  },
+  "object_payload_count": 6,
+  "object_payload_packed_bytes": 60584,
+  "full_historical_report_coverage": false,
+  "release_security_accepted": false,
+  "fixture_budget_decision_enacted": false,
+  "capture_response_file_write_interval_utc": {
+    "first": "2026-12-01T15:44:22.687161+00:00",
+    "last": "2026-12-01T15:44:26.893721+00:00"
+  }
+}

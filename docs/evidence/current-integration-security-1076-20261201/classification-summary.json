@@ -1,0 +1,12 @@
+{
+  "visible_occurrences": 105,
+  "unique_incidents": 10,
+  "classifications": {
+    "recomputed compiler-object SHA256": 12,
+    "recomputed Git source SHA256": 16,
+    "declared object digest metadata": 77
+  },
+  "locally_closed_object_payloads": 6,
+  "full_historical_report_coverage": false,
+  "integrated_security_acceptance": false
+}

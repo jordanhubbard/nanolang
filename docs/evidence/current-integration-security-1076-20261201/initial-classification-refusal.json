@@ -1,0 +1,54 @@
+{
+  "reason": "I stopped on source-path spellings not admitted by my initial parser; I retain the exact keys and references without flagged values.",
+  "rows": [
+    {
+      "pr": 1132,
+      "key": "src_nano/compiler/token_value_bytes.nano",
+      "commit": "3c3f1edae92125dd44cf392ddc0f160a2868e129",
+      "source_file": "docs/evidence/collection-aot-20261109/corrected-gcc-source-deadline.json",
+      "line": 191
+    },
+    {
+      "pr": 1124,
+      "key": "src_nano/compiler/token_value_bytes.nano",
+      "commit": "7156b9d15fd3722efc5f205cde8d3bbc0816a789",
+      "source_file": "docs/evidence/source-shadow-profile-20261109/observation.json",
+      "line": 48
+    },
+    {
+      "pr": 1124,
+      "key": "src_nano/compiler/token_value_bytes.nano",
+      "commit": "7156b9d15fd3722efc5f205cde8d3bbc0816a789",
+      "source_file": "docs/evidence/source-shadow-profile-20261109/observation.json",
+      "line": 120
+    },
+    {
+      "pr": 1124,
+      "key": "src_nano/compiler/token_value_bytes.nano",
+      "commit": "e653524a3096a224f675490e6c95ae0ad4d8c6b5",
+      "source_file": "docs/evidence/source-shadow-profile-20261109/revised-observation.json",
+      "line": 55
+    },
+    {
+      "pr": 1124,
+      "key": "src_nano/compiler/token_value_bytes.nano",
+      "commit": "e653524a3096a224f675490e6c95ae0ad4d8c6b5",
+      "source_file": "docs/evidence/source-shadow-profile-20261109/import-refusal-revised-observation.json",
+      "line": 53
+    },
+    {
+      "pr": 1124,
+      "key": "src_nano/compiler/token_value_bytes.nano",
+      "commit": "e653524a3096a224f675490e6c95ae0ad4d8c6b5",
+      "source_file": "docs/evidence/source-shadow-profile-20261109/revised-observation.json",
+      "line": 129
+    },
+    {
+      "pr": 1124,
+      "key": "src_nano/compiler/token_value_bytes.nano",
+      "commit": "e653524a3096a224f675490e6c95ae0ad4d8c6b5",
+      "source_file": "docs/evidence/source-shadow-profile-20261109/import-refusal-revised-observation.json",
+      "line": 126
+    }
+  ]
+}

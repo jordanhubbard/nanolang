@@ -1,0 +1,44 @@
+{
+  "42490735": {
+    "path": "objects/42490735.o.gz",
+    "bytes": 78152,
+    "packed_bytes": 17900,
+    "packed_sha256": "fabbc97081dc187cb64380b6debdcb821d386990b8c43a7e6f982ee0cc740392",
+    "architecture": "ELF64 ARM64 relocatable"
+  },
+  "42490736": {
+    "path": "objects/42490736.o.gz",
+    "bytes": 12104,
+    "packed_bytes": 3611,
+    "packed_sha256": "104a403ab022a49a6b616a9c4ec92d3f6a23bff01a75aac2e40cf271dbbc1891",
+    "architecture": "ELF64 ARM64 relocatable"
+  },
+  "42490737": {
+    "path": "objects/42490737.o.gz",
+    "bytes": 28984,
+    "packed_bytes": 9248,
+    "packed_sha256": "9ae22f83521942a4cae8be32c7029d2d1f685d43120d506d6fbcfd1e9809cf22",
+    "architecture": "ELF64 ARM64 relocatable"
+  },
+  "42490738": {
+    "path": "objects/42490738.o.gz",
+    "bytes": 77960,
+    "packed_bytes": 17880,
+    "packed_sha256": "a6937566dafafbf7b622afa9fb41dd7fa3cbd5452ac85610f65c3fef832b07d0",
+    "architecture": "ELF64 ARM64 relocatable"
+  },
+  "42490739": {
+    "path": "objects/42490739.o.gz",
+    "bytes": 9232,
+    "packed_bytes": 2674,
+    "packed_sha256": "297456d1af443f69cc7d1e547b799b569a4b97f12e6dbde35db91aeac46c4193",
+    "architecture": "ELF64 ARM64 relocatable"
+  },
+  "42490740": {
+    "path": "objects/42490740.o.gz",
+    "bytes": 29168,
+    "packed_bytes": 9271,
+    "packed_sha256": "b6285f8bb7eaac6f9b401b5c368a42961f468cc79729593066e36259437606ec",
+    "architecture": "ELF64 ARM64 relocatable"
+  }
+}

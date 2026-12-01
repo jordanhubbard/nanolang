@@ -1,0 +1,13 @@
+{
+  "code_scanning_query": "GitGuardian tool filter",
+  "code_scanning_response": [
+    {
+      "message": "no analysis found",
+      "documentation_url": "https://docs.github.com/rest/code-scanning/code-scanning#list-code-scanning-alerts-for-a-repository",
+      "status": "404"
+    }
+  ],
+  "native_secret_alert_metadata_rows": 0,
+  "native_query_exit_code": 0,
+  "github_endpoints_do_not_clear_gitguardian": true
+}
