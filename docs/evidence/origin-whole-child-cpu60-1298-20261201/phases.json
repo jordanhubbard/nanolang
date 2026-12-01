@@ -1,0 +1,86 @@
+[
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "dispatch-start",
+    "pid": 3315887,
+    "clock_ok": true,
+    "monotonic_seconds": 279279,
+    "monotonic_nanoseconds": 180177987,
+    "value": 60
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "report-start",
+    "pid": 3315887,
+    "clock_ok": true,
+    "monotonic_seconds": 279288,
+    "monotonic_nanoseconds": 366744201,
+    "value": 1139
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "report-returned",
+    "pid": 3315887,
+    "clock_ok": true,
+    "monotonic_seconds": 279288,
+    "monotonic_nanoseconds": 366757881,
+    "value": 1
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "dispatch-returned",
+    "pid": 3315887,
+    "clock_ok": true,
+    "monotonic_seconds": 279291,
+    "monotonic_nanoseconds": 409250881,
+    "value": 1
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "completion-written",
+    "pid": 3315887,
+    "clock_ok": true,
+    "monotonic_seconds": 279291,
+    "monotonic_nanoseconds": 409280562,
+    "value": 1
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "flush-start",
+    "pid": 3315887,
+    "clock_ok": true,
+    "monotonic_seconds": 279291,
+    "monotonic_nanoseconds": 409281826,
+    "value": 0
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "flush-end",
+    "pid": 3315887,
+    "clock_ok": true,
+    "monotonic_seconds": 279291,
+    "monotonic_nanoseconds": 409283666,
+    "value": 0
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 3308106,
+    "child_pid": 3315887,
+    "clock_ok": true,
+    "monotonic_seconds": 279291,
+    "monotonic_nanoseconds": 797595495,
+    "wait_result": 3315887,
+    "wait_status": 0,
+    "reaped": true,
+    "signal": 0,
+    "exit_code": 0,
+    "parent_timeout": false,
+    "clock_failure": false,
+    "completed": true,
+    "deadline_seconds": 60,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 279279,
+    "parent_start_nanoseconds": 180030465
+  }
+]

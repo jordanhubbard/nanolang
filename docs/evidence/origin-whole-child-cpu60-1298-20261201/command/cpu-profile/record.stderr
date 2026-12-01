@@ -1,0 +1,2 @@
+[ perf record: Woken up 188 times to write data ]
+[ perf record: Captured and wrote 49.976 MB /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/command/cpu-profile/perf.data (4579 samples) ]

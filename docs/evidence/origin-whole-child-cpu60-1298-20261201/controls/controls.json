@@ -1,0 +1,60 @@
+[
+  {
+    "qualification": false,
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "print(\"complete\", flush=True)"
+    ],
+    "pid": 3308040,
+    "deadline_seconds": 5,
+    "command_timeout": false,
+    "output_complete": true,
+    "terminal": true,
+    "exit_code": 0,
+    "elapsed_seconds": 0.020748491981066763,
+    "stdout_sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observer_errors": [],
+    "sampler_stopped": true
+  },
+  {
+    "qualification": false,
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import sys; print(\"refused\", file=sys.stderr); sys.exit(23)"
+    ],
+    "pid": 3308049,
+    "deadline_seconds": 5,
+    "command_timeout": false,
+    "output_complete": true,
+    "terminal": true,
+    "exit_code": 23,
+    "elapsed_seconds": 0.019895186997018754,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "cb10ab9da8784ab28ccc42d1ad46a58bdbdf01cccf24f71a1b54dad858433f3e",
+    "observer_errors": [],
+    "sampler_stopped": true
+  },
+  {
+    "qualification": false,
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import signal; print(\"armed\", flush=True); signal.pause()"
+    ],
+    "pid": 3308053,
+    "deadline_seconds": 0.2,
+    "command_timeout": true,
+    "output_complete": true,
+    "terminal": true,
+    "deadline_observed_seconds": 0.20077384094474837,
+    "exit_code": -9,
+    "elapsed_seconds": 0.20221529598347843,
+    "stdout_sha256": "dc05a24877302a4b56f0eddb2f8fcd2e27f99514f1e284dcd7c4ff89403573a3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observer_errors": [],
+    "sampler_stopped": true
+  }
+]

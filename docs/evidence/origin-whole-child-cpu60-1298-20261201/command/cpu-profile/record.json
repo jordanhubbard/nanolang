@@ -1,0 +1,72 @@
+{
+  "qualification": false,
+  "target_pid": 3308106,
+  "perf": "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+  "perf_sha256_before": "a619a5f64865b83ff9847704527ccdb55019fce1847df3d4e39a979a642da209",
+  "sampling_changes_timing": true,
+  "sample_frequency_hz": 49,
+  "event": "armv8_pmuv3_1/cycles/u",
+  "stack_bytes": 8192,
+  "perf_version": "perf version 7.0.14\n",
+  "argv": [
+    "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+    "record",
+    "-e",
+    "armv8_pmuv3_1/cycles/u",
+    "-F",
+    "49",
+    "--call-graph",
+    "dwarf,8192",
+    "-p",
+    "3308106",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/command/cpu-profile/perf.data"
+  ],
+  "interrupt_sent": true,
+  "exit_code": -2,
+  "perf_sha256_after": "a619a5f64865b83ff9847704527ccdb55019fce1847df3d4e39a979a642da209",
+  "data_sha256": "4cab01a7da9c7adfddd749dbc06ef319bcae97d7babd46666496e1bbcce44b10",
+  "data_bytes": 52434244,
+  "report": {
+    "argv": [
+      "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+      "report",
+      "--stdio",
+      "--header",
+      "--no-children",
+      "--sort",
+      "dso,symbol",
+      "--percent-limit",
+      "0.1",
+      "-i",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/command/cpu-profile/perf.data"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "c05fe9418cdc78cbf83ed6c9937b753bd47961adbc2e77cf3efab154a7f54b3d",
+    "stderr_sha256": "19c9d979c84b0b2c6a4b0f74732c4fd4129b8235cae31732597b0b52984abe95"
+  },
+  "script": {
+    "argv": [
+      "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+      "script",
+      "-i",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/command/cpu-profile/perf.data"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "d90d59f7ae0709642d68448998c7973986d138c8562c26714f27d2f15c97893d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "buildids": {
+    "argv": [
+      "/usr/lib/linux-nvidia-7.0-tools-7.0.0-1025/perf",
+      "buildid-list",
+      "-i",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/command/cpu-profile/perf.data"
+    ],
+    "exit_code": 0,
+    "stdout_sha256": "54bce16f0f3eef1207d45e4a0ebd846cc9b03cda635f60de4458640ebb8a4af8",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual_samples": 4579,
+  "valid": true
+}

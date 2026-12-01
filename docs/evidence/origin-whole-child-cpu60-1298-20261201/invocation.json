@@ -1,0 +1,38 @@
+{
+  "source": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-normal/bin/nanoc_c",
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/emitter"
+  ],
+  "product_environment": {
+    "NANO_SHADOW_PHASE_TRACE": "1",
+    "PWD": "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201",
+    "LOGNAME": "jkh",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "HOME": "/home/jkh",
+    "NANO_SHADOW_TIMEOUT_SECONDS": "60",
+    "MFLAGS": "--no-print-directory",
+    "MAKEFLAGS": " --no-print-directory",
+    "USER": "jkh",
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/cache",
+    "SHLVL": "0",
+    "MAKELEVEL": "1",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "_": "/usr/bin/python3",
+    "TMPDIR": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/tmp"
+  },
+  "canonical_inputs": 4762,
+  "provider_source_inputs": 875,
+  "image_sha256": "2643fafeb8ebeaba63b8631dd7d9a8a7fd2d7dbcd3d9f6fa6077a4f254f5b1a5",
+  "outer_seconds": 300,
+  "diagnostic_shadow_seconds": 60,
+  "qualification": false,
+  "original10_passed": false,
+  "new_empty_private_cache": true,
+  "sampling_changes_timing": true,
+  "cpu_affinity_pinned": false,
+  "pmu_coverage": "Selected ARM PMU may omit other core types; no cross-host inference."
+}

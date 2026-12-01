@@ -1,0 +1,17 @@
+{
+  "NANO_SHADOW_PHASE_TRACE": "1",
+  "PWD": "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201",
+  "LOGNAME": "jkh",
+  "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+  "HOME": "/home/jkh",
+  "NANO_SHADOW_TIMEOUT_SECONDS": "60",
+  "MFLAGS": "--no-print-directory",
+  "MAKEFLAGS": " --no-print-directory",
+  "USER": "jkh",
+  "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/origin-whole-child-cpu60-1298-20261201/cache",
+  "SHLVL": "0",
+  "MAKELEVEL": "1",
+  "LC_ALL": "C",
+  "PATH": "/usr/bin:/bin",
+  "_": "/usr/bin/python3"
+}
