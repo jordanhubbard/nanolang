@@ -1,0 +1,6 @@
+test_signed_extremes_byte_slices_and_allocation_recovery (tests.test_cstr_substring_bounds.CstrSubstringBounds.test_signed_extremes_byte_slices_and_allocation_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.611s
+
+OK

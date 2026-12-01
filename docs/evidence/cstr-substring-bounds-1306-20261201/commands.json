@@ -1,0 +1,96 @@
+[
+  {
+    "argv": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-Dmalloc=nano_cstr_test_malloc",
+      "-c",
+      "src/runtime/nl_string.c",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/string-False.o"
+    ],
+    "limit_seconds": 60,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/bounds.c",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/string-False.o",
+      "src/utf8.c",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/bounds-False"
+    ],
+    "limit_seconds": 60,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/bounds-False"
+    ],
+    "limit_seconds": 60,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-Dmalloc=nano_cstr_test_malloc",
+      "-c",
+      "src/runtime/nl_string.c",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/string-True.o"
+    ],
+    "limit_seconds": 60,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "cc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/bounds.c",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/string-True.o",
+      "src/utf8.c",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/bounds-True"
+    ],
+    "limit_seconds": 60,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre/bounds-True"
+    ],
+    "limit_seconds": 60,
+    "returncode": 0
+  }
+]

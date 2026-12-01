@@ -1,0 +1,103 @@
+name: Signed C-string bounds qualification
+on:
+  push:
+    branches: [work/5.1-cstr-substring-bounds-1306-20261201]
+    paths:
+      - '.github/workflows/cstr-substring-bounds.yml'
+      - 'src/runtime/nl_string.c'
+      - 'tests/test_cstr_substring_bounds.py'
+      - 'Makefile.gnu'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bounds:
+    name: Signed C-string bounds (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    env:
+      CC: ${{ matrix.compiler }}
+      NANO_NATIVE_TEST_CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            modules
+            schema
+            scripts
+            skills
+            spec
+            src
+            src_nano
+            std
+            stdlib
+            tests
+            tools
+      - name: Retain my exact source and worker admission
+        timeout-minutes: 5
+        run: |
+          mkdir -p .test_output/cstr-substring-qualification
+          "$CC" --version > .test_output/cstr-substring-qualification/compiler.txt
+          git rev-parse HEAD > .test_output/cstr-substring-qualification/revision.txt
+          git ls-tree -r HEAD > .test_output/cstr-substring-qualification/source-tree.txt
+          cat > .test_output/cstr-substring-qualification/admit.py <<'PY'
+          import json, os, shutil, tempfile, sys
+          from pathlib import Path
+          disks=[]
+          for name in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP'],'/var/cache/apt']:
+              d=shutil.disk_usage(name)
+              disks.append({'path':name,'free':d.free,'total':d.total})
+          memory={s.split(':')[0]:int(s.split()[1])*1024 for s in Path('/proc/meminfo').read_text().splitlines() if s.startswith(('MemTotal:','MemAvailable:'))}
+          Path('.test_output/cstr-substring-qualification/'+sys.argv[1]+'.json').write_text(json.dumps({'disks':disks,'memory':memory},indent=2)+'\n')
+          assert all(d['free']>=20*1024**3 and d['free']/d['total']>=.10 for d in disks)
+          assert memory['MemAvailable']/memory['MemTotal']>.10
+          PY
+          python3 .test_output/cstr-substring-qualification/admit.py initial
+      - name: Install my existing Linux prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Execute my raw signed-boundary and allocation recovery controls
+        timeout-minutes: 5
+        run: |
+          set -o pipefail
+          python3 .test_output/cstr-substring-qualification/admit.py before-direct
+          python3 -m unittest -v tests.test_cstr_substring_bounds 2>&1 | tee .test_output/cstr-substring-qualification/direct.log
+      - name: Execute my original unmodified interpreter string failure controls
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          python3 .test_output/cstr-substring-qualification/admit.py before-original
+          make -f Makefile.gnu -j2 CC="$CC" OBJ_DIR=.test_output/cstr-substring-qualification/obj-normal test-eval-string-buffer-failures 2>&1 | tee .test_output/cstr-substring-qualification/original-normal.log
+      - name: Execute the same original controls with strict sanitizers
+        timeout-minutes: 15
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:abort_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: |
+          set -o pipefail
+          python3 .test_output/cstr-substring-qualification/admit.py before-original-san
+          make -f Makefile.gnu -j2 CC="$CC" OBJ_DIR=.test_output/cstr-substring-qualification/obj-san CFLAGS='-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer' LDFLAGS='-fsanitize=address,undefined -lm -lcrypto' test-eval-string-buffer-failures 2>&1 | tee .test_output/cstr-substring-qualification/original-san.log
+      - name: Verify unchanged tracked sources
+        if: always()
+        timeout-minutes: 5
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        timeout-minutes: 10
+        with:
+          name: cstr-substring-${{ matrix.compiler }}-${{ github.sha }}
+          path: |
+            .test_output/cstr-substring-qualification/*.json
+            .test_output/cstr-substring-qualification/*.txt
+            .test_output/cstr-substring-qualification/*.log
+            .test_output/cstr-substring-qualification/obj-normal/test_eval_string_buffer_failures
+            .test_output/cstr-substring-qualification/obj-san/test_eval_string_buffer_failures
+            .test_output/cstr-substring-bounds/
+          if-no-files-found: error
