@@ -50,7 +50,7 @@ jobs:
           python3 -m pip install --user pyyaml \
             || python3 -m pip install --user --break-system-packages pyyaml
           python3 -c 'import yaml'
-      - name: Measure final cleanup in an explicitly instrumented C seed
+      - name: Measure journal metadata at an enabled constructor checkpoint
         timeout-minutes: 15
         env:
           GH_TOKEN: ${{ github.token }}

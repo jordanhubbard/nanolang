@@ -1,0 +1,12 @@
+{
+  "qualification": false,
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/prefix-capacity-1298-20261201/observations.tar.gz",
+  "bytes": 105045890,
+  "sha256": "17d557a31f710c1f89679bdb413d2744ebbdfa9b4e3b2ac8b207354264ed96d3",
+  "members": 419,
+  "all_members_verified": true,
+  "complete_Darwin_zip_included": true,
+  "actual_prefix_and_reservation_candidate_images_included": true,
+  "raw_reviews_controls_and_original_C_test_sources_included": true,
+  "unbuilt_chunk_sketch_explicitly_rejected": true
+}

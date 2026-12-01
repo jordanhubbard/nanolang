@@ -1,0 +1,15 @@
+{
+  "proof": {
+    "ordinary_array_cleanup_definition_unchanged": true,
+    "ordinary_variable_cleanup_definition_unchanged": true,
+    "entire_journal_include_unchanged": true,
+    "census_after_completed_constructor_only_when_enabled_for_target": true,
+    "counter_and_ownership_helpers_shared_with_original": true
+  },
+  "derived": {
+    "src/env.c": "6f5ba070b8fd1c566bc1e0ff1d1ea3e4cbb45d0b1027c6b1effd6752b34780f2",
+    "src/main.c": "d5a22ec98b49bc896ef3bc598449f439684f391ccebcd7ba521c46461df3038d"
+  },
+  "source": "fcb770be9168f8be64791aebdfa4290b3947e513",
+  "snapshot_scope": "one completed constructor at/after262144 entries, not final state"
+}

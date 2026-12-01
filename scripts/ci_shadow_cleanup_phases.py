@@ -20,7 +20,7 @@ ZIP_SHA256 = '29523ab0194f9c6e3f9d4775e2949eb0a993a2dc368f3ea900d42908c07550af'
 OBSERVERS = {'.github/workflows/cseed-shadow-cleanup.yml',
              'scripts/ci_shadow_cleanup_phases.py', 'scripts/ci_darwin_shadow_lifecycle.py'}
 CHANGED = ['src/env.c', 'src/main.c']
-EXPECTED_DERIVATIVE = {'src/env.c': '36e3421e15d0719a3b5b6ff2b853bf892f010268f919f6223a6cfc6a951e0113', 'src/main.c': '794d470730c162e5c08ac87865d1133ec7838d4c659f9e4e20b4d60809d21cd1'}
+EXPECTED_DERIVATIVE = {'src/env.c': '6f5ba070b8fd1c566bc1e0ff1d1ea3e4cbb45d0b1027c6b1effd6752b34780f2', 'src/main.c': 'd5a22ec98b49bc896ef3bc598449f439684f391ccebcd7ba521c46461df3038d'}
 
 
 def hashes(root, names):
@@ -130,7 +130,7 @@ def original_test_environment(root, out):
     return selected
 
 
-def observe(root, out, test_environment, *, cleanup_required=True, build_evidence_trace=False):
+def observe(root, out, test_environment, *, census_required=True, build_evidence_trace=False):
     assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS', '10') == '10'
     environment = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1',
                        TMPDIR=str(out / 'scratch'))
@@ -148,7 +148,7 @@ def observe(root, out, test_environment, *, cleanup_required=True, build_evidenc
               'shadow_seconds': 10, 'terminal': False, 'phase_trace': True,
               'per_shadow_trace': False, 'module_build_evidence_trace': build_evidence_trace,
               'original_test_make_exports': test_environment,
-              'cleanup_required_for_observer': cleanup_required,
+              'census_required_for_observer': census_required,
               'image_sha256': lifecycle.digest(root / 'bin/nanoc_c')}
     start = time.monotonic()
     with (out / 'compiler.stdout').open('wb') as stdout, (out / 'compiler.stderr').open('wb') as stderr:
@@ -188,13 +188,13 @@ def observe(root, out, test_environment, *, cleanup_required=True, build_evidenc
     complete = [row for row in census if row.get('kind') == 'complete']
     result['journal_census_complete'] = len(complete) == 1 and complete[0]['bytes_ok']
     lifecycle.save(out / 'result.json', result)
-    if cleanup_required:
+    if census_required:
         assert result['journal_census_complete'], result
         summary = complete[0]
         rows = [row for row in census if row.get('kind') != 'complete']
         assert len(rows) == summary['rows']
         assert sum(row['entries'] for row in rows) + summary['shared_handles_excluded'] == summary['entries']
-    required = 'cleanup-start' if cleanup_required else 'dispatch-start'
+    required = 'journal-prefix-census-start' if census_required else 'dispatch-start'
     assert any(row.get('phase') == required for row in records), result
     return result
 
@@ -258,6 +258,23 @@ static void observer_journal_census(const struct EnvValueJournal *journal) {
 '''
 
 
+JOURNAL_CHECKPOINT = r'''static Environment *observer_census_target;
+static bool observer_census_emitted;
+void env_cleanup_observe_enable(Environment *env) {
+    observer_census_target = env;
+    observer_census_emitted = false;
+}
+static void observer_census_checkpoint(Environment *env) {
+    if (!env || env != observer_census_target || observer_census_emitted ||
+        !env->value_journal || env->value_journal->count < 262144) return;
+    observer_census_emitted = true;
+    observer_cleanup_phase("journal-prefix-census-start", env->value_journal->count);
+    observer_journal_census(env->value_journal);
+    observer_cleanup_phase("journal-prefix-census-done", env->value_journal->count);
+}
+'''
+
+
 def instrument(root):
     env_path = root / 'src/env.c'
     main_path = root / 'src/main.c'
@@ -283,9 +300,6 @@ def instrument(root):
     observed_journal = journal.replace(journal_start, 'static void observer_journal_clear(', 1)
     observed_journal = replace(observed_journal,
         '    for (size_t i = 0; i < journal->count; ++i) {',
-        '    observer_cleanup_phase("cleanup-journal-census-start", journal->count);\n'
-        '    observer_journal_census(journal);\n'
-        '    observer_cleanup_phase("cleanup-journal-census-done", journal->count);\n'
         '    observer_cleanup_phase("cleanup-journal-start", journal->count);\n'
         '    for (size_t i = 0; i < journal->count; ++i) {\n'
         '        if ((i & 65535) == 0) observer_cleanup_phase("cleanup-journal-progress", i);')
@@ -324,24 +338,38 @@ def instrument(root):
         '    observer_cleanup_phase("cleanup-end", 0);')
     hooks = ('static void observer_cleanup_phase(const char *phase, size_t count) {\n'
              '    nl_shadow_observe_phase(true, phase, (int)count);\n}\n\n' +
-             JOURNAL_CENSUS + '\n' + observed_journal + '\n\n' + observed_reclaim + '\n\n' + observed_clear + '\n\n')
+             JOURNAL_CENSUS + '\n' + JOURNAL_CHECKPOINT + '\n' + observed_journal + '\n\n' + observed_reclaim + '\n\n' + observed_clear + '\n\n')
     # I keep ordinary cleanup definitions and the journal include byte-identical.
     env = replace(original_env, '#include <string.h>',
                   '#include <string.h>\n#include "runtime/shadow_observation.h"')
     env = replace(env, '/* Free environment */', hooks + '/* Free environment */')
+    env = replace(env, '#include "eval/value_journal.inc"',
+        'static void observer_census_checkpoint(Environment *env);\n'
+        '#define env_journal_record observer_original_journal_record\n'
+        '#include "eval/value_journal.inc"\n'
+        '#undef env_journal_record\n'
+        'void env_journal_record(Environment *env, Value value, bool managed_strings) {\n'
+        '    observer_original_journal_record(env, value, managed_strings);\n'
+        '    observer_census_checkpoint(env);\n}\n')
     assert env.count(reclaim) == env.count(clear) == 1
     main = replace(original_main, 'if (callback_status == 0) env_clear_variables(env);',
         'if (callback_status == 0) {\n'
         '            extern void env_cleanup_observe_final(Environment *);\n'
         '            if (observe) env_cleanup_observe_final(env);\n'
         '            else env_clear_variables(env);\n        }')
+    main = replace(main,
+        '        nl_shadow_observe_phase(observe, "dispatch-start", shadow_seconds);',
+        '        nl_shadow_observe_phase(observe, "dispatch-start", shadow_seconds);\n'
+        '        if (observe) {\n'
+        '            extern void env_cleanup_observe_enable(Environment *);\n'
+        '            env_cleanup_observe_enable(env);\n        }')
     env_path.write_text(env)
     main_path.write_text(main)
     assert journal_path.read_text() == original_journal
     return {'ordinary_array_cleanup_definition_unchanged': True,
             'ordinary_variable_cleanup_definition_unchanged': True,
             'entire_journal_include_unchanged': True,
-            'hooks_only_in_final_cleanup_clones': True,
+            'census_after_completed_constructor_only_when_enabled_for_target': True,
             'counter_and_ownership_helpers_shared_with_original': True}
 
 
@@ -394,7 +422,7 @@ def main():
     reference = out / 'original-reference'
     reference.mkdir()
     shutil.copyfile(root / 'bin/nanoc_c', reference / 'nanoc_c-reference')
-    observe(root, reference, test_environment, cleanup_required=False)
+    observe(root, reference, test_environment, census_required=False)
     reference_after = {name: lifecycle.digest(Path(name)) for name in before}
     lifecycle.save(out / 'reference-identities-after.json', reference_after)
     assert reference_after == before

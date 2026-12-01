@@ -1,0 +1,43 @@
+{
+  "bytes": 82666975,
+  "sha256": "a6d90cd9100a54b22bebb8ddb849f1f39d43d364b96313582fbfd27d77451d87",
+  "chunks": [
+    {
+      "start": 0,
+      "end": 16777215,
+      "bytes": 16777216,
+      "sha256": "a02f11ae886d27d742935bac88db8ee7afb538d95485c3e26748851188687a14",
+      "status": 206
+    },
+    {
+      "start": 16777216,
+      "end": 33554431,
+      "bytes": 16777216,
+      "sha256": "1bd33da57a33f209bd05c2f6076e4cebb18397136bf0e490cb145a7327613a7c",
+      "status": 206
+    },
+    {
+      "start": 33554432,
+      "end": 50331647,
+      "bytes": 16777216,
+      "sha256": "529c275871d1138a0e5d914ee75ef52ba93f19dc3a77998a651ff32c416ec7a5",
+      "status": 206
+    },
+    {
+      "start": 50331648,
+      "end": 67108863,
+      "bytes": 16777216,
+      "sha256": "5425a6a11e74cf5aa684e5a94910a04c9098d2740f7d52eb2ebe3ba7fee0172d",
+      "status": 206
+    },
+    {
+      "start": 67108864,
+      "end": 82666974,
+      "bytes": 15558111,
+      "sha256": "945b9c71de3b0ee5fd2c5c43ef40c027e1af6c1a138b28f8091b779a04db6e6e",
+      "status": 206
+    }
+  ],
+  "all_ranges_verified": true,
+  "API_digest_match": true
+}

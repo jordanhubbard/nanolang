@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=cc",
+    "bin/nanoc_c"
+  ],
+  "CC": "cc",
+  "production_makefile_flags": true,
+  "qualification": false,
+  "images": {
+    "bin/nanoc_c": "bcb862974b4297401de9aefbd87c477127371a05bc1e349e4ff388f6f0a54d94",
+    "obj/env.o": "1bb6e649f3bd275db71432161daf38b3899052b1415b00af8d763977e61e48ec",
+    "obj/main.o": "f70cd5249f0ec4a65d85664849ed1fc0b7e295038d6134ea4f7df866366a65bd"
+  }
+}

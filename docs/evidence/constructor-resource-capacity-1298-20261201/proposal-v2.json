@@ -1,0 +1,9 @@
+{
+  "qualification": false,
+  "applied_to_product": false,
+  "compiled": false,
+  "source_before": "376c12932719c6806448cefe97df8a2b5d3ee5136ce964c81420bd7b47b80bc1",
+  "source_proposed": "f672f1837a3db64effcda0092ff4270f82687847368713244950052308e1a8dd",
+  "supporting_census": "262144-entry actual Linux prefix reserves50335488 bytes for24989928 bytes used; not final/Darwin totals",
+  "guard": "Constructor count/capacity must both match preflight planned count"
+}

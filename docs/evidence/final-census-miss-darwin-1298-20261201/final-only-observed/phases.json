@@ -1,0 +1,86 @@
+[
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "dispatch-start",
+    "pid": 14763,
+    "clock_ok": true,
+    "monotonic_seconds": 478,
+    "monotonic_nanoseconds": 684785000,
+    "value": 10
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "report-start",
+    "pid": 14763,
+    "clock_ok": true,
+    "monotonic_seconds": 488,
+    "monotonic_nanoseconds": 681750000,
+    "value": 1139
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "report-returned",
+    "pid": 14763,
+    "clock_ok": true,
+    "monotonic_seconds": 488,
+    "monotonic_nanoseconds": 682193000,
+    "value": 1
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "cleanup-start",
+    "pid": 14763,
+    "clock_ok": true,
+    "monotonic_seconds": 488,
+    "monotonic_nanoseconds": 682216000,
+    "value": 8504
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "cleanup-index-done",
+    "pid": 14763,
+    "clock_ok": true,
+    "monotonic_seconds": 488,
+    "monotonic_nanoseconds": 682262000,
+    "value": 8504
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "cleanup-array-roots-done",
+    "pid": 14763,
+    "clock_ok": true,
+    "monotonic_seconds": 488,
+    "monotonic_nanoseconds": 685609000,
+    "value": 8504
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "cleanup-array-registry-start",
+    "pid": 14763,
+    "clock_ok": true,
+    "monotonic_seconds": 488,
+    "monotonic_nanoseconds": 685639000,
+    "value": 262144
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 11945,
+    "child_pid": 14763,
+    "clock_ok": true,
+    "monotonic_seconds": 489,
+    "monotonic_nanoseconds": 149717000,
+    "wait_result": 14763,
+    "wait_status": 9,
+    "reaped": true,
+    "signal": 9,
+    "exit_code": -1,
+    "parent_timeout": true,
+    "clock_failure": false,
+    "completed": false,
+    "deadline_seconds": 10,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 478,
+    "parent_start_nanoseconds": 684446000
+  }
+]
