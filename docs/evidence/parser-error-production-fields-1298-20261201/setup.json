@@ -1,0 +1,11 @@
+{
+  "source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "image_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "parser_before": "bc764ad8e215b23d39112e2499a532d1e9f280c67bd05fb71c1cceac9e8b0d1e",
+  "parser_after": "5dc8c849dd5db319a598f3eb19ff5456b8e4a245860ac865d72b603ceba4961a",
+  "only_product_change": "112 simple-variable production getter calls; all 276 shadow sections byte-identical",
+  "export": "all source tree except docs historical evidence; full streaming export",
+  "cold_C_build": false,
+  "image_reused": "unchanged retained faeddf Linux ARM64 C seed; Nano source candidate only",
+  "initial_full_export": null
+}
