@@ -1,0 +1,16 @@
+{
+  "session": "b98677c5-ff06-4583-8ac8-95060f8fa890",
+  "static_review_no_safety_blocker": true,
+  "possible_functional_blockers_checked": [
+    "I execute the real six-cache reconstruction, ambiguity and mismatch controls; all pass.",
+    "All six host keys name immutable explicit generation paths, not current aliases. No exemptions added."
+  ],
+  "adopted_minor_improvements": [
+    "I require v2-<64 lowercase hex> cache names and non-symlink bases.",
+    "I save the validated plan before any mirror moves."
+  ],
+  "content_equality_only": true,
+  "file_modes_not_reconstructed": true,
+  "controls_final_source_sha256": "6f211e28f11d99116485f8aff5fa0166247be4d0611aaee1b4e3b572e7c0c6e6",
+  "runtime_measurement_pending": true
+}

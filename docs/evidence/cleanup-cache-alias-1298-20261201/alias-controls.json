@@ -1,0 +1,22 @@
+{
+  "qualification": false,
+  "product_executed": false,
+  "real_archive_control": true,
+  "actual_caches": 6,
+  "mirror_entries": 604,
+  "directory_publication_refused_errno": 21,
+  "restored_link_publication_succeeded": true,
+  "ambiguity_refused_before_mutation": "('obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f', 2)",
+  "mismatch_refused_before_mutation": "('obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f', 0)",
+  "all_canonical_generation_bytes_unchanged": true,
+  "all_mirrors_preserved": true,
+  "unique_links": {
+    "obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f": ".nano-gen-l3C5cv",
+    "obj/module_cache/v2-5bd17f08f966499131391000880b97edf2e6f4947fa4b6628ea2264ff8174936": ".nano-gen-tC3Spp",
+    "obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281": ".nano-gen-FPADlv",
+    "obj/module_cache/v2-65ca85d8510a2c13efe6a716496e77b77c5f191b2d356183d19ef0d7ba66461d": ".nano-gen-AZ0iIw",
+    "obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788": ".nano-gen-ffOPRL",
+    "obj/module_cache/v2-dc95d46b243587a75dc6fe3403406dc92b203d19c75c570a69559869a5ed5bb3": ".nano-gen-QUbCEh"
+  },
+  "observer_script_sha256": "4371f25f49d280670bc7ef349742da5b6ab7a57bbee0c50937802dca385e0157"
+}

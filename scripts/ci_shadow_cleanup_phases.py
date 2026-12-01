@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import signal
@@ -23,6 +24,64 @@ EXPECTED_DERIVATIVE = {'src/env.c': 'edbf3fac6076a21482992e0f957a87be19bdc439449
 
 def hashes(root, names):
     return {name: lifecycle.digest(root / name) for name in names}
+
+
+def restore_cache_aliases(root, out):
+    """I recover only links proved by one exact retained generation mirror."""
+    receipt = json.loads((root / 'bin/nanoc_bootstrap.json').read_text())
+    bases = {Path(name).relative_to(receipt['root']).parent.parent
+             for name in receipt['hosts']}
+    assert len(bases) == 6
+
+    def tree(directory):
+        assert directory.is_dir() and not directory.is_symlink()
+        entries = {}
+        for path in sorted(directory.rglob('*')):
+            assert not path.is_symlink(), path
+            name = str(path.relative_to(directory))
+            if path.is_dir():
+                entries[name] = {'directory': True}
+            else:
+                assert path.is_file(), path
+                entries[name] = {'bytes': path.stat().st_size,
+                                 'sha256': lifecycle.digest(path)}
+        assert entries, directory
+        return entries
+
+    plans = []
+    for relative in sorted(bases):
+        assert relative.parent == Path('obj/module_cache'), relative
+        assert re.fullmatch(r'v2-[0-9a-f]{64}', relative.name), relative
+        base = root / relative
+        assert not base.is_symlink(), base
+        assert base.resolve().is_relative_to(root.resolve())
+        alias = base / 'current'
+        mirrored = tree(alias)
+        matches = [path for path in sorted(base.glob('.nano-gen-*'))
+                   if tree(path) == mirrored]
+        assert len(matches) == 1, (str(relative), len(matches))
+        plans.append((relative, alias, matches[0], mirrored))
+
+    # I validate all six plans before moving any mirror. I preserve every byte.
+    lifecycle.save(out / 'cache-alias-plan.json', [
+        {'cache': str(relative), 'relative_target': generation.name,
+         'content_entries': mirrored}
+        for relative, _, generation, mirrored in plans])
+    saved = out / 'cache-alias-mirrors'
+    saved.mkdir()
+    records = []
+    for relative, alias, generation, mirrored in plans:
+        backup = saved / relative.name
+        alias.rename(backup)
+        alias.symlink_to(generation.name, target_is_directory=True)
+        assert os.readlink(alias) == generation.name
+        assert alias.resolve() == generation.resolve()
+        assert tree(backup) == tree(generation) == mirrored
+        records.append({'cache': str(relative), 'relative_target': generation.name,
+                        'preserved_mirror': str(backup.relative_to(out)),
+                        'unique_content_match': True, 'entries': mirrored})
+    lifecycle.save(out / 'cache-alias-restoration.json', records)
+    return records
 
 
 def product_guard(root, out):
@@ -138,6 +197,7 @@ def main():
     product_guard(root, out)
     before = lifecycle.identities(root)
     lifecycle.save(out / 'baseline-identities.json', before)
+    restore_cache_aliases(root, out)
     libraries = {str(path): lifecycle.digest(path) for base in (root / 'modules', root / 'obj/module_cache')
                  for path in base.rglob('*') if path.is_file() and path.suffix in ('.so', '.dylib')}
     lifecycle.save(out / 'host-libraries-before.json', libraries)

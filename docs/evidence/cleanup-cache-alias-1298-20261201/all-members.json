@@ -1,0 +1,130 @@
+{
+  "archive-members.json": {
+    "bytes": 440996,
+    "sha256": "90dce8ee14bcd42b42972804f0631c118450e2e3cb305c66f53d0efe12bd4979"
+  },
+  "artifact-metadata.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "artifact-metadata.stdout": {
+    "bytes": 782,
+    "sha256": "ccd4aacf643b2dab24005da0e7b4200bb20cc4929199a917274aa81238b620df"
+  },
+  "baseline-identities.json": {
+    "bytes": 198898,
+    "sha256": "7e5947b0db8fd2f3891475dfc1fd374fd6a3eb516093aa3b05058af66292a3b4"
+  },
+  "build-observed.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build-observed.stdout": {
+    "bytes": 72913,
+    "sha256": "e86e99a84a5508c2aab74fbef979ee0990d48ad42bfaf09f44f8b369f42d9455"
+  },
+  "build.json": {
+    "bytes": 457,
+    "sha256": "3b3fd00c415dfc10998b21c196d0c965d6ed90c11dfdfd4365e8a8a45132f468"
+  },
+  "cached-objects-before-build.json": {
+    "bytes": 48,
+    "sha256": "cb69ab9607509417799052257a660deb63a1f8467cacddc497971edfee1f27b2"
+  },
+  "compiler.stderr": {
+    "bytes": 1483,
+    "sha256": "2f54b46728081414a1e05ead855c76ae1096f1c94a13235c6142e9e99627c7ce"
+  },
+  "compiler.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "download.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "env.o": {
+    "bytes": 306144,
+    "sha256": "5b52a8fe6fd0c21b8fb11f18de25da38ebaf230155baa45693bbeac5ff963758"
+  },
+  "host-libraries-after.json": {
+    "bytes": 4450,
+    "sha256": "46b2b259f036bb456ae3e73a44742d01966e8bd3089ec882b500723d6335e97a"
+  },
+  "host-libraries-before.json": {
+    "bytes": 4450,
+    "sha256": "46b2b259f036bb456ae3e73a44742d01966e8bd3089ec882b500723d6335e97a"
+  },
+  "instrumented-identities.json": {
+    "bytes": 589,
+    "sha256": "b42a7ff76f439f5c3ba50a80798c282495692af5e626afa98e380b8686d04067"
+  },
+  "main.o": {
+    "bytes": 201400,
+    "sha256": "b887f52ecb44941047c43535c7f2585e065de8bf0b31bfb8c42317e5364fa109"
+  },
+  "nanoc_c-observed": {
+    "bytes": 12875496,
+    "sha256": "d255c7adaeb3cb4e9a1bf81bd6024a5e0bdfd613eaaa42f10fff80bae554d424"
+  },
+  "observation-only.diff": {
+    "bytes": 4682,
+    "sha256": "b13fd152879905f27a60b9c4cbfc07b32e76719be1e75282561aecd03ebb0039"
+  },
+  "observation-sources/ci_darwin_shadow_lifecycle.py": {
+    "bytes": 13994,
+    "sha256": "2ea44e7bfffddbd053ffbfbb87da6608e1b6600eaddc3a3fc43d224aed24f48e"
+  },
+  "observation-sources/ci_shadow_cleanup_phases.py": {
+    "bytes": 12898,
+    "sha256": "b4660413608bce92e5df867e9f463c77f5741306e1b9490430221e67a9c7b2c4"
+  },
+  "observation-sources/cseed-shadow-cleanup.yml": {
+    "bytes": 2293,
+    "sha256": "6b4aa0cce0e8fcffc8a980957e891559bde6a1ea90502217a2f7f12557eda511"
+  },
+  "observation-sources/src/env.c": {
+    "bytes": 157856,
+    "sha256": "edbf3fac6076a21482992e0f957a87be19bdc4394497bb1ae2a33e2dffb7e964"
+  },
+  "observation-sources/src/eval/value_journal.inc": {
+    "bytes": 16756,
+    "sha256": "3d2d550308e075fe452911397744fbd4dff87d13d5922f5c9ad28a499e8c97ef"
+  },
+  "observation-sources/src/main.c": {
+    "bytes": 110674,
+    "sha256": "339df5fb00a34db27fd1a1a0f243743a22b4de88fbcdb8a7e2c4b7c2c4735289"
+  },
+  "observed-after.json": {
+    "bytes": 198898,
+    "sha256": "7b720f81d4129d993a27196d4a63fd9379bfe6c79158143473cc51b138ee50a5"
+  },
+  "observed-before.json": {
+    "bytes": 198898,
+    "sha256": "7b720f81d4129d993a27196d4a63fd9379bfe6c79158143473cc51b138ee50a5"
+  },
+  "observer-identities.json": {
+    "bytes": 339,
+    "sha256": "bba737ee35075f0522f651f4e306eeca850e5ff72cfd09f04b8f7303d3ae6377"
+  },
+  "original-artifact.zip": {
+    "bytes": 72808168,
+    "sha256": "29523ab0194f9c6e3f9d4775e2949eb0a993a2dc368f3ea900d42908c07550af"
+  },
+  "phases.json": {
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "product-tree-guard.json": {
+    "bytes": 355,
+    "sha256": "af181db81d94e08acf94598794ab4dd5530b38c0b03ee91846e9e5fdd4c57f15"
+  },
+  "result.json": {
+    "bytes": 466,
+    "sha256": "0bfc64fd63625f1f932e3d5634a1ebdcbb0dd7d625fdd57e1b28b6bb8e56bfe3"
+  },
+  "selected-toolchain-before-restore.json": {
+    "bytes": 1532,
+    "sha256": "04cee879fc23e8799e56ba5e5b1f587b724cedc28fd5990755cd04c510523129"
+  }
+}
