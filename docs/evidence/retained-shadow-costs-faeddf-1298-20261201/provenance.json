@@ -1,0 +1,18 @@
+{
+  "darwin": {
+    "original_run": 46575133287,
+    "member": "nanolang/nanolang/.test_output/c-repair-original-gates/emitter-setup-diagnostic.stderr",
+    "member_sha256": "658d70d2cc8ad5fd5b54f1b00dcbbe8d7a1c3abd19b0d154b8e8b4152ff71e0f",
+    "ordered_pairs": 1139,
+    "all_zero_failures": true,
+    "scope": "printed body intervals include trace overhead and six-decimal rounding; not CPU/callee time or latest probe"
+  },
+  "linux": {
+    "original_run": 46575133287,
+    "member": "nanolang/nanolang/.test_output/c-repair-original-gates/emitter-setup-diagnostic.stderr",
+    "member_sha256": "2388f93e0a9504e10adeefffe5db00533ca77d5187732557b70f667467438c0e",
+    "ordered_pairs": 1139,
+    "all_zero_failures": true,
+    "scope": "printed body intervals include trace overhead and six-decimal rounding; not CPU/callee time or latest probe"
+  }
+}
