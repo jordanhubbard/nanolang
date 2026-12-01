@@ -1,0 +1,8 @@
+{
+  "controller_exit": 1,
+  "phase": "image-inventory-after-successful-cold-build",
+  "missing_expected_image": "bin/nanoc-ffi",
+  "cold_build_exit": 0,
+  "original_suite_started": false,
+  "correction": "I enumerate only the five original explicitly requested tool targets; I resume only the unexecuted original42 command without a rebuild."
+}

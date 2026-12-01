@@ -1,0 +1,11 @@
+{
+  "expires": "2026-11-30T23:53:19.869450411Z",
+  "fence": 149,
+  "lease": {
+    "authority_node_id": "f626101273b4c9c5e3e8917f9572ff91",
+    "current": true,
+    "history_epoch": "a2d1d9884bea022df5e2a1be26496061"
+  },
+  "record_id": "a81a34457709741074be128915524e7c4a8723f23341fc23c208af3b329b4020",
+  "status": "reserved"
+}

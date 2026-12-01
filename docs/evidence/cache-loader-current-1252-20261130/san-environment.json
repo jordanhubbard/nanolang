@@ -1,0 +1,9 @@
+{
+  "platform": "Linux-7.0.0-1025-nvidia-aarch64-with-glibc2.39",
+  "machine": "aarch64",
+  "python": "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+  "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "PATH": "/home/linuxbrew/.linuxbrew/Caskroom/codex/0.171.0/codex-path:/usr/local/cuda/bin:/opt/bin/:/home/jkh/.codex/tmp/arg0-linux/codex-arg0CM4A17:/home/linuxbrew/.linuxbrew/Caskroom/codex/0.171.0/codex-path:/home/jkh/.cache/webmux/browser-open/7f12ccd1c7e9b6fa:/home/jkh/.local/share/pnpm:/home/jkh/gocode/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/usr/local/bin:/usr/local/sbin:/usr/local/cuda/bin:/snap/bin:/home/jkh/.cargo/bin:/home/jkh/.ghcup/bin:/home/jkh/.local/bin:/home/jkh/.local/bin:/sbin:/usr/sbin:/bin:/usr/bin:/home/jkh/Bin:.",
+  "LD_LIBRARY_PATH_sha256": "27e115f72431cc6421a0807fae40cfc15af150a2d137a2cc51feb7dff2d2b9b9"
+}

@@ -1,0 +1,14 @@
+...........F..............................
+======================================================================
+FAIL: test_foreign_cache_requires_readable_hash_record (__main__.BytecodeShadows.test_foreign_cache_requires_readable_hash_record) (damage='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cache-loader-current-1252-20261130/source/tests/test_bytecode_shadows.py", line 581, in test_foreign_cache_requires_readable_hash_record
+    self.assertIn(b"could not build foreign support", result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'could not build foreign support' not found in b"=================================================================\n==1067242==ERROR: AddressSanitizer: requested allocation size 0x8000000000000000 (0x8000000000001000 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)\n    #0 0xf3675cc576d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 0xc769cae3855c in load_hash_cache src/module_builder.c:516\n    #2 0xc769cae3855c in hashes_match src/module_builder.c:1049\n    #3 0xc769cae3855c in module_needs_rebuild_with_flags src/module_builder.c:2341\n    #4 0xc769cae3fca0 in module_build_staged src/module_builder.c:5729\n    #5 0xc769cae43e18 in module_build_with_flags src/module_builder.c:6227\n    #6 0xc769cae488d0 in module_build src/module_builder.c:6650\n    #7 0xc769ca91c414 in build_ffi_modules src/nanovirt/shadow_runner.c:201\n    #8 0xc769cb019004 in main src/nanovirt/main.c:237\n    #9 0xf3675bdd84c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58\n    #10 0xf3675bdd8594 in __libc_start_main_impl ../csu/libc-start.c:360\n    #11 0xc769ca87af2c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cache-loader-current-1252-20261130/source/bin/nano_virt+0xb7af2c) (BuildId: 01f8d9852cc613d999c3a467b6faa6aa3fc1ed36)\n\n==1067242==HINT: if you don't care about these errors you may set allocator_may_return_null=1\nSUMMARY: AddressSanitizer: allocation-size-too-big ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69 in malloc\n==1067242==ABORTING\n"
+
+----------------------------------------------------------------------
+Ran 42 tests in 53.640s
+
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cache-loader-current-1252-20261130/observations.tar.gz",
+  "bytes": 197348352,
+  "sha256": "f58fb43af7634813e01a6946a1982b7dc3a53ebcecdea9fc9a8ed7ea4d92c2aa",
+  "raw_bytes": 819372880,
+  "elf_objects_and_images": 699,
+  "canonical_and_platform_acceptance_pending": true,
+  "verified": true,
+  "members": 13647,
+  "baseline_only": true,
+  "current_loader_repair_accepted": false
+}
