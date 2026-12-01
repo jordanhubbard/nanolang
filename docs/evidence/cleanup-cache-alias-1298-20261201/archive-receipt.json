@@ -1,0 +1,10 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cleanup-alias-controls-20261201/observations.tar.gz",
+  "bytes": 74581349,
+  "sha256": "598c86420542ac34712222c907d9f47f0b1b2d778a2e223bf8d70f887df78e6b",
+  "members": 44,
+  "every_member_verified": true,
+  "contents": "I retain the complete hosted observer ZIP, executed controls, exact source versions, reviews, API/job records and selected control outputs. Canonical control inputs are also embedded in the complete original ZIP.",
+  "qualification": false,
+  "cleanup_measured": false
+}

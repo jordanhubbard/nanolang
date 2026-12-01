@@ -1,0 +1,190 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "cold-build",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "limit": 120,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 54.303628388996
+    },
+    {
+      "label": "lookup-control-build",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control.mk",
+        "__gc_lookup_controls"
+      ],
+      "limit": 60,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 1.1223769189964514
+    },
+    {
+      "label": "lookup-control-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control-baseline"
+      ],
+      "limit": 30,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.003545433981344104
+    },
+    {
+      "label": "lookup-trace-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control-baseline",
+        "trace"
+      ],
+      "limit": 30,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.010213126020971686
+    },
+    {
+      "label": "lookup-control-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control-candidate"
+      ],
+      "limit": 30,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.0034167759877163917
+    },
+    {
+      "label": "lookup-trace-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control-candidate",
+        "trace"
+      ],
+      "limit": 30,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.005900928023038432
+    },
+    {
+      "label": "original-gc",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-gc-struct",
+        "test-gc-registry-working-set"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 1.2813045090006199
+    },
+    {
+      "label": "original-parser",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-parser"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 1.073181151994504
+    },
+    {
+      "label": "original-spread",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-parser-spread-ownership"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.3690452659793664
+    },
+    {
+      "label": "original-interpreter-ownership",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-eval-record-binding-ownership",
+        "test-env-shared-values",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-result-lifetime",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes",
+        "test-eval-effect-metadata-ownership",
+        "test-eval"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 14.340381913003512
+    },
+    {
+      "label": "original-storage",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-journal-resource-storage"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 2.488694713014411
+    },
+    {
+      "label": "original-untraced-emitter-setup",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/source/bin/nanoc_c",
+        "tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/normal/emitter-program"
+      ],
+      "limit": 300,
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 52.046855373017024
+    }
+  ],
+  "phase": "terminal",
+  "failed_phase": "original-untraced-emitter-setup",
+  "error_type": "RuntimeError"
+}

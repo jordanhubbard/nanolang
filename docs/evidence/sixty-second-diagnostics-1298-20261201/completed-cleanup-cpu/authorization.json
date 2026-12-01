@@ -1,0 +1,9 @@
+{
+  "user_instruction": "If the diagnostic is truly just seconds we can relax the diagnostic limits to a minute",
+  "diagnostic_shadow_seconds": 60,
+  "command_seconds": 300,
+  "original_release_shadow_seconds": 10,
+  "run_count": 1,
+  "scope": "One calibrated CPU observation covering completed final retirement; original release10 unchanged",
+  "source": "faeddf3e1baa6804102c7fce94421ad8d021808c"
+}

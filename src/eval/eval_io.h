@@ -51,6 +51,9 @@ Value builtin_result_unwrap_err(Value *args);
 Value builtin_result_unwrap_or(Value *args);
 Value builtin_result_map(Value *args, Environment *env);
 Value builtin_result_and_then(Value *args, Environment *env);
+/* My interpreter retains these results until a later typed escape. */
+Value builtin_result_map_internal(Value *args, Environment *env);
+Value builtin_result_and_then_internal(Value *args, Environment *env);
 
 /* Helper function */
 char* nl_path_normalize(const char* path);

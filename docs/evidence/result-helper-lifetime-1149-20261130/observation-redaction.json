@@ -1,0 +1,17 @@
+{
+  "excluded_unrelated_make_database": true,
+  "excluded_file": "header-deps-make.stdout",
+  "retained_file": "header-deps-rule.txt",
+  "native_commands_sources_streams_unchanged": true,
+  "superseded_archive": {
+    "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/result-helper-lifetime-1149-20261130/observations.tar.gz",
+    "bytes": 924104907,
+    "sha256": "6aee3638c0c1fef56cf812504711bc4367df604593894605b58bcf8fc3cca927",
+    "raw_bytes": 4550818637,
+    "elf_objects_and_images": 1522,
+    "whole_journal_not_accepted": true,
+    "verified": true,
+    "members": 27075
+  },
+  "reason": "I retain the dependency rule only; the complete make database includes unrelated environment variables and is not publication evidence."
+}

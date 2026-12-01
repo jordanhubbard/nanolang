@@ -1,0 +1,8 @@
+{
+  "source": "847a0010ce358fca58c1e555e6b50016519dc707",
+  "image_sha256": "d1fc3202d603e70c95e370973ccbf3a8f60018e26813461bd9fbc99703c80a13",
+  "qualification": false,
+  "event": "cycles:u",
+  "source_export": "Git archive excluding docs",
+  "compiler_origin": "Actual cold original reference build from prior trace-off comparison; no rebuild"
+}

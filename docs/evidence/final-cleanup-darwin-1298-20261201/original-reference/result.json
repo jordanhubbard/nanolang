@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/Users/runner/work/nanolang/nanolang/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/Users/runner/work/nanolang/nanolang/.test_output/shadow-cleanup/original-reference/emitter-diagnostic"
+  ],
+  "qualification": false,
+  "command_timeout_seconds": 300,
+  "shadow_seconds": 10,
+  "terminal": true,
+  "phase_trace": true,
+  "per_shadow_trace": false,
+  "module_build_evidence_trace": false,
+  "original_test_make_exports": {
+    "NANO_BUILD_CACHE": "/Users/runner/work/nanolang/nanolang/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi -L/opt/homebrew/Cellar/openssl@4/4.1.0/lib",
+    "CC": "cc"
+  },
+  "cleanup_required_for_observer": false,
+  "image_sha256": "b5d516d7d2b1c75ac6b59358639ecacd444b0cbde55ed840597dd9c6fce0deec",
+  "pid": 7080,
+  "exit_code": 1,
+  "elapsed_seconds": 171.315893792,
+  "leader_exit": 1
+}

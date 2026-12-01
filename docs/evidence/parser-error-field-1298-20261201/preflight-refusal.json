@@ -1,0 +1,1 @@
+{"product_started":false,"reason":"non-root controller cannot set supplementary groups; use current uid1000 with capability checks"}

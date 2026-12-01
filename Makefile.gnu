@@ -1707,6 +1707,57 @@ test-eval-record-binding-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_D
 
 test-units: test-eval-record-binding-ownership
 
+.PHONY: test-eval-value-journal
+test-eval-value-journal: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_value_journal tests/test_eval_value_journal.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_value_journal
+
+test-units: test-eval-value-journal
+
+.PHONY: test-eval-hashmap-ownership
+test-eval-hashmap-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_hashmap_ownership tests/test_eval_hashmap_ownership.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_hashmap_ownership
+
+test-units: test-eval-hashmap-ownership
+
+.PHONY: test-env-shared-values
+test-env-shared-values: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_env_shared_values tests/test_env_shared_values.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_env_shared_values
+
+test-units: test-env-shared-values
+
+.PHONY: test-journal-resource-storage
+test-journal-resource-storage: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_journal_resource_storage tests/test_journal_resource_storage.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_journal_resource_storage
+
+test-units: test-journal-resource-storage
+
+.PHONY: test-eval-result-lifetime
+test-eval-result-lifetime: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_result_lifetime tests/test_eval_result_lifetime.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_result_lifetime
+
+test-units: test-eval-result-lifetime
+
+.PHONY: test-eval-cross-environment-context test-eval-cross-environment-lifetime
+test-eval-cross-environment-context: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_cross_environment tests/test_eval_cross_environment.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_cross_environment 4
+	@$(OBJ_DIR)/test_eval_cross_environment 5
+	@$(OBJ_DIR)/test_eval_cross_environment 6
+	@$(OBJ_DIR)/test_eval_cross_environment 8
+	@$(OBJ_DIR)/test_eval_cross_environment 9
+
+# I require the complete foreign-handler lifetime control alongside its
+# context prerequisites, including public C returns and post-handler stores.
+test-eval-cross-environment-lifetime: test-eval-cross-environment-context
+	@$(OBJ_DIR)/test_eval_cross_environment
+
+test-units: test-eval-cross-environment-lifetime
+
 .PHONY: test-eval-carrier-heap
 test-eval-carrier-heap:
 	@mkdir -p $(OBJ_DIR)
@@ -1831,7 +1882,18 @@ test-eval-scalar-projection-sources: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_
 test-units: test-eval-scalar-projection-sources
 
 
-$(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
+# I observe callable retirement in the carrier destructor for this test only.
+$(OBJ_DIR)/carrier_values_frame_metadata_test.o: src/eval/carrier_values.c src/eval/carrier_values.h src/eval/carrier_heap.h tests/support/eval_frame_metadata.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -include tests/support/eval_frame_metadata.h -c $< -o $@
+
+.PHONY: test-eval-fresh-record-returns
+test-eval-fresh-record-returns: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_fresh_record_returns tests/test_eval_fresh_record_returns.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o $(OBJ_DIR)/eval/carrier_values.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_fresh_record_returns
+
+test-units: test-eval-fresh-record-returns
+
+$(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/eval/eval_io.h src/eval/carrier_runtime.h src/runtime/gc.h src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
 
 $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_trace_metadata_test.o: src/eval/carrier_runtime.h src/eval/carrier_values.h src/eval/carrier_heap.h
@@ -8700,6 +8762,44 @@ test-nvm2c-representation-join-allocation: $(COMPILER_C)
 
 test-units: test-nvm2c-representation-join-allocation
 
+.PHONY: test-eval-ephemeral-arrays-default
+test-eval-ephemeral-arrays-default: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_ephemeral_arrays_default tests/test_eval_ephemeral_arrays_default.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_eval_ephemeral_arrays_default
+
+.PHONY: test-eval-shadow-array-boundaries
+test-eval-shadow-array-boundaries: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_shadow_array_boundaries tests/test_eval_shadow_array_boundaries.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_eval_shadow_array_boundaries
+
+.PHONY: build-eval-shadow-array-review
+build-eval-shadow-array-review: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_shadow_array_review tests/test_eval_shadow_array_review.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+.PHONY: build-eval-shadow-array-entries
+build-eval-shadow-array-entries: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_shadow_array_entries tests/test_eval_shadow_array_entries.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+.PHONY: build-eval-shadow-array-partial
+build-eval-shadow-array-partial: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_shadow_array_partial tests/test_eval_shadow_array_partial.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+.PHONY: build-parser-spread-ownership
+build-parser-spread-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_parser_spread_ownership tests/test_parser_spread_ownership.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+.PHONY: build-env-shadow-array-depth
+build-env-shadow-array-depth: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_shadow_array_depth tests/test_env_shadow_array_depth.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+$(OBJ_DIR)/env_shadow_array_allocations.o: src/env.c tests/support/shadow_array_allocations.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -include tests/support/shadow_array_allocations.h -c $< -o $@
+
+.PHONY: test-env-shadow-array-refusals
+test-env-shadow-array-refusals: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/env_shadow_array_allocations.o
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_shadow_array_refusals tests/test_env_shadow_array_refusals.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/env_shadow_array_allocations.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_env_shadow_array_refusals
+
 .PHONY: test-eval-caller-root-handoff
 test-eval-caller-root-handoff: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/eval_carrier_runtime_allocations.o $(OBJ_DIR)/eval_carrier_values_allocations.o $(OBJ_DIR)/eval_carrier_heap_allocations.o
 	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_caller_root_handoff tests/test_eval_caller_root_handoff.c $(filter-out $(OBJ_DIR)/eval/carrier_runtime.o $(OBJ_DIR)/eval/carrier_values.o $(OBJ_DIR)/eval/carrier_heap.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_carrier_runtime_allocations.o $(OBJ_DIR)/eval_carrier_values_allocations.o $(OBJ_DIR)/eval_carrier_heap_allocations.o $(RUNTIME_OBJECTS) $(LDFLAGS)
@@ -8728,10 +8828,63 @@ test-formal-bridge: formal-bridge-producer
 	bash scripts/check_proofs_container.sh --bridge-cases "$$bridge_root/cases" --evidence "$$bridge_root/checked"; \
 	printf '%s\n' "$$bridge_root" > .test_output/formal-bridge-latest
 
+# I keep ordinary shadow ownership and every retained boundary executable.
+.PHONY: test-eval-shadow-array-review test-eval-shadow-array-entries test-eval-shadow-array-partial test-env-shadow-array-depth test-env-shadow-array-width test-shadow-array-ownership
+
+test-eval-shadow-array-review: build-eval-shadow-array-review
+	$(OBJ_DIR)/test_eval_shadow_array_review container
+	$(OBJ_DIR)/test_eval_shadow_array_review pending
+	$(OBJ_DIR)/test_eval_shadow_array_review completed
+	$(OBJ_DIR)/test_eval_shadow_array_review foreign-child
+	$(OBJ_DIR)/test_eval_shadow_array_review cross-environment
+	$(OBJ_DIR)/test_eval_shadow_array_review post-scope-return
+	$(OBJ_DIR)/test_eval_shadow_array_review post-scope-argument
+
+test-eval-shadow-array-entries: build-eval-shadow-array-entries
+	$(OBJ_DIR)/test_eval_shadow_array_entries repl-return
+	$(OBJ_DIR)/test_eval_shadow_array_entries repl-argument
+	$(OBJ_DIR)/test_eval_shadow_array_entries program-argument
+	$(OBJ_DIR)/test_eval_shadow_array_entries reentrant-repl-same
+	$(OBJ_DIR)/test_eval_shadow_array_entries reentrant-repl-cross
+	$(OBJ_DIR)/test_eval_shadow_array_entries reentrant-program-same
+	$(OBJ_DIR)/test_eval_shadow_array_entries reentrant-program-cross
+
+test-eval-shadow-array-partial: build-eval-shadow-array-partial
+	$(OBJ_DIR)/test_eval_shadow_array_partial scalar 1
+	$(OBJ_DIR)/test_eval_shadow_array_partial string 1
+	$(OBJ_DIR)/test_eval_shadow_array_partial record 1
+	$(OBJ_DIR)/test_eval_shadow_array_partial nested-record 1
+	$(OBJ_DIR)/test_eval_shadow_array_partial first-element 0
+	$(OBJ_DIR)/test_eval_shadow_array_partial map-normal 5
+	$(OBJ_DIR)/test_eval_shadow_array_partial map-escape 4
+	$(OBJ_DIR)/test_eval_shadow_array_partial filter-normal 5
+	$(OBJ_DIR)/test_eval_shadow_array_partial filter-escape 3
+	$(OBJ_DIR)/test_eval_shadow_array_partial reduce-normal 4
+	$(OBJ_DIR)/test_eval_shadow_array_partial reduce-escape 3
+
+test-env-shadow-array-depth: build-env-shadow-array-depth
+	$(OBJ_DIR)/test_env_shadow_array_depth 250000 registry
+	$(OBJ_DIR)/test_env_shadow_array_depth 250000 binding
+	$(OBJ_DIR)/test_env_shadow_array_depth graph
+
+test-env-shadow-array-width: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_env_shadow_array_width tests/test_env_shadow_array_width.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_env_shadow_array_width registry
+	$(OBJ_DIR)/test_env_shadow_array_width binding
+	$(OBJ_DIR)/test_env_shadow_array_width export
+
+test-shadow-array-ownership: test-eval-ephemeral-arrays-default test-eval-caller-root-handoff test-eval-shadow-array-boundaries test-repl-result-scopes test-eval-shadow-array-review test-eval-shadow-array-entries test-eval-shadow-array-partial test-env-shadow-array-depth test-env-shadow-array-width test-env-shadow-array-refusals
+
+test-units: test-shadow-array-ownership
+
+.PHONY: test-eval-public-temporary-arrays
+test-eval-public-temporary-arrays: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o
+	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_eval_public_temporary_arrays tests/test_eval_public_temporary_arrays.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	$(OBJ_DIR)/test_eval_public_temporary_arrays
+
+test-units: test-eval-public-temporary-arrays
 # I retain owned spread operands through successful and refused parses.
 .PHONY: build-parser-spread-ownership test-parser-spread-ownership
-build-parser-spread-ownership: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
-	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_parser_spread_ownership tests/test_parser_spread_ownership.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 
 test-parser-spread-ownership: build-parser-spread-ownership
 	$(OBJ_DIR)/test_parser_spread_ownership identifier

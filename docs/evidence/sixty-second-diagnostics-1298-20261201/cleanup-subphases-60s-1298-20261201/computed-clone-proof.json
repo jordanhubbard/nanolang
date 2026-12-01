@@ -1,0 +1,18 @@
+{
+  "env_clear_variables": {
+    "ordinary_source_sha256": "923e375553c9f87d0d270359b39117812941b7a2edbff4aeaffe3fed67831ae2",
+    "normalized_observer_source_sha256": "923e375553c9f87d0d270359b39117812941b7a2edbff4aeaffe3fed67831ae2",
+    "equal": true
+  },
+  "env_reclaim_static_arrays": {
+    "ordinary_source_sha256": "f9e0885a996105dc8260df23ca07589162234b5050ec0eed6e547e1d2b68308d",
+    "normalized_observer_source_sha256": "f9e0885a996105dc8260df23ca07589162234b5050ec0eed6e547e1d2b68308d",
+    "equal": true
+  },
+  "env_journal_clear": {
+    "ordinary_source_sha256": "0e8d0a282a3eddeb4fd9180c407949e1d8331328eafecea940581d56254e2833",
+    "normalized_observer_source_sha256": "0e8d0a282a3eddeb4fd9180c407949e1d8331328eafecea940581d56254e2833",
+    "equal": true
+  },
+  "journal_include_unchanged": true
+}

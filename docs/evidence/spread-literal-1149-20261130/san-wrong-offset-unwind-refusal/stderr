@@ -1,0 +1,113 @@
+=================================================================
+==2719754==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000000ec8 at pc 0xb5e7fcc58d04 bp 0xffffe45cf860 sp 0xffffe45cf850
+READ of size 4 at 0x503000000ec8 thread T0
+    #0 0xb5e7fcc58d00 in discard_literal_callable_fields /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5576
+    #1 0xb5e7fcc59414 in discard_record_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5592
+    #2 0xb5e7fcc97794 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5979
+    #3 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #4 0xb5e7fcc9e91c in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6525
+    #5 0xb5e7fcca6c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:258
+    #6 0xb5e7fcca8ef4 in eval_scoped_block /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:360
+    #7 0xb5e7fcc9b024 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6276
+    #8 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #9 0xb5e7fcc9c570 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6403
+    #10 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #11 0xb5e7fcc9e91c in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6525
+    #12 0xb5e7fcca6c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:258
+    #13 0xb5e7fcca8ef4 in eval_scoped_block /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:360
+    #14 0xb5e7fcca37dc in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6829
+    #15 0xb5e7fcca6c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:258
+    #16 0xb5e7fccaa53c in call_function_at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:7464
+    #17 0xb5e7fccab074 in call_function_scoped /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:7510
+    #18 0xb5e7fccb2194 in call_function /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:7568
+    #19 0xb5e7fc942680 in spread_literal_unwind /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:282
+    #20 0xb5e7fc96501c in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:422
+    #21 0xe0c63be184c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xe0c63be18594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xb5e7fc93f26c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind+0x53f26c) (BuildId: 602518fa97d0de77027d54c089a2147c6bdc50b1)
+
+0x503000000ec8 is located 24 bytes inside of 32-byte region [0x503000000eb0,0x503000000ed0)
+freed by thread T0 here:
+    #0 0xe0c63cc961b4 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0xb5e7fc94008c in nano_test_metadata_free /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/tests/test_eval.c:98
+    #2 0xb5e7fcc58978 in discard_literal_record src/eval/record_carrier_cleanup.inc:17
+    #3 0xb5e7fcc5941c in discard_record_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5593
+    #4 0xb5e7fcc97794 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5979
+    #5 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #6 0xb5e7fcc9e91c in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6525
+    #7 0xb5e7fcca6c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:258
+    #8 0xb5e7fcca8ef4 in eval_scoped_block /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:360
+    #9 0xb5e7fcc9b024 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6276
+    #10 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #11 0xb5e7fcc9c570 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6403
+    #12 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #13 0xb5e7fcc9e91c in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6525
+    #14 0xb5e7fcca6c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:258
+    #15 0xb5e7fcc8f698 in eval_evaluated_call /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5261
+    #16 0xb5e7fcc92e40 in eval_call_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5561
+    #17 0xb5e7fcc94340 in eval_call /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:3541
+    #18 0xb5e7fcc94340 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5722
+    #19 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #20 0xb5e7fccb0cb4 in eval_prefix_op /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:3396
+    #21 0xb5e7fcc942a0 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5718
+    #22 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #23 0xb5e7fcca3ae0 in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6854
+    #24 0xb5e7fcca6c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:258
+    #25 0xb5e7fcca8ef4 in eval_scoped_block /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:360
+    #26 0xb5e7fcca37dc in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6829
+    #27 0xb5e7fcca6c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:258
+    #28 0xb5e7fcca8b1c in run_shadow_tests_scope /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:7202
+    #29 0xb5e7fcca8c94 in run_shadow_tests /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:7093
+    #30 0xb5e7fc942640 in spread_literal_unwind /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:281
+
+previously allocated by thread T0 here:
+    #0 0xe0c63cc976d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xb5e7fccbf698 in allocate_struct_carrier src/env.c:1917
+    #2 0xb5e7fccd8e9c in create_struct src/env.c:1953
+    #3 0xb5e7fccd95d8 in create_struct src/env.c:1965
+    #4 0xb5e7fcc5a090 in eval_create_struct /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:225
+    #5 0xb5e7fcc982f4 in eval_expression_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6049
+    #6 0xb5e7fcc9e454 in eval_expression /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:249
+    #7 0xb5e7fcc9e91c in eval_statement_impl /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:6525
+    #8 0xb5e7fcca6c28 in eval_statement /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:258
+    #9 0xb5e7fcca75a0 in run_shadow_tests_scope /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:7146
+    #10 0xb5e7fcca8c94 in run_shadow_tests /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:7093
+    #11 0xb5e7fc942640 in spread_literal_unwind /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:281
+    #12 0xb5e7fc96501c in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-offset-driver.c:422
+    #13 0xe0c63be184c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #14 0xe0c63be18594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #15 0xb5e7fc93f26c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind+0x53f26c) (BuildId: 602518fa97d0de77027d54c089a2147c6bdc50b1)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/wrong-offset-unwind.c:5576 in discard_literal_callable_fields
+Shadow bytes around the buggy address:
+  0x503000000c00: fa fa 00 00 00 00 fa fa 00 00 05 fa fa fa 00 00
+  0x503000000c80: 00 00 fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+  0x503000000d00: fd fd fd fa fa fa fd fd fd fd fa fa fd fd fd fa
+  0x503000000d80: fa fa fd fd fd fa fa fa fd fd fd fd fa fa fd fd
+  0x503000000e00: fd fa fa fa 00 00 00 00 fa fa 00 00 00 00 fa fa
+=>0x503000000e80: 00 00 05 fa fa fa fd fd fd[fd]fa fa fd fd fd fa
+  0x503000000f00: fa fa fd fd fd fa fa fa 00 00 00 00 fa fa 00 00
+  0x503000000f80: 05 fa fa fa fd fd fd fa fa fa 00 00 00 00 fa fa
+  0x503000001000: 00 00 05 fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000001080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000001100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2719754==ABORTING

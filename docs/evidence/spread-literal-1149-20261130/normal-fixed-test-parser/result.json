@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-f",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/original-slice.mk",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+    "LDFLAGS=-lm -lcrypto",
+    "test-parser"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/normal-source",
+  "exit": 0,
+  "seconds": 0.6355470940179657,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "leaked_bytes": 0,
+  "leaked_allocations": 0,
+  "asan_or_ubsan_error": false
+}

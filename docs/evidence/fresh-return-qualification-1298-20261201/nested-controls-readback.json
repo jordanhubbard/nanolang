@@ -1,0 +1,155 @@
+{
+  "profiles": {
+    "normal": {
+      "observed": {
+        "baseline": [
+          {
+            "carrier": 0,
+            "metadata": 572,
+            "journal_reclaimed": 432,
+            "registered": 0,
+            "destroyed": 0,
+            "transferred": 0,
+            "remaining_gc_objects": 418,
+            "remaining_gc_bytes": 20462,
+            "escaped_string_managed": false
+          },
+          {
+            "carrier": 1,
+            "metadata": 572,
+            "journal_reclaimed": 0,
+            "registered": 438,
+            "destroyed": 434,
+            "transferred": 4,
+            "remaining_gc_objects": 0,
+            "remaining_gc_bytes": 0,
+            "escaped_string_managed": false
+          }
+        ],
+        "candidate": [
+          {
+            "carrier": 0,
+            "metadata": 431,
+            "journal_reclaimed": 288,
+            "registered": 0,
+            "destroyed": 0,
+            "transferred": 0,
+            "remaining_gc_objects": 418,
+            "remaining_gc_bytes": 20462,
+            "escaped_string_managed": true
+          },
+          {
+            "carrier": 1,
+            "metadata": 431,
+            "journal_reclaimed": 0,
+            "registered": 294,
+            "destroyed": 290,
+            "transferred": 4,
+            "remaining_gc_objects": 0,
+            "remaining_gc_bytes": 0,
+            "escaped_string_managed": true
+          }
+        ]
+      },
+      "images": {
+        "baseline": {
+          "sha256": "4175b04213650ac037ef2d95745c97c8975959e704751aa65fea0f1aeb316d0b",
+          "bytes": 17269408,
+          "ARM64_ELF": true,
+          "asan": false,
+          "ubsan": false
+        },
+        "candidate": {
+          "sha256": "42c648bc8c70e0247e306e948b9a5d4d5aae4ccfdc229e0a44de0db81dd2bcc6",
+          "bytes": 17268688,
+          "ARM64_ELF": true,
+          "asan": false,
+          "ubsan": false
+        }
+      },
+      "stderr_empty": true,
+      "source_control_sha256": "1feeefcd143e5d893e68eadaeee03d462b64cc843443091ab2bbc664da874fc6",
+      "baseline_eval_source_sha256": "de529b0a56aca153341b7cfe8e107cbce9908ab044b822cd8eb5b06cdeca5d04"
+    },
+    "san": {
+      "observed": {
+        "baseline": [
+          {
+            "carrier": 0,
+            "metadata": 572,
+            "journal_reclaimed": 432,
+            "registered": 0,
+            "destroyed": 0,
+            "transferred": 0,
+            "remaining_gc_objects": 418,
+            "remaining_gc_bytes": 20462,
+            "escaped_string_managed": false
+          },
+          {
+            "carrier": 1,
+            "metadata": 572,
+            "journal_reclaimed": 0,
+            "registered": 438,
+            "destroyed": 434,
+            "transferred": 4,
+            "remaining_gc_objects": 0,
+            "remaining_gc_bytes": 0,
+            "escaped_string_managed": false
+          }
+        ],
+        "candidate": [
+          {
+            "carrier": 0,
+            "metadata": 431,
+            "journal_reclaimed": 288,
+            "registered": 0,
+            "destroyed": 0,
+            "transferred": 0,
+            "remaining_gc_objects": 418,
+            "remaining_gc_bytes": 20462,
+            "escaped_string_managed": true
+          },
+          {
+            "carrier": 1,
+            "metadata": 431,
+            "journal_reclaimed": 0,
+            "registered": 294,
+            "destroyed": 290,
+            "transferred": 4,
+            "remaining_gc_objects": 0,
+            "remaining_gc_bytes": 0,
+            "escaped_string_managed": true
+          }
+        ]
+      },
+      "images": {
+        "baseline": {
+          "sha256": "2e338fdd55d69787484b93fa37c36015ddc88d509caf1e7cf1e8ba92f61a8eeb",
+          "bytes": 34280264,
+          "ARM64_ELF": true,
+          "asan": true,
+          "ubsan": true
+        },
+        "candidate": {
+          "sha256": "06978226801887fc6272669c1ba9b042eb2b8c26fae511ef86c51240b1ef3c4e",
+          "bytes": 34282248,
+          "ARM64_ELF": true,
+          "asan": true,
+          "ubsan": true
+        }
+      },
+      "stderr_empty": true,
+      "source_control_sha256": "321828128dba2d4c55742843f684f2aa9d4a50cda19a3f03ed0972145ae56e39",
+      "baseline_eval_source_sha256": "de529b0a56aca153341b7cfe8e107cbce9908ab044b822cd8eb5b06cdeca5d04"
+    }
+  },
+  "normal_SAN_count_rows_exactly_equal": true,
+  "entry_reduction": 144,
+  "callable_copy_reduction": 141,
+  "qualification": false,
+  "limits": [
+    "Known carrier string-field mutation remains under1213; default mutations retained",
+    "GC-before-shutdown counts are meaningful; final zero after shutdown is not a leak bound",
+    "Original hosted/full platform acceptance is separate"
+  ]
+}

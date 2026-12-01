@@ -1,0 +1,14 @@
+{
+  "path": "/usr/bin/aarch64-linux-gnu-gcc-13",
+  "sha256": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+  "uname": [
+    "Linux",
+    "sparky",
+    "7.0.0-1025-nvidia",
+    "#26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov  3 19:27:25 UTC 2",
+    "aarch64"
+  ],
+  "base": "0588a3ff808",
+  "native_provider_archive": "733dc5d41e93d9c56a0ca1ca11948822543fe3375e4637febfe9d6794a7671c6",
+  "fence": 130
+}

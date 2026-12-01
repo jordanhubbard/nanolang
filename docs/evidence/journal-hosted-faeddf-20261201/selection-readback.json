@@ -1,0 +1,102 @@
+{
+  "head": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "run": 46575135443,
+  "profiles": [
+    {
+      "profile": "parser-ownership-xcode-27-cc-normal",
+      "eval_method_order_matches_source": true,
+      "eval_method_count": 134,
+      "exact_source_tree": true,
+      "architectures": {
+        "bin/nanoc_c": "Mach-O64 ARM64",
+        "bin/nanoc-ffi": "Mach-O64 ARM64",
+        "obj/test_parser_spread_ownership": "Mach-O64 ARM64",
+        "obj/test_eval_record_binding_ownership": "Mach-O64 ARM64",
+        "obj/test_env_shared_values": "Mach-O64 ARM64",
+        "obj/test_eval_cross_environment": "Mach-O64 ARM64",
+        "obj/test_eval_result_lifetime": "Mach-O64 ARM64",
+        "obj/test_eval_value_journal": "Mach-O64 ARM64",
+        "obj/test_eval_hashmap_ownership": "Mach-O64 ARM64",
+        "obj/test_journal_resource_storage": "Mach-O64 ARM64"
+      },
+      "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n"
+    },
+    {
+      "profile": "parser-ownership-ubuntu-24.04-gcc-san",
+      "eval_method_order_matches_source": true,
+      "eval_method_count": 134,
+      "exact_source_tree": true,
+      "architectures": {
+        "bin/nanoc_c": "ELF64 x86-64",
+        "bin/nanoc-ffi": "ELF64 x86-64",
+        "obj/test_parser_spread_ownership": "ELF64 x86-64",
+        "obj/test_eval_record_binding_ownership": "ELF64 x86-64",
+        "obj/test_env_shared_values": "ELF64 x86-64",
+        "obj/test_eval_cross_environment": "ELF64 x86-64",
+        "obj/test_eval_result_lifetime": "ELF64 x86-64",
+        "obj/test_eval_value_journal": "ELF64 x86-64",
+        "obj/test_eval_hashmap_ownership": "ELF64 x86-64",
+        "obj/test_journal_resource_storage": "ELF64 x86-64"
+      },
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    {
+      "profile": "parser-ownership-ubuntu-24.04-gcc-normal",
+      "eval_method_order_matches_source": true,
+      "eval_method_count": 134,
+      "exact_source_tree": true,
+      "architectures": {
+        "bin/nanoc_c": "ELF64 x86-64",
+        "bin/nanoc-ffi": "ELF64 x86-64",
+        "obj/test_parser_spread_ownership": "ELF64 x86-64",
+        "obj/test_eval_record_binding_ownership": "ELF64 x86-64",
+        "obj/test_env_shared_values": "ELF64 x86-64",
+        "obj/test_eval_cross_environment": "ELF64 x86-64",
+        "obj/test_eval_result_lifetime": "ELF64 x86-64",
+        "obj/test_eval_value_journal": "ELF64 x86-64",
+        "obj/test_eval_hashmap_ownership": "ELF64 x86-64",
+        "obj/test_journal_resource_storage": "ELF64 x86-64"
+      },
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+    },
+    {
+      "profile": "parser-ownership-ubuntu-24.04-clang-san",
+      "eval_method_order_matches_source": true,
+      "eval_method_count": 134,
+      "exact_source_tree": true,
+      "architectures": {
+        "bin/nanoc_c": "ELF64 x86-64",
+        "bin/nanoc-ffi": "ELF64 x86-64",
+        "obj/test_parser_spread_ownership": "ELF64 x86-64",
+        "obj/test_eval_record_binding_ownership": "ELF64 x86-64",
+        "obj/test_env_shared_values": "ELF64 x86-64",
+        "obj/test_eval_cross_environment": "ELF64 x86-64",
+        "obj/test_eval_result_lifetime": "ELF64 x86-64",
+        "obj/test_eval_value_journal": "ELF64 x86-64",
+        "obj/test_eval_hashmap_ownership": "ELF64 x86-64",
+        "obj/test_journal_resource_storage": "ELF64 x86-64"
+      },
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n"
+    },
+    {
+      "profile": "parser-ownership-ubuntu-24.04-clang-normal",
+      "eval_method_order_matches_source": true,
+      "eval_method_count": 134,
+      "exact_source_tree": true,
+      "architectures": {
+        "bin/nanoc_c": "ELF64 x86-64",
+        "bin/nanoc-ffi": "ELF64 x86-64",
+        "obj/test_parser_spread_ownership": "ELF64 x86-64",
+        "obj/test_eval_record_binding_ownership": "ELF64 x86-64",
+        "obj/test_env_shared_values": "ELF64 x86-64",
+        "obj/test_eval_cross_environment": "ELF64 x86-64",
+        "obj/test_eval_result_lifetime": "ELF64 x86-64",
+        "obj/test_eval_value_journal": "ELF64 x86-64",
+        "obj/test_eval_hashmap_ownership": "ELF64 x86-64",
+        "obj/test_journal_resource_storage": "ELF64 x86-64"
+      },
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n"
+    }
+  ],
+  "release_acceptance": false
+}

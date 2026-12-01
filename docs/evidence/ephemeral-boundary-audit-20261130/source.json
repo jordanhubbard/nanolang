@@ -1,0 +1,18 @@
+{
+  "product": "d16ea227578bd8599667b06a3c420d1662c4d627",
+  "sha256": {
+    "src/env.c": "caa542f8ca15e922c76db6916922a210bd511cac0bad8fe5b3b6dc7d23c829dc",
+    "src/eval.c": "eb466a2aa0e71c6ec9ad5fa0db087bd0a7e03be5fa25496883d5b17dde934861",
+    "src/eval/call_context.h": "4d05dc99cdc1d70c538dac62dcc95558cdc492a2f52b6967e2201776dbc58af8",
+    "src/eval/carrier_runtime.c": "c0bbe29d8a11224dd60351ebba5b0356d859609f41bf4e1311b8213d19f05082",
+    "src/eval/eval_io.c": "b9e94ffa834d0580da1f85a104ba55e28bc0a20462aaffe2636a6590bd8710cb",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/interpreter_ffi.c": "2bff426acabe980984eef32160bd91d04c50f3a46549ddea7a88e7e79814c53b",
+    "src/coroutine.c": "88519396cae3dd299a229ad19aac45a6ba5053dff0142774a3468dce6af21230",
+    "src/nanolang.h": "28075e25dcbfd6fd84290a6290e60e1558197bedeafb47aa93c4e5411ae16cfe",
+    "tests/test_eval_shadow_array_review.c": "efc284e50b5d6a9f38b68f699195228b6194f3d05bd301d53a55051fc465990c",
+    "tests/test_eval_shadow_array_entries.c": "a9f1d7fcd1b4845d5d95a267815a72b155ca3bd91ef6543d69846fb3cdacee1a",
+    "tests/test_eval_shadow_array_partial.c": "9887fce6e2fa1f16af0eeb6c9d60f90c7e9c5ab94797b25fbaeae62f1a21c045"
+  },
+  "new_native_executions": 0
+}

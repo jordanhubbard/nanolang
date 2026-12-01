@@ -1,0 +1,63 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 57.5440522050194,
+      "bound_seconds": 120
+    },
+    {
+      "label": "full-eval-and-ownership",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-eval",
+        "test-eval-record-binding-ownership",
+        "test-eval-hashmap-ownership",
+        "test-eval-async-ownership"
+      ],
+      "exit": 0,
+      "seconds": 8.542947029985953,
+      "bound_seconds": 600
+    }
+  ],
+  "phase": "terminal",
+  "emitter": {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-slot-key-1298-20261201/source/bin/nanoc_c",
+      "tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-slot-key-1298-20261201/emitter/emitter-diagnostic"
+    ],
+    "qualification": false,
+    "command_timeout_seconds": 300,
+    "shadow_seconds": 10,
+    "terminal": true,
+    "phase_trace": true,
+    "per_shadow_trace": false,
+    "module_build_evidence_trace": false,
+    "original_test_make_exports": {
+      "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-slot-key-1298-20261201/source/obj/module_cache",
+      "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+      "CC": "cc"
+    },
+    "cleanup_required_for_observer": false,
+    "image_sha256": "98059692d704a6ed67493e431ec9af9b42424ef403d0ed3ed0f15467b4ad3235",
+    "pid": 2622021,
+    "exit_code": 1,
+    "elapsed_seconds": 46.61088431900134,
+    "leader_exit": 1
+  }
+}

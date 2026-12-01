@@ -1,0 +1,387 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "cold-build",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "limit": 120,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 36.383330533019034
+    },
+    {
+      "label": "fresh-control-build",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.mk",
+        "__fresh_controls"
+      ],
+      "limit": 120,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 6.628810848982539
+    },
+    {
+      "label": "fresh-control-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+      ],
+      "limit": 60,
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.002068166999379173
+    },
+    {
+      "label": "fresh-control-build-v2",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.mk",
+        "__fresh_controls"
+      ],
+      "limit": 120,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 5.403570663998835
+    },
+    {
+      "label": "fresh-control-baseline-v2",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+      ],
+      "limit": 60,
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.10332815899164416
+    },
+    {
+      "label": "baseline-abort-gdb",
+      "argv": [
+        "gdb",
+        "--batch",
+        "-ex",
+        "run",
+        "-ex",
+        "bt",
+        "--args",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+      ],
+      "limit": 30,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.28972436700132675
+    },
+    {
+      "label": "original-parser",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-parser"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.7818724210083019
+    },
+    {
+      "label": "original-spread",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-parser-spread-ownership"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.27088617099798284
+    },
+    {
+      "label": "original-interpreter-ownership",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-eval-record-binding-ownership",
+        "test-env-shared-values",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-result-lifetime",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes",
+        "test-eval-effect-metadata-ownership",
+        "test-eval"
+      ],
+      "limit": 600,
+      "exit_code": 2,
+      "timeout": false,
+      "seconds": 16.189481123990845
+    },
+    {
+      "label": "fresh-control-candidate-v2-observation",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-candidate"
+      ],
+      "limit": 60,
+      "exit_code": -6,
+      "timeout": false,
+      "seconds": 0.08030604000668973
+    },
+    {
+      "label": "original-interpreter-ownership-after-space-recovery",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-eval-record-binding-ownership",
+        "test-env-shared-values",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-result-lifetime",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes",
+        "test-eval-effect-metadata-ownership",
+        "test-eval"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 13.313343137007905
+    },
+    {
+      "label": "original-storage",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-journal-resource-storage"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 3.3361804460000712
+    },
+    {
+      "label": "baseline-field-gdb",
+      "argv": [
+        "gdb",
+        "--batch",
+        "-ex",
+        "run",
+        "-ex",
+        "bt",
+        "-ex",
+        "frame 10",
+        "-ex",
+        "p *(StructValue *)object",
+        "-ex",
+        "p ((StructValue *)object)->field_names[0]",
+        "-ex",
+        "p ((StructValue *)object)->field_values[0]",
+        "-ex",
+        "x/s ((StructValue *)object)->field_values[0].as.string_val",
+        "--args",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+      ],
+      "limit": 30,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.1244091090047732
+    },
+    {
+      "label": "baseline-target-release-gdb",
+      "argv": [
+        "gdb",
+        "--batch",
+        "-x",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/target-release.gdb",
+        "--args",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+      ],
+      "limit": 30,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.1557982620142866
+    },
+    {
+      "label": "baseline-target-store-release-gdb",
+      "argv": [
+        "gdb",
+        "--batch",
+        "-x",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/target-store-release.gdb",
+        "--args",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+      ],
+      "limit": 30,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.17317777598509565
+    },
+    {
+      "label": "fresh-control-build-v3",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.mk",
+        "__fresh_controls"
+      ],
+      "limit": 120,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 5.086270893982146
+    },
+    {
+      "label": "fresh-control-baseline-v3",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+      ],
+      "limit": 60,
+      "exit_code": 1,
+      "timeout": false,
+      "seconds": 0.004735326016088948
+    },
+    {
+      "label": "fresh-control-build-v4",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control.mk",
+        "__fresh_controls"
+      ],
+      "limit": 120,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 4.820685519982362
+    },
+    {
+      "label": "fresh-control-baseline-v4",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+      ],
+      "limit": 60,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.007207542017567903
+    },
+    {
+      "label": "fresh-control-candidate-v4",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-candidate"
+      ],
+      "limit": 60,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.005745053989812732
+    },
+    {
+      "label": "original-untraced-emitter-setup",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/bin/nanoc_c",
+        "tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/emitter-program"
+      ],
+      "limit": 300,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 83.67071478499565
+    },
+    {
+      "label": "nested-normal-build",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/nested-escape-control.mk",
+        "FRESH_Q=/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/normal",
+        "__fresh_nested_controls"
+      ],
+      "limit": 120,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 8.544919805019163
+    },
+    {
+      "label": "nested-normal-baseline",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/normal/control-baseline"
+      ],
+      "limit": 60,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.009311584988608956
+    },
+    {
+      "label": "nested-normal-candidate",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/normal/control-candidate"
+      ],
+      "limit": 60,
+      "exit_code": 0,
+      "timeout": false,
+      "seconds": 0.007796783000230789
+    }
+  ],
+  "phase": "terminal",
+  "failed_phase": "fresh-control-baseline-v3",
+  "error_type": "RuntimeError",
+  "original_untraced_Cseed_setup_passed": true
+}

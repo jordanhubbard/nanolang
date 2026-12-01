@@ -1,0 +1,10 @@
+{
+  "recorded_after_detection": true,
+  "observed_failure": "AssertionError while requiring parsed physical leaf to equal raw first perf frame",
+  "retained_original_analysis": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/cleanup-analysis-before-unresolved-leaf-fix.json",
+  "demonstrated_reader_defect": "The initial parser skipped unresolved first frames and promoted a named ancestor",
+  "corrected_child_events": 21,
+  "corrected_positive_cleanup_events": 0,
+  "positive_cleanup_weights_exactly_preserved": true,
+  "new_product_runs_for_correction": 0
+}

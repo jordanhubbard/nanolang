@@ -1,0 +1,12 @@
+I retain original-native-suites temporary evidence at /home/runner/work/_temp/nano-qualification-493kg0aj
+....................................
+----------------------------------------------------------------------
+Ran 36 tests in 33.234s
+
+OK
+python3 scripts/embed_binary64_parser.py --check
+............
+----------------------------------------------------------------------
+Ran 12 tests in 235.848s
+
+OK

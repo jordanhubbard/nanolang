@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "issue",
+    "number": 976,
+    "delivery": "v5.1.0",
+    "body_prefix": "<!-- whole-journal-review-checkpoint-20261130 -->\nI push [4b0d1daf6a38](https://github.com/jordanhubbard/nanolang/commit/4b0d1daf6a387ce8bfb1dd855e648ec0cf4f2e29), clean and synchr"
+  },
+  {
+    "kind": "pr",
+    "number": 1168,
+    "delivery": "v5.1.0",
+    "body_prefix": "I push [d0def2aa89e](https://github.com/jordanhubbard/nanolang/commit/d0def2aa89e9fc782e3091c8ddd0231a759cf2f8) on work/5.1-default-shadow-lifetime-1266, clean and synchronized. I "
+  }
+]

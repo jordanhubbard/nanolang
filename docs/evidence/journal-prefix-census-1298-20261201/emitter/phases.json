@@ -1,0 +1,50 @@
+[
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "dispatch-start",
+    "pid": 3129417,
+    "clock_ok": true,
+    "monotonic_seconds": 230861,
+    "monotonic_nanoseconds": 238395059,
+    "value": 10
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "journal-prefix-census-start",
+    "pid": 3129417,
+    "clock_ok": true,
+    "monotonic_seconds": 230862,
+    "monotonic_nanoseconds": 914867669,
+    "value": 262144
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "journal-prefix-census-done",
+    "pid": 3129417,
+    "clock_ok": true,
+    "monotonic_seconds": 230862,
+    "monotonic_nanoseconds": 919891683,
+    "value": 262144
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 3119655,
+    "child_pid": 3129417,
+    "clock_ok": true,
+    "monotonic_seconds": 230871,
+    "monotonic_nanoseconds": 830759024,
+    "wait_result": 3129417,
+    "wait_status": 14,
+    "reaped": true,
+    "signal": 14,
+    "exit_code": -1,
+    "parent_timeout": true,
+    "clock_failure": false,
+    "completed": false,
+    "deadline_seconds": 10,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 230861,
+    "parent_start_nanoseconds": 238221376
+  }
+]

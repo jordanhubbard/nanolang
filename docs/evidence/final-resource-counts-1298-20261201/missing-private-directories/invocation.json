@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/source/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/output/emitter"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/source",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "/home/jkh",
+    "USER": "jkh",
+    "LOGNAME": "jkh",
+    "LANG": "C.UTF-8",
+    "CC": "cc",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/source/obj/module_cache",
+    "TMPDIR": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/tmp",
+    "NANO_SHADOW_TIMEOUT_SECONDS": "60",
+    "NANO_SHADOW_PHASE_TRACE": "1"
+  },
+  "command_seconds": 300,
+  "shadow_seconds": 60,
+  "original_release_shadow_seconds": 10,
+  "run_count": 1,
+  "per_shadow_trace": false,
+  "phase_trace": true,
+  "perf": false,
+  "qualification": false,
+  "cache_context": "Fresh diagnostic source and cold Cseed build; module cache before/after recorded",
+  "host": [
+    "Linux",
+    "sparky",
+    "7.0.0-1025-nvidia",
+    "#26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov  3 19:27:25 UTC 2",
+    "aarch64",
+    "aarch64"
+  ],
+  "loadavg_before": [
+    15.47119140625,
+    11.189453125,
+    8.78515625
+  ]
+}

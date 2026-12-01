@@ -1,0 +1,32 @@
+{
+  "obj/module_cache/v2-28022bb712ea1e51a68558c68e5dc4cf592b1daae43921e207897e88a11c7815/.nano-gen-FXVjTI/libfile_source_catalog.so": {
+    "bytes": 62144,
+    "sha256": "0f48e9f38a487b8e8c3782eadefffe4a435c5a37601592e03fa2b523d25515a1",
+    "ELF64_X86_64": true
+  },
+  "obj/module_cache/v2-8d03a728ac61553124de317b63296fd0e8546cbf6de3baa969550294aaf1f83f/.nano-gen-mp11Wf/libstd.so": {
+    "bytes": 37728,
+    "sha256": "261e1635dde32ab81be766cc1e959e2216ec0143586284543cc3d61049fabafd",
+    "ELF64_X86_64": true
+  },
+  "obj/module_cache/v2-c3ed3fb2944c3da1e159167877bf9ba6b1021554180964d8c4a77fd1c056170d/.nano-gen-kEzVGg/libfile_product.so": {
+    "bytes": 1652808,
+    "sha256": "c1d18fadb25a064cd27487bb08527f372d00a381bf97406a0b7ba317598fbf5a",
+    "ELF64_X86_64": true
+  },
+  "obj/module_cache/v2-d44b20b5bbf222092c3155e5fc53fdb616106e95db224f2845490819d5517ce0/.nano-gen-2F9ERy/libfile_source_inputs.so": {
+    "bytes": 164808,
+    "sha256": "93160044e9ec5a8a77201a7b2acaac74cdd235ee8447082673745fc7e5ab30e3",
+    "ELF64_X86_64": true
+  },
+  "obj/module_cache/v2-e29ed75f66c105a471fbe916524a86109e5ead5da3e3bf196801736791433e4e/.nano-gen-YRQIfH/libcompiler_support.so": {
+    "bytes": 259408,
+    "sha256": "d413eefb110d07b4eb83623722654ed465d64e366b8574a2191af47401f8689e",
+    "ELF64_X86_64": true
+  },
+  "obj/module_cache/v2-ec55e1f8eb7e3285e6068209faa8bdd49107c72832bf05f90148b92b193c817e/.nano-gen-3vbxTI/libnanoisa.so": {
+    "bytes": 1967816,
+    "sha256": "ffbca412a199fb9a19c106c0afad258d8d1bdc5e6def1d2d3b06d683c5ebc496",
+    "ELF64_X86_64": true
+  }
+}

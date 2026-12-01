@@ -1,0 +1,52 @@
+{
+  "source_archive_digest": "29523ab0194f9c6e3f9d4775e2949eb0a993a2dc368f3ea900d42908c07550af",
+  "current_is_archived_as_regular_files": true,
+  "unique_content_matches": {
+    "obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f": {
+      "files": 172,
+      "unique_matching_generation": ".nano-gen-l3C5cv",
+      "generation_candidates": [
+        ".nano-gen-apYMeQ",
+        ".nano-gen-l3C5cv"
+      ]
+    },
+    "obj/module_cache/v2-5bd17f08f966499131391000880b97edf2e6f4947fa4b6628ea2264ff8174936": {
+      "files": 328,
+      "unique_matching_generation": ".nano-gen-tC3Spp",
+      "generation_candidates": [
+        ".nano-gen-tC3Spp"
+      ]
+    },
+    "obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281": {
+      "files": 12,
+      "unique_matching_generation": ".nano-gen-FPADlv",
+      "generation_candidates": [
+        ".nano-gen-FPADlv",
+        ".nano-gen-P4IcZp"
+      ]
+    },
+    "obj/module_cache/v2-65ca85d8510a2c13efe6a716496e77b77c5f191b2d356183d19ef0d7ba66461d": {
+      "files": 20,
+      "unique_matching_generation": ".nano-gen-AZ0iIw",
+      "generation_candidates": [
+        ".nano-gen-AZ0iIw"
+      ]
+    },
+    "obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788": {
+      "files": 24,
+      "unique_matching_generation": ".nano-gen-ffOPRL",
+      "generation_candidates": [
+        ".nano-gen-899aSD",
+        ".nano-gen-ffOPRL"
+      ]
+    },
+    "obj/module_cache/v2-dc95d46b243587a75dc6fe3403406dc92b203d19c75c570a69559869a5ed5bb3": {
+      "files": 48,
+      "unique_matching_generation": ".nano-gen-QUbCEh",
+      "generation_candidates": [
+        ".nano-gen-QUbCEh"
+      ]
+    }
+  },
+  "product_defect_proven": false
+}

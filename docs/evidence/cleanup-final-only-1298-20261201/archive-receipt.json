@@ -1,0 +1,13 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cleanup-final-only-20261201/observations.tar.gz",
+  "bytes": 118564663,
+  "sha256": "bf3e75f3e0d85ac06089b98b38ea251c4d46c39f4c51b830f5cbbfa8cdb0e3d1",
+  "members": 107,
+  "all_members_verified": true,
+  "includes_complete_Darwin_fifth_zip": true,
+  "includes_four_actual_local_images": true,
+  "all_local_images_ELF64_ARM64": true,
+  "two_cases_inputs_verified": 4795,
+  "qualification": false,
+  "cleanup_measured": false
+}

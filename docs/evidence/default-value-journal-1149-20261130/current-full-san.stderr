@@ -1,0 +1,178 @@
+
+=================================================================
+==3368470==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 40 byte(s) in 1 object(s) allocated from:
+    #0 0xe7c7c2d8709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xc44362d36dc8 in eval_hm_alloc src/eval/eval_hashmap.c:98
+    #2 0xc44362e81910 in eval_evaluated_call src/eval.c:4894
+    #3 0xc44362e89438 in eval_call_impl src/eval.c:5586
+    #4 0xc44362e8a93c in eval_call src/eval.c:3561
+    #5 0xc44362e8a93c in eval_expression_impl src/eval.c:5747
+    #6 0xc44362e9475c in eval_expression src/eval.c:259
+    #7 0xc44362e94c64 in eval_statement_impl src/eval.c:6556
+    #8 0xc44362e9d21c in eval_statement src/eval.c:274
+    #9 0xc44362e9f544 in eval_scoped_block src/eval.c:380
+    #10 0xc44362e99ce8 in eval_statement_impl src/eval.c:6867
+    #11 0xc44362e9d21c in eval_statement src/eval.c:274
+    #12 0xc44362ea0ba0 in call_function_at src/eval.c:7512
+    #13 0xc44362ea16e4 in call_function_scoped src/eval.c:7559
+    #14 0xc44362ea8824 in call_function src/eval.c:7622
+    #15 0xc44362b449e4 in test_eval_hashmap_has_and_remove tests/test_eval.c:1054
+    #16 0xc44362b5b328 in main tests/test_eval.c:3699
+    #17 0xe7c7c1f084c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xe7c7c1f08594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xc44362b3c56c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix/san-source/tests/test_eval+0x53c56c) (BuildId: f51acbfaeaaf909d04557dea13b514f0e4f2fe68)
+
+Direct leak of 40 byte(s) in 1 object(s) allocated from:
+    #0 0xe7c7c2d8709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xc44362d36dc8 in eval_hm_alloc src/eval/eval_hashmap.c:98
+    #2 0xc44362e81910 in eval_evaluated_call src/eval.c:4894
+    #3 0xc44362e89438 in eval_call_impl src/eval.c:5586
+    #4 0xc44362e8a93c in eval_call src/eval.c:3561
+    #5 0xc44362e8a93c in eval_expression_impl src/eval.c:5747
+    #6 0xc44362e9475c in eval_expression src/eval.c:259
+    #7 0xc44362e94c64 in eval_statement_impl src/eval.c:6556
+    #8 0xc44362e9d21c in eval_statement src/eval.c:274
+    #9 0xc44362e9f544 in eval_scoped_block src/eval.c:380
+    #10 0xc44362e99ce8 in eval_statement_impl src/eval.c:6867
+    #11 0xc44362e9d21c in eval_statement src/eval.c:274
+    #12 0xc44362ea0ba0 in call_function_at src/eval.c:7512
+    #13 0xc44362ea16e4 in call_function_scoped src/eval.c:7559
+    #14 0xc44362ea8824 in call_function src/eval.c:7622
+    #15 0xc44362b44800 in test_eval_hashmap_operations tests/test_eval.c:1032
+    #16 0xc44362b5b308 in main tests/test_eval.c:3698
+    #17 0xe7c7c1f084c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xe7c7c1f08594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xc44362b3c56c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix/san-source/tests/test_eval+0x53c56c) (BuildId: f51acbfaeaaf909d04557dea13b514f0e4f2fe68)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xe7c7c2d876d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xc44362eb9a40 in allocate_struct_carrier src/env.c:1938
+    #2 0xc44362ed3708 in create_struct_owned_impl src/env.c:1974
+    #3 0xc44362ed416c in env_create_owned_struct src/env.c:2001
+    #4 0xc44362e500b4 in eval_create_struct src/eval.c:227
+    #5 0xc44362e8e98c in eval_expression_impl src/eval.c:6076
+    #6 0xc44362e9475c in eval_expression src/eval.c:259
+    #7 0xc44362e8b7ec in eval_expression_impl src/eval.c:5817
+    #8 0xc44362e9475c in eval_expression src/eval.c:259
+    #9 0xc44362e94c64 in eval_statement_impl src/eval.c:6556
+    #10 0xc44362e9d21c in eval_statement src/eval.c:274
+    #11 0xc44362ea2310 in run_program_scoped src/eval.c:7337
+    #12 0xc44362ea2310 in run_program src/eval.c:7377
+    #13 0xc44362b3cd5c in run_ctx_init tests/test_eval.c:157
+    #14 0xc44362b50094 in test_eval_static_array_alias_reclaim tests/test_eval.c:2690
+    #15 0xc44362b5bbc0 in main tests/test_eval.c:3768
+    #16 0xe7c7c1f084c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xe7c7c1f08594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xc44362b3c56c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix/san-source/tests/test_eval+0x53c56c) (BuildId: f51acbfaeaaf909d04557dea13b514f0e4f2fe68)
+
+Indirect leak of 384 byte(s) in 1 object(s) allocated from:
+    #0 0xe7c7c2d8709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xc44362d36e58 in eval_hm_alloc src/eval/eval_hashmap.c:104
+    #2 0xc44362e81910 in eval_evaluated_call src/eval.c:4894
+    #3 0xc44362e89438 in eval_call_impl src/eval.c:5586
+    #4 0xc44362e8a93c in eval_call src/eval.c:3561
+    #5 0xc44362e8a93c in eval_expression_impl src/eval.c:5747
+    #6 0xc44362e9475c in eval_expression src/eval.c:259
+    #7 0xc44362e94c64 in eval_statement_impl src/eval.c:6556
+    #8 0xc44362e9d21c in eval_statement src/eval.c:274
+    #9 0xc44362e9f544 in eval_scoped_block src/eval.c:380
+    #10 0xc44362e99ce8 in eval_statement_impl src/eval.c:6867
+    #11 0xc44362e9d21c in eval_statement src/eval.c:274
+    #12 0xc44362ea0ba0 in call_function_at src/eval.c:7512
+    #13 0xc44362ea16e4 in call_function_scoped src/eval.c:7559
+    #14 0xc44362ea8824 in call_function src/eval.c:7622
+    #15 0xc44362b44800 in test_eval_hashmap_operations tests/test_eval.c:1032
+    #16 0xc44362b5b308 in main tests/test_eval.c:3698
+    #17 0xe7c7c1f084c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xe7c7c1f08594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xc44362b3c56c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix/san-source/tests/test_eval+0x53c56c) (BuildId: f51acbfaeaaf909d04557dea13b514f0e4f2fe68)
+
+Indirect leak of 384 byte(s) in 1 object(s) allocated from:
+    #0 0xe7c7c2d8709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xc44362d36e58 in eval_hm_alloc src/eval/eval_hashmap.c:104
+    #2 0xc44362e81910 in eval_evaluated_call src/eval.c:4894
+    #3 0xc44362e89438 in eval_call_impl src/eval.c:5586
+    #4 0xc44362e8a93c in eval_call src/eval.c:3561
+    #5 0xc44362e8a93c in eval_expression_impl src/eval.c:5747
+    #6 0xc44362e9475c in eval_expression src/eval.c:259
+    #7 0xc44362e94c64 in eval_statement_impl src/eval.c:6556
+    #8 0xc44362e9d21c in eval_statement src/eval.c:274
+    #9 0xc44362e9f544 in eval_scoped_block src/eval.c:380
+    #10 0xc44362e99ce8 in eval_statement_impl src/eval.c:6867
+    #11 0xc44362e9d21c in eval_statement src/eval.c:274
+    #12 0xc44362ea0ba0 in call_function_at src/eval.c:7512
+    #13 0xc44362ea16e4 in call_function_scoped src/eval.c:7559
+    #14 0xc44362ea8824 in call_function src/eval.c:7622
+    #15 0xc44362b449e4 in test_eval_hashmap_has_and_remove tests/test_eval.c:1054
+    #16 0xc44362b5b328 in main tests/test_eval.c:3699
+    #17 0xe7c7c1f084c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xe7c7c1f08594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xc44362b3c56c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix/san-source/tests/test_eval+0x53c56c) (BuildId: f51acbfaeaaf909d04557dea13b514f0e4f2fe68)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xe7c7c2d876d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xc44362eb9a58 in allocate_struct_carrier src/env.c:1940
+    #2 0xc44362ed3708 in create_struct_owned_impl src/env.c:1974
+    #3 0xc44362ed416c in env_create_owned_struct src/env.c:2001
+    #4 0xc44362e500b4 in eval_create_struct src/eval.c:227
+    #5 0xc44362e8e98c in eval_expression_impl src/eval.c:6076
+    #6 0xc44362e9475c in eval_expression src/eval.c:259
+    #7 0xc44362e8b7ec in eval_expression_impl src/eval.c:5817
+    #8 0xc44362e9475c in eval_expression src/eval.c:259
+    #9 0xc44362e94c64 in eval_statement_impl src/eval.c:6556
+    #10 0xc44362e9d21c in eval_statement src/eval.c:274
+    #11 0xc44362ea2310 in run_program_scoped src/eval.c:7337
+    #12 0xc44362ea2310 in run_program src/eval.c:7377
+    #13 0xc44362b3cd5c in run_ctx_init tests/test_eval.c:157
+    #14 0xc44362b50094 in test_eval_static_array_alias_reclaim tests/test_eval.c:2690
+    #15 0xc44362b5bbc0 in main tests/test_eval.c:3768
+    #16 0xe7c7c1f084c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xe7c7c1f08594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xc44362b3c56c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix/san-source/tests/test_eval+0x53c56c) (BuildId: f51acbfaeaaf909d04557dea13b514f0e4f2fe68)
+
+Indirect leak of 18 byte(s) in 1 object(s) allocated from:
+    #0 0xe7c7c2d876d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xc44362eb9a4c in allocate_struct_carrier src/env.c:1939
+    #2 0xc44362ed3708 in create_struct_owned_impl src/env.c:1974
+    #3 0xc44362ed416c in env_create_owned_struct src/env.c:2001
+    #4 0xc44362e500b4 in eval_create_struct src/eval.c:227
+    #5 0xc44362e8e98c in eval_expression_impl src/eval.c:6076
+    #6 0xc44362e9475c in eval_expression src/eval.c:259
+    #7 0xc44362e8b7ec in eval_expression_impl src/eval.c:5817
+    #8 0xc44362e9475c in eval_expression src/eval.c:259
+    #9 0xc44362e94c64 in eval_statement_impl src/eval.c:6556
+    #10 0xc44362e9d21c in eval_statement src/eval.c:274
+    #11 0xc44362ea2310 in run_program_scoped src/eval.c:7337
+    #12 0xc44362ea2310 in run_program src/eval.c:7377
+    #13 0xc44362b3cd5c in run_ctx_init tests/test_eval.c:157
+    #14 0xc44362b50094 in test_eval_static_array_alias_reclaim tests/test_eval.c:2690
+    #15 0xc44362b5bbc0 in main tests/test_eval.c:3768
+    #16 0xe7c7c1f084c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xe7c7c1f08594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xc44362b3c56c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix/san-source/tests/test_eval+0x53c56c) (BuildId: f51acbfaeaaf909d04557dea13b514f0e4f2fe68)
+
+Indirect leak of 4 byte(s) in 2 object(s) allocated from:
+    #0 0xe7c7c2d80a80 in strdup ../../../../src/libsanitizer/asan/asan_interceptors.cpp:578
+    #1 0xc44362e824fc in eval_evaluated_call src/eval.c:4951
+    #2 0xc44362e89438 in eval_call_impl src/eval.c:5586
+    #3 0xc44362e8a93c in eval_call src/eval.c:3561
+    #4 0xc44362e8a93c in eval_expression_impl src/eval.c:5747
+    #5 0xc44362e9475c in eval_expression src/eval.c:259
+    #6 0xc44362e9cf78 in eval_statement_impl src/eval.c:7124
+    #7 0xc44362e9d21c in eval_statement src/eval.c:274
+    #8 0xc44362e9f544 in eval_scoped_block src/eval.c:380
+    #9 0xc44362e99ce8 in eval_statement_impl src/eval.c:6867
+    #10 0xc44362e9d21c in eval_statement src/eval.c:274
+    #11 0xc44362ea0ba0 in call_function_at src/eval.c:7512
+    #12 0xc44362ea16e4 in call_function_scoped src/eval.c:7559
+    #13 0xc44362ea8824 in call_function src/eval.c:7622
+    #14 0xc44362b44800 in test_eval_hashmap_operations tests/test_eval.c:1032
+    #15 0xc44362b5b308 in main tests/test_eval.c:3698
+    #16 0xe7c7c1f084c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xe7c7c1f08594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xc44362b3c56c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/default-value-journal-1149-20261130/store-fix/san-source/tests/test_eval+0x53c56c) (BuildId: f51acbfaeaaf909d04557dea13b514f0e4f2fe68)
+
+SUMMARY: AddressSanitizer: 934 byte(s) leaked in 9 allocation(s).
+make: *** [Makefile.gnu:1904: test-eval] Error 1

@@ -1,0 +1,32 @@
+[
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "dispatch-start",
+    "pid": 3202811,
+    "clock_ok": true,
+    "monotonic_seconds": 231210,
+    "monotonic_nanoseconds": 92211476,
+    "value": 10
+  },
+  {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 3194194,
+    "child_pid": 3202811,
+    "clock_ok": true,
+    "monotonic_seconds": 231220,
+    "monotonic_nanoseconds": 653604534,
+    "wait_result": 3202811,
+    "wait_status": 14,
+    "reaped": true,
+    "signal": 14,
+    "exit_code": -1,
+    "parent_timeout": true,
+    "clock_failure": false,
+    "completed": false,
+    "deadline_seconds": 10,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 231210,
+    "parent_start_nanoseconds": 92082402
+  }
+]

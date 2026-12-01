@@ -1,0 +1,7 @@
+{
+  "sha256": "dd5aac4d67b7cc138bfd4357a0a1eda61c8493f583f220809fba4c78fef88626",
+  "bytes": 17267840,
+  "asan": false,
+  "ubsan": false,
+  "ELF64_ARM64": true
+}

@@ -1,0 +1,18 @@
+{
+  "hashes": {
+    "/usr/bin/aarch64-linux-gnu-gcc-13": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+    "/usr/bin/gdb": "0a7a6c0c020f1bb52054f89444aba5f2ba813b0ef4a1ff01f72ef97f7185d93c"
+  },
+  "uname": [
+    "Linux",
+    "sparky",
+    "7.0.0-1025-nvidia",
+    "#26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov  3 19:27:25 UTC 2",
+    "aarch64"
+  ],
+  "LD_LIBRARY_PATH": "/home/linuxbrew/.linuxbrew/lib:/usr/local/lib:/home/jkh/.local/lib:/home/jkh/.local/lib:",
+  "PATH": "/home/linuxbrew/.linuxbrew/Caskroom/codex/0.171.0/codex-path:/usr/local/cuda/bin:/opt/bin/:/home/jkh/.codex/tmp/arg0-linux/codex-arg0CM4A17:/home/linuxbrew/.linuxbrew/Caskroom/codex/0.171.0/codex-path:/home/jkh/.cache/webmux/browser-open/7f12ccd1c7e9b6fa:/home/jkh/.local/share/pnpm:/home/jkh/gocode/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/usr/local/bin:/usr/local/sbin:/usr/local/cuda/bin:/snap/bin:/home/jkh/.cargo/bin:/home/jkh/.ghcup/bin:/home/jkh/.local/bin:/home/jkh/.local/bin:/sbin:/usr/sbin:/bin:/usr/bin:/home/jkh/Bin:.",
+  "native_cc": "/bin/cc",
+  "native_cc_resolved": "/usr/bin/aarch64-linux-gnu-gcc-13",
+  "fence": 108
+}

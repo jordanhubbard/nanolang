@@ -1,0 +1,79 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "label": "build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "nano_virt",
+        "nano_vm",
+        "nanoisa_dump",
+        "bin/nanoc_c",
+        "obj/test_module_generation_probe"
+      ],
+      "supervisor_argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--unit=nanolang-1252-build-999062",
+        "-p",
+        "RuntimeMaxSec=600",
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "nano_virt",
+        "nano_vm",
+        "nanoisa_dump",
+        "bin/nanoc_c",
+        "obj/test_module_generation_probe"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cache-loader-current-1252-20261130/source",
+      "exit": 0,
+      "seconds": 94.10161529900506,
+      "component_deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "original_compile_deadline_seconds": 25,
+      "original_execute_deadline_seconds": 10,
+      "default_shadow_deadline_seconds": 10,
+      "observer_timeout": false
+    },
+    {
+      "label": "original42",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+        "tests/test_bytecode_shadows.py"
+      ],
+      "supervisor_argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--unit=nanolang-1252-original42-1063820",
+        "-p",
+        "RuntimeMaxSec=600",
+        "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+        "tests/test_bytecode_shadows.py"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cache-loader-current-1252-20261130/source",
+      "exit": 1,
+      "seconds": 53.79554313397966,
+      "component_deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "original_compile_deadline_seconds": 25,
+      "original_execute_deadline_seconds": 10,
+      "default_shadow_deadline_seconds": 10,
+      "observer_timeout": false
+    }
+  ]
+}

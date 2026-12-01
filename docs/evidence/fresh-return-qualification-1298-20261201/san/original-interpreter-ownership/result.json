@@ -1,0 +1,31 @@
+{
+  "label": "original-interpreter-ownership",
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/gcc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+    "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+    "test-eval-record-binding-ownership",
+    "test-env-shared-values",
+    "test-eval-cross-environment-lifetime",
+    "test-eval-result-lifetime",
+    "test-eval-value-journal",
+    "test-eval-hashmap-ownership",
+    "stage1",
+    "test-shadow-array-ownership",
+    "test-eval-public-temporary-arrays",
+    "test-eval-scalar-projection-ownership",
+    "test-eval-carrier-string-scopes",
+    "test-eval-effect-metadata-ownership",
+    "test-eval"
+  ],
+  "limit": 600,
+  "exit_code": 0,
+  "timeout": false,
+  "lease_interrupted": false,
+  "seconds": 23.69407076301286,
+  "qualification": false
+}

@@ -1,0 +1,8 @@
+{
+  "phase": "before-control-execution",
+  "reason": "Control executable and capture output directory both named control",
+  "cold_build_and_control_build_passed": true,
+  "native_control_unexecuted": true,
+  "product_gate_not_retried": true,
+  "fix": "Capture the unexecuted control in control-execute; retain prior source/build/observer records."
+}

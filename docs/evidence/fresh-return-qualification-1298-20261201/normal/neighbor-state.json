@@ -1,0 +1,35 @@
+{
+  "qualification": false,
+  "whole_release": false,
+  "commands": [
+    {
+      "label": "original-count-sensitive-neighbors",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-eval-carrier-active-roots",
+        "test-eval-string-reference-mode",
+        "test-eval-legacy-record-lists",
+        "test-record-list-iteration",
+        "test-eval-enum-list-values",
+        "test-eval-carrier-collection-scratch",
+        "test-eval-carrier-root-selection",
+        "test-eval-carrier-field-walk",
+        "test-eval-carrier-pressure",
+        "test-eval-carrier-native-bytes",
+        "test-eval-tuple-vector-guards",
+        "test-eval-legacy-list-free"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "lease_interrupted": false,
+      "seconds": 6.835642593970988,
+      "qualification": false
+    }
+  ],
+  "phase": "terminal"
+}

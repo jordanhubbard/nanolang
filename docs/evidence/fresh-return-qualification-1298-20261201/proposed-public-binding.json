@@ -1,0 +1,20 @@
+{
+  "eval_matches_candidate": true,
+  "files": {
+    "Makefile.gnu": {
+      "bytes": 512327,
+      "sha256": "fb2e22fbe35335717e1b708fa522a26b5f21bdc434ea9d4e1208671f5dea7c70"
+    },
+    "tests/test_eval_fresh_record_returns.c": {
+      "bytes": 9377,
+      "sha256": "ac67e39b116d8449d5ed3f0ecc9d4286bbe6e56c37d6be73b27c2c0f2aacc494"
+    },
+    "src/eval.c": {
+      "bytes": 355708,
+      "sha256": "604ef187d370c1d2a5e24f2aa4531693b0a159405da2bffe0f528584a9ba2c6d"
+    }
+  },
+  "patch_sha256": "d4c598f7e0c8c2e569da9be98854225b73d46ae26ef9e851c04c2790005bb2cf",
+  "production_worktree_edited": false,
+  "qualification": false
+}

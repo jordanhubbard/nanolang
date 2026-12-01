@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "src/env.c": "e4807065eee820fe1a2e1262e60ab527aa7aa09057624773a201e0b79bb50f4b",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/eval/value_journal.inc": "376c12932719c6806448cefe97df8a2b5d3ee5136ce964c81420bd7b47b80bc1"
+  },
+  "observed": {
+    "src/env.c": "edbf3fac6076a21482992e0f957a87be19bdc4394497bb1ae2a33e2dffb7e964",
+    "src/main.c": "339df5fb00a34db27fd1a1a0f243743a22b4de88fbcdb8a7e2c4b7c2c4735289",
+    "src/eval/value_journal.inc": "3d2d550308e075fe452911397744fbd4dff87d13d5922f5c9ad28a499e8c97ef"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "initial_download_timeout_seconds": 120,
+  "partial_bytes_preserved": 78561280,
+  "range_status": 206,
+  "content_range": "bytes 78561280-82658827/82658828",
+  "resumed_bytes": 4097548,
+  "bytes": 82658828,
+  "sha256": "815cbea79396d225eeeeef98613127402cfc19c197418f9f3a96defa74403f7d",
+  "API_digest_match": true
+}

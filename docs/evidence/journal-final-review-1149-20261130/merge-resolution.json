@@ -1,0 +1,5 @@
+{
+  "reviewed_head": "604c6c871b8d65fba5ed5ebf66619cf562b9bb8a",
+  "canonical_parent": "17eb29a50bcde959a9d0d7186d32d7db6d72f6c0",
+  "policy": "Combine additive Makefile targets; keep current ownership roadmap and canonical corrected historical fresh-child receipts. No production or test file changes relative to reviewed head. First resolver stopped on absent sparse-checkout evidence parent; resume materializes parent and resolves remaining evidence files without restarting merge."
+}

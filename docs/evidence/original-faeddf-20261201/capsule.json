@@ -1,0 +1,10 @@
+{
+  "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/sealed-current-faeddf-1298-20261201/observations.tar.gz",
+  "bytes": 506207365,
+  "sha256": "d69e105f2b9ebd41139c693ab24fb706d5209faafa7c78b60a3a4d878b510115",
+  "members": 180,
+  "all_members_read_back": true,
+  "product_source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "release_acceptance": false,
+  "scope": "Five complete ownership and three complete terminal native cohort ZIPs, selected profile/perf/source/images and all correction/review records. Not a complete obj/cache/kernel snapshot; Darwin cache remains live."
+}

@@ -1,0 +1,20 @@
+{
+  "normal_control_directory": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/normal",
+  "normal_source_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source",
+  "normal_make": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "-f",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/nested-escape-control.mk",
+    "FRESH_Q=/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/normal",
+    "__fresh_nested_controls"
+  ],
+  "isolation": "Command-line FRESH_Q overrides the included Makefile default; each profile owns its baseline-eval.o, instrumented carrier object, control source and two binaries. SAN will use a fresh independent source/obj tree with exact original sanitizer flags; no normal objects/binaries are reused.",
+  "v4_controls_preserved": true,
+  "new_nested_source_sha256": "1feeefcd143e5d893e68eadaeee03d462b64cc843443091ab2bbc664da874fc6",
+  "executed": false,
+  "qualification": false
+}

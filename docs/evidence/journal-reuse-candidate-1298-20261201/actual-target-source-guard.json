@@ -1,0 +1,15 @@
+{
+  "normal": {
+    "post_target_input_count": 4795,
+    "post_target_matches_original_guard": true,
+    "test_sha256": "beeeeb44b32556bb3a3b33160cd577dfcfbc3dab2adc4fbd23c1d324d29f6b4b",
+    "note": "Original cohort before/after guards are retained; this additional check is post-target, not retroactive before-target evidence."
+  },
+  "san": {
+    "post_target_input_count": 4795,
+    "post_target_matches_original_guard": true,
+    "test_sha256": "beeeeb44b32556bb3a3b33160cd577dfcfbc3dab2adc4fbd23c1d324d29f6b4b",
+    "note": "Original cohort before/after guards are retained; this additional check is post-target, not retroactive before-target evidence."
+  },
+  "actual_makefile_sha256": "1744fcec23bf6b30261f8e63e11042db15d1fdee95603bbb34038f3e63a6b7a1"
+}

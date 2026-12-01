@@ -1,0 +1,28 @@
+{
+  "recorded_after_execution": true,
+  "source": "Actual exec_command receipt and terminal exit0",
+  "argv": [
+    "systemd-run",
+    "--user",
+    "--scope",
+    "--unit=nanolang-current-journal-profile-162",
+    "--property=RuntimeMaxSec=600",
+    "sudo",
+    "-n",
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "/usr/bin/python3",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/run.py"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130",
+  "unit_invocation_id": "b28abadd72ae4aaabc25e13e6c297038",
+  "controller_sha256": "d4000e8372140d17959ad8f0cb775d6cca59dcd7b533ae13e0fbc06a715656d6",
+  "recorded_at_utc": "2026-12-01T05:18:18Z",
+  "receipt_pointer": "exec_command terminal session83493 / invocation b28abadd72ae4aaabc25e13e6c297038",
+  "exit_scope": "Controller/observer terminal status0; product status is separately1 with shadow timeout14.",
+  "controller_exit_code": 0,
+  "product_exit_code": 1,
+  "product_shadow_signal": 14
+}

@@ -1,0 +1,26 @@
+I cannot continue: a checked match reached no successful arm.
+/usr/bin/llvm-symbolizer-18: /home/linuxbrew/.linuxbrew/lib/libcurl.so.4: no version information available (required by /usr/bin/llvm-symbolizer-18)
+
+=================================================================
+==2364271==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 2048 byte(s) in 1 object(s) allocated from:
+    #0 0xc62067ed8614 in malloc (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval_match_miss_child+0x2d8614) (BuildId: 7d3deefcd85bf1f0cb2ee4f7724d629e2223bb25)
+    #1 0xc62067f2eaf8 in tokenize /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/src/lexer.c:302:21
+    #2 0xc62067f205a8 in test_eval_unchecked_match_child /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval.c:1929:21
+    #3 0xc62067f2e988 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval_match_miss_child.c:7:5
+    #4 0xe832b96284c0 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0xe832b9628594 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0xc62067e399ec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval_match_miss_child+0x2399ec) (BuildId: 7d3deefcd85bf1f0cb2ee4f7724d629e2223bb25)
+
+Indirect leak of 158 byte(s) in 25 object(s) allocated from:
+    #0 0xc62067ec0200 in strdup (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval_match_miss_child+0x2c0200) (BuildId: 7d3deefcd85bf1f0cb2ee4f7724d629e2223bb25)
+    #1 0xc62067f34e68 in create_token /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/src/lexer.c:20:27
+    #2 0xc62067f33154 in tokenize /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/src/lexer.c:494:31
+    #3 0xc62067f205a8 in test_eval_unchecked_match_child /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval.c:1929:21
+    #4 0xc62067f2e988 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval_match_miss_child.c:7:5
+    #5 0xe832b96284c0 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0xe832b9628594 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0xc62067e399ec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval_match_miss_child+0x2399ec) (BuildId: 7d3deefcd85bf1f0cb2ee4f7724d629e2223bb25)
+
+SUMMARY: AddressSanitizer: 2206 byte(s) leaked in 26 allocation(s).

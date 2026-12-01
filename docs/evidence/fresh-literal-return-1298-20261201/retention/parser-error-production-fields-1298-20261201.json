@@ -1,0 +1,146 @@
+{
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nano_as_capture.so": {
+    "bytes": 102704,
+    "sha256": "b36b786b63ef92ccd70e94897c4fb0e5b0016ec5fd2e286d1be20b3bc5542e80",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nano_as_capture.so.retained.gz",
+    "compressed_bytes": 22769,
+    "compressed_sha256": "8c841469bd1cef20a4afaa767a9f2c3ecfbda4df702ed78a4ae827c1f02627d0",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nano_virt": {
+    "bytes": 28079824,
+    "sha256": "9cd45e5d5f9807675bde2de96952df341d76db40ed4af01105dcc233c0daec5b",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nano_virt.retained.gz",
+    "compressed_bytes": 8984835,
+    "compressed_sha256": "0c0fe5ef47bcda24f773bfd555d95c7530b2ea1f8035e739aa5ed7bf10c2d27a",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nano_vm": {
+    "bytes": 26066720,
+    "sha256": "7f14ce769b27f466d8334b5c2af5509e2614858cf7cb239e6b5b229dccbc17ff",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nano_vm.retained.gz",
+    "compressed_bytes": 8059302,
+    "compressed_sha256": "6bbb053c4e06067bb2291bda770c392f4cb290b94e21aae0ac20ec45257761b6",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nanoc": {
+    "bytes": 28190776,
+    "sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nanoc.retained.gz",
+    "compressed_bytes": 9071635,
+    "compressed_sha256": "684183534162c71821668a782f8246954318a06c8b85a7e05568d9487f1d71cd",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nanoc-ffi": {
+    "bytes": 104096,
+    "sha256": "9541b437331ca1d4aa649cee39091bbeb8d96096bd5a85669f0e4bb55c63838e",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nanoc-ffi.retained.gz",
+    "compressed_bytes": 25213,
+    "compressed_sha256": "be2bf8f52ee08f50e2e61d99456732087c1095139262977b8fc4f65503c13d8c",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nanoc_c": {
+    "bytes": 28190776,
+    "sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nanoc_c.retained.gz",
+    "compressed_bytes": 9071635,
+    "compressed_sha256": "684183534162c71821668a782f8246954318a06c8b85a7e05568d9487f1d71cd",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nanoisa": {
+    "bytes": 4750568,
+    "sha256": "80100a7971e7df217e913ab6399b894035fddfbbc206ad63c4f84480bd3a67cc",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/bin/nanoisa.retained.gz",
+    "compressed_bytes": 2164238,
+    "compressed_sha256": "d8c208996ff01c9a8bf0dca5328795c26192be54d5b3acb9ef863632c49bda86",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-6caf9a55096576fe8e07b175fd0bc9a533d8ff182e4082f28549c6523f79b543/.nano-gen-0lEEfH/__as_helper.so": {
+    "bytes": 102704,
+    "sha256": "b36b786b63ef92ccd70e94897c4fb0e5b0016ec5fd2e286d1be20b3bc5542e80",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-6caf9a55096576fe8e07b175fd0bc9a533d8ff182e4082f28549c6523f79b543/.nano-gen-0lEEfH/__as_helper.so.retained.gz",
+    "compressed_bytes": 22769,
+    "compressed_sha256": "8c841469bd1cef20a4afaa767a9f2c3ecfbda4df702ed78a4ae827c1f02627d0",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-6caf9a55096576fe8e07b175fd0bc9a533d8ff182e4082f28549c6523f79b543/.nano-gen-0lEEfH/libnanoisa.so": {
+    "bytes": 2055136,
+    "sha256": "90dd5374e33c3c327ffe88e27ccc5abeeb67a7d478e9def9ba932cfc6a9cd1eb",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-6caf9a55096576fe8e07b175fd0bc9a533d8ff182e4082f28549c6523f79b543/.nano-gen-0lEEfH/libnanoisa.so.retained.gz",
+    "compressed_bytes": 505076,
+    "compressed_sha256": "2bb03282e81c5017460d3bf1b1cf6d5f5fcb386de0bb1138942d231c046e972c",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-d596657d5f3d076e42ba1276daf9d39b35097e1795dd7131c5f2354d82443cbe/.nano-gen-EbB508/__as_helper.so": {
+    "bytes": 102704,
+    "sha256": "b36b786b63ef92ccd70e94897c4fb0e5b0016ec5fd2e286d1be20b3bc5542e80",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-d596657d5f3d076e42ba1276daf9d39b35097e1795dd7131c5f2354d82443cbe/.nano-gen-EbB508/__as_helper.so.retained.gz",
+    "compressed_bytes": 22769,
+    "compressed_sha256": "8c841469bd1cef20a4afaa767a9f2c3ecfbda4df702ed78a4ae827c1f02627d0",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-d596657d5f3d076e42ba1276daf9d39b35097e1795dd7131c5f2354d82443cbe/.nano-gen-EbB508/libstd.so": {
+    "bytes": 75544,
+    "sha256": "c1d1fb95f9c773b0fca84440a73e29f9976897557b43b8ea615e7477ab038a6f",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-d596657d5f3d076e42ba1276daf9d39b35097e1795dd7131c5f2354d82443cbe/.nano-gen-EbB508/libstd.so.retained.gz",
+    "compressed_bytes": 13419,
+    "compressed_sha256": "0aa81b652686da8cadca7cc9763dea6f5dffd828c9f96289fec8c30a6bd8ca27",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-e422e4ec0ee687cfd505f7b23cee4cad53e62824fdf59f55cb6ac17055488f74/.nano-gen-Y8qnzq/__as_helper.so": {
+    "bytes": 102704,
+    "sha256": "b36b786b63ef92ccd70e94897c4fb0e5b0016ec5fd2e286d1be20b3bc5542e80",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-e422e4ec0ee687cfd505f7b23cee4cad53e62824fdf59f55cb6ac17055488f74/.nano-gen-Y8qnzq/__as_helper.so.retained.gz",
+    "compressed_bytes": 22769,
+    "compressed_sha256": "8c841469bd1cef20a4afaa767a9f2c3ecfbda4df702ed78a4ae827c1f02627d0",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-e422e4ec0ee687cfd505f7b23cee4cad53e62824fdf59f55cb6ac17055488f74/.nano-gen-Y8qnzq/libcompiler_support.so": {
+    "bytes": 290560,
+    "sha256": "668d9e51ad0845b549d8b545475b2b19e54b795d7dbbc3e06dce20a8ab5be4b3",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/obj/module_cache/v2-e422e4ec0ee687cfd505f7b23cee4cad53e62824fdf59f55cb6ac17055488f74/.nano-gen-Y8qnzq/libcompiler_support.so.retained.gz",
+    "compressed_bytes": 99305,
+    "compressed_sha256": "b529df04e655160bb7f25e260bf5cdfb74f3cb10706c56bc85ee3e6fc5a223b6",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_compiler_inputs.a": {
+    "bytes": 1761012,
+    "sha256": "494361c85f7bd91a837949f7e047e0ddd3b9285ff01eb3633c1701bcdebc9cf3",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_compiler_inputs.a.retained.gz",
+    "compressed_bytes": 610478,
+    "compressed_sha256": "28cc7f47c6aa282117bfde773121fe34fb154d1828ddbc5ec0e99d32831a8a30",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_file_runtime.a": {
+    "bytes": 7564430,
+    "sha256": "692075d4c330d16b56da6933bab338c657af6dff28c86756a4f8aae62e92cea6",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_file_runtime.a.retained.gz",
+    "compressed_bytes": 2705723,
+    "compressed_sha256": "d4e87a374421286731f740ffb9111d78baa2ab3014640b74ec2158bc627e3d19",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_services_runtime.a": {
+    "bytes": 7890358,
+    "sha256": "5e0c06506298458a8b5eab0e14b032edb1464cc2ebb08a85f0263fbed14250c5",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_services_runtime.a.retained.gz",
+    "compressed_bytes": 2836654,
+    "compressed_sha256": "69c52807f7f5aaedfb518698fa01e3f6f1144e738494894c311ebe4bdfede1ec",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_socket_runtime.a": {
+    "bytes": 7208422,
+    "sha256": "0d0ce23ad0fd9cafcb8595166ef3a1a8f8c92765388b940849bdadafc20b3cb5",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_socket_runtime.a.retained.gz",
+    "compressed_bytes": 2585376,
+    "compressed_sha256": "39a3ecf761e39982ef7d32510b34cd675e7259435fd02526cd2eb37ad9afd47e",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_websocket_runtime.a": {
+    "bytes": 8226974,
+    "sha256": "d50bb210f70235a878685c031ce95fa4fbf2b54b082e3565e0840a806d71788a",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/parser-error-production-fields-1298-20261201/source/lib/libnano_websocket_runtime.a.retained.gz",
+    "compressed_bytes": 2957904,
+    "compressed_sha256": "217f0d8f75b532bdeacc172b3ec2988c1b7025fcc82cdd89942858eb85703910",
+    "exact_roundtrip_verified": true
+  }
+}

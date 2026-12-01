@@ -1,0 +1,41 @@
+{
+  "san": {
+    "build_exit": 0,
+    "suite_exit": 1,
+    "methods_run": 42,
+    "failures": 1,
+    "errors": 0,
+    "source_files": 4060,
+    "images": 5,
+    "source_before_after_equal": true,
+    "images_before_after_equal": true,
+    "build_seconds": 94.10161529900506,
+    "suite_seconds": 53.79554313397966
+  },
+  "normal": {
+    "build_exit": 0,
+    "suite_exit": 0,
+    "methods_run": 42,
+    "failures": 0,
+    "errors": 0,
+    "source_files": 4060,
+    "images": 5,
+    "source_before_after_equal": true,
+    "images_before_after_equal": true,
+    "build_seconds": 29.42448937500012,
+    "suite_seconds": 43.83884250497795
+  },
+  "production": {
+    "build_exit": 0,
+    "suite_exit": 0,
+    "methods_run": 42,
+    "failures": 0,
+    "errors": 0,
+    "source_files": 4060,
+    "images": 5,
+    "source_before_after_equal": true,
+    "images_before_after_equal": true,
+    "build_seconds": 60.76929687798838,
+    "suite_seconds": 43.765029406000394
+  }
+}

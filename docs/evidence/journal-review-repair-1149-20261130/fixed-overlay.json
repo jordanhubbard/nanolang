@@ -1,0 +1,7 @@
+{
+  "src/env.c": "f2c0427f8131b581ede49561537fee514596966ed4e357f33109cdb7186e6af4",
+  "src/eval.c": "eb1ce409926067a71637eba568c19aae2f6a49a31af59f6f2e5b5989051889fd",
+  "src/nanolang.h": "5ef6163e0fea7d7d21e7488b5009a09e305f6e7af358763217a5c9975cb8c05a",
+  "src/eval/value_journal.inc": "a8bb47b5003748ee800c4c2b01c3e2e0e30757ee2c623594670fa53ace388334",
+  "tests/test_eval_value_journal.c": "70dfbc9cb53abc139d633dbfc0ed96c26a7c682dcdd5ddf8e86cbb6f3488c3f4"
+}

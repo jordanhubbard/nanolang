@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 205357,
+  "stop_reason": "end_turn",
+  "session_id": "74508294-466f-4ec8-a3d5-61a917c476c0",
+  "total_cost_usd": 0.83287138,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 89326,
+    "cache_read_input_tokens": 1481218,
+    "output_tokens": 25167,
+    "output_tokens_details": {
+      "thinking_tokens": 15491
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 89326,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 4340,
+        "cache_read_input_tokens": 131621,
+        "cache_creation_input_tokens": 9290,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 9290
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 25167,
+      "cacheReadInputTokens": 1481218,
+      "cacheCreationInputTokens": 89326,
+      "webSearchRequests": 0,
+      "costUSD": 0.83287138,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15491,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 89326,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 33,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Audit of the #1149 cross-environment ownership proposal against 545eea4f33f\n\nThis is a read-only source audit. I ran nothing, and no native control has run.\n\n## 1. What the source confirms\n\n- **Owner and export environment split.** `eval_statement` does `if (g_value_owner) g_value_owner = env` (`eval.c:277-280`). At `AST_EFFECT_OP`, `g_shadow_export_environment` stays B, the environment set by `call_function` (`eval.c:7661`).\n- **Parameter binding runs under B.** The binding loop (`eval.c:6534-6538`) runs before the handler body switches the owner. `eval_define_runtime_var(A,\u2026)` sees `g_value_owner != A` and falls to `env_define_var`. That path copies records with unregistered `create_struct` (`env.c:1283-1284`).\n- **Typed-list push.** It records `tracked` in `g_value_owner`'s journal (`eval.c:4447`). It then exports through `g_shadow_export_environment` (`eval.c:4450`, `eval_export_shadow_value` at `eval.c:212`). With A\u2260B the export misses. A's journal still owns the node that C's list now points at, and `journal_retire_entry` frees it at A's clear.\n- **Registration and guards disagree.** `eval_create_array` registers under `g_value_owner ? g_value_owner : g_shadow_array_owner` (`eval.c:245`). The guards at `eval.c:1472`, `1519` and `5672` ask the export environment. This is the outer-array store hole.\n- **Discard paths follow the same split.** `eval_match_release_empty_literal` (`eval.c:360`) and `eval_discard_journal_literal` (`eval.c:5628`) both query `g_value_owner ?: export`. In B they cannot find A's nodes, so the node stays in A's journal until A clears. That is a leak, not a use-after-free.\n- **`g_effect_stack` is the only runtime handler stack.** The `effects.c:385` and `:429` frames belong to the static checker. Scheduler `await` is run-to-completion on one C stack (`coroutine.c:105-110`, `:176+`). A LIFO stack-local chain is therefore safe from interleaved-stack corruption.\n\n## 2. Concrete holes in the proposal\n\n**H1. Switching `g_value_owner` to A unconditionally changes ordinary handlers.**\n- `run_program`, `repl_eval_node` and `run_shadow_tests_scope` deliberately leave `g_value_owner` NULL at top level. Constructors there are unjournaled and bindings go through `env_export_journal_value`.\n- The common top-level `handle`/`perform` has `henv == env`. Setting the owner to `henv` there would turn journaling on for code that is NULL today.\n- Fix: mirror `eval_statement`'s rule, `if (g_value_owner) g_value_owner = henv`. Only change the globals when `henv != env`, and leave the same-environment case byte-identical.\n\n**H2. Argument-literal retirement is missing, and its ordering matters.**\n- Function calls run `discard_copied_binding_literal` (`eval.c:5272`). The perform path has no equivalent for `perform E.op(Point{\u2026})`.\n- The fresh literal was created under B. It stays in B's journal until B clears, which is what your \"copied handler parameter retirement\" control probes.\n- The discard must run while `g_value_owner == B`, so after restoring the globals or before the switch. It must not run inside the A-switched region.\n- The copied parameter itself becomes A-journaled. `eval_pop_binding_metadata` frees only names (`eval.c:368-374`), and `call_function_at`'s cleanup (`eval.c:7571-7587`) likewise retires no record parameters. So \"retired\" for the copy can only mean \"owned by A until A clears\". Pin that expectation in the test.\n\n**H3. \"Currently active EffectHandlerFrames\" is a time window, not provenance.**\n- A handler result that B keeps beyond the `handle` scope can be stored or published after the frame has popped. A's registered nodes are then undiscoverable.\n- For values still inside the same public entry, make the foreign-environment set sticky per context. Append `henv` to the nearest `EvalExportContext` when `henv != env`, in a small fixed array (see the Q3 trade-off).\n- For values retained past the entry, the only safe hook is publication, which is your item 4. Make that coverage exhaustive. Besides `AST_LET`/`AST_SET`, `AST_PAR_LET` (`eval.c:6969`), match and for-loop bindings and field sets (`eval.c:6645`) must be listed. The typed-list and array-store sites are `eval.c:4135-4155`, `4450-4454`, `4525-4531`, `5149` and `5524`.\n\n**H4. Exporting outer contexts' environments at a nested public return violates your own rule 5.**\n- Suppose `call_function(B)` runs inside an active outer context for A, and its result carries an A-registered node. For example an argument built in A comes back through B.\n- Exporting from A's borrowed environment hands custody to that C caller while A's variables still alias the node.\n- A frees early if C frees. A leaks if C doesn't.\n- Rule: a public return exports from the callee's own environment plus foreign environments recorded in that context's sticky set. It does not export environments inherited from enclosing contexts. Enclosing contexts' environments are touched only at unmanaged stores, where the value is demonstrably leaving managed storage.\n\n**H5. The entry list is incomplete.**\n- `eval_call_function_internal` (`eval.c:7637`) is the shared entry for coroutine trampolines, the builtin callbacks (`eval.c:2312-2961`) and `result_map`/`and_then` (`eval_io.c:476`, `:515`). It sets owner and export environment itself but would push no context.\n- A `perform` inside a `result_map` callback has no context to record into. `eval_export_public_value` at `eval_io.c:530` and `:536` would then see an empty chain.\n- Push a context in the internal entry too. Give the context a `public` flag so only public returns export.\n- `coro_trampoline` (`eval.c:87`) exports unconditionally with `ca->env` as the export environment. Under the widened `eval_export_shadow_value` it would also export every enclosing context. By H4 it should use callee-plus-sticky only.\n\n**H6. Carrier-enabled environments.**\n- `env_journal_record` returns early for `env_carrier_enabled(env)` (`value_journal.inc:90`). `env_export_shadow_graph` checks only shadow arrays and the journal.\n- A private-carrier handler environment returning into a default B leaves ownership with A's carrier scope (`eval_statement` handles `g_carrier_environment`). Journal or array export cannot transfer that.\n- The new iteration must skip carrier-enabled environments, and must not call `env_carrier_export_call` on them. Treat carrier-to-default crossing as out of scope with its own control. Otherwise the controls will pass vacuously.\n\n**H7. Environment lifetime for borrowed pointers.**\n- A sticky or context set holds raw `Environment*` pointers. If C clears or frees A inside the entry, the later export dereferences freed memory.\n- Active frames are live by the frame contract. The sticky array is not.\n- The cleanest contract: the handler environment must outlive any public entry that returns its unexported graph. State it in the header, and in the test comment on why the frame environment is stable.\n- Alternatively, drop a sticky entry when the frame pops and accept H3 for post-pop values.\n\n**H8. Double-free hazard if item 4 is incomplete.**\n- `env_clear_variables` calls `env_release_binding_value(B, value)`. That frees a struct if B's journal doesn't own it (`env.c:486-488`, `:828`).\n- A retained B binding holding an A-journaled struct would be freed by B and again by A's `env_journal_clear`.\n- For non-runtime `AST_LET` the struct is first copied by `create_struct` (`env.c:1281-1284`), which probably avoids this for structs. Unions, tuples and arrays are bound uncopied and are not freed by `env_free_value`, so they only dangle.\n- Exporting from A at publication makes A stop freeing it. Add one control where the A-journaled struct goes into a B global through `AST_SET` or `par_let`. That is the path I would not trust without a test.\n\n**H9. Cost and double walks.**\n- Each unmanaged store would walk the graph once per environment. The walk is already cheap for scalar roots, since `env_shadow_push_value` returns at once for non-containers.\n- Skip an environment already queried: `frame->env == export_env`, or a duplicate of the owner. The walk early-outs on empty `shadow_arrays`/`value_journal`, so the cost is O(chain depth).\n\n## 3. Smaller sufficient design\n\n1. **Cross-environment perform only (`henv != env`).**\n   - Save and restore `g_value_owner`, `g_shadow_export_environment` and `g_shadow_array_owner` around binding, body and cleanup.\n   - Set `g_value_owner = saved ? henv : NULL` and `g_shadow_export_environment = henv`.\n   - Run the H2 literal discard under the caller's owner.\n   - This alone fixes parameter registration, the handler-body typed-list write, and the A-side guard and discard mismatches.\n2. **A small, sticky, per-entry foreign-environment set.**\n   - Store it in a stack-local `EvalExportContext` pushed by the four public entries and by `eval_call_function_internal` (H5).\n   - It holds up to about 4 environments plus an overflow flag. On overflow, fall back to iterating the active frames (H3, H7).\n   - Append when a perform dispatches with `henv != env`. Allocation-free.\n3. **Widen `eval_export_shadow_value`.**\n   - Query the export environment, the owner if it differs, and the foreign set of every context on the chain. These are stores to unmanaged containers.\n   - Public returns, including `eval_export_public_value` for the Result wrappers, export the callee environment plus that context's own foreign set (H4, H5).\n   - Skip carrier-enabled environments and deduplicate (H6, H9).\n4. **Publication of retained non-runtime bindings.** Export the foreign set only, excluding the target (item 4 as written), with the exhaustive site list from H3.\n\nThis keeps your constraints: no registry, no persistent root, no blanket handler-return export, and no adoption of integer-shaped pointers.\n\n## 4. Questions you asked\n\n- **C exports versus internal results.** Internal results use callee/owner journal discard. Public returns export callee plus that context's sticky set. Unmanaged stores export from owner, export environment and the chain. A *publication to another environment* is item 4, which exports from foreign environments and excludes the target.\n- **C Result wrappers.** They need a context pushed by the internal entry (H5). Otherwise the foreign set never reaches `eval_export_public_value`.\n- **Coroutine callbacks.** Run-to-completion on one stack makes the LIFO chain safe. The trampoline should export callee plus sticky only (H5). Frames seen are those active at run time, not at spawn. That is existing dynamic behavior.\n- **Nested entries and effects.** Covered by H4 and by the sticky rule.\n- **Owner lifetime.** See H7: the handler environment must outlive the entry.\n- **Default versus private scopes.** H6.\n- **Resource snapshot and generation policy.**\n  - `env_journal_export_node` hands over only resources still live in the fields (`value_journal.inc:191-212`). It marks history-only resources unowned.\n  - Exporting from A and then from B for the same node is idempotent, because `entry->owned` is false after the first export.\n  - A reused address can start a new generation (`value_journal.inc:114-124`). An export from a stale environment cannot hit a new generation of a node it didn't record, since `journal_find` checks the type and key per environment. The risk is only the double-free pattern of H8.\n\n## 5. Test adjustments\n\n- Add the control from H8 (A-journaled struct published to a B global).\n- Add a control with a top-level `NULL`-owner perform where `henv == env`, asserting no behavioral change from H1.\n- Add a control where the handler frame has popped before the store (H3).\n- Add a control with `perform` inside a `result_map` callback (H5).\n- State the expected retirement point of the copied parameter: \"A-owned until A clear\", not \"freed at perform return\".\n\nNothing here was run, and I am making no claim about native behavior.",
+  "ttft_ms": 1273,
+  "type": "result",
+  "duration_ms": 205876,
+  "uuid": "d97f955b-1be4-44c7-a3e1-7680f7222a98",
+  "ttft_stream_ms": 1022,
+  "time_to_request_ms": 268,
+  "first_content_frame_ms": 1023,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

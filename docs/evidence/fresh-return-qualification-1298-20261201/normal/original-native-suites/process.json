@@ -1,0 +1,15 @@
+{
+  "pid": 2017674,
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j1",
+    "CC=/usr/bin/cc",
+    "test-native-shadows",
+    "test-native-shadow-emitter"
+  ],
+  "cseed_sha256": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "started_epoch": 1796125705.925442,
+  "qualification": false
+}

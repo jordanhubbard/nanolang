@@ -1,0 +1,6 @@
+0x0000000000073927
+journal_retire_entry
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/src/eval/value_journal.inc:399
+0x00000000000739d3
+journal_retire_entry
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/src/eval/value_journal.inc:396 (discriminator 1)

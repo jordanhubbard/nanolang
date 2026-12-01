@@ -1,0 +1,74 @@
+{
+  "test_eval_ephemeral_arrays_default": {
+    "sha256": "2adf9c7ce299575d1408de4b833eb07a008cd941cb8773e7440415fe02330020",
+    "bytes": 15299416,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  },
+  "test_eval_caller_root_handoff": {
+    "sha256": "21072783043132f7d4ec4900f71baa9b99d87b2165f122e95ce3e28da63cbf6f",
+    "bytes": 15379216,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  },
+  "test_eval_shadow_array_boundaries": {
+    "sha256": "862092e10a313ca8f0c9bee3de9c0c48dbb162e2a23f45a3057a9e18642ecec0",
+    "bytes": 15371488,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  },
+  "test_eval_shadow_array_review": {
+    "sha256": "10d909741bf5736afc7cbdfefb5fe043e6fa6303b7fe341720248b7f9f1ca4ee",
+    "bytes": 15378120,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  },
+  "test_eval_shadow_array_entries": {
+    "sha256": "afff3610f984680552da1e4a07643db8c0d343044d224a068a851b86e566d0dc",
+    "bytes": 15378264,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  },
+  "test_eval_shadow_array_partial": {
+    "sha256": "8765c9e2b790650feb37e91f4e66aef745554befc7fd499704e6ea7209585b3e",
+    "bytes": 15374640,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  },
+  "test_env_shadow_array_depth": {
+    "sha256": "aacfef0eab019870ec2456b78697785ee8f9b0dc08e338a89cd5ea9c05566c9e",
+    "bytes": 15297224,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  },
+  "test_env_shadow_array_width": {
+    "sha256": "f52ffc5599161fe3035535e66a7aae33f0b7c7544e9270282c16d3407d3c773c",
+    "bytes": 15292800,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  },
+  "test_env_shadow_array_refusals": {
+    "sha256": "a71e94b3cab8b72f864952f51a478158e85f01aec5798f0fdff3786535818dc7",
+    "bytes": 15299968,
+    "magic": "7f454c46",
+    "machine": 183,
+    "asan": false,
+    "ubsan": false
+  }
+}

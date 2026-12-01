@@ -1,0 +1,258 @@
+{
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/bin/nano_as_capture.so": {
+    "bytes": 102704,
+    "sha256": "b1bb628f113a3c4a161c0e0a8f80c343598f300f0e57e8826a3f66176a7e3ff0",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/bin/nano_as_capture.so.retained.gz",
+    "compressed_bytes": 22767,
+    "compressed_sha256": "2077297978a5c76c2c442691818660eae8f0ea59b1e3f65ae5ea6fc9abbc7af5",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/bin/nanoc-ffi": {
+    "bytes": 104096,
+    "sha256": "60b50cff792305b5752f5c715e525aede887b47a16a7b3629f582364e779d406",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/bin/nanoc-ffi.retained.gz",
+    "compressed_bytes": 25206,
+    "compressed_sha256": "98f2e270f46eb2dc6d18a9c7eccf4b776b15ac87fda26c3986572ffc957fc6b9",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/bin/nanoc_c": {
+    "bytes": 28189792,
+    "sha256": "182922f8002732af30d22cf452799c5d7a467e8c73475803574f531847f6c31b",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/bin/nanoc_c.retained.gz",
+    "compressed_bytes": 9072092,
+    "compressed_sha256": "082ec89eeb680107da08ab9ec7ba8dce8040149d5db07775fa4a5ee73887701f",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-cf574407d6012903568407ab5af94816b472121d30d7fc7b9a92349ae5bc4667/.nano-gen-2y6wJQ/__as_helper.so": {
+    "bytes": 102704,
+    "sha256": "b1bb628f113a3c4a161c0e0a8f80c343598f300f0e57e8826a3f66176a7e3ff0",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-cf574407d6012903568407ab5af94816b472121d30d7fc7b9a92349ae5bc4667/.nano-gen-2y6wJQ/__as_helper.so.retained.gz",
+    "compressed_bytes": 22767,
+    "compressed_sha256": "2077297978a5c76c2c442691818660eae8f0ea59b1e3f65ae5ea6fc9abbc7af5",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-cf574407d6012903568407ab5af94816b472121d30d7fc7b9a92349ae5bc4667/.nano-gen-2y6wJQ/libnanoisa.so": {
+    "bytes": 2055136,
+    "sha256": "c73d3d6d1c29aae1dc28017359fa66d7405b776c3a7e0939cf1a4dcef187d2ea",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-cf574407d6012903568407ab5af94816b472121d30d7fc7b9a92349ae5bc4667/.nano-gen-2y6wJQ/libnanoisa.so.retained.gz",
+    "compressed_bytes": 505062,
+    "compressed_sha256": "412bca31c16ca1b05f2a307f16a324827e6823cd1cf90887e42f386b89debf1d",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-e2952f3852097318df45337742fa69ddf31f3b3341c76220a630ce33f219fafc/.nano-gen-gAvG9O/__as_helper.so": {
+    "bytes": 102704,
+    "sha256": "b1bb628f113a3c4a161c0e0a8f80c343598f300f0e57e8826a3f66176a7e3ff0",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-e2952f3852097318df45337742fa69ddf31f3b3341c76220a630ce33f219fafc/.nano-gen-gAvG9O/__as_helper.so.retained.gz",
+    "compressed_bytes": 22767,
+    "compressed_sha256": "2077297978a5c76c2c442691818660eae8f0ea59b1e3f65ae5ea6fc9abbc7af5",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-e2952f3852097318df45337742fa69ddf31f3b3341c76220a630ce33f219fafc/.nano-gen-gAvG9O/libstd.so": {
+    "bytes": 75544,
+    "sha256": "c1d1fb95f9c773b0fca84440a73e29f9976897557b43b8ea615e7477ab038a6f",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-e2952f3852097318df45337742fa69ddf31f3b3341c76220a630ce33f219fafc/.nano-gen-gAvG9O/libstd.so.retained.gz",
+    "compressed_bytes": 13419,
+    "compressed_sha256": "0aa81b652686da8cadca7cc9763dea6f5dffd828c9f96289fec8c30a6bd8ca27",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-e9384210c46f79ce4cb1b0cebdb68a3d217b4c5b2d9fe958e571ab89c3155db1/.nano-gen-ldwSAP/__as_helper.so": {
+    "bytes": 102704,
+    "sha256": "b1bb628f113a3c4a161c0e0a8f80c343598f300f0e57e8826a3f66176a7e3ff0",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-e9384210c46f79ce4cb1b0cebdb68a3d217b4c5b2d9fe958e571ab89c3155db1/.nano-gen-ldwSAP/__as_helper.so.retained.gz",
+    "compressed_bytes": 22767,
+    "compressed_sha256": "2077297978a5c76c2c442691818660eae8f0ea59b1e3f65ae5ea6fc9abbc7af5",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-e9384210c46f79ce4cb1b0cebdb68a3d217b4c5b2d9fe958e571ab89c3155db1/.nano-gen-ldwSAP/libcompiler_support.so": {
+    "bytes": 290560,
+    "sha256": "668d9e51ad0845b549d8b545475b2b19e54b795d7dbbc3e06dce20a8ab5be4b3",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/module_cache/v2-e9384210c46f79ce4cb1b0cebdb68a3d217b4c5b2d9fe958e571ab89c3155db1/.nano-gen-ldwSAP/libcompiler_support.so.retained.gz",
+    "compressed_bytes": 99305,
+    "compressed_sha256": "b529df04e655160bb7f25e260bf5cdfb74f3cb10706c56bc85ee3e6fc5a223b6",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_env_shadow_array_depth": {
+    "bytes": 16780968,
+    "sha256": "197d85f89b12cc26223a06f5ea713a08f64ed5b10529ec7c99831fcf62cb2646",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_env_shadow_array_depth.retained.gz",
+    "compressed_bytes": 3715316,
+    "compressed_sha256": "28d10d84f8f9bef8b0489e5356d98a0a49b811c4e4d448f72766b1b42218bc22",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_env_shadow_array_refusals": {
+    "bytes": 16779592,
+    "sha256": "8288849c1062a34a41505a02de51e02f7a87e14889167c97bdf889860c634480",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_env_shadow_array_refusals.retained.gz",
+    "compressed_bytes": 3715660,
+    "compressed_sha256": "6a1bbb67baa343f5b5570b2f5715696fb20fa88cb5ef750f68c3e8d32e5daeb6",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_env_shadow_array_width": {
+    "bytes": 16776024,
+    "sha256": "cbd7daa41ef6bad4a71a378dbcb89bd15431d249ca95fbd52d8a9247c6595b61",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_env_shadow_array_width.retained.gz",
+    "compressed_bytes": 3712357,
+    "compressed_sha256": "69e288da27d749a469ff232c819eaf5dd3c4feb3355cd6984fcbc22871d82d3b",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_env_shared_values": {
+    "bytes": 17279976,
+    "sha256": "34dfd1084d3334ceb5d640e748c869e9951ebcb5beb01c4c90cded44e214473c",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_env_shared_values.retained.gz",
+    "compressed_bytes": 3885744,
+    "compressed_sha256": "3fa4e62d22e9f8200d1a534f68e0fa88e4306dbfc0fb52a0aaeba88daaacdeba",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_caller_root_handoff": {
+    "bytes": 16797152,
+    "sha256": "d46f7a6497cdcef1f53b6654286925493d6b4ef45fab63e90d9296eab8cc7268",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_caller_root_handoff.retained.gz",
+    "compressed_bytes": 3730445,
+    "compressed_sha256": "98b2c943b2bc19bd4b18f4b0bcb859e89599ace46cc412f5cc57049f8a4a2cc6",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_carrier_string_scopes": {
+    "bytes": 17193248,
+    "sha256": "ec0a2b5d300b38cf2348d55cec0834398898a29813899d35616be268b9027839",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_carrier_string_scopes.retained.gz",
+    "compressed_bytes": 3871401,
+    "compressed_sha256": "6a7119f875fe6a1ae6833a133a45bb387cf4f46dbd8d6d5d893868b2676891fd",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_cross_environment": {
+    "bytes": 17194552,
+    "sha256": "2093ba42570cb739d3ac2e7b85ea5e1a8e19bf00d0c4be42dd6b30691089a537",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_cross_environment.retained.gz",
+    "compressed_bytes": 3873530,
+    "compressed_sha256": "93c14fbdd261f0ecbcd631e49594aa75fc8b2acb01f44097c405a00df44aa4c5",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_effect_metadata_ownership": {
+    "bytes": 17244232,
+    "sha256": "d5d5db3c855452b34ad683c78dc8b59ff489b627e3c7b0e696fa8b9af994b211",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_effect_metadata_ownership.retained.gz",
+    "compressed_bytes": 3864214,
+    "compressed_sha256": "e295438c4a9a0641bb99d5a6631a9908f722ad382e6b2b683a0241f4cb7a6333",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_ephemeral_arrays_default": {
+    "bytes": 16782824,
+    "sha256": "1750a22436339066acd3db34e7a792632376cb97f4029e2a8bc64177f1292cea",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_ephemeral_arrays_default.retained.gz",
+    "compressed_bytes": 3717985,
+    "compressed_sha256": "84e9d0ee4ec406e9c3e91629185961e596246d07aba626f860b5c95c49db28fb",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_hashmap_ownership": {
+    "bytes": 17278840,
+    "sha256": "09d80ce8e9918353c84987dc1d7bc0bfa1c76d22f0957720ebbcf90e6635af3b",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_hashmap_ownership.retained.gz",
+    "compressed_bytes": 3885386,
+    "compressed_sha256": "341f4bbe17e3b300d35ad822fd39b716a080c4bde4dc042f7f148fb051789e4f",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_public_temporary_arrays": {
+    "bytes": 17178416,
+    "sha256": "539a610745e6232b0f8792654441b19973ccc87762ed8206d5daff3083091023",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_public_temporary_arrays.retained.gz",
+    "compressed_bytes": 3864728,
+    "compressed_sha256": "07c799e16d0a0ed8b28ddebf1595686a4582ad8a0367b9f9f80ecb17ea9a767e",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_record_binding_ownership": {
+    "bytes": 17308864,
+    "sha256": "18ab0eebd23f6a63a96be63f5633148b23b8a01dc78f2c69c06760c9b80dd990",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_record_binding_ownership.retained.gz",
+    "compressed_bytes": 3901387,
+    "compressed_sha256": "985d4442f31aac5f8b835699b8c3a70a7cbe5f18e60dad37b0a9b6e089e64f30",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_result_lifetime": {
+    "bytes": 17268280,
+    "sha256": "c4b4334ae061d367f31248b46091a29360ec7270bf6f6365436428274fab12f5",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_result_lifetime.retained.gz",
+    "compressed_bytes": 3877979,
+    "compressed_sha256": "38b22e23eedddf39785267a744007958d88890d1b47d678a79382c533815d2b9",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_scalar_projection_ownership": {
+    "bytes": 17261848,
+    "sha256": "0784a640f930de53b7a041d06700b46b8e6b5c6e73175a046d345863c3a9feaa",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_scalar_projection_ownership.retained.gz",
+    "compressed_bytes": 3873897,
+    "compressed_sha256": "9c0d79c076824fed894a5ea73fed63c13aeae410a30efdf01bac2e0f10442516",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_shadow_array_boundaries": {
+    "bytes": 16789360,
+    "sha256": "e3b1411cdb3731ea609119ed7422ceec545681c62df8702ffe7df4a505e456a6",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_shadow_array_boundaries.retained.gz",
+    "compressed_bytes": 3722929,
+    "compressed_sha256": "ab6380a909ad88f755f8c49984669b184271cadec6515737358f750182fef3cf",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_shadow_array_entries": {
+    "bytes": 16795904,
+    "sha256": "bad1e761a742a081c697f524f8a8f14e7dbe7ac2302805ef9ba60adf5350c59b",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_shadow_array_entries.retained.gz",
+    "compressed_bytes": 3728592,
+    "compressed_sha256": "fbe32e347ec3995a45597ffad353500261a98797765d6af136e9846a4f15a848",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_shadow_array_partial": {
+    "bytes": 16792592,
+    "sha256": "5af23cc04387219acc33c710b85ede4f55e404f49ac04bd8c696c9d78981eaa0",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_shadow_array_partial.retained.gz",
+    "compressed_bytes": 3726684,
+    "compressed_sha256": "40a8b72e1d50b4864da86364f9c68e2edbc4ac71c8825b8f832af24e1becdf3d",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_shadow_array_review": {
+    "bytes": 16795920,
+    "sha256": "437918ccacc5c065e63be526342faa31e6f85e6287dd7854d014d98a70afa498",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_shadow_array_review.retained.gz",
+    "compressed_bytes": 3728869,
+    "compressed_sha256": "0e4024ed4d8ef2767464f0f88949426f72bf07a50b330d66f0e36bb06d63d0c9",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_value_journal": {
+    "bytes": 17276112,
+    "sha256": "c4516ffa1e09fbb26c03fe06c875e5245980ba0762236f11eadfba265708fb65",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_eval_value_journal.retained.gz",
+    "compressed_bytes": 3883864,
+    "compressed_sha256": "7c189cfa09dfb306f4ae956e23a78ce19a82d982fe65c1d5ac70f3ab780f9bab",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_interpreter_ffi_native.so": {
+    "bytes": 73704,
+    "sha256": "efc547af7c6f2cc167959b621e039d6a47d01cd31a30d684997f04f59c640483",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_interpreter_ffi_native.so.retained.gz",
+    "compressed_bytes": 5051,
+    "compressed_sha256": "999417e697577abace54f956f24a0efd5f22e2b5148476d48ef0e3af5de02504",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_journal_resource_storage": {
+    "bytes": 16790232,
+    "sha256": "73d3490124393cb81672fe5a86583d1a4d3e2c292fe081169e3faace5ba7f381",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_journal_resource_storage.retained.gz",
+    "compressed_bytes": 3713382,
+    "compressed_sha256": "ea549d84b2b9e25e3b0fedc96c8fa841abbcb3df4c0d2dfc5a1d34f4e9659f0e",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_parser_spread_ownership": {
+    "bytes": 16772792,
+    "sha256": "f10be1f41d34df6b547d003b32a048a83e08c686614dee718fb2998c55549ebe",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_parser_spread_ownership.retained.gz",
+    "compressed_bytes": 3711418,
+    "compressed_sha256": "712059a1fe10264b1ee3ce8112f296ed95e4f4e63c645463ad8aa8ac6055c34e",
+    "exact_roundtrip_verified": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_repl_result_scopes": {
+    "bytes": 16844064,
+    "sha256": "b9e3c844948f73e2b94d0bf38f2692146c835f9b448f367369c0e6d86b7788e7",
+    "retained_compressed_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-gc-mixer-1298-20261201/normal/source/obj/test_repl_result_scopes.retained.gz",
+    "compressed_bytes": 3755818,
+    "compressed_sha256": "79bc83333dfa7ed499267cc224c0847eb51ae7b63607b103ae3083787fa99293",
+    "exact_roundtrip_verified": true
+  }
+}

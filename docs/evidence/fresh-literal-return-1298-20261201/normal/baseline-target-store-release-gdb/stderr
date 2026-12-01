@@ -1,0 +1,2 @@
+free(): invalid pointer
+warning: 44	./nptl/pthread_kill.c: No such file or directory

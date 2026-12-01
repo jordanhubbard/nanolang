@@ -1,0 +1,25 @@
+{
+  "session": "566d3f16-0fc0-4bb0-a505-a64f961578f8",
+  "source_review_complete": true,
+  "cleanup_semantic_blocker": false,
+  "derivative_pins": {
+    "src/env.c": "edbf3fac6076a21482992e0f957a87be19bdc4394497bb1ae2a33e2dffb7e964",
+    "src/main.c": "339df5fb00a34db27fd1a1a0f243743a22b4de88fbcdb8a7e2c4b7c2c4735289",
+    "src/eval/value_journal.inc": "3d2d550308e075fe452911397744fbd4dff87d13d5922f5c9ad28a499e8c97ef"
+  },
+  "baseline_has_all_four_expected_keys": true,
+  "baseline_identity_count": 1413,
+  "baseline_shadow_timeout_seconds": 30,
+  "baseline_hosts": 6,
+  "baseline_root": "/Users/runner/work/nanolang/nanolang",
+  "baseline_fixture_prior_darwin_report_seconds": 7.308829,
+  "clarifications": [
+    "The library-after dictionary iterates only original keys; new libraries cannot make that subset check fail.",
+    "The baseline includes nanoc_c via images-before.json, not bootstrap tools. The complete identity union includes all four changed paths.",
+    "Local 222-command build provenance is recorded; hosted restore writes fresh object mtimes, so actual hosted build logs determine what rebuilt.",
+    "The derivative is pinned after independent exact-instrumentation checks.",
+    "Metadata, download and diagnostic build limits are30/120/300; original compiler300/default10 is unchanged.",
+    "I avoid hashlib.file_digest to preserve older Python compatibility.",
+    "I retain exceptions for cleanup failures rather than ignoring unverified macOS EPERM claims."
+  ]
+}

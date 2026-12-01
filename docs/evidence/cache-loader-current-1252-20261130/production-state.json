@@ -1,0 +1,79 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "label": "build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "nano_virt",
+        "nano_vm",
+        "nanoisa_dump",
+        "bin/nanoc_c",
+        "obj/test_module_generation_probe"
+      ],
+      "supervisor_argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--unit=nanolang-1252-build-1223337",
+        "-p",
+        "RuntimeMaxSec=600",
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "nano_virt",
+        "nano_vm",
+        "nanoisa_dump",
+        "bin/nanoc_c",
+        "obj/test_module_generation_probe"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cache-loader-current-1252-20261130/production/source",
+      "exit": 0,
+      "seconds": 60.76929687798838,
+      "component_deadline_seconds": 600,
+      "ASAN_OPTIONS": null,
+      "original_compile_deadline_seconds": 25,
+      "original_execute_deadline_seconds": 10,
+      "default_shadow_deadline_seconds": 10,
+      "observer_timeout": false
+    },
+    {
+      "label": "original42",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+        "tests/test_bytecode_shadows.py"
+      ],
+      "supervisor_argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--unit=nanolang-1252-original42-1223337",
+        "-p",
+        "RuntimeMaxSec=600",
+        "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+        "tests/test_bytecode_shadows.py"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cache-loader-current-1252-20261130/production/source",
+      "exit": 0,
+      "seconds": 43.765029406000394,
+      "component_deadline_seconds": 600,
+      "ASAN_OPTIONS": null,
+      "original_compile_deadline_seconds": 25,
+      "original_execute_deadline_seconds": 10,
+      "default_shadow_deadline_seconds": 10,
+      "observer_timeout": false
+    }
+  ]
+}

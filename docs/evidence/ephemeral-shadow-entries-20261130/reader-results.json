@@ -1,0 +1,31 @@
+{
+  "positive": {
+    "retained_capture_verified": true,
+    "images": 7,
+    "prior_positive_controls": 3,
+    "prototype_use_after_free_controls": 3,
+    "fixed_entry_controls_per_profile": 7,
+    "ownership_records_per_profile": 21,
+    "full_evaluator_SAN_passed": false,
+    "original_effects_SAN_passed": false,
+    "whole_issue_accepted": false,
+    "whole_release_accepted": false
+  },
+  "refusals": [
+    {
+      "case": "changed-manifest",
+      "refused": true,
+      "reason": "I refuse a changed manifest."
+    },
+    {
+      "case": "changed-part",
+      "refused": true,
+      "reason": "I refuse a changed archive part."
+    },
+    {
+      "case": "changed-current-source",
+      "refused": true,
+      "reason": "src/eval.c"
+    }
+  ]
+}

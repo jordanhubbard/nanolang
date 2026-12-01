@@ -1,0 +1,35 @@
+{
+  "uniform_snapshot_only": true,
+  "candidates": [
+    {
+      "candidate": "journal-gc-mixer-1298-20261201",
+      "normal_components": true,
+      "emitter_setup": false,
+      "san_run": false,
+      "claude_session": "6f501751-6a17-4292-818a-3906e0ac81ea"
+    },
+    {
+      "candidate": "journal-compact-identity-1298-20261201",
+      "normal_components": true,
+      "emitter_setup": false,
+      "san_run": false,
+      "claude_session": "5d232fd5-2f81-4e57-8bd3-9bdf8aeea133"
+    },
+    {
+      "candidate": "journal-resource-tags-1298-20261201",
+      "normal_components": true,
+      "emitter_setup": false,
+      "san_run": false,
+      "claude_session": "95e61580-07e2-4e2a-906d-4bd504af81ad"
+    },
+    {
+      "candidate": "journal-combined-layout-1298-20261201",
+      "normal_components": true,
+      "emitter_setup": false,
+      "san_run": false,
+      "claude_session": "e7adcc23-4608-44ca-9d69-d684e072a028"
+    }
+  ],
+  "observer_compatibility": true,
+  "whole_release": false
+}

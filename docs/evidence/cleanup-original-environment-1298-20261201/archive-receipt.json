@@ -1,0 +1,11 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cleanup-original-environment-20261201/observations.tar.gz",
+  "bytes": 80882094,
+  "sha256": "b440927a3635310e24f1debca39963c69873a08669457232ba6cb45e936a8e53",
+  "members": 41,
+  "all_members_verified": true,
+  "includes_complete_hosted_zip": true,
+  "includes_real_make_environment_controls": true,
+  "qualification": false,
+  "cleanup_measured": false
+}

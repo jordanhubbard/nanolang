@@ -1,0 +1,345 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval-record-binding-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/baseline-san-source",
+      "exit": 2,
+      "seconds": 24.131072401010897,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 213,
+      "leaked_allocations": 7,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/baseline-san-source",
+      "exit": 2,
+      "seconds": 1.4889526680053677,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 4451,
+      "leaked_allocations": 112,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-record-binding-ownership",
+        "test-eval-public-temporary-arrays",
+        "build-effect-leak-slices"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source",
+      "exit": 0,
+      "seconds": 34.12961302898475,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source/obj/effect_leak_slices",
+        "partial"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source",
+      "exit": 0,
+      "seconds": 0.002480681985616684,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source/obj/effect_leak_slices",
+        "higher-order"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source",
+      "exit": 0,
+      "seconds": 0.0013027010136283934,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source/obj/effect_leak_slices",
+        "expression-order"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source",
+      "exit": 0,
+      "seconds": 0.001377357984893024,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source/obj/effect_leak_slices",
+        "others"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source",
+      "exit": 0,
+      "seconds": 0.001212539995322004,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-parser"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source",
+      "exit": 0,
+      "seconds": 0.6501562450139318,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-eval-effect-metadata-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source",
+      "exit": 0,
+      "seconds": 0.8698234829935245,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-eval"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-normal-source",
+      "exit": 0,
+      "seconds": 0.9052890820021275,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-record-binding-ownership",
+        "test-eval-public-temporary-arrays",
+        "build-effect-leak-slices"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+      "exit": 0,
+      "seconds": 55.295991365012014,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source/obj/effect_leak_slices",
+        "partial"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+      "exit": 1,
+      "seconds": 0.11052930698497221,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 1899,
+      "leaked_allocations": 54,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source/obj/effect_leak_slices",
+        "higher-order"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+      "exit": 0,
+      "seconds": 0.017934599018190056,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source/obj/effect_leak_slices",
+        "expression-order"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+      "exit": 1,
+      "seconds": 0.10765836201608181,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 427,
+      "leaked_allocations": 13,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source/obj/effect_leak_slices",
+        "others"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+      "exit": 0,
+      "seconds": 0.020171039999695495,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-parser"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+      "exit": 0,
+      "seconds": 0.822217670007376,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval-effect-metadata-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+      "exit": 2,
+      "seconds": 1.3240275100106373,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 2326,
+      "leaked_allocations": 67,
+      "asan_or_ubsan_error": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/slices.mk",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/literal-call-1149-20261130/fixed-san-source",
+      "exit": 2,
+      "seconds": 1.5120358889980707,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 4189,
+      "leaked_allocations": 106,
+      "asan_or_ubsan_error": false
+    }
+  ]
+}

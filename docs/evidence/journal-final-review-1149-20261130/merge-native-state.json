@@ -1,0 +1,39 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-parser-spread-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/normal-merge-source",
+      "exit": 0,
+      "seconds": 0.5414728090108838,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-parser-spread-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/san-merge-source",
+      "exit": 0,
+      "seconds": 0.7930067230190616,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+--- original
++++ resource-tags
+@@ -3,11 +3,13 @@
+  * aggregate fields. Export transfers only resources still in the live value. */
+ typedef enum { JOURNAL_FREE, JOURNAL_STRING, JOURNAL_SIGNATURE, JOURNAL_HASHMAP } JournalRelease;
+ typedef enum { JOURNAL_BODY, JOURNAL_TEXT, JOURNAL_NAME, JOURNAL_SIG } JournalPart;
++/* I store bounded private tags without enum-sized padding. */
++typedef char JournalResourceTagsFit[(JOURNAL_HASHMAP <= UINT8_MAX && JOURNAL_SIG <= UINT8_MAX) ? 1 : -1];
+ typedef struct {
+     void *pointer;
+     int field;
+-    JournalRelease release;
+-    JournalPart part;
++    uint8_t release;
++    uint8_t part;
+     bool owned;
+ } JournalResource;
+ typedef struct { StructValue *record; uint64_t generation; } JournalChild;

@@ -1,0 +1,129 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 142480841930,
+      "run_id": 46600684810,
+      "workflow_name": "Current C seed cleanup diagnostic",
+      "head_branch": "work/5.1-default-value-journal-1149",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/46600684810",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhLIUcyg",
+      "head_sha": "ee02fcfa84b40f506fa3dae6e9ddceb983e1bf40",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/142480841930",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/46600684810/job/142480841930",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-01T07:43:18Z",
+      "started_at": "2026-12-01T07:43:21Z",
+      "completed_at": "2026-12-01T07:48:18Z",
+      "name": "Current final-only cleanup (xcode-27)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-01T07:43:22Z",
+          "completed_at": "2026-12-01T07:43:23Z"
+        },
+        {
+          "name": "Require a hosted diagnostic worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-01T07:43:23Z",
+          "completed_at": "2026-12-01T07:43:23Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-01T07:43:23Z",
+          "completed_at": "2026-12-01T07:43:34Z"
+        },
+        {
+          "name": "Preserve original storage admission",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-01T07:43:34Z",
+          "completed_at": "2026-12-01T07:43:34Z"
+        },
+        {
+          "name": "Check source equivalence and observation reader refusals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-01T07:43:34Z",
+          "completed_at": "2026-12-01T07:43:35Z"
+        },
+        {
+          "name": "Install original Darwin dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-01T07:43:35Z",
+          "completed_at": "2026-12-01T07:44:57Z"
+        },
+        {
+          "name": "Select unchanged pinned compiler and SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-01T07:44:57Z",
+          "completed_at": "2026-12-01T07:45:03Z"
+        },
+        {
+          "name": "Install original Python build prerequisite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-01T07:45:03Z",
+          "completed_at": "2026-12-01T07:45:06Z"
+        },
+        {
+          "name": "Observe final cleanup once at original ten-second deadline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-01T07:45:06Z",
+          "completed_at": "2026-12-01T07:48:00Z"
+        },
+        {
+          "name": "Retain exact inputs and terminal observations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-01T07:48:00Z",
+          "completed_at": "2026-12-01T07:48:10Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-01T07:48:10Z",
+          "completed_at": "2026-12-01T07:48:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-01T07:48:12Z",
+          "completed_at": "2026-12-01T07:48:16Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/142480841930",
+      "labels": [
+        "xcode-27"
+      ],
+      "runner_id": 1000235886,
+      "runner_name": "GitHub Actions 1000235886",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "normal": {
+    "source_inputs": 3964,
+    "native_inputs": 133,
+    "unchanged_before_after": true,
+    "sealed_archive": "e508eb659bf6e70e42f5576d07dfb000af226cebcbeafdd23f6ab35e4cb0786f"
+  },
+  "san": {
+    "source_inputs": 3964,
+    "native_inputs": 133,
+    "unchanged_before_after": true,
+    "sealed_archive": "e508eb659bf6e70e42f5576d07dfb000af226cebcbeafdd23f6ab35e4cb0786f"
+  }
+}

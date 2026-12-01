@@ -1,0 +1,77 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/hashmap-localization-1295-20261130/observations.tar.gz",
+  "bytes": 10337507,
+  "sha256": "1ecda734940a034658a5c8c237df27d0c5d339f1337cb71a76c76e1c87adda15",
+  "members": {
+    "san-observer": {
+      "bytes": 33971224,
+      "sha256": "e17318d89b0a3018ba6519c2ecec0c82d0dcb17cda34514723dd91289ce7f47e"
+    },
+    "results.json": {
+      "bytes": 9978,
+      "sha256": "193e886fdc002d0d9f06dc110a4971ae3fcdfda7cab960170a47059baadde243"
+    },
+    "san.c": {
+      "bytes": 486,
+      "sha256": "30660bcb97360026a1229816a196bcde55fce014c8e956baf02f120593225968"
+    },
+    "normal-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "san-build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal.c": {
+      "bytes": 489,
+      "sha256": "29bc1216e88852b62fa72168733554fd3863f154194bf2110d5795730a64f035"
+    },
+    "san-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-observer": {
+      "bytes": 15728256,
+      "sha256": "af7490b2b6ddd0c5e8f33af03fd9502ab3ad5ac48702b3c78ee8c1fc65525d3a"
+    },
+    "normal-operations/stdout": {
+      "bytes": 51,
+      "sha256": "24b314ef93b8e43aef0c1565fdeed8036476bc29274cb06feeccbbfb4efcc24f"
+    },
+    "normal-operations/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "san-operations/stdout": {
+      "bytes": 51,
+      "sha256": "24b314ef93b8e43aef0c1565fdeed8036476bc29274cb06feeccbbfb4efcc24f"
+    },
+    "san-operations/stderr": {
+      "bytes": 5105,
+      "sha256": "18409428508a110fde2ae95838d774a14e17bbd8123b6848805702186529970a"
+    },
+    "normal-has-remove/stdout": {
+      "bytes": 51,
+      "sha256": "24b314ef93b8e43aef0c1565fdeed8036476bc29274cb06feeccbbfb4efcc24f"
+    },
+    "normal-has-remove/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "san-has-remove/stdout": {
+      "bytes": 51,
+      "sha256": "24b314ef93b8e43aef0c1565fdeed8036476bc29274cb06feeccbbfb4efcc24f"
+    },
+    "san-has-remove/stderr": {
+      "bytes": 3519,
+      "sha256": "7fa7470ebe53f3e9ad1310255c5354a8fd7a1664de8d022261ea0c676fa56d7b"
+    }
+  },
+  "source": "d5c13c6da536fd8d4c87cbc723875126aff72ae8",
+  "scope": "I isolate unchanged original methods; normal assertions complete, real sanitizer allocations remain product failures. No repair or full qualification."
+}

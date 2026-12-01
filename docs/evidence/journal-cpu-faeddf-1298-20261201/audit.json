@@ -1,0 +1,17 @@
+{
+  "qualification": false,
+  "producer_script_sha256": "4f389bbcc9e6ab2f80b35c8f29b45692a388be8fa5f805bcd9eaaf68bb887470",
+  "all_canonical_inputs_present": true,
+  "canonical_inputs": 4796,
+  "all_non_docs_Git_blobs_verified": true,
+  "current_image_matches_actual_candidate_result_and_retained_image": true,
+  "actual_selected_child_image_copies": 2,
+  "before_after_guard_equal": true,
+  "limitations": [
+    "Byte-content guards exclude docs, modes and untracked extras outside bin/lib; obj/cache changes during module preparation are not closed",
+    "Controlled full product environment is recorded; the outer env-i launch command is a separately retained post-execution tool receipt",
+    "Compiler UID1000 and zero permitted/effective/ambient capabilities recorded; supervised child inherits via ordinary fork, without a separate child credential receipt",
+    "PMU1-only samples may omit execution on other CPU type; no affinity was pinned",
+    "Fresh source export with retained exact bin/lib and empty initial obj/cache is diagnostic, not cold qualification"
+  ]
+}

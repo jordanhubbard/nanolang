@@ -1,0 +1,185 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-eval-value-journal",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-record-binding-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/normal-source",
+      "exit": 0,
+      "seconds": 22.726031821017386,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false,
+      "full_completion": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-parser"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/normal-source",
+      "exit": 0,
+      "seconds": 0.6412706779956352,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false,
+      "full_completion": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-eval-effect-metadata-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/normal-source",
+      "exit": 0,
+      "seconds": 0.8907020870246924,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false,
+      "full_completion": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-eval"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/normal-source",
+      "exit": 0,
+      "seconds": 1.6679273050103802,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false,
+      "full_completion": true
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval-value-journal",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-record-binding-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/san-source",
+      "exit": 0,
+      "seconds": 40.31604458397487,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false,
+      "full_completion": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-parser"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/san-source",
+      "exit": 0,
+      "seconds": 0.8432825180061627,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false,
+      "full_completion": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval-effect-metadata-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/san-source",
+      "exit": 0,
+      "seconds": 1.221929346997058,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 0,
+      "leaked_allocations": 0,
+      "asan_or_ubsan_error": false,
+      "full_completion": false
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-review-repair-1149-20261130/san-source",
+      "exit": 2,
+      "seconds": 2.8779433669988066,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1",
+      "leaked_bytes": 852,
+      "leaked_allocations": 6,
+      "asan_or_ubsan_error": false,
+      "full_completion": true
+    }
+  ]
+}

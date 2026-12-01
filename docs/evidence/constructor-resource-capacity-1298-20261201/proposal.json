@@ -1,0 +1,9 @@
+{
+  "qualification": false,
+  "applied": false,
+  "compiled": false,
+  "runtime_tested": false,
+  "source_before": "376c12932719c6806448cefe97df8a2b5d3ee5136ce964c81420bd7b47b80bc1",
+  "source_proposed": "2026e7f07542de6e95dad07d906b0017e57481476ddc47284cf84b0404243f6e",
+  "condition": "Only evaluate at runtime if large-workload census supports resource capacity waste"
+}

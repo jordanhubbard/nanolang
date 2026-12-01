@@ -1,0 +1,122 @@
+{
+  "normal/baseline-abort-diagnosis-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/baseline-abort-diagnosis-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/baseline-abort-diagnosis-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/baseline-abort-diagnosis-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/baseline-field-diagnosis-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/baseline-field-diagnosis-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/baseline-field-diagnosis-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/baseline-field-diagnosis-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/build-controls-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/build-controls-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/build-controls-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/build-controls-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/candidate-control-observation-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/candidate-control-observation-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/candidate-control-observation-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/candidate-control-observation-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/cohort-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/cohort-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/cohort-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/cohort-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/corrected-cohort-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/corrected-cohort-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/corrected-cohort-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/corrected-cohort-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/corrected-controls-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/corrected-controls-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/corrected-controls-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/corrected-controls-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/emitter-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/emitter-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/emitter-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/emitter-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/hooked-controls-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/hooked-controls-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/hooked-controls-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/hooked-controls-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/scoped-controls-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/scoped-controls-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/scoped-controls-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/scoped-controls-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/target-release-diagnosis-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/target-release-diagnosis-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/target-release-diagnosis-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/target-release-diagnosis-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/target-store-diagnosis-source-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/target-store-diagnosis-source-after.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  },
+  "normal/target-store-diagnosis-source-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/target-store-diagnosis-source-before.json",
+    "bytes": 519190,
+    "sha256": "c7ad4bdcbd5c2344751fc293d947bf63b5ce2e532e6cfc5404a0358bcf199282"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "stopped_after_working_headroom_recovered",
+  "product_job_running_during_scan": false,
+  "removed_build_artifacts": 941,
+  "reclaimed_bytes": 5558667592,
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/map-owner-1295-20261130/observations.tar.gz",
+  "archive_sha256": "c90d650bc4a97d5442855f3b45f5b6d26c57b9baa6216e466715eb9b8f46f2f8",
+  "archive_hash_verified_before_and_after": true,
+  "every_removed_file_matches_an_exact_raw_archive_member": true,
+  "sources_logs_and_archive_preserved": true,
+  "scan_was_not_required_to_finish_all_duplicates": true,
+  "remaining_free_bytes": 6566744064
+}

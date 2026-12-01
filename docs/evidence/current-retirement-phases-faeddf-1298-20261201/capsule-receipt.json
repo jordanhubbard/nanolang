@@ -1,0 +1,9 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/sealed-current-retirement-faeddf-1298-20261201/observations.tar.gz",
+  "bytes": 9716580,
+  "sha256": "0dd94587c8eb532c40d083e96c9987d84ef310e14778752e859e777bff6588d3",
+  "members": 50,
+  "every_member_reread": true,
+  "scope": "complete recorded source guards, changed sources, selected actual image/products, raw logs/producers/reviews; not full object/cache/kernel closure",
+  "whole_release": false
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "label": "unit",
+    "argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/tests",
+      "-p",
+      "test_current_shadow_cleanup.py",
+      "-v"
+    ],
+    "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130",
+    "exit": 0,
+    "seconds": 0.09532724501332268,
+    "limit": 30
+  },
+  {
+    "label": "build",
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-f",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-darwin-cleanup-1298-20261201/control.mk",
+      "CC=/usr/bin/cc",
+      "current-cleanup-control"
+    ],
+    "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/source",
+    "exit": 0,
+    "seconds": 1.5716319729981478,
+    "limit": 60
+  },
+  {
+    "label": "control",
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-darwin-cleanup-1298-20261201/control"
+    ],
+    "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130",
+    "exit": 0,
+    "seconds": 0.0015210150158964097,
+    "limit": 30
+  }
+]

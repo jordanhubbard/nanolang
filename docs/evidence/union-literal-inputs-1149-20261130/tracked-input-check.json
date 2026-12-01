@@ -1,0 +1,9 @@
+{
+  "checked_existing_tracked_inputs": 3324,
+  "mismatches": [],
+  "base": "0588a3ff808",
+  "overlays": {
+    "src/eval.c": "9a57eaee5ee9aa50a3fd70897b0615840c649225aad0693aada49d7d19c50446",
+    "tests/test_eval_record_binding_ownership.c": "b0c596a6e04c92c9847a4c97c2dd152dd0e860afe6a90c4d2ea0ac3b8b50a0a4"
+  }
+}

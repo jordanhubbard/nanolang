@@ -1,0 +1,7 @@
+{
+  "head": "89e85d48c39eaca0f665a19a879a47f2160a7e0d",
+  "runtime_base": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "single_change": "src/eval/value_journal.inc:bounded private resource tags",
+  "proposed_sha256": "7399e12a0dc435e6ad1e8b8abed85978dd21c969a31b946de592bf69c3209811",
+  "qualification": false
+}

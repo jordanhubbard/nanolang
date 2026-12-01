@@ -1,0 +1,106 @@
+Makefile.gnu:8871: warning: overriding recipe for target 'build-parser-spread-ownership'
+Makefile.gnu:8771: warning: ignoring old recipe for target 'build-parser-spread-ownership'
+I require a checked integer at a byte record field.
+I require a checked integer at a byte record field.
+
+=================================================================
+==2033659==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4118c3f76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xb8201305d8d0 in allocate_struct_carrier src/env.c:2125
+    #2 0xb82013078240 in create_struct_owned_impl src/env.c:2161
+    #3 0xb82013078ca0 in env_create_owned_struct src/env.c:2188
+    #4 0xb820130790d4 in env_define_var_impl src/env.c:1469
+    #5 0xb82013079b2c in env_define_runtime_var src/env.c:1583
+    #6 0xb82012fee264 in eval_define_runtime_var src/eval.c:256
+    #7 0xb82013041c68 in call_function_at src/eval.c:7654
+    #8 0xb820130428e0 in call_function_scoped src/eval.c:7712
+    #9 0xb8201300b5a0 in eval_call_function_internal src/eval.c:7760
+    #10 0xb8201300b6dc in coro_trampoline src/eval.c:85
+    #11 0xb82012f22b18 in nano_coro_await_id src/coroutine.c:220
+    #12 0xb82013025a48 in eval_evaluated_call src/eval.c:5298
+    #13 0xb82013029fc8 in eval_call_impl src/eval.c:5689
+    #14 0xb8201302b72c in eval_call src/eval.c:3650
+    #15 0xb8201302b72c in eval_expression_impl src/eval.c:5867
+    #16 0xb82013035a24 in eval_expression src/eval.c:266
+    #17 0xb82013035f78 in eval_statement_impl src/eval.c:6709
+    #18 0xb8201303e3f8 in eval_statement src/eval.c:284
+    #19 0xb82013040740 in eval_scoped_block src/eval.c:392
+    #20 0xb8201303aeac in eval_statement_impl src/eval.c:7018
+    #21 0xb8201303e3f8 in eval_statement src/eval.c:284
+    #22 0xb82013041d9c in call_function_at src/eval.c:7665
+    #23 0xb820130428e0 in call_function_scoped src/eval.c:7712
+    #24 0xb82013049b80 in call_function src/eval.c:7778
+    #25 0xb82012cd5994 in coroutine_record_custody tests/test_eval_record_binding_ownership.c:678
+    #26 0xb82012cf8684 in main tests/test_eval_record_binding_ownership.c:720
+    #27 0xf4118b5784c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #28 0xf4118b578594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #29 0xb82012ccdf2c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/san-merge-source/obj/test_eval_record_binding_ownership+0x54df2c) (BuildId: 38704ae2efc3cbb0ba05002c40475e5c6aea36d5)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4118c3f76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xb8201305d8e8 in allocate_struct_carrier src/env.c:2127
+    #2 0xb82013078240 in create_struct_owned_impl src/env.c:2161
+    #3 0xb82013078ca0 in env_create_owned_struct src/env.c:2188
+    #4 0xb820130790d4 in env_define_var_impl src/env.c:1469
+    #5 0xb82013079b2c in env_define_runtime_var src/env.c:1583
+    #6 0xb82012fee264 in eval_define_runtime_var src/eval.c:256
+    #7 0xb82013041c68 in call_function_at src/eval.c:7654
+    #8 0xb820130428e0 in call_function_scoped src/eval.c:7712
+    #9 0xb8201300b5a0 in eval_call_function_internal src/eval.c:7760
+    #10 0xb8201300b6dc in coro_trampoline src/eval.c:85
+    #11 0xb82012f22b18 in nano_coro_await_id src/coroutine.c:220
+    #12 0xb82013025a48 in eval_evaluated_call src/eval.c:5298
+    #13 0xb82013029fc8 in eval_call_impl src/eval.c:5689
+    #14 0xb8201302b72c in eval_call src/eval.c:3650
+    #15 0xb8201302b72c in eval_expression_impl src/eval.c:5867
+    #16 0xb82013035a24 in eval_expression src/eval.c:266
+    #17 0xb82013035f78 in eval_statement_impl src/eval.c:6709
+    #18 0xb8201303e3f8 in eval_statement src/eval.c:284
+    #19 0xb82013040740 in eval_scoped_block src/eval.c:392
+    #20 0xb8201303aeac in eval_statement_impl src/eval.c:7018
+    #21 0xb8201303e3f8 in eval_statement src/eval.c:284
+    #22 0xb82013041d9c in call_function_at src/eval.c:7665
+    #23 0xb820130428e0 in call_function_scoped src/eval.c:7712
+    #24 0xb82013049b80 in call_function src/eval.c:7778
+    #25 0xb82012cd5994 in coroutine_record_custody tests/test_eval_record_binding_ownership.c:678
+    #26 0xb82012cf8684 in main tests/test_eval_record_binding_ownership.c:720
+    #27 0xf4118b5784c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #28 0xf4118b578594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #29 0xb82012ccdf2c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/san-merge-source/obj/test_eval_record_binding_ownership+0x54df2c) (BuildId: 38704ae2efc3cbb0ba05002c40475e5c6aea36d5)
+
+Indirect leak of 19 byte(s) in 1 object(s) allocated from:
+    #0 0xf4118c3f76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xb8201305d8dc in allocate_struct_carrier src/env.c:2126
+    #2 0xb82013078240 in create_struct_owned_impl src/env.c:2161
+    #3 0xb82013078ca0 in env_create_owned_struct src/env.c:2188
+    #4 0xb820130790d4 in env_define_var_impl src/env.c:1469
+    #5 0xb82013079b2c in env_define_runtime_var src/env.c:1583
+    #6 0xb82012fee264 in eval_define_runtime_var src/eval.c:256
+    #7 0xb82013041c68 in call_function_at src/eval.c:7654
+    #8 0xb820130428e0 in call_function_scoped src/eval.c:7712
+    #9 0xb8201300b5a0 in eval_call_function_internal src/eval.c:7760
+    #10 0xb8201300b6dc in coro_trampoline src/eval.c:85
+    #11 0xb82012f22b18 in nano_coro_await_id src/coroutine.c:220
+    #12 0xb82013025a48 in eval_evaluated_call src/eval.c:5298
+    #13 0xb82013029fc8 in eval_call_impl src/eval.c:5689
+    #14 0xb8201302b72c in eval_call src/eval.c:3650
+    #15 0xb8201302b72c in eval_expression_impl src/eval.c:5867
+    #16 0xb82013035a24 in eval_expression src/eval.c:266
+    #17 0xb82013035f78 in eval_statement_impl src/eval.c:6709
+    #18 0xb8201303e3f8 in eval_statement src/eval.c:284
+    #19 0xb82013040740 in eval_scoped_block src/eval.c:392
+    #20 0xb8201303aeac in eval_statement_impl src/eval.c:7018
+    #21 0xb8201303e3f8 in eval_statement src/eval.c:284
+    #22 0xb82013041d9c in call_function_at src/eval.c:7665
+    #23 0xb820130428e0 in call_function_scoped src/eval.c:7712
+    #24 0xb82013049b80 in call_function src/eval.c:7778
+    #25 0xb82012cd5994 in coroutine_record_custody tests/test_eval_record_binding_ownership.c:678
+    #26 0xb82012cf8684 in main tests/test_eval_record_binding_ownership.c:720
+    #27 0xf4118b5784c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #28 0xf4118b578594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #29 0xb82012ccdf2c in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/san-merge-source/obj/test_eval_record_binding_ownership+0x54df2c) (BuildId: 38704ae2efc3cbb0ba05002c40475e5c6aea36d5)
+
+SUMMARY: AddressSanitizer: 83 byte(s) leaked in 3 allocation(s).
+make: *** [Makefile.gnu:1706: test-eval-record-binding-ownership] Error 1

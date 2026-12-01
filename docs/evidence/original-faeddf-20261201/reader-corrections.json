@@ -1,0 +1,18 @@
+{
+  "v1_sha256": "f081875432a5a3b0504569969a90b7ef3422ad2349fe5470e179a487c2f4faf7",
+  "v2_sha256": "d8974ade5bebc1d4d3c66e810849cf5318f2083c1f9d903ffa01eb297fc79599",
+  "review": "188a3916-edd1-414c-94a8-9e77cf4ae3fd",
+  "fixes": [
+    "exact artifact/job/run/head/name/expired bindings",
+    "constrained consistent label",
+    "anchored no-C-seed success line and unchanged original probe source",
+    "selected image kinds, both native stages and six host-library architectures"
+  ],
+  "limits": [
+    "No claim that original native cohort executes the new storage test; separate hosted ownership receipt establishes it.",
+    "Selected compiler/tool copies are hash-bound; they may legitimately be universal host executables and are not target-architecture claims.",
+    "ARM64 identification does not claim a specific subtype.",
+    "Reader writes only receipt/manifest files, not product source or executed artifacts."
+  ],
+  "executed_on_native_artifacts": false
+}

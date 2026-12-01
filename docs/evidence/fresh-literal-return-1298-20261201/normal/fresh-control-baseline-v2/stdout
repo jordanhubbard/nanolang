@@ -1,0 +1,2 @@
+{"carrier":0,"metadata":563,"journal_reclaimed":421,"registered":0,"destroyed":0,"transferred":0,"remaining_gc_objects":414,"remaining_gc_bytes":20254,"escaped_string_managed":false}
+I preserve fresh-return snapshots, nested/shared fields and post-close C custody in carrier mode 0.

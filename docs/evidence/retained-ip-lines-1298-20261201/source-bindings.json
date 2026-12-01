@@ -1,0 +1,47 @@
+{
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/runtime/gc.c": {
+    "reference_path": "src/runtime/gc.c",
+    "sha256": "08ffb8e1736d2d46a4a4553711d6f83adbc171058ed248b08c0d2b3506400ffa",
+    "equal_to_faeddf": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/src/eval/value_journal.inc": {
+    "reference_path": "src/eval/value_journal.inc",
+    "sha256": "786820e63c17a733039f2ea2bf901a9ccbd3ff8c364a33002d44cf0786724007",
+    "equal_to_faeddf": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/eval.c": {
+    "reference_path": "src/eval.c",
+    "sha256": "de529b0a56aca153341b7cfe8e107cbce9908ab044b822cd8eb5b06cdeca5d04",
+    "equal_to_faeddf": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/eval/record_fields.inc": {
+    "reference_path": "src/eval/record_fields.inc",
+    "sha256": "516332ebf7cbe649b17c170dc074e1cc3f4887fbc625b1693872f6f737d58b75",
+    "equal_to_faeddf": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/src/env.c": {
+    "reference_path": "src/env.c",
+    "sha256": "e4807065eee820fe1a2e1262e60ab527aa7aa09057624773a201e0b79bb50f4b",
+    "equal_to_faeddf": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/eval/carrier_runtime.h": {
+    "reference_path": "src/eval/carrier_runtime.h",
+    "sha256": "1534ff89302722ac6adfe9c0b239ae5d0d2909c0f09bd16575b46fc06c305f8a",
+    "equal_to_faeddf": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/builtins_registry.c": {
+    "reference_path": "src/builtins_registry.c",
+    "sha256": "bc14b5350ef68ba2263a3942b5d37e18391beb673ac5012086ed573de15f02d8",
+    "equal_to_faeddf": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/eval/call_dispatch.h": {
+    "reference_path": "src/eval/call_dispatch.h",
+    "sha256": "01f42a1b163f1f6f91b90d06d77a36e4a55f1a301a6f4909074707301be431d8",
+    "equal_to_faeddf": true
+  },
+  "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/string_literal_decode.h": {
+    "reference_path": "src/string_literal_decode.h",
+    "sha256": "2c21b279bb0a07c614d9c10acfab3502658594909ad65d240ae25b7b0c212a2d",
+    "equal_to_faeddf": true
+  }
+}

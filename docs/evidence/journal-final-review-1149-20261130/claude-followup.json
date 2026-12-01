@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 412356,
+  "stop_reason": "end_turn",
+  "session_id": "af6a7a0c-5820-4b12-8dda-e58aa5ac92ff",
+  "total_cost_usd": 2.0206681000000004,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16923,
+    "cache_read_input_tokens": 880745,
+    "output_tokens": 5067,
+    "output_tokens_details": {
+      "thinking_tokens": 2738
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16923,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2000,
+        "cache_read_input_tokens": 225555,
+        "cache_creation_input_tokens": 3332,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3332
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 80,
+      "outputTokens": 49085,
+      "thinkingTokens": 34542,
+      "cacheReadInputTokens": 6367530,
+      "cacheCreationInputTokens": 177302,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 177302,
+      "webSearchRequests": 0,
+      "costUSD": 2.0206681000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Verdict:** I found no correctness blocker in the `export_result` repair, and my earlier scoped source approval of the full journal still holds. This is source-only; I ran nothing.\n\n**Source diff**\n- `CoroCallArgs` gains `bool export_result` (`eval.c:71`). `CoroCallArgs` is allocated in exactly two places, `eval.c:5288` and `eval.c:5583`, both with `malloc`. Each assigns the flag explicitly: `false` at `eval.c:5296`, `true` at `eval.c:5595`. The `true` assignment is a source-read line that I did not re-open. That leaves no uninitialized read in `coro_trampoline` (`eval.c:89`).\n- The awaited path sets `false` before `nano_coro_spawn` (`eval.c:5296-5299`). `nano_coro_await_id` runs the task to completion on the same stack, and the handle is released immediately (`eval.c:5301-5303`; `coroutine.c:176-201`). The awaited result is no longer exported at the trampoline. It stays journal-owned in the creating environment, as a synchronous call's result does, and is retired at clear. That explains the 83-byte, 3-allocation leak. Before this change, an awaited record result left journal custody and nothing reclaimed it.\n- Explicit `coro_spawn` still exports its arguments at spawn and its result at the trampoline. The result then survives `env_clear_variables`, which is what the pending-task control in `coroutine_record_custody` tests.\n- Outer boundaries are unchanged. `call_function`, `repl_eval_node` and the global-binding and field-set exports still transfer whatever an awaited result flows into, and `expose` returning `(echo \u2026)` goes through `call_function` (`eval.c:7779`).\n\n**`coroutine_record_custody` (`tests/test_eval_record_binding_ownership.c:659-703`)**\n- It covers the awaited internal record argument and result (`consume`, `echo`), the C-returned awaited record (`expose`), and a no-argument explicit task left pending across `env_clear_variables`. It then runs the task and checks that the cached result survives `run_ctx_free` and is freed by the C owner.\n- The assertions are sound. `exposed` and `cached` are distinct nodes, and the pending count is exactly 1 before the clear. After the clear, `make` re-creates the journal, constructs its record there, and the trampoline export moves it out before the next clear.\n\n**Effect on old semantics**\n- **STRING:** none. Export is a no-op for strings, and the origin tracking in `eval_call_impl` is untouched.\n- **Handler returns:** none. The foreign-handler path (`eval.c:6620-6665`) does not go through the trampoline's export. An awaited record inside a foreign handler now stays in the handler environment's journal, so the existing handler-result share can carry it. Before, it left journal custody and the share was a no-op.\n- **Arrays:** this is a real change for awaited results only. Previously an awaited async function's returned array was disowned at the trampoline. It now stays registry-owned by the creating environment, like a synchronous function's result, and is freed once at clear unless an outer boundary exports it. The `freed` set in `env_release_array` prevents double frees. I found no path where it escapes to C without a boundary. The existing array controls in `test_eval_shadow_array_review` all use explicit `coro_spawn`, so they are unaffected. I did not find a native control for an awaited array result, so that behavior rests on the original corpus gates.\n- **Explicit-task semantics:** unchanged. That covers pending and completed results, spawn-argument export and cached-result lifetime.\n\n**Remaining gates:** your native reruns and the original corpus, platform and release gates. The scoped-versus-release split from the earlier review stands.",
+  "ttft_ms": 2066,
+  "type": "result",
+  "duration_ms": 43142,
+  "uuid": "f5cb8740-30d1-42a4-b63d-310d0bd34ec3",
+  "ttft_stream_ms": 1728,
+  "time_to_request_ms": 586,
+  "first_content_frame_ms": 1728,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

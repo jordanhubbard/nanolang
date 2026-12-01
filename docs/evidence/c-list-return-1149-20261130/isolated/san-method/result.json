@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/c-list-return-1149-20261130/isolated/san-returned-box"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/c-list-return-1149-20261130/isolated/san-source",
+  "exit": 1,
+  "seconds": 0.12908051299746148,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "leaked_bytes": 4180,
+  "leaked_allocations": 106,
+  "asan_or_ubsan_error": false,
+  "full_completion": false
+}

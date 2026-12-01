@@ -1,0 +1,7 @@
+{
+  "old_head": "9192e280998886b7980cf5c22375ce79b6bc1604",
+  "only_original_test_change": "comment and consumed-token free before deliberate terminal call",
+  "remove_exact_added_lines_recovers_every_original_byte": true,
+  "old_sha256": "7ea385a4aad392e639f5c41db3e41399d712a41d639fc4211e0454ffe2ce48eb",
+  "new_sha256": "2393254199c6d022f87e4f93d02dc13439b3fbaaaba81989338d78c0c73f15ea"
+}

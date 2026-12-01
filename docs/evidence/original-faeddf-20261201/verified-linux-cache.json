@@ -1,0 +1,43 @@
+[
+  {
+    "cohort": "linux-cache",
+    "revision": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+    "job_success": true,
+    "zip_bytes": 75358841,
+    "zip_sha256": "f5b3ca848169a83b4d5bfec1df212075cdd34f6e74d6ed637b2bb56e13023cf6",
+    "zip_members": 179,
+    "source_tree_sha256": "b939b669685d14b8bc17ef7e4897616a83e6ea2c85468838daac07df9a3379d5",
+    "source_tool_image_guards_verified": true,
+    "direct_split_lifetime_cases": 9,
+    "whole_release": false,
+    "gc_working_set_epochs": 12,
+    "gc_growth_boundary_reports": 8,
+    "original_gc_sources_unchanged": true,
+    "producer_script_sha256": "64b6aab249693734fbbdd8b70cee11195c4883ceeb28bf2a9dc837e115bcd44e",
+    "artifact_id": 15453252587,
+    "job_id": 142395609606,
+    "run_id": 46575133287,
+    "metadata_inputs": {
+      "artifact_snapshot": "metadata-artifacts-7719dd63d6e92c10.json",
+      "artifact_snapshot_sha256": "7719dd63d6e92c10ddf71d68ca2f24d34c318a5bb72c57cd88b300280a7467d4",
+      "job_snapshot": "linux-cache.job.json",
+      "job_snapshot_sha256": "aeec0c162c80657a51a0cebf56536e22d64244eec9d708eca08ef7676fdf59b0"
+    },
+    "cache_reported_methods": 284,
+    "existing_skips": 34,
+    "worker_methods": 3,
+    "array_methods": 6,
+    "full_original_cache_worker_gate_passed": true,
+    "actual_selected_architectures": {
+      "nano_aot_runtime.o": "ELF64 x86-64",
+      "nano_as_capture.so": "ELF64 x86-64",
+      "nano_virt": "ELF64 x86-64",
+      "nano_vm": "ELF64 x86-64",
+      "nanoc_c": "ELF64 x86-64",
+      "nanoisa": "ELF64 x86-64",
+      "nvm2c": "ELF64 x86-64"
+    },
+    "original_tests_unchanged_except_added_storage_regression": true,
+    "member_manifest_sha256": "11fadb7c5b209db5863d74a84c4d13f3d5b3f20c74446187290342e5d26988c2"
+  }
+]

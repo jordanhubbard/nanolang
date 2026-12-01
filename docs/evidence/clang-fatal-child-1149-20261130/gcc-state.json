@@ -1,0 +1,43 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "label": "gcc-normal-fixed",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O2 -fPIC -Isrc -D_GNU_SOURCE",
+        "LDFLAGS=-lm -lcrypto",
+        "test-eval",
+        "test-parser-spread-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/gcc-normal-source",
+      "exit": 0,
+      "seconds": 5.106032289011637,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "gcc-san-fixed",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval",
+        "test-parser-spread-ownership"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/gcc-san-source",
+      "exit": 0,
+      "seconds": 11.407471418002388,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    }
+  ]
+}

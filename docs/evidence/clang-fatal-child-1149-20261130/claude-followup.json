@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 452432,
+  "stop_reason": "end_turn",
+  "session_id": "af6a7a0c-5820-4b12-8dda-e58aa5ac92ff",
+  "total_cost_usd": 2.317155720000001,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 14677,
+    "cache_read_input_tokens": 1643042,
+    "output_tokens": 4649,
+    "output_tokens_details": {
+      "thinking_tokens": 1864
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14677,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1231,
+        "cache_read_input_tokens": 241118,
+        "cache_creation_input_tokens": 2446,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2446
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 96,
+      "outputTokens": 53734,
+      "thinkingTokens": 36406,
+      "cacheReadInputTokens": 8010572,
+      "cacheCreationInputTokens": 191979,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 191979,
+      "webSearchRequests": 0,
+      "costUSD": 2.317155720000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Verdict:** I find no correctness blocker in this harness correction. It is source-only, and I checked only the parser and test source.\n\n**Tokens are not borrowed after parsing**\n- Every parser site that stores token text copies it. The AST fields for identifiers, struct, union and enum names, field names, variant names, match patterns, string literals, function names and effect names all go through `strdup`. Examples are `parser.c:1071`, `1505`, `1746`, `4675` and `4756`. Number and float literals use `atoll` and `atof`, and qualified names are built into fresh buffers (`parser.c:1458`, `1844-1847`, `2925-2939`).\n- The remaining direct `->value` reads are comparisons or transient reads. These include `strcmp`, the module-path decode at `parser.c:5522-5548`, and `parser.c:5552-5556`.\n- In this test, `Function.name` and `.body` borrow from the AST (`definition`), not from tokens (`tests/test_eval.c:1945-1947`). `env_define_function` and `call_function` use only the AST and the environment. After the fatal `exit` in `eval_match_invariant_failure` nothing reads tokens.\n- `free_tokens` frees each `value` and then the array (`lexer.c:604-609`). Calling it at `test_eval.c:1950`, after the last token-dependent step and before the terminal call, is sound. There is no double free. This test function runs only in the forked child, and `exit` does not return.\n\n**Why Clang SAN failed and the fix works**\n- The child dies through `exit`, so LeakSanitizer runs at exit. Anything unreachable at that point is reported.\n- `tokens` is dead after `parse_program`, and an optimizer need not keep it on the stack. That fits a Clang-only report whose leaks were entirely `tokenize` and `create_token`.\n- Freeing the tokens removes those allocations rather than hiding them. I added no roots, no `atexit` retention and no suppressions, and the original `!truncated` check stays in place. That is consistent with your leaking 123-byte control failing the parent as it should.\n\n**Concern, not a blocker**\n- The child still does not free `program`, `env` or the function table. Their reachability at `exit` depends on the stack and registers holding `env` and the function body. The root `program` node and its items array are reachable only if the compiler keeps `program`, or an interior pointer, live. Your local Clang 18 run is clean, but another compiler, optimization level or architecture could treat them differently.\n- I recommend you accept the risk or keep a live reference through the call. Do not read local ARM success as proving the hosted x86 cause or other compilers.\n\n**Makefile and workflow**\n- `build-parser-spread-ownership` has a single recipe, at `Makefile.gnu:8769-8770`. The second mention at `Makefile.gnu:8869` is only a `.PHONY` line alongside `test-parser-spread-ownership`, which is harmless.\n- `.github/workflows/parser-ownership.yml:197` retains `tests/test_eval_match_miss_child`. I did not open the surrounding artifact-path block, so I did not confirm `tests/test_eval` is listed or how that block is formatted.\n\n**Scope:** no production source changed, so my full-journal source approval is unaffected. Platform and release gates stay open.",
+  "ttft_ms": 2514,
+  "type": "result",
+  "duration_ms": 40996,
+  "uuid": "2694c7af-73cb-405e-9fe6-88c77829b17c",
+  "ttft_stream_ms": 1613,
+  "time_to_request_ms": 550,
+  "first_content_frame_ms": 1614,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

@@ -1,0 +1,17 @@
+{
+  "label": "baseline-abort-gdb",
+  "argv": [
+    "gdb",
+    "--batch",
+    "-ex",
+    "run",
+    "-ex",
+    "bt",
+    "--args",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/control-baseline"
+  ],
+  "limit": 30,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 0.28972436700132675
+}

@@ -1,0 +1,48 @@
+{
+  "qualification": false,
+  "source": "fcb770be9168f8be64791aebdfa4290b3947e513",
+  "canonical_inputs": 4795,
+  "derived_sources": {
+    "src/env.c": "6f5ba070b8fd1c566bc1e0ff1d1ea3e4cbb45d0b1027c6b1effd6752b34780f2",
+    "src/main.c": "d5a22ec98b49bc896ef3bc598449f439684f391ccebcd7ba521c46461df3038d"
+  },
+  "all_other_Git_blobs_verified": true,
+  "exact_reviewed_observer_matches_worktree": true,
+  "actual_emitter_image_verified": true,
+  "complete_prefix_census_entries": 262144,
+  "resource_vector_bytes": 50335488,
+  "used_resource_bytes": 24989928,
+  "unfilled_vector_bytes": 25345560,
+  "four_resource_records": 252069,
+  "shared_handles_excluded": 0,
+  "not_final_totals": true,
+  "original_emitter": {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-prefix-census-1298-20261201/source/bin/nanoc_c",
+      "tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-prefix-census-1298-20261201/emitter/emitter-diagnostic"
+    ],
+    "qualification": false,
+    "command_timeout_seconds": 300,
+    "shadow_seconds": 10,
+    "terminal": true,
+    "phase_trace": true,
+    "per_shadow_trace": false,
+    "module_build_evidence_trace": false,
+    "original_test_make_exports": {
+      "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-prefix-census-1298-20261201/source/obj/module_cache",
+      "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+      "CC": "cc"
+    },
+    "census_required_for_observer": true,
+    "image_sha256": "10b1af5a0ac2ec31b62fd603e381af498211fbd10c06b0fe724ad22a63a27cc7",
+    "pid": 3119655,
+    "exit_code": 1,
+    "elapsed_seconds": 46.26280135998968,
+    "leader_exit": 1,
+    "journal_census_complete": true
+  },
+  "control_native_exit": 0,
+  "parser_refusal_corrected_without_rerunning_native_control": true
+}

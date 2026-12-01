@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/source/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/emitter/emitter-diagnostic"
+  ],
+  "qualification": false,
+  "command_timeout_seconds": 300,
+  "shadow_seconds": 10,
+  "terminal": true,
+  "phase_trace": true,
+  "per_shadow_trace": false,
+  "module_build_evidence_trace": false,
+  "original_test_make_exports": {
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/source/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "CC": "/usr/bin/cc"
+  },
+  "census_required_for_observer": false,
+  "image_sha256": "50097bd4c84ece5bbede5352f93017ac172f56157519f78d7332efcf22756cac",
+  "pid": 1065920,
+  "exit_code": 1,
+  "elapsed_seconds": 59.27048635997926,
+  "leader_exit": 1,
+  "journal_census_complete": false
+}

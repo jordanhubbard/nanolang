@@ -1,0 +1,11 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/journal-final-review-1149-20261130/observations.tar.gz",
+  "bytes": 338492274,
+  "sha256": "ce4615452b292254cb17d6bc35522623ab057bad1fcff52d42bc9a6d891b790e",
+  "raw_bytes": 1755150942,
+  "elf_objects_and_images": 517,
+  "whole_journal_source_accepted": true,
+  "canonical_and_platform_acceptance_pending": true,
+  "verified": true,
+  "members": 9003
+}

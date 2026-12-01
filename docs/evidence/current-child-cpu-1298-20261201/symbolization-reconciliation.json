@@ -1,0 +1,245 @@
+{
+  "qualification": false,
+  "same479_sample_identities_and_periods": true,
+  "child_cycle_periods": 21101552462,
+  "physical_leaf_percent": {
+    "journal_find_handle.isra.0": 13.446796656832632,
+    "gc_alloc": 11.250559854660992,
+    "eval_expression_impl": 11.197521472673909,
+    "symbol_lookup": 10.283109344241764,
+    "strcmp": 9.98498328876178,
+    "env_journal_record": 3.5091340759570695,
+    "eval_evaluated_call": 3.366534880688439,
+    "eval_expression": 2.7044178717545964,
+    "eval_statement_impl": 2.5041084818359276,
+    "function_named": 2.355409891736903,
+    "env_get_function_at": 2.2679752300776475,
+    "eval_prefix_op": 2.2556980386024454,
+    "symbol_index_sync": 2.1527842409607443,
+    "_int_malloc": 1.8938683479316036,
+    "[unknown] ([unknown])": 1.6447229777287464,
+    "__strlen_asimd": 1.6272035984951219,
+    "env_define_evaluated_runtime_var": 1.4019408265469449,
+    "__memcpy_generic": 1.3963422242539265,
+    "allocate_struct_carrier": 1.361232869085194,
+    "journal_new_handle": 1.2602384231155057,
+    "strcmp@plt": 1.1803742897521035,
+    "eval_statement": 1.0465553821108236,
+    "function_import_binding.isra.0": 0.9589396105542332,
+    "env_set_evaluated_binding": 0.9559641612306315,
+    "env_shadow_array_new_handle": 0.8867424865396143
+  },
+  "physical_to_innermost_inline_mapping": [
+    {
+      "physical": "gc_alloc",
+      "inline": "gc_hash_add",
+      "cycles": 2246375714,
+      "percent_child_cycles": 10.64554713709007
+    },
+    {
+      "physical": "strcmp",
+      "inline": "strcmp",
+      "cycles": 2106986487,
+      "percent_child_cycles": 9.98498328876178
+    },
+    {
+      "physical": "symbol_lookup",
+      "inline": "symbol_lookup",
+      "cycles": 1835633350,
+      "percent_child_cycles": 8.699044078892474
+    },
+    {
+      "physical": "journal_find_handle.isra.0",
+      "inline": "journal_slot",
+      "cycles": 1572649309,
+      "percent_child_cycles": 7.4527659129917145
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_expression_impl",
+      "cycles": 1289679906,
+      "percent_child_cycles": 6.111777360089858
+    },
+    {
+      "physical": "journal_find_handle.isra.0",
+      "inline": "journal_key",
+      "cycles": 1264833542,
+      "percent_child_cycles": 5.994030743840917
+    },
+    {
+      "physical": "env_journal_record",
+      "inline": "env_journal_record",
+      "cycles": 740481768,
+      "percent_child_cycles": 3.5091340759570695
+    },
+    {
+      "physical": "eval_evaluated_call",
+      "inline": "eval_evaluated_call",
+      "cycles": 710391124,
+      "percent_child_cycles": 3.366534880688439
+    },
+    {
+      "physical": "eval_expression",
+      "inline": "eval_expression",
+      "cycles": 570674156,
+      "percent_child_cycles": 2.7044178717545964
+    },
+    {
+      "physical": "eval_statement_impl",
+      "inline": "eval_statement_impl",
+      "cycles": 528405765,
+      "percent_child_cycles": 2.5041084818359276
+    },
+    {
+      "physical": "env_get_function_at",
+      "inline": "env_get_function_at",
+      "cycles": 478577983,
+      "percent_child_cycles": 2.2679752300776475
+    },
+    {
+      "physical": "eval_prefix_op",
+      "inline": "eval_prefix_op",
+      "cycles": 475987305,
+      "percent_child_cycles": 2.2556980386024454
+    },
+    {
+      "physical": "symbol_index_sync",
+      "inline": "symbol_index_sync",
+      "cycles": 454270896,
+      "percent_child_cycles": 2.1527842409607443
+    },
+    {
+      "physical": "_int_malloc",
+      "inline": "_int_malloc",
+      "cycles": 361804659,
+      "percent_child_cycles": 1.7145878704969382
+    },
+    {
+      "physical": "[unknown] ([unknown])",
+      "inline": "[unknown] ([unknown])",
+      "cycles": 347062082,
+      "percent_child_cycles": 1.6447229777287464
+    },
+    {
+      "physical": "__strlen_asimd",
+      "inline": "__strlen_asimd",
+      "cycles": 343365221,
+      "percent_child_cycles": 1.6272035984951219
+    },
+    {
+      "physical": "symbol_lookup",
+      "inline": "symbol_name_hash",
+      "cycles": 334262363,
+      "percent_child_cycles": 1.5840652653492902
+    },
+    {
+      "physical": "function_named",
+      "inline": "function_named",
+      "cycles": 322573641,
+      "percent_child_cycles": 1.528672554215599
+    },
+    {
+      "physical": "__memcpy_generic",
+      "inline": "__memcpy_generic",
+      "cycles": 294649887,
+      "percent_child_cycles": 1.3963422242539265
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_record_field_value",
+      "cycles": 271371839,
+      "percent_child_cycles": 1.286027838419427
+    },
+    {
+      "physical": "allocate_struct_carrier",
+      "inline": "allocate_struct_carrier",
+      "cycles": 254771558,
+      "percent_child_cycles": 1.2073593090309187
+    },
+    {
+      "physical": "strcmp@plt",
+      "inline": "strcmp@plt",
+      "cycles": 249077300,
+      "percent_child_cycles": 1.1803742897521035
+    },
+    {
+      "physical": "env_define_evaluated_runtime_var",
+      "inline": "env_define_var_impl",
+      "cycles": 248222189,
+      "percent_child_cycles": 1.1763219291424285
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_call",
+      "cycles": 223419926,
+      "percent_child_cycles": 1.0587843069951277
+    },
+    {
+      "physical": "function_import_binding.isra.0",
+      "inline": "function_import_binding",
+      "cycles": 202351145,
+      "percent_child_cycles": 0.9589396105542332
+    },
+    {
+      "physical": "env_set_evaluated_binding",
+      "inline": "env_set_binding_impl",
+      "cycles": 201723279,
+      "percent_child_cycles": 0.9559641612306315
+    },
+    {
+      "physical": "env_shadow_array_new_handle",
+      "inline": "env_shadow_array_slot",
+      "cycles": 187116431,
+      "percent_child_cycles": 0.8867424865396143
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_binding",
+      "cycles": 183813066,
+      "percent_child_cycles": 0.8710878800553342
+    },
+    {
+      "physical": "function_named",
+      "inline": "symbol_name_hash",
+      "cycles": 174454413,
+      "percent_child_cycles": 0.8267373375213041
+    },
+    {
+      "physical": "__memcpy_chk",
+      "inline": "__memcpy_chk",
+      "cycles": 173304508,
+      "percent_child_cycles": 0.8212879517376241
+    },
+    {
+      "physical": "eval_expression_impl",
+      "inline": "eval_call_impl",
+      "cycles": 168871558,
+      "percent_child_cycles": 0.8002802557020698
+    },
+    {
+      "physical": "eval_statement",
+      "inline": "eval_statement",
+      "cycles": 167987885,
+      "percent_child_cycles": 0.7960925401224159
+    },
+    {
+      "physical": "malloc",
+      "inline": "__libc_malloc",
+      "cycles": 163458100,
+      "percent_child_cycles": 0.7746259442017731
+    },
+    {
+      "physical": "builtin_is_array_operation",
+      "inline": "builtin_is_array_operation",
+      "cycles": 134493901,
+      "percent_child_cycles": 0.6373649580626766
+    },
+    {
+      "physical": "gc_alloc",
+      "inline": "gc_hash_value",
+      "cycles": 127667076,
+      "percent_child_cycles": 0.605012717570922
+    }
+  ],
+  "meaning": "Perf report defaults to physical symbols; perf script expands inline frames. These are alternative attributions of exactly the same events, not independent times."
+}

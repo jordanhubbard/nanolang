@@ -1,0 +1,90 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "cold-build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 57.71572496401495,
+      "limit": 120
+    },
+    {
+      "label": "original-parser",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-parser"
+      ],
+      "exit": 0,
+      "seconds": 1.1657029110065196,
+      "limit": 600
+    },
+    {
+      "label": "original-spread",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-parser-spread-ownership"
+      ],
+      "exit": 0,
+      "seconds": 0.42392539500724524,
+      "limit": 600
+    },
+    {
+      "label": "original-interpreter-ownership",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-eval-record-binding-ownership",
+        "test-env-shared-values",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-result-lifetime",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes",
+        "test-eval-effect-metadata-ownership",
+        "test-eval"
+      ],
+      "exit": 0,
+      "seconds": 16.295064646023093,
+      "limit": 600
+    },
+    {
+      "label": "storage",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-journal-resource-storage"
+      ],
+      "exit": 0,
+      "seconds": 7.0582453579991125,
+      "limit": 600
+    }
+  ],
+  "phase": "terminal",
+  "failed_phase": "original-untraced-emitter-setup",
+  "error_type": "CalledProcessError"
+}

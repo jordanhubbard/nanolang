@@ -1,0 +1,31 @@
+{
+  "candidate_based_on": "339beadf322",
+  "review_session": "51144147-09fb-4246-8a5e-ac0d7f212c7a",
+  "review_source_only": true,
+  "component_repair_accepted": false,
+  "whole_release_accepted": false,
+  "normal_expanded_exit": 0,
+  "sanitizer_expanded_exit": 2,
+  "original_eval_prior_leak": {
+    "bytes": 5920,
+    "allocations": 158
+  },
+  "original_eval_candidate_leak": {
+    "bytes": 5745,
+    "allocations": 149
+  },
+  "reported_candidate_only_leak_records": 0,
+  "prior_only_leak_records": 7,
+  "pending_source_review_findings": [
+    "I must reproduce and resolve retained non-symbol container escape across variable clear.",
+    "I must reproduce and resolve pending/completed coroutine array lifetime across variable clear."
+  ],
+  "remaining_acceptance": [
+    "partial-construction/alias/aggregate controls",
+    "allocation refusal and scaling controls",
+    "ordinary supervised-child cleanup evidence",
+    "complete original affected sanitizer/interpreter/platform acceptance",
+    "independent final review"
+  ],
+  "source_guard_limit": "My expanded controller guarded all tracked materialized source plus the original default fixture, but omitted the then-untracked new boundary fixture. Its exact bytes are retained and reviewed; I claim no complete guarded acceptance for that new fixture."
+}

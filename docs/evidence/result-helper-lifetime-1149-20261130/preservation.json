@@ -1,0 +1,23 @@
+{
+  "base": "a3278672cd13ede29787327301beee2779850360",
+  "final_profile_source_hashes": {
+    "src/env.c": "f2c0427f8131b581ede49561537fee514596966ed4e357f33109cdb7186e6af4",
+    "src/eval.c": "922fe6f1d1f688801996056827350b68d73359012fb81c0eda692fb477306386",
+    "src/nanolang.h": "5ef6163e0fea7d7d21e7488b5009a09e305f6e7af358763217a5c9975cb8c05a",
+    "src/eval/value_journal.inc": "a8bb47b5003748ee800c4c2b01c3e2e0e30757ee2c623594670fa53ace388334",
+    "src/eval/eval_io.c": "b2d42e7d0e2808ba55b4873448124fbdeec2497def34bf106ad8f4262872dfcb",
+    "src/eval/eval_io.h": "c73bf1a4ead41ab34d0daadbb3dc1fc7090939c0563e881ad0ce0f93cac0026c",
+    "tests/test_eval.c": "7ea385a4aad392e639f5c41db3e41399d712a41d639fc4211e0454ffe2ce48eb",
+    "tests/test_eval_record_binding_ownership.c": "3539d2b72dce5e33c2dc953717e78174674b9ced0d4abd34477099604e40044a",
+    "tests/test_eval_result_lifetime.c": "359779b5038267d4619f09f9bea873e02ac16ea4c9970e15f926beec3cc96f8c",
+    "tests/test_eval_value_journal.c": "8c68a05b0284aa90e66335dc8f175b89cc0b77f46f8ff3ec41110fcbb56502f1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc"
+  },
+  "delivery_plan_worktree_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "original_evaluator_binding_delivery_plan_and_puck_module_builder_unchanged": true,
+  "whole_journal_not_accepted": true,
+  "native_makefile_sha256": "1bf44c11e6edfb7c74208013d6439f334511d8adb657b357a13538594ae4d591",
+  "final_makefile_sha256": "e5e41375a80f46dff6c343dbe0dc7402b09f70200ab475a68ea35e5a3d71c9e9",
+  "final_dependency_only_rule": "obj/eval_io_faults.o: src/eval/eval_io.c src/eval/eval_io.h src/eval/carrier_runtime.h src/runtime/gc.h src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu src/eval/eval_io.c tests/support/file_write_faults.h src/eval/eval_io.h src/eval/../nanolang.h src/eval/../generated/compiler_schema.h src/runtime/dyn_array.h src/runtime/gc.h src/eval/../runtime/dyn_array.h src/eval/../runtime/gc_struct.h src/eval/../runtime/gc.h src/eval/../runtime/process_capture.h src/eval/../runtime/dyn_array.h src/eval/../runtime/process_capture_text.h src/eval/../runtime/file_bytes.h src/eval/../runtime/file_text.h src/eval/../runtime/file_bytes.h src/eval/../runtime/file_write.h src/eval/../runtime/directory_walk.h | obj",
+  "make_database_observation_only": true
+}

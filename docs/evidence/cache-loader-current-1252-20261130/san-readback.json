@@ -1,0 +1,19 @@
+{
+  "registered_methods": 42,
+  "methods_run": 42,
+  "failures": 1,
+  "errors": 0,
+  "failed_method": "test_foreign_cache_requires_readable_hash_record",
+  "failed_subcase": "directory",
+  "request": "0x8000000000000000",
+  "source_location": "src/module_builder.c:516",
+  "later_subcases_unexecuted": [
+    "legacy_context",
+    "malformed_context"
+  ],
+  "directory_prior_output_and_recovery_assertions_unexecuted": true,
+  "source_before_after_equal": true,
+  "images": 5,
+  "source_inputs": 4060,
+  "new_product_defects_found": false
+}

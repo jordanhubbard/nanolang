@@ -1,0 +1,37 @@
+{
+  "bin/nano_virt": {
+    "bytes": 23126848,
+    "sha256": "c05ed586e47cc9102cd81554070aef64c8bbe931e58cf7c74174a828dc65b424",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "bin/nano_vm": {
+    "bytes": 21980352,
+    "sha256": "72c7df8639aeaefb97b014ebfe5df8b25ba893035b29ccf4a8df46a14f6ae0e9",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "bin/nanoisa": {
+    "bytes": 3778688,
+    "sha256": "9cfe59bbfc885f36efde770018cb09497acfd88e5f2ddbaf6ba42b9500e40a7b",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "bin/nanoc_c": {
+    "bytes": 23290344,
+    "sha256": "66523b62271ddf9583971d47354924ed55a3595684fc72a027280da8c164fa27",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_module_generation_probe": {
+    "bytes": 843744,
+    "sha256": "731bbbfa21bf331251f0d5b3a438d9692f98e160fa2c1252f8f2a6cd8e0856fe",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  }
+}

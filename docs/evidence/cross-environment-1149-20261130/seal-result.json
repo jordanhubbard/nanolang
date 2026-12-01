@@ -1,0 +1,10 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cross-environment-1149-20261130/observations.tar.gz",
+  "bytes": 348679499,
+  "sha256": "ba427c134bf3bed8f88375f69e265a082d83e91958627e26a709fd549f7a94f3",
+  "raw_bytes": 1716556878,
+  "elf_objects_and_images": 516,
+  "whole_journal_not_accepted": true,
+  "verified": true,
+  "members": 9271
+}

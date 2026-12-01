@@ -1,0 +1,175 @@
+
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000006aa00 <journal_new_handle+0xc0>:
+   6aa00:	d353fc23 	lsr	x3, x1, #19
+   6aa04:	ca410c63 	eor	x3, x3, x1, lsr #3
+   6aa08:	9b087c63 	mul	x3, x3, x8
+   6aa0c:	8a000063 	and	x3, x3, x0
+   6aa10:	8b030e8a 	add	x10, x20, x3, lsl #3
+   6aa14:	f9400149 	ldr	x9, [x10]
+   6aa18:	b5000149 	cbnz	x9, 6aa40 <journal_new_handle+0x100>
+   6aa1c:	14000017 	b	6aa78 <journal_new_handle+0x138>
+   6aa20:	f9400922 	ldr	x2, [x9, #16]
+   6aa24:	eb02003f 	cmp	x1, x2
+   6aa28:	54000280 	b.eq	6aa78 <journal_new_handle+0x138>  // b.none
+   6aa2c:	91000463 	add	x3, x3, #0x1
+   6aa30:	8a000063 	and	x3, x3, x0
+   6aa34:	8b030e8a 	add	x10, x20, x3, lsl #3
+   6aa38:	f8637a89 	ldr	x9, [x20, x3, lsl #3]
+   6aa3c:	b40001e9 	cbz	x9, 6aa78 <journal_new_handle+0x138>
+   6aa40:	d37ced22 	lsl	x2, x9, #4
+   6aa44:	cb090042 	sub	x2, x2, x9
+   6aa48:	d37df042 	lsl	x2, x2, #3
+   6aa4c:	d101e042 	sub	x2, x2, #0x78
+   6aa50:	8b020089 	add	x9, x4, x2
+   6aa54:	b8626882 	ldr	w2, [x4, x2]
+   6aa58:	7100385f 	cmp	w2, #0xe
+   6aa5c:	54000068 	b.hi	6aa68 <journal_new_handle+0x128>  // b.pmore
+   6aa60:	9ac224a2 	lsr	x2, x5, x2
+   6aa64:	3707fde2 	tbnz	w2, #0, 6aa20 <journal_new_handle+0xe0>
+   6aa68:	d2800002 	mov	x2, #0x0                   	// #0
+   6aa6c:	eb02003f 	cmp	x1, x2
+   6aa70:	54fffde1 	b.ne	6aa2c <journal_new_handle+0xec>  // b.any
+   6aa74:	d503201f 	nop
+   6aa78:	910004e7 	add	x7, x7, #0x1
+   6aa7c:	f9000147 	str	x7, [x10]
+   6aa80:	9101e0c6 	add	x6, x6, #0x78
+   6aa84:	f94006a9 	ldr	x9, [x21, #8]
+   6aa88:	f94012b8 	ldr	x24, [x21, #32]
+   6aa8c:	eb0900ff 	cmp	x7, x9
+   6aa90:	54fffa43 	b.cc	6a9d8 <journal_new_handle+0x98>  // b.lo, b.ul, b.last
+   6aa94:	d353fec2 	lsr	x2, x22, #19
+   6aa98:	d28f3620 	mov	x0, #0x79b1                	// #31153
+   6aa9c:	ca560c42 	eor	x2, x2, x22, lsr #3
+   6aaa0:	f2b3c6e0 	movk	x0, #0x9e37, lsl #16
+   6aaa4:	d1000718 	sub	x24, x24, #0x1
+   6aaa8:	d288a807 	mov	x7, #0x4540                	// #17728
+   6aaac:	9b007c42 	mul	x2, x2, x0
+   6aab0:	14000007 	b	6aacc <journal_new_handle+0x18c>
+   6aab4:	9ac324e3 	lsr	x3, x7, x3
+   6aab8:	f240007f 	tst	x3, #0x1
+   6aabc:	9a9f10a3 	csel	x3, x5, xzr, ne	// ne = any
+   6aac0:	eb0302df 	cmp	x22, x3
+   6aac4:	54000260 	b.eq	6ab10 <journal_new_handle+0x1d0>  // b.none
+   6aac8:	91000442 	add	x2, x2, #0x1
+   6aacc:	8a020302 	and	x2, x24, x2
+   6aad0:	d37df046 	lsl	x6, x2, #3
+   6aad4:	f8627a80 	ldr	x0, [x20, x2, lsl #3]
+   6aad8:	8b060283 	add	x3, x20, x6
+   6aadc:	b4000220 	cbz	x0, 6ab20 <journal_new_handle+0x1e0>
+   6aae0:	d37cec01 	lsl	x1, x0, #4
+   6aae4:	cb000021 	sub	x1, x1, x0
+   6aae8:	d37df021 	lsl	x1, x1, #3
+   6aaec:	d101e021 	sub	x1, x1, #0x78
+   6aaf0:	8b010080 	add	x0, x4, x1
+   6aaf4:	b8616883 	ldr	w3, [x4, x1]
+   6aaf8:	f9400805 	ldr	x5, [x0, #16]
+   6aafc:	7100387f 	cmp	w3, #0xe
+   6ab00:	54fffda9 	b.ls	6aab4 <journal_new_handle+0x174>  // b.plast
+   6ab04:	d2800003 	mov	x3, #0x0                   	// #0
+   6ab08:	eb0302df 	cmp	x22, x3
+   6ab0c:	54fffde1 	b.ne	6aac8 <journal_new_handle+0x188>  // b.any
+   6ab10:	b8616882 	ldr	w2, [x4, x1]
+   6ab14:	8b060283 	add	x3, x20, x6
+   6ab18:	6b13005f 	cmp	w2, w19
+   6ab1c:	54001180 	b.eq	6ad4c <journal_new_handle+0x40c>  // b.none
+   6ab20:	d37ced20 	lsl	x0, x9, #4
+   6ab24:	91000521 	add	x1, x9, #0x1
+   6ab28:	cb090000 	sub	x0, x0, x9
+   6ab2c:	f90006a1 	str	x1, [x21, #8]
+   6ab30:	8b000c80 	add	x0, x4, x0, lsl #3
+   6ab34:	4f000400 	movi	v0.4s, #0x0
+   6ab38:	ad400ae1 	ldp	q1, q2, [x23]
+   6ab3c:	a94153f3 	ldp	x19, x20, [sp, #16]
+   6ab40:	ad000000 	stp	q0, q0, [x0]
+   6ab44:	a9425bf5 	ldp	x21, x22, [sp, #32]
+   6ab48:	ad000801 	stp	q1, q2, [x0]
+   6ab4c:	a94363f7 	ldp	x23, x24, [sp, #48]
+   6ab50:	ad010000 	stp	q0, q0, [x0, #32]
+   6ab54:	a9446bf9 	ldp	x25, x26, [sp, #64]
+   6ab58:	ad020000 	stp	q0, q0, [x0, #64]
+   6ab5c:	3d801800 	str	q0, [x0, #96]
+   6ab60:	f900381f 	str	xzr, [x0, #112]
+   6ab64:	f9000061 	str	x1, [x3]
+   6ab68:	a8c67bfd 	ldp	x29, x30, [sp], #96
+   6ab6c:	d65f03c0 	ret
+   6ab70:	f9002bfb 	str	x27, [sp, #80]
+   6ab74:	d2800019 	mov	x25, #0x0                   	// #0
+   6ab78:	d280001a 	mov	x26, #0x0                   	// #0
+   6ab7c:	52800018 	mov	w24, #0x0                   	// #0
+   6ab80:	b5000d29 	cbnz	x9, 6ad24 <journal_new_handle+0x3e4>
+   6ab84:	d280f001 	mov	x1, #0x780                 	// #1920
+   6ab88:	d280021b 	mov	x27, #0x10                  	// #16
+   6ab8c:	f94002a0 	ldr	x0, [x21]
+   6ab90:	97ff6a28 	bl	45430 <realloc@plt>
+   6ab94:	b4000220 	cbz	x0, 6abd8 <journal_new_handle+0x298>
+   6ab98:	f94012a1 	ldr	x1, [x21, #32]
+   6ab9c:	f90002a0 	str	x0, [x21]
+   6aba0:	f9000abb 	str	x27, [x21, #16]
+   6aba4:	b4001261 	cbz	x1, 6adf0 <journal_new_handle+0x4b0>
+   6aba8:	f94006a9 	ldr	x9, [x21, #8]
+   6abac:	aa1403e0 	mov	x0, x20
+   6abb0:	aa0103f4 	mov	x20, x1
+   6abb4:	f9402bfb 	ldr	x27, [sp, #80]
+   6abb8:	eb54053f 	cmp	x9, x20, lsr #1
+   6abbc:	54000a63 	b.cc	6ad08 <journal_new_handle+0x3c8>  // b.lo, b.ul, b.last
+   6abc0:	d37ffa98 	lsl	x24, x20, #1
+   6abc4:	92fc0000 	mov	x0, #0x1fffffffffffffff    	// #2305843009213693951
+   6abc8:	eb14031f 	cmp	x24, x20
+   6abcc:	fa402302 	ccmp	x24, x0, #0x2, cs	// cs = hs, nlast
+   6abd0:	54ffee69 	b.ls	6a99c <journal_new_handle+0x5c>  // b.plast
+   6abd4:	f9002bfb 	str	x27, [sp, #80]
+   6abd8:	97fffc66 	bl	69d70 <journal_failure>
+   6abdc:	7100385f 	cmp	w2, #0xe
+   6abe0:	54fff100 	b.eq	6aa00 <journal_new_handle+0xc0>  // b.none
+   6abe4:	aa1403ea 	mov	x10, x20
+   6abe8:	d2800003 	mov	x3, #0x0                   	// #0
+   6abec:	d2800001 	mov	x1, #0x0                   	// #0
+   6abf0:	17ffff89 	b	6aa14 <journal_new_handle+0xd4>
+   6abf4:	d353fec2 	lsr	x2, x22, #19
+   6abf8:	d28f3620 	mov	x0, #0x79b1                	// #31153
+   6abfc:	ca560c42 	eor	x2, x2, x22, lsr #3
+   6ac00:	f2b3c6e0 	movk	x0, #0x9e37, lsl #16
+   6ac04:	f9400ea8 	ldr	x8, [x21, #24]
+   6ac08:	d1000687 	sub	x7, x20, #0x1
+   6ac0c:	9b007c42 	mul	x2, x2, x0
+   6ac10:	8a070042 	and	x2, x2, x7
+   6ac14:	d37df046 	lsl	x6, x2, #3
+   6ac18:	f8627900 	ldr	x0, [x8, x2, lsl #3]
+   6ac1c:	aa0603f9 	mov	x25, x6
+   6ac20:	b4000c60 	cbz	x0, 6adac <journal_new_handle+0x46c>
+   6ac24:	f94002a5 	ldr	x5, [x21]
+   6ac28:	d288a809 	mov	x9, #0x4540                	// #17728
+   6ac2c:	1400000c 	b	6ac5c <journal_new_handle+0x31c>
+   6ac30:	9ac12521 	lsr	x1, x9, x1
+   6ac34:	f240003f 	tst	x1, #0x1
+   6ac38:	9a9f1061 	csel	x1, x3, xzr, ne	// ne = any
+   6ac3c:	eb0102df 	cmp	x22, x1
+   6ac40:	54000260 	b.eq	6ac8c <journal_new_handle+0x34c>  // b.none
+   6ac44:	91000442 	add	x2, x2, #0x1
+   6ac48:	8a0200e2 	and	x2, x7, x2
+   6ac4c:	d37df059 	lsl	x25, x2, #3
+   6ac50:	f8627900 	ldr	x0, [x8, x2, lsl #3]
+   6ac54:	aa1903e6 	mov	x6, x25
+   6ac58:	b4000aa0 	cbz	x0, 6adac <journal_new_handle+0x46c>
+   6ac5c:	d37cec04 	lsl	x4, x0, #4
+   6ac60:	cb000081 	sub	x1, x4, x0
+   6ac64:	d37df021 	lsl	x1, x1, #3
+   6ac68:	d101e021 	sub	x1, x1, #0x78
+   6ac6c:	8b0100a3 	add	x3, x5, x1
+   6ac70:	b86168a1 	ldr	w1, [x5, x1]
+   6ac74:	f9400863 	ldr	x3, [x3, #16]
+   6ac78:	7100383f 	cmp	w1, #0xe
+   6ac7c:	54fffda9 	b.ls	6ac30 <journal_new_handle+0x2f0>  // b.plast
+   6ac80:	d2800001 	mov	x1, #0x0                   	// #0
+   6ac84:	eb0102df 	cmp	x22, x1
+   6ac88:	54fffde1 	b.ne	6ac44 <journal_new_handle+0x304>  // b.any
+   6ac8c:	cb000080 	sub	x0, x4, x0
+   6ac90:	aa0603f9 	mov	x25, x6
+   6ac94:	d37df000 	lsl	x0, x0, #3
+   6ac98:	d101e01a 	sub	x26, x0, #0x78
+   6ac9c:	8b1a00a1 	add	x1, x5, x26

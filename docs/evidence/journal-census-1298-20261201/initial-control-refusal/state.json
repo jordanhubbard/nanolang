@@ -1,0 +1,20 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 58.158010415005265,
+      "limit": 120
+    }
+  ],
+  "phase": "build-control"
+}

@@ -1,0 +1,1146 @@
+{
+  "all_samples": 2058,
+  "by_pid": [
+    {
+      "pid": 3356306,
+      "comm": "nanoc_c",
+      "samples": 65,
+      "period": 1248489054
+    },
+    {
+      "pid": 3356335,
+      "comm": "sh",
+      "samples": 9,
+      "period": 97663
+    },
+    {
+      "pid": 3356337,
+      "comm": "sh",
+      "samples": 5,
+      "period": 140739
+    },
+    {
+      "pid": 3356339,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 728944
+    },
+    {
+      "pid": 3356340,
+      "comm": "sh",
+      "samples": 5,
+      "period": 109507
+    },
+    {
+      "pid": 3356342,
+      "comm": "cc",
+      "samples": 5,
+      "period": 615893
+    },
+    {
+      "pid": 3356356,
+      "comm": "cc",
+      "samples": 5,
+      "period": 514102
+    },
+    {
+      "pid": 3356359,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 66274
+    },
+    {
+      "pid": 3356361,
+      "comm": "sh",
+      "samples": 5,
+      "period": 438424
+    },
+    {
+      "pid": 3356386,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 313166
+    },
+    {
+      "pid": 3356405,
+      "comm": "sh",
+      "samples": 5,
+      "period": 45590
+    },
+    {
+      "pid": 3356411,
+      "comm": "aarch64-linux-g",
+      "samples": 5,
+      "period": 375871
+    },
+    {
+      "pid": 3356413,
+      "comm": "cc",
+      "samples": 5,
+      "period": 564608
+    },
+    {
+      "pid": 3356415,
+      "comm": "aarch64-linux-g",
+      "samples": 5,
+      "period": 268053
+    },
+    {
+      "pid": 3356419,
+      "comm": "aarch64-linux-g",
+      "samples": 5,
+      "period": 164075
+    },
+    {
+      "pid": 3356420,
+      "comm": "sh",
+      "samples": 5,
+      "period": 99087
+    },
+    {
+      "pid": 3356422,
+      "comm": "cc",
+      "samples": 4,
+      "period": 401
+    },
+    {
+      "pid": 3356421,
+      "comm": "cc",
+      "samples": 4,
+      "period": 866
+    },
+    {
+      "pid": 3356432,
+      "comm": "collect2",
+      "samples": 5,
+      "period": 259468
+    },
+    {
+      "pid": 3356433,
+      "comm": "ld",
+      "samples": 5,
+      "period": 178279
+    },
+    {
+      "pid": 3356444,
+      "comm": "sh",
+      "samples": 5,
+      "period": 203059
+    },
+    {
+      "pid": 3356453,
+      "comm": "cc1",
+      "samples": 2,
+      "period": 373422076
+    },
+    {
+      "pid": 3356451,
+      "comm": "sh",
+      "samples": 5,
+      "period": 76882
+    },
+    {
+      "pid": 3356510,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 409
+    },
+    {
+      "pid": 3356513,
+      "comm": "nanoc_c",
+      "samples": 4,
+      "period": 572
+    },
+    {
+      "pid": 3356515,
+      "comm": "cc1",
+      "samples": 10,
+      "period": 399114788
+    },
+    {
+      "pid": 3356546,
+      "comm": "as",
+      "samples": 6,
+      "period": 6201748
+    },
+    {
+      "pid": 3356566,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 61566
+    },
+    {
+      "pid": 3356567,
+      "comm": "dirname",
+      "samples": 5,
+      "period": 141995
+    },
+    {
+      "pid": 3356574,
+      "comm": "sh",
+      "samples": 5,
+      "period": 188808
+    },
+    {
+      "pid": 3356576,
+      "comm": "cc1",
+      "samples": 3,
+      "period": 315513467
+    },
+    {
+      "pid": 3356575,
+      "comm": "cc",
+      "samples": 5,
+      "period": 22581
+    },
+    {
+      "pid": 3356612,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 281
+    },
+    {
+      "pid": 3356619,
+      "comm": "cc1",
+      "samples": 9,
+      "period": 281987008
+    },
+    {
+      "pid": 3356674,
+      "comm": "as",
+      "samples": 5,
+      "period": 115699
+    },
+    {
+      "pid": 3356677,
+      "comm": "sh",
+      "samples": 5,
+      "period": 338800
+    },
+    {
+      "pid": 3356678,
+      "comm": "sdl2-config",
+      "samples": 5,
+      "period": 152275
+    },
+    {
+      "pid": 3356689,
+      "comm": "cc1",
+      "samples": 8,
+      "period": 513592583
+    },
+    {
+      "pid": 3356733,
+      "comm": "as",
+      "samples": 5,
+      "period": 426251
+    },
+    {
+      "pid": 3356743,
+      "comm": "sh",
+      "samples": 5,
+      "period": 41196
+    },
+    {
+      "pid": 3356744,
+      "comm": "sh",
+      "samples": 4,
+      "period": 473
+    },
+    {
+      "pid": 3356751,
+      "comm": "cc",
+      "samples": 5,
+      "period": 518126
+    },
+    {
+      "pid": 3356752,
+      "comm": "cc1",
+      "samples": 7,
+      "period": 446989030
+    },
+    {
+      "pid": 3356803,
+      "comm": "as",
+      "samples": 5,
+      "period": 190811
+    },
+    {
+      "pid": 3356828,
+      "comm": "sdl2-config",
+      "samples": 5,
+      "period": 124513
+    },
+    {
+      "pid": 3356835,
+      "comm": "cc",
+      "samples": 5,
+      "period": 515830
+    },
+    {
+      "pid": 3356836,
+      "comm": "cc1",
+      "samples": 14,
+      "period": 555950382
+    },
+    {
+      "pid": 3356875,
+      "comm": "as",
+      "samples": 5,
+      "period": 126971
+    },
+    {
+      "pid": 3356894,
+      "comm": "sh",
+      "samples": 5,
+      "period": 155142
+    },
+    {
+      "pid": 3356898,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 150
+    },
+    {
+      "pid": 3356901,
+      "comm": "sh",
+      "samples": 5,
+      "period": 209202
+    },
+    {
+      "pid": 3356902,
+      "comm": "cc",
+      "samples": 5,
+      "period": 577010
+    },
+    {
+      "pid": 3356903,
+      "comm": "cc1",
+      "samples": 8,
+      "period": 223992658
+    },
+    {
+      "pid": 3356933,
+      "comm": "as",
+      "samples": 5,
+      "period": 298572
+    },
+    {
+      "pid": 3356943,
+      "comm": "sdl2-config",
+      "samples": 9,
+      "period": 83154
+    },
+    {
+      "pid": 3356944,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 484
+    },
+    {
+      "pid": 3356942,
+      "comm": "sh",
+      "samples": 4,
+      "period": 225
+    },
+    {
+      "pid": 3356949,
+      "comm": "nanoc_c",
+      "samples": 4,
+      "period": 574
+    },
+    {
+      "pid": 3356951,
+      "comm": "cc1",
+      "samples": 11,
+      "period": 650510731
+    },
+    {
+      "pid": 3357021,
+      "comm": "as",
+      "samples": 5,
+      "period": 196989
+    },
+    {
+      "pid": 3357040,
+      "comm": "cc1",
+      "samples": 17,
+      "period": 768288202
+    },
+    {
+      "pid": 3357181,
+      "comm": "cc1",
+      "samples": 43,
+      "period": 2615801713
+    },
+    {
+      "pid": 3357415,
+      "comm": "as",
+      "samples": 7,
+      "period": 432545783
+    },
+    {
+      "pid": 3357179,
+      "comm": "sh",
+      "samples": 4,
+      "period": 218
+    },
+    {
+      "pid": 3357490,
+      "comm": "sdl2-config",
+      "samples": 5,
+      "period": 53667
+    },
+    {
+      "pid": 3357491,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 209
+    },
+    {
+      "pid": 3357492,
+      "comm": "dirname",
+      "samples": 5,
+      "period": 181509
+    },
+    {
+      "pid": 3357500,
+      "comm": "cc1",
+      "samples": 32,
+      "period": 2008865586
+    },
+    {
+      "pid": 3357697,
+      "comm": "as",
+      "samples": 3,
+      "period": 172234948
+    },
+    {
+      "pid": 3357741,
+      "comm": "cc1",
+      "samples": 13,
+      "period": 450419434
+    },
+    {
+      "pid": 3357783,
+      "comm": "as",
+      "samples": 5,
+      "period": 99556
+    },
+    {
+      "pid": 3357824,
+      "comm": "sh",
+      "samples": 5,
+      "period": 116174
+    },
+    {
+      "pid": 3357833,
+      "comm": "cc1",
+      "samples": 28,
+      "period": 1702903889
+    },
+    {
+      "pid": 3358016,
+      "comm": "as",
+      "samples": 3,
+      "period": 208052609
+    },
+    {
+      "pid": 3358059,
+      "comm": "cc1",
+      "samples": 24,
+      "period": 1694486199
+    },
+    {
+      "pid": 3358277,
+      "comm": "cc1",
+      "samples": 29,
+      "period": 1837442613
+    },
+    {
+      "pid": 3358413,
+      "comm": "as",
+      "samples": 5,
+      "period": 266069443
+    },
+    {
+      "pid": 3358492,
+      "comm": "cc1",
+      "samples": 32,
+      "period": 1721198770
+    },
+    {
+      "pid": 3358668,
+      "comm": "as",
+      "samples": 6,
+      "period": 215117135
+    },
+    {
+      "pid": 3358706,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 202
+    },
+    {
+      "pid": 3358713,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 444607
+    },
+    {
+      "pid": 3358802,
+      "comm": "cc1",
+      "samples": 30,
+      "period": 1868043864
+    },
+    {
+      "pid": 3359009,
+      "comm": "cc1",
+      "samples": 2,
+      "period": 383978194
+    },
+    {
+      "pid": 3359136,
+      "comm": "cc1",
+      "samples": 7,
+      "period": 401917906
+    },
+    {
+      "pid": 3359213,
+      "comm": "cc1",
+      "samples": 21,
+      "period": 1531196687
+    },
+    {
+      "pid": 3359354,
+      "comm": "as",
+      "samples": 4,
+      "period": 221061926
+    },
+    {
+      "pid": 3359404,
+      "comm": "cc1",
+      "samples": 21,
+      "period": 1516198718
+    },
+    {
+      "pid": 3359541,
+      "comm": "as",
+      "samples": 4,
+      "period": 213750780
+    },
+    {
+      "pid": 3359584,
+      "comm": "cc1",
+      "samples": 24,
+      "period": 1468810867
+    },
+    {
+      "pid": 3359710,
+      "comm": "as",
+      "samples": 3,
+      "period": 158675308
+    },
+    {
+      "pid": 3359737,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 89
+    },
+    {
+      "pid": 3359740,
+      "comm": "nanoc_c",
+      "samples": 4,
+      "period": 439
+    },
+    {
+      "pid": 3359742,
+      "comm": "cc1",
+      "samples": 6,
+      "period": 337337432
+    },
+    {
+      "pid": 3359819,
+      "comm": "cc1",
+      "samples": 11,
+      "period": 625135433
+    },
+    {
+      "pid": 3359898,
+      "comm": "as",
+      "samples": 5,
+      "period": 207555
+    },
+    {
+      "pid": 3359963,
+      "comm": "sdl2-config",
+      "samples": 5,
+      "period": 132970
+    },
+    {
+      "pid": 3359964,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 409
+    },
+    {
+      "pid": 3359973,
+      "comm": "cc1",
+      "samples": 84,
+      "period": 5036344095
+    },
+    {
+      "pid": 3360426,
+      "comm": "as",
+      "samples": 6,
+      "period": 772068692
+    },
+    {
+      "pid": 3360525,
+      "comm": "cc1",
+      "samples": 26,
+      "period": 1663875750
+    },
+    {
+      "pid": 3360747,
+      "comm": "as",
+      "samples": 5,
+      "period": 271889998
+    },
+    {
+      "pid": 3360796,
+      "comm": "sdl2-config",
+      "samples": 4,
+      "period": 356
+    },
+    {
+      "pid": 3360810,
+      "comm": "cc1",
+      "samples": 15,
+      "period": 873862499
+    },
+    {
+      "pid": 3360877,
+      "comm": "as",
+      "samples": 1,
+      "period": 51909320
+    },
+    {
+      "pid": 3360932,
+      "comm": "cc1",
+      "samples": 51,
+      "period": 3185245426
+    },
+    {
+      "pid": 3361232,
+      "comm": "as",
+      "samples": 8,
+      "period": 459517918
+    },
+    {
+      "pid": 3361412,
+      "comm": "cc1",
+      "samples": 13,
+      "period": 800471841
+    },
+    {
+      "pid": 3361417,
+      "comm": "cc1",
+      "samples": 6,
+      "period": 12764491
+    },
+    {
+      "pid": 3361516,
+      "comm": "aarch64-linux-g",
+      "samples": 1,
+      "period": 52506213
+    },
+    {
+      "pid": 3361578,
+      "comm": "aarch64-linux-g",
+      "samples": 1,
+      "period": 81828837
+    },
+    {
+      "pid": 3361646,
+      "comm": "cc1",
+      "samples": 6,
+      "period": 346501373
+    },
+    {
+      "pid": 3361770,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 153107
+    },
+    {
+      "pid": 3361780,
+      "comm": "sh",
+      "samples": 5,
+      "period": 40517
+    },
+    {
+      "pid": 3362052,
+      "comm": "cc1",
+      "samples": 4,
+      "period": 220282532
+    },
+    {
+      "pid": 3362058,
+      "comm": "cc1",
+      "samples": 3,
+      "period": 173195043
+    },
+    {
+      "pid": 3362054,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 303032788
+    },
+    {
+      "pid": 3362056,
+      "comm": "cc1",
+      "samples": 2,
+      "period": 94845163
+    },
+    {
+      "pid": 3362099,
+      "comm": "cc1",
+      "samples": 9,
+      "period": 531785274
+    },
+    {
+      "pid": 3362107,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 42099429
+    },
+    {
+      "pid": 3362108,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 43206788
+    },
+    {
+      "pid": 3362181,
+      "comm": "cc1",
+      "samples": 4,
+      "period": 212484850
+    },
+    {
+      "pid": 3362177,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 49840079
+    },
+    {
+      "pid": 3362200,
+      "comm": "cc",
+      "samples": 5,
+      "period": 87377
+    },
+    {
+      "pid": 3362215,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 49840079
+    },
+    {
+      "pid": 3362197,
+      "comm": "sh",
+      "samples": 4,
+      "period": 133
+    },
+    {
+      "pid": 3362202,
+      "comm": "sh",
+      "samples": 4,
+      "period": 534
+    },
+    {
+      "pid": 3362237,
+      "comm": "sh",
+      "samples": 5,
+      "period": 256187
+    },
+    {
+      "pid": 3362251,
+      "comm": "cc1",
+      "samples": 7,
+      "period": 49365997
+    },
+    {
+      "pid": 3362260,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 45127891
+    },
+    {
+      "pid": 3362254,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 273140568
+    },
+    {
+      "pid": 3362252,
+      "comm": "cc1",
+      "samples": 3,
+      "period": 160951651
+    },
+    {
+      "pid": 3362238,
+      "comm": "sh",
+      "samples": 4,
+      "period": 456
+    },
+    {
+      "pid": 3362244,
+      "comm": "sh",
+      "samples": 4,
+      "period": 236
+    },
+    {
+      "pid": 3362256,
+      "comm": "cc1",
+      "samples": 12,
+      "period": 737230294
+    },
+    {
+      "pid": 3362349,
+      "comm": "sh",
+      "samples": 4,
+      "period": 241
+    },
+    {
+      "pid": 3362351,
+      "comm": "cc1",
+      "samples": 2,
+      "period": 100436387
+    },
+    {
+      "pid": 3362384,
+      "comm": "sh",
+      "samples": 5,
+      "period": 175529
+    },
+    {
+      "pid": 3362389,
+      "comm": "cc",
+      "samples": 4,
+      "period": 568
+    },
+    {
+      "pid": 3362445,
+      "comm": "sh",
+      "samples": 5,
+      "period": 130773
+    },
+    {
+      "pid": 3362451,
+      "comm": "aarch64-linux-g",
+      "samples": 1,
+      "period": 49840079
+    },
+    {
+      "pid": 3362462,
+      "comm": "as",
+      "samples": 5,
+      "period": 153732
+    },
+    {
+      "pid": 3362482,
+      "comm": "cc",
+      "samples": 5,
+      "period": 265569
+    },
+    {
+      "pid": 3362553,
+      "comm": "nanoc_c",
+      "samples": 4,
+      "period": 151
+    },
+    {
+      "pid": 3362653,
+      "comm": "aarch64-linux-g",
+      "samples": 1,
+      "period": 53228673
+    },
+    {
+      "pid": 3362749,
+      "comm": "sh",
+      "samples": 5,
+      "period": 100341
+    },
+    {
+      "pid": 3362755,
+      "comm": "sh",
+      "samples": 5,
+      "period": 232684
+    },
+    {
+      "pid": 3362756,
+      "comm": "cc",
+      "samples": 4,
+      "period": 276
+    },
+    {
+      "pid": 3362769,
+      "comm": "as",
+      "samples": 5,
+      "period": 75065
+    },
+    {
+      "pid": 3362803,
+      "comm": "as",
+      "samples": 5,
+      "period": 135427
+    },
+    {
+      "pid": 3362812,
+      "comm": "sh",
+      "samples": 4,
+      "period": 222
+    },
+    {
+      "pid": 3362840,
+      "comm": "aarch64-linux-g",
+      "samples": 1,
+      "period": 36750355
+    },
+    {
+      "pid": 3362850,
+      "comm": "aarch64-linux-g",
+      "samples": 1,
+      "period": 53228673
+    },
+    {
+      "pid": 3362865,
+      "comm": "sh",
+      "samples": 4,
+      "period": 272
+    },
+    {
+      "pid": 3362871,
+      "comm": "cc",
+      "samples": 5,
+      "period": 370265
+    },
+    {
+      "pid": 3363034,
+      "comm": "aarch64-linux-g",
+      "samples": 1,
+      "period": 36750355
+    },
+    {
+      "pid": 3363046,
+      "comm": "aarch64-linux-g",
+      "samples": 1,
+      "period": 42099429
+    },
+    {
+      "pid": 3363070,
+      "comm": "aarch64-linux-g",
+      "samples": 5,
+      "period": 230077
+    },
+    {
+      "pid": 3363151,
+      "comm": "cc1",
+      "samples": 7,
+      "period": 396792246
+    },
+    {
+      "pid": 3363275,
+      "comm": "sh",
+      "samples": 5,
+      "period": 266250
+    },
+    {
+      "pid": 3363276,
+      "comm": "cc",
+      "samples": 5,
+      "period": 342432
+    },
+    {
+      "pid": 3363277,
+      "comm": "cc1",
+      "samples": 110,
+      "period": 6952331422
+    },
+    {
+      "pid": 3363913,
+      "comm": "as",
+      "samples": 17,
+      "period": 951527066
+    },
+    {
+      "pid": 3364041,
+      "comm": "sh",
+      "samples": 5,
+      "period": 215905
+    },
+    {
+      "pid": 3364043,
+      "comm": "sh",
+      "samples": 5,
+      "period": 96654
+    },
+    {
+      "pid": 3364037,
+      "comm": "nanoc_c",
+      "samples": 591,
+      "period": 29861055688
+    },
+    {
+      "pid": 3367446,
+      "comm": "cc1",
+      "samples": 12,
+      "period": 697578111
+    },
+    {
+      "pid": 3367592,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 42099429
+    },
+    {
+      "pid": 3367594,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 42099429
+    },
+    {
+      "pid": 3367638,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 47577785
+    },
+    {
+      "pid": 3367652,
+      "comm": "cc",
+      "samples": 4,
+      "period": 194
+    },
+    {
+      "pid": 3367674,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 156603
+    },
+    {
+      "pid": 3367686,
+      "comm": "as",
+      "samples": 5,
+      "period": 97722
+    },
+    {
+      "pid": 3367712,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 185047
+    },
+    {
+      "pid": 3367745,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 423579
+    },
+    {
+      "pid": 3367758,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 43206788
+    },
+    {
+      "pid": 3367783,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 127455
+    },
+    {
+      "pid": 3367803,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 40620472
+    },
+    {
+      "pid": 3367807,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 40620472
+    },
+    {
+      "pid": 3367817,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 40620472
+    },
+    {
+      "pid": 3367445,
+      "comm": "cc",
+      "samples": 5,
+      "period": 65207
+    },
+    {
+      "pid": 3367908,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 36750355
+    },
+    {
+      "pid": 3367962,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 40620472
+    },
+    {
+      "pid": 3367963,
+      "comm": "as",
+      "samples": 5,
+      "period": 277866
+    },
+    {
+      "pid": 3367985,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 43206788
+    },
+    {
+      "pid": 3367993,
+      "comm": "cc1",
+      "samples": 5,
+      "period": 137484
+    },
+    {
+      "pid": 3367994,
+      "comm": "cc",
+      "samples": 4,
+      "period": 356
+    },
+    {
+      "pid": 3367995,
+      "comm": "cc1",
+      "samples": 6,
+      "period": 48069883
+    },
+    {
+      "pid": 3368055,
+      "comm": "cc1",
+      "samples": 6,
+      "period": 53633273
+    },
+    {
+      "pid": 3368135,
+      "comm": "cc1",
+      "samples": 1,
+      "period": 36750355
+    },
+    {
+      "pid": 3368182,
+      "comm": "ld",
+      "samples": 7,
+      "period": 380532800
+    }
+  ],
+  "scope": "Parent compiler and its inherited native module/compiler subprocesses are separately identified; only actual supervisor child3364037 forms the reported child denominator"
+}

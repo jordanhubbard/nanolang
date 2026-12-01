@@ -1,0 +1,14 @@
+I cannot continue: a checked match reached no successful arm.
+/usr/bin/llvm-symbolizer-18: /home/linuxbrew/.linuxbrew/lib/libcurl.so.4: no version information available (required by /usr/bin/llvm-symbolizer-18)
+
+=================================================================
+==2446539==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 123 byte(s) in 1 object(s) allocated from:
+    #0 0xc9ba4d3e2bd4 in malloc (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval_match_miss_child+0xd2bd4) (BuildId: c471ce3a393d04c67db567de3e4a95befdea4cd4)
+    #1 0xc9ba4d420428 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/fatal_leak_control.c:5:23
+    #2 0xeff586b384c0 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0xeff586b38594 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0xc9ba4d343fac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source/tests/test_eval_match_miss_child+0x33fac) (BuildId: c471ce3a393d04c67db567de3e4a95befdea4cd4)
+
+SUMMARY: AddressSanitizer: 123 byte(s) leaked in 1 allocation(s).

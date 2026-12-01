@@ -1,0 +1,14 @@
+{
+  "bin/nano_virt": "9cd45e5d5f9807675bde2de96952df341d76db40ed4af01105dcc233c0daec5b",
+  "bin/nano_as_capture.so": "b36b786b63ef92ccd70e94897c4fb0e5b0016ec5fd2e286d1be20b3bc5542e80",
+  "bin/nano_vm": "7f14ce769b27f466d8334b5c2af5509e2614858cf7cb239e6b5b229dccbc17ff",
+  "bin/nanoc_c": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "bin/nanoc-ffi": "9541b437331ca1d4aa649cee39091bbeb8d96096bd5a85669f0e4bb55c63838e",
+  "bin/nanoisa": "80100a7971e7df217e913ab6399b894035fddfbbc206ad63c4f84480bd3a67cc",
+  "bin/nanoc": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "lib/libnano_compiler_inputs.a": "494361c85f7bd91a837949f7e047e0ddd3b9285ff01eb3633c1701bcdebc9cf3",
+  "lib/libnano_services_runtime.a": "5e0c06506298458a8b5eab0e14b032edb1464cc2ebb08a85f0263fbed14250c5",
+  "lib/libnano_socket_runtime.a": "0d0ce23ad0fd9cafcb8595166ef3a1a8f8c92765388b940849bdadafc20b3cb5",
+  "lib/libnano_websocket_runtime.a": "d50bb210f70235a878685c031ce95fa4fbf2b54b082e3565e0840a806d71788a",
+  "lib/libnano_file_runtime.a": "692075d4c330d16b56da6933bab338c657af6dff28c86756a4f8aae62e92cea6"
+}

@@ -1,0 +1,64 @@
+{
+  "component_scope": "I repair demonstrated prototype lifetime regressions; #1266 acceptance remains incomplete.",
+  "current_source_blobs": {
+    "src/env.c": {
+      "sha256": "6ce41a8da0605a41d67e9bc74bc0782430dd8a999458d5ce5aa33a314c80586f",
+      "git_blob": "ce09445df6dfdcd5bc63f5785d88b41d339c52f6"
+    },
+    "src/eval.c": {
+      "sha256": "9c0a7bf15195874bf3aca04abdecad831d67cee0b22c54796e9c19c9fbc8c264",
+      "git_blob": "7de927f836d99926c278a46dd8c7baa7fee6d92c"
+    },
+    "src/eval/eval_io.c": {
+      "sha256": "b9e94ffa834d0580da1f85a104ba55e28bc0a20462aaffe2636a6590bd8710cb",
+      "git_blob": "b902d76911ec4745977b0f1b5379eac0d072e36b"
+    },
+    "src/eval/call_context.h": {
+      "sha256": "4d05dc99cdc1d70c538dac62dcc95558cdc492a2f52b6967e2201776dbc58af8",
+      "git_blob": "e78c1c5132e1523e36fbb0515dfe744f0ef10234"
+    },
+    "src/nanolang.h": {
+      "sha256": "28075e25dcbfd6fd84290a6290e60e1558197bedeafb47aa93c4e5411ae16cfe",
+      "git_blob": "f9d98b54227f0c33401447fa532e920e77057ddc"
+    },
+    "tests/test_eval_shadow_array_review.c": {
+      "sha256": "efc284e50b5d6a9f38b68f699195228b6194f3d05bd301d53a55051fc465990c",
+      "git_blob": "43da231e57e2ed8c28a73d44c44ebd9e11c8ea17"
+    },
+    "Makefile.gnu": {
+      "sha256": "2924674aead50a2db23f5a32f4fd84c98d9623ad4d6354dcf5f839b885eeedbd",
+      "git_blob": "d0402fe8c0870157b562fa2c89cdd0e0fa4cf652"
+    }
+  },
+  "complete_post_run_guards": {
+    "fixed-public-context": {
+      "observed_inputs": 3998,
+      "all_still_match": true,
+      "source_map_sha256": "a017b5e6118e3051073172aee693d490b7e6670d63e2ce3901b516bc9fed26e7"
+    },
+    "public-context-normal": {
+      "observed_inputs": 3998,
+      "all_still_match": true,
+      "source_map_sha256": "a017b5e6118e3051073172aee693d490b7e6670d63e2ce3901b516bc9fed26e7"
+    },
+    "public-context-original-eval": {
+      "observed_inputs": 3998,
+      "all_still_match": true,
+      "source_map_sha256": "a017b5e6118e3051073172aee693d490b7e6670d63e2ce3901b516bc9fed26e7"
+    }
+  },
+  "broad_eval_SAN": {
+    "bytes": 5745,
+    "allocations": 149,
+    "passed": false
+  },
+  "pending": [
+    "metadata allocation refusal",
+    "partial construction and callback failures",
+    "deep-nesting and scaling",
+    "additional list-spelling adapters and symbol-root/foreign aliases",
+    "all affected original interpreter/platform and actual child cleanup",
+    "final acceptance review"
+  ],
+  "no_original_contract_waiver": true
+}

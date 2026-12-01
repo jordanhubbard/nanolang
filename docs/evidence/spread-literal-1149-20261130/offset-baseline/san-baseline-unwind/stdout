@@ -1,0 +1,3 @@
+I balance spread unwind callbacks: 16 allocations, 14 releases.
+
+    FAILED: s_metadata_allocated == s_metadata_released at line 303 (got 16, expected 14)

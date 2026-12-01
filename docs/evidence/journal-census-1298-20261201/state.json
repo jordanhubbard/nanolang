@@ -1,0 +1,69 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "build-corrected",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 2.5215316609828733,
+      "limit": 120
+    },
+    {
+      "label": "build-control-corrected",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/census-control.mk",
+        "census-observer-control"
+      ],
+      "exit": 0,
+      "seconds": 2.0708577439945657,
+      "limit": 120
+    },
+    {
+      "label": "control",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/census-control"
+      ],
+      "exit": 0,
+      "seconds": 0.003700139990542084,
+      "limit": 30
+    },
+    {
+      "label": "array",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/source/bin/nanoc_c",
+        "tests/test_nested_array_shadows.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/array-product"
+      ],
+      "exit": 0,
+      "seconds": 2.1201671680028085,
+      "limit": 30
+    },
+    {
+      "label": "record",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/source/bin/nanoc_c",
+        "tests/user_guide/ug_canonical_struct.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/record-product"
+      ],
+      "exit": 0,
+      "seconds": 2.070726083009504,
+      "limit": 30
+    }
+  ],
+  "phase": "terminal"
+}

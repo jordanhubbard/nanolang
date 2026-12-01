@@ -1,0 +1,34 @@
+{
+  "changes": [
+    {
+      "kind": "issue",
+      "number": 976,
+      "before_body_sha256": "a981ef5d1bd4c3176027b4dfdf6543533a050c5920991dca9342333e9a54285e",
+      "after_body_sha256": "38643bfde20e0bbedf0120189cd3afe3d4cf61b11fcccfcabc56e9d641c9a5b2",
+      "original_tail_preserved": true,
+      "approved_header_first": true,
+      "title_milestone_labels_unchanged": true
+    },
+    {
+      "kind": "pr",
+      "number": 1168,
+      "before_body_sha256": "908bee0b5f3fba5649d8ba0f704a2864b97389fdb3f46b1274f37e2a1acee44c",
+      "after_body_sha256": "5f72fc437cdd5b169f27237c4d8e9e632635933c43d6028ca3f7c6394f4c268e",
+      "original_tail_preserved": true,
+      "approved_header_first": true,
+      "title_milestone_labels_unchanged": true
+    }
+  ],
+  "before_open_issues": 141,
+  "before_open_prs": 17,
+  "after_open_issues": 141,
+  "after_open_prs": 17,
+  "before_blockers": 139,
+  "after_blockers": 139,
+  "same_blocker_identities": true,
+  "plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "supplement_sha256": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+  "classifier_sha256": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac",
+  "release_ready": false,
+  "native_acceptance_changed": false
+}

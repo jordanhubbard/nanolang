@@ -50,7 +50,8 @@ typedef enum {
     VAL_TUPLE,      /* Tuple values: (1, "hello", true) */
     VAL_COROUTINE,  /* Coroutine handle (int_val = scheduler id) */
     VAL_VOID,
-    VAL_BSTRING  /* I keep binary strings distinct from STRING and opaque integers. */
+    VAL_BSTRING, /* I keep binary strings distinct from STRING and opaque integers. */
+    VAL_HASHMAP /* I retain map provenance without changing the integer payload layout. */
 } ValueType;
 
 /* Array structure */
@@ -639,6 +640,7 @@ typedef struct {
     TypeInfo *type_info;     /* For complex types (tuples, generics, etc.) - full type information */
     bool is_mut;
     Value value;
+    bool runtime_binding; /* Explicit evaluator binding; raw C/checker bindings stay separate. */
     bool is_global;     /* Top-level binding, not a retained function local */
     ASTNode *global_declaration; /* Borrowed checked declaration; aliases share this identity. */
     bool is_used;        /* Track if variable is ever used (for warnings) */
@@ -868,6 +870,8 @@ typedef struct {
     int symbol_count;
     int symbol_capacity;
     struct NlEvalCarrierSession *carrier_session; /* Private, explicitly enabled qualification ownership. */
+    struct EnvValueJournal *value_journal; /* Constructor-proven default runtime allocations. */
+    struct EnvShadowArrays *shadow_arrays; /* I own arrays constructed by ordinary shadows until clear. */
     struct EnvCheckerAllocation *checker_allocations; /* Explicit checker-owned storage, independent of slots. */
     struct EnvSymbolIndex *symbol_index; /* Owned optional name index; slots remain authoritative. */
     Function *functions;
@@ -1029,6 +1033,20 @@ const char *env_current_file(Environment *env);
 void free_environment(Environment *env);
 /* I retain functions/types while clearing variables between evaluations. */
 void env_clear_variables(Environment *env);
+Value env_create_owned_struct(Environment *env, const char *name, char **fields, Value *values, int count);
+Value env_create_owned_union(Environment *env, const char *name, int variant, const char *tag, char **fields, Value *values, int count);
+Value env_create_owned_tuple(Environment *env, Value *values, int count);
+void env_journal_record(Environment *env, Value value, bool managed_strings);
+void env_journal_store_field(Environment *env, Value owner, int field, Value value, bool fresh_string);
+bool env_journal_owns(const Environment *env, Value value);
+bool env_journal_discard_fresh(Environment *env, Value value);
+size_t env_journal_reclaimed_values(void);
+/* I share only registered default-runtime nodes, in this sequential evaluator. */
+void env_share_value_graph(Environment *from, Environment *to, Value value);
+void env_share_owned_store(Environment *env, Value container, Value value);
+void env_define_runtime_var(Environment *env, const char *name, Type type, bool is_mut, Value value);
+void env_define_evaluated_runtime_var(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, ASTNode *expression, bool runtime_binding);
+
 /* I publish module declarations only after their checker succeeds. */
 struct EnvModuleCheckpoint;
 struct EnvModuleCheckpoint *env_module_checkpoint(Environment *env, const char *owner, const char *path);
@@ -1053,6 +1071,10 @@ void env_define_var_with_type_info(Environment *env, const char *name, Type type
 /* I reclaim static-array containers and their owned elements when the
  * interpreter environment is torn down. Aliased containers are released once. */
 void env_reclaim_static_arrays(Environment *env);
+void env_register_shadow_array(Environment *env, Array *array);
+bool env_owns_shadow_array(const Environment *env, const Array *array);
+void env_export_shadow_value(Environment *env, Value value);
+void env_export_c_value(Environment *env, Value *value);
 
 /* Diagnostic: number of static-array containers reclaimed at teardown. */
 size_t env_static_array_reclaim_count(void);

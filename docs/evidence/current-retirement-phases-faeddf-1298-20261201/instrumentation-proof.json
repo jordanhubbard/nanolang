@@ -1,0 +1,10 @@
+{
+  "ordinary_array_cleanup_definition_unchanged": true,
+  "ordinary_variable_cleanup_definition_unchanged": true,
+  "entire_journal_include_unchanged": true,
+  "counter_and_ownership_helpers_shared_with_original": true,
+  "no_constructor_wrapper": true,
+  "no_census_scan": true,
+  "no_dispatch_enable_callback": true,
+  "observation_only_in_final_cleanup_clones": true
+}

@@ -1,0 +1,31 @@
+{
+  "prior": {
+    "revision": "bbff85ada6424ecd4857a9f3548c8f8088c15171",
+    "git_inputs": 3951,
+    "observed_inputs": 3952,
+    "git_blobs_match": true,
+    "before_after_equal": true
+  },
+  "current": {
+    "revision": "a8bcc022ae81d4c56e1f276763d84249d762657f",
+    "git_inputs": 3962,
+    "observed_inputs": 3963,
+    "git_blobs_match": true,
+    "before_after_equal": true
+  },
+  "baseline-san": {
+    "base": "a8bcc022ae81d4c56e1f276763d84249d762657f",
+    "inputs": 3964,
+    "before_after_and_overlay_equal": true
+  },
+  "fixed-normal": {
+    "base": "a8bcc022ae81d4c56e1f276763d84249d762657f",
+    "inputs": 3964,
+    "before_after_and_overlay_equal": true
+  },
+  "fixed-san": {
+    "base": "a8bcc022ae81d4c56e1f276763d84249d762657f",
+    "inputs": 3964,
+    "before_after_and_overlay_equal": true
+  }
+}

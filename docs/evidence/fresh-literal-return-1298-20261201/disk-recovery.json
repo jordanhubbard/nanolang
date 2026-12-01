@@ -1,0 +1,9 @@
+{
+  "incomplete_command": "original-interpreter-ownership",
+  "observed_error": "ld final link failed: No space left on device in test-env-shadow-array-width/build-eval-shadow-array-partial",
+  "exit_code": 2,
+  "failed_receipts_retained": true,
+  "correction": "After every owned job was terminal, losslessly compressed32 ELF binaries of completed private journal-gc-mixer experiment; every raw byte roundtrip-verified, sha-bound and retained. Reclaimed311908652bytes; checked307MBavailable. No source/assertion/flag/limit changed.",
+  "corrected_attempt": "One original identical13-target make invocation under a new receipt label, plus original storage target. No unmodified failure repeated for green.",
+  "qualification": false
+}

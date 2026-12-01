@@ -1,0 +1,31 @@
+
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000002396d0 <gc_alloc+0x160>:
+  2396d0:	d2994d64 	mov	x4, #0xca6b                	// #51819
+  2396d4:	f2b0bd64 	movk	x4, #0x85eb, lsl #16
+  2396d8:	d295c6a6 	mov	x6, #0xae35                	// #44597
+  2396dc:	f2b85646 	movk	x6, #0xc2b2, lsl #16
+  2396e0:	d10004a5 	sub	x5, x5, #0x1
+  2396e4:	9b047c21 	mul	x1, x1, x4
+  2396e8:	913442a2 	add	x2, x21, #0xd10
+  2396ec:	f9468aa4 	ldr	x4, [x21, #3344]
+  2396f0:	a9017e64 	stp	x4, xzr, [x19, #16]
+  2396f4:	ca413421 	eor	x1, x1, x1, lsr #13
+  2396f8:	9b067c21 	mul	x1, x1, x6
+  2396fc:	ca414021 	eor	x1, x1, x1, lsr #16
+  239700:	8a050021 	and	x1, x1, x5
+  239704:	8b010c41 	add	x1, x2, x1, lsl #3
+  239708:	f9400422 	ldr	x2, [x1, #8]
+  23970c:	a9000816 	stp	x22, x2, [x0]
+  239710:	f9000420 	str	x0, [x1, #8]
+  239714:	b4000044 	cbz	x4, 23971c <gc_alloc+0x1ac>
+  239718:	f9000c93 	str	x19, [x4, #24]
+  23971c:	913442a0 	add	x0, x21, #0xd10
+  239720:	91000463 	add	x3, x3, #0x1
+  239724:	91600000 	add	x0, x0, #0x800, lsl #12
+  239728:	f9068ab3 	str	x19, [x21, #3344]
+  23972c:	f9400802 	ldr	x2, [x0, #16]

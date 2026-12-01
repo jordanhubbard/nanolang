@@ -1,0 +1,27 @@
+{
+  "identities-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/identities-before.json",
+    "bytes": 1034565,
+    "sha256": "87d37aa91931a4b6973f1d11874de8c9d7fe35ed4e5f4e10e7edb154dba220e6"
+  },
+  "identities-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/identities-after.json",
+    "bytes": 1034565,
+    "sha256": "87d37aa91931a4b6973f1d11874de8c9d7fe35ed4e5f4e10e7edb154dba220e6"
+  },
+  "cache-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/cache-after.json",
+    "bytes": 197338,
+    "sha256": "8113f1180fa13ca1e4bb819ca045a6d87d065745ac8c512760a18e6bdb0d95f9"
+  },
+  "missing-private-directories/identities-before.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/missing-private-directories/identities-before.json",
+    "bytes": 1034565,
+    "sha256": "f9a75aafc60f70b58872b8018633801c3111f5afc0fdffd0754b66f5e2018e7c"
+  },
+  "missing-private-directories/identities-after.json": {
+    "private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/missing-private-directories/identities-after.json",
+    "bytes": 1034565,
+    "sha256": "f9a75aafc60f70b58872b8018633801c3111f5afc0fdffd0754b66f5e2018e7c"
+  }
+}

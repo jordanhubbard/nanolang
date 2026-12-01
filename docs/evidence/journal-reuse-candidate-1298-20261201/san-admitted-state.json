@@ -1,0 +1,98 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "original-parser",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-parser"
+      ],
+      "exit": 0,
+      "seconds": 74.73621843400178,
+      "bound_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "original-spread",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-parser-spread-ownership"
+      ],
+      "exit": 0,
+      "seconds": 0.7953258259803988,
+      "bound_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "original-interpreter-ownership",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval-record-binding-ownership",
+        "test-env-shared-values",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-result-lifetime",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes",
+        "test-eval-effect-metadata-ownership",
+        "test-eval"
+      ],
+      "exit": 0,
+      "seconds": 26.444567174999975,
+      "bound_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "storage-build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/san-admitted/storage-control.mk",
+        "storage-observer-control"
+      ],
+      "exit": 0,
+      "seconds": 3.024584238009993,
+      "bound_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "storage-execute",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/san-admitted/storage-control"
+      ],
+      "exit": 0,
+      "seconds": 10.897123538015876,
+      "bound_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    }
+  ],
+  "phase": "terminal"
+}

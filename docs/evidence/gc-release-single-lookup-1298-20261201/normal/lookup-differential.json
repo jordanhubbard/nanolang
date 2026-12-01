@@ -1,0 +1,7 @@
+{
+  "exact_gc_malloc_free_stats_finalizer_trace_equal": true,
+  "baseline_sha256": "020a98aee6e38384cc9f4596acba97c193d17fb07ad19c6b14d1b615733d3061",
+  "candidate_sha256": "020a98aee6e38384cc9f4596acba97c193d17fb07ad19c6b14d1b615733d3061",
+  "bytes": 285924,
+  "scope": "Traces GC-owned header/registry allocations and frees, model stats, and finalizer order; unrelated libc allocations are outside the hook"
+}

@@ -1,0 +1,19 @@
+{
+  "label": "nested-normal-build",
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "-f",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/nested-escape-control.mk",
+    "FRESH_Q=/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/normal",
+    "__fresh_nested_controls"
+  ],
+  "limit": 120,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 8.544919805019163
+}

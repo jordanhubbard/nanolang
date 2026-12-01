@@ -1,0 +1,2 @@
+I reuse retired metadata, preserve spill history and survive both shared clear orders; JournalValue=120 bytes.
+I refuse chunk, spill and shared-metadata allocation failures.

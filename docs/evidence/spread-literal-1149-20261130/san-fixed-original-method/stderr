@@ -1,0 +1,2450 @@
+
+=================================================================
+==2708123==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 3200 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 3200 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #11 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #12 0xaedb459951c0 in call_function src/eval.c:7568
+    #13 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 3200 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #13 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #14 0xaedb459951c0 in call_function src/eval.c:7568
+    #15 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #16 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #17 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 3200 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #11 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #12 0xaedb459951c0 in call_function src/eval.c:7568
+    #13 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 64 byte(s) in 2 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #17 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #18 0xaedb4597732c in eval_call src/eval.c:3541
+    #19 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #20 0xaedb45981474 in eval_expression src/eval.c:249
+    #21 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #24 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #25 0xaedb45989c4c in eval_statement src/eval.c:258
+    #26 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #27 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #28 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #29 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #30 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #31 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb45944914 in builtin_at src/eval.c:1235
+    #5 0xaedb45964360 in eval_evaluated_call src/eval.c:4068
+    #6 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #7 0xaedb4597732c in eval_call src/eval.c:3541
+    #8 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #9 0xaedb45981474 in eval_expression src/eval.c:249
+    #10 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb45993ce0 in eval_prefix_op src/eval.c:3396
+    #15 0xaedb4597728c in eval_expression_impl src/eval.c:5718
+    #16 0xaedb45981474 in eval_expression src/eval.c:249
+    #17 0xaedb45986b00 in eval_statement_impl src/eval.c:6854
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #20 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #23 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #24 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #25 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #26 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #27 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #28 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #15 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #16 0xaedb4597732c in eval_call src/eval.c:3541
+    #17 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #18 0xaedb45981474 in eval_expression src/eval.c:249
+    #19 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #20 0xaedb45989c4c in eval_statement src/eval.c:258
+    #21 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #22 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #23 0xaedb45989c4c in eval_statement src/eval.c:258
+    #24 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #25 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #26 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #27 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #28 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #29 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #30 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #11 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #12 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #13 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #14 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #15 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #16 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #13 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #14 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #15 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #16 0xaedb4597732c in eval_call src/eval.c:3541
+    #17 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #18 0xaedb45981474 in eval_expression src/eval.c:249
+    #19 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #20 0xaedb45989c4c in eval_statement src/eval.c:258
+    #21 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #22 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #23 0xaedb45989c4c in eval_statement src/eval.c:258
+    #24 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #25 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #26 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #27 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #28 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #29 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #30 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a3c28 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb459781dc in eval_expression_impl src/eval.c:5792
+    #14 0xaedb45981474 in eval_expression src/eval.c:249
+    #15 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #18 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #19 0xaedb45989c4c in eval_statement src/eval.c:258
+    #20 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #21 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #22 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #23 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #24 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #25 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #26 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a3c28 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb459781dc in eval_expression_impl src/eval.c:5792
+    #8 0xaedb45981474 in eval_expression src/eval.c:249
+    #9 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #12 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #15 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #16 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #17 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #18 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb459785c0 in eval_expression_impl src/eval.c:5839
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb459727d0 in eval_evaluated_call src/eval.c:5257
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6400 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #13 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #14 0xaedb459951c0 in call_function src/eval.c:7568
+    #15 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #16 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #17 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6400 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6400 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #11 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #12 0xaedb459951c0 in call_function src/eval.c:7568
+    #13 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6400 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6400 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6400 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #11 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #12 0xaedb459951c0 in call_function src/eval.c:7568
+    #13 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6400 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #13 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #14 0xaedb459951c0 in call_function src/eval.c:7568
+    #15 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #16 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #17 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3300 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #13 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #14 0xaedb459951c0 in call_function src/eval.c:7568
+    #15 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #16 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #17 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3300 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3300 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #13 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #14 0xaedb459951c0 in call_function src/eval.c:7568
+    #15 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #16 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #17 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3300 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3200 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #13 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #14 0xaedb459951c0 in call_function src/eval.c:7568
+    #15 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #16 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #17 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3200 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a348c in create_array src/env.c:1872
+    #2 0xaedb4593cc14 in eval_create_array src/eval.c:238
+    #3 0xaedb45978228 in eval_expression_impl src/eval.c:5798
+    #4 0xaedb45981474 in eval_expression src/eval.c:249
+    #5 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #11 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #12 0xaedb459951c0 in call_function src/eval.c:7568
+    #13 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3200 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3200 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3000 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #11 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #12 0xaedb459951c0 in call_function src/eval.c:7568
+    #13 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3000 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #12 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #13 0xaedb459951c0 in call_function src/eval.c:7568
+    #14 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 3000 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #11 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #12 0xaedb459951c0 in call_function src/eval.c:7568
+    #13 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 1600 byte(s) in 100 object(s) allocated from:
+    #0 0xf4f513ad646c in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0xaedb45956c48 in builtin_array_push src/eval.c:1702
+    #2 0xaedb45964404 in eval_evaluated_call src/eval.c:4084
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb459899e8 in eval_statement_impl src/eval.c:7086
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598d568 in call_function_at src/eval.c:7464
+    #13 0xaedb4598e0a0 in call_function_scoped src/eval.c:7510
+    #14 0xaedb459951c0 in call_function src/eval.c:7568
+    #15 0xaedb456409ec in test_eval_record_literal_copy_and_escape tests/test_eval.c:3071
+    #16 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #17 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #18 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #19 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 128 byte(s) in 2 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 128 byte(s) in 2 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 66 byte(s) in 2 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #15 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #16 0xaedb4597732c in eval_call src/eval.c:3541
+    #17 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #18 0xaedb45981474 in eval_expression src/eval.c:249
+    #19 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #20 0xaedb45989c4c in eval_statement src/eval.c:258
+    #21 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #22 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #23 0xaedb45989c4c in eval_statement src/eval.c:258
+    #24 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #25 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #26 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #27 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #28 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #29 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #30 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #17 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #18 0xaedb4597732c in eval_call src/eval.c:3541
+    #19 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #20 0xaedb45981474 in eval_expression src/eval.c:249
+    #21 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #24 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #25 0xaedb45989c4c in eval_statement src/eval.c:258
+    #26 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #27 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #28 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #29 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #30 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #31 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #15 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #16 0xaedb4597732c in eval_call src/eval.c:3541
+    #17 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #18 0xaedb45981474 in eval_expression src/eval.c:249
+    #19 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #20 0xaedb45989c4c in eval_statement src/eval.c:258
+    #21 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #22 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #23 0xaedb45989c4c in eval_statement src/eval.c:258
+    #24 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #25 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #26 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #27 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #28 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #29 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #30 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #13 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #14 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb459785c0 in eval_expression_impl src/eval.c:5839
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb459727d0 in eval_evaluated_call src/eval.c:5257
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #17 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #18 0xaedb4597732c in eval_call src/eval.c:3541
+    #19 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #20 0xaedb45981474 in eval_expression src/eval.c:249
+    #21 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #24 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #25 0xaedb45989c4c in eval_statement src/eval.c:258
+    #26 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #27 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #28 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #29 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #30 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #31 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb45944914 in builtin_at src/eval.c:1235
+    #6 0xaedb45964360 in eval_evaluated_call src/eval.c:4068
+    #7 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #8 0xaedb4597732c in eval_call src/eval.c:3541
+    #9 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #10 0xaedb45981474 in eval_expression src/eval.c:249
+    #11 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #14 0xaedb45981474 in eval_expression src/eval.c:249
+    #15 0xaedb45993ce0 in eval_prefix_op src/eval.c:3396
+    #16 0xaedb4597728c in eval_expression_impl src/eval.c:5718
+    #17 0xaedb45981474 in eval_expression src/eval.c:249
+    #18 0xaedb45986b00 in eval_statement_impl src/eval.c:6854
+    #19 0xaedb45989c4c in eval_statement src/eval.c:258
+    #20 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #21 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #24 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #25 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #26 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #27 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #28 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #29 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 2 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #12 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #13 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #11 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #12 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #13 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #14 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #15 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #16 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb45944914 in builtin_at src/eval.c:1235
+    #5 0xaedb45964360 in eval_evaluated_call src/eval.c:4068
+    #6 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #7 0xaedb4597732c in eval_call src/eval.c:3541
+    #8 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #9 0xaedb45981474 in eval_expression src/eval.c:249
+    #10 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb45993ce0 in eval_prefix_op src/eval.c:3396
+    #15 0xaedb4597728c in eval_expression_impl src/eval.c:5718
+    #16 0xaedb45981474 in eval_expression src/eval.c:249
+    #17 0xaedb45986b00 in eval_statement_impl src/eval.c:6854
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #20 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #23 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #24 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #25 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #26 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #27 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #28 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 60 byte(s) in 2 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb459785c0 in eval_expression_impl src/eval.c:5839
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb459727d0 in eval_evaluated_call src/eval.c:5257
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #17 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #18 0xaedb4597732c in eval_call src/eval.c:3541
+    #19 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #20 0xaedb45981474 in eval_expression src/eval.c:249
+    #21 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #24 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #25 0xaedb45989c4c in eval_statement src/eval.c:258
+    #26 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #27 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #28 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #29 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #30 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #31 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #17 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #18 0xaedb4597732c in eval_call src/eval.c:3541
+    #19 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #20 0xaedb45981474 in eval_expression src/eval.c:249
+    #21 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #24 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #25 0xaedb45989c4c in eval_statement src/eval.c:258
+    #26 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #27 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #28 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #29 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #30 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #31 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #12 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #13 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 33 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb45944914 in builtin_at src/eval.c:1235
+    #6 0xaedb45964360 in eval_evaluated_call src/eval.c:4068
+    #7 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #8 0xaedb4597732c in eval_call src/eval.c:3541
+    #9 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #10 0xaedb45981474 in eval_expression src/eval.c:249
+    #11 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #14 0xaedb45981474 in eval_expression src/eval.c:249
+    #15 0xaedb45993ce0 in eval_prefix_op src/eval.c:3396
+    #16 0xaedb4597728c in eval_expression_impl src/eval.c:5718
+    #17 0xaedb45981474 in eval_expression src/eval.c:249
+    #18 0xaedb45986b00 in eval_statement_impl src/eval.c:6854
+    #19 0xaedb45989c4c in eval_statement src/eval.c:258
+    #20 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #21 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #24 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #25 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #26 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #27 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #28 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #29 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #9 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #12 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #13 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #14 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #15 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #16 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #17 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb45944914 in builtin_at src/eval.c:1235
+    #6 0xaedb45964360 in eval_evaluated_call src/eval.c:4068
+    #7 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #8 0xaedb4597732c in eval_call src/eval.c:3541
+    #9 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #10 0xaedb45981474 in eval_expression src/eval.c:249
+    #11 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #14 0xaedb45981474 in eval_expression src/eval.c:249
+    #15 0xaedb45993ce0 in eval_prefix_op src/eval.c:3396
+    #16 0xaedb4597728c in eval_expression_impl src/eval.c:5718
+    #17 0xaedb45981474 in eval_expression src/eval.c:249
+    #18 0xaedb45986b00 in eval_statement_impl src/eval.c:6854
+    #19 0xaedb45989c4c in eval_statement src/eval.c:258
+    #20 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #21 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #24 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #25 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #26 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #27 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #28 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #29 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #5 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #6 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #5 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #17 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #18 0xaedb4597732c in eval_call src/eval.c:3541
+    #19 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #20 0xaedb45981474 in eval_expression src/eval.c:249
+    #21 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #22 0xaedb45989c4c in eval_statement src/eval.c:258
+    #23 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #24 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #25 0xaedb45989c4c in eval_statement src/eval.c:258
+    #26 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #27 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #28 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #29 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #30 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #31 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36c4 in allocate_struct_carrier src/env.c:1917
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bd604 in create_struct src/env.c:1965
+    #4 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #5 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #6 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #8 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #9 0xaedb45989c4c in eval_statement src/eval.c:258
+    #10 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #11 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #12 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #13 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #14 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #15 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #16 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #10 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #11 0xaedb45989c4c in eval_statement src/eval.c:258
+    #12 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #13 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #14 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #15 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #16 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #17 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #18 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #15 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #18 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #19 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #20 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #21 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb45944914 in builtin_at src/eval.c:1235
+    #5 0xaedb45964360 in eval_evaluated_call src/eval.c:4068
+    #6 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #7 0xaedb4597732c in eval_call src/eval.c:3541
+    #8 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #9 0xaedb45981474 in eval_expression src/eval.c:249
+    #10 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4597b484 in eval_expression_impl src/eval.c:6120
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb45993ce0 in eval_prefix_op src/eval.c:3396
+    #15 0xaedb4597728c in eval_expression_impl src/eval.c:5718
+    #16 0xaedb45981474 in eval_expression src/eval.c:249
+    #17 0xaedb45986b00 in eval_statement_impl src/eval.c:6854
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #20 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #23 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #24 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #25 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #26 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #27 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #28 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #16 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #17 0xaedb45989c4c in eval_statement src/eval.c:258
+    #18 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #19 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #20 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #21 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #22 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #23 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #24 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #8 0xaedb45989c4c in eval_statement src/eval.c:258
+    #9 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #10 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #11 0xaedb4597732c in eval_call src/eval.c:3541
+    #12 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #13 0xaedb45981474 in eval_expression src/eval.c:249
+    #14 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #15 0xaedb45989c4c in eval_statement src/eval.c:258
+    #16 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #17 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #18 0xaedb45989c4c in eval_statement src/eval.c:258
+    #19 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #20 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #21 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #22 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #23 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #24 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #25 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bec84 in env_set_binding_impl src/env.c:1592
+    #4 0xaedb459bf164 in env_set_evaluated_binding src/env.c:1625
+    #5 0xaedb459826d8 in eval_statement_impl src/eval.c:6590
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #15 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #16 0xaedb4597732c in eval_call src/eval.c:3541
+    #17 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #18 0xaedb45981474 in eval_expression src/eval.c:249
+    #19 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #20 0xaedb45989c4c in eval_statement src/eval.c:258
+    #21 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #22 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #23 0xaedb45989c4c in eval_statement src/eval.c:258
+    #24 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #25 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #26 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #27 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #28 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #29 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #30 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597aa9c in eval_expression_impl src/eval.c:6002
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #14 0xaedb45989c4c in eval_statement src/eval.c:258
+    #15 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #16 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #17 0xaedb4597732c in eval_call src/eval.c:3541
+    #18 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #19 0xaedb45981474 in eval_expression src/eval.c:249
+    #20 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #21 0xaedb45989c4c in eval_statement src/eval.c:258
+    #22 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #23 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #24 0xaedb45989c4c in eval_statement src/eval.c:258
+    #25 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #26 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #27 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #28 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #29 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #30 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #31 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 30 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36d0 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb459bdc98 in env_define_var_impl src/env.c:1278
+    #4 0xaedb459be50c in env_define_evaluated_var src/env.c:1379
+    #5 0xaedb45981a30 in eval_statement_impl src/eval.c:6532
+    #6 0xaedb45989c4c in eval_statement src/eval.c:258
+    #7 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #8 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #9 0xaedb4597732c in eval_call src/eval.c:3541
+    #10 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #11 0xaedb45981474 in eval_expression src/eval.c:249
+    #12 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #15 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #16 0xaedb4597732c in eval_call src/eval.c:3541
+    #17 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #18 0xaedb45981474 in eval_expression src/eval.c:249
+    #19 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #20 0xaedb45989c4c in eval_statement src/eval.c:258
+    #21 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #22 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #23 0xaedb45989c4c in eval_statement src/eval.c:258
+    #24 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #25 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #26 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #27 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #28 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #29 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #30 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a3c34 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb459781dc in eval_expression_impl src/eval.c:5792
+    #14 0xaedb45981474 in eval_expression src/eval.c:249
+    #15 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #18 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #19 0xaedb45989c4c in eval_statement src/eval.c:258
+    #20 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #21 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #22 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #23 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #24 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #25 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #26 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 6 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a3c34 in allocate_struct_carrier src/env.c:1918
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb459781dc in eval_expression_impl src/eval.c:5792
+    #8 0xaedb45981474 in eval_expression src/eval.c:249
+    #9 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #12 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #15 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #16 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #17 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #18 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 1 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459729d8 in eval_evaluated_call src/eval.c:5286
+    #3 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #4 0xaedb4597732c in eval_call src/eval.c:3541
+    #5 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #6 0xaedb45981474 in eval_expression src/eval.c:249
+    #7 0xaedb459781dc in eval_expression_impl src/eval.c:5792
+    #8 0xaedb45981474 in eval_expression src/eval.c:249
+    #9 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #10 0xaedb45989c4c in eval_statement src/eval.c:258
+    #11 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #12 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #13 0xaedb45989c4c in eval_statement src/eval.c:258
+    #14 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #15 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #16 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #17 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #18 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+Indirect leak of 1 byte(s) in 1 object(s) allocated from:
+    #0 0xf4f513ad76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaedb459a36dc in allocate_struct_carrier src/env.c:1919
+    #2 0xaedb459bcec8 in create_struct src/env.c:1953
+    #3 0xaedb4593d07c in eval_create_struct src/eval.c:225
+    #4 0xaedb4597b314 in eval_expression_impl src/eval.c:6049
+    #5 0xaedb45981474 in eval_expression src/eval.c:249
+    #6 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #7 0xaedb45989c4c in eval_statement src/eval.c:258
+    #8 0xaedb45972684 in eval_evaluated_call src/eval.c:5261
+    #9 0xaedb45975e2c in eval_call_impl src/eval.c:5561
+    #10 0xaedb4597732c in eval_call src/eval.c:3541
+    #11 0xaedb4597732c in eval_expression_impl src/eval.c:5722
+    #12 0xaedb45981474 in eval_expression src/eval.c:249
+    #13 0xaedb459781dc in eval_expression_impl src/eval.c:5792
+    #14 0xaedb45981474 in eval_expression src/eval.c:249
+    #15 0xaedb4598193c in eval_statement_impl src/eval.c:6525
+    #16 0xaedb45989c4c in eval_statement src/eval.c:258
+    #17 0xaedb4598bf20 in eval_scoped_block src/eval.c:360
+    #18 0xaedb459867fc in eval_statement_impl src/eval.c:6829
+    #19 0xaedb45989c4c in eval_statement src/eval.c:258
+    #20 0xaedb4598bb48 in run_shadow_tests_scope src/eval.c:7202
+    #21 0xaedb4598bcc0 in run_shadow_tests src/eval.c:7093
+    #22 0xaedb45640bd4 in test_eval_record_literal_copy_and_escape tests/test_eval.c:3087
+    #23 0xaedb45647ff8 in main tests/spread_original_slice.c:4
+    #24 0xf4f512c584c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #25 0xf4f512c58594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #26 0xaedb45628aec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/san-source/obj/spread_original_slice+0x538aec) (BuildId: d71cd5b286d6909606242b15fb21fb69ec6b7ec8)
+
+SUMMARY: AddressSanitizer: 97212 byte(s) leaked in 2375 allocation(s).

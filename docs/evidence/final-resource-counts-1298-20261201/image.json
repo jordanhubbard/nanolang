@@ -1,0 +1,21 @@
+{
+  "sha256": "ce0fb20a935b24ca6231a94eedd9ea98f3cab5a6fd948fbbc1fc3d265619176d",
+  "bytes": 28212408,
+  "ELF64_ARM64": true,
+  "cold_build_result": {
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=/usr/bin/cc",
+      "bin/nanoc_c"
+    ],
+    "exit_code": 0,
+    "seconds": 37.75520212599076,
+    "limit": 120,
+    "diagnostic": true,
+    "qualification": false
+  },
+  "qualification": false
+}

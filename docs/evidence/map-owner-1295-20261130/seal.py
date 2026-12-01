@@ -1,0 +1,52 @@
+from pathlib import Path
+import hashlib,json,tarfile,datetime,time
+Q=Path(__file__).resolve().parent
+P=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/map-owner-1295-20261130');P.mkdir(exist_ok=True)
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('rb') as f:
+  for b in iter(lambda:f.read(1048576),b''):h.update(b)
+ return h.hexdigest()
+def guard():
+ w=json.loads((Q/'worker.json').read_text());assert w['lease']['current'] and w['fence']==143
+ assert datetime.datetime.fromisoformat(w['expires'][:26]+'+00:00').timestamp()>time.time()+20
+for p in Q.rglob('fixed-state.json'):
+ if any(n.endswith('-source') for n in p.relative_to(Q).parts):continue
+ d=json.loads(p.read_text());assert 'pid' not in d,str(p)
+for n in ['review-design-state.json','review-source-state.json','review-followup-state.json']:
+ d=json.loads((Q/n).read_text());assert d['phase']=='complete' and d['exit']==0,n
+for n in ['claude-design-review.json','claude-source-review.json','claude-followup-review.json']:
+ d=json.loads((Q/n).read_text());assert d['result'] and not d['is_error'],n
+assert json.loads((Q/'review-fixed/fixed-state.json').read_text())['phase']=='complete'
+files=sorted(p for p in Q.rglob('*') if p.is_file() and not (p.parent==Q and p.name in ['seal.stdout','seal.stderr','manifest.json','seal-result.json']))
+manifest={}
+for p in files:
+ guard();manifest[str(p.relative_to(Q))]={'bytes':p.stat().st_size,'sha256':sha(p)}
+archive=P/'observations.tar.gz'
+first={}
+with tarfile.open(archive,'w:gz',compresslevel=3) as t:
+ for p in files:
+  guard();name=str(p.relative_to(Q));key=manifest[name]['sha256'];info=t.gettarinfo(str(p),arcname=name)
+  if info.issym():info.type=tarfile.REGTYPE;info.linkname='';info.size=manifest[name]['bytes']
+  if key in first:
+   info.type=tarfile.LNKTYPE;info.linkname=first[key];info.size=0;t.addfile(info)
+  else:
+   first[key]=name
+   with p.open('rb') as f:t.addfile(info,f)
+seen=set();verified={};prefixes={};raw=0;elf=0
+with tarfile.open(archive,'r|gz') as t:
+ for m in t:
+  guard()
+  if m.islnk():
+   assert m.linkname in verified and verified[m.linkname]==manifest[m.name]
+   verified[m.name]=verified[m.linkname];prefixes[m.name]=prefixes[m.linkname]
+   seen.add(m.name);raw+=manifest[m.name]['bytes'];elf+=prefixes[m.name]==b'\x7fELF';continue
+  assert m.isfile();h=hashlib.sha256();size=0;prefix=b'';f=t.extractfile(m)
+  for b in iter(lambda:f.read(1048576),b''):
+   if not prefix:prefix=b[:4]
+   h.update(b);size+=len(b)
+  assert manifest[m.name]=={'bytes':size,'sha256':h.hexdigest()};verified[m.name]=manifest[m.name];prefixes[m.name]=prefix;seen.add(m.name);raw+=size;elf+=prefix==b'\x7fELF'
+assert seen==set(manifest)
+r={'archive':str(archive),'bytes':archive.stat().st_size,'sha256':sha(archive),'members':manifest,'raw_bytes':raw,'elf_objects_and_images':elf,'whole_journal_not_accepted':True,'duplicate_contents_retained_as_tar_hardlinks':True,'source_symlinks_materialized_as_verified_target_bytes':True,'previous_provider_archive_sha256':'89cc4922e469d56dd9b220116c92ef67cfcfc38191e991fb019af13510998089'}
+for p in [Q,P]:(p/'manifest.json').write_text(json.dumps(r,indent=2)+'\n')
+s={k:r[k] for k in ['archive','bytes','sha256','raw_bytes','elf_objects_and_images','whole_journal_not_accepted']};s.update(verified=True,members=len(manifest));(Q/'seal-result.json').write_text(json.dumps(s,indent=2)+'\n');print(json.dumps(s,indent=2))

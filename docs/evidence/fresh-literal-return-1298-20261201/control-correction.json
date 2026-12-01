@@ -1,0 +1,6 @@
+{
+  "initial_baseline_failure": "Environment teardown left20 globally managed GC objects; the new control incorrectly equated environment lifetime with process-global GC lifetime. All earlier ownership/metadata checks passed.",
+  "evidence": "gc_state is process-global in src/runtime/gc.c; environment cleanup does not call gc_shutdown; the supported shutdown resets full GC statistics.",
+  "correction": "Retain initial source/output. V2 reports pre-shutdown GC survivors for baseline/candidate comparison, independently closes process GC, then retains the original zero-object/usage assertions. Add real in-flight collection pressure, explicit collection, two distinct escaped roots and post-release survivor reads, and numeric engagement counts. No production or original-test assertion changed.",
+  "qualification": false
+}

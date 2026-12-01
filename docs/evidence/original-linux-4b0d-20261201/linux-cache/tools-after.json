@@ -1,0 +1,8 @@
+{
+  "/usr/bin/x86_64-linux-gnu-gcc-15": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136",
+  "/usr/bin/python3.14": "be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd",
+  "/usr/bin/x86_64-linux-gnu-as": "1dc38597842d69589217d4dee742a3cf326acc8631ce72a4d3213c1880d9a458",
+  "/usr/bin/make": "59588d6a017dc48b12d525ddfd14dea52f214d81e89645de3d782eb3c684b698",
+  "/home/runner/work/_temp/nanolang-capture-selected-r1/as": "7e9edb4b7fc0c7ce97fbcdd4ecb63e3eb1c1663e2452cd32ce0249110b253bf5",
+  "/usr/bin/x86_64-linux-gnu-ld.bfd": "25a16b3e77ce7c7c4b13063d64c2a1f1a3b77a8a13e0d25b445bc77d11a50d17"
+}

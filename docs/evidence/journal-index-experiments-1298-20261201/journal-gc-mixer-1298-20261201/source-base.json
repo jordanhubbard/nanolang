@@ -1,0 +1,7 @@
+{
+  "head": "89e85d48c39eaca0f665a19a879a47f2160a7e0d",
+  "runtime_base": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "single_change": "src/eval/value_journal.inc:journal_hash",
+  "proposed_sha256": "b48d426c1c82fdc27b1acfcd54dcbc83be9e0c738eef3b8239fb7a703df7b8a1",
+  "qualification": false
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/seal.py", line 18, in <module>
+    guard();manifest[str(p.relative_to(Q))]={'bytes':p.stat().st_size,'sha256':sha(p)}
+    ~~~~~^^
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/seal.py", line 12, in guard
+    assert datetime.datetime.fromisoformat(w['expires'][:26]+'+00:00').timestamp()>time.time()+20
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Invalid isoformat string: '2026-11-30T21:50:00+00:00+00:00'

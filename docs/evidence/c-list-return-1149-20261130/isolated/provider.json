@@ -1,0 +1,16 @@
+{
+  "path": "/usr/bin/aarch64-linux-gnu-gcc-13",
+  "sha256": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+  "uname": [
+    "Linux",
+    "sparky",
+    "7.0.0-1025-nvidia",
+    "#26~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov  3 19:27:25 UTC 2",
+    "aarch64"
+  ],
+  "LD_LIBRARY_PATH": "/home/linuxbrew/.linuxbrew/lib:/usr/local/lib:/home/jkh/.local/lib:/home/jkh/.local/lib:",
+  "base": "8a0509caeaabd0343893d475844700ce542c6c05",
+  "native_archive_sha256": "27423bf45da4b6b1ae653a3d13577dd60bae607ebf81e7fea8acd5303c7bdf4e",
+  "overlay_sha256": "7ea385a4aad392e639f5c41db3e41399d712a41d639fc4211e0454ffe2ce48eb",
+  "fence": 126
+}

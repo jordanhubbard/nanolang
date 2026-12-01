@@ -1,0 +1,23 @@
+{
+  "phase": "complete",
+  "commands": [
+    {
+      "label": "fixed-clang-full",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/clang-18",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 0,
+      "seconds": 3.1341055840021,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+--- original
++++ compact-identity
+@@ -12,7 +12,8 @@
+ } JournalResource;
+ typedef struct { StructValue *record; uint64_t generation; } JournalChild;
+ typedef struct JournalValue {
+-    Value value;
++    const void *key;
++    ValueType type;
+     uint64_t generation;
+     bool owned;
+     bool resources_pooled;
+@@ -77,7 +78,7 @@
+ }
+ static size_t journal_slot(struct EnvValueJournal *journal, const void *key) {
+     size_t slot = journal_hash(key, journal->slot_count);
+-    while (journal->slots[slot] && journal_key(journal->values[journal->slots[slot] - 1].value) != key)
++    while (journal->slots[slot] && journal->values[journal->slots[slot] - 1].key != key)
+         slot = (slot + 1) & (journal->slot_count - 1);
+     return slot;
+ }
+@@ -87,7 +88,7 @@
+     struct EnvValueJournal *journal = env->value_journal;
+     if (!journal->slot_count) return NULL;
+     size_t index = journal->slots[journal_slot(journal, key)];
+-    if (!index || journal->values[index - 1].value.type != value.type) return NULL;
++    if (!index || journal->values[index - 1].type != value.type) return NULL;
+     return &journal->values[index - 1];
+ }
+ static JournalValue *journal_resolve(JournalValue *handle) {
+@@ -138,7 +139,7 @@
+     const void *key = journal_key(value);
+     size_t slot = journal->slot_count ? journal_slot(journal, key) : 0;
+     size_t encoded = journal->slot_count ? journal->slots[slot] : 0;
+-    JournalValue *old = encoded && journal->values[encoded - 1].value.type == value.type ?
++    JournalValue *old = encoded && journal->values[encoded - 1].type == value.type ?
+                         &journal->values[encoded - 1] : NULL;
+     if (old && journal_resolve(old)->owned) journal_failure();
+     size_t old_index = old ? (size_t)(old - journal->values) : 0;
+@@ -157,11 +158,11 @@
+         if (!slots) journal_failure();
+         free(journal->slots); journal->slots = slots; journal->slot_count = next;
+         for (size_t i = 0; i < journal->count; ++i)
+-            journal->slots[journal_slot(journal, journal_key(journal->values[i].value))] = i + 1;
++            journal->slots[journal_slot(journal, journal->values[i].key)] = i + 1;
+         /* I preserve the original post-rehash selection, including history. */
+         slot = journal_slot(journal, key);
+         encoded = journal->slots[slot];
+-        old = encoded && journal->values[encoded - 1].value.type == value.type ?
++        old = encoded && journal->values[encoded - 1].type == value.type ?
+               &journal->values[encoded - 1] : NULL;
+         old_index = old ? (size_t)(old - journal->values) : 0;
+         reuse = old && !old->shared && !old->owned && !old->count && !old->child_count;
+@@ -169,7 +170,7 @@
+     /* Only scalar indices and reuse facts span a value-vector relocation. */
+     size_t index = reuse ? old_index : journal->count++;
+     JournalValue *entry = &journal->values[index];
+-    *entry = (JournalValue){.value = value};
++    *entry = (JournalValue){.key = journal_key(value), .type = value.type};
+     journal->slots[slot] = index + 1;
+     return entry;
+ }
+@@ -334,12 +335,12 @@
+         }
+         shared->owners = (EnvValueOwners){0};
+         env_value_owner_add(&shared->owners, from);
+-        *source = (JournalValue){.value = value, .generation = shared->generation, .shared = shared};
++        *source = (JournalValue){.key = journal_key(value), .type = value.type, .generation = shared->generation, .shared = shared};
+         if (pooled) journal_return_resource_slot(from, pooled);
+         body = shared;
+     }
+     env_value_owner_add(&body->owners, to);
+-    *target = (JournalValue){.value = value, .generation = body->generation, .shared = body};
++    *target = (JournalValue){.key = journal_key(value), .type = value.type, .generation = body->generation, .shared = body};
+ }
+ /* A field write acquires only explicit references. I never adopt a borrowed
+  * plain string or infer ownership of a nested aggregate from this store. */

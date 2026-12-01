@@ -1,0 +1,47 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/literal-call-inputs-1149-20261130/observations.tar.gz",
+  "sha256": "8ff011a19c97aafe97dc634159b01f1dc49b2966a5036d52f4085541bff518aa",
+  "bytes": 236610942,
+  "member_count": 158,
+  "raw_bytes": 1106923740,
+  "source_verification": {
+    "candidate/baseline-san": {
+      "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+      "git_inputs": 3963,
+      "observed_inputs": 3964,
+      "source_and_phase_overlay_verified": true
+    },
+    "corrected/baseline-san": {
+      "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+      "git_inputs": 3963,
+      "observed_inputs": 3964,
+      "source_and_phase_overlay_verified": true
+    },
+    "final/baseline-san": {
+      "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+      "git_inputs": 3963,
+      "observed_inputs": 3964,
+      "source_and_phase_overlay_verified": true
+    },
+    "final/fixed-normal": {
+      "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+      "git_inputs": 3963,
+      "observed_inputs": 3964,
+      "source_and_phase_overlay_verified": true
+    },
+    "final/fixed-san": {
+      "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+      "git_inputs": 3963,
+      "observed_inputs": 3964,
+      "source_and_phase_overlay_verified": true
+    }
+  },
+  "overlay": {
+    "tests/test_eval.c": "2429fbaaefaa97b8feac436a17d8c9b7c2add40426a394903a7a120308dc597a",
+    "tests/test_eval_record_binding_ownership.c": "5169151f0eeb931f4a910a6bba7f7495585a8fc422fe97aef7e52d5a0deaf72f",
+    "src/eval.c": "6c58075a9dc6a3bfc07d8ea5051df686660a3e544e58008a8de6aa7fdd7c1ba7"
+  },
+  "base": "374fca371cb2e40deabc4bc1487ce2976ec0d540",
+  "scope": "I qualify ordinary by-value record-literal input retirement and explicit C-owned Point/tuple result cleanup on Linux ARM64. Complete original sanitizer failures remain."
+}
+actual_native_images 48

@@ -1,0 +1,42 @@
+{
+  "run": 46555595388,
+  "job": 142329715951,
+  "observer": "42ab0675aef876ac89151b36792d7e464c6a33d1",
+  "artifact": 15442914816,
+  "bytes": 80657708,
+  "sha256": "5237c265234021fdb762bcb37ff822a3b14c1acd69536d8c907fec8162afc37c",
+  "members": 643,
+  "all_members_verified": true,
+  "actual_ARM64_images_verified": true,
+  "all_strict_before_after_identities_pass": true,
+  "original_make_exports": {
+    "NANO_BUILD_CACHE": "/Users/runner/work/nanolang/nanolang/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi -L/opt/homebrew/Cellar/openssl@4/4.1.0/lib",
+    "CC": "cc"
+  },
+  "dispatch_seen": true,
+  "report_seen": false,
+  "cleanup_measured": false,
+  "supervisor": {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 6531,
+    "child_pid": 9790,
+    "clock_ok": true,
+    "monotonic_seconds": 344,
+    "monotonic_nanoseconds": 863877000,
+    "wait_result": 9790,
+    "wait_status": 9,
+    "reaped": true,
+    "signal": 9,
+    "exit_code": -1,
+    "parent_timeout": true,
+    "clock_failure": false,
+    "completed": false,
+    "deadline_seconds": 10,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 334,
+    "parent_start_nanoseconds": 431549000
+  },
+  "qualification": false
+}

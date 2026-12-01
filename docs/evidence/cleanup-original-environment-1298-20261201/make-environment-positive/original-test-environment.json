@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-f",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cleanup-darwin-46553473710/make-environment-positive/original-test-environment.mk",
+    "CC=cc",
+    "__nano_observe_original_test_environment"
+  ],
+  "exports": {
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cache-loader-current-1252-20261130/production/source/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "CC": "cc"
+  }
+}

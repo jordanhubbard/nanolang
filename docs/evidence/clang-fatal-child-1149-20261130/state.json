@@ -1,0 +1,35 @@
+{
+  "phase": "complete",
+  "head": "9192e280998886b7980cf5c22375ce79b6bc1604",
+  "commands": [
+    {
+      "label": "original-clang-san",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/clang-18",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-eval"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 2,
+      "seconds": 47.25093360099709,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    {
+      "label": "direct-child",
+      "argv": [
+        "./tests/test_eval_match_miss_child"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/clang-fatal-child-1149-20261130/source",
+      "exit": 1,
+      "seconds": 7.622981652006274,
+      "deadline_seconds": 600,
+      "ASAN_OPTIONS": "detect_leaks=1"
+    }
+  ]
+}

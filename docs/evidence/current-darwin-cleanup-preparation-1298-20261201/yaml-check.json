@@ -1,0 +1,6 @@
+{
+  "parser": "/usr/bin/python3 PyYAML",
+  "workflow": ".github/workflows/cseed-current-shadow-cleanup.yml",
+  "structure_passed": true,
+  "earlier_default_python_and_node_yaml_modules_unavailable": true
+}

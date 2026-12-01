@@ -1,0 +1,10 @@
+{
+  "user_instruction": "If the diagnostic is truly just seconds we can relax the diagnostic limits to a minute",
+  "diagnostic_shadow_seconds": 60,
+  "command_seconds": 300,
+  "original_release_shadow_seconds": 10,
+  "run_count": 1,
+  "scope": "Final-only existing diagnostic derivative to localize measured report-to-dispatch interval; release10 unchanged",
+  "source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "source_base": "current-retirement-phases-faeddf-1298-20261201/source-base.json"
+}

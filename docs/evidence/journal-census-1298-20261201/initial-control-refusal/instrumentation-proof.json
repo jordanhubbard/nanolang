@@ -1,0 +1,14 @@
+{
+  "proof": {
+    "ordinary_array_cleanup_definition_unchanged": true,
+    "ordinary_variable_cleanup_definition_unchanged": true,
+    "entire_journal_include_unchanged": true,
+    "hooks_only_in_final_cleanup_clones": true,
+    "counter_and_ownership_helpers_shared_with_original": true
+  },
+  "derived": {
+    "src/env.c": "3413884ae255b179f7b363720a468e7458c8c39b2a83a4fa0722f724576ab43b",
+    "src/main.c": "794d470730c162e5c08ac87865d1133ec7838d4c659f9e4e20b4d60809d21cd1"
+  },
+  "source": "4d6bd3883fb8ebf6cb4e4c678b8619857f267d9b"
+}

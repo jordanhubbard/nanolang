@@ -1,0 +1,19 @@
+{
+  "label": "original-parser",
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/gcc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+    "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+    "test-parser"
+  ],
+  "limit": 600,
+  "exit_code": 0,
+  "timeout": false,
+  "lease_interrupted": false,
+  "seconds": 52.54876136800158,
+  "qualification": false
+}

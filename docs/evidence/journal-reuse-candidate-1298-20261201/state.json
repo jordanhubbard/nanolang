@@ -1,0 +1,73 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 3.174123350996524,
+      "bound_seconds": 120
+    },
+    {
+      "label": "original-interpreter-ownership",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "test-eval-record-binding-ownership",
+        "test-env-shared-values",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-result-lifetime",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "stage1",
+        "test-shadow-array-ownership",
+        "test-eval-public-temporary-arrays",
+        "test-eval-scalar-projection-ownership",
+        "test-eval-carrier-string-scopes",
+        "test-eval-effect-metadata-ownership",
+        "test-eval"
+      ],
+      "exit": 0,
+      "seconds": 16.114645499998005,
+      "bound_seconds": 600
+    }
+  ],
+  "phase": "terminal",
+  "emitter": {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/bin/nanoc_c",
+      "tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/emitter/emitter-diagnostic"
+    ],
+    "qualification": false,
+    "command_timeout_seconds": 300,
+    "shadow_seconds": 10,
+    "terminal": true,
+    "phase_trace": true,
+    "per_shadow_trace": false,
+    "module_build_evidence_trace": false,
+    "original_test_make_exports": {
+      "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/obj/module_cache",
+      "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+      "CC": "cc"
+    },
+    "census_required_for_observer": false,
+    "image_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+    "pid": 3437044,
+    "exit_code": 1,
+    "elapsed_seconds": 49.12551977302064,
+    "leader_exit": 1,
+    "journal_census_complete": false
+  }
+}

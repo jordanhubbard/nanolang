@@ -1,0 +1,24 @@
+{
+  "source": "4b0d1daf6a387ce8bfb1dd855e648ec0cf4f2e29",
+  "run": 46533905950,
+  "whole_release": false,
+  "paired_linux_original_gates_verified": true,
+  "artifacts": [
+    {
+      "label": "linux-bootstrap",
+      "id": 15437220446,
+      "bytes": 127677151,
+      "sha256": "5bec98696a1ade606f685fdd99a34fa092eda97cc9cb0fabf633d158fb83e8e8",
+      "members": 3292
+    },
+    {
+      "label": "linux-cache",
+      "id": 15433529543,
+      "bytes": 75345690,
+      "sha256": "966803d8833ab2c7ab4dde6273c6b504fcdf5ef3dcb01f710dc701828202f652",
+      "members": 179
+    }
+  ],
+  "bytes": 203022841,
+  "members": 3471
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "label": "linux-cache",
+    "argv": [
+      "python3",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/original-faeddf-20261201/verify-original.py",
+      "--root",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/original-faeddf-20261201",
+      "--repo",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130",
+      "--label",
+      "linux-cache",
+      "--artifact-id",
+      "15453252587",
+      "--kind",
+      "cache",
+      "--platform",
+      "linux"
+    ],
+    "exit_code": 0,
+    "seconds": 2.7171057910018135,
+    "producer_sha256": "64b6aab249693734fbbdd8b70cee11195c4883ceeb28bf2a9dc837e115bcd44e",
+    "analysis_only_no_product_reexecution": true
+  },
+  {
+    "label": "linux-bootstrap",
+    "argv": [
+      "python3",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/original-faeddf-20261201/verify-native-failure.py",
+      "--root",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/original-faeddf-20261201",
+      "--repo",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130",
+      "--label",
+      "linux-bootstrap",
+      "--artifact-id",
+      "15455170063",
+      "--kind",
+      "bootstrap",
+      "--platform",
+      "linux"
+    ],
+    "exit_code": 0,
+    "seconds": 8.126016408001306,
+    "producer_sha256": "c7b6b91c9c769152b7164901cd29d0d7bc607f9b239ad252549fe5d49cee62d7",
+    "analysis_only_no_product_reexecution": true
+  },
+  {
+    "label": "darwin-bootstrap",
+    "argv": [
+      "python3",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/original-faeddf-20261201/verify-native-failure.py",
+      "--root",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/original-faeddf-20261201",
+      "--repo",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130",
+      "--label",
+      "darwin-bootstrap",
+      "--artifact-id",
+      "15452934749",
+      "--kind",
+      "bootstrap",
+      "--platform",
+      "darwin"
+    ],
+    "exit_code": 0,
+    "seconds": 3.1627575080201495,
+    "producer_sha256": "c7b6b91c9c769152b7164901cd29d0d7bc607f9b239ad252549fe5d49cee62d7",
+    "analysis_only_no_product_reexecution": true
+  }
+]

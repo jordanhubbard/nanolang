@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 80583,
+  "stop_reason": "end_turn",
+  "session_id": "8378eb72-72eb-4de9-a8b7-b303432dd73f",
+  "total_cost_usd": 0.305668,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 35702,
+    "cache_read_input_tokens": 350720,
+    "output_tokens": 9998,
+    "output_tokens_details": {
+      "thinking_tokens": 7133
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35702,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2052,
+        "cache_read_input_tokens": 82788,
+        "cache_creation_input_tokens": 4499,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4499
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 9998,
+      "cacheReadInputTokens": 350720,
+      "cacheCreationInputTokens": 35702,
+      "webSearchRequests": 0,
+      "costUSD": 0.305668,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7133,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 35702,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Verdict:** I'd accept this checkpoint as a scoped prerequisite, with no required runtime correction. It does not approve the cross-environment work, the journal, or the release, and the five red lifetime cases keep that acceptance open. I read the code only and ran nothing.\n\n**Runtime diff (`src/eval.c:6532-6567`)**\n- **Restoration:** the three globals are saved at 6533-6535 and restored at 6563-6567 on the only normal exit. Between those points there are no `return`s, only `eval_statement`, the parameter-metadata pop and the symbol loop. The earlier error and `is_return` exits happen before any switch. Restoration covers every path except a `longjmp`, `exit` or panic inside the handler, and I didn't check whether any exist.\n- **Same-env and NULL policy:** `foreign_handler = (henv != env)` leaves same-env untouched. At the perform site `g_value_owner` is either NULL or equal to `env`, because `eval_expression` forces that at lines 262 and 280. So `if (g_value_owner) g_value_owner = henv` only fires for an owned caller, and a NULL caller stays NULL. The array owner is guarded the same way.\n- **Export environment:** setting it to `henv` unconditionally is reasonable. The shadow-export helpers at lines 212-219 and the field-store check at 6661 read it, and it is restored afterwards.\n- **Overlap with `eval_statement`:** the owner switch partly duplicates `eval_statement`, which already sets `g_value_owner = env` at line 280. The switch is only needed before the body runs, so `eval_define_runtime_var` takes the adopting path at line 254. That path is the parameter fix, and it makes the foreign case behave like the same-env case.\n- **Parameter clone ownership:** in `env_define_var_impl` (`src/env.c:1279-1284`) a runtime binding of a `VAL_STRUCT` is cloned via `env_create_owned_struct(henv, \u2026)`. The clone is journaled in `henv`, not on the symbol, so `eval_pop_binding_metadata` (368-376) does not release it. It lives until the captured environment clears, which matches the expected 1+1 retirements and the LSan fix. Repeated performs against a long-lived `henv` accumulate one journal entry each. That is bounded, and same-env already does it.\n- **Raw caller data:** only `VAL_STRUCT` arguments are cloned. Union, tuple, array and string arguments are bound as-is, so their survival is unchanged and unexercised by this fixture.\n\n**Tests and Makefile**\n- **Targets:** the mandatory/prototype split is sound. The rule is phony, so it always rebuilds. The lifetime target fails by design and must stay out of `test-units`; per your diff, `test-units` depends only on the context target.\n- **Fixture setup:** the C-installed frame is wired correctly. The designated initializer zeroes `handler_param_groups` and `return_target`. `statements` is freed after `nl_effect_frame_pop`, and the borrowed ASTs outlive the frame. The expression-for-return substitution avoids a lexical return.\n- **Frees and counters:** the raw `held` value is read after `run_ctx_free(&owner)` and then released through the exact root. `rows` is freed after its record. `before` is taken after both `run_ctx_init` calls, so the counters exclude setup.\n- **Modes 4 and 9:** retirements are 2 in total, and the owner side is 1 for foreign and 0 for same-env. That pins the clone fix and the same-env control.\n\n**Limitations to state in any acceptance**\n1. **Mode coverage:** the mandatory set is 4, 5, 6, 8 and 9. Mode 5 is the handler-side typed-list store, and mode 8 is the NULL-owner REPL control. Modes 0-3 and 7 (the public C returns and the post-handler store) stay red.\n2. **Callee environments:** `env` at a perform is usually the callee's call environment, so any perform inside a called function takes the foreign path against the handler's `henv`. The fixture only uses two separate sessions, and the source-syntax case rests on the existing normal/parser/effects/ownership gates. Those have never exercised the new export and array switches, and the unexecuted shadow bodies are the main gap.\n3. **Lexical return:** a handler that returns lexically (`is_return`, `return_target`) is never run. The fixture rewrites that return as a yield. A fresh record owned by `henv` that flows into a caller is the same ownership problem behind the red cases.\n4. **Carrier environment:** `g_carrier_environment` is not switched, so the parameter clone is tracked against the caller's carrier scope. Nothing here checks that interaction.\n5. **Argument types:** the parameter control covers only a struct argument. Strings, arrays, unions and tuples are untested.\n\n**Optional hardening (not required)**\n- Assert `retired == 0` for mode 8 and add an exact count for mode 5, so the NULL-owner and typed-list controls pin counters the way modes 4 and 6 do.\n- Add one same-env NULL-owner control whose handler constructs a record, to pin that nothing gets adopted.",
+  "ttft_ms": 1428,
+  "type": "result",
+  "duration_ms": 82229,
+  "uuid": "8a883e9b-dd5f-45c5-86d4-b9338a6c0faa",
+  "ttft_stream_ms": 1191,
+  "time_to_request_ms": 526,
+  "first_content_frame_ms": 1191,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

@@ -1,0 +1,11 @@
+{
+  "source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "image_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "parser_before": "bc764ad8e215b23d39112e2499a532d1e9f280c67bd05fb71c1cceac9e8b0d1e",
+  "parser_after": "c4807d26f8f9404b89980a4d18f5cdc14263f516b4d5f9240138fe166f032d8b",
+  "only_product_change": "two production field reads; every original shadow byte unchanged",
+  "export": "all source tree except docs historical evidence; full streaming export",
+  "cold_C_build": false,
+  "image_reused": "unchanged retained faeddf Linux ARM64 C seed; Nano source candidate only",
+  "initial_full_export": "stopped before source extraction because historical docs archive exceeded29GB; no compiler run"
+}

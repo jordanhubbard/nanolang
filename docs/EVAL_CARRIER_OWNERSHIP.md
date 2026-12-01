@@ -737,3 +737,15 @@ production O3/Werror flags. Existing evaluator134/checker88 retain their stated
 broad LSan exclusions; borrowed/active/record/STRING/native-byte, allocation
 failure, default REPL34 and private REPL41 controls pass. My active peak remains
 16 and my second 128-call native allocation batch grows by zero bytes.
+
+## My ordinary shadow array owner
+
+Under #1266 my isolated candidate records fresh static arrays constructed during ordinary shadows. I transfer their custody at actual unmanaged writes and public C returns through a cycle-safe Value walk. Integer fields remain scalars in that walk. List and aggregate writers supply the transfer before their representation hides the payload. Exported addresses remain non-owning registry entries; only a new constructor can grant a reused address fresh custody.
+
+My registry-only retirement pass skips foreign children and shares a deduplication set with the unchanged legacy binding-root pass. Partial construction retains only its initialized prefix. I separate constructor extent from export context: fresh public C-call values stay caller-owned, while explicit internal callbacks retain the interpreter extent. Queued callbacks carry their creator's context even when another environment runs the scheduler. The environment must still outlive its queued callbacks, as before.
+
+My supervised ordinary C-seed child clears variables before successful completion without changing its alarm, parent deadline or selected shadows. I enable no early collector, private aggregate custody, new static-array FFI admission or general record/list lifetime guarantee. An explicit clear retires the registry; private activation over pending ordinary owners refuses. Legacy symbol-root foreign aliases retain their earlier lifetime limits.
+
+My [escape checkpoint](evidence/ephemeral-shadow-escapes-20261130/README.md) retains seven actual prototype regression controls, their corrections in ordinary and leak-enabled sanitizer builds, all21 original ownership records and the REPL512-result control. The normal original evaluator passes; its broad sanitizer target still reports5745bytes/149allocations. Actual Claude source review and all remaining partial/refusal/depth/scale/adapter/child/platform obligations stay explicit. I claim no formal proof, smaller peak heap, whole-issue acceptance or release readiness.
+
+Partial-array rollback consults constructor custody, not export context. A public C call can have an export context while its fresh arrays remain unregistered. Internal callbacks restore the constructor context before a failed builder returns. I keep the partial/callback failure controls outstanding rather than infer them from that source invariant.

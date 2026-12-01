@@ -11,7 +11,11 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-/* Cleanup function for hashmap (called by ARC wrapper finalizer) */
+/* I count actual destructor calls without retaining any map pointer. */
+static size_t s_maps_freed;
+size_t eval_hm_freed_count(void) { return s_maps_freed; }
+
+/* I release the constructor-owned core and its current entry storage. */
 void eval_hm_free(NLHashMapCore *hm);  /* Forward declaration */
 
 /* ============================ Core HashMap<K,V> (Interpreter Implementation) ============================
@@ -94,7 +98,7 @@ NLHashMapCore *eval_hm_alloc(NLHashMapKeyType kt, NLHashMapValType vt, int64_t c
     int64_t cap = 1;
     while (cap < capacity) cap <<= 1;
 
-    /* Simple malloc - ARC wrapper will call eval_hm_free when done */
+    /* My caller selects constructor ownership or explicit C custody. */
     NLHashMapCore *hm = (NLHashMapCore*)calloc(1, sizeof(NLHashMapCore));
     if (!hm) return NULL;
 
@@ -208,6 +212,7 @@ void eval_hm_clear(NLHashMapCore *hm) {
 
 void eval_hm_free(NLHashMapCore *hm) {
     if (!hm) return;
+    ++s_maps_freed;
     /* Clear all entries and free the entries array */
     eval_hm_clear(hm);
     if (hm->entries) {

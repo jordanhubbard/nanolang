@@ -1,0 +1,9 @@
+{
+  "sampled_elf_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "dwarf_source_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/src/eval/value_journal.inc",
+  "git_source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "git_path": "src/eval/value_journal.inc",
+  "sha256": "786820e63c17a733039f2ea2bf901a9ccbd3ff8c364a33002d44cf0786724007",
+  "equal": true,
+  "scope": "Exact content binding and retained sampled-image provenance; not a bit-reproducible object proof"
+}

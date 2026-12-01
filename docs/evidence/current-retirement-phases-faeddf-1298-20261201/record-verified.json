@@ -1,0 +1,181 @@
+{
+  "fixture": "tests/user_guide/ug_canonical_struct.nano",
+  "original_command_passed": true,
+  "ordered_cleanup_before_completion": true,
+  "rows": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69495669,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69784476,
+      "value": 2
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69788924,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-start",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69792908,
+      "value": 3
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-index-done",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69794508,
+      "value": 3
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-array-roots-done",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69800092,
+      "value": 3
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-arrays-done",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69802172,
+      "value": 3
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-bindings-done",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69805100,
+      "value": 3
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-journal-start",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69806844,
+      "value": 3
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-journal-progress",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69808172,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-journal-retire-done",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69810028,
+      "value": 3
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-journal-free-done",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69811756,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "cleanup-end",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69813068,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-returned",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69814444,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "completion-written",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69821068,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "flush-start",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69823196,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "flush-end",
+      "pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 69828125,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 1065633,
+      "child_pid": 1065634,
+      "clock_ok": true,
+      "monotonic_seconds": 244045,
+      "monotonic_nanoseconds": 79574969,
+      "wait_result": 1065634,
+      "wait_status": 0,
+      "reaped": true,
+      "signal": 0,
+      "exit_code": 0,
+      "parent_timeout": false,
+      "clock_failure": false,
+      "completed": true,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 244045,
+      "parent_start_nanoseconds": 69368754
+    }
+  ]
+}

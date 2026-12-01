@@ -1,0 +1,9 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/sealed-current-darwin-cleanup-preparation-1298-20261201/observations.tar.gz",
+  "bytes": 7338844,
+  "sha256": "bad81dbc6e77f74ed9c49f8593764786943f1c00b40b01de076c8774fb7a8593",
+  "members": 39,
+  "every_member_reread": true,
+  "scope": "actual reviews, full new observer sources, baseline Git admission and reader/source/native counter controls; no Darwin result or release acceptance",
+  "initial_packet_retained": true
+}

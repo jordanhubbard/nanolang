@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "make",
+    "--no-print-directory",
+    "-f",
+    "Makefile.gnu",
+    "-f",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/final-resource-counts-1298-20261201/control.mk",
+    "CC=/usr/bin/cc",
+    "__observer_counter_control"
+  ],
+  "limit": 60,
+  "exit_code": 0,
+  "seconds": 1.807846546988003
+}

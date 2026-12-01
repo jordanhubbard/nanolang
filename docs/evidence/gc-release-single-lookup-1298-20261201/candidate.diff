@@ -1,0 +1,53 @@
+--- a/src/runtime/gc.c
++++ b/src/runtime/gc.c
+@@ -126,18 +126,19 @@
+     }
+ }
+ 
++/* I find the exact link; a last release consumes it before any finalizer. */
++static inline GCHashEntry **gc_hash_find_link(void *ptr) {
++    GCHashEntry **link = &gc_state.hash_table[gc_hash_ptr(ptr)];
++    while (*link != NULL) {
++        if ((*link)->ptr == ptr) return link;
++        link = &(*link)->next;
++    }
++    return NULL;
++}
++
+ /* Check if pointer is in hash table - O(1) average */
+ static inline bool gc_hash_contains(void* ptr) {
+-    size_t idx = gc_hash_ptr(ptr);
+-    GCHashEntry* current = gc_state.hash_table[idx];
+-    
+-    while (current != NULL) {
+-        if (current->ptr == ptr) {
+-            return true;
+-        }
+-        current = current->next;
+-    }
+-    return false;
++    return gc_hash_find_link(ptr) != NULL;
+ }
+ 
+ /* Clear entire hash table */
+@@ -320,7 +321,8 @@
+ 
+     /* Safety check: only release GC-managed pointers */
+     /* This allows safe release of potentially borrowed references */
+-    if (!gc_is_managed(ptr)) {
++    GCHashEntry **link = gc_state.initialized ? gc_hash_find_link(ptr) : NULL;
++    if (link == NULL) {
+         return;  /* Not GC-managed - nothing to release */
+     }
+ 
+@@ -346,7 +348,9 @@
+         }
+         
+         /* Remove from hash table - O(1) average */
+-        gc_hash_remove(ptr);
++        GCHashEntry *entry = *link;
++        *link = entry->next;
++        free(entry);
+         
+         /* Update statistics */
+         gc_state.stats.total_freed += header->size;

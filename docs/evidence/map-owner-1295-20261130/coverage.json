@@ -1,0 +1,6 @@
+{
+  "complete_logical_source_and_observation_files": 80720,
+  "archive_covers_retained_tree_except_root_seal_outputs": true,
+  "nested_fixture_manifests_included": true,
+  "code_commit": "1b881d02508538c2cf88ee4526be772066c0f807"
+}

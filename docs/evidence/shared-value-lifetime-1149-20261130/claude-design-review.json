@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 278640,
+  "stop_reason": "end_turn",
+  "session_id": "49a8debf-969e-4ca0-9c3c-969456414408",
+  "total_cost_usd": 0.8500433700000001,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 84792,
+    "cache_read_input_tokens": 1195767,
+    "output_tokens": 31397,
+    "output_tokens_details": {
+      "thinking_tokens": 24058
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 84792,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 11798,
+        "cache_read_input_tokens": 134461,
+        "cache_creation_input_tokens": 1916,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1916
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 31397,
+      "cacheReadInputTokens": 1195767,
+      "cacheCreationInputTokens": 84792,
+      "webSearchRequests": 0,
+      "costUSD": 0.8500433700000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 24058,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 84792,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 29,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Verdict:** I'd start with a smaller design (below) that is memory-safe for all five red cases. The shared-node design can fix them too, but it has several concrete holes. I read `src/env.c`, `src/eval/value_journal.inc`, the effect and call paths in `src/eval.c`, and `tests/test_eval_cross_environment.c`. I ran nothing, so the red/green status is taken from your message.\n\n## What actually fails\n\n- **Foreign handler frames are rare.** `AST_HANDLE_EXPR` and `AST_EFFECT_HANDLER` always set `frame.env = env` (`eval.c:6468`, `:6486`). A foreign frame only exists when embedder or test code calls `nl_effect_frame_push`.\n- **Ownership stays in the handler's environment.** In the foreign branch (`eval.c:6537-6567`) the handler's constructors register in A's journal and array registry. The globals are restored before the result returns.\n- **Exports only see B.** `call_function` (`eval.c:7680`) and the store sites call `env_export_shadow_value(B, \u2026)`. B has no entry for A's nodes, so nothing is exported. A's `env_journal_clear` or `env_reclaim_static_arrays` then frees storage C still holds. That matches modes 0\u20133 and 7.\n- **A second hole the red cases don't exercise.** An A-owned record stored into a B-registered array is freed by B's `env_release_array` (`env.c:745-757`). That path only skips records B's own journal owns. A's `journal_clear` then frees it again, which is a double free.\n\n## Smaller alternative: extent-scoped export domain\n\nKeep the existing per-environment journal and array registry unchanged. Add a small stack of peer environments in `eval.c`, with no shared bodies, owner lists or generation counter.\n\n- **Push peers at the crossing.** In the foreign branch at `eval.c:6537`, push A, and push B for the argument direction. Pop back to the entry mark at the end of `call_function`, `repl_eval_node`, and `coro_trampoline`, after the final export.\n- **Export against every peer.** `eval_export_shadow_value`, `call_function`'s result export, and `env_export_journal_value` run the existing `env_export_shadow_graph` once for the current environment and once per peer. Over-exporting only stops someone freeing a node, so the worst outcome is a leak, never a use-after-free.\n- **Make every store export.** At the array and record store sites (`eval.c:1472`, `:1519`, `:6661` and the like), drop the `if (!owned container)` gate for peer-owned nodes. The node leaves A's journal and the B container's own element policy then frees it, which also removes the double free above.\n- **Counts stay put.** Modes 4 and 6 export nothing, so `retired == 2` and `owner_retired == 1` are untouched. Dropped results (mode 6) are still retired at A's clear.\n- **Unwind stale peers.** `free_environment` and `env_clear_variables` must remove their environment from the peer stack.\n\n**What it does not give you:** exact reclamation of handler results that escape into B-owned state. Those leak instead of being freed. It also assumes A stays alive for the whole public call. If reviewers require exact retirement there, the shared design is the only route; otherwise I'd defer it.\n\n## Audit of the shared-node design\n\n1. **Carrier-enabled and unregistered destinations.** `env_journal_record` and `env_register_shadow_array` return early when a carrier is enabled (`value_journal.inc:90`, `env.c:541`). \"Disabled, report\" would leave B holding an alias that A frees, which is today's UAF. The fallback must be export from A, not skip.\n2. **Early-out at `env.c:642` and `owned_count`.** `owned_count` is decremented on export (`env.c:662`) and incremented on re-own (`env.c:551`). A saturating counter makes that arithmetic wrong. Use a sticky `owned_unknown` flag with no decrement, and gate share-mode on the source environment only.\n3. **Abort on a live entry.** `journal_failure()` fires if `old->owned` at `value_journal.inc:97`. The reuse branch at `:118` reads `old->count` and `old->child_count`, which must now come from the shared body. Reading the handle's inline counts would leak or abort.\n4. **Generation consistency.** `discard_fresh` checks `entry->generation == current.generation` (`:239`). A destination handle must copy the body's generation, and `record_children` must live in the shared body. Otherwise discard silently skips (leak) or matches a reused address.\n5. **Arrays have no generation.** `EnvShadowArray` is keyed by pointer only (`env.c:507`). The shared state's identity has to act as the generation. Re-registration at a reused address allocates new state and removes this environment from the old state's owners. Other environments' stale handles must be replaced, not reused, when the new array is shared back.\n6. **Mutation propagation closure.** Every site that calls `eval_export_shadow_value` needs a propagate hook: `eval.c:1427, 1472, 1519, 1627, 1787, 2539, 2786, 4135, 4149, 4155, 4450, 4454, 4525, 4531, 5149, 5524`, plus the field store at `:6657`. Missing one means a silent use-after-free. Propagation must go to every other owner of the container, sourced from the mutator's handle, including three-environment owner sets.\n7. **Array reclaim walks live element graphs** (`env.c:730-757`), unlike journal retirement. Closure must hold for record\u2192array and array\u2192array edges. Test last-owner orderings, because `env_clear_variables` runs array reclaim before binding release and journal clear.\n8. **Hot-path cost.** Sharing every effect argument graph on each perform is O(graph) per call. Pruning at nodes already shared with the destination is only valid if the propagation invariant is exact (item 6).\n9. **Threads.** Cross-environment owner lists and the global counter break per-environment thread confinement. Document single-threaded use across sharing environments, or use atomics.\n10. **Lexical returns.** A result carrying `is_return` (`eval.c:6569-6572`) flows through B frames. Share it at the same point as ordinary results.\n11. **Unowned entry (mode 8).** When `g_value_owner == NULL`, the hook must do nothing; it must not create a journal in B.\n12. **Export versus live aliases.** If C takes custody while A still holds a live alias, A can see the node freed. This is inherent to the C-custody semantics and should be documented, not \"solved\".\n13. **Retire-count asymmetry.** \"Last owner counts\" gives `owner_retired == 1` only when A is cleared first. Add a reversed-order test.\n\n## Do the retained controls pass?\n\n- **Modes 0\u20133 and 7 (red):** they should pass under either design. The shared design makes the result a shared node via B, so the `public call_function` export clears common `owned`, and A's `!env_journal_owns` and `!env_owns_shadow_array` assertions hold. The domain-export design reaches the same result by exporting against A directly.\n- **Mode 7 (array stored into a C-owned outer array):** it takes the non-owning store path, which exports against B plus peers.\n- **Unregistered C inputs:** neither design adopts them. Raw C roots are traversed but never owned.\n- **Modes 4, 5, 6, 8, 9:** unchanged, as far as I can tell from the code paths.\n- **Scope:** I make no native claim and no whole-journal or release acceptance.\n\n## Hooks and tests needed\n\n**For domain export:**\n- A peer stack with push and mark-pop functions in `eval.c`.\n- A multi-environment variant of `env_export_shadow_graph`.\n- An unregister call in `free_environment` and `env_clear_variables`.\n\n**For shared nodes (everything above, plus):**\n- `env_share_shadow_value(src, dst, root)` built on a share mode in the existing traversal.\n- A propagate-child hook and a handle-detach call in the clear paths.\n- A global generation counter and `owned_unknown`.\n- A supported-environment check with export fallback.\n\n**Tests:**\n- Handler result stored into a B-registered array. This is the double-free case.\n- A cross-environment global write that does not go through C.\n- A handler-returned array stored into a B-owned container, with A and B cleared in both orders.\n- A record\u2192array\u2192record cycle.\n- An exported address reused by a new constructor.\n- A carrier-enabled destination.\n- A mutation after sharing, followed by clearing the mutator first.",
+  "ttft_ms": 1551,
+  "type": "result",
+  "duration_ms": 282930,
+  "uuid": "3e0487d2-897f-455d-89fb-0255bc687fa3",
+  "ttft_stream_ms": 1042,
+  "time_to_request_ms": 432,
+  "first_content_frame_ms": 1043,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

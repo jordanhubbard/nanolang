@@ -1,0 +1,6 @@
+{
+  "encoding": "UTF-8",
+  "bytes": 330,
+  "sha256": "fb27ef45a9255141ef3f51723207fd2478779b651761d392357add1561ab1e99",
+  "text": "/usr/bin/cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/env.c -o obj/env.o\n/usr/bin/cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/main.c -o obj/main.o\nStage 1: Building C reference compiler...\n\u2713 C Compiler: bin/nanoc_c\n"
+}

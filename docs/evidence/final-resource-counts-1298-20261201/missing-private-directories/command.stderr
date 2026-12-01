@@ -1,0 +1,140 @@
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3893, column 9: Unused variable 'rejected'
+Warning at line 4291, column 9: Unused variable 'rejected'
+Warning at line 4298, column 13: Unused variable 'rejected'
+Warning at line 4303, column 9: Unused variable 'rejected'
+Warning at line 4307, column 9: Unused variable 'rejected'
+Warning at line 4311, column 9: Unused variable 'rejected'
+Warning at line 4318, column 13: Unused variable 'rejected'
+Warning at line 4580, column 9: Unused variable 'rejected'
+Warning at line 4584, column 9: Unused variable 'rejected'
+Warning at line 4589, column 13: Unused variable 'rejected'
+Warning at line 4643, column 9: Unused variable 'rejected'
+Warning at line 4649, column 9: Unused variable 'rejected'
+Warning at line 4653, column 9: Unused variable 'rejected'
+Warning at line 4660, column 13: Unused variable 'rejected'
+Warning at line 10514, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3893, column 9: Unused variable 'rejected'
+Warning at line 4291, column 9: Unused variable 'rejected'
+Warning at line 4298, column 13: Unused variable 'rejected'
+Warning at line 4303, column 9: Unused variable 'rejected'
+Warning at line 4307, column 9: Unused variable 'rejected'
+Warning at line 4311, column 9: Unused variable 'rejected'
+Warning at line 4318, column 13: Unused variable 'rejected'
+Warning at line 4580, column 9: Unused variable 'rejected'
+Warning at line 4584, column 9: Unused variable 'rejected'
+Warning at line 4589, column 13: Unused variable 'rejected'
+Warning at line 4643, column 9: Unused variable 'rejected'
+Warning at line 4649, column 9: Unused variable 'rejected'
+Warning at line 4653, column 9: Unused variable 'rejected'
+Warning at line 4660, column 13: Unused variable 'rejected'
+Warning at line 10514, column 17: Unused variable 'imported'
+{"event":"cseed-shadow-phase","phase":"dispatch-start","pid":3886684,"clock_ok":true,"monotonic_seconds":255715,"monotonic_nanoseconds":436052524,"value":60}
+  Shadow test 'walkdir' FAILED: 1 failure(s)
+  First failure at line 37, column 5
+  Shadow test 'canonical' FAILED: 1 failure(s)
+  First failure at line 63, column 5
+  Shadow test 'glob' FAILED: 1 failure(s)
+  First failure at line 227, column 5
+  Shadow test 'read' FAILED: 1 failure(s)
+  First failure at line 253, column 5
+  Shadow test 'write' FAILED: 1 failure(s)
+  First failure at line 271, column 5
+  Shadow test 'append' FAILED: 1 failure(s)
+  First failure at line 289, column 5
+  Shadow test 'exists' FAILED: 1 failure(s)
+  First failure at line 308, column 5
+  Shadow test 'delete' FAILED: 1 failure(s)
+  First failure at line 328, column 5
+  Shadow test 'mkdir_p' FAILED: 1 failure(s)
+  First failure at line 348, column 5
+  Shadow test 'copy_file' FAILED: 1 failure(s)
+  First failure at line 368, column 5
+  Shadow test 'copy_dir' FAILED: 1 failure(s)
+  First failure at line 389, column 5
+  Shadow test 'native_shadow_cleanup' FAILED: 2 failure(s)
+  First failure at line 148, column 5
+  Shadow test 'load_print' FAILED: 1 failure(s)
+  First failure at line 19, column 5
+  Shadow test 'load_pretty' FAILED: 1 failure(s)
+  First failure at line 47, column 5
+  Shadow test 'assemble_save' FAILED: 1 failure(s)
+  First failure at line 76, column 5
+  Shadow test 'last_error' FAILED: 1 failure(s)
+  First failure at line 109, column 5
+{"event":"cseed-shadow-phase","phase":"report-start","pid":3886684,"clock_ok":true,"monotonic_seconds":255723,"monotonic_nanoseconds":935676948,"value":1139}
+{"event":"cseed-shadow-phase","phase":"report-returned","pid":3886684,"clock_ok":true,"monotonic_seconds":255723,"monotonic_nanoseconds":935711541,"value":1}
+{"event":"cseed-shadow-phase","phase":"cleanup-start","pid":3886684,"clock_ok":true,"monotonic_seconds":255723,"monotonic_nanoseconds":935714053,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-index-done","pid":3886684,"clock_ok":true,"monotonic_seconds":255723,"monotonic_nanoseconds":935720677,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-roots-done","pid":3886684,"clock_ok":true,"monotonic_seconds":255723,"monotonic_nanoseconds":939802941,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-registry-start","pid":3886684,"clock_ok":true,"monotonic_seconds":255723,"monotonic_nanoseconds":939809741,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-retire-done","pid":3886684,"clock_ok":true,"monotonic_seconds":255723,"monotonic_nanoseconds":999526031,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-detach-done","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":370571,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-arrays-done","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":12858054,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-bindings-done","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":15312103,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-start","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":15320023,"value":1615170}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":15321303,"value":0}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":104573198,"value":65536}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":193015257,"value":131072}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":352049628,"value":196608}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":433965294,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":611040248,"value":327680}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":707955783,"value":393216}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":788924652,"value":458752}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":874126908,"value":524288}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255724,"monotonic_nanoseconds":958926533,"value":589824}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255725,"monotonic_nanoseconds":59494151,"value":655360}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255725,"monotonic_nanoseconds":135290789,"value":720896}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255725,"monotonic_nanoseconds":539430390,"value":786432}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255725,"monotonic_nanoseconds":612969189,"value":851968}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255725,"monotonic_nanoseconds":669329481,"value":917504}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255725,"monotonic_nanoseconds":722422944,"value":983040}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255725,"monotonic_nanoseconds":961604429,"value":1048576}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":23649567,"value":1114112}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":72955331,"value":1179648}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":127316299,"value":1245184}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":179215554,"value":1310720}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":228972492,"value":1376256}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":281091078,"value":1441792}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":333714839,"value":1507328}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":705594526,"value":1572864}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-retire-done","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":797641435,"value":1615170}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-free-done","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":831609052,"value":0}
+{"event":"cseed-shadow-resource-counts","pid":3886684,"retire_calls":1615170,"owned_entries":1561501,"pooled_entries":1512293,"resource_items":6520141,"child_items":48300,"string_calls":1319126,"managed_hits":1319126,"unmanaged_misses":0,"null_calls":0,"ref_zero":0,"ref_one":1319126,"ref_many":0,"owned":[4679934,0,0,311681,0,0,0,0,0,0,0,1319126,0,0,0,0,0,0,0,0,0,0,0,0,1523,0,0,0,0,0,0,0],"unowned":[160950,0,0,45216,0,0,0,0,0,0,0,1711,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"cleanup_start":{"num_objects":2811015,"current_usage":137428645,"total_freed":266806116},"journal_start":{"num_objects":2810210,"current_usage":137394981,"total_freed":266839780},"journal_end":{"num_objects":1491084,"current_usage":71364844,"total_freed":332869917}}
+{"event":"cseed-shadow-phase","phase":"cleanup-end","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":831669773,"value":0}
+{"event":"cseed-shadow-phase","phase":"dispatch-returned","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":831693085,"value":0}
+{"event":"cseed-shadow-phase","phase":"completion-written","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":831702270,"value":0}
+{"event":"cseed-shadow-phase","phase":"flush-start","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":831703390,"value":0}
+{"event":"cseed-shadow-phase","phase":"flush-end","pid":3886684,"clock_ok":true,"monotonic_seconds":255726,"monotonic_nanoseconds":831707214,"value":0}
+
+{"event":"cseed-shadow-phase","phase":"supervisor-status","pid":3873670,"child_pid":3886684,"clock_ok":true,"monotonic_seconds":255727,"monotonic_nanoseconds":423104836,"wait_result":3886684,"wait_status":256,"reaped":true,"signal":0,"exit_code":1,"parent_timeout":false,"clock_failure":false,"completed":false,"deadline_seconds":60,"parent_start_clock_ok":true,"parent_start_seconds":255715,"parent_start_nanoseconds":435973563}
+I will not publish output after failed shadow execution.
+Shadow tests failed

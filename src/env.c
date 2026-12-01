@@ -1,4 +1,5 @@
 #include "nanolang.h"
+#include "eval/eval_hashmap.h"
 #include "eval/carrier_runtime.h"
 #include "checked_borrow_facts.h"
 #include "nanoisa/file_source_snapshot.h"
@@ -480,9 +481,42 @@ static void env_free_value(Value v) {
     }
 }
 
+/* My shared handles name live environments only until each clears. I use
+ * them in this sequential interpreter, never as a persistent root registry. */
+typedef struct {
+    Environment **items;
+    size_t count, capacity;
+} EnvValueOwners;
+static void journal_failure(void);
+static bool env_value_owner_has(const EnvValueOwners *owners, const Environment *env) {
+    for (size_t i = 0; i < owners->count; ++i) if (owners->items[i] == env) return true;
+    return false;
+}
+static void env_value_owner_add(EnvValueOwners *owners, Environment *env) {
+    if (env_value_owner_has(owners, env)) journal_failure();
+    if (owners->count == owners->capacity) {
+        size_t next = owners->capacity ? owners->capacity * 2 : 2;
+        if (next < owners->capacity || next > SIZE_MAX / sizeof *owners->items) journal_failure();
+        Environment **grown = realloc(owners->items, next * sizeof *grown);
+        if (!grown) journal_failure();
+        owners->items = grown; owners->capacity = next;
+    }
+    owners->items[owners->count++] = env;
+}
+static void env_value_owner_remove(EnvValueOwners *owners, Environment *env) {
+    for (size_t i = 0; i < owners->count; ++i) {
+        if (owners->items[i] != env) continue;
+        owners->items[i] = owners->items[--owners->count];
+        return;
+    }
+    journal_failure();
+}
+
+#include "eval/value_journal.inc"
+
 /* I defer only explicitly registered binding storage to its owner. */
 static void env_release_binding_value(Environment *env, Value value) {
-    if (!env_carrier_owns(env, value)) env_free_value(value);
+    if (!env_carrier_owns(env, value) && !env_journal_owns(env, value)) env_free_value(value);
 }
 
 /* ── Alias-safe static-array reclamation ─────────────────────────────────
@@ -496,7 +530,156 @@ static void env_release_binding_value(Environment *env, Value value) {
 typedef struct {
     const void **freed;
     size_t freed_count, freed_cap;
+    Environment *env;
+    bool registered_only;
+    Array **pending;
+    size_t pending_count, pending_capacity;
 } EnvArrayReclaim;
+
+struct EnvSharedArray { bool owned; EnvValueOwners owners; };
+/* I preserve the original registry allocation layout and refusal contract. */
+typedef struct { Array *array; bool owned; } EnvShadowArray;
+struct EnvShadowArrays {
+    EnvShadowArray *arrays;
+    size_t count, capacity, owned_count;
+};
+
+static void env_array_ownership_failure(void) {
+    fputs("I could not track array reclamation.\n", stderr);
+    exit(1);
+}
+
+static size_t env_array_pointer_hash(const void *pointer, size_t capacity) {
+    uintptr_t bits = (uintptr_t)pointer >> 3;
+    bits ^= bits >> 16;
+    return (size_t)(bits * (uintptr_t)0x9e3779b1u) & (capacity - 1);
+}
+
+static size_t env_shadow_array_slot(const EnvShadowArray *arrays, size_t capacity,
+                                   const Array *array) {
+    size_t slot = env_array_pointer_hash(array, capacity);
+    while (arrays[slot].array && arrays[slot].array != array)
+        slot = (slot + 1) & (capacity - 1);
+    return slot;
+}
+
+static EnvShadowArray *env_shadow_array_entry(const Environment *env, const Array *array) {
+    if (!env || !env->shadow_arrays || !array) return NULL;
+    struct EnvShadowArrays *owner = env->shadow_arrays;
+    if (!owner->capacity) return NULL;
+    EnvShadowArray *entry = &owner->arrays[env_shadow_array_slot(owner->arrays, owner->capacity, array)];
+    return entry->array ? entry : NULL;
+}
+
+static EnvArrayReference *env_array_reference(Environment *env, Array *array, bool create) {
+    struct EnvValueJournal *journal = env ? env->value_journal : NULL;
+    if (!journal && !create) return NULL;
+    if (!journal) {
+        journal = calloc(1, sizeof *journal);
+        if (!journal) env_array_ownership_failure();
+        env->value_journal = journal;
+    }
+    if (create && (!journal->array_ref_capacity || journal->array_ref_count >= journal->array_ref_capacity / 2)) {
+        size_t next = journal->array_ref_capacity ? journal->array_ref_capacity * 2 : 32;
+        if (next < journal->array_ref_capacity || next > SIZE_MAX / sizeof *journal->array_refs) env_array_ownership_failure();
+        EnvArrayReference *grown = calloc(next, sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        for (size_t i = 0; i < journal->array_ref_capacity; ++i) {
+            EnvArrayReference old = journal->array_refs[i];
+            if (!old.array) continue;
+            size_t slot = env_array_pointer_hash(old.array, next);
+            while (grown[slot].array) slot = (slot + 1) & (next - 1);
+            grown[slot] = old;
+        }
+        free(journal->array_refs); journal->array_refs = grown; journal->array_ref_capacity = next;
+    }
+    if (!journal->array_ref_capacity) return NULL;
+    size_t slot = env_array_pointer_hash(array, journal->array_ref_capacity);
+    while (journal->array_refs[slot].array && journal->array_refs[slot].array != array)
+        slot = (slot + 1) & (journal->array_ref_capacity - 1);
+    EnvArrayReference *entry = &journal->array_refs[slot];
+    if (!entry->array && create) { entry->array = array; ++journal->array_ref_count; }
+    return entry->array ? entry : NULL;
+}
+static EnvSharedArray *env_shared_array(const Environment *env, const Array *array) {
+    EnvArrayReference *ref = env_array_reference((Environment *)env, (Array *)array, false);
+    return ref ? ref->shared : NULL;
+}
+static bool env_shadow_array_owned(const Environment *env, const EnvShadowArray *entry) {
+    if (!entry) return false;
+    EnvSharedArray *shared = env_shared_array(env, entry->array);
+    return shared ? shared->owned : entry->owned;
+}
+static void env_shadow_array_detach(Environment *env, Array *array) {
+    EnvArrayReference *entry = env_array_reference(env, array, false);
+    if (!entry || !entry->shared) return;
+    EnvSharedArray *shared = entry->shared;
+    env_value_owner_remove(&shared->owners, env);
+    if (!shared->owners.count) { free(shared->owners.items); free(shared); }
+    entry->shared = NULL;
+}
+static EnvShadowArray *env_shadow_array_new_handle(Environment *env, Array *array) {
+    if (!env->shadow_arrays) {
+        env->shadow_arrays = calloc(1, sizeof *env->shadow_arrays);
+        if (!env->shadow_arrays) env_array_ownership_failure();
+    }
+    struct EnvShadowArrays *owner = env->shadow_arrays;
+    EnvShadowArray *existing = env_shadow_array_entry(env, array);
+    if (existing) return existing;
+    if (!owner->capacity || owner->count >= owner->capacity / 2) {
+        if (owner->capacity > SIZE_MAX / 2) env_array_ownership_failure();
+        size_t next = owner->capacity ? owner->capacity * 2 : 32;
+        if (next > SIZE_MAX / sizeof *owner->arrays) env_array_ownership_failure();
+        EnvShadowArray *grown = calloc(next, sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        for (size_t i = 0; i < owner->capacity; ++i)
+            if (owner->arrays[i].array)
+                grown[env_shadow_array_slot(grown, next, owner->arrays[i].array)] = owner->arrays[i];
+        free(owner->arrays); owner->arrays = grown; owner->capacity = next;
+    }
+    EnvShadowArray *entry = &owner->arrays[env_shadow_array_slot(owner->arrays, owner->capacity, array)];
+    *entry = (EnvShadowArray){.array = array}; ++owner->count;
+    return entry;
+}
+static void env_shadow_array_disown(Environment *env, EnvShadowArray *entry) {
+    if (!entry) return;
+    EnvSharedArray *shared = env_shared_array(env, entry->array);
+    if (shared) shared->owned = false;
+    if (entry->owned) { entry->owned = false; --env->shadow_arrays->owned_count; }
+}
+void env_register_shadow_array(Environment *env, Array *array) {
+    if (!env || !array || env_carrier_enabled(env)) return;
+    EnvShadowArray *entry = env_shadow_array_new_handle(env, array);
+    if (env_shadow_array_owned(env, entry)) return;
+    env_shadow_array_detach(env, array);
+    if (!entry->owned) ++env->shadow_arrays->owned_count;
+    entry->owned = true;
+}
+static void env_share_array_node(Environment *from, Environment *to, Array *array) {
+    EnvShadowArray *source = env_shadow_array_entry(from, array);
+    if (!env_shadow_array_owned(from, source)) return;
+    EnvSharedArray *shared = env_shared_array(from, array);
+    EnvShadowArray *other = env_shadow_array_entry(to, array);
+    if (env_shadow_array_owned(to, other)) {
+        if (!shared || shared != env_shared_array(to, array)) env_array_ownership_failure();
+        return;
+    }
+    EnvShadowArray *target = env_shadow_array_new_handle(to, array);
+    env_shadow_array_detach(to, array);
+    if (!shared) {
+        shared = calloc(1, sizeof *shared);
+        if (!shared) env_array_ownership_failure();
+        shared->owned = true; env_value_owner_add(&shared->owners, from);
+        env_array_reference(from, array, true)->shared = shared;
+    }
+    env_value_owner_add(&shared->owners, to);
+    env_array_reference(to, array, true)->shared = shared;
+    if (!target->owned) ++to->shadow_arrays->owned_count;
+    target->owned = true;
+}
+bool env_owns_shadow_array(const Environment *env, const Array *array) {
+    return env_shadow_array_owned(env, env_shadow_array_entry(env, array));
+}
 
 static size_t s_static_array_reclaims;
 
@@ -515,112 +698,286 @@ static bool env_is_checker_allocation(Environment *env, const void *ptr) {
     return false;
 }
 
-static bool env_ptrset_has(const void **set, size_t count, const void *ptr) {
-    for (size_t i = 0; i < count; i++) {
-        if (set[i] == ptr) return true;
-    }
-    return false;
+static size_t env_ptrset_slot(const void **set, size_t capacity, const void *ptr) {
+    size_t slot = env_array_pointer_hash(ptr, capacity);
+    while (set[slot] && set[slot] != ptr) slot = (slot + 1) & (capacity - 1);
+    return slot;
+}
+
+static bool env_ptrset_has(const void **set, size_t capacity, const void *ptr) {
+    return capacity && ptr && set[env_ptrset_slot(set, capacity, ptr)] == ptr;
 }
 
 static void env_ptrset_add(const void ***set, size_t *count, size_t *cap, const void *ptr) {
-    if (!ptr || env_ptrset_has(*set, *count, ptr)) return;
-    if (*count == *cap) {
-        size_t next = *cap ? *cap * 2 : 16;
-        const void **grown = realloc((void *)*set, next * sizeof(**set));
-        if (!grown) {
-            fprintf(stderr, "I could not track array reclamation.\n");
-            exit(1);
-        }
+    if (!ptr || env_ptrset_has(*set, *cap, ptr)) return;
+    if (!*cap || *count >= *cap / 2) {
+        if (*cap > SIZE_MAX / 2) env_array_ownership_failure();
+        size_t next = *cap ? *cap * 2 : 32;
+        if (next > SIZE_MAX / sizeof(**set)) env_array_ownership_failure();
+        const void **grown = calloc(next, sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        for (size_t i = 0; i < *cap; ++i)
+            if ((*set)[i]) grown[env_ptrset_slot(grown, next, (*set)[i])] = (*set)[i];
+        free((void *)*set);
         *set = grown;
         *cap = next;
     }
-    (*set)[(*count)++] = ptr;
+    (*set)[env_ptrset_slot(*set, *cap, ptr)] = ptr;
+    ++*count;
+}
+
+static void env_shadow_push_value(Value **pending, size_t *count, size_t *capacity,
+                                  Value value) {
+    if (value.type != VAL_ARRAY && value.type != VAL_STRUCT &&
+        value.type != VAL_UNION && value.type != VAL_TUPLE && value.type != VAL_HASHMAP) return;
+    if (*count == *capacity) {
+        if (*capacity > SIZE_MAX / 2) env_array_ownership_failure();
+        size_t next = *capacity ? *capacity * 2 : 16;
+        if (next > SIZE_MAX / sizeof **pending) env_array_ownership_failure();
+        Value *grown = realloc(*pending, next * sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        *pending = grown; *capacity = next;
+    }
+    (*pending)[(*count)++] = value;
+}
+
+/* I transfer constructor custody at an actual unmanaged write. Integer fields
+ * are scalars here; typed list writes export their payload before hiding it. */
+static void env_transfer_shadow_graph(Environment *env, Environment *to, Value root, bool export_arrays) {
+    if (!env || ((!env->shadow_arrays || !env->shadow_arrays->owned_count) && !env->value_journal)) return;
+    Value *pending = NULL;
+    size_t count = 0, capacity = 0;
+    EnvArrayReclaim seen = {0};
+    env_shadow_push_value(&pending, &count, &capacity, root);
+    while (count) {
+        Value value = pending[--count];
+        const void *key = value.type == VAL_ARRAY ? (void *)value.as.array_val :
+            value.type == VAL_STRUCT ? (void *)value.as.struct_val :
+            value.type == VAL_UNION ? (void *)value.as.union_val :
+            value.type == VAL_HASHMAP ? (void *)(intptr_t)value.as.int_val : (void *)value.as.tuple_val;
+        if (!key || env_ptrset_has(seen.freed, seen.freed_cap, key)) continue;
+        env_ptrset_add(&seen.freed, &seen.freed_count, &seen.freed_cap, key);
+        if (to) env_journal_share_node(env, to, value);
+        else if (value.type != VAL_HASHMAP || export_arrays) env_journal_export_node(env, value);
+        Value *fields = NULL;
+        int field_count = 0;
+        if (value.type == VAL_ARRAY) {
+            Array *array = value.as.array_val;
+            EnvShadowArray *entry = env_shadow_array_entry(env, array);
+            if (to) env_share_array_node(env, to, array);
+            else if (export_arrays) env_shadow_array_disown(env, entry);
+            if (array->length < 0 || array->length > array->capacity ||
+                (array->length && !array->data)) env_array_ownership_failure();
+            for (int i = 0; i < array->length; ++i) {
+                Value child = create_void();
+                child.type = array->element_type;
+                switch (array->element_type) {
+                    case VAL_ARRAY: child = ((Value *)array->data)[i]; break;
+                    case VAL_STRUCT: child.as.struct_val = ((StructValue **)array->data)[i]; break;
+                    case VAL_UNION: child.as.union_val = ((UnionValue **)array->data)[i]; break;
+                    case VAL_TUPLE: child.as.tuple_val = ((TupleValue **)array->data)[i]; break;
+                    case VAL_HASHMAP: child.as.int_val = ((long long *)array->data)[i]; break;
+                    default: continue;
+                }
+                env_shadow_push_value(&pending, &count, &capacity, child);
+            }
+        } else if (value.type == VAL_STRUCT) {
+            fields = value.as.struct_val->field_values;
+            field_count = value.as.struct_val->field_count;
+        } else if (value.type == VAL_UNION) {
+            fields = value.as.union_val->field_values;
+            field_count = value.as.union_val->field_count;
+        } else if (value.type == VAL_TUPLE) {
+            fields = value.as.tuple_val->elements;
+            field_count = value.as.tuple_val->element_count;
+        }
+        if (field_count < 0 || (field_count && !fields)) env_array_ownership_failure();
+        for (int i = 0; i < field_count; ++i)
+            env_shadow_push_value(&pending, &count, &capacity, fields[i]);
+    }
+    free(pending);
+    free(seen.freed);
+}
+
+static void env_export_shadow_graph(Environment *env, Value value, bool export_arrays) {
+    env_transfer_shadow_graph(env, NULL, value, export_arrays);
+}
+void env_share_value_graph(Environment *from, Environment *to, Value value) {
+    if (!from || !to || from == to) return;
+    /* Private carriers retain their separate transfer policy. A default node
+     * passed to one leaves default custody rather than acquiring a second
+     * owner in a disabled registry. */
+    if (env_carrier_enabled(from) || env_carrier_enabled(to)) {
+        env_export_shadow_graph(from, value, true);
+        return;
+    }
+    env_transfer_shadow_graph(from, to, value, true);
+}
+void env_share_owned_store(Environment *env, Value container, Value value) {
+    if (!env || (value.type != VAL_ARRAY && value.type != VAL_STRUCT &&
+                 value.type != VAL_UNION && value.type != VAL_TUPLE && value.type != VAL_HASHMAP)) return;
+    EnvValueOwners *owners = NULL;
+    if (container.type == VAL_ARRAY) {
+        EnvShadowArray *entry = env_shadow_array_entry(env, container.as.array_val);
+        EnvSharedArray *shared = env_shared_array(env, container.as.array_val);
+        if (env_shadow_array_owned(env, entry) && shared) owners = &shared->owners;
+    } else {
+        JournalValue *body = journal_find(env, container);
+        if (body && body->owned && body->owners.count) owners = &body->owners;
+    }
+    if (!owners) return;
+    for (size_t i = 0; i < owners->count; ++i)
+        if (owners->items[i] != env) env_share_value_graph(env, owners->items[i], value);
+}
+
+void env_export_shadow_value(Environment *env, Value value) {
+    env_export_shadow_graph(env, value, true);
+}
+
+/* I preserve legacy C integer map views after transferring their typed graph. */
+void env_export_c_value(Environment *env, Value *root) {
+    if (!env || !root) return;
+    env_export_shadow_value(env, *root);
+    if (root->type == VAL_HASHMAP) { root->type = VAL_INT; return; }
+    Value *pending = NULL; size_t count = 0, capacity = 0;
+    EnvArrayReclaim seen = {0};
+    env_shadow_push_value(&pending, &count, &capacity, *root);
+    while (count) {
+        Value value = pending[--count];
+        const void *key = value.type == VAL_ARRAY ? (void *)value.as.array_val : journal_key(value);
+        if (!key || env_ptrset_has(seen.freed, seen.freed_cap, key)) continue;
+        env_ptrset_add(&seen.freed, &seen.freed_count, &seen.freed_cap, key);
+        if (value.type == VAL_ARRAY) {
+            Array *array = value.as.array_val;
+            if (array->length < 0 || array->length > array->capacity ||
+                (array->length && !array->data)) env_array_ownership_failure();
+            if (array->element_type == VAL_HASHMAP) { array->element_type = VAL_INT; continue; }
+            for (int i = 0; i < array->length; ++i) {
+                Value child = create_void();
+                switch (array->element_type) {
+                    case VAL_ARRAY: child = ((Value *)array->data)[i]; break;
+                    case VAL_STRUCT: child.type = VAL_STRUCT; child.as.struct_val = ((StructValue **)array->data)[i]; break;
+                    case VAL_UNION: child.type = VAL_UNION; child.as.union_val = ((UnionValue **)array->data)[i]; break;
+                    case VAL_TUPLE: child.type = VAL_TUPLE; child.as.tuple_val = ((TupleValue **)array->data)[i]; break;
+                    default: continue;
+                }
+                env_shadow_push_value(&pending, &count, &capacity, child);
+            }
+        } else {
+            Value *fields; int fields_count; journal_fields(value, &fields, &fields_count);
+            if (fields_count < 0 || (fields_count && !fields)) env_array_ownership_failure();
+            for (int i = 0; i < fields_count; ++i) {
+                if (fields[i].type == VAL_HASHMAP) fields[i].type = VAL_INT;
+                else env_shadow_push_value(&pending, &count, &capacity, fields[i]);
+            }
+        }
+    }
+    free(pending); free(seen.freed);
+}
+
+/* A retained global/C binding preserves the old environment-owned array
+ * lifetime. Its record/union/tuple views keep their separate C lifetime. */
+static void env_export_journal_value(Environment *env, Value value) {
+    if (env && env->value_journal) env_export_shadow_graph(env, value, false);
 }
 
 /* I release one static array's storage, its owned elements and any nested
  * arrays. The freed set keeps shared containers from being released twice. */
-static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
-    if (!arr) return;
-    if (env_ptrset_has(ctx->freed, ctx->freed_count, arr)) return;
-    env_ptrset_add(&ctx->freed, &ctx->freed_count, &ctx->freed_cap, arr);
-    s_static_array_reclaims++;
-
-    if (arr->element_type == VAL_ARRAY) {
-        Value *elems = (Value *)arr->data;
-        for (int i = 0; i < arr->length; i++) {
-            if (elems[i].type == VAL_ARRAY) env_release_array(ctx, elems[i].as.array_val);
-        }
-    } else if (arr->element_type == VAL_STRUCT) {
-        StructValue **elems = (StructValue **)arr->data;
-        for (int i = 0; i < arr->length; i++) {
-            StructValue *sv = elems[i];
-            if (!sv) continue;
-            for (int j = 0; j < sv->field_count; j++) {
-                if (sv->field_values[j].type == VAL_ARRAY)
-                    env_release_array(ctx, sv->field_values[j].as.array_val);
-            }
-            for (int j = 0; j < sv->field_count; j++) {
-
-                Value f = sv->field_values[j];
-                if (f.type == VAL_STRING) {
-                    if (gc_is_managed(f.as.string_val)) gc_release(f.as.string_val);
-                    else free(f.as.string_val);
-                }
-            }
-            release_struct_carrier_names(sv);
-            free(sv->field_values);
-
-            free(sv);
-        }
-    } else if (arr->element_type == VAL_FUNCTION) {
-        Value *elems = (Value *)arr->data;
-        for (int i = 0; i < arr->length; ++i) env_free_value(elems[i]);
-    } else if (arr->element_type == VAL_STRING) {
-        char **elems = (char **)arr->data;
-        for (int i = 0; i < arr->length; i++) free(elems[i]);
+static void env_queue_array(EnvArrayReclaim *ctx, Array *array) {
+    if (!array) return;
+    if (ctx->pending_count == ctx->pending_capacity) {
+        if (ctx->pending_capacity > SIZE_MAX / 2) env_array_ownership_failure();
+        size_t next = ctx->pending_capacity ? ctx->pending_capacity * 2 : 16;
+        if (next > SIZE_MAX / sizeof *ctx->pending) env_array_ownership_failure();
+        Array **grown = realloc(ctx->pending, next * sizeof *grown);
+        if (!grown) env_array_ownership_failure();
+        ctx->pending = grown; ctx->pending_capacity = next;
     }
-    free(arr->data);
-    free(arr);
+    ctx->pending[ctx->pending_count++] = array;
+}
+
+static void env_release_array(EnvArrayReclaim *ctx, Array *root) {
+    env_queue_array(ctx, root);
+    while (ctx->pending_count) {
+        Array *arr = ctx->pending[--ctx->pending_count];
+        EnvShadowArray *entry = env_shadow_array_entry(ctx->env, arr);
+        if (ctx->registered_only && !env_shadow_array_owned(ctx->env, entry)) continue;
+        EnvSharedArray *shared = env_shared_array(ctx->env, arr);
+        if (shared && shared->owners.count > 1 && shared->owned) continue;
+        if (env_ptrset_has(ctx->freed, ctx->freed_cap, arr)) continue;
+        env_ptrset_add(&ctx->freed, &ctx->freed_count, &ctx->freed_cap, arr);
+        env_shadow_array_disown(ctx->env, entry);
+        s_static_array_reclaims++;
+
+        if (arr->element_type == VAL_ARRAY) {
+            Value *elems = (Value *)arr->data;
+            for (int i = 0; i < arr->length; i++) {
+                if (elems[i].type == VAL_ARRAY) env_queue_array(ctx, elems[i].as.array_val);
+            }
+        } else if (arr->element_type == VAL_STRUCT) {
+            StructValue **elems = (StructValue **)arr->data;
+            for (int i = 0; i < arr->length; i++) {
+                StructValue *sv = elems[i];
+                if (!sv) continue;
+                for (int j = 0; j < sv->field_count; j++) {
+                    if (sv->field_values[j].type == VAL_ARRAY)
+                        env_queue_array(ctx, sv->field_values[j].as.array_val);
+                }
+                Value element = create_void(); element.type = VAL_STRUCT; element.as.struct_val = sv;
+                if (env_journal_owns(ctx->env, element)) continue;
+                for (int j = 0; j < sv->field_count; j++) {
+
+                    Value f = sv->field_values[j];
+                    if (f.type == VAL_STRING) {
+                        if (gc_is_managed(f.as.string_val)) gc_release(f.as.string_val);
+                        else free(f.as.string_val);
+                    }
+                }
+                release_struct_carrier_names(sv);
+                free(sv->field_values);
+
+                free(sv);
+            }
+        } else if (arr->element_type == VAL_FUNCTION) {
+            Value *elems = (Value *)arr->data;
+            for (int i = 0; i < arr->length; ++i) env_free_value(elems[i]);
+        } else if (arr->element_type == VAL_STRING) {
+            char **elems = (char **)arr->data;
+            for (int i = 0; i < arr->length; i++) free(elems[i]);
+        }
+        free(arr->data);
+        free(arr);
+    }
 }
 
 /* I release arrays reachable through an owning value without freeing that
  * value's own container; the ordinary value teardown still owns the record,
  * union or tuple header. */
-static void env_release_value_arrays(EnvArrayReclaim *ctx, Value v) {
-    switch (v.type) {
-        case VAL_ARRAY:
-            env_release_array(ctx, v.as.array_val);
-            break;
-        case VAL_STRUCT: {
-            StructValue *sv = v.as.struct_val;
-            if (!sv) break;
-            for (int j = 0; j < sv->field_count; j++)
-                env_release_value_arrays(ctx, sv->field_values[j]);
-            break;
-        }
-        case VAL_UNION: {
-            UnionValue *uv = v.as.union_val;
-            if (!uv) break;
-            for (int j = 0; j < uv->field_count; j++)
-                env_release_value_arrays(ctx, uv->field_values[j]);
-            break;
-        }
-        case VAL_TUPLE: {
-            TupleValue *tv = v.as.tuple_val;
-            if (!tv) break;
-            for (int j = 0; j < tv->element_count; j++)
-                env_release_value_arrays(ctx, tv->elements[j]);
-            break;
-        }
-        default:
-            break;
+static void env_release_value_arrays(EnvArrayReclaim *ctx, Value root) {
+    Value *pending = NULL;
+    size_t count = 0, capacity = 0;
+    const void **seen = NULL;
+    size_t seen_count = 0, seen_capacity = 0;
+    env_shadow_push_value(&pending, &count, &capacity, root);
+    while (count) {
+        Value value = pending[--count];
+        if (value.type == VAL_ARRAY) { env_release_array(ctx, value.as.array_val); continue; }
+        const void *key = journal_key(value);
+        if (!key || env_ptrset_has(seen, seen_capacity, key)) continue;
+        env_ptrset_add(&seen, &seen_count, &seen_capacity, key);
+        Value *fields; int fields_count;
+        journal_fields(value, &fields, &fields_count);
+        for (int i = 0; i < fields_count; ++i)
+            env_shadow_push_value(&pending, &count, &capacity, fields[i]);
     }
+    free(pending); free(seen);
 }
 
 void env_reclaim_static_arrays(Environment *env) {
     if (!env || env_carrier_enabled(env)) return;
     EnvArrayReclaim ctx;
     memset(&ctx, 0, sizeof ctx);
+    ctx.env = env;
     for (int i = 0; i < env->symbol_count; i++) {
         if (env_type_borrows_value(env->symbols[i].type)) continue;
         Value v = env->symbols[i].value;
@@ -628,7 +985,19 @@ void env_reclaim_static_arrays(Environment *env) {
             continue;
         env_release_value_arrays(&ctx, v);
     }
+    if (env->shadow_arrays) {
+        ctx.registered_only = true;
+        for (size_t i = 0; i < env->shadow_arrays->capacity; ++i)
+            if (env_shadow_array_owned(env, &env->shadow_arrays->arrays[i]))
+                env_release_array(&ctx, env->shadow_arrays->arrays[i].array);
+        for (size_t i = 0; i < env->shadow_arrays->capacity; ++i)
+            env_shadow_array_detach(env, env->shadow_arrays->arrays[i].array);
+        free(env->shadow_arrays->arrays);
+        free(env->shadow_arrays);
+        env->shadow_arrays = NULL;
+    }
     free(ctx.freed);
+    free(ctx.pending);
 }
 
 /* I clear variable owners between evaluations without retiring declarations. */
@@ -643,6 +1012,7 @@ void env_clear_variables(Environment *env) {
             env_release_binding_value(env, env->symbols[i].value);
     }
     env->symbol_count = 0;
+    env_journal_clear(env);
 }
 
 /* Free environment */
@@ -1088,13 +1458,16 @@ static Symbol *env_get_var_same_file(Environment *env, const char *name) {
     return symbol_lookup(env, name, true);
 }
 
-static void env_define_var_impl(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, bool retain_string_aliases, bool adopt_record_literal) {
+static void env_define_var_impl(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, bool retain_string_aliases, bool adopt_record_literal, bool runtime_binding) {
+    /* A declared map view does not register or adopt its C-owned payload. */
+    if (type == TYPE_HASHMAP && value.type == VAL_INT) value.type = VAL_HASHMAP;
     /* Borrowed parameters retain their caller's identity and do not own its storage. */
     if (value.type == VAL_STRUCT && value.as.struct_val &&
         type != TYPE_BORROW_SHARED && type != TYPE_BORROW_MUT) {
         if (!adopt_record_literal) {
             StructValue *sv = value.as.struct_val;
-            value = create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
+            value = runtime_binding ? env_create_owned_struct(env, sv->struct_name, sv->field_names, sv->field_values, sv->field_count) :
+                create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
         }
         if (adopt_record_literal && env_carrier_owns(env, value))
             env_carrier_hold(env, nl_carrier_value(value));
@@ -1116,6 +1489,7 @@ static void env_define_var_impl(Environment *env, const char *name, Type type, T
     sym.type_info = type_info;  /* Store full type info for complex types (tuples, etc.) */
     sym.is_mut = is_mut;
     sym.value = value;
+    sym.runtime_binding = runtime_binding;
     sym.is_global = false;
     sym.global_declaration = NULL;
     sym.is_used = false;  /* Initialize as unused */
@@ -1190,19 +1564,31 @@ static bool evaluated_record_is_fresh(ASTNode *expression, Value value) {
 }
 
 void env_define_var_with_type_info(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value) {
-    env_define_var_impl(env, name, type, element_type, type_info, is_mut, value, true, false);
+    env_define_var_impl(env, name, type, element_type, type_info, is_mut, value, true, false, false);
 }
 
 void env_define_evaluated_var(Environment *env, const char *name, Type type, Type element_type,
                               TypeInfo *type_info, bool is_mut, Value value, ASTNode *expression) {
     env_define_var_impl(env, name, type, element_type, type_info, is_mut, value,
                         !evaluated_string_is_fresh(expression, value),
-                        evaluated_record_is_fresh(expression, value));
+                        evaluated_record_is_fresh(expression, value), false);
 }
 
 /* I construct a fresh allocation here; an existing binding cannot alias it. */
 void env_define_string_copy(Environment *env, const char *name, Type type, bool is_mut, const char *text) {
-    env_define_var_impl(env, name, type, TYPE_UNKNOWN, NULL, is_mut, create_string(text), false, false);
+    env_define_var_impl(env, name, type, TYPE_UNKNOWN, NULL, is_mut, create_string(text), false, false, false);
+}
+
+void env_define_runtime_var(Environment *env, const char *name, Type type, bool is_mut, Value value) {
+    env_define_var_impl(env, name, type, TYPE_UNKNOWN, NULL, is_mut, value, true, false, true);
+}
+
+void env_define_evaluated_runtime_var(Environment *env, const char *name, Type type, Type element_type,
+                                     TypeInfo *info, bool is_mut, Value value, ASTNode *expression, bool runtime_binding) {
+    env_define_var_impl(env, name, type, element_type, info, is_mut, value,
+                        !evaluated_string_is_fresh(expression, value),
+                        evaluated_record_is_fresh(expression, value), runtime_binding);
+    if (!runtime_binding) env_export_journal_value(env, env->symbols[env->symbol_count - 1].value);
 }
 
 /* Get variable */
@@ -1408,12 +1794,14 @@ static void env_set_binding_impl(Environment *env, Symbol *sym, Value value, boo
          * and a record field borrowed from that binding. */
         if (value.type == VAL_STRUCT && value.as.struct_val) {
             StructValue *sv = value.as.struct_val;
-            value = create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
+            value = sym->runtime_binding ? env_create_owned_struct(env, sv->struct_name, sv->field_names, sv->field_values, sv->field_count) :
+                create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
         env_carrier_track_binding(env, value);
         }
         if (env_carrier_retain_string(env, value)) retain_string_aliases = false;
         env_release_binding_value(env, sym->value);
         sym->value = value;
+        if (!sym->runtime_binding) env_export_journal_value(env, value);
 
         /* GC refcount fix: If the new string value is already referenced by
          * another variable, increment refcount to prevent use-after-free.
@@ -1697,6 +2085,7 @@ Value create_array(ValueType elem_type, int length, int capacity) {
     /* Allocate data based on element type */
     size_t elem_size;
     switch (elem_type) {
+        case VAL_HASHMAP:
         case VAL_INT:    elem_size = sizeof(long long); break;
         case VAL_FLOAT:  elem_size = sizeof(double); break;
         case VAL_BOOL:   elem_size = sizeof(bool); break;
@@ -1763,7 +2152,7 @@ void release_struct_carrier_names(StructValue *record) {
     free(record->field_names);
 }
 
-Value create_struct(const char *struct_name, char **field_names, Value *field_values, int field_count) {
+static Value create_struct_owned_impl(Environment *owner, const char *struct_name, char **field_names, Value *field_values, int field_count) {
     Value v;
     v.type = VAL_STRUCT;
     v.is_return = false;
@@ -1781,17 +2170,25 @@ Value create_struct(const char *struct_name, char **field_names, Value *field_va
                 copy_function_signature(field_values[i].as.function_val.signature));
         } else if (field_values[i].type == VAL_STRUCT && field_values[i].as.struct_val) {
             StructValue *nested = field_values[i].as.struct_val;
-            v.as.struct_val->field_values[i] = create_struct(nested->struct_name,
+            v.as.struct_val->field_values[i] = create_struct_owned_impl(owner, nested->struct_name,
                 nested->field_names, nested->field_values, nested->field_count);
         } else {
             v.as.struct_val->field_values[i] = field_values[i];
         }
     }
     
+    env_journal_record(owner, v, true);
     return v;
 }
 
-Value create_union(const char *union_name, int variant_index, const char *variant_name, 
+Value create_struct(const char *name, char **fields, Value *values, int count) {
+    return create_struct_owned_impl(NULL, name, fields, values, count);
+}
+Value env_create_owned_struct(Environment *env, const char *name, char **fields, Value *values, int count) {
+    return create_struct_owned_impl(env, name, fields, values, count);
+}
+
+static Value create_union_owned_impl(Environment *owner, const char *union_name, int variant_index, const char *variant_name,
                    char **field_names, Value *field_values, int field_count) {
     Value v;
     v.type = VAL_UNION;
@@ -1825,7 +2222,7 @@ Value create_union(const char *union_name, int variant_index, const char *varian
                     copy_function_signature(field_values[i].as.function_val.signature));
             } else if (field_values[i].type == VAL_STRUCT && field_values[i].as.struct_val) {
                 StructValue *nested = field_values[i].as.struct_val;
-                v.as.union_val->field_values[i] = create_struct(nested->struct_name,
+                v.as.union_val->field_values[i] = create_struct_owned_impl(owner, nested->struct_name,
                     nested->field_names, nested->field_values, nested->field_count);
             } else {
                 v.as.union_val->field_values[i] = field_values[i];
@@ -1836,7 +2233,14 @@ Value create_union(const char *union_name, int variant_index, const char *varian
         v.as.union_val->field_values = NULL;
     }
     
+    env_journal_record(owner, v, true);
     return v;
+}
+Value create_union(const char *name, int variant, const char *tag, char **fields, Value *values, int count) {
+    return create_union_owned_impl(NULL, name, variant, tag, fields, values, count);
+}
+Value env_create_owned_union(Environment *env, const char *name, int variant, const char *tag, char **fields, Value *values, int count) {
+    return create_union_owned_impl(env, name, variant, tag, fields, values, count);
 }
 
 /* I test declaration identity without importing another module's fallback. */
@@ -2830,7 +3234,7 @@ Value create_function(const char *function_name, FunctionSignature *signature) {
 }
 
 /* Create tuple value */
-Value create_tuple(Value *elements, int element_count) {
+static Value create_tuple_owned_impl(Environment *owner, Value *elements, int element_count) {
     Value val;
     val.type = VAL_TUPLE;
     val.is_return = false;
@@ -2858,7 +3262,15 @@ Value create_tuple(Value *elements, int element_count) {
         val.as.tuple_val->elements = NULL;
     }
     
+    env_journal_record(owner, val, false);
     return val;
+}
+
+Value create_tuple(Value *values, int count) {
+    return create_tuple_owned_impl(NULL, values, count);
+}
+Value env_create_owned_tuple(Environment *env, Value *values, int count) {
+    return create_tuple_owned_impl(env, values, count);
 }
 
 /* Free tuple value */

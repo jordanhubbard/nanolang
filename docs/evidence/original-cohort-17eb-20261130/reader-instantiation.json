@@ -1,0 +1,7 @@
+{
+  "changes": "Only exact run/source/artifact identity constants; original reader assertions/deadlines/selection unchanged.",
+  "old_reader_sha256": "9e56649741d79bf4d646b014081e1f69b0424def49f156a1907ed58454af0906",
+  "new_reader_sha256": "1888110976c88730e4b2d327d07f2801f5b458d00e7737ddd357b8584827826b",
+  "source": "17eb29a50bcde959a9d0d7186d32d7db6d72f6c0",
+  "run": 46442581976
+}

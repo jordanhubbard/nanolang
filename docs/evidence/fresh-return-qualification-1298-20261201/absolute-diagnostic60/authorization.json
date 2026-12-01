@@ -1,0 +1,8 @@
+{
+  "diagnostic_shadow_seconds": 60,
+  "owner_instruction": "If the diagnostic is truly just seconds we can relax the diagnostic limits to a minute",
+  "original_release_shadow_seconds": 10,
+  "outer_command_seconds": 300,
+  "purpose": "One phase-traced diagnostic of current fresh-copy candidate with absolute source path and CC=/usr/bin/cc matching the failed full suite setup; not an unchanged original-gate retry or acceptance",
+  "qualification": false
+}

@@ -1,0 +1,345 @@
+
+=================================================================
+==2713713==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xba1202cf04e4 in allocate_struct_carrier src/env.c:1917
+    #2 0xba1202d09ce8 in create_struct src/env.c:1953
+    #3 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #4 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #5 0xba1202cce28c in eval_expression src/eval.c:249
+    #6 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #9 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #10 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #11 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #12 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #13 0xba1202cda380 in call_function_at src/eval.c:7458
+    #14 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #15 0xba1202ce1fdc in call_function src/eval.c:7562
+    #16 0xba1202971c80 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:226
+    #17 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #18 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xba1202cf04e4 in allocate_struct_carrier src/env.c:1917
+    #2 0xba1202d09ce8 in create_struct src/env.c:1953
+    #3 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #4 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #5 0xba1202cce28c in eval_expression src/eval.c:249
+    #6 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #9 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #10 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #11 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #12 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #13 0xba1202cda380 in call_function_at src/eval.c:7458
+    #14 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #15 0xba1202ce1fdc in call_function src/eval.c:7562
+    #16 0xba1202971ce4 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:227
+    #17 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #18 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 96 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xba1202cf04fc in allocate_struct_carrier src/env.c:1919
+    #2 0xba1202d09ce8 in create_struct src/env.c:1953
+    #3 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #4 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #5 0xba1202cce28c in eval_expression src/eval.c:249
+    #6 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #9 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #10 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #11 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #12 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #13 0xba1202cda380 in call_function_at src/eval.c:7458
+    #14 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #15 0xba1202ce1fdc in call_function src/eval.c:7562
+    #16 0xba1202971c80 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:226
+    #17 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #18 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 96 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xba1202cf04fc in allocate_struct_carrier src/env.c:1919
+    #2 0xba1202d09ce8 in create_struct src/env.c:1953
+    #3 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #4 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #5 0xba1202cce28c in eval_expression src/eval.c:249
+    #6 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #9 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #10 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #11 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #12 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #13 0xba1202cda380 in call_function_at src/eval.c:7458
+    #14 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #15 0xba1202ce1fdc in call_function src/eval.c:7562
+    #16 0xba1202971ce4 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:227
+    #17 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #18 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xba1202ce4cd8 in payload_alloc src/env.c:2685
+    #2 0xba1202cf8904 in payload_signature src/env.c:2717
+    #3 0xba1202d072b0 in copy_function_signature src/env.c:2893
+    #4 0xba1202d0a02c in create_struct src/env.c:1960
+    #5 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #6 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #9 0xba1202cce28c in eval_expression src/eval.c:249
+    #10 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #11 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #12 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #13 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #14 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #15 0xba1202cda380 in call_function_at src/eval.c:7458
+    #16 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #17 0xba1202ce1fdc in call_function src/eval.c:7562
+    #18 0xba1202971c80 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:226
+    #19 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #20 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #21 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #22 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xba1202ce4cd8 in payload_alloc src/env.c:2685
+    #2 0xba1202cf8904 in payload_signature src/env.c:2717
+    #3 0xba1202d072b0 in copy_function_signature src/env.c:2893
+    #4 0xba1202d0a02c in create_struct src/env.c:1960
+    #5 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #6 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #9 0xba1202cce28c in eval_expression src/eval.c:249
+    #10 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #11 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #12 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #13 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #14 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #15 0xba1202cda380 in call_function_at src/eval.c:7458
+    #16 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #17 0xba1202ce1fdc in call_function src/eval.c:7562
+    #18 0xba1202971ce4 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:227
+    #19 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #20 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #21 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #22 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 47 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xba1202cf04f0 in allocate_struct_carrier src/env.c:1918
+    #2 0xba1202d09ce8 in create_struct src/env.c:1953
+    #3 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #4 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #5 0xba1202cce28c in eval_expression src/eval.c:249
+    #6 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #9 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #10 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #11 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #12 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #13 0xba1202cda380 in call_function_at src/eval.c:7458
+    #14 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #15 0xba1202ce1fdc in call_function src/eval.c:7562
+    #16 0xba1202971ce4 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:227
+    #17 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #18 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 47 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac76d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xba1202cf04f0 in allocate_struct_carrier src/env.c:1918
+    #2 0xba1202d09ce8 in create_struct src/env.c:1953
+    #3 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #4 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #5 0xba1202cce28c in eval_expression src/eval.c:249
+    #6 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #9 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #10 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #11 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #12 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #13 0xba1202cda380 in call_function_at src/eval.c:7458
+    #14 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #15 0xba1202ce1fdc in call_function src/eval.c:7562
+    #16 0xba1202971c80 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:226
+    #17 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #18 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #19 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #20 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xba1202ce4cd8 in payload_alloc src/env.c:2685
+    #2 0xba1202cf8be8 in payload_signature src/env.c:2729
+    #3 0xba1202d072b0 in copy_function_signature src/env.c:2893
+    #4 0xba1202d0a02c in create_struct src/env.c:1960
+    #5 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #6 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #9 0xba1202cce28c in eval_expression src/eval.c:249
+    #10 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #11 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #12 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #13 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #14 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #15 0xba1202cda380 in call_function_at src/eval.c:7458
+    #16 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #17 0xba1202ce1fdc in call_function src/eval.c:7562
+    #18 0xba1202971ce4 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:227
+    #19 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #20 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #21 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #22 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xba1202ce4cd8 in payload_alloc src/env.c:2685
+    #2 0xba1202cf8be8 in payload_signature src/env.c:2729
+    #3 0xba1202d072b0 in copy_function_signature src/env.c:2893
+    #4 0xba1202d0a02c in create_struct src/env.c:1960
+    #5 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #6 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #9 0xba1202cce28c in eval_expression src/eval.c:249
+    #10 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #11 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #12 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #13 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #14 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #15 0xba1202cda380 in call_function_at src/eval.c:7458
+    #16 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #17 0xba1202ce1fdc in call_function src/eval.c:7562
+    #18 0xba1202971c80 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:226
+    #19 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #20 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #21 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #22 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xba1202ce4cd8 in payload_alloc src/env.c:2685
+    #2 0xba1202ce4e44 in payload_names src/env.c:2701
+    #3 0xba1202cf8ac0 in payload_signature src/env.c:2724
+    #4 0xba1202d072b0 in copy_function_signature src/env.c:2893
+    #5 0xba1202d0a02c in create_struct src/env.c:1960
+    #6 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #7 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #8 0xba1202cce28c in eval_expression src/eval.c:249
+    #9 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #10 0xba1202cce28c in eval_expression src/eval.c:249
+    #11 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #12 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #13 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #14 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #15 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #16 0xba1202cda380 in call_function_at src/eval.c:7458
+    #17 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #18 0xba1202ce1fdc in call_function src/eval.c:7562
+    #19 0xba1202971ce4 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:227
+    #20 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #21 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xba1202ce4cd8 in payload_alloc src/env.c:2685
+    #2 0xba1202ce4e44 in payload_names src/env.c:2701
+    #3 0xba1202cf8ac0 in payload_signature src/env.c:2724
+    #4 0xba1202d072b0 in copy_function_signature src/env.c:2893
+    #5 0xba1202d0a02c in create_struct src/env.c:1960
+    #6 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #7 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #8 0xba1202cce28c in eval_expression src/eval.c:249
+    #9 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #10 0xba1202cce28c in eval_expression src/eval.c:249
+    #11 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #12 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #13 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #14 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #15 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #16 0xba1202cda380 in call_function_at src/eval.c:7458
+    #17 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #18 0xba1202ce1fdc in call_function src/eval.c:7562
+    #19 0xba1202971c80 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:226
+    #20 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #21 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #22 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #23 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xba1202ce4cd8 in payload_alloc src/env.c:2685
+    #2 0xba1202cf8a18 in payload_signature src/env.c:2721
+    #3 0xba1202d072b0 in copy_function_signature src/env.c:2893
+    #4 0xba1202d0a02c in create_struct src/env.c:1960
+    #5 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #6 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #9 0xba1202cce28c in eval_expression src/eval.c:249
+    #10 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #11 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #12 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #13 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #14 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #15 0xba1202cda380 in call_function_at src/eval.c:7458
+    #16 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #17 0xba1202ce1fdc in call_function src/eval.c:7562
+    #18 0xba1202971ce4 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:227
+    #19 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #20 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #21 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #22 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+Indirect leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0xec69ddac709c in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0xba1202ce4cd8 in payload_alloc src/env.c:2685
+    #2 0xba1202cf8a18 in payload_signature src/env.c:2721
+    #3 0xba1202d072b0 in copy_function_signature src/env.c:2893
+    #4 0xba1202d0a02c in create_struct src/env.c:1960
+    #5 0xba1202c89fd0 in eval_create_struct src/eval.c:225
+    #6 0xba1202cc812c in eval_expression_impl src/eval.c:6043
+    #7 0xba1202cce28c in eval_expression src/eval.c:249
+    #8 0xba1202cc74b4 in eval_expression_impl src/eval.c:5973
+    #9 0xba1202cce28c in eval_expression src/eval.c:249
+    #10 0xba1202cce754 in eval_statement_impl src/eval.c:6519
+    #11 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #12 0xba1202cd8d38 in eval_scoped_block src/eval.c:360
+    #13 0xba1202cd3614 in eval_statement_impl src/eval.c:6823
+    #14 0xba1202cd6a64 in eval_statement src/eval.c:258
+    #15 0xba1202cda380 in call_function_at src/eval.c:7458
+    #16 0xba1202cdaeb8 in call_function_scoped src/eval.c:7504
+    #17 0xba1202ce1fdc in call_function src/eval.c:7562
+    #18 0xba1202971c80 in spread_literal_inputs /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:226
+    #19 0xba1202994f50 in main /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline.c:425
+    #20 0xec69dcc484c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #21 0xec69dcc48594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #22 0xba120296f1ac in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/offset-baseline/san-baseline+0x53f1ac) (BuildId: cef69390f499b0f45ad41c82d7093bdf42224cf3)
+
+SUMMARY: AddressSanitizer: 518 byte(s) leaked in 14 allocation(s).

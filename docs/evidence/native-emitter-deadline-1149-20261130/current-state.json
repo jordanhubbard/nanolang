@@ -1,0 +1,40 @@
+{
+  "phase": "complete",
+  "head": "f6d081f6b06efc7fb012eafc7f9f6198f4cabcc4",
+  "commands": [
+    {
+      "label": "current-build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE",
+        "bin/nanoc_c"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source",
+      "exit": 0,
+      "seconds": 56.47595362298307,
+      "deadline_seconds": 600,
+      "default_shadow_seconds": 10,
+      "NANO_SHADOW_TIMEOUT_SECONDS": "unset"
+    },
+    {
+      "label": "current-emitter-setup",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/bin/nanoc_c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source/tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-emitter"
+      ],
+      "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/native-emitter-deadline-1149-20261130/current-source",
+      "exit": 1,
+      "seconds": 44.13126244698651,
+      "deadline_seconds": 300,
+      "default_shadow_seconds": 10,
+      "NANO_SHADOW_TIMEOUT_SECONDS": "unset"
+    }
+  ],
+  "compiler_sha256": "bb253939aebc3ae6d914bc5955084ec3565a188fd12bb8099b6e1da1d5ce3eca"
+}

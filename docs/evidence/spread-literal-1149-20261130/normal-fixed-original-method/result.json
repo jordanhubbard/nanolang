@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/normal-source/obj/spread_original_slice"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/spread-literal-1149-20261130/normal-source",
+  "exit": 0,
+  "seconds": 0.004086181987076998,
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "leaked_bytes": 0,
+  "leaked_allocations": 0,
+  "asan_or_ubsan_error": false
+}

@@ -1,0 +1,9 @@
+{
+  "src/env.c": "f2c0427f8131b581ede49561537fee514596966ed4e357f33109cdb7186e6af4",
+  "src/eval.c": "9889c2fa2bc8e030079dec2d46882a5cc9c5ac6afaedb169ea58c17011d9c608",
+  "src/nanolang.h": "e22d71f4a4f30765e340732337bddbf69fb8f0341e2d4794b066f7bd0ccd32c6",
+  "src/eval/value_journal.inc": "b2a9eab03ad796e5f48ca5ef9c4c51ccb8ab4b98cd3453b3fbde608fa8ae7b3f",
+  "Makefile.gnu": "954caf3c001ca2b525a6c28aa34d4df3702c586be53135509251cdb432cf7606",
+  "tests/test_eval_record_binding_ownership.c": "3539d2b72dce5e33c2dc953717e78174674b9ced0d4abd34477099604e40044a",
+  "tests/test_eval_value_journal.c": "90a778922aa832bc45e5ee84b733d682de92c68cfaf095353c111265fb32df52"
+}

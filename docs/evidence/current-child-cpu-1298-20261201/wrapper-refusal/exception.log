@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-shadow-cpu-1298-20261201/run.py", line 42, in <module>
+    calibrate(Q/'calibration',event='cycles:u',perf='/usr/bin/perf')
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-shadow-cpu-1298-20261201/controller/stage2_cpu_sampler.py", line 118, in calibrate
+    sampler = Sampler(perf=perf, event=event)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-shadow-cpu-1298-20261201/controller/stage2_cpu_sampler.py", line 28, in __init__
+    assert stream.read(4) == b'\x7fELF'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

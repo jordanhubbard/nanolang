@@ -1,0 +1,36 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/literal-call-inputs-1149-20261130/source-overlays.tar.gz",
+  "bytes": 138764,
+  "sha256": "18d8d2c47205489be147de3002a19dc30beb4458354d11260fd78c5dbbcd7c07",
+  "members": {
+    "final/tests/test_eval.c": {
+      "sha256": "2429fbaaefaa97b8feac436a17d8c9b7c2add40426a394903a7a120308dc597a",
+      "bytes": 145799
+    },
+    "final/tests/test_eval_record_binding_ownership.c": {
+      "sha256": "5169151f0eeb931f4a910a6bba7f7495585a8fc422fe97aef7e52d5a0deaf72f",
+      "bytes": 14903
+    },
+    "final/src/eval.c": {
+      "sha256": "6c58075a9dc6a3bfc07d8ea5051df686660a3e544e58008a8de6aa7fdd7c1ba7",
+      "bytes": 341583
+    },
+    "candidate/tests/test_eval.c": {
+      "sha256": "2429fbaaefaa97b8feac436a17d8c9b7c2add40426a394903a7a120308dc597a",
+      "bytes": 145799
+    },
+    "candidate/tests/test_eval_record_binding_ownership.c": {
+      "sha256": "0cb4890fd5ee68a758b9944ed6b1f4f8e364e63bae1caac9ac8a3dc966dd6a66",
+      "bytes": 14456
+    },
+    "corrected/tests/test_eval.c": {
+      "sha256": "2429fbaaefaa97b8feac436a17d8c9b7c2add40426a394903a7a120308dc597a",
+      "bytes": 145799
+    },
+    "corrected/tests/test_eval_record_binding_ownership.c": {
+      "sha256": "9d015aed5a38e9b9cec8cf07606d99932fc33d9942e26e6903db5423c1511fc3",
+      "bytes": 14448
+    }
+  },
+  "scope": "I physically retain the exact final and refused-fixture source overlays, in addition to the Git base archive in observations.tar.gz."
+}

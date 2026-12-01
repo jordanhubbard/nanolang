@@ -1,0 +1,28 @@
+{
+  "qualification": false,
+  "valid": true,
+  "before": {
+    "compiler": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+    "source": "6101a77e0313b755d8f31b74d7514787a7fb05aabb4c151ebc0d0e19a1f44f66",
+    "binary": "577e99761c2b89dedad55fcb4b90dfc8ab0cc334045e96e254a214625ec6c1d0"
+  },
+  "after": {
+    "compiler": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+    "source": "6101a77e0313b755d8f31b74d7514787a7fb05aabb4c151ebc0d0e19a1f44f66",
+    "binary": "577e99761c2b89dedad55fcb4b90dfc8ab0cc334045e96e254a214625ec6c1d0"
+  },
+  "build_argv": [
+    "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "-std=c99",
+    "-O1",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/calibration/busy.c",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/complete-cleanup-cpu-60s-1298-20261201/calibration/busy"
+  ],
+  "sample_count": 74
+}

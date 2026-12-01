@@ -1,0 +1,18 @@
+
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000000ab268 <compile_file+0x1fc8>:
+   ab268:	39400265 	ldrb	w5, [x19]
+   ab26c:	39400e64 	ldrb	w4, [x19, #3]
+   ab270:	97ff9e90 	bl	92cb0 <run_shadow_tests_scope>
+   ab274:	12001c15 	and	w21, w0, #0xff
+   ab278:	aa1403e0 	mov	x0, x20
+   ab27c:	97ff2555 	bl	747d0 <env_clear_variables>
+   ab280:	b40000b9 	cbz	x25, ab294 <compile_file+0x1ff4>
+   ab284:	b0001680 	adrp	x0, 37c000 <_IO_stdin_used+0xc7b0>
+   ab288:	2a1503e1 	mov	w1, w21
+   ab28c:	9120e000 	add	x0, x0, #0x838
+   ab290:	97fff328 	bl	a7f30 <nl_shadow_observe_phase.part.0>

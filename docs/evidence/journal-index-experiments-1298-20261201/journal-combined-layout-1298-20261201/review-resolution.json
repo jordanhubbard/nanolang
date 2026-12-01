@@ -1,0 +1,10 @@
+{
+  "review_session": "e7adcc23-4608-44ca-9d69-d684e072a028",
+  "current_semantic_blockers": false,
+  "normal_components": "complete original logs/source/134-order/10-image readback passed",
+  "observer": "actual instrument() applied to scratch src; generated env compiled in synthetic census control; overflow/invalid-pointee control passed; actual generated main syntax passed; existing normal non-env objects reused",
+  "allocation_routes": "source-traced by actual Claude: only malloc is intercepted; pending/owners use realloc and pointer-set uses calloc; route3 uniquely reaches 48-byte resource vector after104-byte shared body; original assertions unchanged",
+  "repeated_timing_request": "not performed; no statistical speedup claimed; original emitter gates are not retried for green",
+  "san": "not started: combined original untraced emitter failed10; no candidate accepted",
+  "whole_release": false
+}

@@ -1,0 +1,10 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cleanup-publication-trace-20261201/observations.tar.gz",
+  "bytes": 80876432,
+  "sha256": "1e983b9f90b429532e445fc2fc188367147c4d1efcb567a83dd4fbafaffc7c33",
+  "members": 29,
+  "all_members_verified": true,
+  "includes_complete_hosted_zip": true,
+  "qualification": false,
+  "cleanup_measured": false
+}

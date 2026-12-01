@@ -1,0 +1,45 @@
+I retain original-cache-workers temporary evidence at /home/runner/work/_temp/nano-qualification-fqv5n7q1
+..........................................
+----------------------------------------------------------------------
+Ran 42 tests in 37.929s
+
+OK
+.........s..s........sss.ss.................s..........s.
+----------------------------------------------------------------------
+Ran 57 tests in 24.399s
+
+OK (skipped=9)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.592s
+
+OK
+.......ssssssssss...................ssss..............ss.....................s......s.s...sss............s..s.......................
+----------------------------------------------------------------------
+Ran 132 tests in 502.927s
+
+OK (skipped=24)
+.....s..............
+----------------------------------------------------------------------
+Ran 20 tests in 26.361s
+
+OK (skipped=1)
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.783s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 9.113s
+
+OK
+cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -o obj/test_module_assembly_workers tests/test_module_assembly_workers.c obj/cJSON.o obj/utf8.o obj/runtime/module_build_dir.o -lm -lcrypto -lffi -rdynamic
+test_exit_signal_spawn_and_interrupted_wait (tests.test_module_assembly_workers.AssemblyWorkers.test_exit_signal_spawn_and_interrupted_wait) ... ok
+test_non_c_copy_empty_shared_only_and_invalid_limits (tests.test_module_assembly_workers.AssemblyWorkers.test_non_c_copy_empty_shared_only_and_invalid_limits) ... ok
+test_overlap_bounds_tail_and_both_output_phases (tests.test_module_assembly_workers.AssemblyWorkers.test_overlap_bounds_tail_and_both_output_phases) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.820s
+
+OK

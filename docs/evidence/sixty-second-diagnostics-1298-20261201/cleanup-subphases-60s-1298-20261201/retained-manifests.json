@@ -1,0 +1,22 @@
+{
+  "identities-before.json": {
+    "retained_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-subphases-60s-1298-20261201/identities-before.json",
+    "bytes": 1087398,
+    "sha256": "9a52a0a815fc3cdb5fe860de7cf9955d4726e85f64a070148d3446ab46888422"
+  },
+  "identities-after.json": {
+    "retained_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-subphases-60s-1298-20261201/identities-after.json",
+    "bytes": 1087398,
+    "sha256": "9a52a0a815fc3cdb5fe860de7cf9955d4726e85f64a070148d3446ab46888422"
+  },
+  "cache-before.json": {
+    "retained_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-subphases-60s-1298-20261201/cache-before.json",
+    "bytes": 99281,
+    "sha256": "4127d7e95fdac529d6cb6b8cdb464e233fba090dfee4f2e5f2b8da0fe1eda834"
+  },
+  "cache-after.json": {
+    "retained_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-subphases-60s-1298-20261201/cache-after.json",
+    "bytes": 197992,
+    "sha256": "888545323426af2a162bb7c32a1313a529b9aa3c9d24319a038913e70d98029b"
+  }
+}

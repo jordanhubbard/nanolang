@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "path": "scripts/ci_shadow_cleanup_phases.py",
+      "git_blob": "a2c053a44b43e35294bd94936d879b6a5c258096",
+      "baseline_and_head_match": true,
+      "materialized_in_sparse_worktree": true
+    },
+    {
+      "path": "scripts/ci_darwin_shadow_lifecycle.py",
+      "git_blob": "a07d9a904d9d9690e491cff1e252c17c8ee3d283",
+      "baseline_and_head_match": true,
+      "materialized_in_sparse_worktree": true
+    },
+    {
+      "path": "scripts/ci_darwin_shadow_lifecycle.c",
+      "git_blob": "29df8e8f8a69bcd1db714610c43d0d4eeea1095d",
+      "baseline_and_head_match": true,
+      "materialized_in_sparse_worktree": true
+    },
+    {
+      "path": ".github/workflows/cseed-shadow-cleanup.yml",
+      "git_blob": "f5448d8b82247a6934ccb0f2ac096a8142096954",
+      "baseline_and_head_match": true,
+      "materialized_in_sparse_worktree": true
+    },
+    {
+      "path": ".github/workflows/cseed-shadow-lifecycle.yml",
+      "git_blob": "e495ac70926e1c6861578e91f7cfc466ab7606c7",
+      "baseline_and_head_match": true,
+      "materialized_in_sparse_worktree": false
+    }
+  ],
+  "earlier_sparse_file_read_refused": true,
+  "extra_exemptions_added": false
+}

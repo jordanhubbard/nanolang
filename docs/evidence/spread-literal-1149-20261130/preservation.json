@@ -1,0 +1,8 @@
+{
+  "base": "b824b2f05736d01c9e9896a03823d2ac7aad8e17",
+  "all_old_permanent_methods_assertions_exact": true,
+  "original_full_evaluator_source_exact": true,
+  "original_full_method_count": 134,
+  "runtime_diff": "six lines in three fresh spread override cleanup sites",
+  "new_cases": "public C return, actual shadow handler unwind, synthetic descriptor refusal; all preserve a base-only nested record with callable/string"
+}

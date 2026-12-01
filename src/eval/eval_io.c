@@ -5,11 +5,14 @@
 #define _POSIX_C_SOURCE 200809L
 
 #include "eval_io.h"
+#include "call_context.h"
+#include "carrier_runtime.h"
 #include "../nanolang.h"
 #include "../runtime/process_capture.h"
 #include "../runtime/file_bytes.h"
 #include "../runtime/file_text.h"
 #include "../runtime/file_write.h"
+#include "../runtime/gc.h"
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -455,7 +458,7 @@ Value builtin_result_unwrap_or(Value *args) {
     return args[1];
 }
 
-Value builtin_result_map(Value *args, Environment *env) {
+Value builtin_result_map_internal(Value *args, Environment *env) {
     if (args[0].type != VAL_UNION) return args[0];
     if (args[1].type != VAL_FUNCTION) {
         fprintf(stderr, "panic: result_map requires a function\n");
@@ -470,17 +473,31 @@ Value builtin_result_map(Value *args, Environment *env) {
     Value call_args[1];
     call_args[0] = uv->field_values[0];
     const char *fn_name = args[1].as.function_val.function_name;
-    Value mapped = call_function(fn_name, call_args, 1, env);
+    Value mapped = eval_call_function_internal(fn_name, call_args, 1, env);
     mapped.is_return = false;
     mapped.is_break = false;
     mapped.is_continue = false;
 
     char *field_names[1] = { "value" };
     Value field_values[1] = { mapped };
-    return create_union(uv->union_name, 0, "Ok", field_names, field_values, 1);
+    Value result = env_create_owned_union(env, uv->union_name, 0, "Ok", field_names, field_values, 1);
+    /* My call boundary returns owned strings/callables. The union constructor
+     * copied these references; aggregate callback results retain their journal. */
+    if (mapped.type == VAL_STRING) {
+        if (gc_is_managed(mapped.as.string_val)) {
+            /* An active private frame retains its reference until scope exit. */
+            (void)env_carrier_retain_string(env, mapped);
+            gc_release(mapped.as.string_val);
+        }
+        else free(mapped.as.string_val);
+    } else if (mapped.type == VAL_FUNCTION) {
+        free((char *)mapped.as.function_val.function_name);
+        free_function_signature(mapped.as.function_val.signature);
+    }
+    return result;
 }
 
-Value builtin_result_and_then(Value *args, Environment *env) {
+Value builtin_result_and_then_internal(Value *args, Environment *env) {
     if (args[0].type != VAL_UNION) return args[0];
     if (args[1].type != VAL_FUNCTION) {
         fprintf(stderr, "panic: result_and_then requires a function\n");
@@ -495,7 +512,7 @@ Value builtin_result_and_then(Value *args, Environment *env) {
     Value call_args[1];
     call_args[0] = uv->field_values[0];
     const char *fn_name = args[1].as.function_val.function_name;
-    Value next = call_function(fn_name, call_args, 1, env);
+    Value next = eval_call_function_internal(fn_name, call_args, 1, env);
     next.is_return = false;
     next.is_break = false;
     next.is_continue = false;
@@ -504,6 +521,20 @@ Value builtin_result_and_then(Value *args, Environment *env) {
         exit(1);
     }
     return next;
+}
+
+/* I keep internal callback results in their environment. A direct C caller
+ * receives custody of the actual returned graph, including borrowed aliases. */
+Value builtin_result_map(Value *args, Environment *env) {
+    Value result = builtin_result_map_internal(args, env);
+    env_export_c_value(env, &result);
+    return result;
+}
+
+Value builtin_result_and_then(Value *args, Environment *env) {
+    Value result = builtin_result_and_then_internal(args, env);
+    env_export_c_value(env, &result);
+    return result;
 }
 
 /* ==========================================================================

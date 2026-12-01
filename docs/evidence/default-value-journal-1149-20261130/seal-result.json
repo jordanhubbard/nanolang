@@ -1,0 +1,10 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/default-value-journal-1149-20261130/observations.tar.gz",
+  "bytes": 580220739,
+  "sha256": "d07dd8dfafa19a22bed2ef96996178034ed97f0088ec84c6adcb5a5d98511e31",
+  "raw_bytes": 2741557781,
+  "elf_objects_and_images": 1004,
+  "prototype_not_accepted": true,
+  "verified": true,
+  "members": 17917
+}

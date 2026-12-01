@@ -1,0 +1,7 @@
+{
+  "head": "fcb770be9168f8be64791aebdfa4290b3947e513",
+  "qualification": false,
+  "only_private_product_change": "src/eval/value_journal.inc",
+  "cold_obj_and_lib": true,
+  "applied_to_product_worktree": false
+}

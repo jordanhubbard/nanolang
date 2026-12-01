@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 125080,
+  "stop_reason": "end_turn",
+  "session_id": "ffdec890-c08d-42ed-934e-c904e1f8c9f2",
+  "total_cost_usd": 0.70423485,
+  "usage": {
+    "input_tokens": 36,
+    "cache_creation_input_tokens": 79158,
+    "cache_read_input_tokens": 1689295,
+    "output_tokens": 15458,
+    "output_tokens_details": {
+      "thinking_tokens": 8800
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 79158,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3594,
+        "cache_read_input_tokens": 118861,
+        "cache_creation_input_tokens": 11882,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 11882
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 15458,
+      "cacheReadInputTokens": 1689295,
+      "cacheCreationInputTokens": 79158,
+      "webSearchRequests": 0,
+      "costUSD": 0.70423485,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8800,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 79158,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 30,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Verdict: scoped source acceptance of the Result-helper repair at this revision. I found no concrete required fix.** I read the code only and ran nothing. The \"in flight\" native observation stays unclaimed, and this is not release approval.\n\n**Fresh vs. borrowed result contract**\n- **User route.** `call_function_at` always returns `eval_create_string(result)` for strings (`src/eval.c:7557`), and callable results are fresh copies (`copy_array_callable`, or `create_function` at `src/eval.c:5769/5771`). A returned `r.text` or `r.action` is still copied (`src/eval.c:6198/6199`).\n- **Extern route.** The result is a fresh `create_string(str)` (`src/interpreter_ffi.c:384`). It is never in the carrier `strings` list, so `env_carrier_retain_string` returns false and `gc_release` frees it. The `module_owns_string_return` `free(str)` frees the native buffer, not the copy.\n- **Release after the union copy.** `create_union_owned_impl` copies STRING and FUNCTION payloads (`src/env.c:2028-2035`) and records them in the journal (`value_journal.inc:160-166`). So the helper has to release the callee's fresh result, and the repair does.\n\n**STRING copy and the private retained frame reference**\n- In a string-scoped frame at depth > 0, `retire_strings` re-registers the result pointer in the enclosing frame (`carrier_runtime.c:252-263`). That one frame reference is the only owner, so the returned `Value` is borrowed.\n- `env_carrier_retain_string` plus `gc_release` is a net no-op in that case. Your 2 \u2192 1 \u2192 0 sequence in `carrier_callback_string` matches this.\n- At depth 0 the pointer is exported and not tracked, so the retain returns false and the release frees the one fresh reference.\n- The non-GC `free` branch is only reached for the `gc_alloc_string` fallback.\n- `env_journal_record` returns early when a carrier session is enabled (`value_journal.inc:90`). Journal ownership and frame ownership therefore never double-count the same string.\n\n**Function name and signature ownership**\nThe helper frees `function_name` and `signature` once, and the union holds its own copy. `release_result` frees the same pair once, so the fixture matches.\n\n**Deep record export**\n- `env_export_shadow_graph` walks union, struct, tuple and array fields.\n- `env_journal_export_node` marks the live TEXT, NAME and SIG resources as given. Mode 7 therefore transfers the copied record's STRING and function resources to the caller.\n- The callee's original record stays journal-owned and is freed at env teardown, with no alias to the copy.\n- Aggregate children that are aliased rather than copied (nested union, tuple, array) are exported by the same traversal, which matches modes 0\u20133.\n\n**C-owned and `Err` aliases**\n- Both helpers return `args[0]` for `Err`.\n- The internal variants leave a journaled `Err` journaled.\n- The public wrappers export it, and a C-owned `Err` is a no-op.\n- `retained_aliases` frees `packet`, `err` and `c_err` once each. `alias` is the child owned by `packet`, so it is not freed separately.\n\n**Fixture freeing**\n`release_result` frees fields before field names, then the arrays, the struct names via `release_struct_carrier_names`, the strings and the functions. I found no double free or leak in modes 0\u20138. The `before` baselines are taken after `run_ctx_init`. The mode 5 stats and byte assertions are consistent with this analysis.\n\n**Remaining gaps (none are blockers for this scoped acceptance)**\n1. **No user-callback STRING control in default journal mode.** Mode 5 is extern only, and mode 8 is carrier mode only. The default path (user `text` through `builtin_result_map`) has no `num_objects` or `current_usage` assertion. I derived it correct from the code, but a mode 5-style control with `callback = \"text\"` would pin it.\n2. **No STRING-frame control for `result_and_then`.** That is acceptable because it adds no copy, but it is untested.\n3. **Internal-path aggregate callees.** Callee-created records and unions stay journaled until env teardown. That is a deferred reclaim, not a leak, and the exact count of 3 pins only the union case.\n4. **Build dependency gap.** `eval_io_faults.o` (Makefile.gnu line 1848) does not list `src/eval/carrier_runtime.h` or `gc.h`, which `eval_io.c` now includes. This only risks a stale object, not a correctness failure.\n5. **Retain-then-release is a no-op.** In the tracked case it also scans `strings` linearly. A direct \"is tracked\" predicate would be clearer, but the behavior is correct.\n6. **Out of scope and still open, as you said:** cross-env, FFI, coroutine, REPL, global and module concerns, including `coro_trampoline`'s separate export.",
+  "ttft_ms": 1685,
+  "type": "result",
+  "duration_ms": 144595,
+  "uuid": "25419b2f-57b2-4d99-9652-79df60eef632",
+  "ttft_stream_ms": 1226,
+  "time_to_request_ms": 304,
+  "first_content_frame_ms": 1226,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

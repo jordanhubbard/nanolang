@@ -1,0 +1,14 @@
+{
+  "qualification": false,
+  "product_executed": false,
+  "same_pinned_makefile_bytes": true,
+  "positive_exports": {
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cache-loader-current-1252-20261130/production/source/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "CC": "cc"
+  },
+  "unexpected_cache_refused": true,
+  "refusal": "{'NANO_BUILD_CACHE': '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cleanup-darwin-46553473710/unexpected-cache', 'LDFLAGS': '-lm -lcrypto -lffi  -rdynamic', 'CC': 'cc'}",
+  "no_unexpected_cache_created": true,
+  "observer_source_sha256": "bc05667cbf5e98db52169a1f23e436c51b2ec9c09b6eb236605707d1edabd38c"
+}

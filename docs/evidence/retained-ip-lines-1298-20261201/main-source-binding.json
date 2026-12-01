@@ -1,0 +1,10 @@
+{
+  "sampled_elf": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c",
+  "elf_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "runtime_git_source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "dwarf_main_source": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/main.c",
+  "main_sha256": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+  "source_equal_to_faeddf": true,
+  "elf_origin": "retained original incremental O3 candidate, previously source/image-guarded; not a cold or bit-reproducible build",
+  "prose_offset_correction": "The review prompt mistyped0x21df; all raw stacks and calculated ELF addresses use the actual0x1fdf."
+}

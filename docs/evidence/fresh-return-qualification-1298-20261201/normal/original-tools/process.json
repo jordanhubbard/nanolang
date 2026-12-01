@@ -1,0 +1,18 @@
+{
+  "pid": 1699823,
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j1",
+    "CC=/usr/bin/cc",
+    "nano_virt",
+    "nano_vm",
+    "nvm2c",
+    "nanoisa_dump",
+    "nvm2c-runtime"
+  ],
+  "cseed_sha256": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "started_epoch": 1796124012.5933046,
+  "qualification": false
+}

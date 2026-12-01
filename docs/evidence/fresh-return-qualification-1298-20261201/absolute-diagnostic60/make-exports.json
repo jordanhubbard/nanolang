@@ -1,0 +1,5 @@
+{
+  "CC": "/usr/bin/cc",
+  "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+  "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/obj/module_cache"
+}

@@ -1,0 +1,21 @@
+{
+  "release_acceptance": false,
+  "runtime_sha256": "786820e63c17a733039f2ea2bf901a9ccbd3ff8c364a33002d44cf0786724007",
+  "test_sha256": "beeeeb44b32556bb3a3b33160cd577dfcfbc3dab2adc4fbd23c1d324d29f6b4b",
+  "images": {
+    "normal": {
+      "sha256": "dfe44624cab2c7a6a756d7f6c2460c36ab6162b28224fd6d244d10f7ff12199c",
+      "bytes": 16792240,
+      "asan": false,
+      "ubsan": false,
+      "magic": "7f454c46"
+    },
+    "san": {
+      "sha256": "901289e223c3d59c31a8fcc01cbbc128973b4808f176a531ce202c262f26cc6c",
+      "bytes": 33459744,
+      "asan": true,
+      "ubsan": true,
+      "magic": "7f454c46"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "runtime_base": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "branch": "work/5.1-default-value-journal-1149",
+  "only_new_observer_files": [
+    "A\t.github/workflows/cseed-current-shadow-cleanup.yml",
+    "A\tscripts/ci_current_shadow_cleanup.py",
+    "A\ttests/test_current_shadow_cleanup.py"
+  ],
+  "original_source_and_tests_unchanged": true,
+  "input_hashes": {
+    ".github/workflows/cseed-current-shadow-cleanup.yml": "871c2961b431e6082f9d347b40f062b19b77bd347882d275527605212c074a1c",
+    "scripts/ci_current_shadow_cleanup.py": "200ed440476287597ab97d3fc741269486da9f49f6e77bcd5d9e4e6aa0f57752",
+    "tests/test_current_shadow_cleanup.py": "dfd7271318e42d30954597341c0e67fcf65c25ce0cf36d062b2d01d212528b6f"
+  },
+  "longer_diagnostic_executed": false,
+  "workflow_not_yet_pushed": true,
+  "initial_git_add_refusal": "new workflow outside sparse checkout; corrected with --sparse before commit/push; no workflow dispatched"
+}

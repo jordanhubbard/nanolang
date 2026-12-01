@@ -1,0 +1,31 @@
+{
+  "base": "893a95d44e9bc1001b9d1832d1611fcdf7f64cf0",
+  "unchanged": {
+    "tests/test_eval.c": "7ea385a4aad392e639f5c41db3e41399d712a41d639fc4211e0454ffe2ce48eb",
+    "tests/test_parser.c": "e81f79c3a1ef7e54e1ddea721d5e03df6af18a3acbfd964641560810a198e22d",
+    "tests/test_eval_record_binding_ownership.c": "3539d2b72dce5e33c2dc953717e78174674b9ced0d4abd34477099604e40044a",
+    "tests/test_env_shadow_array_refusals.c": "a039ce34d2b54091804576e08a6b9c0eb5f5f37bf2228b37d0e0548191740975",
+    "tests/test_eval_cross_environment.c": "fba35f64efebc11b5acde476e136d6ea3162ae7f23e23e4377a7d648bb8d5ee4",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "docs/RELEASE_DELIVERY_PLAN.json": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+  },
+  "final_production_sha256": {
+    "src/env.c": "929144fe2876d1f173c05541943a9967c275159df8219a6c88a9006d1e1ca833",
+    "src/eval.c": "a2fd4a4f2409fe60a5fb5484b1fbca2585a4af8bbcc8485b4fe9eb414d048fb8",
+    "src/nanolang.h": "f07dfc3084a841ceba0187f1847341facaa00ace05c251221cc776c06607d811",
+    "src/eval/value_journal.inc": "91a16b6fa60597b8e6d077c50557a06a843dfd95c5fde2939445e1cb21ff31d0"
+  },
+  "pre_fence_production_sha256": {
+    "src/env.c": "929144fe2876d1f173c05541943a9967c275159df8219a6c88a9006d1e1ca833",
+    "src/eval.c": "351ca44dcca16cd5aac1e0ef8fa21dbb1058433fa672e5c5b03a68739a400e32",
+    "src/nanolang.h": "f07dfc3084a841ceba0187f1847341facaa00ace05c251221cc776c06607d811",
+    "src/eval/value_journal.inc": "91a16b6fa60597b8e6d077c50557a06a843dfd95c5fde2939445e1cb21ff31d0"
+  },
+  "final_gate_sha256": {
+    "Makefile.gnu": "0361152fa768427637358513bf1504ed4c1aabab06d2ff8cb08677a0c5c68bd2",
+    "tests/test_env_shared_values.c": "77bd20e840856961ede45ee342ec853d412bab8bf465f4e420681ceab78ca613"
+  },
+  "final_full_original_and_shared_controls_share_production_bytes": true,
+  "boundary_regression_bodies_identical_before_after_fence": true,
+  "full_original_san_remains_failed_852_bytes_6_hashmap_allocations": true
+}

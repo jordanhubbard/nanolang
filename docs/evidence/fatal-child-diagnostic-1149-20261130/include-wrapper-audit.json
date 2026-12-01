@@ -1,0 +1,146 @@
+[
+  {
+    "file": "tests/test_eval_assignment_tracing.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_scalar_projection_sources.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_aggregate_binary64_eval.c",
+    "renamed_main": "nano_full_eval_test_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_public_temporary_arrays.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_enum_ownership.c",
+    "renamed_main": "complete_evaluator_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_record_binding_ownership.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_carrier_string_scopes.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_env_borrowed_values.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_callable_record_escape.c",
+    "renamed_main": "eval_original_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_binary64_arithmetic_eval.c",
+    "renamed_main": "nano_full_eval_test_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_string_reference_mode.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_callable_lifetimes.c",
+    "renamed_main": "eval_original_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_tuple_vector_guards.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_carrier_native_bytes.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_checker_loop_metadata.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_effect_metadata_ownership.c",
+    "renamed_main": "nano_original_eval_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_scalar_projection_ownership.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_binary64_bits_eval.c",
+    "renamed_main": "nano_full_eval_test_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_global_binding_ownership.c",
+    "renamed_main": "nano_original_eval_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_async_ownership.c",
+    "renamed_main": "nano_original_eval_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_carrier_active_roots.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_eval_callable_expression_ownership.c",
+    "renamed_main": "eval_original_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_record_list_iteration.c",
+    "renamed_main": "original_eval_suite_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  },
+  {
+    "file": "tests/test_legacy_binary64_eval.c",
+    "renamed_main": "nano_full_eval_test_main",
+    "calls_original_main": false,
+    "calls_fatal_method": false
+  }
+]

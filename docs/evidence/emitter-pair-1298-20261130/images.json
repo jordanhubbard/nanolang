@@ -1,0 +1,132 @@
+{
+  "normal": {
+    "bin/nanoc_c": {
+      "bytes": 24944512,
+      "sha256": "dbb45f00c11f71c22aca009fc31fc8dbea71b3300e09f22e21725a212095e359",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    },
+    "bin/nanoc-ffi": {
+      "bytes": 104112,
+      "sha256": "250a73879e433f4bfc6f3fffd57f91bcae88bc470350af1daeb744f646f5a091",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    },
+    "obj/test_parser_spread_ownership": {
+      "bytes": 15417576,
+      "sha256": "abe7ad4234ed9a9c82d45083f2df8562903aabba1630fa6f4843c45661b79aa7",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    },
+    "obj/test_eval_record_binding_ownership": {
+      "bytes": 15924280,
+      "sha256": "61624b42a90d3541828975ddd3c3a9c20191138f68dcb2304e1758ed4a760520",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    },
+    "obj/test_env_shared_values": {
+      "bytes": 15827896,
+      "sha256": "96f46ff383bfc930a4ed248b5dc2ed262010de500709621157594b1c6cedd1db",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    },
+    "obj/test_eval_cross_environment": {
+      "bytes": 15873800,
+      "sha256": "05b160cc64779f7343ed0ad3372dbb7f07cac4a4ab86542cb08bf30a2509ad4c",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    },
+    "obj/test_eval_result_lifetime": {
+      "bytes": 15813872,
+      "sha256": "e68c4ae9a281de741826ec8da3ac27ad2844c8655d24d791b208c1c1349500c1",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    },
+    "obj/test_eval_value_journal": {
+      "bytes": 15886640,
+      "sha256": "e055b2c6934f5068896fb728a5747240bd8b30eaade12183ab5206f9e088452c",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    },
+    "obj/test_eval_hashmap_ownership": {
+      "bytes": 15891800,
+      "sha256": "b2769a6163e12fc0effa54bad842617c7f6f0566e4ac65a615fc3d176ceab690",
+      "magic": "7f454c46",
+      "asan": false,
+      "ubsan": false
+    }
+  },
+  "san": {
+    "bin/nanoc_c": {
+      "bytes": 66844288,
+      "sha256": "a1a4f86fd7eb22b7d39f88e630cfedd3750d3e7f11a3618c92a723101daeaad8",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    },
+    "bin/nanoc-ffi": {
+      "bytes": 236576,
+      "sha256": "1caa72c62ce45b0001727d9dce61558e0e03a382534235a3ef5f38f10898005f",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    },
+    "obj/test_parser_spread_ownership": {
+      "bytes": 33361392,
+      "sha256": "2ede461977f093e4bc547093d1cc3063bf1eb039fd9b4ba26e175156e2b028cc",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    },
+    "obj/test_eval_record_binding_ownership": {
+      "bytes": 34502824,
+      "sha256": "2c98930582e17ee6b9cf0c10ecd5fb05a554332120b3edf6ce9cf142f221d43c",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    },
+    "obj/test_env_shared_values": {
+      "bytes": 34357072,
+      "sha256": "f39143ee9aa604522c2a157f1d11b126d389a0f2d80d03d985644c0e11969a75",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    },
+    "obj/test_eval_cross_environment": {
+      "bytes": 34261264,
+      "sha256": "2dc74f06125bb2f8f2ad215f2dfe1dae95bb5a7a9ce7ba740735908e63b70344",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    },
+    "obj/test_eval_result_lifetime": {
+      "bytes": 34267296,
+      "sha256": "87315faa7d153d6307a3a9881fadca31174cba881db58cb24a2baa628ed90991",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    },
+    "obj/test_eval_value_journal": {
+      "bytes": 34285048,
+      "sha256": "e0f2da2e6c84f17c51247fd4bd7fe5dda89c728321cd19c089e812e6f5f750b8",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    },
+    "obj/test_eval_hashmap_ownership": {
+      "bytes": 34362592,
+      "sha256": "d5edea00c63d2184dfbbec8642a1d6539081631a86ba94e6f43cb5a530e13094",
+      "magic": "7f454c46",
+      "asan": true,
+      "ubsan": true
+    }
+  }
+}

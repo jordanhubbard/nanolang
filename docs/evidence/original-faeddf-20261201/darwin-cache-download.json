@@ -1,0 +1,29 @@
+{
+  "bytes": 38094541,
+  "sha256": "c665fd1b3583681bdafd1ebd12f01320e0d06a685369090c061f84e923cd1413",
+  "chunks": [
+    {
+      "start": 0,
+      "end": 16777215,
+      "bytes": 16777216,
+      "sha256": "1de5943ab0b01e3d466594999b9dda2c31177446e9b989a13be9d6e2758f6cfb",
+      "status": 206
+    },
+    {
+      "start": 16777216,
+      "end": 33554431,
+      "bytes": 16777216,
+      "sha256": "857c21207d389808c7df0dbd29582a76ee5502f8fd4ce854fb2ad11fec55eb40",
+      "status": 206
+    },
+    {
+      "start": 33554432,
+      "end": 38094540,
+      "bytes": 4540109,
+      "sha256": "b6ba5ed92c80ea703f76f41ae52320848e409f8591638ea435ae82a30ac7b0c4",
+      "status": 206
+    }
+  ],
+  "all_ranges_verified": true,
+  "API_digest_match": true
+}

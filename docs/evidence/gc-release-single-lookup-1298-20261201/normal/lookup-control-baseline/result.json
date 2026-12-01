@@ -1,0 +1,10 @@
+{
+  "label": "lookup-control-baseline",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/gc-release-single-lookup-1298-20261201/control-baseline"
+  ],
+  "limit": 30,
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 0.003545433981344104
+}

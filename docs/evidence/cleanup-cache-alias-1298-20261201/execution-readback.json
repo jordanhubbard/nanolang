@@ -1,0 +1,20 @@
+{
+  "run": 46549172043,
+  "job": 142307738017,
+  "observer_revision": "44f9443a0f23c96995ba1b921acb21ed2b775a0a",
+  "artifact": 15441195827,
+  "bytes": 74176074,
+  "sha256": "45f91817b493b136ea99bd99b1489931fdfe8d63374b8a0866b260074b0d8e23",
+  "members": 32,
+  "all_members_verified": true,
+  "cold_build_passed": true,
+  "actual_derived_image_and_objects_MachO_ARM64": true,
+  "recorded_identities_unchanged": 1413,
+  "old_host_library_paths_unchanged": 21,
+  "compiler_exit": 1,
+  "compiler_seconds": 1.94865704099999,
+  "shadow_dispatch_seen": false,
+  "cleanup_measured": false,
+  "failure": "I could not publish complete C-library artifacts for std",
+  "qualification": false
+}

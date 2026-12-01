@@ -1,0 +1,8 @@
+{
+  "original_test_source_sha256": "18fe30b1fbbab6f6dcca8e18fc63ff1a94528e9e13047b2153ab9266471b7da2",
+  "cleanup_test_source_sha256": "2429fbaaefaa97b8feac436a17d8c9b7c2add40426a394903a7a120308dc597a",
+  "all_original_C_string_tokens_equal": true,
+  "all_original_assertion_lines_equal": true,
+  "original_assertion_count": 454,
+  "string_tokens_sha256": "50f5452ce52443c4a9f5b65cbd28e38dc662b82fda520fdd47315149df8ee7e7"
+}

@@ -1,0 +1,3 @@
+I balance spread literal callbacks: 18 allocations, 16 releases.
+
+    FAILED: s_metadata_allocated == s_metadata_released at line 252 (got 18, expected 16)

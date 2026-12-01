@@ -1,0 +1,78 @@
+{
+  "RELEASE_SCOPE_SUPPLEMENT.json": {
+    "bytes": 2053,
+    "sha256": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f"
+  },
+  "blockers-before.json": {
+    "bytes": 38559,
+    "sha256": "0a15cd0121c3dd760132f6a93052a3e67d30162e0ee69dd1d61792cd312c821e"
+  },
+  "pr1168-initial-body.md": {
+    "bytes": 32396,
+    "sha256": "8938ff5e600377b790e53faaee2b953f64b2bfb6b0666855a140d1b63614ae80"
+  },
+  "baseline-source-correction.json": {
+    "bytes": 526,
+    "sha256": "34ce4bd6d9af6e69718cd43ea46bc0a5c347868baaa0307bb67d80d092706410"
+  },
+  "issues-before.json": {
+    "bytes": 426295,
+    "sha256": "55949e58444006dbe4fc55bdad54927fe51273340a96c3ad30732866f2f047e1"
+  },
+  "prs-before.json": {
+    "bytes": 90357,
+    "sha256": "bdb5e42793a59e41fcf1a107e408201c8a7451e0d7949804e2478e16b128f69d"
+  },
+  "proposed-changes.json": {
+    "bytes": 2088,
+    "sha256": "be2d45c4aab85c57078454ff30382aaeb115a978572ca1a3f070fa086c6b8f58"
+  },
+  "issue976-initial-body.md": {
+    "bytes": 27869,
+    "sha256": "103e99f8e0eb3f525e88865d3acd8a70eb5bb4b18b30f2bc8870aeecfa6e77da"
+  },
+  "pr1168-body.md": {
+    "bytes": 32554,
+    "sha256": "5f72fc437cdd5b169f27237c4d8e9e632635933c43d6028ca3f7c6394f4c268e"
+  },
+  "issue976-body.md": {
+    "bytes": 28027,
+    "sha256": "38643bfde20e0bbedf0120189cd3afe3d4cf61b11fcccfcabc56e9d641c9a5b2"
+  },
+  "RELEASE_DELIVERY_PLAN.json": {
+    "bytes": 136435,
+    "sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+  },
+  "verified.json": {
+    "bytes": 1285,
+    "sha256": "0707726cb7244556056b99b3b5003de38a596e627f2ebbeb72446d02b8ecd0e6"
+  },
+  "pr1168-before.json": {
+    "bytes": 29524,
+    "sha256": "7ccb21dd153411d3f3a629b71b6ef919166fa042f7ee2e735e914a997baf1c6c"
+  },
+  "issue976-before.json": {
+    "bytes": 24975,
+    "sha256": "9dc3439d5dff4f3ff58fd17cfbfeb8bea61db78e2f1eecf68bfe3bfa2699a4b1"
+  },
+  "blockers-after.json": {
+    "bytes": 38559,
+    "sha256": "0a15cd0121c3dd760132f6a93052a3e67d30162e0ee69dd1d61792cd312c821e"
+  },
+  "publication.json": {
+    "bytes": 306,
+    "sha256": "4abcc06fd11ea9cffca0eed37d86cd646dffbccf0bb6ed0d9eeddfb41d7f2665"
+  },
+  "issues-after.json": {
+    "bytes": 430164,
+    "sha256": "a6c1addaa04a4e7711f2565c3f0086abd1ca26936ef01f524211b6ef89d56360"
+  },
+  "scope.py": {
+    "bytes": 9627,
+    "sha256": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac"
+  },
+  "prs-after.json": {
+    "bytes": 94226,
+    "sha256": "65f50f02e2e7edb45109ae07f19a9666e6dff8b948d76d179a4804e70cc7f7cd"
+  }
+}

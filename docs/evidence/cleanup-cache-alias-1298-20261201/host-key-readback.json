@@ -1,0 +1,12 @@
+{
+  "host_keys": {
+    "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f/.nano-gen-apYMeQ/libnanoisa.dylib": "fc64400276dbb88d20f8e9b2f2f5c46372f5a5c9ea54d035c80afed7d34d9644",
+    "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-5bd17f08f966499131391000880b97edf2e6f4947fa4b6628ea2264ff8174936/.nano-gen-tC3Spp/libfile_product.dylib": "37edc22cbfc91a85901b24f9978e704bbefaa0fefc20accf31a468e52268fe0a",
+    "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281/.nano-gen-P4IcZp/libstd.dylib": "f195387ca590c482c9ee31375b6ebc303ac1145699133ba911faba1fa614a1d1",
+    "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-65ca85d8510a2c13efe6a716496e77b77c5f191b2d356183d19ef0d7ba66461d/.nano-gen-AZ0iIw/libfile_source_catalog.dylib": "d53250bfa9b17c23961181efdb5d71b2bae3faab42cf584512343a0e0039cc03",
+    "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788/.nano-gen-899aSD/libcompiler_support.dylib": "171fc7c35ab4137eb42103c3f0d6dae2ecf0abc184707d529b06c9d303945ef0",
+    "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-dc95d46b243587a75dc6fe3403406dc92b203d19c75c570a69559869a5ed5bb3/.nano-gen-QUbCEh/libfile_source_inputs.dylib": "d7a260fc297b36b126372414fa0e84754d157e9a96d2a94249598d20b90b21a6"
+  },
+  "all_six_explicit_generation_paths": true,
+  "current_alias_identity_exemptions": false
+}

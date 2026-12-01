@@ -1,0 +1,9 @@
+{
+  "diagnostic_only_removed_preconditions": [
+    "    ASSERT(!env_journal_owns(ctx.env, result));\n",
+    "    ASSERT(!env_journal_owns(ctx.env, child));\n",
+    "    if (child.type == VAL_ARRAY) ASSERT(!env_owns_shadow_array(ctx.env, child.as.array_val));\n"
+  ],
+  "sha256": "8b0be9627800a10793311fd832c8cbf436ffccfad4ed4d82bd28aaac9da093f1",
+  "test_source_sha256": "6b080edae9a29ea5fb46078fec48df2be0619a42bf60ed6e42cc6a0322bda5de"
+}

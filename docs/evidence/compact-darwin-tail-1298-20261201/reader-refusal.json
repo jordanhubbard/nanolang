@@ -1,0 +1,6 @@
+{
+  "phase": "archive-root-discovery",
+  "error": "I assumed .test_output at ZIP root; the uploader retained the common runner-work ancestor.",
+  "qualification_accepted": false,
+  "correction": "I require a unique canonical revision suffix and derive its root; I do not omit any ZIP member."
+}

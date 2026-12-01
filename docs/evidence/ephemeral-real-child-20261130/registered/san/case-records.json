@@ -1,0 +1,292 @@
+[
+  {
+    "case": "scalar-argument",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "string-argument",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "nested-argument",
+    "expected_reclaims": 5,
+    "actual_reclaims": 5
+  },
+  {
+    "case": "empty-local-argument",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "repeated-arguments",
+    "expected_reclaims": 65,
+    "actual_reclaims": 65
+  },
+  {
+    "case": "early-return",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "returned-local-alias",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "global-escape-and-replacement",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "shadow-only-argument",
+    "expected_reclaims": 1,
+    "actual_reclaims": 1
+  },
+  {
+    "case": "global-shared-positive",
+    "expected_reclaims": 1,
+    "actual_reclaims": 1
+  },
+  {
+    "case": "scalar-argument",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "string-argument",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "nested-argument",
+    "expected_reclaims": 5,
+    "actual_reclaims": 5
+  },
+  {
+    "case": "empty-local-argument",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "repeated-arguments",
+    "expected_reclaims": 65,
+    "actual_reclaims": 65
+  },
+  {
+    "case": "early-return",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "returned-local-alias",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "global-escape-and-replacement",
+    "expected_reclaims": 2,
+    "actual_reclaims": 2
+  },
+  {
+    "case": "shadow-only-argument",
+    "expected_reclaims": 1,
+    "actual_reclaims": 1
+  },
+  {
+    "case": "global-shared-positive",
+    "expected_reclaims": 1,
+    "actual_reclaims": 1
+  },
+  {
+    "case": "nested-global-aliases",
+    "expected_reclaims": 3,
+    "actual_reclaims": 3
+  },
+  {
+    "case": "array-width",
+    "mode": "registry",
+    "edges": 100000,
+    "distinct_arrays": 50001,
+    "reclaimed": 50001
+  },
+  {
+    "case": "array-width",
+    "mode": "binding",
+    "edges": 100000,
+    "distinct_arrays": 50001,
+    "reclaimed": 50001
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 0,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 1,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 2,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 3,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 4,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 5,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 6,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 7,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 8,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 9,
+    "exit": 1
+  },
+  {
+    "case": "metadata-refusal",
+    "stage": 10,
+    "exit": 1
+  },
+  {
+    "case": "array-width",
+    "mode": "export",
+    "edges": 100000,
+    "distinct_arrays": 50001,
+    "reclaimed": 0
+  },
+  {
+    "case": "partial-scalar",
+    "expected_reclaims": 1,
+    "actual_reclaims": 1
+  },
+  {
+    "case": "partial-string",
+    "expected_reclaims": 1,
+    "actual_reclaims": 1
+  },
+  {
+    "case": "partial-record",
+    "expected_reclaims": 1,
+    "actual_reclaims": 1
+  },
+  {
+    "case": "partial-nested-record",
+    "expected_reclaims": 1,
+    "actual_reclaims": 1
+  },
+  {
+    "case": "partial-first-element",
+    "expected_reclaims": 0,
+    "actual_reclaims": 0
+  },
+  {
+    "case": "callback-map-normal",
+    "expected_reclaims": 5,
+    "actual_reclaims": 5
+  },
+  {
+    "case": "callback-map-escape",
+    "expected_reclaims": 4,
+    "actual_reclaims": 4
+  },
+  {
+    "case": "callback-filter-normal",
+    "expected_reclaims": 5,
+    "actual_reclaims": 5
+  },
+  {
+    "case": "callback-filter-escape",
+    "expected_reclaims": 3,
+    "actual_reclaims": 3
+  },
+  {
+    "case": "callback-reduce-normal",
+    "expected_reclaims": 4,
+    "actual_reclaims": 4
+  },
+  {
+    "case": "callback-reduce-escape",
+    "expected_reclaims": 3,
+    "actual_reclaims": 3
+  },
+  {
+    "case": "array-depth",
+    "mode": "registry",
+    "depth": 250000,
+    "reclaimed": 250001,
+    "stack_soft_bytes": 8388608,
+    "build_seconds": 0.071545432,
+    "retire_seconds": 0.066433692
+  },
+  {
+    "case": "array-depth",
+    "mode": "binding",
+    "depth": 250000,
+    "reclaimed": 250001,
+    "stack_soft_bytes": 8388608,
+    "build_seconds": 0.071335252,
+    "retire_seconds": 0.060498513
+  },
+  {
+    "case": "array-graph",
+    "binding": 0,
+    "shape": 0,
+    "reclaimed": 1
+  },
+  {
+    "case": "array-graph",
+    "binding": 0,
+    "shape": 1,
+    "reclaimed": 4
+  },
+  {
+    "case": "array-graph",
+    "binding": 0,
+    "shape": 2,
+    "reclaimed": 2
+  },
+  {
+    "case": "array-graph",
+    "binding": 1,
+    "shape": 0,
+    "reclaimed": 1
+  },
+  {
+    "case": "array-graph",
+    "binding": 1,
+    "shape": 1,
+    "reclaimed": 4
+  },
+  {
+    "case": "array-graph",
+    "binding": 1,
+    "shape": 2,
+    "reclaimed": 2
+  }
+]

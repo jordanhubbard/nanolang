@@ -6,6 +6,7 @@
 
 #include "nanolang.h"
 #include "eval/carrier_runtime.h"
+#include "eval/call_context.h"
 #include "string_literal_decode.h"
 #include "binary64_bits.h"
 #include "binary64_format.h"
@@ -55,22 +56,42 @@ void (*g_dap_statement_hook)(ASTNode *stmt, Environment *env) = NULL;
 
 static void eval_discard_callable_values(Value *values, int count);
 
+static Environment *g_value_owner;
+/* I propagate the actual STRING result reference, separately from Value ABI. */
+static const char *g_owned_string_result;
+static Environment *g_shadow_array_owner;
+static Environment *g_shadow_export_environment;
+
 /* Argument bundle for spawned coroutines */
 typedef struct {
     char *func_name;    /* Name of the async function to call */
     Value *args;        /* Argument array (malloc'd copy) */
     int arg_count;
     bool owns_callable_args;
+    bool export_result; /* I expose only explicitly retained task results. */
     Environment *env;   /* Shared environment */
+    Environment *array_owner; /* I retain the creator's ordinary shadow extent. */
 } CoroCallArgs;
+
+static void eval_export_shadow_value(Value value);
 
 /* Trampoline: called by the scheduler to run a spawned async function */
 static Value coro_trampoline(void *raw_arg, int coro_id) {
     (void)coro_id;
     CoroCallArgs *ca = (CoroCallArgs *)raw_arg;
-    extern Value call_function(const char *name, Value *args, int arg_count, Environment *env);
-    Value result = call_function(ca->func_name, ca->args, ca->arg_count, ca->env);
-    if (ca->owns_callable_args) eval_discard_callable_values(ca->args, ca->arg_count);
+    Environment *saved_owner = g_shadow_array_owner;
+    Environment *saved_export = g_shadow_export_environment;
+    g_shadow_array_owner = ca->array_owner;
+    g_shadow_export_environment = ca->env;
+    Value result = eval_call_function_internal(ca->func_name, ca->args, ca->arg_count, ca->env);
+    /* I retain an immediately awaited result in its active interpreter owner.
+     * An explicit task keeps its result across clear for the external reader. */
+    if (ca->export_result) eval_export_shadow_value(result);
+    if (ca->owns_callable_args) {
+        eval_discard_callable_values(ca->args, ca->arg_count);
+    }
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
     free(ca->args);
     free(ca->func_name);
     free(ca);
@@ -190,53 +211,90 @@ char *nl_unescape_string(const char *raw) {
 
 /* Forward declarations */
 static Environment *g_carrier_environment;
+static void eval_export_shadow_value(Value value) {
+    env_export_c_value(g_shadow_export_environment ?
+                       g_shadow_export_environment : g_shadow_array_owner, &value);
+}
+
+static Environment *eval_store_environment(void) {
+    return g_shadow_export_environment ? g_shadow_export_environment : g_shadow_array_owner;
+}
+static bool eval_owns_shadow_array(Array *array) {
+    return env_owns_shadow_array(eval_store_environment(), array);
+}
 static Value eval_create_string(const char *text) {
     Value value = create_string(text);
+    g_owned_string_result = value.as.string_val;
     env_carrier_track_string(g_carrier_environment, value); return value;
 }
 static Value eval_owned_string(Value value) {
+    if (value.type == VAL_STRING) g_owned_string_result = value.as.string_val;
     env_carrier_track_string(g_carrier_environment, value); return value;
 }
 static Value eval_create_struct(const char *name, char **fields, Value *values, int count) {
-    Value value = create_struct(name, fields, values, count);
+    Value value = env_create_owned_struct(g_value_owner, name, fields, values, count);
     env_carrier_track(g_carrier_environment, value, true); return value;
 }
 static Value eval_create_union(const char *name, int variant, const char *tag,
                                 char **fields, Value *values, int count) {
-    Value value = create_union(name, variant, tag, fields, values, count);
+    Value value = env_create_owned_union(g_value_owner, name, variant, tag, fields, values, count);
     env_carrier_track(g_carrier_environment, value, true); return value;
 }
 static Value eval_create_tuple(Value *values, int count) {
-    Value value = create_tuple(values, count);
+    Value value = env_create_owned_tuple(g_value_owner, values, count);
     env_carrier_track(g_carrier_environment, value, false); return value;
 }
 static Value eval_create_array(ValueType type, int length, int capacity) {
     Value value = create_array(type, length, capacity);
+    env_register_shadow_array(g_value_owner ? g_value_owner : g_shadow_array_owner, value.as.array_val);
     env_carrier_track(g_carrier_environment, value, false); return value;
 }
 static bool eval_has_tracked_record(StructValue *record) {
     Value value = create_void(); value.type = VAL_STRUCT; value.as.struct_val = record;
-    return env_carrier_owns(g_carrier_environment, value);
+    return env_carrier_owns(g_carrier_environment, value) ||
+        env_journal_owns(g_value_owner ? g_value_owner : g_shadow_export_environment, value);
+}
+static void eval_define_runtime_var(Environment *env, const char *name, Type type, bool is_mut, Value value) {
+    if (g_value_owner == env) env_define_runtime_var(env, name, type, is_mut, value);
+    else env_define_var(env, name, type, is_mut, value);
 }
 static Value eval_expression_impl(ASTNode *expr, Environment *env);
 static Value eval_statement_impl(ASTNode *stmt, Environment *env);
 static Value eval_expression(ASTNode *expr, Environment *env) {
-    if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) return eval_expression_impl(expr, env);
+    g_owned_string_result = NULL;
+    Environment *saved_owner = g_value_owner;
+    if (g_value_owner) g_value_owner = env;
+    if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) {
+        Value value = eval_expression_impl(expr, env);
+        if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
+        g_value_owner = saved_owner;
+        return value;
+    }
     Environment *saved = g_carrier_environment; g_carrier_environment = env;
     env_carrier_enter(env);
     if (!env_carrier_auto_collect(env)) { fputs("I cannot trace active interpreter roots.\n", stderr); exit(1); }
     Value value = eval_expression_impl(expr, env);
     env_carrier_leave_value(env, value, expr && expr->checked_record_list);
-    g_carrier_environment = saved; return value;
+    if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
+    g_carrier_environment = saved; g_value_owner = saved_owner; return value;
 }
 static Value eval_statement(ASTNode *stmt, Environment *env) {
-    if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) return eval_statement_impl(stmt, env);
+    g_owned_string_result = NULL;
+    Environment *saved_owner = g_value_owner;
+    if (g_value_owner) g_value_owner = env;
+    if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) {
+        Value value = eval_statement_impl(stmt, env);
+        if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
+        g_value_owner = saved_owner;
+        return value;
+    }
     Environment *saved = g_carrier_environment; g_carrier_environment = env;
     env_carrier_enter(env);
     if (!env_carrier_auto_collect(env)) { fputs("I cannot trace active interpreter roots.\n", stderr); exit(1); }
     Value value = eval_statement_impl(stmt, env);
     env_carrier_leave_value(env, value, stmt && stmt->checked_record_list);
-    g_carrier_environment = saved; return value;
+    if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
+    g_carrier_environment = saved; g_value_owner = saved_owner; return value;
 }
 static Value eval_expression(ASTNode *expr, Environment *env);
 static Value eval_statement(ASTNode *stmt, Environment *env);
@@ -303,6 +361,7 @@ static void eval_match_release_empty_literal(Value value, bool owned, Value resu
     if (env_carrier_owns(g_carrier_environment, value)) return;
     if (!owned || (result.type == VAL_UNION &&
                    result.as.union_val == value.as.union_val)) return;
+    if (env_journal_discard_fresh(g_value_owner ? g_value_owner : g_shadow_export_environment, value)) return;
     UnionValue *u = value.as.union_val;
     free(u->union_name);
     free(u->variant_name);
@@ -607,6 +666,7 @@ static DynArray* eval_dyn_array_scalar_left(Value scalar, DynArray *a, TokenType
 /* Print a value (used by println and eval) */
 static void print_value(Value val) {
     switch (val.type) {
+        case VAL_HASHMAP:
         case VAL_INT:
             printf("%lld", (long long)val.as.int_val);
             break;
@@ -626,6 +686,7 @@ static void print_value(Value val) {
             for (int i = 0; i < arr->length; i++) {
                 if (i > 0) printf(", ");
                 switch (arr->element_type) {
+                    case VAL_HASHMAP:
                     case VAL_INT:
                         printf("%lld", ((long long*)arr->data)[i]);
                         break;
@@ -912,6 +973,7 @@ static void eval_sb_append_dyn_array(EvalSB *sb, DynArray *arr) {
 
 static void eval_sb_append_value(EvalSB *sb, Value val) {
     switch (val.type) {
+        case VAL_HASHMAP:
         case VAL_INT: {
             char tmp[64];
             snprintf(tmp, sizeof(tmp), "%lld", (long long)val.as.int_val);
@@ -947,6 +1009,7 @@ static void eval_sb_append_value(EvalSB *sb, Value val) {
             for (int i = 0; i < arr->length; i++) {
                 if (i > 0) eval_sb_append_cstr(sb, ", ");
                 switch (arr->element_type) {
+                    case VAL_HASHMAP:
                     case VAL_INT: {
                         char tmp[64];
                         snprintf(tmp, sizeof(tmp), "%lld", (long long)((long long*)arr->data)[i]);
@@ -1197,6 +1260,9 @@ static Value builtin_at(Value *args) {
                 return copy_array_callable(((Value *)arr->data)[index]);
             case VAL_ARRAY:
                 return ((Value*)arr->data)[index];
+            case VAL_HASHMAP: {
+                Value value = create_int(((long long*)arr->data)[index]); value.type = VAL_HASHMAP; return value;
+            }
             case VAL_INT:
                 return create_int(((long long*)arr->data)[index]);
             case VAL_FLOAT:
@@ -1296,6 +1362,7 @@ static Value builtin_array_new(Value *args) {
             case VAL_FUNCTION:
                 ((Value *)arr.as.array_val->data)[i] = copy_array_callable(args[1]);
                 break;
+            case VAL_HASHMAP:
             case VAL_INT:
                 ((long long*)arr.as.array_val->data)[i] = args[1].as.int_val;
                 break;
@@ -1351,6 +1418,10 @@ static Value builtin_array_set(Value *args) {
             exit(1);
         }
         switch (args[2].type) {
+            case VAL_HASHMAP:
+                eval_export_shadow_value(args[2]);
+                dyn_array_set_int(arr, index, args[2].as.int_val);
+                break;
             case VAL_INT:
                 if (byte_value) dyn_array_set_u8(arr, index, (uint8_t)args[2].as.int_val);
                 else dyn_array_set_int(arr, index, args[2].as.int_val);
@@ -1369,6 +1440,7 @@ static Value builtin_array_set(Value *args) {
                 Value copy = eval_create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
                 StructValue *stored = copy.as.struct_val;
                 dyn_array_set_struct(arr, index, &stored, sizeof(stored));
+                eval_export_shadow_value(copy);
                 break;
             }
             default:
@@ -1413,9 +1485,28 @@ static Value builtin_array_set(Value *args) {
                 exit(1);
             }
             ((Value*)arr->data)[index] = args[2];
+            if (!eval_owns_shadow_array(arr))
+                eval_export_shadow_value(args[2]);
+            else env_share_owned_store(eval_store_environment(), args[0], args[2]);
+            break;
+        case VAL_HASHMAP:
+            if (args[2].type != VAL_HASHMAP && args[2].type != VAL_INT) return create_void();
+            ((long long *)arr->data)[index] = args[2].as.int_val;
+            if (!eval_owns_shadow_array(arr)) eval_export_shadow_value(args[2]);
+            else env_share_owned_store(eval_store_environment(), args[0], args[2]);
             break;
         case VAL_INT:
-            if (args[2].type != VAL_INT) {
+            if (args[2].type == VAL_HASHMAP && arr->is_byte_array) {
+                fputs("I require an integer byte-array element.\n", stderr);
+                return create_void();
+            }
+            if (args[2].type == VAL_HASHMAP) {
+                if (eval_owns_shadow_array(arr)) {
+                    arr->element_type = VAL_HASHMAP;
+                    env_share_owned_store(eval_store_environment(), args[0], args[2]);
+                } else eval_export_shadow_value(args[2]);
+            }
+            if (args[2].type != VAL_INT && args[2].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: Type mismatch in array_set\n");
                 return create_void();
             }
@@ -1458,6 +1549,9 @@ static Value builtin_array_set(Value *args) {
                     args[2].as.struct_val->field_values,
                     args[2].as.struct_val->field_count);
                 ((StructValue**)arr->data)[index] = copy.as.struct_val;
+                if (!eval_owns_shadow_array(arr))
+                    eval_export_shadow_value(copy);
+                else env_share_owned_store(eval_store_environment(), args[0], copy);
             }
             break;
         default:
@@ -1503,6 +1597,7 @@ static Value builtin_array_slice(Value *args) {
                 for (int64_t i = 0; i < out_len; i++)
                     ((Value*)out.as.array_val->data)[i] = ((Value*)arr->data)[start + i];
                 break;
+            case VAL_HASHMAP:
             case VAL_INT:
                 for (int64_t i = 0; i < out_len; i++) {
                     ((long long*)out.as.array_val->data)[i] = ((long long*)arr->data)[start + i];
@@ -1564,6 +1659,7 @@ static Value builtin_array_slice(Value *args) {
                     Value copy = eval_create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
                     StructValue *sv_copy = copy.as.struct_val;
                     dyn_array_push_struct(out, &sv_copy, sizeof(StructValue*));
+                    eval_export_shadow_value(copy);
                     break;
                 }
                 default:
@@ -1613,6 +1709,7 @@ static size_t static_array_element_width(ValueType type) {
     switch (type) {
         case VAL_ARRAY:
         case VAL_FUNCTION: return sizeof(Value);
+        case VAL_HASHMAP:
         case VAL_INT: return sizeof(long long);
         case VAL_FLOAT: return sizeof(double);
         case VAL_BOOL: return sizeof(bool);
@@ -1648,10 +1745,15 @@ static Value builtin_array_push(Value *args) {
     
     if (args[0].type == VAL_ARRAY) {
         Array *arr = args[0].as.array_val;
+        /* An owned map store supplies explicit element provenance; integer bits do not. */
+        if (!arr->is_byte_array && arr->element_type == VAL_INT && args[1].type == VAL_HASHMAP && eval_owns_shadow_array(arr))
+            arr->element_type = VAL_HASHMAP;
         /* I keep the shared Array identity when its first value establishes
          * storage. Empty literals start with an integer placeholder type. */
+        ValueType pushed_type = args[1].type;
+        if (pushed_type == VAL_HASHMAP && !eval_owns_shadow_array(arr)) pushed_type = VAL_INT;
         ValueType element_type = arr->length == 0 && !arr->is_byte_array
-            ? (args[1].type == VAL_DYN_ARRAY ? VAL_ARRAY : args[1].type)
+            ? (pushed_type == VAL_DYN_ARRAY ? VAL_ARRAY : pushed_type)
             : arr->element_type;
         size_t width = static_array_element_width(element_type);
         if (arr->length == 0 && element_type != arr->element_type) {
@@ -1662,7 +1764,10 @@ static Value builtin_array_push(Value *args) {
         }
         bool nested_value = arr->element_type == VAL_ARRAY &&
             (args[1].type == VAL_ARRAY || args[1].type == VAL_DYN_ARRAY);
-        if ((!nested_value && args[1].type != arr->element_type) || arr->length == INT_MAX ||
+        bool map_view = !arr->is_byte_array &&
+            ((arr->element_type == VAL_HASHMAP && args[1].type == VAL_INT) ||
+             (arr->element_type == VAL_INT && args[1].type == VAL_HASHMAP));
+        if ((!nested_value && !map_view && args[1].type != arr->element_type) || arr->length == INT_MAX ||
             (size_t)arr->length + 1 > SIZE_MAX / width) {
             fprintf(stderr, "I cannot append this value to the array.\n");
             exit(1);
@@ -1700,6 +1805,10 @@ static Value builtin_array_push(Value *args) {
     
     /* Push element */
     switch (value_type) {
+        case VAL_HASHMAP:
+            eval_export_shadow_value(args[1]);
+            dyn_array_push_int(arr, args[1].as.int_val);
+            break;
         case VAL_INT:
             if (byte_value) dyn_array_push_u8(arr, (uint8_t)args[1].as.int_val);
             else dyn_array_push_int(arr, args[1].as.int_val);
@@ -1723,6 +1832,7 @@ static Value builtin_array_push(Value *args) {
                 args[1].as.struct_val->field_count);
             StructValue *sv_copy = copy.as.struct_val;
             dyn_array_push_struct(arr, &sv_copy, sizeof(StructValue*));
+            eval_export_shadow_value(copy);
             break;
         }
         default:
@@ -1847,6 +1957,7 @@ static DynArray *builtin_scalar_array(Value value) {
     if (source->length < 0 || (source->length && !source->data)) return NULL;
     ElementType type;
     switch (source->element_type) {
+        case VAL_HASHMAP: type = ELEM_INT; break;
         case VAL_INT: type = source->is_byte_array ? ELEM_U8 : ELEM_INT; break;
         case VAL_FLOAT: type = ELEM_FLOAT; break;
         case VAL_BOOL: type = ELEM_BOOL; break;
@@ -1857,6 +1968,9 @@ static DynArray *builtin_scalar_array(Value value) {
     if (!result) return NULL;
     for (int i = 0; i < source->length; i++) {
         switch (source->element_type) {
+            case VAL_HASHMAP:
+                dyn_array_push_int(result, ((long long *)source->data)[i]);
+                break;
             case VAL_INT:
                 if (source->is_byte_array) dyn_array_push_u8(result, (uint8_t)((long long *)source->data)[i]);
                 else dyn_array_push_int(result, ((long long *)source->data)[i]);
@@ -1921,7 +2035,7 @@ static Value builtin_array_contains(Value *args) {
     for (int64_t i = 0; i < len; i++) {
         switch (t) {
             case ELEM_INT:
-                if (args[1].type == VAL_INT && dyn_array_get_int(arr, i) == args[1].as.int_val)
+                if ((args[1].type == VAL_INT || args[1].type == VAL_HASHMAP) && dyn_array_get_int(arr, i) == args[1].as.int_val)
                     return create_bool(true);
                 break;
             case ELEM_U8:
@@ -1958,7 +2072,7 @@ static Value builtin_array_index_of(Value *args) {
     for (int64_t i = 0; i < len; i++) {
         switch (t) {
             case ELEM_INT:
-                if (args[1].type == VAL_INT && dyn_array_get_int(arr, i) == args[1].as.int_val)
+                if ((args[1].type == VAL_INT || args[1].type == VAL_HASHMAP) && dyn_array_get_int(arr, i) == args[1].as.int_val)
                     return create_int(i);
                 break;
             case ELEM_U8:
@@ -2180,6 +2294,7 @@ static Value builtin_map(Value *args, Environment *env) {
         switch (signature ? signature->return_type : transform->return_type) {
             case TYPE_U8: result_type = VAL_INT; byte_result = true; break;
             case TYPE_BSTRING: result_type = VAL_BSTRING; break;
+            case TYPE_HASHMAP: result_type = VAL_HASHMAP; break;
             case TYPE_INT: result_type = VAL_INT; break;
             case TYPE_FLOAT: result_type = VAL_FLOAT; break;
             case TYPE_BOOL: result_type = VAL_BOOL; break;
@@ -2213,6 +2328,7 @@ static Value builtin_map(Value *args, Environment *env) {
                 case VAL_BSTRING:
                     elem = eval_bstring_borrow(((void **)input_arr->data)[i]);
                     break;
+                case VAL_HASHMAP:
                 case VAL_INT:
                     elem.as.int_val = ((long long*)input_arr->data)[i];
                     break;
@@ -2247,7 +2363,7 @@ static Value builtin_map(Value *args, Environment *env) {
             /* Call transform function with this element */
             Value call_args[1];
             call_args[0] = elem;
-            Value transformed = call_function(transform_fn_name, call_args, 1, env);
+            Value transformed = eval_call_function_internal(transform_fn_name, call_args, 1, env);
             if (elem.type == VAL_FUNCTION) discard_array_callable(elem);
             if (transformed.is_return) {
                 discard_partial_owned_array(output_arr, (int)i);
@@ -2271,6 +2387,10 @@ static Value builtin_map(Value *args, Environment *env) {
                         return create_void();
                     }
                     ((Value*)output_arr->data)[i] = transformed;
+                    break;
+                case VAL_HASHMAP:
+                    if (transformed.type != VAL_HASHMAP && transformed.type != VAL_INT) return create_void();
+                    ((long long *)output_arr->data)[i] = transformed.as.int_val;
                     break;
                 case VAL_INT:
                     if (transformed.type != VAL_INT) {
@@ -2358,12 +2478,14 @@ static Value builtin_map(Value *args, Environment *env) {
 
         ElementType output_type = byte_result ? ELEM_U8 : result_type == VAL_VOID ? elem_type : value_type_to_elem_type(result_type);
         bool binary_output = result_type == VAL_BSTRING;
-        if (binary_output && len > INT_MAX) {
-            fprintf(stderr, "I cannot represent this interpreted binary-string array length.\n");
+        bool map_output = result_type == VAL_HASHMAP;
+        bool typed_output = binary_output || map_output;
+        if (typed_output && len > INT_MAX) {
+            fprintf(stderr, "I cannot represent this interpreted typed array length.\n");
             return create_void();
         }
-        Value binary_array = binary_output ? eval_create_array(VAL_BSTRING, (int)len, (int)len) : create_void();
-        DynArray *output_arr = binary_output ? NULL : dyn_array_new(output_type);
+        Value typed_array = typed_output ? eval_create_array(result_type, (int)len, (int)len) : create_void();
+        DynArray *output_arr = typed_output ? NULL : dyn_array_new(output_type);
 
         /* Apply transform to each element */
         for (int64_t i = 0; i < len; i++) {
@@ -2411,20 +2533,29 @@ static Value builtin_map(Value *args, Environment *env) {
             /* Call transform function */
             Value call_args[1];
             call_args[0] = elem;
-            Value transformed = call_function(transform_fn_name, call_args, 1, env);
+            Value transformed = eval_call_function_internal(transform_fn_name, call_args, 1, env);
             if (transformed.is_return) {
-                if (binary_output) discard_partial_owned_array(binary_array.as.array_val, (int)i);
+                if (typed_output) discard_partial_owned_array(typed_array.as.array_val, (int)i);
                 else gc_release(output_arr);
                 return transformed;
             }
             
+            if (map_output) {
+                if (transformed.type != VAL_HASHMAP && transformed.type != VAL_INT) {
+                    discard_partial_owned_array(typed_array.as.array_val, (int)i);
+                    fputs("I require the transform's declared map result.\n", stderr);
+                    return create_void();
+                }
+                ((long long *)typed_array.as.array_val->data)[i] = transformed.as.int_val;
+                continue;
+            }
             if (binary_output) {
                 if (transformed.type != VAL_BSTRING) {
-                    discard_partial_owned_array(binary_array.as.array_val, (int)i);
+                    discard_partial_owned_array(typed_array.as.array_val, (int)i);
                     fprintf(stderr, "I require a binary-string result in map.\n");
                     return create_void();
                 }
-                ((void **)binary_array.as.array_val->data)[i] = transformed.as.bstring_val;
+                ((void **)typed_array.as.array_val->data)[i] = transformed.as.bstring_val;
                 continue;
             }
             /* Push transformed value to output array */
@@ -2474,6 +2605,7 @@ static Value builtin_map(Value *args, Environment *env) {
                     Value copy = eval_create_struct(record->struct_name, record->field_names,
                                                record->field_values, record->field_count);
                     dyn_array_push_struct(output_arr, &copy.as.struct_val, sizeof(StructValue*));
+                    eval_export_shadow_value(copy);
                     break;
                 }
                 case ELEM_ARRAY:
@@ -2488,7 +2620,7 @@ static Value builtin_map(Value *args, Environment *env) {
             }
         }
         
-        return binary_output ? binary_array : create_dyn_array(output_arr);
+        return typed_output ? typed_array : create_dyn_array(output_arr);
     }
     
     fprintf(stderr, "Error: map() requires an array as first argument\n");
@@ -2518,7 +2650,7 @@ static Value builtin_filter(Value *args, Environment *env) {
                 return create_void();
             }
             Value element = copy_array_callable(((Value*)input->data)[i]);
-            Value predicate = call_function(pred_fn_name, &element, 1, env);
+            Value predicate = eval_call_function_internal(pred_fn_name, &element, 1, env);
             if (predicate.is_return || predicate.type != VAL_BOOL) {
                 discard_array_callable(element);
                 discard_partial_owned_array(output, output->length);
@@ -2556,6 +2688,7 @@ static Value builtin_filter(Value *args, Environment *env) {
                 case VAL_BSTRING:
                     elem = eval_bstring_borrow(((void **)input_arr->data)[i]);
                     break;
+                case VAL_HASHMAP:
                 case VAL_INT:
                     elem.as.int_val = ((long long*)input_arr->data)[i];
                     break;
@@ -2582,7 +2715,7 @@ static Value builtin_filter(Value *args, Environment *env) {
 
             Value call_args[1];
             call_args[0] = elem;
-            Value pred = call_function(pred_fn_name, call_args, 1, env);
+            Value pred = eval_call_function_internal(pred_fn_name, call_args, 1, env);
             if (pred.is_return) {
                 free(keep);
                 return pred;
@@ -2608,6 +2741,7 @@ static Value builtin_filter(Value *args, Environment *env) {
                 case VAL_BSTRING:
                     ((void **)output_arr->data)[out_i] = ((void **)input_arr->data)[i];
                     break;
+                case VAL_HASHMAP:
                 case VAL_INT:
                     ((long long*)output_arr->data)[out_i] = ((long long*)input_arr->data)[i];
                     break;
@@ -2687,7 +2821,7 @@ static Value builtin_filter(Value *args, Environment *env) {
 
             Value call_args[1];
             call_args[0] = elem;
-            Value pred = call_function(pred_fn_name, call_args, 1, env);
+            Value pred = eval_call_function_internal(pred_fn_name, call_args, 1, env);
             if (pred.is_return) {
                 gc_release(output_arr);
                 return pred;
@@ -2720,6 +2854,7 @@ static Value builtin_filter(Value *args, Environment *env) {
                     Value copy = eval_create_struct(record->struct_name, record->field_names,
                                                record->field_values, record->field_count);
                     dyn_array_push_struct(output_arr, &copy.as.struct_val, sizeof(StructValue*));
+                    eval_export_shadow_value(copy);
                     break;
                 }
                 case ELEM_ARRAY:
@@ -2766,6 +2901,7 @@ static Value builtin_reduce(Value *args, Environment *env) {
                 case VAL_BSTRING:
                     elem = eval_bstring_borrow(((void **)arr->data)[i]);
                     break;
+                case VAL_HASHMAP:
                 case VAL_INT:
                     elem.as.int_val = ((long long*)arr->data)[i];
                     break;
@@ -2801,7 +2937,7 @@ static Value builtin_reduce(Value *args, Environment *env) {
             Value call_args[2];
             call_args[0] = accumulator;
             call_args[1] = elem;
-            Value next = call_function(combine_fn_name, call_args, 2, env);
+            Value next = eval_call_function_internal(combine_fn_name, call_args, 2, env);
             if (elem.type == VAL_FUNCTION) discard_array_callable(elem);
             if (accumulator.type == VAL_FUNCTION) discard_array_callable(accumulator);
             accumulator = next;
@@ -2894,7 +3030,7 @@ static Value builtin_reduce(Value *args, Environment *env) {
             Value call_args[2];
             call_args[0] = accumulator;
             call_args[1] = elem;
-            accumulator = call_function(combine_fn_name, call_args, 2, env);
+            accumulator = eval_call_function_internal(combine_fn_name, call_args, 2, env);
             if (accumulator.is_return) return accumulator;
         }
 
@@ -2914,6 +3050,7 @@ static bool is_truthy(Value val) {
     switch (val.type) {
         case VAL_BOOL:
             return val.as.bool_val;
+        case VAL_HASHMAP:
         case VAL_INT:
             return val.as.int_val != 0;
         case VAL_FLOAT:
@@ -3368,8 +3505,12 @@ static Value eval_prefix_op(ASTNode *node, Environment *env) {
         }
 
         bool equal = false;
-        if (left.type == right.type) {
+        if ((left.type == VAL_HASHMAP && right.type == VAL_INT) ||
+            (left.type == VAL_INT && right.type == VAL_HASHMAP)) {
+            equal = left.as.int_val == right.as.int_val;
+        } else if (left.type == right.type) {
             switch (left.type) {
+                case VAL_HASHMAP:
                 case VAL_INT: equal = left.as.int_val == right.as.int_val; break;
                 case VAL_FLOAT: equal = left.as.float_val == right.as.float_val; break;
                 case VAL_BOOL: equal = left.as.bool_val == right.as.bool_val; break;
@@ -3387,9 +3528,12 @@ static Value eval_prefix_op(ASTNode *node, Environment *env) {
                             Value left_field = left_sv->field_values[i];
                             Value right_field = right_sv->field_values[i];
                             /* Recursively compare field values (simplified - only int/float/bool/string) */
-                            if (left_field.type != right_field.type) {
+                            if ((left_field.type == VAL_HASHMAP && right_field.type == VAL_INT) ||
+                                (left_field.type == VAL_INT && right_field.type == VAL_HASHMAP)) {
+                                equal = left_field.as.int_val == right_field.as.int_val;
+                            } else if (left_field.type != right_field.type) {
                                 equal = false;
-                            } else if (left_field.type == VAL_INT) {
+                            } else if ((left_field.type == VAL_INT || left_field.type == VAL_HASHMAP)) {
                                 equal = left_field.as.int_val == right_field.as.int_val;
                             } else if (left_field.type == VAL_FLOAT) {
                                 equal = left_field.as.float_val == right_field.as.float_val;
@@ -3414,6 +3558,7 @@ static Value eval_prefix_op(ASTNode *node, Environment *env) {
                         equal = true;
                         for (int i = 0; i < left_arr->length && equal; i++) {
                             switch (left_arr->element_type) {
+                                case VAL_HASHMAP:
                                 case VAL_INT:
                                     equal = ((long long*)left_arr->data)[i] == ((long long*)right_arr->data)[i];
                                     break;
@@ -3511,6 +3656,8 @@ static Value eval_call(ASTNode *node, Environment *env) {
 }
 
 /* I dispatch already evaluated arguments without owning their carrier. */
+static void discard_copied_binding_literal(ASTNode *expression, Value value, const Symbol *binding);
+
 static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *name,
                                  EvalCallName call_name, Value *args) {
     /* I retain contextual lookup before arguments. Here I resolve only a
@@ -3595,8 +3742,8 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     if (call_name == EVAL_CALL_result_unwrap) return eval_copy_projected_value(builtin_result_unwrap(args));
     if (call_name == EVAL_CALL_result_unwrap_err) return eval_copy_projected_value(builtin_result_unwrap_err(args));
     if (call_name == EVAL_CALL_result_unwrap_or) return eval_result_unwrap_or(args, env);
-    if (call_name == EVAL_CALL_result_map) return builtin_result_map(args, env);
-    if (call_name == EVAL_CALL_result_and_then) return builtin_result_and_then(args, env);
+    if (call_name == EVAL_CALL_result_map) return builtin_result_map_internal(args, env);
+    if (call_name == EVAL_CALL_result_and_then) return builtin_result_and_then_internal(args, env);
 
     /* GPU built-in stubs — return 0 in interpreter; real impl is in PTX backend */
     if (call_name == EVAL_CALL_thread_id_x) return create_int(0);
@@ -4066,6 +4213,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     if (call_name == EVAL_CALL_list_int_push) {
         List_int *list = (List_int*)args[0].as.int_val;
         list_int_push(list, args[1].as.int_val);
+        eval_export_shadow_value(args[1]);
         return create_void();
     }
     if (call_name == EVAL_CALL_list_int_pop) {
@@ -4079,11 +4227,13 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     if (call_name == EVAL_CALL_list_int_set) {
         List_int *list = (List_int*)args[0].as.int_val;
         list_int_set(list, args[1].as.int_val, args[2].as.int_val);
+        eval_export_shadow_value(args[2]);
         return create_void();
     }
     if (call_name == EVAL_CALL_list_int_insert) {
         List_int *list = (List_int*)args[0].as.int_val;
         list_int_insert(list, args[1].as.int_val, args[2].as.int_val);
+        eval_export_shadow_value(args[2]);
         return create_void();
     }
     if (call_name == EVAL_CALL_list_int_remove) {
@@ -4375,11 +4525,14 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                         }
                     }
                     Value tracked = create_void(); tracked.type = VAL_STRUCT; tracked.as.struct_val = sv_copy;
+                    env_journal_record(g_value_owner, tracked, false);
                     env_carrier_track(g_carrier_environment, tracked, false);
                     list_int_push(list, (int64_t)sv_copy);
+                    eval_export_shadow_value(tracked);
                 } else {
                     /* For non-struct types, store as int */
                     list_int_push(list, args[1].as.int_val);
+                    eval_export_shadow_value(args[1]);
                 }
                 return create_void();
             }
@@ -4450,11 +4603,13 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             if (strcmp(operation, "set") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
                 list_int_set(list, args[1].as.int_val, args[2].as.int_val);
+                eval_export_shadow_value(args[2]);
                 return create_void();
             }
             if (strcmp(operation, "insert") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
                 list_int_insert(list, args[1].as.int_val, args[2].as.int_val);
+                eval_export_shadow_value(args[2]);
                 return create_void();
             }
             if (strcmp(operation, "remove") == 0) {
@@ -4828,7 +4983,9 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             }
 
             NLHashMapCore *hm = eval_hm_alloc(kt, vt, 16);
-            return create_int((long long)hm);
+            Value value = create_int((long long)(intptr_t)hm); value.type = VAL_HASHMAP;
+            if (hm) env_journal_record(env, value, false);
+            return value;
         }
 
         if (call_name == EVAL_CALL_map_put || call_name == EVAL_CALL_map_set) {
@@ -4836,7 +4993,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: %s requires 3 arguments\n", name);
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: %s expects HashMap as first argument\n", name);
                 return create_void();
             }
@@ -4902,7 +5059,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: map_get requires 2 arguments\n");
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: map_get expects HashMap as first argument\n");
                 return create_void();
             }
@@ -4926,7 +5083,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: map_has requires 2 arguments\n");
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: map_has expects HashMap as first argument\n");
                 return create_void();
             }
@@ -4942,7 +5099,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: map_remove requires 2 arguments\n");
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: map_remove expects HashMap as first argument\n");
                 return create_void();
             }
@@ -4964,7 +5121,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: %s requires 1 argument\n", name);
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: %s expects HashMap as first argument\n", name);
                 return create_void();
             }
@@ -4977,13 +5134,15 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: %s requires 1 argument\n", name);
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: %s expects HashMap as first argument\n", name);
                 return create_void();
             }
             NLHashMapCore *hm = (NLHashMapCore*)args[0].as.int_val;
             if (!hm) return create_void();
             if (call_name == EVAL_CALL_map_free) {
+                Value owned = create_int((long long)(intptr_t)hm); owned.type = VAL_HASHMAP;
+                env_export_shadow_value(env, owned);
                 eval_hm_free(hm);
             } else {
                 eval_hm_clear(hm);
@@ -4996,7 +5155,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 fprintf(stderr, "Error: %s requires 1 argument\n", name);
                 return create_void();
             }
-            if (args[0].type != VAL_INT) {
+            if (args[0].type != VAL_INT && args[0].type != VAL_HASHMAP) {
                 fprintf(stderr, "Error: %s expects HashMap as first argument\n", name);
                 return create_void();
             }
@@ -5072,6 +5231,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                     }
                     int64_t value_ptr = (int64_t)args[1].as.struct_val;  /* Store StructValue* as int64_t */
                     dyn_array_push_int(list, value_ptr);
+                    eval_export_shadow_value(args[1]);
                     free(type_name);
                     return create_void();
                 } else if (strcmp(func_suffix, "get") == 0) {
@@ -5133,7 +5293,9 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             ca->arg_count = node->as.call.arg_count;
             /* I await synchronously while the source argument owner stays live. */
             ca->owns_callable_args = false;
+            ca->export_result = false;
             ca->env = env;
+            ca->array_owner = g_shadow_array_owner;
             int coro_id = nano_coro_spawn(coro_trampoline, ca);
             if (coro_id >= 0) {
                 Value result = nano_coro_await_id(coro_id);
@@ -5172,6 +5334,8 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     if (param_names) free(param_names);
 
     /* Create new environment for function */
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = env;
     int old_symbol_count = env->symbol_count;
 
     /* Bind parameters with copies of string values */
@@ -5189,7 +5353,10 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             param_value = create_function(param_value.as.function_val.function_name, sig_copy);
         }
 
-        env_define_var(env, func->params[i].name, func->params[i].type, false, param_value);
+        eval_define_runtime_var(env, func->params[i].name, func->params[i].type, false, param_value);
+        /* I retire a fresh literal only after this binding copied its fields. */
+        discard_copied_binding_literal(node->as.call.args[i], args[i],
+                                       &env->symbols[env->symbol_count - 1]);
     }
 
     /* Execute function body */
@@ -5201,12 +5368,18 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     const char *saved_source_file = env_current_file(env);
     env_set_current_file(env, func->source_file);
     Value result = create_void();
+    bool fresh_literal_record = false;
     for (int i = 0; i < func->body->as.block.count; i++) {
         if (result.type == VAL_FUNCTION) discard_array_callable(result);
         ASTNode *stmt = func->body->as.block.statements[i];
         if (stmt->type == AST_RETURN) {
             if (stmt->as.return_stmt.value) {
                 result = eval_expression(stmt->as.return_stmt.value, env);
+                /* I transfer only this completed constructor's fresh owned root. */
+                fresh_literal_record = stmt->as.return_stmt.value->type == AST_STRUCT_LITERAL &&
+                    result.type == VAL_STRUCT && result.as.struct_val &&
+                    !result.is_return && !result.is_break && !result.is_continue &&
+                    eval_has_tracked_record(result.as.struct_val);
             }
             break;
         }
@@ -5233,7 +5406,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     Value return_value = result;
     if (result.type == VAL_STRING) {
         return_value = eval_create_string(result.as.string_val);
-    } else if (result.type == VAL_STRUCT && result.as.struct_val) {
+    } else if (result.type == VAL_STRUCT && result.as.struct_val && !fresh_literal_record) {
         StructValue *src = result.as.struct_val;
         StructValue *dst = allocate_struct_carrier(src->struct_name, src->field_names,
                                                     src->field_count);
@@ -5251,6 +5424,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
         return_value.is_break = false;
         return_value.is_continue = false;
         return_value.as.struct_val = dst;
+        env_journal_record(g_value_owner, return_value, false);
         env_carrier_track(g_carrier_environment, return_value, false);
     }
 
@@ -5287,6 +5461,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
         }
     }
     env->symbol_count = old_symbol_count;
+    g_value_owner = saved_value_owner;
 
     return return_value;
 }
@@ -5348,6 +5523,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
 
         Value result = call_function_at(func_name, args, node->as.call.arg_count, env,
                                         node->line, node->column);
+        if (result.type == VAL_STRING) g_owned_string_result = result.as.string_val;
         eval_release_call_arguments(args, inline_args, node->as.call.arg_count);
         free(func_name);
         discard_array_callable(func_val);
@@ -5422,7 +5598,9 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         ca->args = spawn_args;
         ca->arg_count = extra_args;
         ca->owns_callable_args = true;
+        ca->export_result = true;
         ca->env = env;
+        ca->array_owner = g_shadow_array_owner;
 
         if (!g_scheduler.initialized) nano_scheduler_init();
         int coro_id = nano_coro_spawn(coro_trampoline, ca);
@@ -5434,6 +5612,9 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             free(ca);
             return create_void();
         }
+
+        for (int i = 0; i < ca->arg_count; ++i)
+            eval_export_shadow_value(ca->args[i]);
 
         Value coro_val;
         memset(&coro_val, 0, sizeof(coro_val));
@@ -5497,23 +5678,49 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
     /* I retain inline storage for small calls and check larger carriers. */
     Value inline_args[EVAL_CALL_INLINE_ARGUMENTS];
     Value *args = eval_call_arguments_acquire(inline_args, node->as.call.arg_count);
+    unsigned char inline_origins[EVAL_CALL_INLINE_ARGUMENTS] = {0};
+    unsigned char *origins = node->as.call.arg_count > EVAL_CALL_INLINE_ARGUMENTS
+        ? calloc((size_t)node->as.call.arg_count, 1) : inline_origins;
+    if (!origins) {
+        eval_release_call_arguments(args, inline_args, 0);
+        fputs("I cannot retain my call argument origins.\n", stderr); exit(1);
+    }
     for (int i = 0; i < node->as.call.arg_count; i++) {
         args[i] = eval_expression(node->as.call.args[i], env);
+        origins[i] = args[i].type == VAL_STRING && args[i].as.string_val == g_owned_string_result;
         if (args[i].is_return) {
             Value result = args[i];
             eval_release_call_arguments(args, inline_args, i);
+            if (origins != inline_origins) free(origins);
             return result;
         }
     }
 
     Value result = eval_evaluated_call(node, env, name, call_name, args);
+    if (result.type == VAL_STRING) {
+        bool alias = false, owned = false;
+        for (int i = 0; i < node->as.call.arg_count; ++i) {
+            if (args[i].type == VAL_STRING && args[i].as.string_val == result.as.string_val) {
+                alias = true; owned = owned || origins[i];
+            }
+        }
+        /* STRING calls return a fresh copy or an argument reference. I retain
+         * the actual selected argument origin for aliasing builtin calls. */
+        g_owned_string_result = !alias || owned ? result.as.string_val : NULL;
+    }
+    if (origins != inline_origins) free(origins);
     eval_release_call_arguments(args, inline_args, node->as.call.arg_count);
     return result;
 }
 
 /* I discard only record/string storage cloned by create_struct. Arrays and
  * other referenced fields remain borrowed, as in that constructor. */
-#define NANO_KEEP_OWNED_RECORD(record) eval_has_tracked_record(record)
+static bool eval_discard_journal_literal(StructValue *record) {
+    Value value = create_void(); value.type = VAL_STRUCT; value.as.struct_val = record;
+    if (env_carrier_owns(g_carrier_environment, value)) return true;
+    return env_journal_discard_fresh(g_value_owner ? g_value_owner : g_shadow_export_environment, value);
+}
+#define NANO_KEEP_OWNED_RECORD(record) eval_discard_journal_literal(record)
 #include "eval/record_carrier_cleanup.inc"
 #undef NANO_KEEP_OWNED_RECORD
 
@@ -5525,6 +5732,20 @@ static void discard_literal_callable_fields(StructValue *record) {
         Value field = record->field_values[i];
         if (field.type == VAL_FUNCTION) discard_array_callable(field);
         else if (field.type == VAL_STRUCT) discard_literal_callable_fields(field.as.struct_val);
+    }
+}
+
+/* I retire only completed literal inputs whose owned fields were copied.
+ * Identifier and call results retain their existing caller/borrowed lifetime. */
+static void discard_record_literal_inputs(ASTNode **expressions, Value *values, int count) {
+    for (int i = 0; i < count; ++i) {
+        Value value = values[i];
+        if (!expressions[i] || expressions[i]->type != AST_STRUCT_LITERAL ||
+            value.type != VAL_STRUCT || !value.as.struct_val ||
+            value.is_return || value.is_break || value.is_continue)
+            continue;
+        discard_literal_callable_fields(value.as.struct_val);
+        discard_literal_record(value.as.struct_val);
     }
 }
 
@@ -5541,11 +5762,17 @@ static void discard_copied_binding_literal(ASTNode *expression, Value value, con
 static void discard_partial_owned_array(Array *array, int initialized) {
     Value tracked = create_void(); tracked.type = VAL_ARRAY; tracked.as.array_val = array;
     if (env_carrier_owns(g_carrier_environment, tracked)) return;
+    bool shadow_owned = env_owns_shadow_array(g_value_owner, array) || eval_owns_shadow_array(array);
     for (int i = 0; i < initialized; i++) {
         if (array->element_type == VAL_FUNCTION) discard_array_callable(((Value *)array->data)[i]);
         else if (array->element_type == VAL_STRING) free(((char **)array->data)[i]);
         else if (array->element_type == VAL_STRUCT)
             discard_literal_record(((StructValue **)array->data)[i]);
+    }
+    if (shadow_owned) {
+        /* I retain only registered storage after releasing initialized payloads. */
+        array->length = 0;
+        return;
     }
     free(array->data);
     free(array);
@@ -5688,6 +5915,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
 
             Value result = call_function_at(qualified_name, args, arg_count, env,
                                             expr->line, expr->column);
+            if (result.type == VAL_STRING) g_owned_string_result = result.as.string_val;
             eval_discard_callable_values(args, arg_count);
             free(args);
             free(qualified_name);
@@ -5734,6 +5962,10 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                     return elem;
                 }
                 
+                if (elem_type == VAL_INT && elem.type == VAL_HASHMAP) {
+                    elem_type = VAL_HASHMAP;
+                    arr.as.array_val->element_type = VAL_HASHMAP;
+                }
                 /* Store element in array data */
                 switch (elem_type) {
                     case VAL_BSTRING:
@@ -5750,6 +5982,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                         }
                         ((Value*)arr.as.array_val->data)[i] = elem;
                         break;
+                    case VAL_HASHMAP:
                     case VAL_INT:
                         ((long long*)arr.as.array_val->data)[i] = elem.as.int_val;
                         break;
@@ -5767,6 +6000,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                         Value copy = eval_create_struct(sv->struct_name, sv->field_names,
                                                    sv->field_values, sv->field_count);
                         ((StructValue**)arr.as.array_val->data)[i] = copy.as.struct_val;
+                        discard_record_literal_inputs(&expr->as.array_literal.elements[i], &elem, 1);
                         break;
                     }
                     default:
@@ -5843,6 +6077,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                                     field_values[i] = eval_expression(expr->as.struct_literal.field_values[i], env);
                                     if (field_values[i].is_return) {
                                         Value result = field_values[i];
+                                        discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, i);
                                         eval_discard_callable_values(field_values, i);
                                         free(field_values);
                                         return result;
@@ -5853,6 +6088,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                             Value result = eval_create_union(union_name_buf, variant_idx, variant_name,
                                                       expr->as.struct_literal.field_names, field_values, field_count);
 
+                            discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, field_count);
                             eval_discard_callable_values(field_values, field_count);
                             if (field_values) free(field_values);
                             return result;
@@ -5904,6 +6140,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                         Value result = merged_values[merged_count];
                         eval_discard_callable_values(merged_values + borrowed_fields,
                                                      merged_count - borrowed_fields);
+                        discard_record_literal_inputs(expr->as.struct_literal.field_values,
+                            merged_values + borrowed_fields, merged_count - borrowed_fields);
                         free(merged_names);
                         free(merged_values);
                         return result;
@@ -5912,6 +6150,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                             &merged_values[merged_count])) {
                         eval_discard_callable_values(merged_values + borrowed_fields,
                                                      merged_count - borrowed_fields + 1);
+                        discard_record_literal_inputs(expr->as.struct_literal.field_values,
+                            merged_values + borrowed_fields, merged_count - borrowed_fields + 1);
                         free(merged_names);
                         free(merged_values);
                         return create_void();
@@ -5927,6 +6167,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                                              merged_names, merged_values, merged_count);
                 eval_discard_callable_values(merged_values + borrowed_fields,
                                              merged_count - borrowed_fields);
+                discard_record_literal_inputs(expr->as.struct_literal.field_values,
+                    merged_values + borrowed_fields, merged_count - borrowed_fields);
                 free(merged_names);
                 free(merged_values);
                 return result;
@@ -5952,12 +6194,14 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                 if (field_values[i].is_return) {
                     Value result = field_values[i];
                     eval_discard_callable_values(field_values, i);
+                    discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, i);
                     free(field_names);
                     free(field_values);
                     return result;
                 }
                 if (!eval_record_field_context(struct_def, field_names[i], &field_values[i])) {
                     eval_discard_callable_values(field_values, i + 1);
+                    discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, i + 1);
                     free(field_names);
                     free(field_values);
                     return create_void();
@@ -5971,6 +6215,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
             
             /* I retire copied callable expression inputs, not borrowed containers. */
             eval_discard_callable_values(field_values, field_count);
+            discard_record_literal_inputs(expr->as.struct_literal.field_values, field_values, field_count);
             free(field_names);
             free(field_values);
             
@@ -6048,7 +6293,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
             StructValue *sv = obj.as.struct_val;
             
             Value field = eval_record_field_value(sv, field_name);
-            if (field.type == VAL_STRING) { env_carrier_track_string(env, field); return field; }
+            if (field.type == VAL_STRING) { g_owned_string_result = field.as.string_val; env_carrier_track_string(env, field); return field; }
             return eval_borrowed_value(field);
         }
 
@@ -6078,6 +6323,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                     field_values[i] = eval_expression(expr->as.union_construct.field_values[i], env);
                     if (field_values[i].is_return) {
                         Value result = field_values[i];
+                        discard_record_literal_inputs(expr->as.union_construct.field_values, field_values, i);
                         eval_discard_callable_values(field_values, i);
                         free(field_names);
                         free(field_values);
@@ -6089,7 +6335,8 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
             Value result = eval_create_union(union_name, variant_idx, variant_name,
                                        field_names, field_values, field_count);
             
-            /* Free temporary arrays after their callable inputs were copied. */
+            /* I retire completed literal and callable inputs after copying. */
+            discard_record_literal_inputs(expr->as.union_construct.field_values, field_values, field_count);
             eval_discard_callable_values(field_values, field_count);
             if (field_count > 0) {
                 free(field_names);
@@ -6147,7 +6394,12 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                         } else {
                             binding_value = create_void();
                         }
-                        env_define_var(env, binding, TYPE_STRUCT, false, binding_value);
+                        eval_define_runtime_var(env, binding, TYPE_STRUCT, false, binding_value);
+                        /* I copied this fresh payload template into the binding. */
+                        if (binding_value.type == VAL_STRUCT) {
+                            discard_literal_callable_fields(binding_value.as.struct_val);
+                            discard_literal_record(binding_value.as.struct_val);
+                        }
                     }
                 }
 
@@ -6376,11 +6628,30 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                 }
             }
             Environment *henv = frame->env;
+            Environment *saved_value_owner = g_value_owner;
+            Environment *saved_export_environment = g_shadow_export_environment;
+            Environment *saved_array_owner = g_shadow_array_owner;
+            bool foreign_handler = henv != env;
+            if (foreign_handler && (env_carrier_enabled(env) || env_carrier_enabled(henv))) {
+                eval_discard_callable_values(args, count);
+                free(args);
+                fputs("I do not support foreign handler environments with private carriers.\n", stderr);
+                return create_void();
+            }
+            if (foreign_handler)
+                for (int i = 0; i < count; ++i) env_share_value_graph(env, henv, args[i]);
+            if (foreign_handler) {
+                /* I construct and export in the captured environment. I keep
+                 * an unowned caller unowned and restore its extent afterward. */
+                if (g_value_owner) g_value_owner = henv;
+                g_shadow_export_environment = henv;
+                if (g_shadow_array_owner) g_shadow_array_owner = henv;
+            }
             int saved_sym = henv->symbol_count;
             for (int i = 0; i < count; i++) {
                 const char *param = frame->handler_param_groups
                     ? frame->handler_param_groups[arm_idx][i] : legacy_param;
-                env_define_var(henv, param, TYPE_UNKNOWN, false, args[i]);
+                eval_define_runtime_var(henv, param, TYPE_UNKNOWN, false, args[i]);
             }
             free(args);
 
@@ -6395,6 +6666,13 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
                     discard_array_callable(henv->symbols[i].value);
             }
             eval_pop_binding_metadata(henv, saved_sym);
+            if (foreign_handler)
+                env_share_value_graph(henv, env, handler_result);
+            if (foreign_handler) {
+                g_value_owner = saved_value_owner;
+                g_shadow_export_environment = saved_export_environment;
+                g_shadow_array_owner = saved_array_owner;
+            }
 
             /* I preserve lexical returns; ordinary final values resume perform. */
             handler_result.is_break    = false;
@@ -6436,20 +6714,24 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                 }
             }
 
+            Environment *binding_owner = g_value_owner;
+            if (stmt->checked_global) g_value_owner = NULL;
             Value value = eval_expression(stmt->as.let.value, env);
             /* If the RHS propagates a return (e.g. via the ? operator), forward it. */
             if (value.is_return || value.is_break || value.is_continue) {
+                g_value_owner = binding_owner;
                 return value;
             }
             if (value.type == VAL_ARRAY && stmt->as.let.element_type == TYPE_U8)
                 value.as.array_val->is_byte_array = true;
-            env_define_evaluated_var(env,
+            env_define_evaluated_runtime_var(env,
                                          stmt->as.let.name,
                                          stmt->as.let.var_type,
                                          stmt->as.let.element_type,
                                          stmt->as.let.type_info,
                                          stmt->as.let.is_mut,
-                                         value, stmt->as.let.value);
+                                         value, stmt->as.let.value, g_value_owner == env);
+            g_value_owner = binding_owner;
             if (stmt->checked_global) {
                 Symbol *global = &env->symbols[env->symbol_count - 1];
                 global->is_global = true;
@@ -6480,9 +6762,12 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                     StructValue *record = owner->value.as.struct_val;
                     for (int i = 0; i < record->field_count; ++i) {
                         if (!strcmp(record->field_names[i], stmt->as.set.field_name)) {
-                            /* I defer field retirement until complete carrier ownership
-                             * is established, including borrowed C/API records. */
+                            bool owned = env_journal_owns(env, owner->value);
+                            bool fresh_string = value.type == VAL_STRING && value.as.string_val == g_owned_string_result;
+                            env_journal_store_field(env, owner->value, i, value, fresh_string);
                             record->field_values[i] = value;
+                            if (!owned || (g_shadow_export_environment && g_shadow_export_environment != env))
+                                eval_export_shadow_value(value);
                             return create_void();
                         }
                     }
@@ -6554,7 +6839,7 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                 long long end = end_val.as.int_val;
 
                 int loop_var_index = env->symbol_count;
-                env_define_var(env, loop_var, TYPE_INT, false, create_int(start));
+                eval_define_runtime_var(env, loop_var, TYPE_INT, false, create_int(start));
 
                 Value result = create_void();
                 NlCarrierScopeMark root_mark = env_carrier_scopes_enabled(env) ? env_carrier_root_mark(env) : (NlCarrierScopeMark){0};
@@ -6587,7 +6872,7 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                 if (iter_val.is_return) return iter_val;
 
                 int loop_var_index = env->symbol_count;
-                env_define_var(env, loop_var, TYPE_INT, true, create_void());
+                eval_define_runtime_var(env, loop_var, TYPE_INT, true, create_void());
 
                 Value result = create_void();
                 NlCarrierScopeMark root_mark = env_carrier_scopes_enabled(env) ? env_carrier_root_mark(env) : (NlCarrierScopeMark){0};
@@ -6602,6 +6887,7 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
                         switch (arr->element_type) {
                             case VAL_ARRAY: elem = ((Value *)arr->data)[idx]; break;
                             case VAL_BSTRING: elem = eval_bstring_borrow(((void **)arr->data)[idx]); break;
+                            case VAL_HASHMAP: elem = create_int(((long long*)arr->data)[idx]); elem.type = VAL_HASHMAP; break;
                             case VAL_INT:    elem = create_int(((long long*)arr->data)[idx]); break;
                             case VAL_FLOAT:  elem = create_float(((double*)arr->data)[idx]); break;
                             case VAL_BOOL:   elem = create_bool(((bool*)arr->data)[idx]); break;
@@ -6803,9 +7089,9 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
             for (int i = 0; i < stmt->as.par_let.count; i++) {
                 Value v = eval_expression(stmt->as.par_let.values[i], env);
                 if (v.is_return || v.is_break || v.is_continue) return v;
-                env_define_var_with_type_info(env,
+                env_define_evaluated_runtime_var(env,
                     stmt->as.par_let.names[i],
-                    TYPE_UNKNOWN, TYPE_UNKNOWN, NULL, false, v);
+                    TYPE_UNKNOWN, TYPE_UNKNOWN, NULL, false, v, stmt->as.par_let.values[i], g_value_owner == env);
             }
             /* Evaluate body with all bindings in scope */
             return eval_expression(stmt->as.par_let.body, env);
@@ -7018,6 +7304,12 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
         fprintf(stdout, "Running shadow tests...\n");
     }
 
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = NULL;
+    Environment *saved_array_owner = g_shadow_array_owner;
+    Environment *saved_export_environment = g_shadow_export_environment;
+    g_shadow_array_owner = env;
+    g_shadow_export_environment = env;
     bool all_passed = true;
     g_in_shadow_tests = true;
 
@@ -7108,7 +7400,9 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
                 bool trace_clock = trace_shadows && clock_gettime(CLOCK_MONOTONIC, &trace_start) == 0;
                 if (trace_shadows)
                     shadow_trace_event("shadow-start", func_name, file, item->line, 0, 0);
+                g_value_owner = env;
                 Value shadow_result = eval_statement(item->as.shadow.body, env);
+                g_value_owner = NULL;
                 if (shadow_result.type == VAL_FUNCTION) discard_array_callable(shadow_result);
                 if (trace_shadows) {
                     double elapsed = -1;
@@ -7181,12 +7475,15 @@ bool run_shadow_tests_scope(ASTNode *program, Environment *env, ModuleList *modu
     }
     free(failures);
     g_in_shadow_tests = false;
+    g_value_owner = saved_value_owner;
+    g_shadow_array_owner = saved_array_owner;
+    g_shadow_export_environment = saved_export_environment;
 
     return all_passed;
 }
 
 /* Run the entire program (interpreter mode) */
-bool run_program(ASTNode *program, Environment *env) {
+static bool run_program_scoped(ASTNode *program, Environment *env) {
     if (!program || program->type != AST_PROGRAM) {
         fprintf(stderr, "Error: Invalid program\n");
         return false;
@@ -7227,6 +7524,24 @@ bool run_program(ASTNode *program, Environment *env) {
     }
 
     return true;
+}
+
+/* I keep public program evaluation outside a caller's shadow constructor
+ * extent, while transferring existing shadow-owned values at actual writes. */
+bool run_program(ASTNode *program, Environment *env) {
+    const char *saved_string_origin = g_owned_string_result;
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = NULL;
+    Environment *saved_owner = g_shadow_array_owner;
+    Environment *saved_export = g_shadow_export_environment;
+    g_shadow_array_owner = NULL;
+    g_shadow_export_environment = env;
+    bool result = run_program_scoped(program, env);
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
+    g_value_owner = saved_value_owner;
+    g_owned_string_result = saved_string_origin;
+    return result;
 }
 
 /* Call a function by name with arguments */
@@ -7330,6 +7645,8 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     }
 
     /* Save original symbol count to restore environment after function call */
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = env;
     int original_symbol_count = env->symbol_count;
 
     /* Add function parameters to environment with copies of string values */
@@ -7344,7 +7661,7 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
         }
 
         if (param_value.type == VAL_FUNCTION) param_value = copy_array_callable(param_value);
-        env_define_var(env, func->params[i].name, func->params[i].type, false, param_value);
+        eval_define_runtime_var(env, func->params[i].name, func->params[i].type, false, param_value);
     }
 
     /* Execute the function body */
@@ -7394,11 +7711,12 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
         }
     }
     env->symbol_count = original_symbol_count;
+    g_value_owner = saved_value_owner;
 
     return return_value;
 }
 
-Value call_function(const char *name, Value *args, int arg_count, Environment *env) {
+static Value call_function_scoped(const char *name, Value *args, int arg_count, Environment *env) {
     /* A builtin callback inherits its invoking call. Host calls have no location. */
     if (!env_carrier_scopes_enabled(env) && !g_carrier_environment)
         return call_function_at(name, args, arg_count, env,
@@ -7441,12 +7759,60 @@ Value call_function(const char *name, Value *args, int arg_count, Environment *e
     return value;
 }
 
+Value eval_call_function_internal(const char *name, Value *args, int count, Environment *env) {
+    const char *saved_string_origin = g_owned_string_result;
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = env;
+    Environment *saved_export = g_shadow_export_environment;
+    Environment *saved_owner = g_shadow_array_owner;
+    g_shadow_export_environment = env;
+    if (g_shadow_array_owner != env) g_shadow_array_owner = NULL;
+    Value result = call_function_scoped(name, args, count, env);
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
+    g_value_owner = saved_value_owner;
+    g_owned_string_result = saved_string_origin;
+    return result;
+}
+
+Value call_function(const char *name, Value *args, int count, Environment *env) {
+    const char *saved_string_origin = g_owned_string_result;
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = env;
+    Environment *saved_owner = g_shadow_array_owner;
+    Environment *saved_export = g_shadow_export_environment;
+    /* I collect fresh activation temporaries in this environment and transfer
+     * exposed results at the public return. Unregistered caller inputs stay borrowed. */
+    g_shadow_array_owner = env;
+    g_shadow_export_environment = env;
+    Value result = call_function_scoped(name, args, count, env);
+    env_export_c_value(env, &result);
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
+    g_value_owner = saved_value_owner;
+    g_owned_string_result = saved_string_origin;
+    return result;
+}
+
 /* ============================================================================
  * REPL support: public wrappers around static functions
  * ========================================================================== */
 
 Value repl_eval_node(ASTNode *node, Environment *env) {
-    return eval_statement(node, env);
+    const char *saved_string_origin = g_owned_string_result;
+    Environment *saved_value_owner = g_value_owner;
+    g_value_owner = NULL;
+    Environment *saved_owner = g_shadow_array_owner;
+    Environment *saved_export = g_shadow_export_environment;
+    g_shadow_array_owner = NULL;
+    g_shadow_export_environment = env;
+    Value result = eval_statement(node, env);
+    env_export_c_value(env, &result);
+    g_shadow_array_owner = saved_owner;
+    g_shadow_export_environment = saved_export;
+    g_value_owner = saved_value_owner;
+    g_owned_string_result = saved_string_origin;
+    return result;
 }
 
 void repl_print_value(Value val) {

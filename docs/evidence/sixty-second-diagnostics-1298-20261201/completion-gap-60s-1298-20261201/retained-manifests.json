@@ -1,0 +1,22 @@
+{
+  "identities-before.json": {
+    "retained_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/completion-gap-60s-1298-20261201/identities-before.json",
+    "bytes": 1102836,
+    "sha256": "c7de9858811a32ef130614ae94be2ace3789bfd72d5089cb486f74d302076227"
+  },
+  "identities-after.json": {
+    "retained_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/completion-gap-60s-1298-20261201/identities-after.json",
+    "bytes": 1102836,
+    "sha256": "c7de9858811a32ef130614ae94be2ace3789bfd72d5089cb486f74d302076227"
+  },
+  "cache-before.json": {
+    "retained_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/completion-gap-60s-1298-20261201/cache-before.json",
+    "bytes": 99281,
+    "sha256": "af10becb17f4a3270b67d02c27b9fefd17594ab06b181aa2619c93cfdef8dd13"
+  },
+  "cache-after.json": {
+    "retained_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/completion-gap-60s-1298-20261201/cache-after.json",
+    "bytes": 99281,
+    "sha256": "af10becb17f4a3270b67d02c27b9fefd17594ab06b181aa2619c93cfdef8dd13"
+  }
+}

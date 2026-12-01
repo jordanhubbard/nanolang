@@ -1,0 +1,101 @@
+Makefile.gnu:8871: warning: overriding recipe for target 'build-parser-spread-ownership'
+Makefile.gnu:8771: warning: ignoring old recipe for target 'build-parser-spread-ownership'
+
+=================================================================
+==1981159==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xe870e39076d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaafcd5a25274 in allocate_struct_carrier src/env.c:2125
+    #2 0xaafcd5a3fbe4 in create_struct_owned_impl src/env.c:2161
+    #3 0xaafcd5a40644 in env_create_owned_struct src/env.c:2188
+    #4 0xaafcd5a40a78 in env_define_var_impl src/env.c:1469
+    #5 0xaafcd5a414d0 in env_define_runtime_var src/env.c:1583
+    #6 0xaafcd59b5c08 in eval_define_runtime_var src/eval.c:256
+    #7 0xaafcd5a0960c in call_function_at src/eval.c:7654
+    #8 0xaafcd5a0a284 in call_function_scoped src/eval.c:7712
+    #9 0xaafcd59d2f44 in eval_call_function_internal src/eval.c:7760
+    #10 0xaafcd59d3080 in coro_trampoline src/eval.c:85
+    #11 0xaafcd58e94bc in nano_coro_await_id src/coroutine.c:220
+    #12 0xaafcd59ed3ec in eval_evaluated_call src/eval.c:5298
+    #13 0xaafcd59f196c in eval_call_impl src/eval.c:5689
+    #14 0xaafcd59f30d0 in eval_call src/eval.c:3650
+    #15 0xaafcd59f30d0 in eval_expression_impl src/eval.c:5867
+    #16 0xaafcd59fd3c8 in eval_expression src/eval.c:266
+    #17 0xaafcd59fd91c in eval_statement_impl src/eval.c:6709
+    #18 0xaafcd5a05d9c in eval_statement src/eval.c:284
+    #19 0xaafcd5a080e4 in eval_scoped_block src/eval.c:392
+    #20 0xaafcd5a02850 in eval_statement_impl src/eval.c:7018
+    #21 0xaafcd5a05d9c in eval_statement src/eval.c:284
+    #22 0xaafcd5a09740 in call_function_at src/eval.c:7665
+    #23 0xaafcd5a0a284 in call_function_scoped src/eval.c:7712
+    #24 0xaafcd5a11524 in call_function src/eval.c:7778
+    #25 0xaafcd56c1ec8 in main tests/coroutine-probe.c:17
+    #26 0xe870e2a884c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #27 0xe870e2a88594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #28 0xaafcd56a23ec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/san-merge-source/obj/coroutine-probe+0x5423ec) (BuildId: c187d63f9ac56d6f5320ffe146828441b9172f3c)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0xe870e39076d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaafcd5a2528c in allocate_struct_carrier src/env.c:2127
+    #2 0xaafcd5a3fbe4 in create_struct_owned_impl src/env.c:2161
+    #3 0xaafcd5a40644 in env_create_owned_struct src/env.c:2188
+    #4 0xaafcd5a40a78 in env_define_var_impl src/env.c:1469
+    #5 0xaafcd5a414d0 in env_define_runtime_var src/env.c:1583
+    #6 0xaafcd59b5c08 in eval_define_runtime_var src/eval.c:256
+    #7 0xaafcd5a0960c in call_function_at src/eval.c:7654
+    #8 0xaafcd5a0a284 in call_function_scoped src/eval.c:7712
+    #9 0xaafcd59d2f44 in eval_call_function_internal src/eval.c:7760
+    #10 0xaafcd59d3080 in coro_trampoline src/eval.c:85
+    #11 0xaafcd58e94bc in nano_coro_await_id src/coroutine.c:220
+    #12 0xaafcd59ed3ec in eval_evaluated_call src/eval.c:5298
+    #13 0xaafcd59f196c in eval_call_impl src/eval.c:5689
+    #14 0xaafcd59f30d0 in eval_call src/eval.c:3650
+    #15 0xaafcd59f30d0 in eval_expression_impl src/eval.c:5867
+    #16 0xaafcd59fd3c8 in eval_expression src/eval.c:266
+    #17 0xaafcd59fd91c in eval_statement_impl src/eval.c:6709
+    #18 0xaafcd5a05d9c in eval_statement src/eval.c:284
+    #19 0xaafcd5a080e4 in eval_scoped_block src/eval.c:392
+    #20 0xaafcd5a02850 in eval_statement_impl src/eval.c:7018
+    #21 0xaafcd5a05d9c in eval_statement src/eval.c:284
+    #22 0xaafcd5a09740 in call_function_at src/eval.c:7665
+    #23 0xaafcd5a0a284 in call_function_scoped src/eval.c:7712
+    #24 0xaafcd5a11524 in call_function src/eval.c:7778
+    #25 0xaafcd56c1ec8 in main tests/coroutine-probe.c:17
+    #26 0xe870e2a884c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #27 0xe870e2a88594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #28 0xaafcd56a23ec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/san-merge-source/obj/coroutine-probe+0x5423ec) (BuildId: c187d63f9ac56d6f5320ffe146828441b9172f3c)
+
+Indirect leak of 19 byte(s) in 1 object(s) allocated from:
+    #0 0xe870e39076d0 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0xaafcd5a25280 in allocate_struct_carrier src/env.c:2126
+    #2 0xaafcd5a3fbe4 in create_struct_owned_impl src/env.c:2161
+    #3 0xaafcd5a40644 in env_create_owned_struct src/env.c:2188
+    #4 0xaafcd5a40a78 in env_define_var_impl src/env.c:1469
+    #5 0xaafcd5a414d0 in env_define_runtime_var src/env.c:1583
+    #6 0xaafcd59b5c08 in eval_define_runtime_var src/eval.c:256
+    #7 0xaafcd5a0960c in call_function_at src/eval.c:7654
+    #8 0xaafcd5a0a284 in call_function_scoped src/eval.c:7712
+    #9 0xaafcd59d2f44 in eval_call_function_internal src/eval.c:7760
+    #10 0xaafcd59d3080 in coro_trampoline src/eval.c:85
+    #11 0xaafcd58e94bc in nano_coro_await_id src/coroutine.c:220
+    #12 0xaafcd59ed3ec in eval_evaluated_call src/eval.c:5298
+    #13 0xaafcd59f196c in eval_call_impl src/eval.c:5689
+    #14 0xaafcd59f30d0 in eval_call src/eval.c:3650
+    #15 0xaafcd59f30d0 in eval_expression_impl src/eval.c:5867
+    #16 0xaafcd59fd3c8 in eval_expression src/eval.c:266
+    #17 0xaafcd59fd91c in eval_statement_impl src/eval.c:6709
+    #18 0xaafcd5a05d9c in eval_statement src/eval.c:284
+    #19 0xaafcd5a080e4 in eval_scoped_block src/eval.c:392
+    #20 0xaafcd5a02850 in eval_statement_impl src/eval.c:7018
+    #21 0xaafcd5a05d9c in eval_statement src/eval.c:284
+    #22 0xaafcd5a09740 in call_function_at src/eval.c:7665
+    #23 0xaafcd5a0a284 in call_function_scoped src/eval.c:7712
+    #24 0xaafcd5a11524 in call_function src/eval.c:7778
+    #25 0xaafcd56c1ec8 in main tests/coroutine-probe.c:17
+    #26 0xe870e2a884c0 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #27 0xe870e2a88594 in __libc_start_main_impl ../csu/libc-start.c:360
+    #28 0xaafcd56a23ec in _start (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/san-merge-source/obj/coroutine-probe+0x5423ec) (BuildId: c187d63f9ac56d6f5320ffe146828441b9172f3c)
+
+SUMMARY: AddressSanitizer: 83 byte(s) leaked in 3 allocation(s).
+make: *** [Makefile.gnu:8884: test-eval-coroutine-probe] Error 1

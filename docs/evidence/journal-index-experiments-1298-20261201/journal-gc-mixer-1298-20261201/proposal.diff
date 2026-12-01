@@ -1,0 +1,19 @@
+--- a/src/eval/value_journal.inc
++++ b/src/eval/value_journal.inc
+@@ -71,9 +71,14 @@
+     }
+ }
+ static size_t journal_hash(const void *pointer, size_t capacity) {
+-    uintptr_t bits = (uintptr_t)pointer >> 3;
++    /* I mix aligned pointer bits before masking my private journal index. */
++    size_t bits = (size_t)pointer;
+     bits ^= bits >> 16;
+-    return (size_t)(bits * (uintptr_t)0x9e3779b1u) & (capacity - 1);
++    bits *= 0x85ebca6b;
++    bits ^= bits >> 13;
++    bits *= 0xc2b2ae35;
++    bits ^= bits >> 16;
++    return bits & (capacity - 1);
+ }
+ static size_t journal_slot(struct EnvValueJournal *journal, const void *key) {
+     size_t slot = journal_hash(key, journal->slot_count);

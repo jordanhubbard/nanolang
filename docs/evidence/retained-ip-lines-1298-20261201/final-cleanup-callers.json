@@ -1,0 +1,133 @@
+{
+  "explicit_env_clear_samples": 9,
+  "periods": 657322351,
+  "fraction_all_child_periods": 0.027554549303165417,
+  "perf_clock_first_to_last_seconds": 0.16156800001044758,
+  "caller_addresses": [
+    "0xab27f"
+  ],
+  "caller_dwarf": "0x00000000000ab27f\ncheck_interpreted_shadows\n/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/main.c:601 (discriminator 1)\ncompile_file\n/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reusable-metadata-1298-20261201/source/src/main.c:1393 (discriminator 1)\n",
+  "rows": [
+    {
+      "perf_time": "236766.372852",
+      "period": 48549336,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    bc5da7c33e34 env_release_array+0xe4 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c3478b env_reclaim_static_arrays+0x44b (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c34803 env_clear_variables+0x33 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    },
+    {
+      "perf_time": "236766.390165",
+      "period": 62714913,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    bc5da7c33f80 env_release_array+0x230 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c3478b env_reclaim_static_arrays+0x44b (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c34803 env_clear_variables+0x33 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    },
+    {
+      "perf_time": "236766.409792",
+      "period": 72414038,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    bc5da7c33f80 env_release_array+0x230 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c3478b env_reclaim_static_arrays+0x44b (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c34803 env_clear_variables+0x33 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    },
+    {
+      "perf_time": "236766.428707",
+      "period": 72709974,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    bc5da7c34098 env_release_array+0x348 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c3478b env_reclaim_static_arrays+0x44b (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c34803 env_clear_variables+0x33 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    },
+    {
+      "perf_time": "236766.449886",
+      "period": 79923631,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    e1e85b172a00 malloc_consolidate+0x70 (/usr/lib/aarch64-linux-gnu/libc.so.6)",
+        "\t    e1e85b173d97 _int_free_maybe_consolidate.part.0+0x257 (/usr/lib/aarch64-linux-gnu/libc.so.6)",
+        "\t    e1e85b176e67 cfree@GLIBC_2.17+0xd7 (/usr/lib/aarch64-linux-gnu/libc.so.6)",
+        "\t    bc5da7c345df env_reclaim_static_arrays+0x29f (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c34803 env_clear_variables+0x33 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    },
+    {
+      "perf_time": "236766.471226",
+      "period": 79434046,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    bc5da7df9960 gc_is_managed+0x5c (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7df9997 gc_release+0x17 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c339d3 journal_retire_entry+0xf3 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c349d3 env_clear_variables+0x203 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    },
+    {
+      "perf_time": "236766.491591",
+      "period": 77774638,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    e1e85b1741d8 _int_free+0xc4 (/usr/lib/aarch64-linux-gnu/libc.so.6)",
+        "\t    e1e85b176e67 cfree@GLIBC_2.17+0xd7 (/usr/lib/aarch64-linux-gnu/libc.so.6)",
+        "\t    bc5da7df9a43 gc_release+0xc3 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c339d3 journal_retire_entry+0xf3 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c349d3 env_clear_variables+0x203 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    },
+    {
+      "perf_time": "236766.512954",
+      "period": 81711934,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    bc5da7df9960 gc_is_managed+0x5c (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7df9997 gc_release+0x17 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c339d3 journal_retire_entry+0xf3 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c349d3 env_clear_variables+0x203 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    },
+    {
+      "perf_time": "236766.534420",
+      "period": 82089841,
+      "compile_file_offset": "1fdf",
+      "caller_elf_address": "0xab27f",
+      "raw_stack": [
+        "\t    bc5da7df9960 gc_is_managed+0x5c (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7df9997 gc_release+0x17 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c339d3 journal_retire_entry+0xf3 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c349d3 env_clear_variables+0x203 (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)",
+        "\t    bc5da7c6b27f compile_file+0x1fdf (/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c)"
+      ]
+    }
+  ],
+  "limits": [
+    "Conditional on correct unwind and source attribution; caller position checked against supervised final cleanup",
+    "This explicit-stack subset is not exhaustive; truncated or optimized-away frames remain unknown",
+    "First-to-last same-perf-clock sample span is not total cleanup duration or completion gap",
+    "No perf/app clock alignment; no rerun"
+  ]
+}

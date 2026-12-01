@@ -1,0 +1,70 @@
+{
+  "source": "25616404cb5d1535b4ec8c83f9ec9701e073dede",
+  "diagnostic_only": true,
+  "commands": [
+    {
+      "label": "build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE",
+        "bin/nanoc_c"
+      ],
+      "supervisor_argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--unit=nanolang-cleanup1298-build-2555440",
+        "-p",
+        "RuntimeMaxSec=600",
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE",
+        "bin/nanoc_c"
+      ],
+      "env": null,
+      "exit": 0,
+      "seconds": 65.4577149960096,
+      "deadline": 600,
+      "shadow_deadline": 10
+    },
+    {
+      "label": "original-setup-observed",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-phases-1298-20261201/source/bin/nanoc_c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-phases-1298-20261201/source/tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-phases-1298-20261201/emitter"
+      ],
+      "supervisor_argv": [
+        "systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--unit=nanolang-cleanup1298-original-setup-observed-2555440",
+        "-p",
+        "RuntimeMaxSec=300",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-phases-1298-20261201/source/bin/nanoc_c",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-phases-1298-20261201/source/tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-phases-1298-20261201/emitter"
+      ],
+      "env": {
+        "NANO_SHADOW_TRACE": "1",
+        "NANO_SHADOW_PHASE_TRACE": "1"
+      },
+      "exit": 1,
+      "seconds": 51.54254688101355,
+      "deadline": 300,
+      "shadow_deadline": 10
+    }
+  ],
+  "phase": "complete"
+}

@@ -1,0 +1,11 @@
+{
+  "baseline": "4b0d1daf6a387ce8bfb1dd855e648ec0cf4f2e29",
+  "observer": "edfd1e0f822058559815a93270743dd37c23aa6e",
+  "unchanged_product_entries": 4811,
+  "excluded_observer_files": [
+    ".github/workflows/cseed-shadow-cleanup.yml",
+    "scripts/ci_darwin_shadow_lifecycle.py",
+    "scripts/ci_shadow_cleanup_phases.py"
+  ],
+  "qualification": false
+}

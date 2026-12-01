@@ -1,0 +1,102 @@
+{
+  "duration_api_ms": 443444,
+  "stop_reason": "end_turn",
+  "session_id": "25adceaa-eb5a-4033-812d-874d41a14b13",
+  "total_cost_usd": 1.6129788399999998,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 83493,
+    "cache_read_input_tokens": 2125538,
+    "output_tokens": 32638,
+    "output_tokens_details": {
+      "thinking_tokens": 25807
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 83493,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "us",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 4649,
+        "cache_read_input_tokens": 195175,
+        "cache_creation_input_tokens": 3877,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3877
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 58,
+      "outputTokens": 53217,
+      "thinkingTokens": 38345,
+      "cacheReadInputTokens": 3441904,
+      "cacheCreationInputTokens": 147467,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 147467,
+      "webSearchRequests": 0,
+      "costUSD": 1.6129788399999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 28,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# #1295 map-owner review: current worktree source (read-only)\n\n**Verdict: not safe to land yet.** I found two concrete source defects, both small. I confirmed the patch is applied in the worktree (73 `VAL_HASHMAP` hits) and read it against the surrounding helpers. I executed nothing.\n\n## Defects\n\n**1. `array_push` aborts the process on mixed `VAL_INT`/`VAL_HASHMAP` kinds (blocker).**\n- Location: `src/eval.c:1743-1763`.\n- The flip at 1743 only converts INT-kind arrays to HASHMAP-kind, and only for owned arrays. The empty-array path at 1747-1756 adopts `args[1].type` for any array. The check at 1759, `args[1].type != arr->element_type`, then calls `exit(1)` (\"I cannot append this value to the array.\") for every mismatch.\n- Witness A: an empty array, owned or not, gets its first push from `(at c_borrowed_int_array 0)`, which is `VAL_INT`. A later push of a fresh `(make_map)` is `VAL_HASHMAP`. If the array is not owned, 1743 doesn't flip it, so 1759 exits.\n- Witness B: an array's first push is a fresh map, so its kind is HASHMAP. A later push of `(at xs 0)` read from an INT-kind array is `VAL_INT`, which exits.\n- Before this patch both programs ran, so it is a regression. `array_set` (1491, 1497-1509), the array literal flip (~5943) and `array_new` all tolerate the mix. Only push is strict, so the claim that mixed borrowed and fresh maps are preserved holds for literals but not for push.\n- The new test only covers the literal form (`[(at xs 0), (make_map)]`).\n- Minimal repair:\n  - Treat INT and HASHMAP as compatible when `!arr->is_byte_array`.\n  - For a non-owned array, keep it INT-kind: when `args[1].type == VAL_HASHMAP`, use `VAL_INT` for the kind at 1747-1749, and let `builtin_array_set`'s INT branch at 1497-1502 export the map.\n  - Keep the owned flip at 1743.\n  - Relax 1759 to allow `(element_type == VAL_HASHMAP && args[1].type == VAL_INT)`.\n\n**2. Direct C result builtins skip the tag erasure.**\n- Location: `src/eval/eval_io.c:530` and `:536`.\n- `builtin_result_map` and `builtin_result_and_then` say \"A direct C caller receives custody of the actual returned graph\". They call `env_export_shadow_value`, not `env_export_c_value`.\n- A `Result` like `Ok(map)` therefore reaches C with `VAL_HASHMAP` fields or root. That is a new enum value no old caller handles, and it contradicts the erased-view contract that `call_function` and `repl_eval_node` now follow.\n- This is not a safety hole, because the maps are exported. It is an ABI inconsistency.\n- Minimal repair: change both to `env_export_c_value(env, &result)`.\n\n## Checked, no defect found\n- **Erasure versus typed aliases:**\n  - `env_export_c_value` (`env.c:838-871`) exports first, then erases in place.\n  - The only effect on a surviving typed alias is a loss of provenance: it can no longer export the map on a later store. The map was already exported, so that leaks at worst and does not cause a use-after-free.\n  - The by-value copy in `eval_export_shadow_value` (`eval.c:212`) means only the copy's root tag changes; the graph is erased in place.\n- **Private carrier and manual free:**\n  - `env_journal_record` registers maps despite the carrier gate (`value_journal.inc:140`).\n  - `map_free` exports through `value_journal` and then frees.\n  - `env_journal_clear` still runs in carrier mode, so teardown is covered.\n- **Reuse and sharing:**\n  - Address reuse by a later map or struct constructor is handled by the existing slot and generation logic (`value_journal.inc:126-135`).\n  - Pointer identity survives rehash (`eval_hashmap.c:191-196`).\n  - A map owned by two environments is freed once, when the last owner clears (shared and foreign-handler paths).\n- **Closures:** function values carry only a name and signature (`nanolang.h:189-192`), so nothing captures a map. The \"shared closure\" case is the effect-handler environment, which the unconditional `env_share_value_graph` in the foreign-handler path (`eval.c` ~6619-6650) covers.\n- **Linkage:** `eval_hm_free` is reachable from `env.c` because `eval_hashmap.c` is in `COMMON_SOURCES` (`Makefile.gnu:221`).\n\n## Residual risks to confirm\n1. **Cross-environment map without a share.** If any other path, such as module environments, carries a map into an environment that never shared it, `map_free` or the export won't find the journal node. The result is either a double free (`map_free`) or a pointer that dangles after teardown (export). I saw no such path in the code I read. Add an abort if a node is still owned after export in `map_free`. Alternatively, grep for the other `Environment *` entry points.\n2. **Scalar-projection arrays.** `array_reverse`, `array_sort` and `builtin_scalar_array` (`eval.c:~1945-1965`) copy map bits into `ELEM_INT` arrays, which are never followed. If the checker ever accepts such a result as `array<int>` returned to C, that is a use-after-free where it used to be a leak. I read `typechecker.c:1565` and `:4540` and could not prove it is refused. You say the paired admission control covers it, so keep that test.\n3. **`env == NULL` export.** When both `g_shadow_export_environment` and `g_shadow_array_owner` are NULL, `eval_export_shadow_value` still erases tags and exports nothing. The erase loop in `env_export_c_value` also skips the null and length validation the export walk performs. Low severity, but add the same `array->length`/`data` guard.\n\n## Controls to add (new tests only, originals untouched)\n- Push order matrix on owned and non-owned arrays: INT then fresh map, and fresh map then INT. It must neither exit nor leak, and teardown must free the fresh map once.\n- A `Result` holding a map returned through `result_map` or `result_and_then`: assert the C-visible type is `VAL_INT` and the map is exported.\n- A negative control for each repair: reverting it must fail its test.\n\nAfter repairs 1 and 2, and the final width edit passing native checks, I see no further blocker in the current source for a scoped default-map repair. This is a source review only, not native or whole-journal approval.",
+  "ttft_ms": 1907,
+  "type": "result",
+  "duration_ms": 269523,
+  "uuid": "0c82e5ba-04d3-48a0-9e14-27a3297b65f8",
+  "ttft_stream_ms": 1412,
+  "time_to_request_ms": 432,
+  "first_content_frame_ms": 1412,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-12-26T03:56:56.113Z"
+}

@@ -1,0 +1,10 @@
+{
+  "head": "89e85d48c39eaca0f665a19a879a47f2160a7e0d",
+  "changed": {
+    "src/env.c": "86641adce81b91d02d39548e31423535608dff17d17f03007e37dc1df486d7ff",
+    "src/main.c": "a7ef4671d24f58395f61861c7e3c0776865ec2bdec97f28f9fab33c47ea3e06f"
+  },
+  "original_cleanup_untouched": true,
+  "journal_include_untouched": true,
+  "scope": "Read-only metadata observer after completed constructor; no source fixture/selection/flag/deadline changes."
+}

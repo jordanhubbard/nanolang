@@ -237,6 +237,7 @@ void get_timestamp(char *buffer, size_t size) {
 const char *format_value_for_trace(Value val) {
     static char buffer[256];
     switch (val.type) {
+        case VAL_HASHMAP:
         case VAL_INT:
             snprintf(buffer, sizeof(buffer), "%lld", (long long)val.as.int_val);
             break;
@@ -283,6 +284,7 @@ static const char *format_type_for_trace(Type type) {
 /* I label runtime values without reinterpreting declaration-type ordinals. */
 static const char *format_runtime_type_for_trace(ValueType type) {
     switch (type) {
+        case VAL_HASHMAP: return "hashmap";
         case VAL_INT: return "int";
         case VAL_FLOAT: return "float";
         case VAL_BOOL: return "bool";

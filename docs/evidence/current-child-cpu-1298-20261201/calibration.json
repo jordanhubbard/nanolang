@@ -1,0 +1,28 @@
+{
+  "qualification": false,
+  "valid": true,
+  "before": {
+    "compiler": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+    "source": "6101a77e0313b755d8f31b74d7514787a7fb05aabb4c151ebc0d0e19a1f44f66",
+    "binary": "dc0033a6a70f6d1afaccb5721c141d8bc7b06b7449540b954c986231509ee3b9"
+  },
+  "after": {
+    "compiler": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+    "source": "6101a77e0313b755d8f31b74d7514787a7fb05aabb4c151ebc0d0e19a1f44f66",
+    "binary": "dc0033a6a70f6d1afaccb5721c141d8bc7b06b7449540b954c986231509ee3b9"
+  },
+  "build_argv": [
+    "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "-std=c99",
+    "-O1",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-shadow-cpu-hardware-1298-20261201/calibration/busy.c",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-shadow-cpu-hardware-1298-20261201/calibration/busy"
+  ],
+  "sample_count": 75
+}

@@ -1,0 +1,16 @@
+{
+  "qualification": false,
+  "all_canonical_inputs_present": true,
+  "canonical_inputs": 4795,
+  "all_Git_blobs_verified": true,
+  "current_image_matches_actual_prior_cold_reference_and_result": true,
+  "actual_selected_child_image_copies": 2,
+  "before_after_guard_equal": true,
+  "limitations": [
+    "Before/after guards do not capture obj/cache changes during module preparation",
+    "Full root-inherited product environment not snapshotted; only Make exports/explicit overrides recorded",
+    "No direct child UID/capability receipt; compiler UID1000 recorded and child inherits via ordinary fork",
+    "PMU1-only samples may omit execution on other CPU type; no affinity was pinned",
+    "Source export plus reused provider directories is diagnostic, not cold qualification"
+  ]
+}

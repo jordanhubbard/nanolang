@@ -1,0 +1,945 @@
+--- a/src_nano/parser.nano
++++ b/src_nano/parser.nano
+@@ -1086,7 +1086,7 @@
+                 set type_name "fn"
+                 let p1: Parser = (parser_advance p)
+                 let p2: Parser = (parser_expect p1 (token_lparen))
+-                if (parser_has_error p2) {
++                if p2.has_error {
+                     return TypeParseResult { p: p2, type_name: type_name, ok: false }
+                 } else {
+                     set type_name (+ type_name "(")
+@@ -1132,7 +1132,7 @@
+                         }
+                     }
+                     let p_arrow: Parser = (parser_expect cur2 (token_arrow))
+-                    if (parser_has_error p_arrow) {
++                    if p_arrow.has_error {
+                         return TypeParseResult { p: p_arrow, type_name: type_name, ok: false }
+                     } else {
+                         let ret: TypeParseResult = (parse_type_string p_arrow)
+@@ -2356,11 +2356,11 @@
+                 let fname: string = tok.value
+                 let p1: Parser = (parser_advance pcur)
+                 let p2: Parser = (parser_expect p1 (token_colon))
+-                if (parser_has_error p2) {
++                if p2.has_error {
+                     return p2
+                 } else {
+                     let p3: Parser = (parse_expression p2)
+-                    if (parser_has_error p3) {
++                    if p3.has_error {
+                         return p3
+                     } else {
+                         set field_names (array_push field_names fname)
+@@ -2426,7 +2426,7 @@
+                         
+                         /* Parse field value expression */
+                         let p3: Parser = (parse_expression p2)
+-                        if (parser_has_error p3) {
++                        if p3.has_error {
+                             return p3
+                         } else {
+                             set field_names (array_push field_names fname)
+@@ -2539,7 +2539,7 @@
+                 if (== tok2.token_type (token_else)) {
+                     let p2: Parser = (parser_advance p1)  /* consume 'else' */
+                     let p3: Parser = (parse_expression p2)
+-                    if (parser_has_error p3) {
++                    if p3.has_error {
+                         return p3
+                     } else {
+                         let p4: Parser = (parser_expect p3 (token_rparen))  /* close else clause */
+@@ -2549,24 +2549,24 @@
+                 } else {
+                     /* Regular clause: (condition value) */
+                     let p_cond: Parser = (parse_expression p1)
+-                    if (parser_has_error p_cond) {
++                    if p_cond.has_error {
+                         return p_cond
+                     } else {
+                         let cond_id: int = p_cond.last_expr_node_id
+                         let cond_type: int = p_cond.last_expr_node_type
+                         let p_val: Parser = (parse_expression p_cond)
+-                        if (parser_has_error p_val) {
++                        if p_val.has_error {
+                             return p_val
+                         } else {
+                             let val_id: int = p_val.last_expr_node_id
+                             let val_type: int = p_val.last_expr_node_type
+                             let p_close: Parser = (parser_expect p_val (token_rparen))
+-                            if (parser_has_error p_close) {
++                            if p_close.has_error {
+                                 return p_close
+                             } else {
+                                 /* Parse rest of clauses */
+                                 let p_rest: Parser = (parse_cond_clauses p_close line column)
+-                                if (parser_has_error p_rest) {
++                                if p_rest.has_error {
+                                     return p_rest
+                                 } else {
+                                     let else_id: int = p_rest.last_expr_node_id
+@@ -2720,7 +2720,7 @@
+     
+     /* Parse matched expression */
+     let p2: Parser = (parse_expression p1)
+-    if (parser_has_error p2) {
++    if p2.has_error {
+         return p2
+     } else {
+         let scrutinee_id: int = p2.last_expr_node_id
+@@ -2761,14 +2761,14 @@
+                                 let guard_id: int = pguard.last_expr_node_id
+                                 let guard_type: int = pguard.last_expr_node_type
+                                 let p1e: Parser = (parser_expect_match_arrow pguard)
+-                                if (parser_has_error p1e) { return p1e } else {
++                                if p1e.has_error { return p1e } else {
+                                     if (parser_is_at_end p1e) {
+                                         return (parser_with_error p1e true)
+                                     } else {
+                                         let tbody: LexerToken = (parser_current p1e)
+                                         if (== tbody.token_type (token_lbrace)) {
+                                             let pbody: Parser = (parse_block p1e)
+-                                            if (parser_has_error pbody) {
++                                            if pbody.has_error {
+                                                 return pbody
+                                             } else {
+                                                 set arm_variants (array_push arm_variants int_pattern)
+@@ -2789,7 +2789,7 @@
+                                             }
+                                         } else {
+                                             let pexpr: Parser = (parse_expression p1e)
+-                                            if (parser_has_error pexpr) {
++                                            if pexpr.has_error {
+                                                 return pexpr
+                                             } else {
+                                                 set arm_variants (array_push arm_variants int_pattern)
+@@ -2817,14 +2817,14 @@
+                                 let guard_id: int = pguard.last_expr_node_id
+                                 let guard_type: int = pguard.last_expr_node_type
+                                 let p1e: Parser = (parser_expect_match_arrow pguard)
+-                                if (parser_has_error p1e) { return p1e } else {
++                                if p1e.has_error { return p1e } else {
+                                     if (parser_is_at_end p1e) {
+                                         return (parser_with_error p1e true)
+                                     } else {
+                                         let tbody: LexerToken = (parser_current p1e)
+                                         if (== tbody.token_type (token_lbrace)) {
+                                             let pbody: Parser = (parse_block p1e)
+-                                            if (parser_has_error pbody) {
++                                            if pbody.has_error {
+                                                 return pbody
+                                             } else {
+                                                 set arm_variants (array_push arm_variants "_")
+@@ -2845,7 +2845,7 @@
+                                             }
+                                         } else {
+                                             let pexpr: Parser = (parse_expression p1e)
+-                                            if (parser_has_error pexpr) {
++                                            if pexpr.has_error {
+                                                 return pexpr
+                                             } else {
+                                                 set arm_variants (array_push arm_variants "_")
+@@ -2871,18 +2871,18 @@
+                                 let alternatives: NameParseResult = (parse_match_alternatives pcur)
+                                 if (not alternatives.ok) { return alternatives.p }
+                                 let guarded: Parser = (parse_match_guard alternatives.p)
+-                                if (parser_has_error guarded) { return guarded }
++                                if guarded.has_error { return guarded }
+                                 let guard_id: int = guarded.last_expr_node_id
+                                 let guard_type: int = guarded.last_expr_node_type
+                                 let after_arrow: Parser = (parser_expect_match_arrow guarded)
+-                                if (parser_has_error after_arrow) { return after_arrow }
++                                if after_arrow.has_error { return after_arrow }
+                                 if (parser_is_at_end after_arrow) { return (parser_with_error after_arrow true) }
+                                 let block_body: bool = (== (parser_current after_arrow).token_type (token_lbrace))
+                                 let mut body: Parser = after_arrow
+                                 if block_body {
+                                     set body (parse_block after_arrow)
+                                 } else { set body (parse_expression after_arrow) }
+-                                if (parser_has_error body) { return body }
++                                if body.has_error { return body }
+                                 set arm_variants (array_push arm_variants alternatives.name)
+                                 set arm_bindings (array_push arm_bindings "_")
+                                 set arm_body_ids (array_push arm_body_ids body.last_expr_node_id)
+@@ -2899,7 +2899,7 @@
+                             } else {
+                                 /* Normal arm: VariantName(binding) => { body } */
+                                 let p1b: Parser = (parser_expect p1a (token_lparen))
+-                                if (parser_has_error p1b) { return p1b } else {
++                                if p1b.has_error { return p1b } else {
+                                     if (parser_is_at_end p1b) { return (parser_with_error p1b true) } else {
+                                         let tbind: LexerToken = (parser_current p1b)
+                                         if (and (!= tbind.token_type (token_identifier)) (!= tbind.token_type (token_rparen))) {
+@@ -2912,12 +2912,12 @@
+                                                 set p1c (parser_advance p1b)
+                                             }
+                                             let p1d: Parser = (parser_expect p1c (token_rparen))
+-                                            if (parser_has_error p1d) { return p1d } else {
++                                            if p1d.has_error { return p1d } else {
+                                                 let pguard: Parser = (parse_match_guard p1d)
+                                                 let guard_id: int = pguard.last_expr_node_id
+                                                 let guard_type: int = pguard.last_expr_node_type
+                                                 let p1e: Parser = (parser_expect_match_arrow pguard)
+-                                                if (parser_has_error p1e) { return p1e } else {
++                                                if p1e.has_error { return p1e } else {
+                                                     /* Arm body: block (preferred) or expression */
+                                                     if (parser_is_at_end p1e) {
+                                                         return (parser_with_error p1e true)
+@@ -2925,7 +2925,7 @@
+                                                         let tbody: LexerToken = (parser_current p1e)
+                                                         if (== tbody.token_type (token_lbrace)) {
+                                                             let pbody: Parser = (parse_block p1e)
+-                                                            if (parser_has_error pbody) {
++                                                            if pbody.has_error {
+                                                                 return pbody
+                                                             } else {
+                                                                 set arm_variants (array_push arm_variants variant_name)
+@@ -2947,7 +2947,7 @@
+                                                             }
+                                                         } else {
+                                                             let pexpr: Parser = (parse_expression p1e)
+-                                                            if (parser_has_error pexpr) {
++                                                            if pexpr.has_error {
+                                                                 return pexpr
+                                                             } else {
+                                                                 set arm_variants (array_push arm_variants variant_name)
+@@ -3035,7 +3035,7 @@
+         if (== tok.token_type (token_if)) { return (parse_if_statement p) }
+         if (and (== tok.token_type (token_lparen)) (== (parser_peek p 1) (token_if))) {
+             let selected: Parser = (parse_if_statement (parser_advance p))
+-            if (parser_has_error selected) { return selected }
++            if selected.has_error { return selected }
+             return (parser_expect selected (token_rparen))
+         }
+ 
+@@ -3049,12 +3049,12 @@
+                         let concrete: TypeParseResult = (parse_type_string p)
+                         if (not concrete.ok) { return (parser_with_error concrete.p true) }
+                         let after_dot: Parser = (parser_expect concrete.p (token_dot))
+-                        if (parser_has_error after_dot) { return after_dot }
++                        if after_dot.has_error { return after_dot }
+                         if (parser_is_at_end after_dot) { return (parser_with_error after_dot true) }
+                         let variant: LexerToken = (parser_current after_dot)
+                         if (!= variant.token_type (token_identifier)) { return (parser_with_error after_dot true) }
+                         let fields: Parser = (parser_expect (parser_advance after_dot) (token_lbrace))
+-                        if (parser_has_error fields) { return fields }
++                        if fields.has_error { return fields }
+                         return (parse_union_construct fields concrete.type_name variant.value tok.line tok.column)
+                     }
+                 }
+@@ -3071,7 +3071,7 @@
+             let named: Parser = (parser_store_identifier cur "<borrow>" tok.line tok.column)
+             let function_id: int = named.last_expr_node_id
+             let mut operand: Parser = (parse_primary named)
+-            if (parser_has_error operand) { return operand }
++            if operand.has_error { return operand }
+             while (and (not (parser_is_at_end operand)) (== (parser_current operand).token_type LexerTokenType.TOKEN_DOT)) {
+                 let dot: LexerToken = (parser_current operand)
+                 let field_parser: Parser = (parser_advance operand)
+@@ -3096,7 +3096,7 @@
+             let named: Parser = (parser_store_identifier (parser_advance p) "not" tok.line tok.column)
+             let function_id: int = named.last_expr_node_id
+             let operand: Parser = (parse_primary named)
+-            if (parser_has_error operand) { return operand }
++            if operand.has_error { return operand }
+             let arg_start: int = (list_ASTStmtRef_length operand.call_args)
+             let stored: Parser = (parser_store_call_arg operand operand.last_expr_node_id operand.last_expr_node_type)
+             return (parser_store_call stored function_id ParseNodeType.PNODE_IDENTIFIER arg_start 1 tok.line tok.column)
+@@ -3105,7 +3105,7 @@
+             let zero: Parser = (parser_store_number (parser_advance p) "0" tok.line tok.column)
+             let zero_id: int = zero.last_expr_node_id
+             let operand: Parser = (parse_primary zero)
+-            if (parser_has_error operand) { return operand }
++            if operand.has_error { return operand }
+             return (parser_mark_unary (parser_store_binary_op operand (token_minus) zero_id operand.last_expr_node_id ParseNodeType.PNODE_NUMBER operand.last_expr_node_type tok.line tok.column))
+         }
+         
+@@ -3152,7 +3152,7 @@
+                 } else {
+                     /* Parse element expression */
+                     let pelem: Parser = (parse_expression pcur)
+-                    if (parser_has_error pelem) {
++                    if pelem.has_error {
+                         return pelem
+                     } else {
+                         let elem_id: int = pelem.last_expr_node_id
+@@ -3279,7 +3279,7 @@
+                                     let p_op: Parser = (parser_advance p1)
+ 
+                                     let p_left: Parser = (parse_expression p_op)
+-                                    if (parser_has_error p_left) {
++                                    if p_left.has_error {
+                                         return p_left
+                                     } else {
+                                         let left_id: int = p_left.last_expr_node_id
+@@ -3303,7 +3303,7 @@
+                                         } else { (print "") }
+ 
+                                         let p_right: Parser = (parse_expression p_left)
+-                                        if (parser_has_error p_right) {
++                                        if p_right.has_error {
+                                             return p_right
+                                         } else {
+                                             let right_id: int = p_right.last_expr_node_id
+@@ -3320,7 +3320,7 @@
+                                         let p_id: Parser = (parser_store_identifier p_op "not" tok2.line tok2.column)
+                                         let func_id: int = p_id.last_expr_node_id
+                                         let p_arg: Parser = (parse_expression p_id)
+-                                        if (parser_has_error p_arg) {
++                                        if p_arg.has_error {
+                                             return p_arg
+                                         } else {
+                                             /* Calculate arg_start AFTER parsing nested expression, BEFORE storing arg */
+@@ -3329,7 +3329,7 @@
+                                             let arg_type: int = p_arg.last_expr_node_type
+                                             let p_arg2: Parser = (parser_store_call_arg p_arg arg_id arg_type)
+                                             let p_end: Parser = (parser_expect p_arg2 (token_rparen))
+-                                            if (parser_has_error p_end) {
++                                            if p_end.has_error {
+                                                 return p_end
+                                             } else {
+                                                 return (parser_store_call p_end func_id ParseNodeType.PNODE_IDENTIFIER arg_start 1 tok.line tok.column)
+@@ -3365,7 +3365,7 @@
+                                                                 return (parser_store_tuple_literal p_end elem_ids elem_types elem_count tok.line tok.column)
+                                                             } else {
+                                                                 let pelem: Parser = (parse_expression ptup)
+-                                                                if (parser_has_error pelem) {
++                                                                if pelem.has_error {
+                                                                     return pelem
+                                                                 } else {
+                                                                     set elem_ids (array_push elem_ids pelem.last_expr_node_id)
+@@ -3400,7 +3400,7 @@
+                                                         if (and (>= first_char 65) (<= first_char 90)) {
+                                                             let p_lbrace: Parser = (parser_advance p_after_name)
+                                                             let p_struct: Parser = (parse_named_literal p_lbrace func_name tok2.line tok2.column)
+-                                                            if (parser_has_error p_struct) {
++                                                            if p_struct.has_error {
+                                                                 return p_struct
+                                                             } else {
+                                                                 return (parser_expect p_struct (token_rparen))
+@@ -3432,7 +3432,7 @@
+                                                 /* Parse arguments until ')' */
+                                                 let mut arg_count: int = 0
+                                                 let mut pcur: Parser = p2
+-                                                while (and (not (parser_is_at_end pcur)) (not (parser_has_error pcur))) {
++                                                while (and (not (parser_is_at_end pcur)) (not pcur.has_error)) {
+                                                     let tcur: LexerToken = (parser_current pcur)
+                                                     if (== tcur.token_type (token_rparen)) {
+                                                         let p4: Parser = (parser_advance pcur)
+@@ -3455,7 +3455,7 @@
+                                                         }
+                                                     } else {
+                                                         let parg: Parser = (parse_expression pcur)
+-                                                        if (parser_has_error parg) {
++                                                        if parg.has_error {
+                                                             return parg
+                                                         } else {
+                                                             /* Buffer the arg reference; don't store yet */
+@@ -3471,7 +3471,7 @@
+                                         } else {
+                                             /* Regular parenthesized expression OR tuple literal */
+                                             let p2: Parser = (parse_parenthesized_head p1)
+-                                            if (parser_has_error p2) {
++                                            if p2.has_error {
+                                                 return p2
+                                             } else {
+                                                 /* Check for tuple (comma) vs paren expression (rparen) */
+@@ -3492,7 +3492,7 @@
+                                                             return (parser_store_tuple_literal p_end elem_ids elem_types elem_count tok.line tok.column)
+                                                         } else {
+                                                             let pelem: Parser = (parse_expression ptup)
+-                                                            if (parser_has_error pelem) {
++                                                            if pelem.has_error {
+                                                                 return pelem
+                                                             } else {
+                                                                 set elem_ids (array_push elem_ids pelem.last_expr_node_id)
+@@ -3534,7 +3534,7 @@
+                                                         let mut arg_types: array<int> = []
+                                                         let mut arg_count: int = 0
+                                                         let mut pcur: Parser = p2
+-                                                        while (and (not (parser_is_at_end pcur)) (not (parser_has_error pcur))) {
++                                                        while (and (not (parser_is_at_end pcur)) (not pcur.has_error)) {
+                                                             let tcur: LexerToken = (parser_current pcur)
+                                                             if (== tcur.token_type (token_rparen)) {
+                                                                 let p4: Parser = (parser_advance pcur)
+@@ -3548,7 +3548,7 @@
+                                                                 return (parser_store_call p5 function_id function_type arg_start arg_count tok.line tok.column)
+                                                             } else {
+                                                                 let parg: Parser = (parse_expression pcur)
+-                                                                if (parser_has_error parg) {
++                                                                if parg.has_error {
+                                                                     return parg
+                                                                 } else {
+                                                                     set arg_ids (array_push arg_ids parg.last_expr_node_id)
+@@ -3572,7 +3572,7 @@
+                                 let p_fn: Parser = (parser_advance p)  /* consume 'fn' */
+                                 /* Expect '(' */
+                                 let p_lp: Parser = (parser_expect p_fn (token_lparen))
+-                                if (parser_has_error p_lp) {
++                                if p_lp.has_error {
+                                     return p_lp
+                                 } else {
+                                     /* Generate unique lambda name from line/col of 'fn' keyword */
+@@ -3580,13 +3580,13 @@
+                                     let param_start: int = p_lp.lets_count
+                                     let params_res: ParamParseResult = (parse_function_params p_lp 0)
+                                     let p_params: Parser = params_res.p
+-                                    if (parser_has_error p_params) {
++                                    if p_params.has_error {
+                                         return p_params
+                                     } else {
+                                         let param_count: int = params_res.param_count
+                                         /* Expect '->' */
+                                         let p_arrow: Parser = (parser_expect p_params (token_arrow))
+-                                        if (parser_has_error p_arrow) {
++                                        if p_arrow.has_error {
+                                             return p_arrow
+                                         } else {
+                                             /* Parse return type */
+@@ -3598,7 +3598,7 @@
+                                                 let p_ret: Parser = type_res.p
+                                                 /* Parse body block */
+                                                 let p_body: Parser = (parse_block p_ret)
+-                                                if (parser_has_error p_body) {
++                                                if p_body.has_error {
+                                                     return p_body
+                                                 } else {
+                                                     let body_id: int = p_body.last_expr_node_id
+@@ -3776,7 +3776,7 @@
+ /* Simple version: primary (op primary)* */
+ /* Uses recursive helper for functional style */
+ fn parse_expression_recursive(p: Parser, left_parsed: bool) -> Parser {
+-    if (parser_has_error p) {
++    if p.has_error {
+         return p
+     } else {
+         if (parser_is_at_end p) {
+@@ -3800,7 +3800,7 @@
+                     /* Parse right side */
+                     let p2: Parser = (parse_primary p1)
+                     
+-                    if (parser_has_error p2) {
++                    if p2.has_error {
+                         return p2
+                     } else {
+                         /* Right side parsed - save its node ID and type */
+@@ -3877,7 +3877,7 @@
+                                                 let union_name: string = obj_ident.name
+                                                 let p_lbrace: Parser = (parser_advance p_field) /* consume '{' */
+                                                 let p_uc: Parser = (parse_union_construct p_lbrace union_name field_name tok_post.line tok_post.column)
+-                                                if (parser_has_error p_uc) {
++                                                if p_uc.has_error {
+                                                     return p_uc
+                                                 } else {
+                                                     set p_postfix p_uc
+@@ -3904,7 +3904,7 @@
+                                     let lhs_id: int = p_postfix.last_expr_node_id
+                                     let lhs_type: int = p_postfix.last_expr_node_type
+                                     let p_rhs: Parser = (parse_primary p_pipe)
+-                                    if (parser_has_error p_rhs) {
++                                    if p_rhs.has_error {
+                                         return p_rhs
+                                     } else {
+                                         if (not (== p_rhs.last_expr_node_type ParseNodeType.PNODE_IDENTIFIER)) {
+@@ -5801,7 +5801,7 @@
+     }
+     set cursor (parser_expect cursor (token_lbrace))
+     let mut names: array<string> = []
+-    while (and (not (parser_has_error cursor)) (!= (parser_peek cursor 0) (token_rbrace))) {
++    while (and (not cursor.has_error) (!= (parser_peek cursor 0) (token_rbrace))) {
+         if (!= (parser_peek cursor 0) (token_identifier)) { return (parser_with_error cursor true) }
+         let name: LexerToken = (parser_current cursor)
+         set names (array_push names name.value)
+@@ -5810,9 +5810,9 @@
+     }
+     set cursor (parser_expect cursor (token_rbrace))
+     set cursor (parser_expect cursor (token_assign))
+-    if (parser_has_error cursor) { return cursor }
++    if cursor.has_error { return cursor }
+     set cursor (parse_expression cursor)
+-    if (parser_has_error cursor) { return cursor }
++    if cursor.has_error { return cursor }
+     let temporary: string = (+ "__owned$" (int_to_string cursor.lets_count))
+     set cursor (parser_store_let cursor temporary pattern_type cursor.last_expr_node_id cursor.last_expr_node_type false start.line start.column)
+     let owner_id: int = cursor.last_expr_node_id
+@@ -5857,7 +5857,7 @@
+ fn parse_block_recursive(p: Parser, stmts: List<ASTStmtRef>, start_line: int, start_column: int) -> Parser {
+     let mut cursor: Parser = p
+     while true {
+-        if (parser_has_error cursor) { return cursor }
++        if cursor.has_error { return cursor }
+         if (parser_starts_owned_pattern cursor) {
+             set cursor (parse_owned_pattern cursor stmts)
+         } else {
+@@ -5900,7 +5900,7 @@
+             } else {
+                 /* Parse statement */
+                 let next: Parser = (parse_statement cursor)
+-                if (parser_has_error next) { return next }
++                if next.has_error { return next }
+                 let stmt: ASTStmtRef = ASTStmtRef {
+                     node_id: next.last_expr_node_id,
+                     node_type: next.last_expr_node_type
+@@ -6069,7 +6069,7 @@
+ fn parse_unsafe_block_recursive(p: Parser, stmts: List<ASTStmtRef>, start_line: int, start_column: int) -> Parser {
+     let mut cursor: Parser = p
+     while true {
+-        if (parser_has_error cursor) { return cursor }
++        if cursor.has_error { return cursor }
+         if (parser_starts_owned_pattern cursor) {
+             set cursor (parse_owned_pattern cursor stmts)
+         } else {
+@@ -6082,7 +6082,7 @@
+             }
+ 
+             let next: Parser = (parse_statement cursor)
+-            if (parser_has_error next) { return next }
++            if next.has_error { return next }
+             let stmt: ASTStmtRef = ASTStmtRef {
+                 node_id: next.last_expr_node_id,
+                 node_type: next.last_expr_node_type
+@@ -6172,7 +6172,7 @@
+                 if (== peek.token_type (token_assign)) {
+                     let p4: Parser = (parser_advance p1)  /* consume '=' */
+                     let p5: Parser = (parse_expression p4)
+-                    if (parser_has_error p5) {
++                    if p5.has_error {
+                         return p5
+                     } else {
+                         let value_id: int = p5.last_expr_node_id
+@@ -6183,7 +6183,7 @@
+                 } else {
+                     /* Annotated form: let x: Type = expr */
+                     let p2: Parser = (parser_expect p1 (token_colon))
+-                    if (parser_has_error p2) {
++                    if p2.has_error {
+                         return p2
+                     } else {
+                         /* Parse type (supports qualified names + generics) */
+@@ -6196,12 +6196,12 @@
+ 
+                             /* Expect '=' */
+                             let p4: Parser = (parser_expect p3 (token_assign))
+-                            if (parser_has_error p4) {
++                            if p4.has_error {
+                                 return p4
+                             } else {
+                                 /* Parse expression */
+                                 let p5: Parser = (parse_expression p4)
+-                                if (parser_has_error p5) {
++                                if p5.has_error {
+                                     return p5
+                                 } else {
+                                     let value_id: int = p5.last_expr_node_id
+@@ -6258,15 +6258,15 @@
+ 
+     /* Expect ')' */
+     let p2: Parser = (parser_expect p_cur (token_rparen))
+-    if (parser_has_error p2) { return p2 } else {
++    if p2.has_error { return p2 } else {
+ 
+     /* Expect '=' */
+     let p3: Parser = (parser_expect p2 (token_assign))
+-    if (parser_has_error p3) { return p3 } else {
++    if p3.has_error { return p3 } else {
+ 
+     /* Parse RHS expression */
+     let p4: Parser = (parse_expression p3)
+-    if (parser_has_error p4) { return p4 } else {
++    if p4.has_error { return p4 } else {
+ 
+     let expr_id: int = p4.last_expr_node_id
+     let expr_type: int = p4.last_expr_node_type
+@@ -6361,14 +6361,14 @@
+ 
+             /* NanoLang conditions are just expressions (often parenthesized prefix ops) */
+             let p2: Parser = (parse_expression p1)
+-            if (parser_has_error p2) {
++            if p2.has_error {
+                 return p2
+             } else {
+                 let condition_id: int = p2.last_expr_node_id
+                 let condition_type: int = p2.last_expr_node_type
+ 
+                 let p3: Parser = (parse_block p2)
+-                if (parser_has_error p3) {
++                if p3.has_error {
+                     return p3
+                 } else {
+                     let then_body_id: int = p3.last_expr_node_id
+@@ -6391,7 +6391,7 @@
+                                     /* else if - parse as if statement, then wrap in a block
+                                      * so that else_body is always a block ID */
+                                     let p5_if: Parser = (parse_if_statement p4)
+-                                    if (parser_has_error p5_if) {
++                                    if p5_if.has_error {
+                                         return p5_if
+                                     } else {
+                                         set p5 (parser_wrap_if_in_block p5_if p5_if.last_expr_node_id tok3.line tok3.column)
+@@ -6401,7 +6401,7 @@
+                                     set p5 (parse_block p4)
+                                 }
+ 
+-                                if (parser_has_error p5) {
++                                if p5.has_error {
+                                     return p5
+                                 } else {
+                                     let else_body_id: int = p5.last_expr_node_id
+@@ -6450,14 +6450,14 @@
+             let p1: Parser = (parser_advance p)  /* consume 'while' */
+ 
+             let p2: Parser = (parse_expression p1)
+-            if (parser_has_error p2) {
++            if p2.has_error {
+                 return p2
+             } else {
+                 let condition_id: int = p2.last_expr_node_id
+                 let condition_type: int = p2.last_expr_node_type
+ 
+                 let p3: Parser = (parse_block p2)
+-                if (parser_has_error p3) {
++                if p3.has_error {
+                     return p3
+                 } else {
+                     let body_id: int = p3.last_expr_node_id
+@@ -6495,7 +6495,7 @@
+                 } else {
+                     /* Parse expression */
+                     let p2: Parser = (parse_expression p1)
+-                    if (parser_has_error p2) {
++                    if p2.has_error {
+                         return p2
+                     } else {
+                         let value_id: int = p2.last_expr_node_id
+@@ -6522,7 +6522,7 @@
+         let tok: LexerToken = (parser_current p)
+         let p1: Parser = (parser_advance p)  /* consume 'assert' */
+         let p2: Parser = (parse_expression p1)
+-        if (parser_has_error p2) {
++        if p2.has_error {
+             return p2
+         } else {
+             let cond_id: int = p2.last_expr_node_id
+@@ -6564,7 +6564,7 @@
+                             
+                             /* Parse iterable expression */
+                             let p4: Parser = (parse_expression p3)
+-                            if (parser_has_error p4) {
++                            if p4.has_error {
+                                 return p4
+                             } else {
+                                 let iterable_id: int = p4.last_expr_node_id
+@@ -6572,7 +6572,7 @@
+                                 
+                                 /* Parse body block */
+                                 let p5: Parser = (parse_block p4)
+-                                if (parser_has_error p5) {
++                                if p5.has_error {
+                                     return p5
+                                 } else {
+                                     let body_id: int = p5.last_expr_node_id
+@@ -6699,7 +6699,7 @@
+ }
+ 
+ fn parser_mark_passive(p: Parser, is_flow: bool) -> Parser {
+-    if (parser_has_error p) { return p }
++    if p.has_error { return p }
+     let block: ASTBlock = (parser_get_block p p.last_expr_node_id)
+     (list_ASTBlock_set p.blocks p.last_expr_node_id (ASTBlock {
+         node_type: block.node_type, line: block.line, column: block.column,
+@@ -6736,18 +6736,18 @@
+     let mut cursor: Parser = (parser_advance (parser_advance (parser_advance p)))
+     let statements: List<ASTStmtRef> = (list_ASTStmtRef_new)
+     while (!= (parser_current cursor).token_type LexerTokenType.TOKEN_IN) {
+-        if (or (parser_has_error cursor) (parser_is_at_end cursor)) { return (parser_with_error cursor true) }
++        if (or cursor.has_error (parser_is_at_end cursor)) { return (parser_with_error cursor true) }
+         let name: LexerToken = (parser_current cursor)
+         if (!= name.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cursor true) }
+         set cursor (parser_expect (parser_advance cursor) LexerTokenType.TOKEN_ASSIGN)
+-        if (parser_has_error cursor) { return cursor }
++        if cursor.has_error { return cursor }
+         set cursor (parse_expression cursor)
+-        if (parser_has_error cursor) { return cursor }
++        if cursor.has_error { return cursor }
+         set cursor (parser_store_let cursor name.value "" cursor.last_expr_node_id cursor.last_expr_node_type false name.line name.column)
+         (list_ASTStmtRef_push statements (ASTStmtRef {node_id:cursor.last_expr_node_id,node_type:ParseNodeType.PNODE_LET}))
+     }
+     set cursor (parse_expression (parser_advance cursor))
+-    if (parser_has_error cursor) { return cursor }
++    if cursor.has_error { return cursor }
+     (list_ASTStmtRef_push statements (ASTStmtRef {node_id:cursor.last_expr_node_id,node_type:cursor.last_expr_node_type}))
+     let result: Parser = (parser_store_block cursor statements token.line token.column)
+     let block: ASTBlock = (parser_get_block result result.last_expr_node_id)
+@@ -6771,7 +6771,7 @@
+ # I bind a named lexical declaration to a closure with an explicit self spelling.
+ fn parse_named_function(p: Parser) -> Parser {
+     let parsed: Parser = (parse_function_definition p)
+-    if (parser_has_error parsed) { return parsed }
++    if parsed.has_error { return parsed }
+     let index: int = (- parsed.functions_count 1)
+     let function: ASTFunction = (parser_get_function parsed index)
+     let name: string = (+ "__lambda_" (+ (int_to_string function.line) (+ "_" (int_to_string function.column))))
+@@ -6814,7 +6814,7 @@
+             let operand: Parser = (parser_advance p)
+             if (parser_is_at_end operand) { return (parser_with_error operand true) }
+             let value: Parser = (parse_expression operand)
+-            if (parser_has_error value) { return value }
++            if value.has_error { return value }
+             if (or (<= value.position operand.position) (< value.last_expr_node_id 0)) { return (parser_with_error value true) }
+             return (parser_store_print value value.last_expr_node_id value.last_expr_node_type (== tok.value "println") tok.line tok.column)
+         }
+@@ -6848,7 +6848,7 @@
+                             set p2 (parser_advance p2)
+                         }
+                         let p3: Parser = (parse_expression p2)
+-                        if (parser_has_error p3) {
++                        if p3.has_error {
+                             return p3
+                         } else {
+                             let value_id: int = p3.last_expr_node_id
+@@ -6961,7 +6961,7 @@
+ 
+ # I retain a checked annotation; it cannot override the effect summary.
+ fn parser_mark_pure(p: Parser) -> Parser {
+-    if (or (parser_has_error p) (<= p.functions_count 0)) { return p }
++    if (or p.has_error (<= p.functions_count 0)) { return p }
+     let index: int = (- p.functions_count 1)
+     let func: ASTFunction = (list_ASTFunction_get p.functions index)
+     (list_ASTFunction_set p.functions index (ASTFunction {
+@@ -6981,7 +6981,7 @@
+ 
+ # I retain declaration identity without admitting retained ownership facts.
+ fn parser_mark_async(p: Parser) -> Parser {
+-    if (or (parser_has_error p) (<= p.functions_count 0)) { return p }
++    if (or p.has_error (<= p.functions_count 0)) { return p }
+     let index: int = (- p.functions_count 1)
+     let func: ASTFunction = (list_ASTFunction_get p.functions index)
+     (list_ASTFunction_set p.functions index (ASTFunction {
+@@ -7989,7 +7989,7 @@
+ 
+ /* Helper: Parse function parameters */
+ fn parse_function_params(p: Parser, param_count: int) -> ParamParseResult {
+-    if (parser_has_error p) {
++    if p.has_error {
+         return ParamParseResult { p: p, param_count: param_count }
+     } else {
+         if (parser_is_at_end p) {
+@@ -8024,7 +8024,7 @@
+                         let p1: Parser = (parser_advance cur) /* consume name */
+ 
+                         let p2: Parser = (parser_expect p1 (token_colon))
+-                        if (parser_has_error p2) {
++                        if p2.has_error {
+                             return ParamParseResult { p: p2, param_count: param_count }
+                         } else {
+                             let t: TypeParseResult = (parse_parameter_type p2)
+@@ -8036,7 +8036,7 @@
+ 
+                                 /* Store param as a let with no initializer */
+                                 let p4: Parser = (parser_store_let p3 name var_type (- 0 1) (- 0 1) is_mut tok_name.line tok_name.column)
+-                                if (parser_has_error p4) {
++                                if p4.has_error {
+                                     return ParamParseResult { p: p4, param_count: param_count }
+                                 } else {
+                                     if (parser_is_at_end p4) {
+@@ -8079,7 +8079,7 @@
+             let p1: Parser = (parser_advance p)  /* consume 'extern' */
+ 
+             let p2: Parser = (parser_expect p1 (token_fn))
+-            if (parser_has_error p2) {
++            if p2.has_error {
+                 return p2
+             } else {
+                 if (parser_is_at_end p2) {
+@@ -8091,19 +8091,19 @@
+                         let p3: Parser = (parser_advance p2)  /* consume name */
+ 
+                         let p4: Parser = (parser_expect p3 (token_lparen))
+-                        if (parser_has_error p4) {
++                        if p4.has_error {
+                             return p4
+                         } else {
+                             let param_start: int = p4.lets_count
+                             let params_res: ParamParseResult = (parse_function_params p4 0)
+                             let p5: Parser = params_res.p
+-                            if (parser_has_error p5) {
++                            if p5.has_error {
+                                 return p5
+                             } else {
+                                 let param_count: int = params_res.param_count
+ 
+                                 let p6: Parser = (parser_expect p5 (token_arrow))
+-                                if (parser_has_error p6) {
++                                if p6.has_error {
+                                     return p6
+                                 } else {
+                                     let type_res: TypeParseResult = (parse_type_string p6)
+@@ -8187,7 +8187,7 @@
+                     
+                     /* Expect '(' */
+                     let p3: Parser = (parser_expect p2 (token_lparen))
+-                    if (parser_has_error p3) {
++                    if p3.has_error {
+                         return p3
+                     } else {
+                         let param_start: int = p3.lets_count
+@@ -8196,7 +8196,7 @@
+                         let params_res: ParamParseResult = (parse_function_params p3 0)
+                         let p4: Parser = params_res.p
+                         
+-                        if (parser_has_error p4) {
++                        if p4.has_error {
+                             return p4
+                         } else {
+                             /* p4.position points after ')' */
+@@ -8204,7 +8204,7 @@
+                             
+                             /* Expect '->' */
+                             let p10: Parser = (parser_expect p4 (token_arrow))
+-                            if (parser_has_error p10) {
++                            if p10.has_error {
+                                 return p10
+                             } else {
+                             /* Parse return type */
+@@ -8223,7 +8223,7 @@
+                                     let req_tok: LexerToken = (parser_current p_contract)
+                                     let p_after_kw: Parser = (parser_advance p_contract)
+                                     let p_expr: Parser = (parse_expression p_after_kw)
+-                                    if (parser_has_error p_expr) {
++                                    if p_expr.has_error {
+                                         return p_expr
+                                     } else {
+                                         let cond_id: int = p_expr.last_expr_node_id
+@@ -8242,7 +8242,7 @@
+                                     let ens_tok: LexerToken = (parser_current p_contract)
+                                     let p_after_kw: Parser = (parser_advance p_contract)
+                                     let p_expr: Parser = (parse_expression p_after_kw)
+-                                    if (parser_has_error p_expr) {
++                                    if p_expr.has_error {
+                                         return p_expr
+                                     } else {
+                                         let cond_id: int = p_expr.last_expr_node_id
+@@ -8256,7 +8256,7 @@
+ 
+                                 /* Parse body (block) */
+                                 let p12: Parser = (parse_block p_contract)
+-                                if (parser_has_error p12) {
++                                if p12.has_error {
+                                     return p12
+                                 } else {
+                                     let mut final_parser: Parser = p12
+@@ -8321,7 +8321,7 @@
+     
+     /* Parse fields until we hit '}' */
+     while (not (parser_is_at_end p_work)) {
+-        if (parser_has_error p_work) {
++        if p_work.has_error {
+             return p_work
+         } else { (print "") }
+         
+@@ -8342,7 +8342,7 @@
+             
+             /* Expect colon */
+             let p2: Parser = (parser_expect p1 (token_colon))
+-            if (parser_has_error p2) {
++            if p2.has_error {
+                 return p2
+             } else {
+                 /* Parse field type */
+@@ -8420,7 +8420,7 @@
+ 
+                     /* Expect '{' */
+                     let p3: Parser = (parser_expect p2 (token_lbrace))
+-                    if (parser_has_error p3) {
++                    if p3.has_error {
+                         return p3
+                     } else {
+                         return (parse_struct_fields p3 name is_resource is_extern tok.line tok.column)
+@@ -8448,7 +8448,7 @@
+ 
+ /* Helper: Parse enum variants recursively */
+ fn parse_enum_variants(p: Parser, variant_count: int, name: string, start_line: int, start_column: int, variant_names: array<string>, variant_values: array<int>, next_value: int) -> Parser {
+-    if (parser_has_error p) {
++    if p.has_error {
+         return p
+     } else {
+         if (parser_is_at_end p) {
+@@ -8547,7 +8547,7 @@
+                     
+                     /* Expect '{' */
+                     let p3: Parser = (parser_expect p2 (token_lbrace))
+-                    if (parser_has_error p3) {
++                    if p3.has_error {
+                         return p3
+                     } else {
+                         /* Parse variants recursively */
+@@ -8569,7 +8569,7 @@
+ 
+ /* Helper: Parse union variants recursively */
+ fn parse_union_variants(p: Parser, variant_count: int, name: string, start_line: int, start_column: int, variant_names: array<string>, variant_field_counts: array<int>, variant_field_names: array<string>, variant_field_types: array<string>, generic_params: array<string>, generic_param_count: int) -> Parser {
+-    if (parser_has_error p) {
++    if p.has_error {
+         return p
+     } else {
+         if (parser_is_at_end p) {
+@@ -8608,7 +8608,7 @@
+ 
+                                 /* Expect ')' */
+                                 let p5: Parser = (parser_expect p4 (token_rparen))
+-                                    if (parser_has_error p5) {
++                                    if p5.has_error {
+                                         return p5
+                                     } else {
+                                         /* Check for comma or '}' */
+@@ -8645,7 +8645,7 @@
+ 
+                                     /* Expect ':' */
+                                     set p3 (parser_expect p3 (token_colon))
+-                                    if (parser_has_error p3) {
++                                    if p3.has_error {
+                                         return p3
+                                     } else { (print "") }
+ 
+@@ -8748,7 +8748,7 @@
+ 
+                     /* Expect '{' */
+                     let p3: Parser = (parser_expect p2 (token_lbrace))
+-                    if (parser_has_error p3) {
++                    if p3.has_error {
+                         return p3
+                     } else {
+                         /* Parse variants recursively - use typed empty arrays */
+@@ -8991,7 +8991,7 @@
+             let target_name: string = tok2.value
+             let p2: Parser = (parser_advance p1)
+             let p3: Parser = (parse_block p2)
+-            if (parser_has_error p3) {
++            if p3.has_error {
+                 return p3
+             } else {
+                 let body_id: int = p3.last_expr_node_id
+@@ -9327,12 +9327,12 @@
+     let mut p: Parser = (parser_new tokens token_count file_name)
+     
+     /* Parse all definitions until end of tokens or error */
+-    while (and (not (parser_is_at_end p)) (not (parser_has_error p))) {
++    while (and (not (parser_is_at_end p)) (not p.has_error)) {
+         let before_pos: int = p.position
+         set p (parse_definition p)
+ 
+         /* Safety: ensure progress to avoid infinite loops */
+-        if (and (== p.position before_pos) (not (parser_has_error p))) {
++        if (and (== p.position before_pos) (not p.has_error)) {
+             set p (parser_with_error (parser_advance p) true)
+         }
+     }
+@@ -10493,7 +10493,7 @@
+     let parser_state: Parser = (parse_program lex_output.tokens lex_output.token_count file_name)
+     
+     /* Check if parser encountered errors */
+-    let had_error: bool = (parser_has_error parser_state)
++    let had_error: bool = parser_state.has_error
+     
+     /* Preserve a specific parser refusal when the parser recorded one. */
+     let diagnostics: List<CompilerDiagnostic> = parser_state.diagnostics

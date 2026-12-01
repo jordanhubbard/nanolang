@@ -1,0 +1,25 @@
+{
+  "phase": "complete",
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+    "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+    "test-eval-record-binding-ownership",
+    "test-env-shared-values"
+  ],
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-final-review-1149-20261130/san-merge-source",
+  "sources": {
+    "src/eval.c": "de529b0a56aca153341b7cfe8e107cbce9908ab044b822cd8eb5b06cdeca5d04",
+    "tests/test_eval_record_binding_ownership.c": "4f62a463229c30a220b39d4f3f46a55a17d2f6e01da52b83436a8beeba147b9f",
+    "Makefile.gnu": "8ad5152be2b54854bebde329467b96b9aadbea44d09866e3a1bf488dbf12361d"
+  },
+  "deadline_seconds": 600,
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "exit": 0,
+  "seconds": 6.409075383009622,
+  "image_sha256": "f6f5778379584a6ea4a3856032f607918bc5734dd9f6939800f08db43c0ef6ef"
+}

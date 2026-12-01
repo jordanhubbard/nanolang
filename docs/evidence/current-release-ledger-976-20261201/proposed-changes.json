@@ -1,0 +1,38 @@
+{
+  "changes": [
+    {
+      "kind": "issue",
+      "number": 976,
+      "before_body_sha256": "a981ef5d1bd4c3176027b4dfdf6543533a050c5920991dca9342333e9a54285e",
+      "proposed_body_sha256": "103e99f8e0eb3f525e88865d3acd8a70eb5bb4b18b30f2bc8870aeecfa6e77da",
+      "old_body_tail_preserved": true,
+      "approved_header_preserved": true,
+      "title": "Release5.1: qualify and publish my existing C-backed One IR product",
+      "milestone": {
+        "number": 3,
+        "title": "v5.1.0",
+        "description": "I qualify and release the existing C-backed One IR product. I retain all supported-path correctness, lifetime, original tests/budgets, sanitizer, pinned corpus, Linux/Darwin, integration and publication gates. Approved delivery split: primary B0/M1/M7 obligations; broader completion belongs5.2, pure translator5.3, Literate AI independent infrastructure. #976/#1277.",
+        "dueOn": null
+      }
+    },
+    {
+      "kind": "pr",
+      "number": 1168,
+      "before_body_sha256": "908bee0b5f3fba5649d8ba0f704a2864b97389fdb3f46b1274f37e2a1acee44c",
+      "proposed_body_sha256": "8938ff5e600377b790e53faaee2b953f64b2bfb6b0666855a140d1b63614ae80",
+      "old_body_tail_preserved": true,
+      "approved_header_preserved": true,
+      "title": "5.1: integrate my current compiler/runtime fixes and retain future translator components",
+      "milestone": {
+        "number": 3,
+        "title": "v5.1.0",
+        "description": "I qualify and release the existing C-backed One IR product. I retain all supported-path correctness, lifetime, original tests/budgets, sanitizer, pinned corpus, Linux/Darwin, integration and publication gates. Approved delivery split: primary B0/M1/M7 obligations; broader completion belongs5.2, pure translator5.3, Literate AI independent infrastructure. #976/#1277.",
+        "dueOn": null
+      }
+    }
+  ],
+  "plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "supplement_sha256": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+  "blockers_before": 139,
+  "full_release": false
+}

@@ -1,0 +1,45 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "build-corrected",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 58.992920682008844,
+      "limit": 120
+    },
+    {
+      "label": "build-control-corrected",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "-f",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-prefix-census-1298-20261201/census-control.mk",
+        "census-observer-control"
+      ],
+      "exit": 0,
+      "seconds": 2.5724281160219107,
+      "limit": 120
+    },
+    {
+      "label": "control",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-prefix-census-1298-20261201/census-control"
+      ],
+      "exit": 0,
+      "seconds": 0.007951626990688965,
+      "limit": 30
+    }
+  ],
+  "phase": "control"
+}

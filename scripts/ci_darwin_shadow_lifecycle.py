@@ -49,10 +49,10 @@ def captured(argv, out, label, *, timeout=300, **kwargs):
             raise subprocess.CalledProcessError(status, argv)
 
 
-def restore(root, out):
+def restore(root, out, *, download_timeout=300):
     archive = out / 'original-artifact.zip'
-    captured(['gh', 'api', f'repos/jordanhubbard/nanolang/actions/artifacts/{ARTIFACT}/zip'],
-             out, 'download')
+    captured(['gh', 'api', '--allow-escape-sequences', f'repos/jordanhubbard/nanolang/actions/artifacts/{ARTIFACT}/zip'],
+             out, 'download', timeout=download_timeout)
     # I retain the response as bytes; no token or signed redirect URL is printed.
     (out / 'download.stdout').rename(archive)
     assert digest(archive) == ZIP_SHA256

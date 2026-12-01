@@ -1,0 +1,38 @@
+{
+  "artifact_id": 15463049107,
+  "bytes": 82747406,
+  "sha256": "804c9f720b8bf2ba5771cb178bf336214565c2608f891d8f53d3854df4b7675f",
+  "all_ranges_verified": true,
+  "parts": [
+    {
+      "start": 0,
+      "end": 16777215,
+      "bytes": 16777216,
+      "sha256": "a26193e014e689da54720ed57d320171bba8912958b1c036c487a8694562e445"
+    },
+    {
+      "start": 16777216,
+      "end": 33554431,
+      "bytes": 16777216,
+      "sha256": "4b70535b23b78f4c4703ff6fc68e82002fb31a258eec6f3a518d9ceb365f3abc"
+    },
+    {
+      "start": 33554432,
+      "end": 50331647,
+      "bytes": 16777216,
+      "sha256": "603533cb6d9f6298c656530b72fadd74527a92f148f465ef8afd4c5f24ee801b"
+    },
+    {
+      "start": 50331648,
+      "end": 67108863,
+      "bytes": 16777216,
+      "sha256": "d6f3bf3f0c4455edf748ea898475d5cb107ef9031a52a4d5ee889f739b9ed9d6"
+    },
+    {
+      "start": 67108864,
+      "end": 82747405,
+      "bytes": 15638542,
+      "sha256": "1fa6013f21cd9d3be39470d4903efc704de1364da9a0e5e0c3659b0cb424f374"
+    }
+  ]
+}

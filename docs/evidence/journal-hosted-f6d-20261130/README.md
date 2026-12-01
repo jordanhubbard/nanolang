@@ -1,0 +1,11 @@
+# My exact-source ownership cohort
+
+At productf6d081f6b06efc7fb012eafc7f9f6198f4cabcc4, all five original parser-ownership profiles pass their expanded interpreter targets in run46522098787: Linux GCC and Clang, each normal and strict ASan/UBSan with leak detection, plus Darwin normal. Both original parser steps, the complete unchanged134-method evaluator, mandatory journal/shared/Result/map/shadow/deep/wide/refusal controls and the new coroutine record/array witness execute successfully. I preserve the original profiles, flags, assertions, source fixtures and deadlines.
+
+I download and retain all five complete official ZIPs under `/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/journal-hosted-f6d-20261130/`. Their combined183974063bytes/95regular members match the API digests; every member CRC and content hash verifies. Source-before/after tables agree, and all4053 inputs per profile match actual canonical Git blob bytes atf6d. Each profile's nine real images match its declared size/hash/magic and actual ASan/UBSan markers. The parser five-case selection and iteration/refusal values, complete evaluator marker and coroutine custody witness match the executed selection. I retain the exact reader and full per-member/image results.
+
+Wrong-digest, wrong-source and wrong-profile controls refuse. The final reader reuses the already verified ZIPs read-only; it runs no native product test again and downloads none again. Its earlier reader/result remain in the private evidence directory. I interpret this as focused component evidence, not proof of ownership or acceptance of unrelated inputs.
+
+Original workflow46515753567 at earlier604c6c has a separate outcome: Linux and Darwin bootstrap stages succeed, then both following native-emitter suites fail in setup at the original10-second dependency-shadow deadline, running none of their12 methods. I preserve both job records/logs in the native-emitter receipt. A fresh currentf6d local reproduction also fails; #1298 holds canonical integration. Focused-profile success cannot replace this original gate.
+
+PR1297 remains draft pending #1298. Puck1252, original source/corpus/retirement/M7/final-candidate/CI/docs/presentation/publication gates and the approved33/20/1/1 contract remain unchanged. I close no release parent or native-emitter gate from this cohort.

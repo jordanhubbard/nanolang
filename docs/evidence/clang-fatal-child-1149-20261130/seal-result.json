@@ -1,0 +1,11 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/clang-fatal-child-1149-20261130/observations.tar.gz",
+  "bytes": 403431889,
+  "sha256": "c6cbf06fd95da461255ae025c2ac6695f05cdabfb329c315a17ff238b86bb145",
+  "raw_bytes": 1891339479,
+  "elf_objects_and_images": 651,
+  "whole_journal_source_accepted": true,
+  "canonical_and_platform_acceptance_pending": true,
+  "verified": true,
+  "members": 13260
+}

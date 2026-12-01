@@ -1,0 +1,31 @@
+{
+  "positive": {
+    "retained_capture_verified": true,
+    "images": 9,
+    "spread_controls_per_profile": 5,
+    "full_original_parser_normal_and_SAN_passed": true,
+    "prior_parser_leak_bytes": 560,
+    "current_evaluator_SAN_leak_bytes": 5548,
+    "current_effects_SAN_leak_bytes": 2826,
+    "full_evaluator_SAN_passed": false,
+    "whole_issue_accepted": false,
+    "whole_release_accepted": false
+  },
+  "refusals": [
+    {
+      "case": "changed-manifest",
+      "refused": true,
+      "reason": "I refuse a changed manifest."
+    },
+    {
+      "case": "changed-part",
+      "refused": true,
+      "reason": "I refuse a changed archive part."
+    },
+    {
+      "case": "changed-current-source",
+      "refused": true,
+      "reason": "src/parser.c"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "event": "cseed-journal-census",
+    "kind": "record",
+    "entries": 3,
+    "owned": 3,
+    "vectors": 3,
+    "resources": 9,
+    "capacity": 24,
+    "children": 0,
+    "counts_0_to_15_then_16plus": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "capacity_bounds_0_1_2_4_8_16_32_64_128_else": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "event": "cseed-journal-census",
+    "kind": "complete",
+    "entries": 3,
+    "shared_handles_excluded": 0,
+    "rows": 1,
+    "resource_bytes": 576,
+    "used_child_bytes": 0,
+    "value_capacity_bytes": 1920,
+    "slot_bytes": 256,
+    "array_reference_bytes": 0,
+    "sizeof_value": 120,
+    "sizeof_resource": 24,
+    "sizeof_child": 16,
+    "bytes_ok": true
+  }
+]

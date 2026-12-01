@@ -1,0 +1,13 @@
+{
+  "profile": "GCC strict ASan/UBSan/leak detection",
+  "source_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/san/source",
+  "control_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/san",
+  "CFLAGS": "-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+  "LDFLAGS": "-fsanitize=address,undefined -lm -lcrypto",
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "original_profile_source": ".github/workflows/parser-ownership.yml",
+  "no_normal_objects_reused": true,
+  "control_text_equal_after_include_path_normalization": true,
+  "private_component_only": true,
+  "hosted_platform_acceptance": false
+}
