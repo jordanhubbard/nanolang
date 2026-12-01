@@ -1,0 +1,32 @@
+[
+  {
+    "label": "normal",
+    "phase": "actual-target",
+    "argv": [
+      "make",
+      "-f",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/Makefile.gnu",
+      "CC=/usr/bin/cc",
+      "test-journal-resource-storage"
+    ],
+    "exit": 0,
+    "seconds": 6.517235296982108,
+    "test_sha256": "beeeeb44b32556bb3a3b33160cd577dfcfbc3dab2adc4fbd23c1d324d29f6b4b"
+  },
+  {
+    "label": "san",
+    "phase": "actual-target",
+    "argv": [
+      "make",
+      "-f",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/Makefile.gnu",
+      "CC=/usr/bin/cc",
+      "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+      "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+      "test-journal-resource-storage"
+    ],
+    "exit": 0,
+    "seconds": 18.617411521001486,
+    "test_sha256": "beeeeb44b32556bb3a3b33160cd577dfcfbc3dab2adc4fbd23c1d324d29f6b4b"
+  }
+]

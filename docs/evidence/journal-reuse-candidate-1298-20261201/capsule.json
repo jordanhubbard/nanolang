@@ -1,0 +1,9 @@
+{
+  "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/journal-reuse-candidate-1298-20261201/observations.tar.gz",
+  "bytes": 284278249,
+  "sha256": "e8f8b9621a914c3af7f5f4f21774f7b84575bb6436c9f00391f0e3f162613f7a",
+  "members": 124,
+  "all_members_read_back": true,
+  "release_acceptance": false,
+  "review_pending_separate": true
+}

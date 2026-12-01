@@ -1,0 +1,58 @@
+[
+  {
+    "label": "normal",
+    "phase": "build",
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-f",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/permanent-storage-normal.mk",
+      "CC=/usr/bin/cc",
+      "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O3 -fPIC -Isrc -D_GNU_SOURCE",
+      "LDFLAGS=-lm -lcrypto",
+      "storage-permanent"
+    ],
+    "exit": 0,
+    "seconds": 3.8417459719930775,
+    "test_sha256": "ad086fb3c4a5689b9fc78cc9a17ef98af48d26ed30cc6eb36024d6311d85c0f1"
+  },
+  {
+    "label": "normal",
+    "phase": "execute",
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/source/obj/test_journal_resource_storage"
+    ],
+    "exit": 0,
+    "seconds": 4.566624308004975,
+    "test_sha256": "ad086fb3c4a5689b9fc78cc9a17ef98af48d26ed30cc6eb36024d6311d85c0f1"
+  },
+  {
+    "label": "san",
+    "phase": "build",
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-f",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/permanent-storage-san.mk",
+      "CC=/usr/bin/cc",
+      "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+      "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+      "storage-permanent"
+    ],
+    "exit": 0,
+    "seconds": 5.101653079007519,
+    "test_sha256": "ad086fb3c4a5689b9fc78cc9a17ef98af48d26ed30cc6eb36024d6311d85c0f1"
+  },
+  {
+    "label": "san",
+    "phase": "execute",
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-reuse-singlelookup-1298-20261201/san-admitted/source/obj/test_journal_resource_storage"
+    ],
+    "exit": 0,
+    "seconds": 15.522107147000497,
+    "test_sha256": "ad086fb3c4a5689b9fc78cc9a17ef98af48d26ed30cc6eb36024d6311d85c0f1"
+  }
+]

@@ -13,6 +13,7 @@ on:
       - 'src/nanolang.h'
       - 'tests/test_parser.c'
       - 'tests/test_parser_spread_ownership.c'
+      - 'tests/test_journal_resource_storage.c'
       - 'Makefile.gnu'
       - '.github/workflows/parser-ownership.yml'
   push:
@@ -28,6 +29,7 @@ on:
       - 'src/nanolang.h'
       - 'tests/test_parser.c'
       - 'tests/test_parser_spread_ownership.c'
+      - 'tests/test_journal_resource_storage.c'
       - 'Makefile.gnu'
       - '.github/workflows/parser-ownership.yml'
   workflow_dispatch:
@@ -147,6 +149,15 @@ jobs:
             test-eval-scalar-projection-ownership test-eval-carrier-string-scopes \
             test-eval-effect-metadata-ownership test-eval \
             2>&1 | tee .test_output/parser-ownership/interpreter.log
+      - name: Verify my reusable journal resource storage
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          args=(CC="${CC:-cc}")
+          if [ -n "${CFLAGS:-}" ]; then args+=(CFLAGS="$CFLAGS"); fi
+          if [ -n "${LDFLAGS:-}" ]; then args+=(LDFLAGS="$LDFLAGS"); fi
+          make -f Makefile.gnu -j2 "${args[@]}" test-journal-resource-storage \
+            2>&1 | tee .test_output/parser-ownership/resource-storage.log
       - name: Verify my executed selection, images and unchanged sources
         env:
           SELECTED_PROFILE: ${{ matrix.profile }}
@@ -165,11 +176,17 @@ jobs:
           assert [r['case'] for r in rows]==['spread-'+c for c in ['identifier','nested','call','repeat','error']]
           assert [r['iterations'] for r in rows]==[1,1,1,128,1]
           assert [r['rejected'] for r in rows]==[False,False,False,False,True]
+          storage=(p/'resource-storage.log').read_text()
+          assert 'I reuse retired metadata, preserve spill history and survive both shared clear orders;' in storage
+          assert 'I refuse chunk, spill and shared-metadata allocation failures.' in storage
+          assert 'I preserve live keys and retired generations across relocation and rehash.' in storage
+          assert 'ERROR: AddressSanitizer:' not in storage and 'runtime error:' not in storage
           images={}
           for name in ['bin/nanoc_c','bin/nanoc-ffi','obj/test_parser_spread_ownership',
                        'obj/test_eval_record_binding_ownership','obj/test_env_shared_values',
                        'obj/test_eval_cross_environment','obj/test_eval_result_lifetime',
-                       'obj/test_eval_value_journal','obj/test_eval_hashmap_ownership']:
+                       'obj/test_eval_value_journal','obj/test_eval_hashmap_ownership',
+                       'obj/test_journal_resource_storage']:
               raw=Path(name).read_bytes()
               images[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'magic':raw[:4].hex(),'asan':b'__asan_init' in raw,'ubsan':b'__ubsan_handle_' in raw}
               assert images[name]['asan']==images[name]['ubsan']==(os.environ['SELECTED_PROFILE']=='san')
@@ -193,6 +210,7 @@ jobs:
             obj/test_eval_result_lifetime
             obj/test_eval_value_journal
             obj/test_eval_hashmap_ownership
+            obj/test_journal_resource_storage
             tests/test_eval
             tests/test_eval_match_miss_child
             bin/nanoc_c

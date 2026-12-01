@@ -1,0 +1,8 @@
+{
+  "qualification": false,
+  "stage": "original-parser preparation",
+  "reason": "Controller started despite a lease-lost result; frozen then stopped, not qualifying evidence",
+  "observed_utc": "2026-12-01T04:02:01.471100+00:00",
+  "scope": "nanolang-singlelookup-san-159.scope",
+  "scope_before_stop": "ActiveState=active\nFreezerState=frozen\n"
+}
