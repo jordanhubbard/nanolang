@@ -40,6 +40,9 @@ void env_carrier_track_string(Environment *env, Value value);
 void env_carrier_borrow_string(Environment *env, Value value);
 /* A binding gains its own reference; the temporary remains scoped. */
 bool env_carrier_retain_string(Environment *env, Value value);
+/* I replace only a carrier-owned record's STRING field, acquiring its own
+ * reference before retiring the previous field. Other stores stay unchanged. */
+bool env_carrier_store_string_field(Environment *env, Value owner, int field, Value value);
 NlCarrierStringStats env_carrier_string_stats(const Environment *env);
 NlCarrierStringStats env_carrier_last_string_stats(void);
 void env_carrier_track(Environment *env, Value value, bool fresh_record_copies);

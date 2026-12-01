@@ -244,6 +244,25 @@ bool env_carrier_retain_string(Environment *env, Value value) {
         if (s->strings[i] == value.as.string_val) { gc_retain(value.as.string_val); return true; }
     return false;
 }
+bool env_carrier_store_string_field(Environment *env, Value owner, int field, Value value) {
+    if (value.type != VAL_STRING || owner.type != VAL_STRUCT ||
+        !owner.as.struct_val || !env_carrier_owns(env, owner)) return false;
+    StructValue *record = owner.as.struct_val;
+    if (field < 0 || field >= record->field_count ||
+        record->field_values[field].type != VAL_STRING) return false;
+    /* My temporary keeps its scoped reference. The field gains a separate
+     * reference, or a copy when the input carries no tracked reference. */
+    Value stored = value;
+    if (!env_carrier_retain_string(env, value))
+        stored = create_string(value.as.string_val ? value.as.string_val : "");
+    Value previous = record->field_values[field];
+    record->field_values[field] = stored;
+    if (previous.as.string_val) {
+        if (gc_is_managed(previous.as.string_val)) gc_release(previous.as.string_val);
+        else free(previous.as.string_val);
+    }
+    return true;
+}
 NlCarrierScopeMark env_carrier_root_mark(Environment *env) {
     if (!env_carrier_scopes_enabled(env)) return (NlCarrierScopeMark){0};
     struct NlEvalCarrierSession *s = env->carrier_session;

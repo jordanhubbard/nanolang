@@ -1,0 +1,31 @@
+{
+  "command": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "test-parser",
+    "test-parser-spread-ownership",
+    "test-eval-record-binding-ownership",
+    "test-env-shared-values",
+    "test-eval-cross-environment-lifetime",
+    "test-eval-result-lifetime",
+    "test-eval-value-journal",
+    "test-eval-hashmap-ownership",
+    "stage1",
+    "test-shadow-array-ownership",
+    "test-eval-public-temporary-arrays",
+    "test-eval-scalar-projection-ownership",
+    "test-eval-carrier-string-scopes",
+    "test-eval-effect-metadata-ownership",
+    "test-eval",
+    "test-journal-resource-storage",
+    "test-eval-fresh-record-returns"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 51.26692683104193,
+  "fresh_all_dependencies": true,
+  "source_before_after_equal": true,
+  "profile": "normal"
+}
