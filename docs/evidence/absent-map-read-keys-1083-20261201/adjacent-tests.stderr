@@ -1,0 +1,19 @@
+test_array_map_and_projected_keys_preserve_aliases (tests.test_native_map_key_storage.NativeMapKeyStorage.test_array_map_and_projected_keys_preserve_aliases) ... ok
+test_branch_and_call_keys (tests.test_native_map_key_storage.NativeMapKeyStorage.test_branch_and_call_keys) ... ok
+test_known_nonstring_keys_preserve_previous_output (tests.test_native_map_key_storage.NativeMapKeyStorage.test_known_nonstring_keys_preserve_previous_output) ... ok
+test_complete_original_string_runtime_fixture (tests.test_map_scalar_runtime.MapScalarRuntime.test_complete_original_string_runtime_fixture) ... ok
+test_every_allocation_prefix_refuses_for_each_pair (tests.test_map_scalar_runtime.MapScalarRuntime.test_every_allocation_prefix_refuses_for_each_pair) ... ok
+test_four_pairs_ownership_growth_and_existing_string_api (tests.test_map_scalar_runtime.MapScalarRuntime.test_four_pairs_ownership_growth_and_existing_string_api) ... ok
+test_wrong_tags_null_inputs_and_growth_overflow_refuse (tests.test_map_scalar_runtime.MapScalarRuntime.test_wrong_tags_null_inputs_and_growth_overflow_refuse) ... ok
+test_deferred_read_does_not_change_returned_array_storage (tests.test_native_optional_array_reads.OptionalArrayReads.test_deferred_read_does_not_change_returned_array_storage) ... ok
+test_mixed_record_argument_storage (tests.test_native_optional_array_reads.OptionalArrayReads.test_mixed_record_argument_storage) ... ok
+test_nested_record_present_scalar_projection (tests.test_native_optional_array_reads.OptionalArrayReads.test_nested_record_present_scalar_projection) ... ok
+test_present_and_missing_branch_join (tests.test_native_optional_array_reads.OptionalArrayReads.test_present_and_missing_branch_join) ... ok
+test_present_values_feed_typed_writes_and_records (tests.test_native_optional_array_reads.OptionalArrayReads.test_present_values_feed_typed_writes_and_records) ... ok
+test_projected_scalar_locals_calls_and_returns (tests.test_native_optional_array_reads.OptionalArrayReads.test_projected_scalar_locals_calls_and_returns) ... ok
+test_tags_bounds_locals_and_calls (tests.test_native_optional_array_reads.OptionalArrayReads.test_tags_bounds_locals_and_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 14.255s
+
+OK

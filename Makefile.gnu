@@ -5670,6 +5670,12 @@ test-late-map-key-storage: nano_vm nvm2c
 
 test-units: test-late-map-key-storage
 
+.PHONY: test-native-absent-map-keys
+test-native-absent-map-keys: nano_vm nvm2c bin/nanoisa
+	python3 -m unittest -v tests.test_native_absent_map_keys
+
+test-units: test-native-absent-map-keys
+
 .PHONY: test-map-scalar-runtime
 test-map-scalar-runtime:
 	python3 -m unittest -v tests.test_map_scalar_runtime

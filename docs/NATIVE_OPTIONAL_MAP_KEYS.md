@@ -23,6 +23,20 @@ extraction. Concrete integer, boolean, float and optional-integer keys must
 refuse translation without replacing prior output. I do not execute refused
 modules.
 
+## My raw absent-key lookup boundary
+
+For raw bytecode GET, HAS and DELETE, I treat exactly `VOID` as a missing
+lookup key: I return an empty value, false, or the unchanged map. I validate
+the receiver's key declaration even for that miss. I preserve the exact tag
+and non-NULL checks for every present key, and I reject an absent SET key.
+I neither allocate nor release a stored key or value for an absent lookup.
+
+This rule follows raw VM missing-value behavior. My source `at` bounds-panic
+contract is separate, as recorded in `NANOISA.md` and `STDLIB.md`. Raw bytecode
+tests do not establish source bounds lowering (#1303) or general cross-tag
+equality. Uninitialized storage and direct VOID-returning calls are outside
+this component's executed producer controls.
+
 ## My product evidence boundary
 
 The stopped Linux full-quick run at `63c26ecd` passed transpiler entry assertions,

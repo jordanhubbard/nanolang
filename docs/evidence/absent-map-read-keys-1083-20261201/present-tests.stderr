@@ -1,0 +1,6 @@
+test_present_boxed_call_branch_preserves_key_and_aliases (tests.test_native_absent_map_keys.NativeAbsentMapKeys.test_present_boxed_call_branch_preserves_key_and_aliases) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.295s
+
+OK
