@@ -1,0 +1,151 @@
+{
+  "product_revision": "5be26e7477bbca021c9d37b459a835bf267773c5",
+  "controller_revision": "4bdb11277970b744398ed5cfd7f49116c8996ae4",
+  "run": 46659348454,
+  "archive_bytes": 9459237,
+  "archive_sha256": "72b1d1b6021dc55b3282e2a822b66dcbfdc4c38dac39e0f0eb96ccf83561b087",
+  "members": {
+    ".test_output/shadow-completion-diagnostic/cache-after.json": {
+      "bytes": 45204,
+      "sha256": "0f08805ef5a549a062761971c86970c7e773613b69d781e5e77ff1a1bc5f6c2f"
+    },
+    ".test_output/shadow-completion-diagnostic/cache-before.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    ".test_output/shadow-completion-diagnostic/cold-tools.log": {
+      "bytes": 87470,
+      "sha256": "86f2806e90a6f10a81d6467efe77e9e4a5d5d73c4cbbfd0237674c1d551626a5"
+    },
+    ".test_output/shadow-completion-diagnostic/command.stderr": {
+      "bytes": 4931,
+      "sha256": "b36b983f2c6435d82d75ccbc00159c33c5c6ae9f87a1c7d853cd9cccdc4e4606"
+    },
+    ".test_output/shadow-completion-diagnostic/command.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".test_output/shadow-completion-diagnostic/diagnostic.mk": {
+      "bytes": 136,
+      "sha256": "3ffab8d3199bdc1f88044ba3221d324b7a3cd06b341b1127327ad985cb4088bb"
+    },
+    ".test_output/shadow-completion-diagnostic/emitter": {
+      "bytes": 13681552,
+      "sha256": "a63a491148c2f8a29f4cb19a69ce41dace24236b23344f13869989a3ff58c844"
+    },
+    ".test_output/shadow-completion-diagnostic/identities-after.json": {
+      "bytes": 786889,
+      "sha256": "36cca480a16f401d8df392b15715a34c3de55e5b001a287eace727ccb80c205d"
+    },
+    ".test_output/shadow-completion-diagnostic/identities-before.json": {
+      "bytes": 786889,
+      "sha256": "36cca480a16f401d8df392b15715a34c3de55e5b001a287eace727ccb80c205d"
+    },
+    ".test_output/shadow-completion-diagnostic/invocation.json": {
+      "bytes": 2204,
+      "sha256": "a6dc0c5a6e23f0fb2179cda4317cfb97cbced17f29984f6caa04a10f14d0702d"
+    },
+    ".test_output/shadow-completion-diagnostic/phase-readback.json": {
+      "bytes": 540,
+      "sha256": "c8edb3e8ad8f560e2278ee9f548e3601f1123e42a2bd01d9fb8f618ef060a80d"
+    },
+    ".test_output/shadow-completion-diagnostic/result.json": {
+      "bytes": 266,
+      "sha256": "fbfb285fa637f333f6939462e0383732b2c43e1bd906a178ea48ad262dc50a23"
+    },
+    ".test_output/shadow-completion-diagnostic/run.py": {
+      "bytes": 5234,
+      "sha256": "e73d2f53c0ca90a2ed0a257f944c5904ab444b9d1cdb33e1f686316294c65c33"
+    },
+    ".test_output/shadow-completion-diagnostic/storage.json": {
+      "bytes": 304,
+      "sha256": "3e86cf15d0e4fdefe8a0a7705542610da8cdd902129ccc540151d7cabc27b46d"
+    },
+    "bin/nanoc_c": {
+      "bytes": 12875400,
+      "sha256": "3daa0fd32476ec828f038c263b50f52a1e37ea9e780cef61028145768bb11008"
+    },
+    "bin/nano_virt": {
+      "bytes": 12842008,
+      "sha256": "c5fb9fad37d622240ad0b8370389ac9389eb1ad09be1bd29d3c38c9f8a3cc511"
+    },
+    "bin/nano_vm": {
+      "bytes": 12489992,
+      "sha256": "5a611fc942faa28d8cd7711253ba1361ee876de47c312c3e1b5684affb774e84"
+    },
+    "bin/nvm2c": {
+      "bytes": 1720824,
+      "sha256": "224e9f35a182714ffb178ac69bfca83d1cd0d61b6a5e22e0956a541a839b835e"
+    },
+    "bin/nanoisa": {
+      "bytes": 1300072,
+      "sha256": "73522f600b3db19b4e3240a30967b72a423b3a2c84b878f835ba260c3d17b476"
+    },
+    "bin/nano_aot_runtime.o": {
+      "bytes": 8447640,
+      "sha256": "119e12158d02e7df3f808b06923e58886b8c3d7e51fe6a8002f599ac1bb640c5"
+    }
+  },
+  "canonical_git_inputs": 5400,
+  "all_recorded_identities": 5412,
+  "actual_images": {
+    "bin/nanoc_c": {
+      "bytes": 12875400,
+      "sha256": "3daa0fd32476ec828f038c263b50f52a1e37ea9e780cef61028145768bb11008",
+      "architecture": "Mach-O64 ARM64"
+    },
+    "bin/nano_virt": {
+      "bytes": 12842008,
+      "sha256": "c5fb9fad37d622240ad0b8370389ac9389eb1ad09be1bd29d3c38c9f8a3cc511",
+      "architecture": "Mach-O64 ARM64"
+    },
+    "bin/nano_vm": {
+      "bytes": 12489992,
+      "sha256": "5a611fc942faa28d8cd7711253ba1361ee876de47c312c3e1b5684affb774e84",
+      "architecture": "Mach-O64 ARM64"
+    },
+    "bin/nvm2c": {
+      "bytes": 1720824,
+      "sha256": "224e9f35a182714ffb178ac69bfca83d1cd0d61b6a5e22e0956a541a839b835e",
+      "architecture": "Mach-O64 ARM64"
+    },
+    "bin/nanoisa": {
+      "bytes": 1300072,
+      "sha256": "73522f600b3db19b4e3240a30967b72a423b3a2c84b878f835ba260c3d17b476",
+      "architecture": "Mach-O64 ARM64"
+    },
+    "bin/nano_aot_runtime.o": {
+      "bytes": 8447640,
+      "sha256": "119e12158d02e7df3f808b06923e58886b8c3d7e51fe6a8002f599ac1bb640c5",
+      "architecture": "Mach-O64 ARM64"
+    }
+  },
+  "external_tool_hashes_reported_stable_without_retained_tool_bytes": {
+    "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc": "28ce03503938ac0a13ddd9126e44929807c48327119e820cfc8835fd1d97a6a0",
+    "/usr/bin/as": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+    "/usr/bin/ld": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+    "/usr/bin/make": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+    "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15": "6cc907e4a022fefc843bcd93954eaf5a2cbfc77a095640bfadeeed96154190c5"
+  },
+  "selected_tests": 1139,
+  "aggregate_success": true,
+  "times_from_parent_start_seconds": {
+    "dispatch-start": 0.00097,
+    "report-start": 16.386341,
+    "report-returned": 16.386356,
+    "dispatch-returned": 27.776574,
+    "completion-written": 27.776668,
+    "flush-start": 27.77667,
+    "flush-end": 27.776672,
+    "supervisor-status": 27.966081
+  },
+  "post_report_to_dispatch_return_seconds": 11.390218,
+  "whole_command_seconds": 230.69197983399994,
+  "cache_files_before": 0,
+  "cache_files_after": 211,
+  "output_sha256": "a63a491148c2f8a29f4cb19a69ce41dace24236b23344f13869989a3ff58c844",
+  "qualification": false,
+  "original_release_gate_passed": false,
+  "paired_speedup": false,
+  "hermetic_sdk_claim": false
+}

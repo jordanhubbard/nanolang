@@ -1,0 +1,19 @@
+{
+  "real_retained_60s_trace_accepted": true,
+  "reap_seconds_matches_existing_receipt": 5.874549234,
+  "controls": {
+    "wrong-parent": "refused",
+    "wrong-child": "refused",
+    "wrong-count": "refused",
+    "false-aggregate": "refused",
+    "timeout": "refused",
+    "wrong-deadline": "refused",
+    "bad-clock": "refused",
+    "truncated-row": "refused"
+  },
+  "native_Darwin_execution": false,
+  "qualification": false,
+  "valid_child_before_parent_dispatch_offset_recorded": true,
+  "yaml_steps": 9,
+  "shell_blocks_validated": 7
+}
