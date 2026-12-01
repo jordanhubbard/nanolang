@@ -20,7 +20,7 @@ ZIP_SHA256 = '29523ab0194f9c6e3f9d4775e2949eb0a993a2dc368f3ea900d42908c07550af'
 OBSERVERS = {'.github/workflows/cseed-shadow-cleanup.yml',
              'scripts/ci_shadow_cleanup_phases.py', 'scripts/ci_darwin_shadow_lifecycle.py'}
 CHANGED = ['src/env.c', 'src/main.c']
-EXPECTED_DERIVATIVE = {'src/env.c': 'de8de80f6c34dcb1b7779da9f205e30d37cc6ab030fcd589d5334cc21a058376', 'src/main.c': '794d470730c162e5c08ac87865d1133ec7838d4c659f9e4e20b4d60809d21cd1'}
+EXPECTED_DERIVATIVE = {'src/env.c': '36e3421e15d0719a3b5b6ff2b853bf892f010268f919f6223a6cfc6a951e0113', 'src/main.c': '794d470730c162e5c08ac87865d1133ec7838d4c659f9e4e20b4d60809d21cd1'}
 
 
 def hashes(root, names):
@@ -177,14 +177,85 @@ def observe(root, out, test_environment, *, cleanup_required=True, build_evidenc
     stderr_text = (out / 'compiler.stderr').read_text()
     print(json.dumps(result), flush=True)
     print(stderr_text, end='', flush=True)
-    records = []
+    records, census = [], []
     for line in stderr_text.splitlines():
         if line.startswith('{"event":"cseed-shadow-phase"') or line.startswith('{"event":"cseed-shadow-supervisor"'):
             records.append(json.loads(line))
+        elif line.startswith('{"event":"cseed-journal-census"'):
+            census.append(json.loads(line))
     lifecycle.save(out / 'phases.json', records)
+    lifecycle.save(out / 'journal-census.json', census)
+    complete = [row for row in census if row.get('kind') == 'complete']
+    result['journal_census_complete'] = len(complete) == 1 and complete[0]['bytes_ok']
+    lifecycle.save(out / 'result.json', result)
+    if cleanup_required:
+        assert result['journal_census_complete'], result
+        summary = complete[0]
+        rows = [row for row in census if row.get('kind') != 'complete']
+        assert len(rows) == summary['rows']
+        assert sum(row['entries'] for row in rows) + summary['shared_handles_excluded'] == summary['entries']
     required = 'cleanup-start' if cleanup_required else 'dispatch-start'
     assert any(row.get('phase') == required for row in records), result
     return result
+
+
+JOURNAL_CENSUS = r'''/* I inspect journal metadata only; I never follow aggregate/resource pointers. */
+static bool observer_census_bytes(size_t *sum, size_t count, size_t width) {
+    if (width && count > (SIZE_MAX - *sum) / width) return false;
+    *sum += count * width;
+    return true;
+}
+static void observer_journal_census(const struct EnvValueJournal *journal) {
+    struct Row {
+        size_t entries, owned, vectors, resources, capacity, children;
+        size_t counts[17], capacities[10];
+    } rows[5] = {{0}};
+    const char *kinds[5] = {"record", "union", "tuple", "hashmap", "other"};
+    size_t shared = 0, resource_bytes = 0, child_bytes = 0;
+    bool bytes_ok = true;
+    for (size_t i = 0; i < journal->count; ++i) {
+        const JournalValue *entry = &journal->values[i];
+        if (entry->shared) { ++shared; continue; }
+        size_t kind = entry->value.type == VAL_STRUCT ? 0 :
+                      entry->value.type == VAL_UNION ? 1 :
+                      entry->value.type == VAL_TUPLE ? 2 :
+                      entry->value.type == VAL_HASHMAP ? 3 : 4;
+        struct Row *row = &rows[kind];
+        ++row->entries;
+        row->owned += entry->owned;
+        row->vectors += entry->resources != NULL;
+        row->resources += entry->count;
+        row->capacity += entry->capacity;
+        row->children += entry->child_count;
+        ++row->counts[entry->count < 16 ? entry->count : 16];
+        size_t bucket = 0;
+        if (entry->capacity) {
+            bucket = 1;
+            for (size_t bound = 1; bound < entry->capacity && bucket < 9; bound *= 2)
+                ++bucket;
+        }
+        ++row->capacities[bucket];
+        bytes_ok &= observer_census_bytes(&resource_bytes, entry->capacity, sizeof *entry->resources);
+        bytes_ok &= observer_census_bytes(&child_bytes, entry->child_count, sizeof *entry->record_children);
+    }
+    size_t printed = 0;
+    for (size_t kind = 0; kind < 5; ++kind) {
+        const struct Row *row = &rows[kind];
+        if (!row->entries) continue;
+        ++printed;
+        fprintf(stderr, "{\"event\":\"cseed-journal-census\",\"kind\":\"%s\",\"entries\":%zu,\"owned\":%zu,\"vectors\":%zu,\"resources\":%zu,\"capacity\":%zu,\"children\":%zu,\"counts_0_to_15_then_16plus\":[", kinds[kind], row->entries, row->owned, row->vectors, row->resources, row->capacity, row->children);
+        for (size_t i = 0; i < 17; ++i) fprintf(stderr, "%s%zu", i ? "," : "", row->counts[i]);
+        fputs("],\"capacity_bounds_0_1_2_4_8_16_32_64_128_else\":[", stderr);
+        for (size_t i = 0; i < 10; ++i) fprintf(stderr, "%s%zu", i ? "," : "", row->capacities[i]);
+        fputs("]}\n", stderr);
+    }
+    size_t values_bytes = 0, slots_bytes = 0, references_bytes = 0;
+    bytes_ok &= observer_census_bytes(&values_bytes, journal->capacity, sizeof *journal->values);
+    bytes_ok &= observer_census_bytes(&slots_bytes, journal->slot_count, sizeof *journal->slots);
+    bytes_ok &= observer_census_bytes(&references_bytes, journal->array_ref_capacity, sizeof *journal->array_refs);
+    fprintf(stderr, "{\"event\":\"cseed-journal-census\",\"kind\":\"complete\",\"entries\":%zu,\"shared_handles_excluded\":%zu,\"rows\":%zu,\"resource_bytes\":%zu,\"used_child_bytes\":%zu,\"value_capacity_bytes\":%zu,\"slot_bytes\":%zu,\"array_reference_bytes\":%zu,\"sizeof_value\":%zu,\"sizeof_resource\":%zu,\"sizeof_child\":%zu,\"bytes_ok\":%s}\n", journal->count, shared, printed, resource_bytes, child_bytes, values_bytes, slots_bytes, references_bytes, sizeof(JournalValue), sizeof(JournalResource), sizeof(JournalChild), bytes_ok ? "true" : "false");
+}
+'''
 
 
 def instrument(root):
@@ -212,6 +283,9 @@ def instrument(root):
     observed_journal = journal.replace(journal_start, 'static void observer_journal_clear(', 1)
     observed_journal = replace(observed_journal,
         '    for (size_t i = 0; i < journal->count; ++i) {',
+        '    observer_cleanup_phase("cleanup-journal-census-start", journal->count);\n'
+        '    observer_journal_census(journal);\n'
+        '    observer_cleanup_phase("cleanup-journal-census-done", journal->count);\n'
         '    observer_cleanup_phase("cleanup-journal-start", journal->count);\n'
         '    for (size_t i = 0; i < journal->count; ++i) {\n'
         '        if ((i & 65535) == 0) observer_cleanup_phase("cleanup-journal-progress", i);')
@@ -250,7 +324,7 @@ def instrument(root):
         '    observer_cleanup_phase("cleanup-end", 0);')
     hooks = ('static void observer_cleanup_phase(const char *phase, size_t count) {\n'
              '    nl_shadow_observe_phase(true, phase, (int)count);\n}\n\n' +
-             observed_journal + '\n\n' + observed_reclaim + '\n\n' + observed_clear + '\n\n')
+             JOURNAL_CENSUS + '\n' + observed_journal + '\n\n' + observed_reclaim + '\n\n' + observed_clear + '\n\n')
     # I keep ordinary cleanup definitions and the journal include byte-identical.
     env = replace(original_env, '#include <string.h>',
                   '#include <string.h>\n#include "runtime/shadow_observation.h"')

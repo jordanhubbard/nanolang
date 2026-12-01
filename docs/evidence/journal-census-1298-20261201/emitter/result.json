@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/source/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/emitter/emitter-diagnostic"
+  ],
+  "qualification": false,
+  "command_timeout_seconds": 300,
+  "shadow_seconds": 10,
+  "terminal": true,
+  "phase_trace": true,
+  "per_shadow_trace": false,
+  "module_build_evidence_trace": false,
+  "original_test_make_exports": {
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/journal-census-1298-20261201/source/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "CC": "cc"
+  },
+  "cleanup_required_for_observer": true,
+  "image_sha256": "5df0ad3a71fd5b2a9ec435950ea22117d7097300e1b5888b496ae41bac54d3cd",
+  "pid": 2822496,
+  "exit_code": 1,
+  "elapsed_seconds": 43.852358157979324,
+  "leader_exit": 1,
+  "journal_census_complete": false
+}

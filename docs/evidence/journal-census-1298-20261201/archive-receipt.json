@@ -1,0 +1,10 @@
+{
+  "qualification": false,
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/journal-census-1298-20261201/observations.tar.gz",
+  "bytes": 21237613,
+  "sha256": "49fd097e7add6ab25040f4963876a76d55a2f4cf2804faf4156cf2c6d5bb200d",
+  "members": 58,
+  "all_members_verified": true,
+  "initial_and_corrected_actual_images_and_control_included": true,
+  "all_local_results_and_raw_reviews_included": true
+}

@@ -1,0 +1,6 @@
+{
+  "encoding": "UTF-8",
+  "bytes": 1060,
+  "sha256": "a67bbeaa2035003e9e649c3fc2a8a1c1a6d5fab7e5cc8a8775b2d86fdc773fe3",
+  "text": "{\"event\":\"cseed-journal-census\",\"kind\":\"record\",\"entries\":2,\"owned\":1,\"vectors\":1,\"resources\":2,\"capacity\":8,\"children\":3,\"counts_0_to_15_then_16plus\":[1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"capacity_bounds_0_1_2_4_8_16_32_64_128_else\":[1,0,0,0,1,0,0,0,0,0]}\n{\"event\":\"cseed-journal-census\",\"kind\":\"tuple\",\"entries\":1,\"owned\":1,\"vectors\":1,\"resources\":17,\"capacity\":32,\"children\":4,\"counts_0_to_15_then_16plus\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],\"capacity_bounds_0_1_2_4_8_16_32_64_128_else\":[0,0,0,0,0,0,1,0,0,0]}\n{\"event\":\"cseed-journal-census\",\"kind\":\"hashmap\",\"entries\":1,\"owned\":0,\"vectors\":1,\"resources\":1,\"capacity\":8,\"children\":0,\"counts_0_to_15_then_16plus\":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"capacity_bounds_0_1_2_4_8_16_32_64_128_else\":[0,0,0,0,1,0,0,0,0,0]}\n{\"event\":\"cseed-journal-census\",\"kind\":\"complete\",\"entries\":5,\"shared_handles_excluded\":1,\"rows\":3,\"resource_bytes\":1152,\"used_child_bytes\":112,\"value_capacity_bytes\":960,\"slot_bytes\":128,\"array_reference_bytes\":64,\"sizeof_value\":120,\"sizeof_resource\":24,\"sizeof_child\":16,\"bytes_ok\":true}\n"
+}
