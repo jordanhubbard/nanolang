@@ -1,0 +1,9 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/sealed-current-release-ledger-976-20261201/observations.tar.gz",
+  "bytes": 399974,
+  "sha256": "703a4fcd4a2b4dbc51755e1c499f1cf371e8fa6d38e921529a9289baf1e75d65",
+  "members": 19,
+  "every_member_reread": true,
+  "scope": "full captured before/after live issue/PR rows, body requests and readback hashes, exact unchanged classifier/plan/supplement; ledger evidence only",
+  "release_ready": false
+}
