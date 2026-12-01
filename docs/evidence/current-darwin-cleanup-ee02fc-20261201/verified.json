@@ -1,0 +1,93 @@
+{
+  "source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "head": "ee02fcfa84b40f506fa3dae6e9ddceb983e1bf40",
+  "run": 46600684810,
+  "artifact": 15463049107,
+  "zip_bytes": 82747406,
+  "zip_sha256": "804c9f720b8bf2ba5771cb178bf336214565c2608f891d8f53d3854df4b7675f",
+  "members": 652,
+  "whole_zip_crc_and_member_sha_verified": true,
+  "baseline_zip_sha_verified": true,
+  "recorded_before_after_identities": 1413,
+  "only_expected_three_identity_changes": true,
+  "selected_toolchain_matches_original": true,
+  "source_clones_and_pins_verified": true,
+  "preserved_cache_files_verified": 604,
+  "actual_images": {
+    "nanoc_c": {
+      "bytes": 12875544,
+      "sha256": "17ab7fe437c7f0e7b0f753cefb016916e79166e4d8ee15d563525ff36fdf45ad",
+      "MachO64_ARM64": true
+    },
+    "env.o": {
+      "bytes": 315904,
+      "sha256": "0392f6373768a31ba23a359aec9d0c8d84ce16a6537efa55e5c5d9eae4084185",
+      "MachO64_ARM64": true
+    },
+    "main.o": {
+      "bytes": 201336,
+      "sha256": "15490e7005b4d10aa33913007f31d8eb934078ffe4474f24804fcad1fa9c455c",
+      "MachO64_ARM64": true
+    }
+  },
+  "calibrations": {
+    "array": {
+      "completed": true,
+      "phases": 16,
+      "gc_rows": []
+    },
+    "record": {
+      "completed": true,
+      "phases": 17,
+      "gc_rows": [
+        {
+          "event": "cseed-cleanup-gc",
+          "pid": 8959,
+          "num_objects": 0,
+          "current_usage": 0
+        }
+      ]
+    }
+  },
+  "compiler_commands_match_original": {
+    "env": "cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -I'/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi' -I/opt/homebrew/Cellar/openssl@4/4.1.0/include -MMD -MP -c src/env.c -o obj/env.o",
+    "main": "cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -I'/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi' -I/opt/homebrew/Cellar/openssl@4/4.1.0/include -MMD -MP -c src/main.c -o obj/main.o"
+  },
+  "original_command_exit": 1,
+  "original_command_seconds": 300,
+  "shadow_seconds": 10,
+  "large_supervisor": {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 9019,
+    "child_pid": 12377,
+    "clock_ok": true,
+    "monotonic_seconds": 421,
+    "monotonic_nanoseconds": 972018000,
+    "wait_result": 12377,
+    "wait_status": 14,
+    "reaped": true,
+    "signal": 14,
+    "exit_code": -1,
+    "parent_timeout": true,
+    "clock_failure": false,
+    "completed": false,
+    "deadline_seconds": 10,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 411,
+    "parent_start_nanoseconds": 454665000
+  },
+  "large_phases": [
+    "dispatch-start"
+  ],
+  "large_gc_rows": [],
+  "large_cleanup_duration_known": false,
+  "completed_body_count_known": false,
+  "whole_release": false,
+  "limits": [
+    "observer changes timing/codegen",
+    "cache context is restored and calibration-warmed",
+    "recorded guards/API origin are not bit-reproducible object or full SDK/kernel proof",
+    "supervisor reap time is not kill time"
+  ]
+}
