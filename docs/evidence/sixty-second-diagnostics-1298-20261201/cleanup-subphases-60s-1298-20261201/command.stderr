@@ -1,0 +1,105 @@
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3893, column 9: Unused variable 'rejected'
+Warning at line 4291, column 9: Unused variable 'rejected'
+Warning at line 4298, column 13: Unused variable 'rejected'
+Warning at line 4303, column 9: Unused variable 'rejected'
+Warning at line 4307, column 9: Unused variable 'rejected'
+Warning at line 4311, column 9: Unused variable 'rejected'
+Warning at line 4318, column 13: Unused variable 'rejected'
+Warning at line 4580, column 9: Unused variable 'rejected'
+Warning at line 4584, column 9: Unused variable 'rejected'
+Warning at line 4589, column 13: Unused variable 'rejected'
+Warning at line 4643, column 9: Unused variable 'rejected'
+Warning at line 4649, column 9: Unused variable 'rejected'
+Warning at line 4653, column 9: Unused variable 'rejected'
+Warning at line 4660, column 13: Unused variable 'rejected'
+Warning at line 10514, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3893, column 9: Unused variable 'rejected'
+Warning at line 4291, column 9: Unused variable 'rejected'
+Warning at line 4298, column 13: Unused variable 'rejected'
+Warning at line 4303, column 9: Unused variable 'rejected'
+Warning at line 4307, column 9: Unused variable 'rejected'
+Warning at line 4311, column 9: Unused variable 'rejected'
+Warning at line 4318, column 13: Unused variable 'rejected'
+Warning at line 4580, column 9: Unused variable 'rejected'
+Warning at line 4584, column 9: Unused variable 'rejected'
+Warning at line 4589, column 13: Unused variable 'rejected'
+Warning at line 4643, column 9: Unused variable 'rejected'
+Warning at line 4649, column 9: Unused variable 'rejected'
+Warning at line 4653, column 9: Unused variable 'rejected'
+Warning at line 4660, column 13: Unused variable 'rejected'
+Warning at line 10514, column 17: Unused variable 'imported'
+{"event":"cseed-shadow-phase","phase":"dispatch-start","pid":3311033,"clock_ok":true,"monotonic_seconds":253911,"monotonic_nanoseconds":937718518,"value":60}
+{"event":"cseed-shadow-phase","phase":"report-start","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":480574493,"value":1139}
+{"event":"cseed-shadow-phase","phase":"report-returned","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":480619758,"value":1}
+{"event":"cseed-shadow-phase","phase":"cleanup-start","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":480622398,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-index-done","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":480634046,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-roots-done","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":484665918,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-registry-start","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":484678639,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-retire-done","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":556003843,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-array-detach-done","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":556669470,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-arrays-done","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":570943282,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-bindings-done","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":573118917,"value":8504}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-start","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":573125317,"value":1615171}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":573126501,"value":0}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":672703309,"value":65536}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":775719228,"value":131072}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253921,"monotonic_nanoseconds":972327540,"value":196608}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253922,"monotonic_nanoseconds":75922813,"value":262144}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253922,"monotonic_nanoseconds":275306497,"value":327680}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253922,"monotonic_nanoseconds":371412386,"value":393216}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253922,"monotonic_nanoseconds":456224014,"value":458752}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253922,"monotonic_nanoseconds":543649796,"value":524288}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253922,"monotonic_nanoseconds":620259133,"value":589824}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253922,"monotonic_nanoseconds":704881542,"value":655360}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253922,"monotonic_nanoseconds":782203611,"value":720896}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":238863649,"value":786432}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":313222134,"value":851968}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":382902448,"value":917504}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":441583995,"value":983040}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":688104176,"value":1048576}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":745857836,"value":1114112}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":801832715,"value":1179648}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":863102127,"value":1245184}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":925858122,"value":1310720}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253923,"monotonic_nanoseconds":982805705,"value":1376256}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":31125838,"value":1441792}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":81326272,"value":1507328}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-progress","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":498999879,"value":1572864}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-retire-done","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":589836739,"value":1615171}
+{"event":"cseed-shadow-phase","phase":"cleanup-journal-free-done","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":626140936,"value":0}
+{"event":"cseed-shadow-phase","phase":"cleanup-end","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":626174056,"value":0}
+{"event":"cseed-shadow-phase","phase":"dispatch-returned","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":626177785,"value":1}
+{"event":"cseed-shadow-phase","phase":"completion-written","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":626190569,"value":1}
+{"event":"cseed-shadow-phase","phase":"flush-start","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":626192041,"value":0}
+{"event":"cseed-shadow-phase","phase":"flush-end","pid":3311033,"clock_ok":true,"monotonic_seconds":253924,"monotonic_nanoseconds":626194953,"value":0}
+
+{"event":"cseed-shadow-phase","phase":"supervisor-status","pid":3298344,"child_pid":3311033,"clock_ok":true,"monotonic_seconds":253925,"monotonic_nanoseconds":39207429,"wait_result":3311033,"wait_status":0,"reaped":true,"signal":0,"exit_code":0,"parent_timeout":false,"clock_failure":false,"completed":true,"deadline_seconds":60,"parent_start_clock_ok":true,"parent_start_seconds":253911,"parent_start_nanoseconds":937520627}

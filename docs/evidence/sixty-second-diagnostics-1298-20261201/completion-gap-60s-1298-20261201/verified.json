@@ -1,0 +1,107 @@
+{
+  "child_pid": 3263452,
+  "parent_pid": 3256046,
+  "shadow_ceiling_seconds": 60,
+  "original_release_seconds": 10,
+  "selected_tests_reported": 1139,
+  "supervised_shadow_run_succeeded": true,
+  "parent_start_to_report_returned_seconds": 9.029755764,
+  "report_returned_to_dispatch_returned_seconds": 2.929898169,
+  "parent_start_to_completion_written_seconds": 11.95974827,
+  "observed_completion_overrun_relative_to_original10_seconds": 1.9597482700000004,
+  "rows": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 3263452,
+      "clock_ok": true,
+      "monotonic_seconds": 253758,
+      "monotonic_nanoseconds": 462513201,
+      "value": 60
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 3263452,
+      "clock_ok": true,
+      "monotonic_seconds": 253767,
+      "monotonic_nanoseconds": 492021521,
+      "value": 1139
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 3263452,
+      "clock_ok": true,
+      "monotonic_seconds": 253767,
+      "monotonic_nanoseconds": 492054242,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-returned",
+      "pid": 3263452,
+      "clock_ok": true,
+      "monotonic_seconds": 253770,
+      "monotonic_nanoseconds": 421952411,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "completion-written",
+      "pid": 3263452,
+      "clock_ok": true,
+      "monotonic_seconds": 253770,
+      "monotonic_nanoseconds": 422046748,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "flush-start",
+      "pid": 3263452,
+      "clock_ok": true,
+      "monotonic_seconds": 253770,
+      "monotonic_nanoseconds": 422094349,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "flush-end",
+      "pid": 3263452,
+      "clock_ok": true,
+      "monotonic_seconds": 253770,
+      "monotonic_nanoseconds": 422097197,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 3256046,
+      "child_pid": 3263452,
+      "clock_ok": true,
+      "monotonic_seconds": 253770,
+      "monotonic_nanoseconds": 842515989,
+      "wait_result": 3263452,
+      "wait_status": 0,
+      "reaped": true,
+      "signal": 0,
+      "exit_code": 0,
+      "parent_timeout": false,
+      "clock_failure": false,
+      "completed": true,
+      "deadline_seconds": 60,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 253758,
+      "parent_start_nanoseconds": 462298478
+    }
+  ],
+  "qualification": false,
+  "limits": [
+    "One phase-traced run with retained warm cache; no speedup or universal timing claim",
+    "Report-to-dispatch interval includes final cleanup plus nearby post-report bookkeeping",
+    "Supervisor result verifies aggregate selected run success; no per-body timing trace collected",
+    "Original10s release gate is not rerun or passed",
+    "Completion-written time excludes final exit and supervisor reap; the measured parent reap observation is12.380217511s, not a kill timestamp"
+  ],
+  "parent_start_to_reap_observation_seconds": 12.380217511
+}

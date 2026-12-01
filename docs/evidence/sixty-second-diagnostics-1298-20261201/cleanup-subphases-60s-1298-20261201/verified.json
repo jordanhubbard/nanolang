@@ -1,0 +1,84 @@
+{
+  "phase_intervals": [
+    {
+      "from": "cleanup-start",
+      "to": "cleanup-index-done",
+      "seconds": 1.1648e-05
+    },
+    {
+      "from": "cleanup-index-done",
+      "to": "cleanup-arrays-done",
+      "seconds": 0.090309236
+    },
+    {
+      "from": "cleanup-arrays-done",
+      "to": "cleanup-bindings-done",
+      "seconds": 0.002175635
+    },
+    {
+      "from": "cleanup-journal-start",
+      "to": "cleanup-journal-retire-done",
+      "seconds": 3.016711422
+    },
+    {
+      "from": "cleanup-journal-retire-done",
+      "to": "cleanup-journal-free-done",
+      "seconds": 0.036304197
+    },
+    {
+      "from": "cleanup-start",
+      "to": "cleanup-end",
+      "seconds": 3.145551658
+    }
+  ],
+  "journal_entries": 1615171,
+  "ordered_progress_rows": 25,
+  "matching_parent_pid": 3298344,
+  "matching_child_pid": 3311033,
+  "supervisor": {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 3298344,
+    "child_pid": 3311033,
+    "clock_ok": true,
+    "monotonic_seconds": 253925,
+    "monotonic_nanoseconds": 39207429,
+    "wait_result": 3311033,
+    "wait_status": 0,
+    "reaped": true,
+    "signal": 0,
+    "exit_code": 0,
+    "parent_timeout": false,
+    "clock_failure": false,
+    "completed": true,
+    "deadline_seconds": 60,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 253911,
+    "parent_start_nanoseconds": 937520627
+  },
+  "source_clone_equivalence": {
+    "env_clear_variables": {
+      "ordinary_source_sha256": "923e375553c9f87d0d270359b39117812941b7a2edbff4aeaffe3fed67831ae2",
+      "normalized_observer_source_sha256": "923e375553c9f87d0d270359b39117812941b7a2edbff4aeaffe3fed67831ae2",
+      "equal": true
+    },
+    "env_reclaim_static_arrays": {
+      "ordinary_source_sha256": "f9e0885a996105dc8260df23ca07589162234b5050ec0eed6e547e1d2b68308d",
+      "normalized_observer_source_sha256": "f9e0885a996105dc8260df23ca07589162234b5050ec0eed6e547e1d2b68308d",
+      "equal": true
+    },
+    "env_journal_clear": {
+      "ordinary_source_sha256": "0e8d0a282a3eddeb4fd9180c407949e1d8331328eafecea940581d56254e2833",
+      "normalized_observer_source_sha256": "0e8d0a282a3eddeb4fd9180c407949e1d8331328eafecea940581d56254e2833",
+      "equal": true
+    },
+    "journal_include_unchanged": true
+  },
+  "qualification": false,
+  "cache_context": "459 before/915 after; caches grew; no cold/paired timing comparison",
+  "limits": [
+    "Phase-marker/codegeneration overhead; final-only clone source equivalence does not imply object identity",
+    "Intervals cover all work between markers, not exclusive helper CPU time",
+    "Original10s gate not rerun or passed"
+  ]
+}
