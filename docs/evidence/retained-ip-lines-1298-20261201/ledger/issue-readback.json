@@ -1,0 +1,17 @@
+{
+  "exact_desired_body": true,
+  "old_body_exact_tail": true,
+  "metadata_keys_unchanged": [
+    "number",
+    "title",
+    "state",
+    "milestone",
+    "labels",
+    "assignees",
+    "url"
+  ],
+  "old_body_sha256": "2f7b287620e9fc733e2996a11a3ceb77d4a93a2f692fce48da00d150cb571f66",
+  "new_body_sha256": "b7fa600fa6ed0fc8d7fede86bfd28427f51306b3b57eac5527abf131e654c5d4",
+  "issue_updated_at": "2026-12-01T09:09:41Z",
+  "original_native_jobs_terminal": true
+}
