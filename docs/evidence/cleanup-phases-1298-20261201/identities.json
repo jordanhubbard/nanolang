@@ -1,0 +1,6 @@
+{
+  "src/env.c": "edbf3fac6076a21482992e0f957a87be19bdc4394497bb1ae2a33e2dffb7e964",
+  "src/main.c": "94a55e3ee5d09cf3f8b0118f236841b4200077e632ee6fa545c093c85d364cf2",
+  "src/eval/value_journal.inc": "3d2d550308e075fe452911397744fbd4dff87d13d5922f5c9ad28a499e8c97ef",
+  "fixture": "0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62"
+}

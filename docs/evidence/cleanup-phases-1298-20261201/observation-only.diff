@@ -1,0 +1,91 @@
+--- a/src/env.c
++++ b/src/env.c
+@@ -9,6 +9,12 @@
+ #include "builtins_registry.h"
+ #include "runtime/gc.h"
+ #include <string.h>
++#include "runtime/shadow_observation.h"
++static Environment *cleanup_observation_target;
++void env_cleanup_observe_target(Environment *env) { cleanup_observation_target = env; }
++static void cleanup_phase(Environment *env, const char *phase, size_t count) {
++    nl_shadow_observe_phase(env == cleanup_observation_target, phase, (int)count);
++}
+ 
+ typedef struct {
+     uint64_t hash;
+@@ -985,13 +991,17 @@
+             continue;
+         env_release_value_arrays(&ctx, v);
+     }
++    cleanup_phase(env, "cleanup-array-roots-done", env->symbol_count);
+     if (env->shadow_arrays) {
++        cleanup_phase(env, "cleanup-array-registry-start", env->shadow_arrays->capacity);
+         ctx.registered_only = true;
+         for (size_t i = 0; i < env->shadow_arrays->capacity; ++i)
+             if (env_shadow_array_owned(env, &env->shadow_arrays->arrays[i]))
+                 env_release_array(&ctx, env->shadow_arrays->arrays[i].array);
++        cleanup_phase(env, "cleanup-array-retire-done", env->shadow_arrays->capacity);
+         for (size_t i = 0; i < env->shadow_arrays->capacity; ++i)
+             env_shadow_array_detach(env, env->shadow_arrays->arrays[i].array);
++        cleanup_phase(env, "cleanup-array-detach-done", env->shadow_arrays->capacity);
+         free(env->shadow_arrays->arrays);
+         free(env->shadow_arrays);
+         env->shadow_arrays = NULL;
+@@ -1003,16 +1013,21 @@
+ /* I clear variable owners between evaluations without retiring declarations. */
+ void env_clear_variables(Environment *env) {
+     if (!env) return;
++    cleanup_phase(env, "cleanup-start", env->symbol_count);
+     env_symbol_index_invalidate(env);
++    cleanup_phase(env, "cleanup-index-done", env->symbol_count);
+     env_reclaim_static_arrays(env);
++    cleanup_phase(env, "cleanup-arrays-done", env->symbol_count);
+     for (int i = 0; i < env->symbol_count; i++) {
+         free(env->symbols[i].name);
+         free(env->symbols[i].struct_type_name);
+         if (!env_type_borrows_value(env->symbols[i].type))
+             env_release_binding_value(env, env->symbols[i].value);
+     }
++    cleanup_phase(env, "cleanup-bindings-done", env->symbol_count);
+     env->symbol_count = 0;
+     env_journal_clear(env);
++    cleanup_phase(env, "cleanup-end", 0);
+ }
+ 
+ /* Free environment */
+--- a/src/main.c
++++ b/src/main.c
+@@ -598,7 +598,11 @@
+             run_shadow_tests_scope(program, env, modules, input,
+                                    opts->test_imports, opts->verbose);
+         /* I retire ordinary shadow arrays before publishing child completion. */
+-        if (callback_status == 0) env_clear_variables(env);
++        if (callback_status == 0) {
++            extern void env_cleanup_observe_target(Environment *);
++            if (observe) env_cleanup_observe_target(env);
++            env_clear_variables(env);
++        }
+         nl_shadow_observe_phase(observe, "dispatch-returned", passed);
+         if (callback_status != 0 && opts->llm_shadow_json_path) {
+             FILE *report = fopen(opts->llm_shadow_json_path, "w");
+--- a/src/eval/value_journal.inc
++++ b/src/eval/value_journal.inc
+@@ -321,7 +321,9 @@
+ static void env_journal_clear(Environment *env) {
+     struct EnvValueJournal *journal = env->value_journal;
+     if (!journal) return;
++    cleanup_phase(env, "cleanup-journal-start", journal->count);
+     for (size_t i = 0; i < journal->count; ++i) {
++        if ((i & 65535) == 0) cleanup_phase(env, "cleanup-journal-progress", i);
+         JournalValue *handle = &journal->values[i];
+         if (!handle->shared) { journal_retire_entry(handle); continue; }
+         JournalValue *body = handle->shared;
+@@ -331,6 +333,8 @@
+             free(body->owners.items); free(body);
+         }
+     }
++    cleanup_phase(env, "cleanup-journal-retire-done", journal->count);
+     free(journal->array_refs); free(journal->slots); free(journal->values); free(journal);
++    cleanup_phase(env, "cleanup-journal-free-done", 0);
+     env->value_journal = NULL;
+ }

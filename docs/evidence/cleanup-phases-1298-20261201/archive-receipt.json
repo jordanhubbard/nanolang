@@ -1,0 +1,12 @@
+{
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/evidence/cleanup-phases-1298-20261201/observations.tar.gz",
+  "bytes": 109082569,
+  "sha256": "e120c3f993c9c609ce05b7161ecb77de98940c1ca2b3830ffe9d5757c9ef0b4b",
+  "members": 5794,
+  "raw_regular_bytes": 411562862,
+  "every_member_verified": true,
+  "qualification": false,
+  "linux_cleanup_measured": false,
+  "linux_original_setup_exit": 1,
+  "two_positive_calibrations": true
+}

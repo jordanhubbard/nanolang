@@ -1,0 +1,5 @@
+{
+  "reason": "I stop the diagnostic export before any build/test: full historical documentation is unnecessary and consumes shared-volume capacity. I retain all production and test inputs in the corrected selected export.",
+  "pid": 2508122,
+  "no_product_command_started": true
+}
