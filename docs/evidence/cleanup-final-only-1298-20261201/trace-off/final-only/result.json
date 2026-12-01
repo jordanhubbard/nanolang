@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/source/bin/nanoc_c",
+    "tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/final-only/emitter-diagnostic"
+  ],
+  "qualification": false,
+  "command_timeout_seconds": 300,
+  "shadow_seconds": 10,
+  "terminal": true,
+  "phase_trace": true,
+  "per_shadow_trace": false,
+  "module_build_evidence_trace": false,
+  "original_test_make_exports": {
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/source/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "CC": "cc"
+  },
+  "cleanup_required_for_observer": true,
+  "image_sha256": "581ec7e45ee3be42de8a1865d5e06b9744f1b06bd48e323b85952e3698bfab6e",
+  "pid": 1671541,
+  "exit_code": 1,
+  "elapsed_seconds": 39.4034049899783,
+  "leader_exit": 1
+}

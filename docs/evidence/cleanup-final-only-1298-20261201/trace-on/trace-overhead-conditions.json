@@ -1,0 +1,16 @@
+{
+  "measured_overhead_duration": false,
+  "conditions": {
+    "reference": {
+      "trace_lines_inside_supervised_child": 30,
+      "stderr_bytes_between_dispatch_and_supervisor": 2400,
+      "report_seen": false
+    },
+    "final-only": {
+      "trace_lines_inside_supervised_child": 30,
+      "stderr_bytes_between_dispatch_and_supervisor": 2400,
+      "report_seen": false
+    }
+  },
+  "causal_timing_attribution": false
+}

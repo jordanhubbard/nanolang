@@ -1,0 +1,97 @@
+{
+  "case": "cleanup-final-only-notrace-1298-20261201",
+  "qualification": false,
+  "source_inputs_verified": 4795,
+  "derived_paths": [
+    "src/env.c",
+    "src/main.c"
+  ],
+  "original_journal_include_git_matched": true,
+  "reference": {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/source/bin/nanoc_c",
+      "tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/reference/emitter-diagnostic"
+    ],
+    "qualification": false,
+    "command_timeout_seconds": 300,
+    "shadow_seconds": 10,
+    "terminal": true,
+    "phase_trace": true,
+    "per_shadow_trace": false,
+    "module_build_evidence_trace": false,
+    "original_test_make_exports": {
+      "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/source/obj/module_cache",
+      "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+      "CC": "cc"
+    },
+    "cleanup_required_for_observer": false,
+    "image_sha256": "d1fc3202d603e70c95e370973ccbf3a8f60018e26813461bd9fbc99703c80a13",
+    "pid": 1643383,
+    "exit_code": 1,
+    "elapsed_seconds": 45.16931732499506,
+    "leader_exit": 1
+  },
+  "final_only": {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/source/bin/nanoc_c",
+      "tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/final-only/emitter-diagnostic"
+    ],
+    "qualification": false,
+    "command_timeout_seconds": 300,
+    "shadow_seconds": 10,
+    "terminal": true,
+    "phase_trace": true,
+    "per_shadow_trace": false,
+    "module_build_evidence_trace": false,
+    "original_test_make_exports": {
+      "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cleanup-final-only-notrace-1298-20261201/source/obj/module_cache",
+      "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+      "CC": "cc"
+    },
+    "cleanup_required_for_observer": true,
+    "image_sha256": "581ec7e45ee3be42de8a1865d5e06b9744f1b06bd48e323b85952e3698bfab6e",
+    "pid": 1671541,
+    "exit_code": 1,
+    "elapsed_seconds": 39.4034049899783,
+    "leader_exit": 1
+  },
+  "positive_array_and_record_controls": true,
+  "cleanup_measured": false,
+  "neither_case_reached_report_marker": true,
+  "speedup_claim": false,
+  "overhead_cause_claim": false,
+  "cold_builds": [
+    {
+      "label": "build-reference",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 58.1965939560032,
+      "deadline_seconds": 120
+    },
+    {
+      "label": "build-final-only",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 2.3062796470185276,
+      "deadline_seconds": 120
+    }
+  ]
+}
