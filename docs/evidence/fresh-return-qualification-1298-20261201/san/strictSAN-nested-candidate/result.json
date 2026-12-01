@@ -1,0 +1,12 @@
+{
+  "label": "strictSAN-nested-candidate",
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/san/control-candidate"
+  ],
+  "limit": 60,
+  "exit_code": 0,
+  "timeout": false,
+  "lease_interrupted": false,
+  "seconds": 0.13573993497993797,
+  "qualification": false
+}

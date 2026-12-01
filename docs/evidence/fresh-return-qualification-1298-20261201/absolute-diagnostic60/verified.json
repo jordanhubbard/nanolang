@@ -1,0 +1,56 @@
+{
+  "parent_pid": 2089516,
+  "child_pid": 2093479,
+  "selected_tests": 1139,
+  "aggregate_success": true,
+  "times_from_parent_start_seconds": {
+    "dispatch-start": 5.5441e-05,
+    "report-start": 4.679176147,
+    "report-returned": 4.679194243,
+    "dispatch-returned": 5.688111521,
+    "completion-written": 5.688132194,
+    "flush-start": 5.688142386,
+    "flush-end": 5.688144066
+  },
+  "reap_observed_seconds": 5.874549234,
+  "post_report_to_dispatch_return_seconds": 1.008917278,
+  "supervisor": {
+    "event": "cseed-shadow-phase",
+    "phase": "supervisor-status",
+    "pid": 2089516,
+    "child_pid": 2093479,
+    "clock_ok": true,
+    "monotonic_seconds": 262447,
+    "monotonic_nanoseconds": 801038821,
+    "wait_result": 2093479,
+    "wait_status": 0,
+    "reaped": true,
+    "signal": 0,
+    "exit_code": 0,
+    "parent_timeout": false,
+    "clock_failure": false,
+    "completed": true,
+    "deadline_seconds": 60,
+    "parent_start_clock_ok": true,
+    "parent_start_seconds": 262441,
+    "parent_start_nanoseconds": 926489587
+  },
+  "qualification": false,
+  "original10_gate_passed": false,
+  "guard": {
+    "source_tool_image_equal": true,
+    "identity_count": 4823,
+    "cache_files_before": 2240,
+    "cache_files_after": 2240,
+    "cache_equal": true
+  },
+  "reader_controls": {
+    "wrong-child": "refused",
+    "wrong-parent": "refused",
+    "missing-parent-clock": "refused",
+    "wrong-count": "refused",
+    "false-aggregate": "refused",
+    "timeout-status": "refused",
+    "truncated-row": "refused"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pid": 1954689,
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/gcc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+    "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+    "test-parser-spread-ownership"
+  ],
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "qualification": false
+}

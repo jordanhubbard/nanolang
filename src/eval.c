@@ -5368,12 +5368,18 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     const char *saved_source_file = env_current_file(env);
     env_set_current_file(env, func->source_file);
     Value result = create_void();
+    bool fresh_literal_record = false;
     for (int i = 0; i < func->body->as.block.count; i++) {
         if (result.type == VAL_FUNCTION) discard_array_callable(result);
         ASTNode *stmt = func->body->as.block.statements[i];
         if (stmt->type == AST_RETURN) {
             if (stmt->as.return_stmt.value) {
                 result = eval_expression(stmt->as.return_stmt.value, env);
+                /* I transfer only this completed constructor's fresh owned root. */
+                fresh_literal_record = stmt->as.return_stmt.value->type == AST_STRUCT_LITERAL &&
+                    result.type == VAL_STRUCT && result.as.struct_val &&
+                    !result.is_return && !result.is_break && !result.is_continue &&
+                    eval_has_tracked_record(result.as.struct_val);
             }
             break;
         }
@@ -5400,7 +5406,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     Value return_value = result;
     if (result.type == VAL_STRING) {
         return_value = eval_create_string(result.as.string_val);
-    } else if (result.type == VAL_STRUCT && result.as.struct_val) {
+    } else if (result.type == VAL_STRUCT && result.as.struct_val && !fresh_literal_record) {
         StructValue *src = result.as.struct_val;
         StructValue *dst = allocate_struct_carrier(src->struct_name, src->field_names,
                                                     src->field_count);

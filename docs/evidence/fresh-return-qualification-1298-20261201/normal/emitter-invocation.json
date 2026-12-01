@@ -1,0 +1,12 @@
+{
+  "shadow_seconds": 10,
+  "command_seconds": 300,
+  "full_original_selection": true,
+  "trace": false,
+  "qualification": false,
+  "make_exports": {
+    "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/obj/module_cache",
+    "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+    "CC": "cc"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "qualification": false,
+  "whole_release": false,
+  "commands": [
+    {
+      "label": "original-tools",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j1",
+        "CC=/usr/bin/cc",
+        "nano_virt",
+        "nano_vm",
+        "nvm2c",
+        "nanoisa_dump",
+        "nvm2c-runtime"
+      ],
+      "limit": 600,
+      "exit_code": 0,
+      "timeout": false,
+      "lease_interrupted": false,
+      "seconds": 41.66290416000993,
+      "cseed_before": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+      "cseed_after": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+      "qualification": false
+    },
+    {
+      "label": "original-bootstrap",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j1",
+        "CC=/usr/bin/cc",
+        "bootstrap3"
+      ],
+      "limit": 8000,
+      "exit_code": 0,
+      "timeout": false,
+      "lease_interrupted": false,
+      "seconds": 1467.86795092799,
+      "cseed_before": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+      "cseed_after": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+      "qualification": false
+    },
+    {
+      "label": "original-native-suites",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j1",
+        "CC=/usr/bin/cc",
+        "test-native-shadows",
+        "test-native-shadow-emitter"
+      ],
+      "limit": 1800,
+      "exit_code": 2,
+      "timeout": false,
+      "lease_interrupted": false,
+      "seconds": 119.33853977898252,
+      "cseed_before": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+      "cseed_after": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+      "qualification": false
+    }
+  ],
+  "phase": "terminal",
+  "failed_phase": "original-native-suites",
+  "error_type": "RuntimeError"
+}

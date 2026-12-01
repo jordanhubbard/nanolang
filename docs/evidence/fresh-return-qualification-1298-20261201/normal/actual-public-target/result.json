@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "make",
+    "-f",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/worktrees/default-shadow-1266-20261130/Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "test-eval-fresh-record-returns"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "seconds": 1.435202163993381,
+  "test_source_sha256": "822e78842383240d555032b458d9c54c71d3bf7a5e69168244d13a80d9d68931",
+  "public_makefile_sha256": "fa8701f35ad9ac84a8626527d1e4b2eca9f48dbf1340e2a02edfc8d7cd230d7c",
+  "eval_source_sha256": "604ef187d370c1d2a5e24f2aa4531693b0a159405da2bffe0f528584a9ba2c6d",
+  "ASAN_OPTIONS": null,
+  "qualification": false
+}

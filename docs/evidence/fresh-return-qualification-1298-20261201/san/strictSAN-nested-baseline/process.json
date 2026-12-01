@@ -1,0 +1,8 @@
+{
+  "pid": 1929788,
+  "argv": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/controls/san/control-baseline"
+  ],
+  "ASAN_OPTIONS": "detect_leaks=1",
+  "qualification": false
+}

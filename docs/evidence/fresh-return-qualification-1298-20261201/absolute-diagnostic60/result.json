@@ -1,0 +1,10 @@
+{
+  "terminal": true,
+  "returncode": 0,
+  "command_timeout": false,
+  "whole_command_seconds": 23.131201295007486,
+  "output_exists": true,
+  "output_sha256": "336edbde44319b7d3f8c445d9ebd3da77aea96150c6bcbeb06a68fa6ca29a521",
+  "qualification": false,
+  "original_release_gate_passed": false
+}

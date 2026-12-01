@@ -1,0 +1,82 @@
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 4972, column 13: Unused variable 'checked'
+Warning at line 4976, column 13: Unused variable 'checked'
+Warning at line 5417, column 17: Unused variable 'hinted'
+Warning at line 6758, column 21: Unused variable 'hinted'
+Warning at line 6764, column 21: Unused variable 'hinted'
+Warning at line 7619, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3893, column 9: Unused variable 'rejected'
+Warning at line 4291, column 9: Unused variable 'rejected'
+Warning at line 4298, column 13: Unused variable 'rejected'
+Warning at line 4303, column 9: Unused variable 'rejected'
+Warning at line 4307, column 9: Unused variable 'rejected'
+Warning at line 4311, column 9: Unused variable 'rejected'
+Warning at line 4318, column 13: Unused variable 'rejected'
+Warning at line 4580, column 9: Unused variable 'rejected'
+Warning at line 4584, column 9: Unused variable 'rejected'
+Warning at line 4589, column 13: Unused variable 'rejected'
+Warning at line 4643, column 9: Unused variable 'rejected'
+Warning at line 4649, column 9: Unused variable 'rejected'
+Warning at line 4653, column 9: Unused variable 'rejected'
+Warning at line 4660, column 13: Unused variable 'rejected'
+Warning at line 10514, column 17: Unused variable 'imported'
+I cannot define an enum twice in one module: Shade
+I cannot define a record twice in one module: Handle
+I require a visible declared effect for perform: E
+-- TYPE MISMATCH ------------------------------------------- test.nano
+
+
+
+1| let x: int = "hello"
+ | ^
+
+
+TYPE MISMATCH: I expected a value of type `<expected>`, but found `<found>`.
+=== NSType Checking (Count-based) ===
+Validating 5 functions
+NSType checking complete!
+=== NSType Checking (Count-based) ===
+Validating 0 functions
+Error: No functions found
+=== NSType Checking (Count-based) ===
+Validating 1 functions
+NSType checking complete!
+I cannot allocate File publication staging.
+I cannot load a cyclic import graph at /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/tmp/nano_collect_sources_ZjmD3I/fixture.nano
+I cannot define a function twice in one module: answer
+I cannot resolve a qualified function in this module: lib.answer
+I reject ambiguous module introspection identity: duplicate_identity
+I require separate artifact and diagnostic destinations
+I require separate artifact and diagnostic destinations
+I will not overwrite a source file: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/tmp/nano_source_guard_Qd3uYo/source.nano
+I will not overwrite a source file: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/tmp/nano_source_guard_Qd3uYo/source.nano
+I cannot check source/output file identity: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/tmp/nano_source_guard_Qd3uYo/missing
+
+╔══════════════════════════════════════════════════════════════╗
+║  NanoLang v0.6 - Self-Hosted Compiler                       ║
+╚══════════════════════════════════════════════════════════════╝
+
+Usage: nanoc <input.nano> [-o output] [options]
+
+Options:
+  -o <file>        Explicit native output; --emit-nvm selects module output
+  -v, --verbose    Verbose compilation output
+  -k, --keep-c     Keep generated C file
+  --target <t>    native or c; unqualified compilation publishes input.nvm
+  --emit-nvm     I publish verified NanoISA after VM shadow checks; requires -o
+  --test-imports  I run dependency shadows before root shadows (default)
+  --root-shadows-only  I run only root-file shadows
+  --allow-websocket-connections I grant WebSocket shadows outbound connections
+  --allow-websocket-lookup I separately grant DNS with --websocket-resolver-helper PATH
+  --allow-tcp-connections I grant selected TCP shadows outbound connections
+  --allow-temporary-files  I grant selected File shadows temporary-file access
+  File graphs default to native output (a.out without -o); runtime grants are separate
+  --              End options; the remaining argument is my input path
+  -fshow-intermediate-code  Print generated C to stdout
+  -h, --help       Show this help
+  --llm-diags-json <p>  Write machine-readable diagnostics JSON (agent-only)
+
+This compiler is 100% written in NanoLang!
+Pipeline: Lex → Parse → Typecheck → NanoISA → optional native translation
+

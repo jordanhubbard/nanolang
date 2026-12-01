@@ -1,0 +1,19 @@
+{
+  "label": "original-bootstrap",
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j1",
+    "CC=/usr/bin/cc",
+    "bootstrap3"
+  ],
+  "limit": 8000,
+  "exit_code": 0,
+  "timeout": false,
+  "lease_interrupted": false,
+  "seconds": 1467.86795092799,
+  "cseed_before": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "cseed_after": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "qualification": false
+}

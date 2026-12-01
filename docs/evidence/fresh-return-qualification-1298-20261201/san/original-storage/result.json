@@ -1,0 +1,19 @@
+{
+  "label": "original-storage",
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/gcc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+    "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+    "test-journal-resource-storage"
+  ],
+  "limit": 600,
+  "exit_code": 0,
+  "timeout": false,
+  "lease_interrupted": false,
+  "seconds": 15.006834808009444,
+  "qualification": false
+}

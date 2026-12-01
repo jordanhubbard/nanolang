@@ -1,0 +1,18 @@
+{
+  "CC": "/usr/bin/cc",
+  "HOME": "/home/jkh",
+  "LANG": "C.UTF-8",
+  "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+  "LOGNAME": "jkh",
+  "MAKEFLAGS": " -j1 --no-print-directory -- CC=/usr/bin/cc",
+  "MAKELEVEL": "1",
+  "MAKEOVERRIDES": "${-*-command-variables-*-}",
+  "MFLAGS": "-j1 --no-print-directory",
+  "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source/obj/module_cache",
+  "PATH": "/usr/bin:/bin",
+  "PWD": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/source",
+  "SHLVL": "0",
+  "TMPDIR": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-literal-return-1298-20261201/normal/tmp",
+  "USER": "jkh",
+  "_": "/usr/bin/python3"
+}

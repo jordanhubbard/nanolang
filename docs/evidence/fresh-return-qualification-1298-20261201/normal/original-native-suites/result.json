@@ -1,0 +1,20 @@
+{
+  "label": "original-native-suites",
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j1",
+    "CC=/usr/bin/cc",
+    "test-native-shadows",
+    "test-native-shadow-emitter"
+  ],
+  "limit": 1800,
+  "exit_code": 2,
+  "timeout": false,
+  "lease_interrupted": false,
+  "seconds": 119.33853977898252,
+  "cseed_before": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "cseed_after": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "qualification": false
+}

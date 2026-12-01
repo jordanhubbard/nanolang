@@ -1882,6 +1882,17 @@ test-eval-scalar-projection-sources: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_
 test-units: test-eval-scalar-projection-sources
 
 
+# I observe callable retirement in the carrier destructor for this test only.
+$(OBJ_DIR)/carrier_values_frame_metadata_test.o: src/eval/carrier_values.c src/eval/carrier_values.h src/eval/carrier_heap.h tests/support/eval_frame_metadata.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -include tests/support/eval_frame_metadata.h -c $< -o $@
+
+.PHONY: test-eval-fresh-record-returns
+test-eval-fresh-record-returns: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o
+	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_fresh_record_returns tests/test_eval_fresh_record_returns.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o $(OBJ_DIR)/eval/carrier_values.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_fresh_record_returns
+
+test-units: test-eval-fresh-record-returns
+
 $(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/eval/eval_io.h src/eval/carrier_runtime.h src/runtime/gc.h src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
 

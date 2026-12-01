@@ -1,0 +1,23 @@
+{
+  "label": "original-tools",
+  "argv": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j1",
+    "CC=/usr/bin/cc",
+    "nano_virt",
+    "nano_vm",
+    "nvm2c",
+    "nanoisa_dump",
+    "nvm2c-runtime"
+  ],
+  "limit": 600,
+  "exit_code": 0,
+  "timeout": false,
+  "lease_interrupted": false,
+  "seconds": 41.66290416000993,
+  "cseed_before": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "cseed_after": "b8b23836476c879908dbb32740bfba7dd0b09b39a44013d0149e2f41e56fba46",
+  "qualification": false
+}

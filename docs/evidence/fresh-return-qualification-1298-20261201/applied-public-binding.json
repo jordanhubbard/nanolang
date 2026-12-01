@@ -1,0 +1,20 @@
+{
+  "preimages_equal_faeddf": true,
+  "postimages_equal_proposal": true,
+  "files": {
+    "src/eval.c": {
+      "sha256": "604ef187d370c1d2a5e24f2aa4531693b0a159405da2bffe0f528584a9ba2c6d",
+      "mode": "0o644"
+    },
+    "Makefile.gnu": {
+      "sha256": "fa8701f35ad9ac84a8626527d1e4b2eca9f48dbf1340e2a02edfc8d7cd230d7c",
+      "mode": "0o644"
+    },
+    "tests/test_eval_fresh_record_returns.c": {
+      "sha256": "822e78842383240d555032b458d9c54c71d3bf7a5e69168244d13a80d9d68931",
+      "mode": "0o644"
+    }
+  },
+  "puck_loader_unchanged": true,
+  "merge_or_release_accepted": false
+}
