@@ -6,6 +6,7 @@
 
 #include "nanolang.h"
 #include "eval/carrier_runtime.h"
+#include "eval/evaluated_binding.h"
 #include "eval/call_context.h"
 #include "string_literal_decode.h"
 #include "binary64_bits.h"
@@ -258,14 +259,15 @@ static void eval_define_runtime_var(Environment *env, const char *name, Type typ
     if (g_value_owner == env) env_define_runtime_var(env, name, type, is_mut, value);
     else env_define_var(env, name, type, is_mut, value);
 }
-static Value eval_expression_impl(ASTNode *expr, Environment *env);
+static Value eval_expression_impl(ASTNode *expr, Environment *env, bool *record_snapshot);
 static Value eval_statement_impl(ASTNode *stmt, Environment *env);
-static Value eval_expression(ASTNode *expr, Environment *env) {
+static Value eval_expression_with_record_origin(ASTNode *expr, Environment *env, bool *record_snapshot) {
+    if (record_snapshot) *record_snapshot = false;
     g_owned_string_result = NULL;
     Environment *saved_owner = g_value_owner;
     if (g_value_owner) g_value_owner = env;
     if (!env_carrier_scopes_enabled(env) && !g_carrier_environment) {
-        Value value = eval_expression_impl(expr, env);
+        Value value = eval_expression_impl(expr, env, record_snapshot);
         if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
         g_value_owner = saved_owner;
         return value;
@@ -273,10 +275,13 @@ static Value eval_expression(ASTNode *expr, Environment *env) {
     Environment *saved = g_carrier_environment; g_carrier_environment = env;
     env_carrier_enter(env);
     if (!env_carrier_auto_collect(env)) { fputs("I cannot trace active interpreter roots.\n", stderr); exit(1); }
-    Value value = eval_expression_impl(expr, env);
+    Value value = eval_expression_impl(expr, env, record_snapshot);
     env_carrier_leave_value(env, value, expr && expr->checked_record_list);
     if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
     g_carrier_environment = saved; g_value_owner = saved_owner; return value;
+}
+static Value eval_expression(ASTNode *expr, Environment *env) {
+    return eval_expression_with_record_origin(expr, env, NULL);
 }
 static Value eval_statement(ASTNode *stmt, Environment *env) {
     g_owned_string_result = NULL;
@@ -3631,10 +3636,10 @@ static Value eval_prefix_op(ASTNode *node, Environment *env) {
     return create_void();
 }
 
-static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name);
+static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name, bool *record_snapshot);
 
 /* I retain the invoking source node while native builtins call back into me. */
-static Value eval_call(ASTNode *node, Environment *env) {
+static Value eval_call(ASTNode *node, Environment *env, bool *record_snapshot) {
     ASTNode *saved_site = g_eval_call_site;
     g_eval_call_site = node;
     char *bound_name = NULL;
@@ -3649,7 +3654,7 @@ static Value eval_call(ASTNode *node, Environment *env) {
             }
         }
     }
-    Value result = eval_call_impl(node, env, bound_name);
+    Value result = eval_call_impl(node, env, bound_name, record_snapshot);
     free(bound_name);
     g_eval_call_site = saved_site;
     return result;
@@ -3659,7 +3664,7 @@ static Value eval_call(ASTNode *node, Environment *env) {
 static void discard_copied_binding_literal(ASTNode *expression, Value value, const Symbol *binding);
 
 static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *name,
-                                 EvalCallName call_name, Value *args) {
+                                 EvalCallName call_name, Value *args, bool *record_snapshot) {
     /* I retain contextual lookup before arguments. Here I resolve only a
      * declaration that can change the already selected dispatch. */
     Function *named_func = NULL;
@@ -5368,15 +5373,16 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     const char *saved_source_file = env_current_file(env);
     env_set_current_file(env, func->source_file);
     Value result = create_void();
-    bool fresh_literal_record = false;
+    bool fresh_record_snapshot = false;
     for (int i = 0; i < func->body->as.block.count; i++) {
         if (result.type == VAL_FUNCTION) discard_array_callable(result);
         ASTNode *stmt = func->body->as.block.statements[i];
         if (stmt->type == AST_RETURN) {
             if (stmt->as.return_stmt.value) {
-                result = eval_expression(stmt->as.return_stmt.value, env);
-                /* I transfer only this completed constructor's fresh owned root. */
-                fresh_literal_record = stmt->as.return_stmt.value->type == AST_STRUCT_LITERAL &&
+                bool returned_snapshot = false;
+                result = eval_expression_with_record_origin(stmt->as.return_stmt.value, env, &returned_snapshot);
+                /* I transfer only a constructor snapshot or its proven forwarding call. */
+                fresh_record_snapshot = (stmt->as.return_stmt.value->type == AST_STRUCT_LITERAL || returned_snapshot) &&
                     result.type == VAL_STRUCT && result.as.struct_val &&
                     !result.is_return && !result.is_break && !result.is_continue &&
                     eval_has_tracked_record(result.as.struct_val);
@@ -5406,7 +5412,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     Value return_value = result;
     if (result.type == VAL_STRING) {
         return_value = eval_create_string(result.as.string_val);
-    } else if (result.type == VAL_STRUCT && result.as.struct_val && !fresh_literal_record) {
+    } else if (result.type == VAL_STRUCT && result.as.struct_val && !fresh_record_snapshot) {
         StructValue *src = result.as.struct_val;
         StructValue *dst = allocate_struct_carrier(src->struct_name, src->field_names,
                                                     src->field_count);
@@ -5463,11 +5469,17 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     env->symbol_count = old_symbol_count;
     g_value_owner = saved_value_owner;
 
+    /* A shallow return copy is not a deep snapshot. I expose provenance only
+     * for the completed constructor/forwarding case, to this expression alone. */
+    if (record_snapshot)
+        *record_snapshot = fresh_record_snapshot && !return_value.is_return &&
+            return_value.type == VAL_STRUCT && return_value.as.struct_val &&
+            eval_has_tracked_record(return_value.as.struct_val);
     return return_value;
 }
 
 /* Evaluate function call */
-static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name) {
+static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name, bool *record_snapshot) {
     /* Check if this is a function call returning a function: ((func_call) arg1 arg2) */
     if (node->as.call.func_expr) {
         /* Evaluate the inner function call to get the function */
@@ -5696,7 +5708,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         }
     }
 
-    Value result = eval_evaluated_call(node, env, name, call_name, args);
+    Value result = eval_evaluated_call(node, env, name, call_name, args, record_snapshot);
     if (result.type == VAL_STRING) {
         bool alias = false, owned = false;
         for (int i = 0; i < node->as.call.arg_count; ++i) {
@@ -5779,7 +5791,7 @@ static void discard_partial_owned_array(Array *array, int initialized) {
 }
 
 /* Evaluate expression */
-static Value eval_expression_impl(ASTNode *expr, Environment *env) {
+static Value eval_expression_impl(ASTNode *expr, Environment *env, bool *record_snapshot) {
     if (!expr) return create_void();
 
 
@@ -5874,7 +5886,7 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env) {
 
         case AST_CALL:
             if (expr->as.call.borrow_mode) return eval_expression(expr->as.call.args[0], env);
-            return eval_call(expr, env);
+            return eval_call(expr, env, record_snapshot);
 
         case AST_MODULE_QUALIFIED_CALL: {
             const char *module_alias = expr->as.module_qualified_call.module_alias;
@@ -6716,7 +6728,8 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
 
             Environment *binding_owner = g_value_owner;
             if (stmt->checked_global) g_value_owner = NULL;
-            Value value = eval_expression(stmt->as.let.value, env);
+            bool record_snapshot = false;
+            Value value = eval_expression_with_record_origin(stmt->as.let.value, env, &record_snapshot);
             /* If the RHS propagates a return (e.g. via the ? operator), forward it. */
             if (value.is_return || value.is_break || value.is_continue) {
                 g_value_owner = binding_owner;
@@ -6724,13 +6737,13 @@ static Value eval_statement_impl(ASTNode *stmt, Environment *env) {
             }
             if (value.type == VAL_ARRAY && stmt->as.let.element_type == TYPE_U8)
                 value.as.array_val->is_byte_array = true;
-            env_define_evaluated_runtime_var(env,
+            env_define_evaluated_runtime_var_with_record_origin(env,
                                          stmt->as.let.name,
                                          stmt->as.let.var_type,
                                          stmt->as.let.element_type,
                                          stmt->as.let.type_info,
                                          stmt->as.let.is_mut,
-                                         value, stmt->as.let.value, g_value_owner == env);
+                                         value, stmt->as.let.value, g_value_owner == env, record_snapshot);
             g_value_owner = binding_owner;
             if (stmt->checked_global) {
                 Symbol *global = &env->symbols[env->symbol_count - 1];

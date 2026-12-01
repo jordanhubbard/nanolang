@@ -1,0 +1,103 @@
+I require a checked integer at a byte record field.
+I require a checked integer at a byte record field.
+I do not support foreign handler environments with private carriers.
+I do not support foreign handler environments with private carriers.
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning: Function 'display_target' is missing a shadow test
+I require an exclusive borrowed owner for field mutation
+Warning at line 4, column 5: Unused variable 'box'
+Warning at line 5, column 65: Unused variable 'value'
+Warning at line 5, column 65: Unused variable 'value'
+Warning at line 41, column 5: Unused variable 'index'
+Warning at line 41, column 5: Unused variable 'index'
+I cannot continue: I require a valid tuple element vector.
+I cannot continue: I require a valid tuple element vector.
+I cannot continue: I require a valid tuple element vector.
+I cannot continue: I cannot allocate tuple elements.
+I cannot continue: I require a valid tuple element vector.
+I cannot continue: I require a valid tuple element vector.
+I cannot continue: I require a valid tuple element vector.
+I cannot continue: I cannot allocate tuple elements.
+Warning at line 13, column 117: Unused variable 'box'
+Error at line 1, column 24: Expected '}' after struct literal fields (got EOF)
+Warning at line 1, column 146: Unused variable 'xs'
+Warning at line 1, column 251: Unused variable 'ignored'
+Warning at line 1, column 152: Unused variable 'xs'
+Warning at line 1, column 266: Unused variable 'ignored'
+Warning at line 1, column 224: Unused variable 'xs'
+Warning at line 1, column 334: Unused variable 'ignored'
+Warning at line 1, column 297: Unused variable 'xs'
+Warning at line 1, column 407: Unused variable 'ignored'
+Warning at line 1, column 146: Unused variable 'xs'
+Warning at line 1, column 251: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'
+Warning at line 1, column 455: Unused variable 'ignored'
+Warning at line 1, column 452: Unused variable 'ignored'
+/bin/ld: final link failed: No space left on device
+tests/test_eval.c:3784:1: fatal error: error writing to /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/fresh-san/tmp/cciE93kU.s: No space left on device
+ 3784 | }
+      | ^
+compilation terminated.
+collect2: error: ld returned 1 exit status
+make: *** [Makefile.gnu:4478: bin/nanoc_c] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Makefile.gnu:1965: test-eval] Error 1

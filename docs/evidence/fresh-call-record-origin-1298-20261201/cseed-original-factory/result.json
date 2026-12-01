@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/bin/nanoc_c",
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-record-origin-1298-20261201/cseed-original-factory/tmp/nanoc_c"
+  ],
+  "outer_limit_seconds": 300,
+  "shadow_limit_seconds": 10,
+  "exit_code": 1,
+  "exception": null,
+  "elapsed_seconds": 1.1147336249705404,
+  "input_guards": {
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/bin/nanoc_c": "2643fafeb8ebeaba63b8631dd7d9a8a7fd2d7dbcd3d9f6fa6077a4f254f5b1a5",
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/tests/selfhost_shadow_emitter.nano": "0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62",
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval.c": "cc63b08de48305ef01af6d4f8dabf3992f8747be56183b96121a281ff0dd42a1",
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/env.c": "331efb90d676b79f91f0eb4a32a3ae8ebf5f6575fee70f448ca7182fd5a8d771",
+    "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src/eval/evaluated_binding.h": "0a1dae29c8c34457b973b04cfe32a2977676eb9ea7a4243bbcd7a5762cf569f5"
+  },
+  "unchanged_inputs": true,
+  "stage2_factory_executed": false,
+  "emitter_methods_executed": 0,
+  "full_native_acceptance": false
+}

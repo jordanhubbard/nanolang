@@ -1893,6 +1893,13 @@ test-eval-fresh-record-returns: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/
 
 test-units: test-eval-fresh-record-returns
 
+.PHONY: test-eval-record-call-origins
+test-eval-record-call-origins: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o
+	$(CC) $(CFLAGS) -DNANO_TEST_RECORD_ORIGIN_API -o $(OBJ_DIR)/test_eval_record_call_origins tests/test_eval_record_call_origins.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o $(OBJ_DIR)/eval/carrier_values.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_frame_metadata_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+	@$(OBJ_DIR)/test_eval_record_call_origins
+
+test-units: test-eval-record-call-origins
+
 $(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/eval/eval_io.h src/eval/carrier_runtime.h src/runtime/gc.h src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
 

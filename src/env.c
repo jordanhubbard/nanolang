@@ -1,6 +1,7 @@
 #include "nanolang.h"
 #include "eval/eval_hashmap.h"
 #include "eval/carrier_runtime.h"
+#include "eval/evaluated_binding.h"
 #include "checked_borrow_facts.h"
 #include "nanoisa/file_source_snapshot.h"
 #include "service_namespace.h"
@@ -1585,9 +1586,23 @@ void env_define_runtime_var(Environment *env, const char *name, Type type, bool 
 
 void env_define_evaluated_runtime_var(Environment *env, const char *name, Type type, Type element_type,
                                      TypeInfo *info, bool is_mut, Value value, ASTNode *expression, bool runtime_binding) {
+    env_define_evaluated_runtime_var_with_record_origin(env, name, type, element_type,
+        info, is_mut, value, expression, runtime_binding, false);
+}
+
+void env_define_evaluated_runtime_var_with_record_origin(Environment *env, const char *name,
+        Type type, Type element_type, TypeInfo *info, bool is_mut, Value value,
+        ASTNode *expression, bool runtime_binding, bool record_snapshot) {
+    /* My evaluator's explicit snapshot proof cannot adopt a C/global/borrowed
+     * binding or an unregistered root. Other callers keep their copy policy. */
+    bool adopt_snapshot = record_snapshot && runtime_binding && expression &&
+        expression->type == AST_CALL && value.type == VAL_STRUCT && value.as.struct_val &&
+        !value.is_return && !value.is_break && !value.is_continue &&
+        type != TYPE_BORROW_SHARED && type != TYPE_BORROW_MUT &&
+        (env_carrier_owns(env, value) || env_journal_owns(env, value));
     env_define_var_impl(env, name, type, element_type, info, is_mut, value,
                         !evaluated_string_is_fresh(expression, value),
-                        evaluated_record_is_fresh(expression, value), runtime_binding);
+                        evaluated_record_is_fresh(expression, value) || adopt_snapshot, runtime_binding);
     if (!runtime_binding) env_export_journal_value(env, env->symbols[env->symbol_count - 1].value);
 }
 

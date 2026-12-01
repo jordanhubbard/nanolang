@@ -1,0 +1,6 @@
+{"carrier":0,"metadata":296,"journal_reclaimed":148,"registered":0,"destroyed":0,"transferred":0,"remaining_gc_objects":418,"remaining_gc_bytes":20462,"escaped_string_managed":true}
+I preserve fresh-return snapshots, nested/shared fields and post-close C custody in carrier mode 0.
+{"carrier":1,"metadata":296,"journal_reclaimed":0,"registered":154,"destroyed":150,"transferred":4,"remaining_gc_objects":0,"remaining_gc_bytes":0,"escaped_string_managed":true}
+I preserve fresh-return snapshots, nested/shared fields and post-close C custody in carrier mode 1.
+I preserve field references across 128 replacements, aliases, raw inputs and caller refusal before GC shutdown.
+I preserve a mutated nested STRING field for my C caller after environment close.
