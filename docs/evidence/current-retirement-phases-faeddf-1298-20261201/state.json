@@ -1,0 +1,71 @@
+{
+  "qualification": false,
+  "commands": [
+    {
+      "label": "cold-build",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/usr/bin/cc",
+        "bin/nanoc_c"
+      ],
+      "exit": 0,
+      "seconds": 66.68129148500157,
+      "limit": 120
+    },
+    {
+      "label": "array",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/source/bin/nanoc_c",
+        "tests/test_nested_array_shadows.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/array-product"
+      ],
+      "exit": 0,
+      "seconds": 2.2868891849939246,
+      "limit": 30
+    },
+    {
+      "label": "record",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/source/bin/nanoc_c",
+        "tests/user_guide/ug_canonical_struct.nano",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/record-product"
+      ],
+      "exit": 0,
+      "seconds": 2.199730494990945,
+      "limit": 30
+    }
+  ],
+  "phase": "terminal",
+  "emitter": {
+    "argv": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/source/bin/nanoc_c",
+      "tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/emitter/emitter-diagnostic"
+    ],
+    "qualification": false,
+    "command_timeout_seconds": 300,
+    "shadow_seconds": 10,
+    "terminal": true,
+    "phase_trace": true,
+    "per_shadow_trace": false,
+    "module_build_evidence_trace": false,
+    "original_test_make_exports": {
+      "NANO_BUILD_CACHE": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-retirement-phases-faeddf-1298-20261201/source/obj/module_cache",
+      "LDFLAGS": "-lm -lcrypto -lffi  -rdynamic",
+      "CC": "/usr/bin/cc"
+    },
+    "census_required_for_observer": false,
+    "image_sha256": "50097bd4c84ece5bbede5352f93017ac172f56157519f78d7332efcf22756cac",
+    "pid": 1065920,
+    "exit_code": 1,
+    "elapsed_seconds": 59.27048635997926,
+    "leader_exit": 1,
+    "journal_census_complete": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "initial_refusal": "normalizer removed static from journal clone although original journal is also static",
+  "product_rerun": false,
+  "before_sha256": "c11ff215d806324d5d1051bd8be763c9cef9266f863fb5811daf3820ed0daa03",
+  "after_sha256": "9671db7c3528883dca92c404ed43b260d8e1e0c06f92b59bedea9a2d47c2fc15",
+  "correction": "preserve static whenever original function is static"
+}

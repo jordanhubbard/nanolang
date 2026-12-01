@@ -1,0 +1,26 @@
+{
+  "status": "awaiting_explicit_user_constraint_change",
+  "run_count": 1,
+  "runtime_source": "faeddf3e1baa6804102c7fce94421ad8d021808c",
+  "binary": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source/bin/nanoc_c",
+  "image_sha256": "39dca83e527900dcc67db8c09ec928fdd018057cb57197bace1304f09a0441ed",
+  "cwd": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/current-journal-cpu-hardware-faeddf-1298-20261201/source",
+  "fixture": "tests/selfhost_shadow_emitter.nano",
+  "command_seconds": 300,
+  "proposed_shadow_seconds": 30,
+  "original_release_shadow_seconds": 10,
+  "original_gate_remains_failed": true,
+  "full_original_shadow_selection_and_assertions": true,
+  "phase_trace": true,
+  "per_shadow_trace": false,
+  "perf": false,
+  "scope": "diagnostic completion gap only; no acceptance, speedup or deadline waiver",
+  "require_before_run": [
+    "explicit user approval",
+    "current heavy-worker lease",
+    "current source/tool/image/cache guards",
+    "original Make exports",
+    "non-root product"
+  ],
+  "planned_observed_interval": "matching-child supervisor parent_start to completion-written, if completed; phase prints perturb timing"
+}
