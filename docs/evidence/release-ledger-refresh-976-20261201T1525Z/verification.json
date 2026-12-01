@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "before": {
+      "issues": 141,
+      "prs": 20,
+      "blockers": 142
+    },
+    "after": {
+      "issues": 141,
+      "prs": 20,
+      "blockers": 142
+    }
+  },
+  "roots": [
+    {
+      "number": 976,
+      "old_body_sha256": "38643bfde20e0bbedf0120189cd3afe3d4cf61b11fcccfcabc56e9d641c9a5b2",
+      "new_body_sha256": "5f8cc0950bc587b328dcb5b23cb5f5b19e1758fb6134f6a7b5ba5adf925c5616",
+      "old_body_bytes_preserved": 28027,
+      "exact_header": true,
+      "non_body_metadata_unchanged": true
+    },
+    {
+      "number": 1168,
+      "old_body_sha256": "5f72fc437cdd5b169f27237c4d8e9e632635933c43d6028ca3f7c6394f4c268e",
+      "new_body_sha256": "0c4b1983418a6dc6bae2d61ff444ec9110015762c8c74df269bb70cabeb58d18",
+      "old_body_bytes_preserved": 32554,
+      "exact_header": true,
+      "non_body_metadata_unchanged": true
+    }
+  ],
+  "plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "supplement_sha256": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+  "blocker_identities_and_reasons_unchanged": true,
+  "release_ready": false,
+  "product_changed": false,
+  "assertions_or_deadlines_changed": false
+}

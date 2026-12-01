@@ -1,0 +1,24 @@
+{
+  "check_id": 128450637568,
+  "check_head": "d77105c5bbe020f8b25300f6936bfb1bcf4552c6",
+  "provider_conclusion": "failure",
+  "provider_reported_findings": 234,
+  "visible_occurrence_rows": 80,
+  "unique_incidents": [
+    37472714,
+    38392193,
+    38392194,
+    38392195
+  ],
+  "unique_source_files": 29,
+  "classifications": {
+    "declared object digest metadata": 77,
+    "recomputed Git source SHA256": 3
+  },
+  "actual_object_recomputations": 0,
+  "full_report_coverage_established": false,
+  "provider_triage_completed": false,
+  "security_gate_passed": false,
+  "flagged_values_reproduced": false,
+  "actual_source_recomputations": 3
+}
