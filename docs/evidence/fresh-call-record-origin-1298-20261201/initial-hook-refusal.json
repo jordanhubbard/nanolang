@@ -1,0 +1,5 @@
+{
+  "failure": "My first env metadata-object recipe omitted its original NANO_TEST_BINDING_ALLOCATIONS define; the unchanged positive metadata assertion refused zero observed allocations.",
+  "original_assertions_changed": false,
+  "source_behavior_failure_established": false
+}

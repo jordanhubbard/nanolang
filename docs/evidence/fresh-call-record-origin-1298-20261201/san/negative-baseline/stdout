@@ -1,0 +1,8 @@
+{"origin_case":"shallow-local","carrier":0,"metadata":4,"remaining_gc_objects":7,"remaining_gc_bytes":315}
+{"origin_case":"forward-through-binding","carrier":0,"metadata":5,"remaining_gc_objects":10,"remaining_gc_bytes":450}
+{"origin_case":"conditional-return","carrier":0,"metadata":4,"remaining_gc_objects":7,"remaining_gc_bytes":315}
+{"origin_case":"forward-chain-pressure","carrier":0,"metadata":260,"remaining_gc_objects":399,"remaining_gc_bytes":19499}
+{"origin_case":"shallow-local","carrier":1,"metadata":4,"remaining_gc_objects":0,"remaining_gc_bytes":0}
+{"origin_case":"forward-through-binding","carrier":1,"metadata":5,"remaining_gc_objects":0,"remaining_gc_bytes":0}
+{"origin_case":"conditional-return","carrier":1,"metadata":4,"remaining_gc_objects":0,"remaining_gc_bytes":0}
+{"origin_case":"forward-chain-pressure","carrier":1,"metadata":260,"remaining_gc_objects":0,"remaining_gc_bytes":0}

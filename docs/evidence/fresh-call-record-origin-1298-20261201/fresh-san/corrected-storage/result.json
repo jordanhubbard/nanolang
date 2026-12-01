@@ -1,0 +1,19 @@
+{
+  "command": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=/usr/bin/cc",
+    "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+    "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+    "stage1",
+    "test-eval"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 3.8374221669510007,
+  "fresh_objects_from_original_attempt": true,
+  "clean_rebuild_this_invocation": false,
+  "source_guards_unchanged": true,
+  "other_targets_not_retried": true
+}

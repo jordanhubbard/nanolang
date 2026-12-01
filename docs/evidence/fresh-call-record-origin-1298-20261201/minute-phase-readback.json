@@ -1,0 +1,16 @@
+{
+  "selected": 1139,
+  "times_seconds": {
+    "dispatch-start": 0.000129282,
+    "report-start": 9.462581343,
+    "report-returned": 9.462588719,
+    "dispatch-returned": 12.575819127,
+    "completion-written": 12.575842536,
+    "flush-start": 12.575843832,
+    "flush-end": 12.575845752,
+    "supervisor-status": 13.159868361
+  },
+  "qualification": false,
+  "original10_passed": false,
+  "cache_context": "I ran this after the failed original10 attempt, with its resulting cache; this is not a paired speedup."
+}

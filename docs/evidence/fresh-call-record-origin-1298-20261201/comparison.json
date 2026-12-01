@@ -1,0 +1,49 @@
+{
+  "normal": {
+    "baseline_metadata": [
+      4,
+      5,
+      4,
+      260,
+      4,
+      5,
+      4,
+      260
+    ],
+    "candidate_metadata": [
+      4,
+      4,
+      4,
+      259,
+      4,
+      4,
+      4,
+      259
+    ],
+    "all_dependencies_fresh": false
+  },
+  "san": {
+    "baseline_metadata": [
+      4,
+      5,
+      4,
+      260,
+      4,
+      5,
+      4,
+      260
+    ],
+    "candidate_metadata": [
+      4,
+      4,
+      4,
+      259,
+      4,
+      4,
+      4,
+      259
+    ],
+    "all_dependencies_fresh": false
+  },
+  "dependency_verification": "I rehashed every actual link object for these private comparisons. Most dependencies are reused from the matching earlier profile; this is not an all-fresh cohort."
+}

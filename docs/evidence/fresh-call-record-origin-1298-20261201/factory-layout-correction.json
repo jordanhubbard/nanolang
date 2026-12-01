@@ -1,0 +1,14 @@
+{
+  "reason": "I resolve project root from the real executable path; my separated build root lacked the corresponding runtime headers and sources.",
+  "source_links": {
+    "src": "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src",
+    "modules": "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/modules",
+    "include": "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/include",
+    "stdlib": "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/stdlib",
+    "src_nano": "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/src_nano",
+    "scripts": "/home/jkh/.worktrees/nanolang/carrier-field-stores-1213-20261201/scripts"
+  },
+  "initial_attempt": "cseed-original-factory",
+  "corrected_attempt": "cseed-original-factory-corrected-layout",
+  "product_source_changed": false
+}

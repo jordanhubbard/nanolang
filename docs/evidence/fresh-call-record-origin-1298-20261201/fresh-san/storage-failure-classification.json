@@ -1,0 +1,13 @@
+{
+  "make_failures": [
+    "make: *** [Makefile.gnu:4478: bin/nanoc_c] Error 1",
+    "make: *** [Makefile.gnu:1965: test-eval] Error 1"
+  ],
+  "explicit_enospc": true,
+  "sanitizer_failure": false,
+  "corrected_targets": [
+    "stage1",
+    "test-eval"
+  ],
+  "retry_other_targets": false
+}
