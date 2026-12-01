@@ -1,0 +1,11 @@
+{
+  "files": {
+    "README.md": "f007381a6161002b2d12d8952c795beea36cdfdabe37852b73361956b1a75a76",
+    "claude-final.md": "4da6ca8be8618f10fcf2f18927008db1d18d593f7b46dfc85ca64a6bef10997c",
+    "claude-followup.md": "6a235f8bee04e4cbbf41f3a64f92b1f152783374cbdf5e73d8bcd770835d355b",
+    "claude-review.md": "5fc5c0203388a32156b25f497b0aa0fab298336d8a0d5da29590c971f85d4640",
+    "observations-index.json.gz": "18cb6f7467b16f0b7b3b35da5735368e90b0b0bd1a6163232043100d52a5ffcc",
+    "observations.tar.gz": "d528ab55ae0c02c7c06b73f60915c299ce7282326dd5f1e2edfe28bb790428fb",
+    "preparation-refusals.json": "66b97761b2f0eeb050f4cdbec3e5a1ae8775ef40cccaa7506265cfe1a139411f"
+  }
+}

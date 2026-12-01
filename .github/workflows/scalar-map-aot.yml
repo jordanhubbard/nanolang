@@ -2,20 +2,14 @@ name: Exact scalar map AOT diagnosis
 
 on:
   push:
-    branches: [fix/5.1-map-aot-parity, fix/5.1-map-aot-allocation, fix/5.1-map-tagged-snapshots, fix/5.1-stage-source-contracts, work/5.1-checked-map-key-views-1263-20261201, work/5.1-absent-map-read-keys-1083-20261201]
+    branches: [fix/5.1-map-aot-parity, fix/5.1-map-aot-allocation, fix/5.1-map-tagged-snapshots, fix/5.1-stage-source-contracts, work/5.1-checked-map-key-views-1263-20261201, work/5.1-absent-map-read-keys-1083-20261201, work/5.1-retained-map-reports-1263-20261201]
     paths:
       - '.github/workflows/scalar-map-aot.yml'
-      - 'src/nanoisa/nvm2c.c'
-      - 'src/nanoisa/nvm2c_shape.c'
-      - 'src/nanoisa/nvm2c_shape.h'
-      - 'src/nanoisa/nvm2c_map_runtime.inc'
-      - 'tests/test_scalar_map_aot.py'
-      - 'tests/test_map_scalar_runtime.py'
-      - 'tests/nanoisa/test_nvm2c.c'
-      - 'tests/test_late_map_key_storage.py'
-      - 'tests/test_native_absent_map_keys.py'
-      - 'tests/nanoisa/native_map_alloc_probe.h'
-      - 'tests/fixtures/late-map-key-storage/**'
+      - 'src/**'
+      - 'modules/**'
+      - 'Makefile.gnu'
+      - 'tests/**'
+      - 'scripts/**'
   workflow_dispatch:
 
 permissions:

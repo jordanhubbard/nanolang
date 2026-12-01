@@ -1,0 +1,12 @@
+{
+  "symlink_setup": {
+    "result": "FileNotFoundError before any VM command",
+    "reason": "The fresh sparse worktree had no bin directory.",
+    "correction": "Create bin and point only ignored VM/AOT provider symlinks at retained existing ARM64 products."
+  },
+  "review_corrections": [
+    "I include the extracted module in my guarded inputs, bind its expected baseline to the validated payload and compute all acceptance flags from one after snapshot.",
+    "I update the fixture README for external report arguments and broaden workflow source-input coverage."
+  ],
+  "source_scope": "The first selected driver run precedes the module-guard correction. The final selected run binds the retained final source overlay; no native compilation was run locally."
+}
