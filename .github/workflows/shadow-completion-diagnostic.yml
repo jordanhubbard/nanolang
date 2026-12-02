@@ -1,14 +1,14 @@
-name: Private record storage components (not release acceptance)
+name: Short record-name copy components (not release acceptance)
 on:
   push:
-    branches: [work/5.1-private-record-storage-1298-20261202]
+    branches: [work/5.1-short-record-names-1298-20261202]
     paths:
       - .github/workflows/shadow-completion-diagnostic.yml
-      - scripts/qualify_private_record_storage.py
+      - scripts/qualify_short_record_names.py
       - src/env.c
       - src/eval/value_journal.inc
       - src/eval/record_storage.inc
-      - tests/test_env_record_storage.c
+      - tests/test_record_name_copy.c
       - tests/test_eval.c
       - tests/test_eval_match_miss_child.c
       - Makefile.gnu
@@ -17,7 +17,7 @@ permissions:
   contents: read
 jobs:
   storage:
-    name: My private buffers (${{ matrix.compiler }}, ${{ matrix.profile }})
+    name: My record-name copies (${{ matrix.compiler }}, ${{ matrix.profile }})
     runs-on: ubuntu-latest
     timeout-minutes: 115
     strategy:
@@ -41,8 +41,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: 2332535accb3f5149c068d2c90af26dc8ad156ce
-          path: .test_output/private-storage-baseline
+          ref: 39856331d627c410644fc834c3d4844eb135cf19
+          path: .test_output/short-names-baseline
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -51,15 +51,15 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
-          path: .test_output/private-storage-disabled
+          path: .test_output/short-names-disabled
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/docs/evidence/*
       - name: Admit my original resource floor
         run: |
-          mkdir -p .test_output/private-record-storage
-          python3 scripts/qualify_original_map_pair.py --admission-only --admission-label initial --output .test_output/private-record-storage
+          mkdir -p .test_output/short-record-names
+          python3 scripts/qualify_original_map_pair.py --admission-only --admission-label initial --output .test_output/short-record-names
       - name: Install my existing native prerequisites
         timeout-minutes: 20
         run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
@@ -68,12 +68,12 @@ jobs:
         uses: ./.github/actions/setup-capture-assembler
       - name: Compare my original, candidate and disabled components
         timeout-minutes: 70
-        run: python3 scripts/qualify_private_record_storage.py --compiler '${{ matrix.compiler }}' --profile '${{ matrix.profile }}'
+        run: python3 scripts/qualify_short_record_names.py --compiler '${{ matrix.compiler }}' --profile '${{ matrix.profile }}'
       - name: Retain my complete component evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: private-record-storage-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.sha }}
-          path: .test_output/private-record-storage
+          name: short-record-names-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.sha }}
+          path: .test_output/short-record-names
           if-no-files-found: error
           retention-days: 14
