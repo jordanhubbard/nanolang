@@ -1,0 +1,62 @@
+{
+  "run": 46961812296,
+  "artifact": 15649186953,
+  "zip_bytes": 8171126,
+  "zip_sha256": "007913897c4aeedc7d35073cd8fb8530a961fccefe0b6f7f99b64ec4aff9bfd6",
+  "zip_members": 53,
+  "product_revision": "1e8dedb9605a4ec50fca570252109f8cc73677cf",
+  "observer_revision": "07e307bd91adb3f618ff38c3d822b261339c579b",
+  "source_hashes_verified": 5424,
+  "seed_sha256": "317450d9703639e3903165fa0f472f271097a6eefe651ca3695f97e71bc1e155",
+  "image_uuid": "FD8F37C3-A6C6-32B2-8964-32755ACB3EDD",
+  "parent_pid": 7117,
+  "child_pid": 11560,
+  "product_exit": 1,
+  "shadow_seconds": 10,
+  "command_seconds": 300,
+  "phases": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 11560,
+      "clock_ok": true,
+      "monotonic_seconds": 419,
+      "monotonic_nanoseconds": 285814000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 7117,
+      "child_pid": 11560,
+      "clock_ok": true,
+      "monotonic_seconds": 429,
+      "monotonic_nanoseconds": 572288000,
+      "wait_result": 11560,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 419,
+      "parent_start_nanoseconds": 285679000
+    }
+  ],
+  "stack_window_ends_before_supervisor": true,
+  "stack_memmove_samples_by_immediate_caller": {
+    "create_struct_owned_impl+628": 31,
+    "create_struct_owned_impl+572": 65,
+    "allocate_struct_carrier+196": 8
+  },
+  "stack_total_thread_samples": 562,
+  "cpu_validation_passed": false,
+  "first_failed_identity_row": 810,
+  "exit_event_row": 832,
+  "qualification": false,
+  "original_release_gate_passed": false,
+  "limits": "I verify the independent perturbed interior stack window only. I retain the failed complete CPU validation and infer no complete CPU interval, cleanup cost, paired speedup or untraced cutoff cause. Selected tool hashes were stable but I do not claim a complete retained SDK/tool closure."
+}

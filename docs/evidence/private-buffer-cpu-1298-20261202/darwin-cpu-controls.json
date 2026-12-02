@@ -1,0 +1,17 @@
+{
+  "success": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "late": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "blocked": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

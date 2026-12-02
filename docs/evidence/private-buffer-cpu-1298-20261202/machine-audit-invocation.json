@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/usr/local/bin/llvm-objdump",
+    "--macho",
+    "--disassemble-symbols=_create_struct_owned_impl",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/private-record-storage-1298-20261202/private-buffer-failed-nanoc_c.macho"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "tool_sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f",
+  "output_sha256": "2495f74e2d647b31bf589bbe02bc3e5259b83d9f442d419cb630ed116a8490dd",
+  "image_sha256": "317450d9703639e3903165fa0f472f271097a6eefe651ca3695f97e71bc1e155",
+  "full_output_sha256": "e615e1ec2b2f8622b6e1d86425bfdf71c3304d0d5baf4f9852365e7834d5973b",
+  "retained_output": "I crop the complete Mach-O disassembly at the _create_struct_owned_impl label through the next symbol label. The generic disassembler omitted Mach-O stub names; I retain the Mach-O-aware output instead."
+}
