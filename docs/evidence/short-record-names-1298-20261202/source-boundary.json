@@ -1,0 +1,8 @@
+{
+  "baseline": "39856331d627c410644fc834c3d4844eb135cf19",
+  "production_source_predecessor": "1e8dedb9605a4ec50fca570252109f8cc73677cf",
+  "candidate": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "production_test_make_difference_empty": true,
+  "original_workflow_sha256": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+  "original_workflow_unchanged": true
+}

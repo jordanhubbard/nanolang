@@ -1,0 +1,506 @@
+
+/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-candidate-env.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000000099d0 <allocate_struct_carrier>:
+    99d0: 55                           	pushq	%rbp
+    99d1: 41 57                        	pushq	%r15
+    99d3: 41 56                        	pushq	%r14
+    99d5: 41 55                        	pushq	%r13
+    99d7: 41 54                        	pushq	%r12
+    99d9: 53                           	pushq	%rbx
+    99da: 50                           	pushq	%rax
+    99db: 89 d3                        	movl	%edx, %ebx
+    99dd: 49 89 f6                     	movq	%rsi, %r14
+    99e0: 49 89 ff                     	movq	%rdi, %r15
+    99e3: e8 68 00 00 00               	callq	0x9a50 <struct_carrier_layout>
+    99e8: 49 89 c5                     	movq	%rax, %r13
+    99eb: 48 89 d5                     	movq	%rdx, %rbp
+    99ee: bf 20 00 00 00               	movl	$0x20, %edi
+    99f3: e8 00 00 00 00               	callq	0x99f8 <allocate_struct_carrier+0x28>
+		00000000000099f4:  R_X86_64_PLT32	malloc-0x4
+    99f8: 49 89 c4                     	movq	%rax, %r12
+    99fb: 4c 89 ef                     	movq	%r13, %rdi
+    99fe: e8 00 00 00 00               	callq	0x9a03 <allocate_struct_carrier+0x33>
+		00000000000099ff:  R_X86_64_PLT32	malloc-0x4
+    9a03: 49 89 c5                     	movq	%rax, %r13
+    9a06: 48 89 ef                     	movq	%rbp, %rdi
+    9a09: e8 00 00 00 00               	callq	0x9a0e <allocate_struct_carrier+0x3e>
+		0000000000009a0a:  R_X86_64_PLT32	malloc-0x4
+    9a0e: 4d 85 e4                     	testq	%r12, %r12
+    9a11: 74 33                        	je	0x9a46 <allocate_struct_carrier+0x76>
+    9a13: 4d 85 ed                     	testq	%r13, %r13
+    9a16: 74 2e                        	je	0x9a46 <allocate_struct_carrier+0x76>
+    9a18: 48 85 c0                     	testq	%rax, %rax
+    9a1b: 74 29                        	je	0x9a46 <allocate_struct_carrier+0x76>
+    9a1d: 4c 89 e7                     	movq	%r12, %rdi
+    9a20: 4c 89 ee                     	movq	%r13, %rsi
+    9a23: 48 89 c2                     	movq	%rax, %rdx
+    9a26: 4c 89 f9                     	movq	%r15, %rcx
+    9a29: 4d 89 f0                     	movq	%r14, %r8
+    9a2c: 41 89 d9                     	movl	%ebx, %r9d
+    9a2f: e8 bc 00 00 00               	callq	0x9af0 <struct_carrier_initialize>
+    9a34: 4c 89 e0                     	movq	%r12, %rax
+    9a37: 48 83 c4 08                  	addq	$0x8, %rsp
+    9a3b: 5b                           	popq	%rbx
+    9a3c: 41 5c                        	popq	%r12
+    9a3e: 41 5d                        	popq	%r13
+    9a40: 41 5e                        	popq	%r14
+    9a42: 41 5f                        	popq	%r15
+    9a44: 5d                           	popq	%rbp
+    9a45: c3                           	retq
+    9a46: e8 00 00 00 00               	callq	0x9a4b <allocate_struct_carrier+0x7b>
+		0000000000009a47:  R_X86_64_PLT32	.text.unlikely.+0x5c
+    9a4b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+0000000000009af0 <struct_carrier_initialize>:
+    9af0: 55                           	pushq	%rbp
+    9af1: 41 57                        	pushq	%r15
+    9af3: 41 56                        	pushq	%r14
+    9af5: 41 55                        	pushq	%r13
+    9af7: 41 54                        	pushq	%r12
+    9af9: 53                           	pushq	%rbx
+    9afa: 50                           	pushq	%rax
+    9afb: 44 89 cd                     	movl	%r9d, %ebp
+    9afe: 4c 89 c3                     	movq	%r8, %rbx
+    9b01: 49 89 cd                     	movq	%rcx, %r13
+    9b04: 49 89 fe                     	movq	%rdi, %r14
+    9b07: 48 89 77 08                  	movq	%rsi, 0x8(%rdi)
+    9b0b: 48 89 57 10                  	movq	%rdx, 0x10(%rdi)
+    9b0f: 44 89 4f 18                  	movl	%r9d, 0x18(%rdi)
+    9b13: c6 47 1c 01                  	movb	$0x1, 0x1c(%rdi)
+    9b17: 49 63 c1                     	movslq	%r9d, %rax
+    9b1a: 4c 8d 3c c6                  	leaq	(%rsi,%rax,8), %r15
+    9b1e: 48 89 cf                     	movq	%rcx, %rdi
+    9b21: e8 00 00 00 00               	callq	0x9b26 <struct_carrier_initialize+0x36>
+		0000000000009b22:  R_X86_64_PLT32	strlen-0x4
+    9b26: 49 89 c4                     	movq	%rax, %r12
+    9b29: 49 ff c4                     	incq	%r12
+    9b2c: 4d 89 3e                     	movq	%r15, (%r14)
+    9b2f: 49 83 fc 10                  	cmpq	$0x10, %r12
+    9b33: 77 1d                        	ja	0x9b52 <struct_carrier_initialize+0x62>
+    9b35: 49 83 fc 08                  	cmpq	$0x8, %r12
+    9b39: 0f 82 e2 00 00 00            	jb	0x9c21 <struct_carrier_initialize+0x131>
+    9b3f: 49 8b 45 00                  	movq	(%r13), %rax
+    9b43: 49 89 07                     	movq	%rax, (%r15)
+    9b46: 4b 8b 44 25 f8               	movq	-0x8(%r13,%r12), %rax
+    9b4b: 4b 89 44 27 f8               	movq	%rax, -0x8(%r15,%r12)
+    9b50: eb 0e                        	jmp	0x9b60 <struct_carrier_initialize+0x70>
+    9b52: 4c 89 ff                     	movq	%r15, %rdi
+    9b55: 4c 89 ee                     	movq	%r13, %rsi
+    9b58: 4c 89 e2                     	movq	%r12, %rdx
+    9b5b: e8 00 00 00 00               	callq	0x9b60 <struct_carrier_initialize+0x70>
+		0000000000009b5c:  R_X86_64_PLT32	memcpy-0x4
+    9b60: 85 ed                        	testl	%ebp, %ebp
+    9b62: 0f 8e aa 00 00 00            	jle	0x9c12 <struct_carrier_initialize+0x122>
+    9b68: 4d 01 e7                     	addq	%r12, %r15
+    9b6b: 41 89 ed                     	movl	%ebp, %r13d
+    9b6e: 31 ed                        	xorl	%ebp, %ebp
+    9b70: eb 24                        	jmp	0x9b96 <struct_carrier_initialize+0xa6>
+    9b72: 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00    	nopw	%cs:(%rax,%rax)
+    9b80: 4c 89 ff                     	movq	%r15, %rdi
+    9b83: 4c 89 e2                     	movq	%r12, %rdx
+    9b86: e8 00 00 00 00               	callq	0x9b8b <struct_carrier_initialize+0x9b>
+		0000000000009b87:  R_X86_64_PLT32	memcpy-0x4
+    9b8b: 4d 01 e7                     	addq	%r12, %r15
+    9b8e: 48 ff c5                     	incq	%rbp
+    9b91: 49 39 ed                     	cmpq	%rbp, %r13
+    9b94: 74 7c                        	je	0x9c12 <struct_carrier_initialize+0x122>
+    9b96: 48 8b 3c eb                  	movq	(%rbx,%rbp,8), %rdi
+    9b9a: e8 00 00 00 00               	callq	0x9b9f <struct_carrier_initialize+0xaf>
+		0000000000009b9b:  R_X86_64_PLT32	strlen-0x4
+    9b9f: 49 89 c4                     	movq	%rax, %r12
+    9ba2: 49 ff c4                     	incq	%r12
+    9ba5: 49 8b 46 08                  	movq	0x8(%r14), %rax
+    9ba9: 4c 89 3c e8                  	movq	%r15, (%rax,%rbp,8)
+    9bad: 48 8b 34 eb                  	movq	(%rbx,%rbp,8), %rsi
+    9bb1: 49 83 fc 10                  	cmpq	$0x10, %r12
+    9bb5: 77 c9                        	ja	0x9b80 <struct_carrier_initialize+0x90>
+    9bb7: 49 83 fc 08                  	cmpq	$0x8, %r12
+    9bbb: 72 13                        	jb	0x9bd0 <struct_carrier_initialize+0xe0>
+    9bbd: 48 8b 06                     	movq	(%rsi), %rax
+    9bc0: 49 89 07                     	movq	%rax, (%r15)
+    9bc3: 4a 8b 44 26 f8               	movq	-0x8(%rsi,%r12), %rax
+    9bc8: 4b 89 44 27 f8               	movq	%rax, -0x8(%r15,%r12)
+    9bcd: eb bc                        	jmp	0x9b8b <struct_carrier_initialize+0x9b>
+    9bcf: 90                           	nop
+    9bd0: 49 83 fc 04                  	cmpq	$0x4, %r12
+    9bd4: 72 11                        	jb	0x9be7 <struct_carrier_initialize+0xf7>
+    9bd6: 8b 06                        	movl	(%rsi), %eax
+    9bd8: 41 89 07                     	movl	%eax, (%r15)
+    9bdb: 42 8b 44 26 fc               	movl	-0x4(%rsi,%r12), %eax
+    9be0: 43 89 44 27 fc               	movl	%eax, -0x4(%r15,%r12)
+    9be5: eb a4                        	jmp	0x9b8b <struct_carrier_initialize+0x9b>
+    9be7: 49 83 fc 02                  	cmpq	$0x2, %r12
+    9beb: 72 15                        	jb	0x9c02 <struct_carrier_initialize+0x112>
+    9bed: 0f b7 06                     	movzwl	(%rsi), %eax
+    9bf0: 66 41 89 07                  	movw	%ax, (%r15)
+    9bf4: 42 0f b7 44 26 fe            	movzwl	-0x2(%rsi,%r12), %eax
+    9bfa: 66 43 89 44 27 fe            	movw	%ax, -0x2(%r15,%r12)
+    9c00: eb 89                        	jmp	0x9b8b <struct_carrier_initialize+0x9b>
+    9c02: 4d 85 e4                     	testq	%r12, %r12
+    9c05: 74 84                        	je	0x9b8b <struct_carrier_initialize+0x9b>
+    9c07: 0f b6 06                     	movzbl	(%rsi), %eax
+    9c0a: 41 88 07                     	movb	%al, (%r15)
+    9c0d: e9 79 ff ff ff               	jmp	0x9b8b <struct_carrier_initialize+0x9b>
+    9c12: 48 83 c4 08                  	addq	$0x8, %rsp
+    9c16: 5b                           	popq	%rbx
+    9c17: 41 5c                        	popq	%r12
+    9c19: 41 5d                        	popq	%r13
+    9c1b: 41 5e                        	popq	%r14
+    9c1d: 41 5f                        	popq	%r15
+    9c1f: 5d                           	popq	%rbp
+    9c20: c3                           	retq
+    9c21: 49 83 fc 04                  	cmpq	$0x4, %r12
+    9c25: 72 16                        	jb	0x9c3d <struct_carrier_initialize+0x14d>
+    9c27: 41 8b 45 00                  	movl	(%r13), %eax
+    9c2b: 41 89 07                     	movl	%eax, (%r15)
+    9c2e: 43 8b 44 25 fc               	movl	-0x4(%r13,%r12), %eax
+    9c33: 43 89 44 27 fc               	movl	%eax, -0x4(%r15,%r12)
+    9c38: e9 23 ff ff ff               	jmp	0x9b60 <struct_carrier_initialize+0x70>
+    9c3d: 49 83 fc 02                  	cmpq	$0x2, %r12
+    9c41: 72 1a                        	jb	0x9c5d <struct_carrier_initialize+0x16d>
+    9c43: 41 0f b7 45 00               	movzwl	(%r13), %eax
+    9c48: 66 41 89 07                  	movw	%ax, (%r15)
+    9c4c: 43 0f b7 44 25 fe            	movzwl	-0x2(%r13,%r12), %eax
+    9c52: 66 43 89 44 27 fe            	movw	%ax, -0x2(%r15,%r12)
+    9c58: e9 03 ff ff ff               	jmp	0x9b60 <struct_carrier_initialize+0x70>
+    9c5d: 4d 85 e4                     	testq	%r12, %r12
+    9c60: 0f 84 fa fe ff ff            	je	0x9b60 <struct_carrier_initialize+0x70>
+    9c66: 41 0f b6 45 00               	movzbl	(%r13), %eax
+    9c6b: 41 88 07                     	movb	%al, (%r15)
+    9c6e: e9 ed fe ff ff               	jmp	0x9b60 <struct_carrier_initialize+0x70>
+    9c73: 66 66 66 66 2e 0f 1f 84 00 00 00 00 00       	nopw	%cs:(%rax,%rax)
+
+0000000000009d00 <create_struct_owned_impl>:
+    9d00: 55                           	pushq	%rbp
+    9d01: 41 57                        	pushq	%r15
+    9d03: 41 56                        	pushq	%r14
+    9d05: 41 55                        	pushq	%r13
+    9d07: 41 54                        	pushq	%r12
+    9d09: 53                           	pushq	%rbx
+    9d0a: 48 83 ec 78                  	subq	$0x78, %rsp
+    9d0e: 44 89 cd                     	movl	%r9d, %ebp
+    9d11: 4c 89 44 24 28               	movq	%r8, 0x28(%rsp)
+    9d16: 49 89 cf                     	movq	%rcx, %r15
+    9d19: 49 89 d4                     	movq	%rdx, %r12
+    9d1c: 48 89 74 24 30               	movq	%rsi, 0x30(%rsp)
+    9d21: 49 89 fe                     	movq	%rdi, %r14
+    9d24: c7 07 06 00 00 00            	movl	$0x6, (%rdi)
+    9d2a: 66 c7 47 04 00 00            	movw	$0x0, 0x4(%rdi)
+    9d30: c6 47 06 00                  	movb	$0x0, 0x6(%rdi)
+    9d34: 48 89 d7                     	movq	%rdx, %rdi
+    9d37: 48 89 ce                     	movq	%rcx, %rsi
+    9d3a: 44 89 ca                     	movl	%r9d, %edx
+    9d3d: e8 0e fd ff ff               	callq	0x9a50 <struct_carrier_layout>
+    9d42: 49 89 c5                     	movq	%rax, %r13
+    9d45: 80 bc 24 b0 00 00 00 00      	cmpb	$0x0, 0xb0(%rsp)
+    9d4d: 89 6c 24 20                  	movl	%ebp, 0x20(%rsp)
+    9d51: 0f 84 e3 00 00 00            	je	0x9e3a <create_struct_owned_impl+0x13a>
+    9d57: 85 ed                        	testl	%ebp, %ebp
+    9d59: b8 20 00 00 00               	movl	$0x20, %eax
+    9d5e: 48 0f 44 d0                  	cmoveq	%rax, %rdx
+    9d62: 49 01 d5                     	addq	%rdx, %r13
+    9d65: 0f 82 a5 04 00 00            	jb	0xa210 <create_struct_owned_impl+0x510>
+    9d6b: 49 81 fd e1 3f 00 00         	cmpq	$0x3fe1, %r13           # imm = 0x3FE1
+    9d72: 0f 83 0b 01 00 00            	jae	0x9e83 <create_struct_owned_impl+0x183>
+    9d78: 4c 89 64 24 48               	movq	%r12, 0x48(%rsp)
+    9d7d: 48 8b 44 24 30               	movq	0x30(%rsp), %rax
+    9d82: 4c 8b 60 20                  	movq	0x20(%rax), %r12
+    9d86: 4d 85 e4                     	testq	%r12, %r12
+    9d89: 75 2a                        	jne	0x9db5 <create_struct_owned_impl+0xb5>
+    9d8b: bf 01 00 00 00               	movl	$0x1, %edi
+    9d90: be 58 00 00 00               	movl	$0x58, %esi
+    9d95: 48 89 d3                     	movq	%rdx, %rbx
+    9d98: e8 00 00 00 00               	callq	0x9d9d <create_struct_owned_impl+0x9d>
+		0000000000009d99:  R_X86_64_PLT32	calloc-0x4
+    9d9d: 48 89 da                     	movq	%rbx, %rdx
+    9da0: 49 89 c4                     	movq	%rax, %r12
+    9da3: 48 8b 44 24 30               	movq	0x30(%rsp), %rax
+    9da8: 4c 89 60 20                  	movq	%r12, 0x20(%rax)
+    9dac: 4d 85 e4                     	testq	%r12, %r12
+    9daf: 0f 84 60 04 00 00            	je	0xa215 <create_struct_owned_impl+0x515>
+    9db5: 49 8d 45 ff                  	leaq	-0x1(%r13), %rax
+    9db9: 48 3d e0 3f 00 00            	cmpq	$0x3fe0, %rax           # imm = 0x3FE0
+    9dbf: 0f 83 50 04 00 00            	jae	0xa215 <create_struct_owned_impl+0x515>
+    9dc5: 4c 89 7c 24 40               	movq	%r15, 0x40(%rsp)
+    9dca: 49 8b 2c 24                  	movq	(%r12), %rbp
+    9dce: 48 85 ed                     	testq	%rbp, %rbp
+    9dd1: 75 25                        	jne	0x9df8 <create_struct_owned_impl+0xf8>
+    9dd3: bf 01 00 00 00               	movl	$0x1, %edi
+    9dd8: be 08 08 00 00               	movl	$0x808, %esi            # imm = 0x808
+    9ddd: 48 89 d3                     	movq	%rdx, %rbx
+    9de0: e8 00 00 00 00               	callq	0x9de5 <create_struct_owned_impl+0xe5>
+		0000000000009de1:  R_X86_64_PLT32	calloc-0x4
+    9de5: 48 89 da                     	movq	%rbx, %rdx
+    9de8: 48 89 c5                     	movq	%rax, %rbp
+    9deb: 49 89 04 24                  	movq	%rax, (%r12)
+    9def: 48 85 c0                     	testq	%rax, %rax
+    9df2: 0f 84 1d 04 00 00            	je	0xa215 <create_struct_owned_impl+0x515>
+    9df8: 4d 8d 7d 5f                  	leaq	0x5f(%r13), %r15
+    9dfc: 4d 89 fc                     	movq	%r15, %r12
+    9dff: 49 c1 ec 06                  	shrq	$0x6, %r12
+    9e03: 41 81 e7 c0 7f 00 00         	andl	$0x7fc0, %r15d          # imm = 0x7FC0
+    9e0a: 4a 8b 44 e5 00               	movq	(%rbp,%r12,8), %rax
+    9e0f: 48 85 c0                     	testq	%rax, %rax
+    9e12: 48 89 54 24 50               	movq	%rdx, 0x50(%rsp)
+    9e17: 0f 84 f8 00 00 00            	je	0x9f15 <create_struct_owned_impl+0x215>
+    9e1d: 48 8d 48 18                  	leaq	0x18(%rax), %rcx
+    9e21: 48 8b 58 18                  	movq	0x18(%rax), %rbx
+    9e25: 48 85 db                     	testq	%rbx, %rbx
+    9e28: 0f 84 4e 01 00 00            	je	0x9f7c <create_struct_owned_impl+0x27c>
+    9e2e: 48 8b 53 08                  	movq	0x8(%rbx), %rdx
+    9e32: 48 89 11                     	movq	%rdx, (%rcx)
+    9e35: e9 64 01 00 00               	jmp	0x9f9e <create_struct_owned_impl+0x29e>
+    9e3a: 48 89 d3                     	movq	%rdx, %rbx
+    9e3d: bf 20 00 00 00               	movl	$0x20, %edi
+    9e42: e8 00 00 00 00               	callq	0x9e47 <create_struct_owned_impl+0x147>
+		0000000000009e43:  R_X86_64_PLT32	malloc-0x4
+    9e47: 48 89 c5                     	movq	%rax, %rbp
+    9e4a: 4c 89 ef                     	movq	%r13, %rdi
+    9e4d: e8 00 00 00 00               	callq	0x9e52 <create_struct_owned_impl+0x152>
+		0000000000009e4e:  R_X86_64_PLT32	malloc-0x4
+    9e52: 49 89 c5                     	movq	%rax, %r13
+    9e55: 48 89 df                     	movq	%rbx, %rdi
+    9e58: e8 00 00 00 00               	callq	0x9e5d <create_struct_owned_impl+0x15d>
+		0000000000009e59:  R_X86_64_PLT32	malloc-0x4
+    9e5d: 48 85 ed                     	testq	%rbp, %rbp
+    9e60: 0f 84 aa 03 00 00            	je	0xa210 <create_struct_owned_impl+0x510>
+    9e66: 4d 85 ed                     	testq	%r13, %r13
+    9e69: 0f 84 a1 03 00 00            	je	0xa210 <create_struct_owned_impl+0x510>
+    9e6f: 48 85 c0                     	testq	%rax, %rax
+    9e72: 0f 84 98 03 00 00            	je	0xa210 <create_struct_owned_impl+0x510>
+    9e78: 48 89 e9                     	movq	%rbp, %rcx
+    9e7b: 48 89 cf                     	movq	%rcx, %rdi
+    9e7e: 4c 89 ee                     	movq	%r13, %rsi
+    9e81: eb 59                        	jmp	0x9edc <create_struct_owned_impl+0x1dc>
+    9e83: 4c 89 e7                     	movq	%r12, %rdi
+    9e86: 4c 89 fe                     	movq	%r15, %rsi
+    9e89: 8b 54 24 20                  	movl	0x20(%rsp), %edx
+    9e8d: e8 be fb ff ff               	callq	0x9a50 <struct_carrier_layout>
+    9e92: 48 89 c3                     	movq	%rax, %rbx
+    9e95: 49 89 d5                     	movq	%rdx, %r13
+    9e98: bf 20 00 00 00               	movl	$0x20, %edi
+    9e9d: e8 00 00 00 00               	callq	0x9ea2 <create_struct_owned_impl+0x1a2>
+		0000000000009e9e:  R_X86_64_PLT32	malloc-0x4
+    9ea2: 48 89 c5                     	movq	%rax, %rbp
+    9ea5: 48 89 df                     	movq	%rbx, %rdi
+    9ea8: e8 00 00 00 00               	callq	0x9ead <create_struct_owned_impl+0x1ad>
+		0000000000009ea9:  R_X86_64_PLT32	malloc-0x4
+    9ead: 48 89 c3                     	movq	%rax, %rbx
+    9eb0: 4c 89 ef                     	movq	%r13, %rdi
+    9eb3: e8 00 00 00 00               	callq	0x9eb8 <create_struct_owned_impl+0x1b8>
+		0000000000009eb4:  R_X86_64_PLT32	malloc-0x4
+    9eb8: 48 85 ed                     	testq	%rbp, %rbp
+    9ebb: 0f 84 4f 03 00 00            	je	0xa210 <create_struct_owned_impl+0x510>
+    9ec1: 48 85 db                     	testq	%rbx, %rbx
+    9ec4: 0f 84 46 03 00 00            	je	0xa210 <create_struct_owned_impl+0x510>
+    9eca: 48 85 c0                     	testq	%rax, %rax
+    9ecd: 0f 84 3d 03 00 00            	je	0xa210 <create_struct_owned_impl+0x510>
+    9ed3: 48 89 e9                     	movq	%rbp, %rcx
+    9ed6: 48 89 cf                     	movq	%rcx, %rdi
+    9ed9: 48 89 de                     	movq	%rbx, %rsi
+    9edc: 48 89 c2                     	movq	%rax, %rdx
+    9edf: 4c 89 e1                     	movq	%r12, %rcx
+    9ee2: 4d 89 f8                     	movq	%r15, %r8
+    9ee5: 8b 5c 24 20                  	movl	0x20(%rsp), %ebx
+    9ee9: 41 89 d9                     	movl	%ebx, %r9d
+    9eec: e8 ff fb ff ff               	callq	0x9af0 <struct_carrier_initialize>
+    9ef1: 48 c7 44 24 38 00 00 00 00   	movq	$0x0, 0x38(%rsp)
+    9efa: 4c 8b 6c 24 28               	movq	0x28(%rsp), %r13
+    9eff: 4c 89 74 24 40               	movq	%r14, 0x40(%rsp)
+    9f04: 49 89 6e 10                  	movq	%rbp, 0x10(%r14)
+    9f08: 85 db                        	testl	%ebx, %ebx
+    9f0a: 0f 8f 24 01 00 00            	jg	0xa034 <create_struct_owned_impl+0x334>
+    9f10: e9 c3 02 00 00               	jmp	0xa1d8 <create_struct_owned_impl+0x4d8>
+    9f15: b8 00 00 01 00               	movl	$0x10000, %eax          # imm = 0x10000
+    9f1a: 31 d2                        	xorl	%edx, %edx
+    9f1c: 41 f7 f7                     	divl	%r15d
+    9f1f: 89 c3                        	movl	%eax, %ebx
+    9f21: 4c 89 ff                     	movq	%r15, %rdi
+    9f24: 48 0f af fb                  	imulq	%rbx, %rdi
+    9f28: 48 83 c7 50                  	addq	$0x50, %rdi
+    9f2c: e8 00 00 00 00               	callq	0x9f31 <create_struct_owned_impl+0x231>
+		0000000000009f2d:  R_X86_64_PLT32	malloc-0x4
+    9f31: 48 85 c0                     	testq	%rax, %rax
+    9f34: 0f 84 db 02 00 00            	je	0xa215 <create_struct_owned_impl+0x515>
+    9f3a: 48 89 68 10                  	movq	%rbp, 0x10(%rax)
+    9f3e: 48 8b 4d 00                  	movq	(%rbp), %rcx
+    9f42: 48 89 08                     	movq	%rcx, (%rax)
+    9f45: 48 89 45 00                  	movq	%rax, (%rbp)
+    9f49: 48 c7 40 08 00 00 00 00      	movq	$0x0, 0x8(%rax)
+    9f51: c6 40 40 01                  	movb	$0x1, 0x40(%rax)
+    9f55: 48 89 c1                     	movq	%rax, %rcx
+    9f58: 48 83 c1 18                  	addq	$0x18, %rcx
+    9f5c: 48 c7 40 18 00 00 00 00      	movq	$0x0, 0x18(%rax)
+    9f64: 0f 57 c0                     	xorps	%xmm0, %xmm0
+    9f67: 0f 11 40 28                  	movups	%xmm0, 0x28(%rax)
+    9f6b: 4c 89 78 20                  	movq	%r15, 0x20(%rax)
+    9f6f: 48 89 58 38                  	movq	%rbx, 0x38(%rax)
+    9f73: 4a 89 44 e5 00               	movq	%rax, (%rbp,%r12,8)
+    9f78: 31 d2                        	xorl	%edx, %edx
+    9f7a: eb 0e                        	jmp	0x9f8a <create_struct_owned_impl+0x28a>
+    9f7c: 48 8b 50 28                  	movq	0x28(%rax), %rdx
+    9f80: 48 3b 50 38                  	cmpq	0x38(%rax), %rdx
+    9f84: 0f 84 8b 02 00 00            	je	0xa215 <create_struct_owned_impl+0x515>
+    9f8a: 48 8d 72 01                  	leaq	0x1(%rdx), %rsi
+    9f8e: 48 89 70 28                  	movq	%rsi, 0x28(%rax)
+    9f92: 4c 0f af fa                  	imulq	%rdx, %r15
+    9f96: 4a 8d 1c 38                  	leaq	(%rax,%r15), %rbx
+    9f9a: 48 83 c3 50                  	addq	$0x50, %rbx
+    9f9e: 48 89 03                     	movq	%rax, (%rbx)
+    9fa1: 48 c7 43 08 00 00 00 00      	movq	$0x0, 0x8(%rbx)
+    9fa9: 4c 89 6b 10                  	movq	%r13, 0x10(%rbx)
+    9fad: 48 ff 40 30                  	incq	0x30(%rax)
+    9fb1: 48 83 39 00                  	cmpq	$0x0, (%rcx)
+    9fb5: 4c 8b 7c 24 40               	movq	0x40(%rsp), %r15
+    9fba: 75 1f                        	jne	0x9fdb <create_struct_owned_impl+0x2db>
+    9fbc: 48 8b 48 28                  	movq	0x28(%rax), %rcx
+    9fc0: 48 3b 48 38                  	cmpq	0x38(%rax), %rcx
+    9fc4: 75 15                        	jne	0x9fdb <create_struct_owned_impl+0x2db>
+    9fc6: 48 8b 48 08                  	movq	0x8(%rax), %rcx
+    9fca: 4a 89 4c e5 00               	movq	%rcx, (%rbp,%r12,8)
+    9fcf: 48 c7 40 08 00 00 00 00      	movq	$0x0, 0x8(%rax)
+    9fd7: c6 40 40 00                  	movb	$0x0, 0x40(%rax)
+    9fdb: bf 20 00 00 00               	movl	$0x20, %edi
+    9fe0: e8 00 00 00 00               	callq	0x9fe5 <create_struct_owned_impl+0x2e5>
+		0000000000009fe1:  R_X86_64_PLT32	malloc-0x4
+    9fe5: 48 85 c0                     	testq	%rax, %rax
+    9fe8: 4c 8b 6c 24 28               	movq	0x28(%rsp), %r13
+    9fed: 0f 84 1d 02 00 00            	je	0xa210 <create_struct_owned_impl+0x510>
+    9ff3: 48 89 c5                     	movq	%rax, %rbp
+    9ff6: 48 8d 53 20                  	leaq	0x20(%rbx), %rdx
+    9ffa: 48 89 5c 24 38               	movq	%rbx, 0x38(%rsp)
+    9fff: 48 8b 44 24 50               	movq	0x50(%rsp), %rax
+    a004: 48 8d 34 03                  	leaq	(%rbx,%rax), %rsi
+    a008: 48 83 c6 20                  	addq	$0x20, %rsi
+    a00c: 48 89 ef                     	movq	%rbp, %rdi
+    a00f: 48 8b 4c 24 48               	movq	0x48(%rsp), %rcx
+    a014: 4d 89 f8                     	movq	%r15, %r8
+    a017: 8b 5c 24 20                  	movl	0x20(%rsp), %ebx
+    a01b: 41 89 d9                     	movl	%ebx, %r9d
+    a01e: e8 cd fa ff ff               	callq	0x9af0 <struct_carrier_initialize>
+    a023: 4c 89 74 24 40               	movq	%r14, 0x40(%rsp)
+    a028: 49 89 6e 10                  	movq	%rbp, 0x10(%r14)
+    a02c: 85 db                        	testl	%ebx, %ebx
+    a02e: 0f 8e a4 01 00 00            	jle	0xa1d8 <create_struct_owned_impl+0x4d8>
+    a034: 49 89 ee                     	movq	%rbp, %r14
+    a037: 41 89 df                     	movl	%ebx, %r15d
+    a03a: 49 c1 e7 05                  	shlq	$0x5, %r15
+    a03e: 45 31 e4                     	xorl	%r12d, %r12d
+    a041: 0f b6 84 24 b0 00 00 00      	movzbl	0xb0(%rsp), %eax
+    a049: 89 44 24 48                  	movl	%eax, 0x48(%rsp)
+    a04d: 48 89 6c 24 20               	movq	%rbp, 0x20(%rsp)
+    a052: eb 33                        	jmp	0xa087 <create_struct_owned_impl+0x387>
+    a054: 66 66 66 2e 0f 1f 84 00 00 00 00 00  	nopw	%cs:(%rax,%rax)
+    a060: 4b 8d 04 2c                  	leaq	(%r12,%r13), %rax
+    a064: 49 8b 4e 10                  	movq	0x10(%r14), %rcx
+    a068: 0f 10 00                     	movups	(%rax), %xmm0
+    a06b: 0f 10 48 10                  	movups	0x10(%rax), %xmm1
+    a06f: 42 0f 11 4c 21 10            	movups	%xmm1, 0x10(%rcx,%r12)
+    a075: 42 0f 11 04 21               	movups	%xmm0, (%rcx,%r12)
+    a07a: 49 83 c4 20                  	addq	$0x20, %r12
+    a07e: 4d 39 e7                     	cmpq	%r12, %r15
+    a081: 0f 84 51 01 00 00            	je	0xa1d8 <create_struct_owned_impl+0x4d8>
+    a087: 43 8b 44 25 00               	movl	(%r13,%r12), %eax
+    a08c: 83 f8 09                     	cmpl	$0x9, %eax
+    a08f: 0f 84 bb 00 00 00            	je	0xa150 <create_struct_owned_impl+0x450>
+    a095: 83 f8 06                     	cmpl	$0x6, %eax
+    a098: 74 56                        	je	0xa0f0 <create_struct_owned_impl+0x3f0>
+    a09a: 83 f8 03                     	cmpl	$0x3, %eax
+    a09d: 75 c1                        	jne	0xa060 <create_struct_owned_impl+0x360>
+    a09f: 4b 8b 6c 25 10               	movq	0x10(%r13,%r12), %rbp
+    a0a4: 48 85 ed                     	testq	%rbp, %rbp
+    a0a7: 48 8d 05 00 00 00 00         	leaq	(%rip), %rax            # 0xa0ae <create_struct_owned_impl+0x3ae>
+		000000000000a0aa:  R_X86_64_PC32	.L.str.5-0x4
+    a0ae: 48 0f 44 e8                  	cmoveq	%rax, %rbp
+    a0b2: 4d 8b 76 10                  	movq	0x10(%r14), %r14
+    a0b6: 48 89 ef                     	movq	%rbp, %rdi
+    a0b9: e8 00 00 00 00               	callq	0xa0be <create_struct_owned_impl+0x3be>
+		000000000000a0ba:  R_X86_64_PLT32	strlen-0x4
+    a0be: 48 89 c3                     	movq	%rax, %rbx
+    a0c1: 48 89 c7                     	movq	%rax, %rdi
+    a0c4: e8 00 00 00 00               	callq	0xa0c9 <create_struct_owned_impl+0x3c9>
+		000000000000a0c5:  R_X86_64_PLT32	gc_alloc_string-0x4
+    a0c9: 48 85 c0                     	testq	%rax, %rax
+    a0cc: 0f 84 d2 00 00 00            	je	0xa1a4 <create_struct_owned_impl+0x4a4>
+    a0d2: 49 89 c5                     	movq	%rax, %r13
+    a0d5: 48 89 c7                     	movq	%rax, %rdi
+    a0d8: 48 89 ee                     	movq	%rbp, %rsi
+    a0db: 48 89 da                     	movq	%rbx, %rdx
+    a0de: e8 00 00 00 00               	callq	0xa0e3 <create_struct_owned_impl+0x3e3>
+		000000000000a0df:  R_X86_64_PLT32	memcpy-0x4
+    a0e3: 41 c6 44 1d 00 00            	movb	$0x0, (%r13,%rbx)
+    a0e9: e9 c0 00 00 00               	jmp	0xa1ae <create_struct_owned_impl+0x4ae>
+    a0ee: 66 90                        	nop
+    a0f0: 4b 8b 44 25 10               	movq	0x10(%r13,%r12), %rax
+    a0f5: 48 85 c0                     	testq	%rax, %rax
+    a0f8: 0f 84 62 ff ff ff            	je	0xa060 <create_struct_owned_impl+0x360>
+    a0fe: 49 8b 5e 10                  	movq	0x10(%r14), %rbx
+    a102: 48 8b 10                     	movq	(%rax), %rdx
+    a105: 48 8b 48 08                  	movq	0x8(%rax), %rcx
+    a109: 4c 8b 40 10                  	movq	0x10(%rax), %r8
+    a10d: 44 8b 48 18                  	movl	0x18(%rax), %r9d
+    a111: 8b 44 24 48                  	movl	0x48(%rsp), %eax
+    a115: 89 04 24                     	movl	%eax, (%rsp)
+    a118: 48 8d 7c 24 58               	leaq	0x58(%rsp), %rdi
+    a11d: 48 8b 74 24 30               	movq	0x30(%rsp), %rsi
+    a122: e8 d9 fb ff ff               	callq	0x9d00 <create_struct_owned_impl>
+    a127: 0f 10 44 24 58               	movups	0x58(%rsp), %xmm0
+    a12c: 0f 10 4c 24 68               	movups	0x68(%rsp), %xmm1
+    a131: 42 0f 11 4c 23 10            	movups	%xmm1, 0x10(%rbx,%r12)
+    a137: 42 0f 11 04 23               	movups	%xmm0, (%rbx,%r12)
+    a13c: e9 39 ff ff ff               	jmp	0xa07a <create_struct_owned_impl+0x37a>
+    a141: 66 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	nopw	%cs:(%rax,%rax)
+    a150: 48 8b 44 24 20               	movq	0x20(%rsp), %rax
+    a155: 4c 8b 70 10                  	movq	0x10(%rax), %r14
+    a159: 4b 8b 5c 25 10               	movq	0x10(%r13,%r12), %rbx
+    a15e: 4b 8b 7c 25 18               	movq	0x18(%r13,%r12), %rdi
+    a163: 31 f6                        	xorl	%esi, %esi
+    a165: e8 96 34 00 00               	callq	0xd600 <payload_signature>
+    a16a: 49 89 c5                     	movq	%rax, %r13
+    a16d: 48 89 df                     	movq	%rbx, %rdi
+    a170: e8 00 00 00 00               	callq	0xa175 <create_struct_owned_impl+0x475>
+		000000000000a171:  R_X86_64_PLT32	strdup-0x4
+    a175: 43 c7 04 26 09 00 00 00      	movl	$0x9, (%r14,%r12)
+    a17d: 66 43 c7 44 26 04 00 00      	movw	$0x0, 0x4(%r14,%r12)
+    a185: 43 c6 44 26 06 00            	movb	$0x0, 0x6(%r14,%r12)
+    a18b: 4b 89 44 26 10               	movq	%rax, 0x10(%r14,%r12)
+    a190: 4f 89 6c 26 18               	movq	%r13, 0x18(%r14,%r12)
+    a195: 4c 8b 74 24 20               	movq	0x20(%rsp), %r14
+    a19a: 4c 8b 6c 24 28               	movq	0x28(%rsp), %r13
+    a19f: e9 d6 fe ff ff               	jmp	0xa07a <create_struct_owned_impl+0x37a>
+    a1a4: 31 ff                        	xorl	%edi, %edi
+    a1a6: e8 00 00 00 00               	callq	0xa1ab <create_struct_owned_impl+0x4ab>
+		000000000000a1a7:  R_X86_64_PLT32	gc_alloc_string-0x4
+    a1ab: 49 89 c5                     	movq	%rax, %r13
+    a1ae: 43 c7 04 26 03 00 00 00      	movl	$0x3, (%r14,%r12)
+    a1b6: 66 43 c7 44 26 04 00 00      	movw	$0x0, 0x4(%r14,%r12)
+    a1be: 43 c6 44 26 06 00            	movb	$0x0, 0x6(%r14,%r12)
+    a1c4: 4f 89 6c 26 10               	movq	%r13, 0x10(%r14,%r12)
+    a1c9: 4c 8b 6c 24 28               	movq	0x28(%rsp), %r13
+    a1ce: 4c 8b 74 24 20               	movq	0x20(%rsp), %r14
+    a1d3: e9 a2 fe ff ff               	jmp	0xa07a <create_struct_owned_impl+0x37a>
+    a1d8: 48 8b 44 24 40               	movq	0x40(%rsp), %rax
+    a1dd: 0f 10 00                     	movups	(%rax), %xmm0
+    a1e0: 0f 10 48 10                  	movups	0x10(%rax), %xmm1
+    a1e4: 0f 11 4c 24 10               	movups	%xmm1, 0x10(%rsp)
+    a1e9: 0f 11 04 24                  	movups	%xmm0, (%rsp)
+    a1ed: 48 8b 7c 24 30               	movq	0x30(%rsp), %rdi
+    a1f2: be 01 00 00 00               	movl	$0x1, %esi
+    a1f7: 48 8b 54 24 38               	movq	0x38(%rsp), %rdx
+    a1fc: e8 af 6f ff ff               	callq	0x11b0 <env_journal_record_storage>
+    a201: 48 83 c4 78                  	addq	$0x78, %rsp
+    a205: 5b                           	popq	%rbx
+    a206: 41 5c                        	popq	%r12
+    a208: 41 5d                        	popq	%r13
+    a20a: 41 5e                        	popq	%r14
+    a20c: 41 5f                        	popq	%r15
+    a20e: 5d                           	popq	%rbp
+    a20f: c3                           	retq
+    a210: e8 00 00 00 00               	callq	0xa215 <create_struct_owned_impl+0x515>
+		000000000000a211:  R_X86_64_PLT32	.text.unlikely.+0x5c
+    a215: e8 00 00 00 00               	callq	0xa21a <create_struct_owned_impl+0x51a>
+		000000000000a216:  R_X86_64_PLT32	.text.unlikely.-0x4
+    a21a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)

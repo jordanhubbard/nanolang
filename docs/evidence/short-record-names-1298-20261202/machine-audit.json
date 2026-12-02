@@ -1,0 +1,110 @@
+{
+  "tool": "/usr/local/bin/llvm-objdump",
+  "tool_sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f",
+  "rows": [
+    {
+      "compiler": "gcc",
+      "profile": "normal",
+      "role": "baseline",
+      "artifact": 15651760509,
+      "image_sha256": "f58d78510311ecd5a152ea658381f367bd8579eefcfbacd461a47455e7c7e7c7",
+      "argv": [
+        "/usr/local/bin/llvm-objdump",
+        "-dr",
+        "--disassemble-symbols=create_struct_owned_impl,allocate_struct_carrier,struct_carrier_initialize,copy_struct_name_bytes",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/gcc-normal-baseline-env.o"
+      ],
+      "returncode": 0,
+      "stderr": "/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/gcc-normal-baseline-env.o': failed to disassemble missing symbol copy_struct_name_bytes\n",
+      "output": "gcc-normal-baseline-record-machine.txt",
+      "output_sha256": "0a892791eca9edd8693b889fb8f3afa4ae5b57c02d4d5c3a30e427bb2baf174f"
+    },
+    {
+      "compiler": "gcc",
+      "profile": "normal",
+      "role": "candidate",
+      "artifact": 15651760509,
+      "image_sha256": "d4a5f25c99428148de6921e473c97427258c0e4109d69c1440c7e03d89609058",
+      "argv": [
+        "/usr/local/bin/llvm-objdump",
+        "-dr",
+        "--disassemble-symbols=create_struct_owned_impl,allocate_struct_carrier,struct_carrier_initialize,copy_struct_name_bytes",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/gcc-normal-candidate-env.o"
+      ],
+      "returncode": 0,
+      "stderr": "/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/gcc-normal-candidate-env.o': failed to disassemble missing symbol copy_struct_name_bytes\n/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/gcc-normal-candidate-env.o': failed to disassemble missing symbol struct_carrier_initialize\n",
+      "output": "gcc-normal-candidate-record-machine.txt",
+      "output_sha256": "559df02015d2ed3229e6903c6075853d726c0e81fd0d9cfea918a21ef482360b"
+    },
+    {
+      "compiler": "gcc",
+      "profile": "normal",
+      "role": "disabled",
+      "artifact": 15651760509,
+      "image_sha256": "4309a969d375b2cb3ee4fc52f0f910534e61d3fa7f43d97f52d68add6a389df6",
+      "argv": [
+        "/usr/local/bin/llvm-objdump",
+        "-dr",
+        "--disassemble-symbols=create_struct_owned_impl,allocate_struct_carrier,struct_carrier_initialize,copy_struct_name_bytes",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/gcc-normal-disabled-env.o"
+      ],
+      "returncode": 0,
+      "stderr": "/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/gcc-normal-disabled-env.o': failed to disassemble missing symbol copy_struct_name_bytes\n",
+      "output": "gcc-normal-disabled-record-machine.txt",
+      "output_sha256": "ed3548fae5be64267a34b20399870db71c3520f08d25ec5903a251ad1e6f8915"
+    },
+    {
+      "compiler": "clang",
+      "profile": "normal",
+      "role": "baseline",
+      "artifact": 15652825287,
+      "image_sha256": "0587ec67dfb1f88f268ce06693e12a6406984ed4a5ab835c7fc453c8f683b9e7",
+      "argv": [
+        "/usr/local/bin/llvm-objdump",
+        "-dr",
+        "--disassemble-symbols=create_struct_owned_impl,allocate_struct_carrier,struct_carrier_initialize,copy_struct_name_bytes",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-baseline-env.o"
+      ],
+      "returncode": 0,
+      "stderr": "/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-baseline-env.o': failed to disassemble missing symbol copy_struct_name_bytes\n/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-baseline-env.o': failed to disassemble missing symbol struct_carrier_initialize\n",
+      "output": "clang-normal-baseline-record-machine.txt",
+      "output_sha256": "b6eaa05658bdb3b023a55250bc07395a013a7e0779aad6c20bf02b7bcbe9c146"
+    },
+    {
+      "compiler": "clang",
+      "profile": "normal",
+      "role": "candidate",
+      "artifact": 15652825287,
+      "image_sha256": "f4bf0b6ac52b0f8836380465c1c6a58ded11cd5889e29086b7db6fb89be57f09",
+      "argv": [
+        "/usr/local/bin/llvm-objdump",
+        "-dr",
+        "--disassemble-symbols=create_struct_owned_impl,allocate_struct_carrier,struct_carrier_initialize,copy_struct_name_bytes",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-candidate-env.o"
+      ],
+      "returncode": 0,
+      "stderr": "/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-candidate-env.o': failed to disassemble missing symbol copy_struct_name_bytes\n",
+      "output": "clang-normal-candidate-record-machine.txt",
+      "output_sha256": "2b14a37c436a412651655cf948462a1f9ea9cbc7f085d1f93eb84e9755cfe985"
+    },
+    {
+      "compiler": "clang",
+      "profile": "normal",
+      "role": "disabled",
+      "artifact": 15652825287,
+      "image_sha256": "79124479e12bde2251b37c3d152cf7ba096f1c0116589c390bfa5e30da6174d2",
+      "argv": [
+        "/usr/local/bin/llvm-objdump",
+        "-dr",
+        "--disassemble-symbols=create_struct_owned_impl,allocate_struct_carrier,struct_carrier_initialize,copy_struct_name_bytes",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-disabled-env.o"
+      ],
+      "returncode": 0,
+      "stderr": "/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-disabled-env.o': failed to disassemble missing symbol copy_struct_name_bytes\n/usr/local/bin/llvm-objdump: warning: '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/clang-normal-disabled-env.o': failed to disassemble missing symbol struct_carrier_initialize\n",
+      "output": "clang-normal-disabled-record-machine.txt",
+      "output_sha256": "80ddb084b8f9257fa23b11339d8bf71e6870a0f92f626bbcc5eed065428af4df"
+    }
+  ],
+  "qualification": false,
+  "limits": "I observe compiler-specific machine output. Clang small-name paths use direct accesses; GCC retains fortified calls on some fixed-size paths. I claim no universal call elimination or elapsed speedup. Darwin actual compiler machine output and original platform gates remain required."
+}
