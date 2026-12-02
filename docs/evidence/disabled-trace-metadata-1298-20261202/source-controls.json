@@ -1,0 +1,95 @@
+{
+  "source_only_guard": true,
+  "tracing_enabled_block_preprocessed_identical": true,
+  "tracing_disabled_parameter_block_absent": true,
+  "original_test_lines_preserved": true,
+  "syntax": [
+    {
+      "role": "baseline",
+      "tracing": false,
+      "command": [
+        "cc",
+        "-std=c99",
+        "-D_GNU_SOURCE",
+        "-Isrc",
+        "-Isrc/runtime",
+        "-Werror",
+        "-fsyntax-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/disabled-trace-metadata-1298-20261202/eval.baseline.c"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "role": "baseline",
+      "tracing": true,
+      "command": [
+        "cc",
+        "-std=c99",
+        "-D_GNU_SOURCE",
+        "-Isrc",
+        "-Isrc/runtime",
+        "-Werror",
+        "-DNANO_INTERPRETER",
+        "-fsyntax-only",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/disabled-trace-metadata-1298-20261202/eval.baseline.c"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "role": "candidate",
+      "tracing": false,
+      "command": [
+        "cc",
+        "-std=c99",
+        "-D_GNU_SOURCE",
+        "-Isrc",
+        "-Isrc/runtime",
+        "-Werror",
+        "-fsyntax-only",
+        "src/eval.c"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "role": "candidate",
+      "tracing": true,
+      "command": [
+        "cc",
+        "-std=c99",
+        "-D_GNU_SOURCE",
+        "-Isrc",
+        "-Isrc/runtime",
+        "-Werror",
+        "-DNANO_INTERPRETER",
+        "-fsyntax-only",
+        "src/eval.c"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "role": "extended enabled tracing fixture",
+      "command": [
+        "cc",
+        "-std=c99",
+        "-D_GNU_SOURCE",
+        "-DNANO_INTERPRETER",
+        "-Isrc",
+        "-Isrc/runtime",
+        "-Werror",
+        "-fsyntax-only",
+        "tests/test_eval_assignment_tracing.c"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "product_executed": false,
+  "qualification": false,
+  "candidate_source_sha256": "07d1463f52ad543db4be0a7367f6f8609ca55efe6545a8795f4bc86f67b7c026",
+  "fixture_sha256": "5094d635b097c4d5e0424a73fe34e6205f0bd2b6ae53e203a311e3259c795290",
+  "fixture_setup_main_added": true
+}

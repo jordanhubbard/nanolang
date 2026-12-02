@@ -2,7 +2,7 @@ name: Source array bounds qualification
 
 on:
   push:
-    branches: [work/5.1-source-array-bounds-1303-20261201, work/5.1-source-bounds-qualification-1303-20261201, work/5.1-source-bounds-capture-1303-20261201, work/5.1-map-prefix-deadline-1298-20261201, work/5.1-combined-string-bounds-1306-20261201, work/5.1-fresh-call-arguments-1298-20261202]
+    branches: [work/5.1-source-array-bounds-1303-20261201, work/5.1-source-bounds-qualification-1303-20261201, work/5.1-source-bounds-capture-1303-20261201, work/5.1-map-prefix-deadline-1298-20261201, work/5.1-combined-string-bounds-1306-20261201, work/5.1-fresh-call-arguments-1298-20261202, work/5.1-disabled-trace-metadata-1298-20261202]
     paths:
       - '.github/workflows/source-array-bounds.yml'
       - 'Makefile.gnu'

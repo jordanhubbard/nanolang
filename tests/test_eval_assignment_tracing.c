@@ -115,6 +115,19 @@ static void runtime_type_labels(void) {
         VAL_TUPLE, VAL_COROUTINE, VAL_VOID, VAL_BSTRING};
     const char *labels[] = {"int", "float", "bool", "string", "array", "dyn_array",
         "struct", "gc_struct", "union", "function", "tuple", "coroutine", "void", "bstring"};
+    const char *source =
+        "fn traced_values(number: int, text: string) -> int { assert (== text \"kept\") return number }\n"
+        "shadow traced_values { assert (== (traced_values 7 \"kept\") 7) }\n"
+        "fn traced_empty() -> int { return 0 }\n"
+        "shadow traced_empty { assert (== (traced_empty) 0) }\n"
+        "fn traced_driver() -> int { assert (== (traced_empty) 0) return (traced_values 7 \"kept\") }\n"
+        "shadow traced_driver { assert (== (traced_driver) 7) }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n";
+    RunCtx ctx; ASSERT(run_ctx_init(&ctx, source));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    run_ctx_free(&ctx);
+    ASSERT(run_ctx_init(&ctx, source));
     tracing_init();
     g_tracing_config.enabled = g_tracing_config.trace_functions = true;
     FILE *capture = tmpfile(); ASSERT(capture);
@@ -127,6 +140,9 @@ static void runtime_type_labels(void) {
         memset(&value.as, 0, sizeof value.as);
         trace_function_call("runtime_kind", &value, 1, names, 1, 1);
     }
+    Value evaluated = call_function("traced_driver", NULL, 0, ctx.env);
+    ASSERT_EQ(evaluated.type, VAL_INT);
+    ASSERT_EQ(evaluated.as.int_val, 7);
     ASSERT_EQ(fflush(stdout), 0);
     ASSERT_EQ(dup2(original, STDOUT_FILENO), STDOUT_FILENO); close(original);
     ASSERT_EQ(fseek(capture, 0, SEEK_END), 0);
@@ -139,8 +155,13 @@ static void runtime_type_labels(void) {
         snprintf(expected, sizeof expected, "name: \"input\", type: \"%s\",", labels[i]);
         ASSERT(strstr(output, expected));
     }
+    ASSERT(strstr(output, "FUNCTION_CALL traced_empty:"));
+    const char *call = strstr(output, "FUNCTION_CALL traced_values:"); ASSERT(call);
+    ASSERT(strstr(call, "name: \"number\", type: \"int\", value: 7\n"));
+    ASSERT(strstr(call, "name: \"text\", type: \"string\", value: \"kept\"\n"));
     fputs(output, stdout); free(output);
     tracing_cleanup(); memset(&g_tracing_config, 0, sizeof g_tracing_config);
+    run_ctx_free(&ctx);
     puts("I label all fourteen runtime kinds independently of declaration ordinals.");
 }
 
