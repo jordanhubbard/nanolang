@@ -1,0 +1,26 @@
+{
+  "before": {
+    "src/env.c": "331efb90d676b79f91f0eb4a32a3ae8ebf5f6575fee70f448ca7182fd5a8d771",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/eval/value_journal.inc": "786820e63c17a733039f2ea2bf901a9ccbd3ff8c364a33002d44cf0786724007"
+  },
+  "after": {
+    "src/env.c": "fcbc91e94a19968e5d77463b024d97b8bf9e9a47ac06ee6e4f4ce70a2fd108a5",
+    "src/main.c": "88b9f2eccb9dee0fb7a4d6e3b82d83a25c147eab5f858ffe80a700cecb0f2689",
+    "src/eval/value_journal.inc": "786820e63c17a733039f2ea2bf901a9ccbd3ff8c364a33002d44cf0786724007"
+  },
+  "proof": {
+    "ordinary_and_normalized_clone_source_sha256": {
+      "env_clear_variables": "923e375553c9f87d0d270359b39117812941b7a2edbff4aeaffe3fed67831ae2",
+      "env_reclaim_static_arrays": "f9e0885a996105dc8260df23ca07589162234b5050ec0eed6e547e1d2b68308d",
+      "env_journal_clear": "0e8d0a282a3eddeb4fd9180c407949e1d8331328eafecea940581d56254e2833"
+    },
+    "journal_include_unchanged": true,
+    "no_constructor_wrapper_or_census": true,
+    "gc_counter_read_once_before_journal_retirement": true,
+    "object_code_identity_claimed": false,
+    "qualification": false
+  },
+  "old_derivative_hash_control": "failed: source epoch differs",
+  "qualification": false
+}
