@@ -1,6 +1,8 @@
 {
   "head": "06ca8bfec94b72fe7d5154d43a7d6712c6d98175",
   "baseline": "2332535accb3f5149c068d2c90af26dc8ad156ce",
+  "compiler": "clang",
+  "profile": "san",
   "archive_sha256": "5a8525a3bf27a749a7ed590c8b89040143c6692a4b3db2ef1fd6c799a99d4f55",
   "archive_bytes": 7784012,
   "members": {
@@ -198,6 +200,7 @@
       "elapsed_seconds": 26.227984498000012
     }
   ],
+  "retained_failure_images": {},
   "failed_commands": [
     {
       "role": "baseline",

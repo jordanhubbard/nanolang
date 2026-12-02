@@ -1917,6 +1917,16 @@ void test_eval_match_wildcards_follow_lexical_order(void) {
     run_ctx_free(&ctx);
 }
 
+static ASTNode *s_unchecked_match_program;
+static void retire_unchecked_match_program(void) {
+    ASTNode *program = s_unchecked_match_program;
+    s_unchecked_match_program = NULL;
+    if (!program) abort();
+    free_ast(program);
+    const char marker[] = "I retire my unchecked-match fixture AST.\n";
+    if (write(STDERR_FILENO, marker, sizeof marker - 1) != (ssize_t)(sizeof marker - 1)) abort();
+}
+
 void test_eval_unchecked_match_child(void) {
     const char *source =
         "union Choice { Some { number: int }, None {} }\n"
@@ -1948,6 +1958,9 @@ void test_eval_unchecked_match_child(void) {
     env_define_function(env, function);
     /* I have copied the parsed names into my AST before this terminal call. */
     free_tokens(tokens, token_count);
+    /* I retain my borrowed AST through evaluation and retire it on exit. */
+    s_unchecked_match_program = program;
+    if (atexit(retire_unchecked_match_program) != 0) _exit(90);
     (void)call_function("unchecked_miss", NULL, 0, env);
     _exit(91);
 }
@@ -1999,6 +2012,11 @@ void test_eval_match_miss_is_terminal(void) {
     ASSERT(WEXITSTATUS(status) == EXIT_FAILURE);
     ASSERT(strstr(message,
         "I cannot continue: a checked match reached no successful arm.") != NULL);
+    const char *diagnostic = strstr(message,
+        "I cannot continue: a checked match reached no successful arm.");
+    const char *retired = strstr(message, "I retire my unchecked-match fixture AST.\n");
+    ASSERT(retired != NULL);
+    ASSERT(retired > diagnostic);
 }
 
 void test_eval_union_with_data(void) {

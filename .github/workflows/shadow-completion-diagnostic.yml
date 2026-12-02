@@ -9,6 +9,8 @@ on:
       - src/eval/value_journal.inc
       - src/eval/record_storage.inc
       - tests/test_env_record_storage.c
+      - tests/test_eval.c
+      - tests/test_eval_match_miss_child.c
       - Makefile.gnu
   workflow_dispatch:
 permissions:

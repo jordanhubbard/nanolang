@@ -16,5 +16,11 @@
     "refused": true,
     "exit_code": 1,
     "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 83, in <module>\n    assert sha(body) == digest, (role, name)\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: ('candidate', 'src/env.c')\n"
+  },
+  {
+    "case": "wrong-profile",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 119, in <module>\n    assert any('-fsanitize=address,undefined' in arg for arg in row['argv']) == (profile == 'san')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
   }
 ]

@@ -11,6 +11,9 @@ import subprocess
 import time
 
 BASE = '2332535accb3f5149c068d2c90af26dc8ad156ce'
+MATCH_FIXTURE = 'tests/test_eval.c'
+MATCH_ORIGINAL_SHA = '2393254199c6d022f87e4f93d02dc13439b3fbaaaba81989338d78c0c73f15ea'
+MATCH_FIXED_SHA = '512e06766146827bb20083b7ff7cd7d823cb867fe78bdfddcca36a0e82d411b6'
 TARGETS = [
     'test-journal-resource-storage', 'test-env-borrowed-values',
     'test-eval-record-binding-ownership', 'test-eval-value-journal',
@@ -44,7 +47,7 @@ def main():
     assert git(sources['baseline'], 'rev-parse', 'HEAD').decode().strip() == BASE
     assert git(sources['disabled'], 'rev-parse', 'HEAD').decode().strip() == head
     allowed = {'src/env.c', 'src/eval/value_journal.inc', 'src/eval/record_storage.inc',
-               'tests/test_env_record_storage.c', 'scripts/qualify_private_record_storage.py',
+               'tests/test_env_record_storage.c', MATCH_FIXTURE, 'scripts/qualify_private_record_storage.py',
                'Makefile.gnu', 'docs/ROADMAP.md', '.github/workflows/shadow-completion-diagnostic.yml'}
     # Both shallow checkouts contain their own tree; I compare object identities
     # across repositories without fetching this repository's large history.
@@ -70,15 +73,27 @@ def main():
     overlay = ('# I qualify private binding buffers' + target[1]).replace(' src/eval/record_storage.inc', '')
     baseline_make.write_bytes(original_make + b'\n' + overlay.encode())
     shutil.copyfile(root / 'tests/test_env_record_storage.c', sources['baseline'] / 'tests/test_env_record_storage.c')
+    # I apply one exact, reviewed fixture-owner repair to all three roles.
+    # Existing fatal/read/truncation/exit assertions remain, with an added
+    # post-retirement marker; I do not call this original-test byte identity.
+    assert sha(sources['baseline'] / MATCH_FIXTURE) == MATCH_ORIGINAL_SHA
+    assert sha(root / MATCH_FIXTURE) == sha(sources['disabled'] / MATCH_FIXTURE) == MATCH_FIXED_SHA
+    original_lines = (sources['baseline'] / MATCH_FIXTURE).read_bytes().splitlines(keepends=True)
+    fixed_lines = iter((root / MATCH_FIXTURE).read_bytes().splitlines(keepends=True))
+    assert all(any(old == new for new in fixed_lines) for old in original_lines)
+    shutil.copyfile(root / MATCH_FIXTURE, sources['baseline'] / MATCH_FIXTURE)
+    fixture_overlay = dict(path=MATCH_FIXTURE, original_sha256=MATCH_ORIGINAL_SHA,
+                           fixed_sha256=MATCH_FIXED_SHA, original_assertions_preserved=True)
     disabled = sources['disabled'] / '.private-record-disabled.mk'
     disabled.write_text('override CFLAGS += -DNANO_DISABLE_PRIVATE_RECORD_STORAGE\n')
-    # I retain the original public declarations and every pre-existing test byte.
+    # I retain the public declarations and every other pre-existing test byte.
     for name in ['src/nanolang.h', *[n for n in git(root, 'ls-files', '-z', '--', 'tests').decode().split('\0') if n and n != 'tests/test_env_record_storage.c']]:
         assert (root / name).read_bytes() == (sources['baseline'] / name).read_bytes(), name
     save('overlay.json', dict(baseline=BASE, candidate=head, baseline_make_original_sha256=hashlib.sha256(original_make).hexdigest(),
                              baseline_make_overlay_sha256=sha(baseline_make), fixture_sha256=sha(root / 'tests/test_env_record_storage.c'),
                              changed_paths=changed, public_header_unchanged=True,
-                             original_tests_unchanged=True, targets=TARGETS, release_accepted=False))
+                             original_tests_unchanged=False, other_original_tests_unchanged=True,
+                             match_fixture_overlay=fixture_overlay, targets=TARGETS, release_accepted=False))
     # Assembler preparation builds ordinary objects. I preserve them, then
     # rebuild every profile dependency rather than trusting make to notice flags.
     prepared = {}

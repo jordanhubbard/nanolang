@@ -1,6 +1,8 @@
 {
   "head": "06ca8bfec94b72fe7d5154d43a7d6712c6d98175",
   "baseline": "2332535accb3f5149c068d2c90af26dc8ad156ce",
+  "compiler": "gcc",
+  "profile": "san",
   "archive_sha256": "fa72ad2943e34f8625f8bbb9d8b2a8259cd7955212db962eb1d7e7a039f5eb97",
   "archive_bytes": 8911885,
   "members": {
@@ -232,6 +234,7 @@
       "elapsed_seconds": 36.050520800000015
     }
   ],
+  "retained_failure_images": {},
   "failed_commands": [
     {
       "role": "candidate",
