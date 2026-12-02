@@ -1,0 +1,26 @@
+[
+  {
+    "control": "run-id",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/read-ownership-profiles.py\", line 47, in <module>\n    assert meta['workflow_run']['id'] == a.run_id and meta['workflow_run']['head_sha'] == a.head\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "stdout": ""
+  },
+  {
+    "control": "head",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/read-ownership-profiles.py\", line 47, in <module>\n    assert meta['workflow_run']['id'] == a.run_id and meta['workflow_run']['head_sha'] == a.head\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "stdout": ""
+  },
+  {
+    "control": "digest",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/read-ownership-profiles.py\", line 49, in <module>\n    result = namespace['verify'](meta, archive)\n  File \"<frozen-ownership-helpers>\", line 20, in verify\nAssertionError\n",
+    "stdout": ""
+  },
+  {
+    "control": "architecture-profile-label-swap",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/read-ownership-profiles.py\", line 58, in <module>\n    assert raw[:4] == b'\\xcf\\xfa\\xed\\xfe' and struct.unpack_from('<I', raw, 4)[0] == 0x0100000c\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "stdout": ""
+  }
+]

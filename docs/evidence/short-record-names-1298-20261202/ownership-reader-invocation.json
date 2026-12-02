@@ -1,0 +1,21 @@
+{
+  "source_revision": "39856331d627c410644fc834c3d4844eb135cf19",
+  "source_path": "docs/evidence/private-record-storage-1298-20261202/read-ownership-profiles.py",
+  "source_sha256": "abd92ae86e600e0bc4f1e32bb47ce038cf366140258f916358766bfe45817111",
+  "command": [
+    "python3",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/read-ownership-profiles.py",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/ownership-artifacts.json",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202",
+    "--repository",
+    "/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202",
+    "--head",
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+    "--run-id",
+    "46964807355"
+  ],
+  "exit_code": 0,
+  "readback_sha256": "2e1c973de155314c29efd51f9b064b7ab4a4b3a838e83cfbe5da9346ada96a21",
+  "native_execution": false,
+  "script_unchanged": true
+}

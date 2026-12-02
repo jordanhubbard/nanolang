@@ -1,0 +1,24 @@
+{
+  "run": 46964807355,
+  "artifact": 15649808322,
+  "source": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "argv": [
+    "/usr/local/bin/llvm-objdump",
+    "--macho",
+    "--disassemble",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/short-names-darwin-ownership-nanoc_c.macho"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "tool_sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f",
+  "image_sha256": "a06e84b4abf9e10900d86c6f25ed0fc3f743e7521048590c2135248a067e114a",
+  "raw_output_sha256": "979b157725b18e426db24d10b816bce819b42792a90d2ee54646700f099f38d1",
+  "retained_function_sha256": "89802141a6097eed57c53bdf327581e04433d11e005ad3cc55d2db07f4ffe6b5",
+  "crop": "I retain complete named function blocks through their next symbol labels.",
+  "qualification": false,
+  "limits": "I inspect this ownership-run Darwin compiler, not the still-pending original-platform compiler or elapsed behavior.",
+  "retained_functions": [
+    "struct_carrier_initialize",
+    "create_struct_owned_impl"
+  ]
+}
