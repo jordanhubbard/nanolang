@@ -121,7 +121,9 @@ static void runtime_type_labels(void) {
         "fn traced_empty() -> int { return 0 }\n"
         "shadow traced_empty { assert (== (traced_empty) 0) }\n"
         "fn traced_driver() -> int { assert (== (traced_empty) 0) return (traced_values 7 \"kept\") }\n"
-        "shadow traced_driver { assert (== (traced_driver) 7) }\n";
+        "shadow traced_driver { assert (== (traced_driver) 7) }\n"
+        "fn main() -> int { return 0 }\n"
+        "shadow main { assert (== (main) 0) }\n";
     RunCtx ctx; ASSERT(run_ctx_init(&ctx, source));
     ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
     run_ctx_free(&ctx);

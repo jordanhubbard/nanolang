@@ -1,0 +1,5 @@
+2026-12-02T06:20:50.7714328Z I preserve live assignment values with tracing enabled=1 filtered=0.
+2026-12-02T06:20:50.7715662Z I preserve live assignment values with tracing enabled=1 filtered=1.
+2026-12-02T06:20:50.7716159Z I preserve live assignment values with tracing enabled=0 filtered=0.
+2026-12-02T06:20:50.7716379Z     FAILED: run_ctx_init(&ctx, source) at line 125
+2026-12-02T06:20:50.7716598Z make: *** [Makefile.gnu:1945: test-eval-assignment-tracing] Error 1
