@@ -1,0 +1,31 @@
+{
+  "artifact": 15573506443,
+  "archive_bytes": 46870864,
+  "sha256": "c5db56bdcae0e412b08909f8b509b81d1e28981a43a0510e79880e6c4ff5ab97",
+  "members": 53,
+  "source_guards": 6247,
+  "total_guards": 6266,
+  "retained_images": 11,
+  "recorded_guards_equal": true,
+  "git_sources_equal": true,
+  "exact_generated_observer": true,
+  "retained_seed_equal": true,
+  "target_executed": false,
+  "qualification": false,
+  "result": {
+    "parent_pid": 3602,
+    "exit_code": -9,
+    "command_timeout": false,
+    "primary_error": {
+      "type": "AssertionError",
+      "message": "I have no perf enable acknowledgement."
+    },
+    "collector_error": null,
+    "command_elapsed_seconds": null,
+    "target_group_live_after_exit": false,
+    "elapsed_seconds": 0.7696414620000098,
+    "qualification": false,
+    "original_release_gate_passed": false
+  },
+  "host_tool_bytes_independently_closed": false
+}

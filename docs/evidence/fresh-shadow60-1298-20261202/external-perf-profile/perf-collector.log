@@ -1,0 +1,4 @@
+Events disabled
+Events enabled
+[ perf record: Woken up 6 times to write data ]
+[ perf record: Captured and wrote 1.779 MB /home/runner/work/nanolang/nanolang/.test_output/shadow-completion-diagnostic/cpu.perf.data (7234 samples) ]

@@ -1,0 +1,40 @@
+{
+  "product_revision": "53f627d33f4493b1c90f3d904b2418f9fd2a8257",
+  "observer_revision": "466fcd3478f285bd4653541de5c06c614010fd5e",
+  "command": [
+    "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+    "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/tmp/nano-native-shadows-4t9v2y1v/nanoc_c"
+  ],
+  "cwd": "/home/runner/work/nanolang/nanolang",
+  "environment": {
+    "CC": "gcc",
+    "CFLAGS": null,
+    "LDFLAGS": null,
+    "NANO_BUILD_CACHE": null,
+    "TMPDIR": "/tmp/nano-native-shadows-4t9v2y1v",
+    "PATH": "/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+    "DEVELOPER_DIR": null,
+    "SDKROOT": null,
+    "NANO_SHADOW_TIMEOUT_SECONDS": "60",
+    "NANO_SHADOW_PHASE_TRACE": "1",
+    "NANO_SHADOW_TRACE": null,
+    "LD_PRELOAD": null,
+    "LD_AUDIT": null
+  },
+  "host": [
+    "Linux",
+    "runnervm3lb7s",
+    "7.0.0-1020-azure",
+    "#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "shadow_seconds": 60,
+  "command_seconds": 300,
+  "original_release_shadow_seconds": 10,
+  "qualification": false,
+  "run_count": 1,
+  "cache_context": "Exact retained failed C seed and original normal-UID launch with an external root perf observer attached to its PID/descendants. Fresh host/source/cache/support; no interposed profiler library, historical replay, paired speedup or qualification claim."
+}

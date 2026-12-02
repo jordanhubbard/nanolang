@@ -1,0 +1,288 @@
+{
+  "child_pid": 5431,
+  "counts": {
+    "shadow": 1485,
+    "cleanup": 164,
+    "outside": 0
+  },
+  "lost_records": [],
+  "top": {
+    "shadow": [
+      {
+        "symbol": "[unknown]",
+        "dso": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "samples": 543,
+        "fraction": 0.3656565656565657
+      },
+      {
+        "symbol": "eval_expression_impl",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 207,
+        "fraction": 0.1393939393939394
+      },
+      {
+        "symbol": "journal_new_handle",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 78,
+        "fraction": 0.052525252525252523
+      },
+      {
+        "symbol": "gc_alloc",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 74,
+        "fraction": 0.04983164983164983
+      },
+      {
+        "symbol": "symbol_lookup",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 69,
+        "fraction": 0.046464646464646465
+      },
+      {
+        "symbol": "function_named",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 58,
+        "fraction": 0.039057239057239054
+      },
+      {
+        "symbol": "eval_expression_with_record_origin",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 49,
+        "fraction": 0.032996632996632996
+      },
+      {
+        "symbol": "eval_evaluated_call",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 42,
+        "fraction": 0.028282828282828285
+      },
+      {
+        "symbol": "env_get_function_at",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 34,
+        "fraction": 0.022895622895622896
+      },
+      {
+        "symbol": "env_journal_record",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 33,
+        "fraction": 0.022222222222222223
+      },
+      {
+        "symbol": "eval_prefix_op",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 32,
+        "fraction": 0.02154882154882155
+      },
+      {
+        "symbol": "symbol_index_sync",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 25,
+        "fraction": 0.016835016835016835
+      },
+      {
+        "symbol": "env_define_runtime_var",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 23,
+        "fraction": 0.015488215488215488
+      },
+      {
+        "symbol": "eval_statement_impl",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 22,
+        "fraction": 0.014814814814814815
+      },
+      {
+        "symbol": "allocate_struct_carrier",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 21,
+        "fraction": 0.014141414141414142
+      },
+      {
+        "symbol": "eval_scoped_block",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 19,
+        "fraction": 0.012794612794612794
+      },
+      {
+        "symbol": "create_struct_owned_impl",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 18,
+        "fraction": 0.012121212121212121
+      },
+      {
+        "symbol": "env_define_evaluated_runtime_var_with_record_origin",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 17,
+        "fraction": 0.011447811447811448
+      },
+      {
+        "symbol": "eval_statement",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 15,
+        "fraction": 0.010101010101010102
+      },
+      {
+        "symbol": "strcmp@plt",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 13,
+        "fraction": 0.008754208754208754
+      },
+      {
+        "symbol": "env_define_string_copy",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 11,
+        "fraction": 0.007407407407407408
+      },
+      {
+        "symbol": "function_import_binding.isra.0",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 10,
+        "fraction": 0.006734006734006734
+      },
+      {
+        "symbol": "env_set_evaluated_binding",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 8,
+        "fraction": 0.0053872053872053875
+      },
+      {
+        "symbol": "strlen@plt",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 8,
+        "fraction": 0.0053872053872053875
+      },
+      {
+        "symbol": "env_get_var_visible_at",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 6,
+        "fraction": 0.00404040404040404
+      },
+      {
+        "symbol": "create_string",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 4,
+        "fraction": 0.0026936026936026937
+      },
+      {
+        "symbol": "env_get_enum",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 4,
+        "fraction": 0.0026936026936026937
+      },
+      {
+        "symbol": "env_create_owned_struct",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 4,
+        "fraction": 0.0026936026936026937
+      },
+      {
+        "symbol": "list_int_push",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 3,
+        "fraction": 0.00202020202020202
+      },
+      {
+        "symbol": "builtin_is_array_operation",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 3,
+        "fraction": 0.00202020202020202
+      },
+      {
+        "symbol": "nl_unescape_string",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 2,
+        "fraction": 0.0013468013468013469
+      },
+      {
+        "symbol": "env_qualified_import_literal",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 2,
+        "fraction": 0.0013468013468013469
+      },
+      {
+        "symbol": "env_carrier_track",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 2,
+        "fraction": 0.0013468013468013469
+      },
+      {
+        "symbol": "journal_resource",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 2,
+        "fraction": 0.0013468013468013469
+      },
+      {
+        "symbol": "eval_create_string",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 2,
+        "fraction": 0.0013468013468013469
+      }
+    ],
+    "cleanup": [
+      {
+        "symbol": "[unknown]",
+        "dso": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "samples": 79,
+        "fraction": 0.4817073170731707
+      },
+      {
+        "symbol": "gc_is_managed",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 69,
+        "fraction": 0.42073170731707316
+      },
+      {
+        "symbol": "journal_retire_entry",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 6,
+        "fraction": 0.036585365853658534
+      },
+      {
+        "symbol": "gc_release",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 3,
+        "fraction": 0.018292682926829267
+      },
+      {
+        "symbol": "env_release_array",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 2,
+        "fraction": 0.012195121951219513
+      },
+      {
+        "symbol": "env_reclaim_static_arrays",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 1,
+        "fraction": 0.006097560975609756
+      },
+      {
+        "symbol": "journal_find_handle.isra.0",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 1,
+        "fraction": 0.006097560975609756
+      },
+      {
+        "symbol": "env_ptrset_add",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 1,
+        "fraction": 0.006097560975609756
+      },
+      {
+        "symbol": "gc_destroy_object",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 1,
+        "fraction": 0.006097560975609756
+      },
+      {
+        "symbol": "free@plt",
+        "dso": "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "samples": 1,
+        "fraction": 0.006097560975609756
+      }
+    ],
+    "outside": []
+  },
+  "qualification": false,
+  "libc_symbols": "unavailable: exact host library not retained; I do not substitute the local library"
+}

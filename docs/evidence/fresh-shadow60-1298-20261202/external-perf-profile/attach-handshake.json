@@ -1,0 +1,21 @@
+{
+  "target_pid": 3822,
+  "collector_pid": 3825,
+  "collector_executable": "/usr/bin/perf",
+  "argv_verified": true,
+  "target_stopped_before_exec": true,
+  "enable_ack": true,
+  "collector_identity_rechecked": true,
+  "resume_monotonic_ns": 84344892206,
+  "launcher": [
+    "python3",
+    "-c",
+    "import os,signal,sys,json; original_locale=json.loads(sys.argv[1]); os.kill(os.getpid(),signal.SIGSTOP); signal.signal(signal.SIGPIPE,signal.SIG_DFL); signal.signal(signal.SIGXFSZ,signal.SIG_DFL); os.environ.pop('LC_CTYPE',None) if original_locale is None else os.environ.__setitem__('LC_CTYPE',original_locale); os.execv(sys.argv[2],sys.argv[2:])",
+    "null",
+    "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+    "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/tmp/nano-native-shadows-4t9v2y1v/nanoc_c"
+  ],
+  "qualification": false
+}

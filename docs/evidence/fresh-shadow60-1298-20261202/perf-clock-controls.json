@@ -1,0 +1,25 @@
+{
+  "controls": [
+    {
+      "case": "actual",
+      "accepted": true
+    },
+    {
+      "case": "clockid-eleven",
+      "accepted": false
+    },
+    {
+      "case": "clockid-missing",
+      "accepted": false
+    },
+    {
+      "case": "frequency-1990",
+      "accepted": false
+    },
+    {
+      "case": "second-clock-event",
+      "accepted": false
+    }
+  ],
+  "product_executed": false
+}

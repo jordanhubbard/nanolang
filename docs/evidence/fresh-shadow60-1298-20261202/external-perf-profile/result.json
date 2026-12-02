@@ -1,0 +1,13 @@
+{
+  "parent_pid": 3822,
+  "exit_code": 0,
+  "command_timeout": false,
+  "primary_error": null,
+  "collector_error": null,
+  "command_elapsed_seconds": 40.735810117,
+  "target_group_live_after_exit": false,
+  "elapsed_seconds": 41.74950148900001,
+  "qualification": false,
+  "original_release_gate_passed": false,
+  "output_sha256": "f1110e481233b21352263e8086e5188d672b4279eb11a23f324b39bac005b7f0"
+}

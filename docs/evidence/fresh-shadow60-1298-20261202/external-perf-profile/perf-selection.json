@@ -1,0 +1,8 @@
+[
+  {
+    "path": "/usr/bin/perf",
+    "returncode": 0,
+    "stdout": "perf version 7.0.14\n",
+    "stderr": ""
+  }
+]

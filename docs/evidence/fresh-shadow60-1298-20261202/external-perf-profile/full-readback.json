@@ -1,0 +1,22 @@
+{
+  "archive_bytes": 50365531,
+  "members": 59,
+  "source_guards": 6247,
+  "total_guards": 6266,
+  "retained_images": 11,
+  "child_pid": 5431,
+  "sample_counts": {
+    "shadow": 1485,
+    "cleanup": 164,
+    "outside": 0
+  },
+  "recorded_libc_build_id": "86304dcc94791043688c314c38955023b3ccc64a",
+  "recorded_seed_build_id": "3ccdc1e2c070f296232a2a108bb1e4c4d2520bc9",
+  "unfiltered_sample_count": 7234,
+  "lost_or_throttle_records": 0,
+  "local_reader_version": "perf version 7.0.14",
+  "local_reader_sha256": "2d0953085bf720a25efbe24f853e97d27b1f12f18a398255ff82cbafde254dad",
+  "host_tool_bytes_independently_closed": false,
+  "libc_symbols_resolved": false,
+  "qualification": false
+}

@@ -1,0 +1,12 @@
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:09.2075228Z   CC: gcc
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:09.2075444Z   NANO_NATIVE_TEST_CC: gcc
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:09.2075711Z   NANO_DIAG_PERF: /usr/bin/perf
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:09.2076102Z   COMPILER_PATH: /home/runner/work/_temp/nanolang-capture-selected-r1
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:09.2076582Z   OBSERVER_REVISION: 466fcd3478f285bd4653541de5c06c614010fd5e
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:09.2076946Z ##[endgroup]
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:56.9915553Z Traceback (most recent call last):
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:56.9916494Z   File "/home/runner/work/nanolang/nanolang/.test_output/shadow-completion-diagnostic/run.py", line 165, in <module>
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:56.9917227Z     assert report.returncode==0,report.stderr
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:56.9917588Z            ^^^^^^^^^^^^^^^^^^^^
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:56.9918501Z AssertionError: File /home/runner/work/nanolang/nanolang/.test_output/shadow-completion-diagnostic/cpu.perf.data not owned by current user or root (use -f to override)
+My external shadow CPU sample (qualification=false)	Observe one original emitter setup at the approved diagnostic limit	2026-12-02T05:22:57.0583541Z ##[error]Process completed with exit code 1.

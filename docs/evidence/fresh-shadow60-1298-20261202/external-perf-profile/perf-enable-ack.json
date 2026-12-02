@@ -1,0 +1,7 @@
+{
+  "expected_hex": "61636b0a00",
+  "received_hex": "61636b0a00",
+  "matched": true,
+  "timeout_seconds": 10,
+  "qualification": false
+}
