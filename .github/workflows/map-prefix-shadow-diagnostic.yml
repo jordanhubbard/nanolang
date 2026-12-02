@@ -1,0 +1,191 @@
+name: Map-prefix shadow60 diagnostic (not release qualification)
+
+on:
+  push:
+    branches: [work/5.1-map-prefix-shadow60-1298-20261201]
+    paths: ['.github/workflows/map-prefix-shadow-diagnostic.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  diagnostic:
+    name: My Linux map-prefix shadow60 diagnostic (qualification=false)
+    runs-on: ubuntu-latest
+    env:
+      CC: gcc
+      NANO_NATIVE_TEST_CC: gcc
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require my hosted diagnostic worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
+      - name: Admit my pinned source and original storage headroom
+        run: |
+          test "$(git rev-parse HEAD)" = b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288
+          mkdir -p .test_output/shadow-completion-diagnostic
+          python3 - <<'PY'
+          import json,os,platform,shutil,tempfile
+          from pathlib import Path
+          assert platform.system()=='Linux' and platform.machine()=='x86_64'
+          rows=[]
+          for name in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
+              d=shutil.disk_usage(name);rows.append(dict(path=name,free=d.free,total=d.total))
+          Path('.test_output/shadow-completion-diagnostic/storage.json').write_text(json.dumps(rows,indent=2)+'\n')
+          assert all(r['free']>=20*1024**3 and r['free']/r['total']>=.10 for r in rows)
+          PY
+      - name: Install my existing native dependencies
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
+      - name: Restore my exact retained failed GCC production tools
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/jordanhubbard/nanolang/actions/artifacts/15561561632 > .test_output/shadow-completion-diagnostic/source-artifact.json
+          gh api repos/jordanhubbard/nanolang/actions/artifacts/15561561632/zip > "$RUNNER_TEMP/failed-gcc-source.zip"
+          python3 - <<'PYRESTORE'
+          from pathlib import Path
+          import hashlib,json,os,zipfile
+          q=Path('.test_output/shadow-completion-diagnostic')
+          metadata=json.loads((q/'source-artifact.json').read_text())
+          assert metadata['id']==15561561632 and metadata['workflow_run']['id']==46787870582 and not metadata['expired']
+          assert metadata['name']=='source-array-bounds-qualification-gcc-b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288'
+          assert metadata['workflow_run']['head_sha']=='b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288'
+          archive=Path(os.environ['RUNNER_TEMP'])/'failed-gcc-source.zip'
+          raw=archive.read_bytes();assert len(raw)==metadata['size_in_bytes'] and 'sha256:'+hashlib.sha256(raw).hexdigest()==metadata['digest']
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              before=json.loads(z.read('.test_output/source-array-bounds-qualification/original-factory.json'))
+              assert before['exit_code']==1 and before['guards_equal'] and not before['factory_command_passed']
+              assert 'I stopped shadow execution after 10 seconds.' in z.read('.test_output/source-array-bounds-qualification/original-factory.stderr').decode()
+              providers={name:digest for digest,name in (line.split() for line in z.read('.test_output/source-array-bounds-qualification/providers.sha256').decode().splitlines())}
+              for name in ['nanoc_c','nano_virt','nano_vm','nvm2c','nanoisa']:
+                  dest=Path('bin')/name;dest.parent.mkdir(exist_ok=True);dest.write_bytes(z.read(str(dest)));dest.chmod(0o755);assert hashlib.sha256(dest.read_bytes()).hexdigest()==providers[str(dest)]
+              seed=Path('bin/nanoc_c');assert hashlib.sha256(seed.read_bytes()).hexdigest()==before['inputs_before']['/home/runner/work/nanolang/nanolang/bin/nanoc_c']
+              (q/'original-factory.json').write_text(json.dumps(before,indent=2)+'\n')
+              (q/'retained-seed.sha256').write_text(hashlib.sha256(seed.read_bytes()).hexdigest()+'\n')
+          PYRESTORE
+      - name: Require my existing disk and memory headroom
+        run: python3 scripts/qualify_original_map_pair.py --admission-only --admission-label before-capture --output .test_output/shadow-completion-diagnostic
+      - name: Select my verified capture assembler without rebuilding my C seed
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Build my pinned native support without rebuilding the retained C seed
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          python3 scripts/qualify_original_map_pair.py --admission-only --admission-label before-support --output .test_output/shadow-completion-diagnostic
+          make -f Makefile.gnu -j2 CC=gcc nvm2c-runtime lib/libnano_file_runtime.a lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a \
+            2>&1 | tee .test_output/shadow-completion-diagnostic/support-build.log
+      - name: Observe one original emitter setup at the approved diagnostic limit
+        timeout-minutes: 10
+        env:
+          OBSERVER_REVISION: ${{ github.sha }}
+        run: |
+          cat > .test_output/shadow-completion-diagnostic/run.py <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,platform,shlex,shutil,signal,subprocess,tempfile,time
+          root=Path.cwd();q=root/'.test_output/shadow-completion-diagnostic'
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          def save(name,value):(q/name).write_text(json.dumps(value,indent=2)+'\n')
+          revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert revision=='b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288'
+          assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS','10')=='10'
+          assert 'NANO_SHADOW_TRACE' not in os.environ
+          images=[root/'bin'/n for n in ['nanoc_c','nano_virt','nano_vm','nvm2c','nanoisa','nano_as_capture.so']]
+          images+=[root/'bin/nano_aot_runtime.o',*sorted((root/'lib').glob('libnano_*_runtime.a'))]
+          compiler=shlex.split(os.environ.get('CC','cc'))
+          tools=[Path(shutil.which(n)).resolve() for n in [compiler[0],'as','ld','make','python3']]
+          names=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          sources=[root/n for n in names if n and (root/n).is_file()]
+          paths=list(dict.fromkeys(sources+images+tools+[Path(__file__)]))
+          before={str(p):sha(p) for p in paths};save('identities-before.json',before)
+          assert sha(root/'bin/nanoc_c')==(q/'retained-seed.sha256').read_text().strip()
+          cache=Path(os.environ.get('NANO_BUILD_CACHE',str(root/'obj/module_cache')))
+          def cache_state():
+              roots=[cache]+[p for p in (root/'modules').rglob('.build') if p.is_dir()]
+              return {str(p):{'bytes':p.stat().st_size,'sha256':sha(p)} for base in roots for p in base.rglob('*') if p.is_file()}
+          save('cache-before.json',cache_state())
+          status=None;timeout=False;stdout=stderr='';started=time.monotonic()
+          with tempfile.TemporaryDirectory(prefix='nano-native-shadows-') as tmp:
+              directory=Path(tmp);output=directory/'nanoc_c'
+              command=list(map(str,[root/'bin/nanoc_c',root/'tests/selfhost_shadow_emitter.nano','-o',output]))
+              env=dict(os.environ,TMPDIR=str(directory),NANO_SHADOW_TIMEOUT_SECONDS='60',NANO_SHADOW_PHASE_TRACE='1')
+              keys=['CC','CFLAGS','LDFLAGS','NANO_BUILD_CACHE','TMPDIR','PATH','DEVELOPER_DIR','SDKROOT','NANO_SHADOW_TIMEOUT_SECONDS','NANO_SHADOW_PHASE_TRACE','NANO_SHADOW_TRACE']
+              save('invocation.json',dict(product_revision=revision,observer_revision=os.environ['OBSERVER_REVISION'],command=command,cwd=str(root),environment={n:env.get(n) for n in keys},host=list(platform.uname()),shadow_seconds=60,command_seconds=300,original_release_shadow_seconds=10,qualification=False,run_count=1,cache_context='Exact retained failed C seed; fresh host/source/cache with current verified capture setup. Not the historical worker/cache or a paired speedup claim.'))
+              # I preserve the original factory's absolute input, pipes, private
+              # TMPDIR, process session and 300-second communicate bound.
+              process=subprocess.Popen(command,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+              try:
+                  stdout,stderr=process.communicate(timeout=300)
+              except BaseException as error:
+                  timeout=isinstance(error,subprocess.TimeoutExpired)
+                  try:os.killpg(process.pid,signal.SIGKILL)
+                  except ProcessLookupError:pass
+                  stdout,stderr=process.communicate()
+                  if not timeout:raise
+              finally:
+                  (q/'command.stdout').write_text(stdout);(q/'command.stderr').write_text(stderr)
+                  status=dict(parent_pid=process.pid,exit_code=process.returncode,command_timeout=timeout,elapsed_seconds=time.monotonic()-started,qualification=False,original_release_gate_passed=False)
+                  if output.is_file():
+                      shutil.copyfile(output,q/'emitter');status['output_sha256']=sha(q/'emitter')
+                  save('result.json',status)
+                  after={str(p):sha(p) for p in paths};save('identities-after.json',after);save('cache-after.json',cache_state());assert before==after
+          assert status['exit_code']==0 and not timeout
+          decoder=json.JSONDecoder();events=[];offset=0
+          while True:
+              offset=stderr.find('{"event":"cseed-shadow-phase"',offset)
+              if offset<0:break
+              row,size=decoder.raw_decode(stderr[offset:]);events.append(row);offset+=size
+          labels=['dispatch-start','report-start','report-returned','dispatch-returned','completion-written','flush-start','flush-end','supervisor-status']
+          assert [r['phase'] for r in events]==labels
+          supervisor=events[-1];assert supervisor['pid']==status['parent_pid'] and supervisor['parent_start_clock_ok']
+          assert supervisor['completed'] and supervisor['reaped'] and not supervisor['parent_timeout'] and not supervisor['clock_failure']
+          assert supervisor['deadline_seconds']==60 and supervisor['exit_code']==supervisor['signal']==0
+          assert all(r['clock_ok'] for r in events) and all(r['pid']==supervisor['child_pid'] for r in events[:-1])
+          assert events[0]['value']==60 and events[1]['value']>0
+          assert all(events[n]['value']==1 for n in [2,3,4])
+          ns=lambda r:r['monotonic_seconds']*10**9+r['monotonic_nanoseconds']
+          start=supervisor['parent_start_seconds']*10**9+supervisor['parent_start_nanoseconds']
+          # My child can dispatch before its parent timestamps the fork.
+          # I retain that offset rather than inventing a nonnegative bound.
+          times=[(ns(r)-start)/1e9 for r in events];assert times==sorted(times)
+          image=(q/'emitter').read_bytes();assert image[:6]==b'\x7fELF\x02\x01' and int.from_bytes(image[18:20],'little')==62
+          save('phase-readback.json',dict(product_revision=revision,parent_pid=status['parent_pid'],child_pid=supervisor['child_pid'],selected_tests=events[1]['value'],aggregate_success=True,times_from_parent_start_seconds=dict(zip(labels,times)),qualification=False,original_release_gate_passed=False))
+          PY
+          python3 .test_output/shadow-completion-diagnostic/run.py
+      - name: Retain my diagnostic evidence without claiming release qualification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow60-map-prefix-Linux-diagnostic-${{ github.sha }}
+          path: |
+            .test_output/shadow-completion-diagnostic
+            .test_output/capture-assembler-ci
+            .test_output/capture-assembler-checks
+            bin/nanoc_c
+            bin/nano_virt
+            bin/nano_vm
+            bin/nvm2c
+            bin/nanoisa
+            bin/nano_as_capture.so
+            bin/nano_aot_runtime.o
+            lib/libnano_*_runtime.a
+          if-no-files-found: error
+          retention-days: 14
