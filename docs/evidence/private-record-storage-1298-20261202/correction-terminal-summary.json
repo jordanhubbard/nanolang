@@ -1,0 +1,17 @@
+{
+  "run": 46943359722,
+  "head": "369e916d6eb693c1c5fc8aa7a255f0693b113a93",
+  "archives": 4,
+  "bytes": 64591520,
+  "members": 171,
+  "source_guard_comparisons": 68388,
+  "verified_component_profiles": [
+    "gcc-san",
+    "gcc-normal",
+    "clang-normal"
+  ],
+  "unqualified_profiles": [
+    "clang-san"
+  ],
+  "release_accepted": false
+}

@@ -1,5 +1,17 @@
 # My 5.1 release ledger
 
+## My private-buffer component and original gates — 2026-12-02 UTC
+
+My active component [PR1323](https://github.com/jordanhubbard/nanolang/pull/1323), stacked on still-open PR1319, qualifies four Linux GCC/Clang normal/strictSAN comparisons at24a93382b18. My [complete scoped receipt](evidence/private-record-storage-1298-20261202/QUALIFIED-COMPONENT.md) independently verifies64,593,640 archive bytes/186members,68,388 exact source-guard comparisons and36 terminal commands across original/candidate/disabled roles. The reviewed AST fixture-owner correction preserves every original assertion/line and applies identically to all three sources; it does not silently preserve original test byte identity. Earlier new-control compilation and Clang fixture leak failures remain retained. These selected21-target cohorts are not complete release acceptance, and allocation-hook reductions do not establish elapsed compiler speedup.
+
+My [separate five-profile ownership receipt](evidence/private-record-storage-1298-20261202/OWNERSHIP-PROFILES.md) independently verifies exact1e8 run46945784841, including twelve actual Mach-O ARM64 Darwin images and48 ELF x86-64 Linux images. This is its declared workflow cohort, not full platform or release acceptance.
+
+The unchanged original Linux/Darwin bootstrap/cache [run46946908782](https://github.com/jordanhubbard/nanolang/actions/runs/46946908782) is confirmed live at1e8dedb9605, with production/test/workflow bytes equal to component24a. I retain the original17-step/raw bootstrap,36 native/12 emitter/2 line and cache/worker/array gates and all deadlines, including ordinary shadow10. Pending jobs are not passes. Earlier46828912086 passed both Linux lanes and Darwin cache, but Darwin's original emitter setup failed at10 before any of12 methods ran; the new component does not retroactively change that result.
+
+My [original Linux cache checkpoint](evidence/private-record-storage-1298-20261202/ORIGINAL-LINUX-CACHE.md) verifies284 reported cache methods/34 existing skips,3 worker and6 array methods at1e8. The [current Darwin refusal](evidence/private-record-storage-1298-20261202/DARWIN-ORIGINAL-REFUSAL.md) records bootstrap17/raw equality and native36, then ordinary10 emitter setup failure with0/12 methods executed. Linux bootstrap and Darwin cache retain their existing handles. I keep the buffer candidate unadopted and require measured diagnosis of this current failed image.
+
+I recheck GitHub:976,1298,1149,Puck-owned1252,security-history1076 and publication-handoff1280 remain open. PR1323 remains draft and1319 remains unmerged. Canonical main integration, complete source/corpus/retirement and final candidate/platform/CI/documentation/deck/tag/publication acceptance remain required under the unchanged approved33/20/1/1 scope. I create no tag or release. The dated observations below retain their original source identities and boundaries.
+
 ## My current integration observation — 2026-11-30 UTC
 
 My qualified-source checkpoint is ba3309aa87a8ae7ba6815e8b4049e7a3553ca25f after merged PR1285. The reviewed Coq bridge closes only #1284/#1288; my owner keeps broader formal follow-ons #1286/#1287 open in the future formal backlog under [#1289](https://github.com/jordanhubbard/nanolang/issues/1289). My [scope supplement](RELEASE_SCOPE_SUPPLEMENT.json) records that exact decision and preserves the historical plan bytes; all existing product gates remain required. My approved 33/20/1/1 primary allocation is unchanged.

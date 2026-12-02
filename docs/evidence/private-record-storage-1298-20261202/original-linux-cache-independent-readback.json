@@ -1,0 +1,26 @@
+[
+  {
+    "cohort": "linux-cache",
+    "revision": "1e8dedb9605a4ec50fca570252109f8cc73677cf",
+    "job_success": true,
+    "zip_bytes": 75457801,
+    "zip_sha256": "60071371ab35056ee6ecf6e7a8cc7be2727bc8eef21ab82820643153bfc35ffd",
+    "zip_members": 179,
+    "source_tree_sha256": "bc7e6301c32f9252a5df99ba8593d64b7d4967de73f0e2a3309f7d05024de39d",
+    "source_tool_image_guards_verified": true,
+    "direct_split_lifetime_cases": 9,
+    "whole_release": false,
+    "gc_working_set_epochs": 12,
+    "gc_growth_boundary_reports": 8,
+    "gc_injected_failures_normal_and_sanitized": 48,
+    "original_gc_sources_unchanged": true,
+    "cache_reported_methods": 284,
+    "existing_skips": 34,
+    "worker_methods": 3,
+    "array_methods": 6,
+    "full_original_cache_worker_gate_passed": true,
+    "expected_run_verified": 46946908782,
+    "expected_job_verified": 143697688375,
+    "actual_elf_x64_images": 7
+  }
+]

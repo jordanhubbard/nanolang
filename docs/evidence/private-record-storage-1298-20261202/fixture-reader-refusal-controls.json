@@ -1,0 +1,23 @@
+[
+  {
+    "case": "missing-cohort-command",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 177, in <module>\n    assert [(row['role'], row['phase']) for row in commands] == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "native_execution": false
+  },
+  {
+    "case": "wrong-fixture-overlay-hash",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 114, in <module>\n    assert sha(blobs[head + ':' + fixture['path']]) == fixture['fixed_sha256']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "native_execution": false
+  },
+  {
+    "case": "missing-poison-log",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 203, in <module>\n    assert b'use-after-poison' in get('candidate-expected-poison.stderr')\n                                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 56, in get\n    assert n in names, n\n           ^^^^^^^^^^\nAssertionError: candidate-expected-poison.stderr\n",
+    "native_execution": false
+  }
+]

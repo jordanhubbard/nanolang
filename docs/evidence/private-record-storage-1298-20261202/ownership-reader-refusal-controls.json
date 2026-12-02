@@ -1,0 +1,30 @@
+[
+  {
+    "case": "wrong-run",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-ownership-profiles.py\", line 47, in <module>\n    assert meta['workflow_run']['id'] == a.run_id and meta['workflow_run']['head_sha'] == a.head\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "native_execution": false
+  },
+  {
+    "case": "wrong-head",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-ownership-profiles.py\", line 47, in <module>\n    assert meta['workflow_run']['id'] == a.run_id and meta['workflow_run']['head_sha'] == a.head\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "native_execution": false
+  },
+  {
+    "case": "wrong-digest",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-ownership-profiles.py\", line 49, in <module>\n    result = namespace['verify'](meta, archive)\n  File \"<frozen-ownership-helpers>\", line 20, in verify\nAssertionError\n",
+    "native_execution": false
+  },
+  {
+    "case": "wrong-architecture-label",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-ownership-profiles.py\", line 60, in <module>\n    assert raw[:6] == b'\\x7fELF\\x02\\x01' and struct.unpack_from('<H', raw, 18)[0] == 62\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "native_execution": false
+  }
+]

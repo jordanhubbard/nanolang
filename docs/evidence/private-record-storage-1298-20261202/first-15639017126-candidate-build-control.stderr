@@ -1,0 +1,8 @@
+tests/test_env_record_storage.c:141:23: error: redefinition of 'live'
+  141 |     size_t pages = 0, live = 0;
+      |                       ^
+tests/test_env_record_storage.c:123:34: note: previous definition is here
+  123 |     assert(calls < 2000); size_t live = 0;
+      |                                  ^
+1 error generated.
+make: *** [Makefile.gnu:8954: obj/test_env_record_storage] Error 1

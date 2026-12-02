@@ -1,0 +1,248 @@
+-- E001 TYPE MISMATCH --------------- rejected-context.nano
+Return type mismatch: got string, expected int.
+
+Hint: Ensure the returned value matches the function's declared return type.
+Warning at line 5, column 26: Unused variable 'data'
+Warning at line 6, column 25: Unused variable 'data'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/bad.nano'
+-- E024 UNDEFINED VARIABLE ------------- retained-root.nano
+I cannot find a variable named `missing_value`.
+
+Hint: Check spelling or ensure the variable is in scope.
+Error: Type checking failed for module '/tmp/nano-module-rollback-xtwhIp/parent.nano'
+Error: Circular import dependency detected for module '/tmp/nano-module-rollback-xtwhIp/cycle_a.nano'
+  Hint: Modules cannot import each other directly or transitively.
+  Hint: Consider restructuring shared code into a third module.
+Error at line 2, column 1: Failed to load module '/tmp/nano-module-rollback-xtwhIp/cycle_a.nano'
+Error: Failed to process imports for module '/tmp/nano-module-rollback-xtwhIp/cycle_b.nano'
+Error at line 2, column 1: Failed to load module '/tmp/nano-module-rollback-xtwhIp/cycle_b.nano'
+Error: Failed to process imports for module '/tmp/nano-module-rollback-xtwhIp/cycle_a.nano'
+Error: Could not open module file '/tmp/nano-module-rollback-xtwhIp/absent.nano'
+Error at line 2, column 1: Expected parameter name
+Error: Failed to parse module '/tmp/nano-module-rollback-xtwhIp/absent.nano'
+Error: Unterminated string at line 1
+Error: Failed to tokenize module '/tmp/nano-module-rollback-xtwhIp/absent.nano'
+I require a checked integer at a byte record field.
+I require a checked integer at a byte record field.
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+Warning at line 1, column 2178: Unused variable 'n'
+Warning at line 1, column 3394: Unused variable 'n'
+Warning at line 1, column 3530: Unused variable 'n'
+I do not support foreign handler environments with private carriers.
+I do not support foreign handler environments with private carriers.
+Warning at line 5, column 65: Unused variable 'value'
+Warning at line 5, column 65: Unused variable 'value'
+Error at line 1, column 24: Expected '}' after struct literal fields (got EOF)
+make: *** [Makefile.gnu:1991: test-eval] Error 1

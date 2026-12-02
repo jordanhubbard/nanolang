@@ -1,0 +1,21 @@
+{
+  "run": 46945511128,
+  "head": "24a93382b18987c04e8ddbd3d2d6f3bdec767e42",
+  "archives": 4,
+  "bytes": 64593640,
+  "members": 186,
+  "source_guard_comparisons": 68388,
+  "profiles": [
+    "clang-normal",
+    "clang-san",
+    "gcc-normal",
+    "gcc-san"
+  ],
+  "verified_commands": 36,
+  "targets_per_role": 21,
+  "roles_per_profile": 3,
+  "all_jobs_success": true,
+  "component_comparison_verified": true,
+  "original_emitter_executed": false,
+  "release_accepted": false
+}

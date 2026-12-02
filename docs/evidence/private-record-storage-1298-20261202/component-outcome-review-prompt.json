@@ -1,0 +1,4 @@
+{
+  "prompt": "Read-only outcome/interpretation audit; do not edit/build/run native tests/workflows or delegate. Read docs/evidence/private-record-storage-1298-20261202/QUALIFIED-COMPONENT.md, fixture-terminal-summary.json, fixture-run-api.json, the four fixture-readback JSONs as needed, and read-component.py. Check that the claimed four-profile bounded comparison follows from actual archived commands/control/image/source fields, exact fixture overlay preserves original assertions, image/SDK limitations are honest, and allocation counts are not elapsed speedup. The unmodified original four platform jobs46946908782 are already live at evidence-only descendant1e8; they are pending, not acceptance. Identify concrete factual overclaims or reader blockers before any adoption/integration. No new runtime acceptance claim from reading alone.",
+  "sha256": "e8a261a1d3e7cfa8f897b2f3f5b25b04e00daf9157719ec07512f4c0cbe6243c"
+}

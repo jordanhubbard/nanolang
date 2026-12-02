@@ -1,0 +1,7 @@
+{
+  "sole_allowlist_addition": "docs/RELEASE_5.1_STATUS.md",
+  "all_other_qualifier_ast_identical": true,
+  "old_sha256": "6f923b78bb69352c0f43e952aef8981015ae90aa3ff9a2cb5481430d3f56803b",
+  "new_sha256": "6a114bd2fcc5f4df8799d83bc8c476ad76f6c9da16521cc8c1627be94f96ab30",
+  "native_execution": false
+}

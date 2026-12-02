@@ -1,0 +1,316 @@
+{
+  "head": "369e916d6eb693c1c5fc8aa7a255f0693b113a93",
+  "baseline": "2332535accb3f5149c068d2c90af26dc8ad156ce",
+  "compiler": "clang",
+  "profile": "san",
+  "artifact_run_id": 46943359722,
+  "expected_run_id": 46943359722,
+  "expected_run_verified": true,
+  "original_make_prefix_verified": true,
+  "cohort_contract_commit": "06ca8bfec94b72fe7d5154d43a7d6712c6d98175",
+  "archive_sha256": "6768c2ac97adc6b3cef24891a7c84f6b74a1623c0c86ac07fe6d4210c50d69c3",
+  "archive_bytes": 18786186,
+  "members": {
+    "admission-baseline.json": {
+      "bytes": 533,
+      "sha256": "537f410010e08cec52cdb1729bd2ad8803b4c7a03530cd7533b3c96ec887f79e"
+    },
+    "admission-initial.json": {
+      "bytes": 533,
+      "sha256": "289a6d1379bd5de0053af6ea1be9b719024cf30d33bff7582b02a4d178d45357"
+    },
+    "baseline-build-control.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-build-control.stdout": {
+      "bytes": 31143,
+      "sha256": "ed6d88a2176ff78558c6c4961048762ac107dcfdeeba45b37eb1eea088f42d67"
+    },
+    "baseline-control.nm": {
+      "bytes": 681966,
+      "sha256": "ef499eee6252782dbd2ef8bd18fc31c57ae62679bcbe0af9628b10b4e46dfdb3"
+    },
+    "baseline-control.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-control.stdout": {
+      "bytes": 362,
+      "sha256": "5c0f3fa75a43ce4a920d34db8a19cb99fd3a65c4d13047fa252c2da349caddfa"
+    },
+    "baseline-failure-images.json": {
+      "bytes": 714,
+      "sha256": "bf1ef036757e9061f94588ab4de79878d9df14677caa78ea6bb346fd6aa4c843"
+    },
+    "baseline-match-child-diagnostic.stderr": {
+      "bytes": 1407,
+      "sha256": "8a4bebaf18cc4faf46c7fe067982d4fce94cb7c99b38fb7dd3b803d85be64c5c"
+    },
+    "baseline-match-child-diagnostic.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-original-components.stderr": {
+      "bytes": 12891,
+      "sha256": "ceeca6f84896b3fdd6915fe3942dbcd21609f4e9f8e21dee2fc391e1a8532b20"
+    },
+    "baseline-original-components.stdout": {
+      "bytes": 87337,
+      "sha256": "2ba498eecdd835b6802f362642d0b7c8d51a4468decc197e5fea11f2859b91d3"
+    },
+    "commands.json": {
+      "bytes": 3258,
+      "sha256": "69dcaf2107ae347efbf200d0b9e26fe6f566f5c6745e0f8e39edb3d3f6a9f3aa"
+    },
+    "diagnostics/baseline/test_eval": {
+      "bytes": 24139352,
+      "sha256": "2b78e92d29ae98b2933a59b97b95f880be81d2e844c9018018f854dae8c6bace"
+    },
+    "diagnostics/baseline/test_eval_match_miss_child": {
+      "bytes": 24139584,
+      "sha256": "ac0d0694e2d8c33d6812fa218345d28b2cc7b2669e54ce3b91a00a03fdfd589b"
+    },
+    "images.json": {
+      "bytes": 353,
+      "sha256": "bfd8fd785ea68326b8f26b496241ffb2a346308a644ca45054245e42e03d4bd1"
+    },
+    "images/baseline/test_env_record_storage": {
+      "bytes": 23494568,
+      "sha256": "902869d9eb776d70bdd808978d826f9fba8947f413dfbdd0899b6f778306439e"
+    },
+    "outcomes.json": {
+      "bytes": 175,
+      "sha256": "c912f4dd443f905e97ece637af9bf3793b51e0fad8428aa94c24aaebeba1cee1"
+    },
+    "overlay.json": {
+      "bytes": 5293,
+      "sha256": "c6aff251017306f2392ba99d367906d2a008f9479da2be537db1c02df088c015"
+    },
+    "preparation-objects-candidate/build_bootstrap/schema.stamp": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preparation-objects-candidate/cJSON.d": {
+      "bytes": 50,
+      "sha256": "c38b50b6016ebdd81cff96430270ba9f15734037d05c62793355eee2a0aa8e86"
+    },
+    "preparation-objects-candidate/cJSON.o": {
+      "bytes": 204984,
+      "sha256": "ea8f5e7f9909a4794bc6c401f11161601fbe2c96a97ce01eac8f50163be94021"
+    },
+    "preparation-objects-candidate/runtime/ffi_loader.d": {
+      "bytes": 168,
+      "sha256": "d833139f2e29bc0aa2bbad001ef063a87f009c04427fe8b55c3ebc902076b74b"
+    },
+    "preparation-objects-candidate/runtime/ffi_loader.o": {
+      "bytes": 66920,
+      "sha256": "c694e6cb430a3eb77a0ee4c38f82027608a12aab576176e90fd142a05e303d96"
+    },
+    "preparation-objects-candidate/runtime/module_build_dir.d": {
+      "bytes": 129,
+      "sha256": "42325eed62fa535f19873891b9cb282483c3fbc7022a9b3aa75f0fc0d0643da9"
+    },
+    "preparation-objects-candidate/runtime/module_build_dir.o": {
+      "bytes": 20960,
+      "sha256": "afd72f079c9d2f04aa8b0a0da1a55a424eba55092652d8c47f128f3babef4c60"
+    },
+    "preparation-objects-candidate/test_module_generation_probe": {
+      "bytes": 1164288,
+      "sha256": "7149eb20b1780845e2428e85d4fdf7abac888be5ec1e26c03b60624b7fe0a618"
+    },
+    "preparation-objects-candidate/utf8.d": {
+      "bytes": 46,
+      "sha256": "49cf37489a7db0853ed5aa7c61395c5461f766474d809140f0734242ab4ddb02"
+    },
+    "preparation-objects-candidate/utf8.o": {
+      "bytes": 19360,
+      "sha256": "4a781b056c5f663f508a8bd53d4e5362d79037471a5e0aca1721f870e0218dfc"
+    },
+    "preparation-objects.json": {
+      "bytes": 958,
+      "sha256": "244a95e2f6472f58438b5ed448f3f5aa82517b7c69cc178cd9698810b57828d5"
+    },
+    "sources-after.json": {
+      "bytes": 2985805,
+      "sha256": "e427a39ba6e37ea3bdeabba42aa7a7481ca12a5a0508484407afe74e2b35d7b1"
+    },
+    "sources-before.json": {
+      "bytes": 2985805,
+      "sha256": "e427a39ba6e37ea3bdeabba42aa7a7481ca12a5a0508484407afe74e2b35d7b1"
+    }
+  },
+  "declared_git_source_guards_verified": 17097,
+  "retained_elf64_x64_controls": [
+    "baseline"
+  ],
+  "commands": [
+    {
+      "role": "baseline",
+      "phase": "build-control",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=clang",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "obj/test_env_record_storage"
+      ],
+      "cwd": "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline",
+      "timeout_seconds": 600,
+      "started_monotonic": 70.682764001,
+      "terminal": true,
+      "release_accepted": false,
+      "diagnostic": false,
+      "pid": 3198,
+      "exit_code": 0,
+      "elapsed_seconds": 36.303539212000004
+    },
+    {
+      "role": "baseline",
+      "phase": "control",
+      "argv": [
+        "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline/obj/test_env_record_storage"
+      ],
+      "cwd": "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline",
+      "timeout_seconds": 60,
+      "started_monotonic": 107.050125301,
+      "terminal": true,
+      "release_accepted": false,
+      "diagnostic": false,
+      "pid": 4157,
+      "exit_code": 0,
+      "elapsed_seconds": 0.16439187200001015
+    },
+    {
+      "role": "baseline",
+      "phase": "original-components",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=clang",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-journal-resource-storage",
+        "test-env-borrowed-values",
+        "test-eval-record-binding-ownership",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "test-env-shared-values",
+        "test-eval-result-lifetime",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-fresh-record-returns",
+        "test-eval-record-call-origins",
+        "test-eval-fresh-record-arguments",
+        "test-eval-callable-lifetimes",
+        "test-eval-callable-record-escape",
+        "test-eval-callable-expression-ownership",
+        "test-eval-assignment-tracing",
+        "test-env-string-binding-hint",
+        "test-checker-owned-contexts",
+        "test-eval",
+        "test-parser-spread-ownership",
+        "test-module-rejection-rollback",
+        "test-eval-carrier-collection-scratch"
+      ],
+      "cwd": "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline",
+      "timeout_seconds": 600,
+      "started_monotonic": 107.236455508,
+      "terminal": true,
+      "release_accepted": false,
+      "diagnostic": false,
+      "pid": 4159,
+      "exit_code": 2,
+      "elapsed_seconds": 23.882100874000002
+    },
+    {
+      "role": "baseline",
+      "phase": "match-child-diagnostic",
+      "argv": [
+        "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline/tests/test_eval_match_miss_child"
+      ],
+      "cwd": "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline",
+      "timeout_seconds": 60,
+      "started_monotonic": 131.175476081,
+      "terminal": true,
+      "release_accepted": false,
+      "diagnostic": true,
+      "pid": 4602,
+      "exit_code": -6,
+      "elapsed_seconds": 0.0644577399999946
+    }
+  ],
+  "retained_failure_images": {
+    "baseline/test_eval": "2b78e92d29ae98b2933a59b97b95f880be81d2e844c9018018f854dae8c6bace",
+    "baseline/test_eval_match_miss_child": "ac0d0694e2d8c33d6812fa218345d28b2cc7b2669e54ce3b91a00a03fdfd589b"
+  },
+  "failed_commands": [
+    {
+      "role": "baseline",
+      "phase": "original-components",
+      "argv": [
+        "make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=clang",
+        "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+        "test-journal-resource-storage",
+        "test-env-borrowed-values",
+        "test-eval-record-binding-ownership",
+        "test-eval-value-journal",
+        "test-eval-hashmap-ownership",
+        "test-env-shared-values",
+        "test-eval-result-lifetime",
+        "test-eval-cross-environment-lifetime",
+        "test-eval-fresh-record-returns",
+        "test-eval-record-call-origins",
+        "test-eval-fresh-record-arguments",
+        "test-eval-callable-lifetimes",
+        "test-eval-callable-record-escape",
+        "test-eval-callable-expression-ownership",
+        "test-eval-assignment-tracing",
+        "test-env-string-binding-hint",
+        "test-checker-owned-contexts",
+        "test-eval",
+        "test-parser-spread-ownership",
+        "test-module-rejection-rollback",
+        "test-eval-carrier-collection-scratch"
+      ],
+      "cwd": "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline",
+      "timeout_seconds": 600,
+      "started_monotonic": 107.236455508,
+      "terminal": true,
+      "release_accepted": false,
+      "diagnostic": false,
+      "pid": 4159,
+      "exit_code": 2,
+      "elapsed_seconds": 23.882100874000002
+    },
+    {
+      "role": "baseline",
+      "phase": "match-child-diagnostic",
+      "argv": [
+        "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline/tests/test_eval_match_miss_child"
+      ],
+      "cwd": "/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline",
+      "timeout_seconds": 60,
+      "started_monotonic": 131.175476081,
+      "terminal": true,
+      "release_accepted": false,
+      "diagnostic": true,
+      "pid": 4602,
+      "exit_code": -6,
+      "elapsed_seconds": 0.0644577399999946
+    }
+  ],
+  "result_present": false,
+  "sources_stable": true,
+  "release_accepted": false,
+  "limits": "I verify retained sources, commands and copied control images, not complete dependency closure, runtime acceptance or release readiness."
+}

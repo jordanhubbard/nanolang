@@ -1,0 +1,15 @@
+I cannot continue: a checked match reached no successful arm.
+
+=================================================================
+==4602==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 192 byte(s) in 1 object(s) allocated from:
+    #0 0x64de67eb0e6d in calloc (/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline/tests/test_eval_match_miss_child+0x2dbe6d) (BuildId: 6e791c87ca9b4859ac6c0c6a3ccd94bd5bbfdc6f)
+    #1 0x64de67f1f6ad in parse_program /home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline/src/parser.c:6152:24
+    #2 0x64de67f03ea2 in test_eval_unchecked_match_child /home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline/tests/test_eval.c:1930:33
+    #3 0x64de67f13e45 in main /home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline/tests/test_eval_match_miss_child.c:7:5
+    #4 0x7fba9862a8c0  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a8c0) (BuildId: 86304dcc94791043688c314c38955023b3ccc64a)
+    #5 0x7fba9862a9d7 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a9d7) (BuildId: 86304dcc94791043688c314c38955023b3ccc64a)
+    #6 0x64de67dce9c4 in _start (/home/runner/work/nanolang/nanolang/.test_output/private-storage-baseline/tests/test_eval_match_miss_child+0x1f99c4) (BuildId: 6e791c87ca9b4859ac6c0c6a3ccd94bd5bbfdc6f)
+
+SUMMARY: AddressSanitizer: 192 byte(s) leaked in 1 allocation(s).

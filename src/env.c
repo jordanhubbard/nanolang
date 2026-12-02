@@ -513,6 +513,7 @@ static void env_value_owner_remove(EnvValueOwners *owners, Environment *env) {
     journal_failure();
 }
 
+#include "eval/record_storage.inc"
 #include "eval/value_journal.inc"
 
 /* I defer only explicitly registered binding storage to its owner. */
@@ -1459,6 +1460,8 @@ static Symbol *env_get_var_same_file(Environment *env, const char *name) {
     return symbol_lookup(env, name, true);
 }
 
+static Value create_struct_owned_impl(Environment *owner, const char *name, char **fields, Value *values, int count, bool private_storage);
+
 static void env_define_var_impl(Environment *env, const char *name, Type type, Type element_type, TypeInfo *type_info, bool is_mut, Value value, bool retain_string_aliases, bool adopt_record_literal, bool runtime_binding) {
     /* A declared map view does not register or adopt its C-owned payload. */
     if (type == TYPE_HASHMAP && value.type == VAL_INT) value.type = VAL_HASHMAP;
@@ -1467,7 +1470,11 @@ static void env_define_var_impl(Environment *env, const char *name, Type type, T
         type != TYPE_BORROW_SHARED && type != TYPE_BORROW_MUT) {
         if (!adopt_record_literal) {
             StructValue *sv = value.as.struct_val;
-            value = runtime_binding ? env_create_owned_struct(env, sv->struct_name, sv->field_names, sv->field_values, sv->field_count) :
+            bool private_storage = runtime_binding && !env_carrier_enabled(env);
+#ifdef NANO_DISABLE_PRIVATE_RECORD_STORAGE
+            private_storage = false;
+#endif
+            value = runtime_binding ? create_struct_owned_impl(env, sv->struct_name, sv->field_names, sv->field_values, sv->field_count, private_storage) :
                 create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
         }
         if (adopt_record_literal && env_carrier_owns(env, value))
@@ -2119,16 +2126,12 @@ static void struct_carrier_allocation_failure(void) {
     abort();
 }
 
-/* I allocate owned names separately from each caller's value-copy policy. */
-StructValue *allocate_struct_carrier(const char *name, char **fields, int field_count) {
-    if (!name || field_count < 0 || (field_count && !fields))
-        struct_carrier_allocation_failure();
+typedef struct { size_t names, values; } StructCarrierLayout;
+static StructCarrierLayout struct_carrier_layout(const char *name, char **fields, int field_count) {
+    if (!name || field_count < 0 || (field_count && !fields)) struct_carrier_allocation_failure();
     size_t count = (size_t)field_count;
-    if (count > SIZE_MAX / sizeof(char *) || count > SIZE_MAX / sizeof(Value))
-        struct_carrier_allocation_failure();
-    size_t pointers = count * sizeof(char *);
-    size_t bytes = pointers;
-    size_t length = strlen(name);
+    if (count > SIZE_MAX / sizeof(char *) || count > SIZE_MAX / sizeof(Value)) struct_carrier_allocation_failure();
+    size_t bytes = count * sizeof(char *), length = strlen(name);
     if (length >= SIZE_MAX - bytes) struct_carrier_allocation_failure();
     bytes += length + 1;
     for (size_t i = 0; i < count; ++i) {
@@ -2137,25 +2140,44 @@ StructValue *allocate_struct_carrier(const char *name, char **fields, int field_
         if (length >= SIZE_MAX - bytes) struct_carrier_allocation_failure();
         bytes += length + 1;
     }
-    StructValue *record = malloc(sizeof *record);
-    char *storage = malloc(bytes);
-    Value *values = malloc(count ? count * sizeof(Value) : 1);
-    if (!record || !storage || !values) struct_carrier_allocation_failure();
-    record->field_names = (char **)storage;
-    record->field_values = values;
-    record->field_count = field_count;
-    record->packed_names = true;
-    char *next = storage + pointers;
-    length = strlen(name) + 1;
-    record->struct_name = next;
-    memcpy(next, name, length);
-    next += length;
-    for (size_t i = 0; i < count; ++i) {
-        length = strlen(fields[i]) + 1;
-        record->field_names[i] = next;
-        memcpy(next, fields[i], length);
-        next += length;
+    return (StructCarrierLayout){bytes, count ? count * sizeof(Value) : 1};
+}
+static void struct_carrier_initialize(StructValue *record, char *storage, Value *values,
+        const char *name, char **fields, int field_count) {
+    record->field_names = (char **)storage; record->field_values = values;
+    record->field_count = field_count; record->packed_names = true;
+    char *next = storage + (size_t)field_count * sizeof(char *);
+    size_t length = strlen(name) + 1; record->struct_name = next;
+    memcpy(next, name, length); next += length;
+    for (int i = 0; i < field_count; ++i) {
+        length = strlen(fields[i]) + 1; record->field_names[i] = next;
+        memcpy(next, fields[i], length); next += length;
     }
+}
+/* I preserve independent ordinary allocations for every public constructor. */
+StructValue *allocate_struct_carrier(const char *name, char **fields, int field_count) {
+    StructCarrierLayout layout = struct_carrier_layout(name, fields, field_count);
+    StructValue *record = malloc(sizeof *record);
+    char *storage = malloc(layout.names);
+    Value *values = malloc(layout.values);
+    if (!record || !storage || !values) struct_carrier_allocation_failure();
+    struct_carrier_initialize(record, storage, values, name, fields, field_count);
+    return record;
+}
+static StructValue *allocate_binding_struct(Environment *owner, const char *name,
+        char **fields, int count, RecordStorageBlock **slot) {
+    StructCarrierLayout layout = struct_carrier_layout(name, fields, count);
+    size_t values_span = count ? layout.values : sizeof(Value);
+    if (layout.names > SIZE_MAX - values_span) struct_carrier_allocation_failure();
+    size_t bytes = values_span + layout.names;
+    if (!record_storage_fits(bytes)) return allocate_struct_carrier(name, fields, count);
+    struct EnvValueJournal *journal = journal_get(owner);
+    *slot = record_storage_acquire(&journal->record_arena, bytes);
+    StructValue *record = malloc(sizeof *record);
+    if (!record) struct_carrier_allocation_failure();
+    Value *values = (void *)(*slot + 1);
+    char *names = (char *)values + values_span;
+    struct_carrier_initialize(record, names, values, name, fields, count);
     return record;
 }
 
@@ -2167,13 +2189,15 @@ void release_struct_carrier_names(StructValue *record) {
     free(record->field_names);
 }
 
-static Value create_struct_owned_impl(Environment *owner, const char *struct_name, char **field_names, Value *field_values, int field_count) {
+static Value create_struct_owned_impl(Environment *owner, const char *struct_name, char **field_names, Value *field_values, int field_count, bool private_storage) {
     Value v;
     v.type = VAL_STRUCT;
     v.is_return = false;
     v.is_break = false;
     v.is_continue = false;
-    v.as.struct_val = allocate_struct_carrier(struct_name, field_names, field_count);
+    RecordStorageBlock *slot = NULL;
+    v.as.struct_val = private_storage ? allocate_binding_struct(owner, struct_name, field_names, field_count, &slot) :
+        allocate_struct_carrier(struct_name, field_names, field_count);
     for (int i = 0; i < field_count; i++) {
         if (field_values[i].type == VAL_STRING) {
             const char *src = field_values[i].as.string_val ? field_values[i].as.string_val : "";
@@ -2186,21 +2210,21 @@ static Value create_struct_owned_impl(Environment *owner, const char *struct_nam
         } else if (field_values[i].type == VAL_STRUCT && field_values[i].as.struct_val) {
             StructValue *nested = field_values[i].as.struct_val;
             v.as.struct_val->field_values[i] = create_struct_owned_impl(owner, nested->struct_name,
-                nested->field_names, nested->field_values, nested->field_count);
+                nested->field_names, nested->field_values, nested->field_count, private_storage);
         } else {
             v.as.struct_val->field_values[i] = field_values[i];
         }
     }
     
-    env_journal_record(owner, v, true);
+    env_journal_record_storage(owner, v, true, slot);
     return v;
 }
 
 Value create_struct(const char *name, char **fields, Value *values, int count) {
-    return create_struct_owned_impl(NULL, name, fields, values, count);
+    return create_struct_owned_impl(NULL, name, fields, values, count, false);
 }
 Value env_create_owned_struct(Environment *env, const char *name, char **fields, Value *values, int count) {
-    return create_struct_owned_impl(env, name, fields, values, count);
+    return create_struct_owned_impl(env, name, fields, values, count, false);
 }
 
 static Value create_union_owned_impl(Environment *owner, const char *union_name, int variant_index, const char *variant_name,
@@ -2238,7 +2262,7 @@ static Value create_union_owned_impl(Environment *owner, const char *union_name,
             } else if (field_values[i].type == VAL_STRUCT && field_values[i].as.struct_val) {
                 StructValue *nested = field_values[i].as.struct_val;
                 v.as.union_val->field_values[i] = create_struct_owned_impl(owner, nested->struct_name,
-                    nested->field_names, nested->field_values, nested->field_count);
+                    nested->field_names, nested->field_values, nested->field_count, false);
             } else {
                 v.as.union_val->field_values[i] = field_values[i];
             }
