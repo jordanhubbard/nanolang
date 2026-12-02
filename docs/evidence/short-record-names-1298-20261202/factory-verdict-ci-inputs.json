@@ -1,0 +1,11 @@
+{
+  "revision": "06f63f1dc625970495c8af60d47dcd6cef151884",
+  "inputs": {
+    ".github/workflows/source-array-bounds.yml": "a0a4d849d707803e5439b7bb5f2da8e4115cc4ebbc5e18da4408cb0c055b5e9c",
+    ".github/workflows/factory-verdict-controls.yml": "264fae67b11c6f9fc11e80eb84f08beedd55467553dd07567d1fb06fff4525d3",
+    "tests/test_source_factory_verdict.py": "d7439e1e76f75a234ef65a9592146a9a08e42af1e0dcb3475c2890c34091654e"
+  },
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "qualification": false,
+  "native_execution": false
+}
