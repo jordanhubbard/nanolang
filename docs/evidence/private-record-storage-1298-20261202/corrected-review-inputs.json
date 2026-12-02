@@ -1,0 +1,9 @@
+{
+  "src/env.c": "4e2925688dc11e9024f6fd57583566d7f60e3da960a207b680a9892e3c8fd199",
+  "src/eval/value_journal.inc": "0ef3bc82d37d65f6e0db2c69b4b69a299be6489783fcae67242a30e87bbf80c4",
+  "src/eval/record_storage.inc": "ea7657969beb29f58020498870e269e15f50c4a6ae4bbb878cde7fe9d9e0717a",
+  "tests/test_env_record_storage.c": "ae84c8182019566d2a03c526b10813776e95eb69ca9e39b3aee520d0aff68bdf",
+  "scripts/qualify_private_record_storage.py": "dc9166ff99dfe8ef412065f0bb32ae26840b1b83cef66b835987d3f75082a62c",
+  "Makefile.gnu": "33862c8c5f2c5af16f5f1c9785082a2fa27f7094729fb3f3d026973cadc388fb",
+  ".github/workflows/shadow-completion-diagnostic.yml": "8c40d517971d2ba5289811c55bb4c25c4a225d190dba79f7fc384c84d98af4e3"
+}

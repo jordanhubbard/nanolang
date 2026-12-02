@@ -1,0 +1,11 @@
+{
+  "no_baseline_object_in_candidate": true,
+  "changed": [
+    "added",
+    "changed",
+    "removed"
+  ],
+  "unchanged_blob_preserved": true,
+  "actual_function_source": true,
+  "passed": true
+}
