@@ -1,7 +1,7 @@
 name: Fresh record argument qualification
 on:
   push:
-    branches: [work/5.1-fresh-call-arguments-1298-20261202]
+    branches: [work/5.1-fresh-call-arguments-1298-20261202, work/5.1-disabled-trace-metadata-1298-20261202]
     paths:
       - '.github/workflows/fresh-record-arguments.yml'
       - 'src/eval.c'
@@ -59,7 +59,7 @@ jobs:
           root=Path.cwd();baseline=root/'.test_output/fresh-argument-baseline';out=root/'.test_output/fresh-record-arguments'
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
           assert subprocess.check_output(['git','-C',str(baseline),'rev-parse','HEAD']).decode().strip()=='30996ea94e04c442c24dacbaf59fd5d668a5c790'
-          new_tests=['tests/test_eval_fresh_record_arguments.c','tests/test_eval_io_features.py']
+          new_tests=['tests/test_eval_fresh_record_arguments.c','tests/test_eval_io_features.py','tests/test_eval_assignment_tracing.c']
           def source_hashes(directory):
               names=subprocess.check_output(['git','-C',str(directory),'ls-files','-z','--','src','src_nano','tests','modules','stdlib','std','scripts','Makefile.gnu','GNUmakefile','schema','spec']).decode().split('\0')
               names=list(dict.fromkeys([n for n in names if n]+new_tests))
