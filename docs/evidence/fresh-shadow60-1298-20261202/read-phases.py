@@ -5,6 +5,7 @@ import subprocess, sys, textwrap, zipfile
 PRODUCT='53f627d33f4493b1c90f3d904b2418f9fd2a8257'
 OBSERVER='7c781f06cb44f0fd939aad0cfb94ad0c102cbf28'
 RUN=46809434822
+ORIGINAL_SEED='6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25'
 Q='.test_output/shadow-completion-diagnostic/'
 PINS={'run-api.json': 'd43e67a97f471e36ccfb78d2d0926a83846ed314a1d702659a557d7daef3aeb5', 'jobs-api.json': '7426b8c34c30d3213079191274f8f4b7ce132e293872f2355ab3b1107552f7f4', 'artifacts-api.json': '6c5bf5ddb09214bfefa915d6eaf5d84c27b5c3173703ba807dabf2604b7e618f'}
 
@@ -46,13 +47,15 @@ def read(repo,directory):
             assert invocation['shadow_seconds']==60 and invocation['original_release_shadow_seconds']==10 and invocation['command_seconds']==300
             assert invocation['environment']['NANO_SHADOW_TIMEOUT_SECONDS']=='60' and invocation['environment']['NANO_SHADOW_PHASE_TRACE']=='1'
             assert invocation['environment']['NANO_SHADOW_TRACE'] is None
-            root=invocation['cwd'];assert invocation['command'][:3]==[root+'/bin/nanoc_c',root+'/tests/selfhost_shadow_emitter.nano','-o']
+            root=invocation['cwd'];assert len(invocation['command'])==4
+            output=Path(invocation['command'][3]);assert output.name=='nanoc_c' and str(output.parent)==invocation['environment']['TMPDIR'] and str(output.parent).startswith('/tmp/nano-native-shadows-')
+            assert invocation['command'][:3]==[root+'/bin/nanoc_c',root+'/tests/selfhost_shadow_emitter.nano','-o']
             assert result['exit_code']==0 and not result['command_timeout'] and result['elapsed_seconds']<300 and result['primary_error'] is None
             assert not result['qualification'] and not result['original_release_gate_passed']
             before,after=doc('identities-before.json'),doc('identities-after.json');assert before==after and len(before)==6264
             assert doc('identity-status.json')==dict(identities_equal=True,primary_error=None)
             rooted={k[len(root)+1:]:v for k,v in before.items() if k.startswith(root+'/')}
-            host={k:v for k,v in before.items() if not k.startswith(root+'/')};assert len(host)==5
+            host={k:v for k,v in before.items() if not k.startswith(root+'/')};assert set(host)=={'/usr/bin/x86_64-linux-gnu-gcc-15','/usr/bin/x86_64-linux-gnu-as','/usr/bin/x86_64-linux-gnu-ld.bfd','/usr/bin/make','/usr/bin/python3.14'}
             assert sha(z.read(Q+'run.py'))==sha(script.encode())==rooted[Q+'run.py']
             assert images<=rooted.keys()
             for n in images:assert sha(z.read(n))==rooted[n],n
@@ -75,13 +78,14 @@ def read(repo,directory):
                 proof=audit['audit_clones'](original['src/env.c'].decode(),original['src/eval/value_journal.inc'].decode(),observed['src/env.c'].decode(),observed['src/eval/value_journal.inc'].decode())
                 assert doc('clone-proof.json')['proof']==proof
                 assert sha(observed['src/env.c'])=='fcbc91e94a19968e5d77463b024d97b8bf9e9a47ac06ee6e4f4ce70a2fd108a5'
+                assert sha(observed['src/eval/value_journal.inc'])=='786820e63c17a733039f2ea2bf901a9ccbd3ff8c364a33002d44cf0786724007'
                 assert sha(observed['src/main.c'])=='88b9f2eccb9dee0fb7a4d6e3b82d83a25c147eab5f858ffe80a700cecb0f2689'
             assert sources==expected
             original_factory=doc('original-factory.json');seed=doc('source-artifact.json')
             assert seed['id']==15568923852 and seed['workflow_run']['head_sha']==PRODUCT and seed['workflow_run']['id']==46807091916
             assert seed['size_in_bytes']==84102199 and seed['digest']=='sha256:da5100610348a124f3c32f8f531305bf3da72cbb30c489b3daf185f286fe8b4c'
             assert original_factory['exit_code']==1 and original_factory['guards_equal'] and not original_factory['factory_command_passed']
-            original_hash=original_factory['inputs_before'][root+'/bin/nanoc_c']
+            original_hash=original_factory['inputs_before'][root+'/bin/nanoc_c'];assert original_hash==ORIGINAL_SEED
             assert z.read(Q+'retained-seed.sha256').decode().strip()==original_hash==sha(z.read(Q+'retained-original-nanoc_c'))
             assert (rooted['bin/nanoc_c']==original_hash)==(mode=='production-phases')
             stderr=z.read(Q+'command.stderr').decode();events=[];decoder=json.JSONDecoder();index=0
@@ -99,6 +103,7 @@ def read(repo,directory):
             required=['dispatch-start','report-start','report-returned','dispatch-returned','completion-written','flush-start','flush-end']
             if mode=='final-cleanup':required[3:3]=['cleanup-start','cleanup-index-done','cleanup-arrays-done','cleanup-bindings-done','cleanup-journal-start','cleanup-journal-retire-done','cleanup-journal-free-done','cleanup-end']
             assert all(labels.count(n)==1 for n in required)
+            if mode=='production-phases':assert labels==required
             extras=['cleanup-array-roots-done','cleanup-array-registry-start','cleanup-array-retire-done','cleanup-array-detach-done','cleanup-journal-progress']
             assert set(labels)<=set(required+extras) and [labels.index(n) for n in required]==sorted(labels.index(n) for n in required)
             byname={e['phase']:e for e in child if e['phase']!='cleanup-journal-progress'}
@@ -110,7 +115,10 @@ def read(repo,directory):
             assert intervals==record['observed_intervals_seconds']
             gc=[json.loads(l) for l in stderr.splitlines() if l.startswith('{"event":"cseed-cleanup-gc"')]
             assert gc==doc('cleanup-gc.json') and len(gc)==(mode=='final-cleanup')
-            if gc:assert gc[0]['pid']==supervisor['child_pid']
+            if gc:
+                assert gc[0]['pid']==supervisor['child_pid'] and all(type(gc[0][n]) is int and gc[0][n]>=0 for n in ['num_objects','current_usage'])
+                count=byname['cleanup-journal-start']['value'];assert byname['cleanup-journal-retire-done']['value']==count
+                assert [e['value'] for e in child if e['phase']=='cleanup-journal-progress']==list(range(0,count,65536))
             emitter=z.read(Q+'emitter');assert sha(emitter)==result['output_sha256'] and emitter[:6]==b'\x7fELF\x02\x01' and int.from_bytes(emitter[18:20],'little')==62
             for label in ['before-capture','before-support','before-observe']:
                 admission=doc('admission-'+label+'.json');assert admission['disks']
@@ -119,9 +127,9 @@ def read(repo,directory):
             delta=lambda a,b:(ns(byname[b])-ns(byname[a]))/1e9
             timing=dict(dispatch=delta('dispatch-start','report-start'),cleanup=delta('report-returned','dispatch-returned'),completion=delta('dispatch-start','completion-written'))
             if gc:timing.update(journal_retirement=delta('cleanup-journal-start','cleanup-journal-retire-done'),journal_entries=byname['cleanup-journal-start']['value'],gc=gc[0])
-            summaries.append(dict(mode=mode,artifact=item['id'],archive_bytes=len(raw),members=len(z.namelist()),source_guards=len(sources),total_guards=len(before),timing=timing,seed_sha256=rooted['bin/nanoc_c']))
+            summaries.append(dict(mode=mode,artifact=item['id'],archive_bytes=len(raw),members=len(z.namelist()),source_guards=len(sources),total_guards=len(before),timing=timing,compiler_sha256=rooted['bin/nanoc_c'],retained_original_seed_sha256=original_hash))
     assert {s['mode'] for s in summaries}=={'production-phases','final-cleanup'}
     return dict(product=PRODUCT,observer=OBSERVER,run=RUN,diagnostics=summaries,qualification=False,
-                limits='I verify every retained member CRC/digest, recorded source guard against Git, image guards, normalized clones and raw phase times. Host tools/SDK are not byte-closed; original84MB failure archive is represented by its pinned metadata and restored seed, not independently reread here. No historical-host/cache or cross-mode timing comparison, original10 or release acceptance follows.')
+                limits='I verify complete archive digests/member CRCs, recorded source guards against Git, image guards, normalized clones and raw phase times. The derivative compiler hash is recorded; its source/build relation rests on the pinned CI/controller and normalized source audit, not an independently reproduced build. Host tools/SDK are not byte-closed; original84MB failure archive is represented by its pinned metadata and restored seed, not independently reread here. No historical-host/cache or cross-mode timing comparison, original10 or release acceptance follows.')
 
 if __name__=='__main__':print(json.dumps(read(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()),indent=2))

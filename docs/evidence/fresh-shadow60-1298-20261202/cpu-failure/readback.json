@@ -1,0 +1,14 @@
+{
+  "run": 46811677462,
+  "artifact": 15571567708,
+  "archive_bytes": 46880985,
+  "archive_sha256": "9f893160618619ee65a42e7d9348a8dd5a4f79ab15c1b2724808424d1b3b6975",
+  "members": 56,
+  "recorded_guards": 6265,
+  "guard_records_equal": true,
+  "retained_seed_sha256": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25",
+  "shadow_dispatch_seen": false,
+  "child_cpu_profile_accepted": false,
+  "qualification": false,
+  "limits": "I verify the complete ZIP digest/CRC, retained seed, recorded before/after equality and pre-shadow capture refusal; I do not requalify native capture or infer a shipped defect/root cause from this collector context."
+}

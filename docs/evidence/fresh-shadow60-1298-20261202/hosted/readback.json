@@ -23,7 +23,8 @@
           "current_usage": 136952001
         }
       },
-      "seed_sha256": "a0d22a09ad1ee3af6a0d821c2c29981ba161c9f7005629982b06f353c46414da"
+      "compiler_sha256": "a0d22a09ad1ee3af6a0d821c2c29981ba161c9f7005629982b06f353c46414da",
+      "retained_original_seed_sha256": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25"
     },
     {
       "mode": "production-phases",
@@ -37,9 +38,10 @@
         "cleanup": 0.816420869,
         "completion": 6.707052116
       },
-      "seed_sha256": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25"
+      "compiler_sha256": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25",
+      "retained_original_seed_sha256": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25"
     }
   ],
   "qualification": false,
-  "limits": "I verify every retained member CRC/digest, recorded source guard against Git, image guards, normalized clones and raw phase times. Host tools/SDK are not byte-closed; original84MB failure archive is represented by its pinned metadata and restored seed, not independently reread here. No historical-host/cache or cross-mode timing comparison, original10 or release acceptance follows."
+  "limits": "I verify complete archive digests/member CRCs, recorded source guards against Git, image guards, normalized clones and raw phase times. The derivative compiler hash is recorded; its source/build relation rests on the pinned CI/controller and normalized source audit, not an independently reproduced build. Host tools/SDK are not byte-closed; original84MB failure archive is represented by its pinned metadata and restored seed, not independently reread here. No historical-host/cache or cross-mode timing comparison, original10 or release acceptance follows."
 }

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "/home/runner/work/nanolang/nanolang/.test_output/shadow-completion-diagnostic/cpu-sample.er",
+    "returncode": 0,
+    "pids": [
+      [
+        "3584",
+        "3579"
+      ]
+    ]
+  }
+]

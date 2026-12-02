@@ -102,6 +102,61 @@ jobs:
           python3 scripts/qualify_original_map_pair.py --admission-only --admission-label before-support --output .test_output/shadow-completion-diagnostic
           make -f Makefile.gnu -j2 CC=gcc nvm2c-runtime lib/libnano_file_runtime.a lib/libnano_socket_runtime.a lib/libnano_services_runtime.a lib/libnano_websocket_runtime.a \
             2>&1 | tee .test_output/shadow-completion-diagnostic/support-build.log
+      - name: Prepare my native module cache outside the sampler
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PYWARM'
+          from pathlib import Path
+          import hashlib,json,os,shutil,signal,subprocess,tempfile,time
+          root=Path.cwd();q=root/'.test_output/shadow-completion-diagnostic'
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert not os.environ.get('NANO_BUILD_CACHE'),'I require my recorded default cache context.'
+          def cache_state():
+              bases=[root/'obj/module_cache',*sorted((root/'modules').rglob('.build'))]
+              return {str(p):dict(bytes=p.stat().st_size,sha256=sha(p)) for base in bases if base.is_dir() for p in base.rglob('*') if p.is_file()}
+          cache_before=cache_state()
+          selected=[root/'bin'/n for n in ['nanoc_c','nano_virt','nano_vm','nvm2c','nanoisa']]
+          before={str(p):sha(p) for p in selected}
+          assert before[str(root/'bin/nanoc_c')]==(q/'retained-seed.sha256').read_text().strip()
+          with tempfile.TemporaryDirectory(prefix='nano-native-shadows-') as tmp:
+              output=Path(tmp)/'nanoc_c'
+              command=[str(root/'bin/nanoc_c'),str(root/'tests/selfhost_shadow_emitter.nano'),'-o',str(output)]
+              env=dict(os.environ,TMPDIR=tmp,NANO_SHADOW_TIMEOUT_SECONDS='60',NANO_SHADOW_PHASE_TRACE='1')
+              status=dict(command=command,shadow_seconds=60,command_seconds=300,qualification=False,sampled=False,cache_preparation=True,completed=False)
+              process=subprocess.Popen(command,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+              started=time.monotonic();stdout=stderr=b''
+              try:
+                  stdout,stderr=process.communicate(timeout=300)
+                  status.update(exit_code=process.returncode,seconds=time.monotonic()-started,completed=True)
+              except BaseException as error:
+                  status['exception']=repr(error)
+                  try:os.killpg(process.pid,signal.SIGKILL)
+                  except ProcessLookupError:pass
+                  stdout,stderr=process.communicate()
+                  raise
+              finally:
+                  (q/'cache-preparation.stdout').write_bytes(stdout);(q/'cache-preparation.stderr').write_bytes(stderr)
+                  status['images_before']=before;status['images_after']={str(p):sha(p) for p in selected}
+                  (q/'cache-preparation.json').write_text(json.dumps(status,indent=2)+'\n')
+              assert status['exit_code']==0 and status['images_before']==status['images_after']
+              text=stderr.decode(errors='replace');decoder=json.JSONDecoder();events=[];offset=0
+              while True:
+                  offset=text.find('{"event":"cseed-shadow-phase"',offset)
+                  if offset<0:break
+                  row,size=decoder.raw_decode(text[offset:]);events.append(row);offset+=size
+              reports=[r for r in events if r['phase']=='report-start'];completions=[r for r in events if r['phase']=='completion-written']
+              assert len(reports)==len(completions)==1 and reports[0]['value']==1139 and completions[0]['value']==1
+              assert events[-1]['phase']=='supervisor-status' and events[-1]['completed'] and events[-1]['reaped'] and not events[-1]['parent_timeout']
+              status.update(selected_tests=1139,selection_checked=True,child_pid=events[-1]['child_pid'])
+              (q/'cache-preparation.json').write_text(json.dumps(status,indent=2)+'\n')
+              assert output.is_file()
+              shutil.copyfile(output,q/'cache-preparation-emitter')
+          cache_after=cache_state()
+          persistent=[p for p in cache_after if p.startswith(str(root/'modules/compiler_support/.build')+'/')]
+          assert persistent,'I have no retained compiler_support cache after private TMPDIR retirement.'
+          assert all(Path(p).is_file() for p in persistent)
+          (q/'cache-preparation-cache.json').write_text(json.dumps(dict(before=cache_before,after=cache_after,private_tmpdir_retired=True,qualification=False),indent=2)+'\n')
+          PYWARM
       - name: Observe one original emitter setup at the approved diagnostic limit
         timeout-minutes: 10
         env:
@@ -141,7 +196,7 @@ jobs:
               collector=['gprofng','collect','app','-p','hi','-F','=.*nanoc_c.*','-a','usedldobjects','-j','off','-S','off','-o',str(experiment),*command]
               env=dict(os.environ,TMPDIR=str(directory),NANO_SHADOW_TIMEOUT_SECONDS='60',NANO_SHADOW_PHASE_TRACE='1')
               keys=['CC','CFLAGS','LDFLAGS','NANO_BUILD_CACHE','TMPDIR','PATH','DEVELOPER_DIR','SDKROOT','NANO_SHADOW_TIMEOUT_SECONDS','NANO_SHADOW_PHASE_TRACE','NANO_SHADOW_TRACE']
-              save('invocation.json',dict(product_revision=revision,observer_revision=os.environ['OBSERVER_REVISION'],command=command,collector_command=collector,cwd=str(root),environment={n:env.get(n) for n in keys},host=list(platform.uname()),shadow_seconds=60,command_seconds=300,original_release_shadow_seconds=10,qualification=False,run_count=1,cache_context='Exact retained failed C seed, sampled by GNU gprofng clock profiling and descendant collection. Fresh host/source/cache/support. Collector interposition changes the runtime environment; no historical replay, paired speedup, source rebuild or qualification claim.'))
+              save('invocation.json',dict(product_revision=revision,observer_revision=os.environ['OBSERVER_REVISION'],command=command,collector_command=collector,cwd=str(root),environment={n:env.get(n) for n in keys},host=list(platform.uname()),shadow_seconds=60,command_seconds=300,original_release_shadow_seconds=10,qualification=False,run_count=2,sampled_run_count=1,cache_preparation_run_count=1,cache_context='Exact retained failed C seed, sampled by GNU gprofng clock profiling and descendant collection. Fresh host/source/support; native module cache prepared once by a separately retained unprofiled diagnostic factory before sampling. Collector interposition changes the runtime environment; no historical replay, paired speedup, source rebuild or qualification claim.'))
               # I preserve the original factory's absolute input, pipes, private
               # TMPDIR, process session and 300-second communicate bound.
               process=subprocess.Popen(collector,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
