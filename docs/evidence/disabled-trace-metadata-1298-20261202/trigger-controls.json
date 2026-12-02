@@ -1,0 +1,116 @@
+{
+  "controls": [
+    {
+      "workflow": ".github/workflows/fresh-record-arguments.yml",
+      "event": "push",
+      "tracing_sources_matched": true,
+      "paths": [
+        ".github/workflows/fresh-record-arguments.yml",
+        "src/eval.c",
+        "src/tracing.c",
+        "src/tracing.h",
+        "src/eval/eval_io.c",
+        "tests/test_eval_io_features.py",
+        "tests/support/file_write_faults.h",
+        "Makefile.gnu",
+        "tests/test_eval_fresh_record_arguments.c",
+        "tests/test_eval_assignment_tracing.c"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/shadow-call-arguments.yml",
+      "event": "push",
+      "tracing_sources_matched": true,
+      "paths": [
+        ".github/workflows/shadow-call-arguments.yml",
+        "src/eval.c",
+        "src/tracing.c",
+        "src/tracing.h",
+        "src/transpiler_iterative_v3_twopass.c",
+        "src/eval/call_arguments.h",
+        "tests/test_eval_call_arguments.py",
+        "tests/test_eval_assignment_tracing.c",
+        "Makefile.gnu"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/parser-ownership.yml",
+      "event": "push",
+      "tracing_sources_matched": true,
+      "paths": [
+        "src/parser.c",
+        "src/env.c",
+        "src/eval.c",
+        "src/tracing.c",
+        "src/tracing.h",
+        "src/eval/**",
+        "src/coroutine.c",
+        "tests/test_eval*.c",
+        "tests/test_env*.c",
+        "src/nanolang.h",
+        "tests/test_parser.c",
+        "tests/test_parser_spread_ownership.c",
+        "tests/test_journal_resource_storage.c",
+        "Makefile.gnu",
+        ".github/workflows/parser-ownership.yml"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/parser-ownership.yml",
+      "event": "pull_request",
+      "tracing_sources_matched": true,
+      "paths": [
+        "src/parser.c",
+        "src/env.c",
+        "src/eval.c",
+        "src/tracing.c",
+        "src/tracing.h",
+        "src/eval/**",
+        "src/coroutine.c",
+        "tests/test_eval*.c",
+        "tests/test_env*.c",
+        "src/nanolang.h",
+        "tests/test_parser.c",
+        "tests/test_parser_spread_ownership.c",
+        "tests/test_journal_resource_storage.c",
+        "Makefile.gnu",
+        ".github/workflows/parser-ownership.yml"
+      ]
+    },
+    {
+      "workflow": ".github/workflows/source-array-bounds.yml",
+      "event": "push",
+      "tracing_sources_matched": true,
+      "paths": [
+        ".github/workflows/source-array-bounds.yml",
+        "Makefile.gnu",
+        "src_nano/typecheck.nano",
+        "src/eval.c",
+        "src/tracing.c",
+        "src/tracing.h",
+        "tests/test_eval_fresh_record_arguments.c",
+        "tests/test_native_shadow_emitter.py",
+        "tests/selfhost_shadow_emitter.nano",
+        "src/nanovirt/**",
+        "src_nano/compiler/nanoisa_codegen.nano",
+        "src_nano/compiler/nanoisa_borrows.nano",
+        "tests/test_source_array_bounds.py",
+        "tests/native_process.py",
+        ".github/actions/setup-capture-assembler/**",
+        "scripts/ci_select_capture_assembler.py",
+        "scripts/ci_capture_assembler_profile.py",
+        "scripts/ci_build_capture_assembler.py",
+        "scripts/ci_qualify_as246.py",
+        "scripts/ci_userguide_capture_diagnostics.py",
+        "src/module_builder.c",
+        "src/runtime/assembler_capture.*",
+        "tests/test_capture_assembler_profile.py",
+        "tests/test_ci_select_capture_assembler.py"
+      ]
+    }
+  ],
+  "production_source_changed": false,
+  "tests_changed": false,
+  "limits_changed": false,
+  "complete_workflow_definitions_equal_after_removing_declared_path_additions": true
+}

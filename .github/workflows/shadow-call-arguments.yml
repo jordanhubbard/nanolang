@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/shadow-call-arguments.yml'
       - 'src/eval.c'
+      - 'src/tracing.c'
+      - 'src/tracing.h'
       - 'src/transpiler_iterative_v3_twopass.c'
       - 'src/eval/call_arguments.h'
       - 'tests/test_eval_call_arguments.py'
