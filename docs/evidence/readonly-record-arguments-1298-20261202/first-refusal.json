@@ -1,0 +1,18 @@
+{
+  "run": 46857869614,
+  "head": "b2f90b10c55dd1a625bc6f571fa056d6a8ff86db",
+  "job": 143379039634,
+  "conclusion": "failure",
+  "failed_step": "Select my existing verified capture assembler",
+  "missing_retained_manifest": true,
+  "native_controls_started": false,
+  "census_started": false,
+  "go_to_implementation": false,
+  "product_defect_demonstrated": false,
+  "correction": "I restore the exact three retained evidence directories used by the existing shadow-call-arguments workflow. I waive no assembler test and change no product source or deadline.",
+  "api_sha256": {
+    "first-run-api.json": "9f3f8e0c6f8bdcc53173b0a9b6ccffba85022f55e42dbe7fdf3b88b1c7da7fec",
+    "first-jobs-api.json": "2c115ff5d04bba91050ba5f7ba3d24585fe6ff5b4baafca0c90e05ce8920ddc0",
+    "first-artifacts-api.json": "31a4687ce5fb7bb60e11944949c0554afe7e66bac98a277358052133528ce0bd"
+  }
+}
