@@ -1,0 +1,86 @@
+{
+  "bin/nanoc_c": {
+    "bytes": 27985880,
+    "sha256": "47f509186959b99439e7cba1f66306638e72d42a1ee1b71d1c770167dbc99c5c",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "bin/nanoc-ffi": {
+    "bytes": 52608,
+    "sha256": "b116c9b3b93a56350cd74c0ebd4747cf732f87fb4bc4dfd89dedc44cc5ebc081",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_parser_spread_ownership": {
+    "bytes": 16718392,
+    "sha256": "82ec28e30cb32c33b35b1cfbb64e8b8fb9d1428223fe06b70c98d022ddac79a4",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_eval_record_binding_ownership": {
+    "bytes": 17226816,
+    "sha256": "afc5decb7c59b855d622665196a97e248cb31e17db5a7ec25fcf14197aff8732",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_env_shared_values": {
+    "bytes": 17188984,
+    "sha256": "60d9b2c3f118e90f41ecc58c2ce4019bf46817c941341aee68ce3e46b27544a0",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_eval_cross_environment": {
+    "bytes": 17165200,
+    "sha256": "5b72148898960d5a1985b198362980538dca65b353606bd2de037f5431bfbe4a",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_eval_result_lifetime": {
+    "bytes": 17171272,
+    "sha256": "057f7a6e0694b84534a8affdc9279984a5cadcce3bffb1918324df0dae7f49b5",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_eval_value_journal": {
+    "bytes": 17185072,
+    "sha256": "1d8d239e1fcc54abc72897e3325b5f98bf76d96d96c26bd5759400f0e04df8bb",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_eval_hashmap_ownership": {
+    "bytes": 17187400,
+    "sha256": "c36c3cff5a2394c746cfd278d641a2f515f25670fdf8a12bd236b61e72df5a8c",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_journal_resource_storage": {
+    "bytes": 16744592,
+    "sha256": "8057790159f29fb9deb3381be1b6d63776198e5a4c80bb375fd8ec05e55d3d9b",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_eval_fresh_record_returns": {
+    "bytes": 17187712,
+    "sha256": "57d38749508a37185fc869ad8b947a80db98c4aa9b609b98fc95c9e11f60bac7",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  },
+  "obj/test_eval_record_call_origins": {
+    "bytes": 17160992,
+    "sha256": "b113428dd09b5f923a205d317e72a2bce1d749ae0e30aa4a70403f9643477fa5",
+    "magic": "7f454c46",
+    "asan": false,
+    "ubsan": false
+  }
+}

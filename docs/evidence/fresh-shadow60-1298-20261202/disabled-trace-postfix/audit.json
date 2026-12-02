@@ -1,0 +1,562 @@
+{
+  "artifact": 15576212896,
+  "workflow_run": 46824714821,
+  "api_head": "47e36d0c61784703d6962091bf81595e4e139662",
+  "recorded_checkout_revision": "47e36d0c61784703d6962091bf81595e4e139662",
+  "source_guards": 4081,
+  "recorded_source_guards_equal": true,
+  "git47_inputs_equal": true,
+  "image_matches_recorded_hash": true,
+  "selected_member_crc_verified": true,
+  "whole_archive_digest_verified": false,
+  "trace_source_region": [
+    5367,
+    5380
+  ],
+  "images": [
+    {
+      "role": "baseline",
+      "sha256": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25",
+      "malloc_free_call_sites": 52,
+      "trace_region_sites": [
+        {
+          "address": "979ab",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5370"
+        },
+        {
+          "address": "979d0",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5378 (discriminator 1)"
+        }
+      ],
+      "mapped_sites": [
+        {
+          "address": "977ab",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4686"
+        },
+        {
+          "address": "978ba",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5332"
+        },
+        {
+          "address": "97907",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5335 (discriminator 4)"
+        },
+        {
+          "address": "97968",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5349"
+        },
+        {
+          "address": "97971",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5349 (discriminator 1)"
+        },
+        {
+          "address": "97979",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5349 (discriminator 2)"
+        },
+        {
+          "address": "979ab",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5370"
+        },
+        {
+          "address": "979d0",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5378 (discriminator 1)"
+        },
+        {
+          "address": "98509",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3950 (discriminator 1)"
+        },
+        {
+          "address": "98511",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3950 (discriminator 2)"
+        },
+        {
+          "address": "98ef9",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4092"
+        },
+        {
+          "address": "98faf",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4102"
+        },
+        {
+          "address": "99241",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3912"
+        },
+        {
+          "address": "9924c",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:909"
+        },
+        {
+          "address": "993d0",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3906"
+        },
+        {
+          "address": "993dd",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:909"
+        },
+        {
+          "address": "997c5",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3912"
+        },
+        {
+          "address": "99e34",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3979"
+        },
+        {
+          "address": "9a030",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4025"
+        },
+        {
+          "address": "9a50b",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4092"
+        },
+        {
+          "address": "9a8c7",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4435"
+        },
+        {
+          "address": "9a92f",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4404"
+        },
+        {
+          "address": "9a9fa",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4412"
+        },
+        {
+          "address": "9aabc",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4351"
+        },
+        {
+          "address": "9ab0e",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4329"
+        },
+        {
+          "address": "9bc07",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5077 (discriminator 1)"
+        },
+        {
+          "address": "9bd55",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5249"
+        },
+        {
+          "address": "9bdd6",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5273"
+        },
+        {
+          "address": "9be37",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5279"
+        },
+        {
+          "address": "9be6c",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5265"
+        },
+        {
+          "address": "9bee5",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5292"
+        },
+        {
+          "address": "9bf1a",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5285"
+        },
+        {
+          "address": "9bf57",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5314"
+        },
+        {
+          "address": "9bf8c",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5259"
+        },
+        {
+          "address": "9bfac",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5304"
+        },
+        {
+          "address": "9bff0",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5310"
+        },
+        {
+          "address": "9c005",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5317"
+        },
+        {
+          "address": "9c2c7",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4622"
+        },
+        {
+          "address": "9c351",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4643"
+        },
+        {
+          "address": "9c369",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4639"
+        },
+        {
+          "address": "9c3d9",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4590"
+        },
+        {
+          "address": "9c467",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4610"
+        },
+        {
+          "address": "9c4fe",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4546"
+        },
+        {
+          "address": "9c563",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4607"
+        },
+        {
+          "address": "9c7ed",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4686"
+        },
+        {
+          "address": "9d30d",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4006 (discriminator 1)"
+        },
+        {
+          "address": "9d330",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4017 (discriminator 1)"
+        },
+        {
+          "address": "9d511",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:1156"
+        },
+        {
+          "address": "9d71c",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5493"
+        },
+        {
+          "address": "9d732",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5495"
+        },
+        {
+          "address": "9d761",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5509"
+        },
+        {
+          "address": "9d973",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5503"
+        }
+      ]
+    },
+    {
+      "role": "candidate",
+      "sha256": "47f509186959b99439e7cba1f66306638e72d42a1ee1b71d1c770167dbc99c5c",
+      "malloc_free_call_sites": 50,
+      "trace_region_sites": [],
+      "mapped_sites": [
+        {
+          "address": "89f4e",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5332"
+        },
+        {
+          "address": "89f8c",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5335 (discriminator 4)"
+        },
+        {
+          "address": "89ff1",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5349"
+        },
+        {
+          "address": "89ffa",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5349 (discriminator 1)"
+        },
+        {
+          "address": "8a002",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5349 (discriminator 2)"
+        },
+        {
+          "address": "8a82d",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3912"
+        },
+        {
+          "address": "8a838",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:909"
+        },
+        {
+          "address": "8a8f3",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3906"
+        },
+        {
+          "address": "8a900",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:909"
+        },
+        {
+          "address": "8b96c",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3912"
+        },
+        {
+          "address": "8baa7",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3950 (discriminator 1)"
+        },
+        {
+          "address": "8baaf",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3950 (discriminator 1)"
+        },
+        {
+          "address": "8bbda",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:3979"
+        },
+        {
+          "address": "8bdb2",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4025"
+        },
+        {
+          "address": "8c33d",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4435"
+        },
+        {
+          "address": "8c3bb",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4404"
+        },
+        {
+          "address": "8c4b3",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4412"
+        },
+        {
+          "address": "8c595",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4351"
+        },
+        {
+          "address": "8c5fb",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4329"
+        },
+        {
+          "address": "8d748",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4006 (discriminator 1)"
+        },
+        {
+          "address": "8d78d",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4017 (discriminator 1)"
+        },
+        {
+          "address": "8d855",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4686"
+        },
+        {
+          "address": "8d8bf",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4686"
+        },
+        {
+          "address": "8dadb",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5077 (discriminator 1)"
+        },
+        {
+          "address": "8df47",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5249"
+        },
+        {
+          "address": "8dfe8",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5273"
+        },
+        {
+          "address": "8ede6",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4092"
+        },
+        {
+          "address": "8ee97",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4092"
+        },
+        {
+          "address": "8ef29",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4102"
+        },
+        {
+          "address": "8f068",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5279"
+        },
+        {
+          "address": "8f09f",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5265"
+        },
+        {
+          "address": "8f180",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5292"
+        },
+        {
+          "address": "8f1b7",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5285"
+        },
+        {
+          "address": "8f1f1",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5314"
+        },
+        {
+          "address": "8f20b",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5317"
+        },
+        {
+          "address": "8f27e",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5259"
+        },
+        {
+          "address": "8f2a0",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5304"
+        },
+        {
+          "address": "8f2e6",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5310"
+        },
+        {
+          "address": "8f402",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4622"
+        },
+        {
+          "address": "8f480",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4643"
+        },
+        {
+          "address": "8f49a",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4639"
+        },
+        {
+          "address": "8f4fb",
+          "callee": "malloc",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4590"
+        },
+        {
+          "address": "8f57d",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4610"
+        },
+        {
+          "address": "8f60f",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4546"
+        },
+        {
+          "address": "8f687",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:4607"
+        },
+        {
+          "address": "8f9bb",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:1156"
+        },
+        {
+          "address": "8fe49",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5495"
+        },
+        {
+          "address": "8fe5b",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5497"
+        },
+        {
+          "address": "8fe8b",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5511"
+        },
+        {
+          "address": "90550",
+          "callee": "free",
+          "source": "/home/runner/work/nanolang/nanolang/src/eval.c:5505"
+        }
+      ]
+    }
+  ],
+  "disassembler": "/bin/x86_64-linux-gnu-objdump",
+  "disassembler_version": "GNU objdump (GNU Binutils for Ubuntu) 2.42",
+  "tracing_function_symbols_absent": true,
+  "disabled_trace_allocation_sites_removed": true,
+  "product_executed": false,
+  "performance_speedup_claimed": false,
+  "qualification": false
+}
