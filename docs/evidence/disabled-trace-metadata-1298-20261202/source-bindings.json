@@ -1,0 +1,27 @@
+{
+  "bindings": [
+    {
+      "commit": "53f627d33f4493b1c90f3d904b2418f9fd2a8257",
+      "eval_blob": "ff70ac5405b5f2a1e1e6c4cd540986ad903ac139",
+      "eval_sha256": "1190b86b58639fcd5d15f48e0d23406bf16636e241ea1b46d5ad721b5fa683c2"
+    },
+    {
+      "commit": "23ce40af18445b172bbfdc27d0c77f579927af6a",
+      "eval_blob": "6cf06d4b2c675e2c7236f3993a6f01a59955649f",
+      "eval_sha256": "07d1463f52ad543db4be0a7367f6f8609ca55efe6545a8795f4bc86f67b7c026"
+    },
+    {
+      "commit": "7eb2fbafa4354ac5466ba01811ec0974f711bb55",
+      "eval_blob": "6cf06d4b2c675e2c7236f3993a6f01a59955649f",
+      "eval_sha256": "07d1463f52ad543db4be0a7367f6f8609ca55efe6545a8795f4bc86f67b7c026"
+    },
+    {
+      "commit": "d768f6513753713d09ec6eaf7c35b024527dc94f",
+      "eval_blob": "6cf06d4b2c675e2c7236f3993a6f01a59955649f"
+    }
+  ],
+  "merge_commit": "d768f6513753713d09ec6eaf7c35b024527dc94f",
+  "release_accepted": false,
+  "receipt_production_test_identity_from_parent_merge": true,
+  "argument_run_2b_production_test_inputs_identical_to_7e": true
+}

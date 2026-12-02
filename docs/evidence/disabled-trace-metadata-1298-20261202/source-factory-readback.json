@@ -1,0 +1,72 @@
+[
+  {
+    "compiler": "gcc",
+    "factory": {
+      "terminal": true,
+      "component_only": true,
+      "native_emitter_suite_accepted": false,
+      "release_accepted": false,
+      "timeout_seconds": 300,
+      "ordinary_seconds": 10,
+      "inputs_before": {
+        "/home/runner/work/nanolang/nanolang/bin/nanoc_c": "f6960dee805e34c1e438103f070ece8497d24aa6a05eda6f282710f77636796a",
+        "/home/runner/work/nanolang/nanolang/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+        "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano": "0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62",
+        "/home/runner/work/nanolang/nanolang/src_nano/typecheck.nano": "48a9d27349c0860fb5c74dca6b512904332d60a4f8c1052f912a9110f4751c2f"
+      },
+      "argv": [
+        "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/tmp/nano-native-shadows-_qvkbyli/nanoc_c"
+      ],
+      "exit_code": 0,
+      "image_sha256": "574aca6876385e2479adfd33231d1527b3a53af73eba92b495acf73ebe2d1f85",
+      "factory_command_passed": true,
+      "seconds": 29.822264169999983,
+      "inputs_after": {
+        "/home/runner/work/nanolang/nanolang/bin/nanoc_c": "f6960dee805e34c1e438103f070ece8497d24aa6a05eda6f282710f77636796a",
+        "/home/runner/work/nanolang/nanolang/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+        "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano": "0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62",
+        "/home/runner/work/nanolang/nanolang/src_nano/typecheck.nano": "48a9d27349c0860fb5c74dca6b512904332d60a4f8c1052f912a9110f4751c2f"
+      },
+      "guards_equal": true
+    },
+    "archive_crc_verified": true
+  },
+  {
+    "compiler": "clang",
+    "factory": {
+      "terminal": true,
+      "component_only": true,
+      "native_emitter_suite_accepted": false,
+      "release_accepted": false,
+      "timeout_seconds": 300,
+      "ordinary_seconds": 10,
+      "inputs_before": {
+        "/home/runner/work/nanolang/nanolang/bin/nanoc_c": "54e3821b8df340172dafea4bc44135cf6b759c062ca01c1e0e6f0308e0808367",
+        "/home/runner/work/nanolang/nanolang/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+        "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano": "0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62",
+        "/home/runner/work/nanolang/nanolang/src_nano/typecheck.nano": "48a9d27349c0860fb5c74dca6b512904332d60a4f8c1052f912a9110f4751c2f"
+      },
+      "argv": [
+        "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/tmp/nano-native-shadows-m0_v9wzw/nanoc_c"
+      ],
+      "exit_code": 0,
+      "image_sha256": "8c54fa596f0d6608d96988f65c944df4710b0ecc39a6c63dba8085970ec85623",
+      "factory_command_passed": true,
+      "seconds": 22.409789574,
+      "inputs_after": {
+        "/home/runner/work/nanolang/nanolang/bin/nanoc_c": "54e3821b8df340172dafea4bc44135cf6b759c062ca01c1e0e6f0308e0808367",
+        "/home/runner/work/nanolang/nanolang/tests/test_native_shadow_emitter.py": "220565d5e09692817bb6e0c5346d857b26b9d56c38e7877cf466906d670c78d5",
+        "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano": "0540dbbddf2c22f444be65cd50140932e3b71ffbc0b212bb8eb0fc9aa3435f62",
+        "/home/runner/work/nanolang/nanolang/src_nano/typecheck.nano": "48a9d27349c0860fb5c74dca6b512904332d60a4f8c1052f912a9110f4751c2f"
+      },
+      "guards_equal": true
+    },
+    "archive_crc_verified": true
+  }
+]

@@ -5,11 +5,14 @@ on:
     paths:
       - '.github/workflows/fresh-record-arguments.yml'
       - 'src/eval.c'
+      - 'src/tracing.c'
+      - 'src/tracing.h'
       - 'src/eval/eval_io.c'
       - 'tests/test_eval_io_features.py'
       - 'tests/support/file_write_faults.h'
       - 'Makefile.gnu'
       - 'tests/test_eval_fresh_record_arguments.c'
+      - 'tests/test_eval_assignment_tracing.c'
   workflow_dispatch:
 permissions:
   contents: read

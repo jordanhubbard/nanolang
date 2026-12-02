@@ -8,6 +8,8 @@ on:
       - 'Makefile.gnu'
       - 'src_nano/typecheck.nano'
       - 'src/eval.c'
+      - 'src/tracing.c'
+      - 'src/tracing.h'
       - 'tests/test_eval_fresh_record_arguments.c'
       - 'tests/test_native_shadow_emitter.py'
       - 'tests/selfhost_shadow_emitter.nano'
