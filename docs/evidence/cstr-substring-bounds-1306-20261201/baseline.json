@@ -1,0 +1,33 @@
+{
+  "source": "59356897bd2a6d388686750f4b46bdb69eb2eced2f100f5877679d711072ec8b",
+  "guards_unchanged": true,
+  "commands": [
+    {
+      "label": "baseline-build",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-Isrc",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/baseline.c",
+        "src/runtime/nl_string.c",
+        "src/utf8.c",
+        "-o",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/baseline"
+      ],
+      "limit": 60,
+      "returncode": 0
+    },
+    {
+      "label": "baseline-entry",
+      "argv": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/baseline"
+      ],
+      "limit": 60,
+      "returncode": 1
+    }
+  ]
+}
