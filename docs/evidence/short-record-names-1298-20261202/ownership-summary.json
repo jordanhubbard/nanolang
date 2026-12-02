@@ -1,0 +1,12 @@
+{
+  "run": 46964807355,
+  "head": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "profiles": 5,
+  "zip_bytes": 242919360,
+  "zip_members": 120,
+  "source_hash_comparisons": 20440,
+  "native_images": 60,
+  "darwin_arm64_images": 12,
+  "linux_x64_images": 48,
+  "release_accepted": false
+}

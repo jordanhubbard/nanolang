@@ -8955,3 +8955,11 @@ $(OBJ_DIR)/test_env_record_storage: tests/test_env_record_storage.c src/env.c sr
 test-env-record-storage: $(OBJ_DIR)/test_env_record_storage
 	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_env_record_storage
 test-units: test-env-record-storage
+
+# I check my metadata copy bounds without changing original test recipes.
+.PHONY: test-record-name-copy
+$(OBJ_DIR)/test_record_name_copy: tests/test_record_name_copy.c src/env.c src/eval/value_journal.inc src/eval/record_storage.inc $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $@ tests/test_record_name_copy.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(LDFLAGS)
+test-record-name-copy: $(OBJ_DIR)/test_record_name_copy
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_record_name_copy
+test-units: test-record-name-copy

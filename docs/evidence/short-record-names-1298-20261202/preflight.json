@@ -1,0 +1,40 @@
+{
+  "original_env_rest_identical": true,
+  "original_make_prefix_identical": true,
+  "targets": [
+    "test-journal-resource-storage",
+    "test-env-borrowed-values",
+    "test-eval-record-binding-ownership",
+    "test-eval-value-journal",
+    "test-eval-hashmap-ownership",
+    "test-env-shared-values",
+    "test-eval-result-lifetime",
+    "test-eval-cross-environment-lifetime",
+    "test-eval-fresh-record-returns",
+    "test-eval-record-call-origins",
+    "test-eval-fresh-record-arguments",
+    "test-eval-callable-lifetimes",
+    "test-eval-callable-record-escape",
+    "test-eval-callable-expression-ownership",
+    "test-eval-assignment-tracing",
+    "test-env-string-binding-hint",
+    "test-checker-owned-contexts",
+    "test-eval",
+    "test-parser-spread-ownership",
+    "test-module-rejection-rollback",
+    "test-eval-carrier-collection-scratch",
+    "test-env-record-storage"
+  ],
+  "matrix": {
+    "compiler": [
+      "gcc",
+      "clang"
+    ],
+    "profile": [
+      "normal",
+      "san"
+    ]
+  },
+  "source_sha256": "194bc88385386c69c308e1ed5c19d357a3c0e45a0223daea2c3f7a3eff8404df",
+  "native_executed_locally": false
+}

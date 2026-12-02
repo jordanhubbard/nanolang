@@ -2142,16 +2142,38 @@ static StructCarrierLayout struct_carrier_layout(const char *name, char **fields
     }
     return (StructCarrierLayout){bytes, count ? count * sizeof(Value) : 1};
 }
+#define NANO_SHORT_RECORD_NAMES 1
+static inline void copy_struct_name_bytes(char *destination, const char *source, size_t bytes) {
+#ifndef NANO_DISABLE_SHORT_RECORD_NAMES
+    /* I read and write only the supplied span, including its terminator. */
+    if (bytes <= 16) {
+        if (bytes >= 8) {
+            memcpy(destination, source, 8);
+            memcpy(destination + bytes - 8, source + bytes - 8, 8);
+        } else if (bytes >= 4) {
+            memcpy(destination, source, 4);
+            memcpy(destination + bytes - 4, source + bytes - 4, 4);
+        } else if (bytes >= 2) {
+            memcpy(destination, source, 2);
+            memcpy(destination + bytes - 2, source + bytes - 2, 2);
+        } else if (bytes) {
+            destination[0] = source[0];
+        }
+        return;
+    }
+#endif
+    memcpy(destination, source, bytes);
+}
 static void struct_carrier_initialize(StructValue *record, char *storage, Value *values,
         const char *name, char **fields, int field_count) {
     record->field_names = (char **)storage; record->field_values = values;
     record->field_count = field_count; record->packed_names = true;
     char *next = storage + (size_t)field_count * sizeof(char *);
     size_t length = strlen(name) + 1; record->struct_name = next;
-    memcpy(next, name, length); next += length;
+    copy_struct_name_bytes(next, name, length); next += length;
     for (int i = 0; i < field_count; ++i) {
         length = strlen(fields[i]) + 1; record->field_names[i] = next;
-        memcpy(next, fields[i], length); next += length;
+        copy_struct_name_bytes(next, fields[i], length); next += length;
     }
 }
 /* I preserve independent ordinary allocations for every public constructor. */
