@@ -1,0 +1,101 @@
+{
+  "event": "fresh-string-census",
+  "pid": 6427,
+  "managed_allocations": 3555688,
+  "string_parameters": 582263,
+  "parameters_by_kind": [
+    44905,
+    36412,
+    10364,
+    488042,
+    2509,
+    31
+  ],
+  "necessary_prereq_by_kind": [
+    44905,
+    36412,
+    10364,
+    0,
+    2509,
+    31
+  ],
+  "first_rejection_by_kind": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      488042,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "kind_order": [
+    "literal",
+    "field",
+    "call",
+    "identifier",
+    "prefix",
+    "other"
+  ],
+  "rejection_order": [
+    "shape",
+    "context",
+    "value",
+    "unmanaged",
+    "shared",
+    "bound"
+  ],
+  "necessary_prerequisite_allocation_fractions": [
+    0.012629060817484548,
+    0.010240493541615575,
+    0.0029147664249506706,
+    0.0,
+    0.0007056299652837932,
+    8.71842523865986e-06
+  ],
+  "window": "dispatch-start..report-start",
+  "normal_copy_path_unchanged": true,
+  "ownership_proof_claimed": false,
+  "qualification": false,
+  "original_release_gate_passed": false
+}

@@ -1,0 +1,87 @@
+{
+  "artifact": 15575143234,
+  "archive_bytes": 59125776,
+  "sha256": "03a746c913a8735c0fbcdde99692e6eeefbd6055b9d1b31a1aef4d20fe7ddfcc",
+  "members": 62,
+  "source_guards": 6247,
+  "total_guards": 6264,
+  "images": 11,
+  "exact_counter_only_source": true,
+  "normal_copy_path_unchanged": true,
+  "retained_providers_equal": true,
+  "exact_generated_observer": true,
+  "census": {
+    "event": "fresh-string-census",
+    "pid": 6427,
+    "managed_allocations": 3555688,
+    "string_parameters": 582263,
+    "parameters_by_kind": [
+      44905,
+      36412,
+      10364,
+      488042,
+      2509,
+      31
+    ],
+    "necessary_prereq_by_kind": [
+      44905,
+      36412,
+      10364,
+      0,
+      2509,
+      31
+    ],
+    "first_rejection_by_kind": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        488042,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "qualification": false,
+  "compiler_reproducible_build_claimed": false
+}

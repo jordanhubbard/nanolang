@@ -1,0 +1,10 @@
+{
+  "parent_pid": 4832,
+  "exit_code": 0,
+  "command_timeout": false,
+  "primary_error": null,
+  "elapsed_seconds": 33.15045783900001,
+  "qualification": false,
+  "original_release_gate_passed": false,
+  "output_sha256": "252614604d2b4dee9248b7de464457350939e13b52ae7d86c7d11dc7001a56c6"
+}
