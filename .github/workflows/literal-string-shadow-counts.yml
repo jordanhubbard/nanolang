@@ -1,4 +1,4 @@
-name: Literal STRING allocation census (not release qualification)
+name: Fresh STRING argument classification census (not release qualification)
 
 on:
   push:
@@ -12,10 +12,10 @@ permissions:
 
 jobs:
   diagnostic:
-    name: My literal STRING counter diagnostic (qualification=false)
+    name: My fresh STRING classification diagnostic (qualification=false)
     runs-on: ubuntu-latest
     env:
-      OBSERVER_MODE: literal-counts
+      OBSERVER_MODE: string-kinds
       CC: gcc
       NANO_NATIVE_TEST_CC: gcc
     timeout-minutes: 45
@@ -116,14 +116,14 @@ jobs:
             'static const char *g_owned_string_result;\n'
             'extern unsigned long long nano_diag_gc_allocations;\n'
             'static unsigned long long nano_diag_string_parameters;\n'
-            'static unsigned long long nano_diag_literal_parameters;\n'
-            'static unsigned long long nano_diag_eligible_literals;\n'
-            'static unsigned long long nano_diag_literal_rejects[6];\n'
+            'static unsigned long long nano_diag_kind_parameters[6];\n'
+            'static unsigned long long nano_diag_owned_single_refs[6];\n'
+            'static unsigned long long nano_diag_literal_rejects[6][6];\n'
             'void nano_diag_literal_counts_reset(void) {\n'
             '    nano_diag_gc_allocations = 0;\n'
             '    nano_diag_string_parameters = 0;\n'
-            '    nano_diag_literal_parameters = 0;\n'
-            '    nano_diag_eligible_literals = 0;\n'
+            '    memset(nano_diag_kind_parameters, 0, sizeof nano_diag_kind_parameters);\n'
+            '    memset(nano_diag_owned_single_refs, 0, sizeof nano_diag_owned_single_refs);\n'
             '    memset(nano_diag_literal_rejects, 0, sizeof nano_diag_literal_rejects);\n'
             '}\n'),
            ('src/eval.c',
@@ -144,37 +144,85 @@ jobs:
             '            ASTNode *literal = node && node->type == AST_CALL &&\n'
             '                i >= 0 && i < node->as.call.arg_count && node->as.call.args\n'
             '                ? node->as.call.args[i] : NULL;\n'
-            '            if (literal && literal->type == AST_STRING) {\n'
-            '                ++nano_diag_literal_parameters;\n'
-            '                if (!origins || !(origins[i] & 1u) || !node->checked_function_name ||\n'
-            '                    node->as.call.func_expr || func->is_async || func->is_extern ||\n'
-            '                    func->params[i].type != TYPE_STRING) ++nano_diag_literal_rejects[0];\n'
-            '                else if (g_carrier_environment || env_carrier_scopes_enabled(env) ||\n'
-            '                         g_value_owner != env) ++nano_diag_literal_rejects[1];\n'
-            '                else if (param_value.is_return || param_value.is_break || '
-            'param_value.is_continue ||\n'
-            '                         !param_value.as.string_val) ++nano_diag_literal_rejects[2];\n'
-            '                else if (!gc_is_managed(param_value.as.string_val)) '
-            '++nano_diag_literal_rejects[3];\n'
-            '                else {\n'
-            '                    GCHeader *header = gc_get_header(param_value.as.string_val);\n'
-            '                    if (header->ref_count != 1) ++nano_diag_literal_rejects[4];\n'
-            '                    else if (header->flags & GC_FLAG_ENV_STRING_BOUND) '
-            '++nano_diag_literal_rejects[5];\n'
-            '                    else ++nano_diag_eligible_literals;\n'
-            '                }\n'
+            '            unsigned kind = literal && literal->type == AST_STRING ? 0u :\n'
+            '                literal && literal->type == AST_FIELD_ACCESS ? 1u :\n'
+            '                literal && literal->type == AST_CALL ? 2u :\n'
+            '                literal && literal->type == AST_IDENTIFIER ? 3u :\n'
+            '                literal && literal->type == AST_PREFIX_OP ? 4u : 5u;\n'
+            '            ++nano_diag_kind_parameters[kind];\n'
+            '            if (!literal || !origins || !(origins[i] & 1u) || !node->checked_function_name ||\n'
+            '                node->as.call.func_expr || func->is_async || func->is_extern ||\n'
+            '                func->params[i].type != TYPE_STRING) ++nano_diag_literal_rejects[kind][0];\n'
+            '            else if (g_carrier_environment || env_carrier_scopes_enabled(env) ||\n'
+            '                     g_value_owner != env) ++nano_diag_literal_rejects[kind][1];\n'
+            '            else if (param_value.is_return || param_value.is_break || param_value.is_continue '
+            '||\n'
+            '                     !param_value.as.string_val) ++nano_diag_literal_rejects[kind][2];\n'
+            '            else if (!gc_is_managed(param_value.as.string_val)) '
+            '++nano_diag_literal_rejects[kind][3];\n'
+            '            else {\n'
+            '                GCHeader *header = gc_get_header(param_value.as.string_val);\n'
+            '                if (header->ref_count != 1) ++nano_diag_literal_rejects[kind][4];\n'
+            '                else if (header->flags & GC_FLAG_ENV_STRING_BOUND) '
+            '++nano_diag_literal_rejects[kind][5];\n'
+            '                else ++nano_diag_owned_single_refs[kind];\n'
             '            }\n'
             '            env_define_string_copy'),
            ('src/eval.c',
             '    nl_shadow_observe_phase(observe, "report-start", test_count);',
             '    fprintf(stderr, '
-            '"{\\"event\\":\\"literal-string-census\\",\\"pid\\":%ld,\\"managed_allocations\\":%llu,\\"string_parameters\\":%llu,\\"literal_parameters\\":%llu,\\"eligible_literals\\":%llu,\\"rejected_shape\\":%llu,\\"rejected_context\\":%llu,\\"rejected_value\\":%llu,\\"rejected_unmanaged\\":%llu,\\"rejected_shared\\":%llu,\\"rejected_bound\\":%llu}\\n",\n'
-            '        (long)getpid(), nano_diag_gc_allocations, nano_diag_string_parameters,\n'
-            '        nano_diag_literal_parameters, nano_diag_eligible_literals,\n'
-            '        nano_diag_literal_rejects[0], nano_diag_literal_rejects[1], '
-            'nano_diag_literal_rejects[2],\n'
-            '        nano_diag_literal_rejects[3], nano_diag_literal_rejects[4], '
-            'nano_diag_literal_rejects[5]);\n'
+            '"{\\"event\\":\\"fresh-string-census\\",\\"pid\\":%ld,\\"managed_allocations\\":%llu,\\"string_parameters\\":%llu,\\"parameters_by_kind\\":[%llu,%llu,%llu,%llu,%llu,%llu],\\"necessary_prereq_by_kind\\":[%llu,%llu,%llu,%llu,%llu,%llu],\\"first_rejection_by_kind\\":[[%llu,%llu,%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu,%llu,%llu],[%llu,%llu,%llu,%llu,%llu,%llu]]}\\n",\n'
+            '        (long)getpid(),\n'
+            '        nano_diag_gc_allocations,\n'
+            '        nano_diag_string_parameters,\n'
+            '        nano_diag_kind_parameters[0],\n'
+            '        nano_diag_kind_parameters[1],\n'
+            '        nano_diag_kind_parameters[2],\n'
+            '        nano_diag_kind_parameters[3],\n'
+            '        nano_diag_kind_parameters[4],\n'
+            '        nano_diag_kind_parameters[5],\n'
+            '        nano_diag_owned_single_refs[0],\n'
+            '        nano_diag_owned_single_refs[1],\n'
+            '        nano_diag_owned_single_refs[2],\n'
+            '        nano_diag_owned_single_refs[3],\n'
+            '        nano_diag_owned_single_refs[4],\n'
+            '        nano_diag_owned_single_refs[5],\n'
+            '        nano_diag_literal_rejects[0][0],\n'
+            '        nano_diag_literal_rejects[0][1],\n'
+            '        nano_diag_literal_rejects[0][2],\n'
+            '        nano_diag_literal_rejects[0][3],\n'
+            '        nano_diag_literal_rejects[0][4],\n'
+            '        nano_diag_literal_rejects[0][5],\n'
+            '        nano_diag_literal_rejects[1][0],\n'
+            '        nano_diag_literal_rejects[1][1],\n'
+            '        nano_diag_literal_rejects[1][2],\n'
+            '        nano_diag_literal_rejects[1][3],\n'
+            '        nano_diag_literal_rejects[1][4],\n'
+            '        nano_diag_literal_rejects[1][5],\n'
+            '        nano_diag_literal_rejects[2][0],\n'
+            '        nano_diag_literal_rejects[2][1],\n'
+            '        nano_diag_literal_rejects[2][2],\n'
+            '        nano_diag_literal_rejects[2][3],\n'
+            '        nano_diag_literal_rejects[2][4],\n'
+            '        nano_diag_literal_rejects[2][5],\n'
+            '        nano_diag_literal_rejects[3][0],\n'
+            '        nano_diag_literal_rejects[3][1],\n'
+            '        nano_diag_literal_rejects[3][2],\n'
+            '        nano_diag_literal_rejects[3][3],\n'
+            '        nano_diag_literal_rejects[3][4],\n'
+            '        nano_diag_literal_rejects[3][5],\n'
+            '        nano_diag_literal_rejects[4][0],\n'
+            '        nano_diag_literal_rejects[4][1],\n'
+            '        nano_diag_literal_rejects[4][2],\n'
+            '        nano_diag_literal_rejects[4][3],\n'
+            '        nano_diag_literal_rejects[4][4],\n'
+            '        nano_diag_literal_rejects[4][5],\n'
+            '        nano_diag_literal_rejects[5][0],\n'
+            '        nano_diag_literal_rejects[5][1],\n'
+            '        nano_diag_literal_rejects[5][2],\n'
+            '        nano_diag_literal_rejects[5][3],\n'
+            '        nano_diag_literal_rejects[5][4],\n'
+            '        nano_diag_literal_rejects[5][5]);\n'
             '    nl_shadow_observe_phase(observe, "report-start", test_count);'),
            ('src/main.c',
             '        nl_shadow_observe_phase(observe, "dispatch-start", shadow_seconds);',
@@ -237,7 +285,7 @@ jobs:
           sources=[root/n for n in names if n and (root/n).is_file()]
           paths=list(dict.fromkeys(sources+images+tools+[Path(__file__)]))
           before={str(p):sha(p) for p in paths};save('identities-before.json',before)
-          mode=os.environ['OBSERVER_MODE'];assert mode=='literal-counts'
+          mode=os.environ['OBSERVER_MODE'];assert mode=='string-kinds'
           assert sha(root/'bin/nanoc_c')==(q/'observed-seed.sha256').read_text().strip()
           assert sha(q/'retained-original-nanoc_c')==(q/'retained-seed.sha256').read_text().strip()
           cache=Path(os.environ.get('NANO_BUILD_CACHE',str(root/'obj/module_cache')))
@@ -251,7 +299,7 @@ jobs:
               command=list(map(str,[root/'bin/nanoc_c',root/'tests/selfhost_shadow_emitter.nano','-o',output]))
               env=dict(os.environ,TMPDIR=str(directory),NANO_SHADOW_TIMEOUT_SECONDS='60',NANO_SHADOW_PHASE_TRACE='1')
               keys=['CC','CFLAGS','LDFLAGS','NANO_BUILD_CACHE','TMPDIR','PATH','DEVELOPER_DIR','SDKROOT','NANO_SHADOW_TIMEOUT_SECONDS','NANO_SHADOW_PHASE_TRACE','NANO_SHADOW_TRACE']
-              save('invocation.json',dict(product_revision=revision,observer_revision=os.environ['OBSERVER_REVISION'],command=command,cwd=str(root),environment={n:env.get(n) for n in keys},host=list(platform.uname()),shadow_seconds=60,command_seconds=300,original_release_shadow_seconds=10,qualification=False,run_count=1,observer_mode=mode,cache_context='Pinned53f counter-only observer with normal copy path unchanged; distinct rebuilt compiler image and fresh worker/cache/support. I count eligible direct STRING literal parameter copies and successful managed allocations before any adoption change. No cross-image timing, ordinary10 pass, historical replay or qualification claim.'))
+              save('invocation.json',dict(product_revision=revision,observer_revision=os.environ['OBSERVER_REVISION'],command=command,cwd=str(root),environment={n:env.get(n) for n in keys},host=list(platform.uname()),shadow_seconds=60,command_seconds=300,original_release_shadow_seconds=10,qualification=False,run_count=1,observer_mode=mode,cache_context='Pinned53f counter-only observer with normal copy path unchanged; distinct rebuilt compiler image and fresh worker/cache/support. I classify STRING arguments by AST kind and count owned-origin/unbound/single-ref prerequisites before any adoption proof or change. No cross-image timing, ordinary10 pass, historical replay or qualification claim.'))
               # I preserve the original factory's absolute input, pipes, private
               # TMPDIR, process session and 300-second communicate bound.
               process=subprocess.Popen(command,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
@@ -305,16 +353,19 @@ jobs:
           save('phase-readback.json',dict(product_revision=revision,parent_pid=status['parent_pid'],child_pid=supervisor['child_pid'],selected_tests=1139,observer_mode=mode,aggregate_success=True,phases=events,observed_intervals_seconds=[dict(start=a['phase'],end=b['phase'],seconds=(ns(b)-ns(a))/1e9) for a,b in zip(events,events[1:])],qualification=False,original_release_gate_passed=False))
           census=[];offset=0
           while True:
-              offset=stderr.find('{"event":"literal-string-census"',offset)
+              offset=stderr.find('{"event":"fresh-string-census"',offset)
               if offset<0:break
               row,size=decoder.raw_decode(stderr[offset:]);census.append(row);offset+=size
           assert len(census)==1 and census[0]['pid']==supervisor['child_pid']
           counts=census[0]
-          assert all(isinstance(counts[n],int) and counts[n]>=0 for n in ['eligible_literals','literal_parameters','string_parameters','managed_allocations'])
-          assert counts['eligible_literals']<=counts['literal_parameters']<=counts['string_parameters']
-          assert counts['eligible_literals']+sum(counts[n] for n in counts if n.startswith('rejected_'))==counts['literal_parameters']
-          assert counts['managed_allocations']>0
-          save('literal-census.json',dict(**counts,eligible_copy_fraction_of_window_allocations=counts['eligible_literals']/counts['managed_allocations'],window='dispatch-start..report-start',normal_copy_path_unchanged=True,qualification=False,original_release_gate_passed=False))
+          assert isinstance(counts['managed_allocations'],int) and counts['managed_allocations']>0
+          parameters=counts['parameters_by_kind'];owned=counts['necessary_prereq_by_kind'];rejected=counts['first_rejection_by_kind']
+          assert len(parameters)==len(owned)==len(rejected)==6 and all(len(row)==6 for row in rejected)
+          assert all(isinstance(n,int) and n>=0 for n in parameters+owned+[n for row in rejected for n in row])
+          assert sum(parameters)==counts['string_parameters']
+          assert all(a<=b for a,b in zip(owned,parameters))
+          assert all(a+sum(row)==b for a,b,row in zip(owned,parameters,rejected))
+          save('string-kinds-census.json',dict(**counts,kind_order=['literal','field','call','identifier','prefix','other'],rejection_order=['shape','context','value','unmanaged','shared','bound'],necessary_prerequisite_allocation_fractions=[n/counts['managed_allocations'] for n in owned],window='dispatch-start..report-start',normal_copy_path_unchanged=True,ownership_proof_claimed=False,qualification=False,original_release_gate_passed=False))
           print(json.dumps(counts,indent=2))
           PY
           python3 .test_output/shadow-completion-diagnostic/run.py
@@ -322,7 +373,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: literal-string-counts-${{ github.sha }}
+          name: string-kind-counts-${{ github.sha }}
           path: |
             .test_output/shadow-completion-diagnostic
             .test_output/capture-assembler-ci

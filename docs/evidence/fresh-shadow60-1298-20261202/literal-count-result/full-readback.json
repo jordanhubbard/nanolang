@@ -1,0 +1,30 @@
+{
+  "artifact": 15574284806,
+  "archive_bytes": 59124323,
+  "sha256": "0a7bd56987e7e6de09df2763c9b19a67056097c1c31e4df0bc8d20c5c8279814",
+  "members": 62,
+  "source_guards": 6247,
+  "total_guards": 6264,
+  "images": 11,
+  "exact_counter_only_source": true,
+  "normal_copy_path_unchanged": true,
+  "retained_providers_equal": true,
+  "exact_generated_observer": true,
+  "census": {
+    "event": "literal-string-census",
+    "pid": 6436,
+    "managed_allocations": 3555688,
+    "string_parameters": 582263,
+    "literal_parameters": 44905,
+    "eligible_literals": 44905,
+    "rejected_shape": 0,
+    "rejected_context": 0,
+    "rejected_value": 0,
+    "rejected_unmanaged": 0,
+    "rejected_shared": 0,
+    "rejected_bound": 0
+  },
+  "fraction_of_managed_allocations": 0.012629060817484548,
+  "qualification": false,
+  "compiler_reproducible_build_claimed": false
+}

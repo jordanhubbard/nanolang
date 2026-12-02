@@ -1,0 +1,19 @@
+{
+  "event": "literal-string-census",
+  "pid": 6436,
+  "managed_allocations": 3555688,
+  "string_parameters": 582263,
+  "literal_parameters": 44905,
+  "eligible_literals": 44905,
+  "rejected_shape": 0,
+  "rejected_context": 0,
+  "rejected_value": 0,
+  "rejected_unmanaged": 0,
+  "rejected_shared": 0,
+  "rejected_bound": 0,
+  "eligible_copy_fraction_of_window_allocations": 0.012629060817484548,
+  "window": "dispatch-start..report-start",
+  "normal_copy_path_unchanged": true,
+  "qualification": false,
+  "original_release_gate_passed": false
+}

@@ -1,0 +1,16 @@
+{
+  "product_revision": "53f627d33f4493b1c90f3d904b2418f9fd2a8257",
+  "original": {
+    "src/eval.c": "1190b86b58639fcd5d15f48e0d23406bf16636e241ea1b46d5ad721b5fa683c2",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/runtime/gc.c": "08ffb8e1736d2d46a4a4553711d6f83adbc171058ed248b08c0d2b3506400ffa"
+  },
+  "derivative": {
+    "src/eval.c": "952b9b31cd9a9395c050b5ac82a2da12acb873939d27d9ea5e00b2f0e036ee3e",
+    "src/main.c": "e6383a5325582d397a6f69b6beb6436481dbe9408bb835184e6a7fe8e355ffcc",
+    "src/runtime/gc.c": "3e28a75234fb5b80db8ea19fefcb401e68d49994ca9ab56b9e36539620d46563"
+  },
+  "counter_edits_only": true,
+  "normal_copy_path_unchanged": true,
+  "qualification": false
+}

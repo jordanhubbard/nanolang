@@ -1,0 +1,133 @@
+{
+  "product_revision": "53f627d33f4493b1c90f3d904b2418f9fd2a8257",
+  "parent_pid": 4841,
+  "child_pid": 6436,
+  "selected_tests": 1139,
+  "observer_mode": "literal-counts",
+  "aggregate_success": true,
+  "phases": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 6436,
+      "clock_ok": true,
+      "monotonic_seconds": 161,
+      "monotonic_nanoseconds": 487868927,
+      "value": 60
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 6436,
+      "clock_ok": true,
+      "monotonic_seconds": 170,
+      "monotonic_nanoseconds": 27893713,
+      "value": 1139
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 6436,
+      "clock_ok": true,
+      "monotonic_seconds": 170,
+      "monotonic_nanoseconds": 27897378,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-returned",
+      "pid": 6436,
+      "clock_ok": true,
+      "monotonic_seconds": 171,
+      "monotonic_nanoseconds": 125769234,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "completion-written",
+      "pid": 6436,
+      "clock_ok": true,
+      "monotonic_seconds": 171,
+      "monotonic_nanoseconds": 125803796,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "flush-start",
+      "pid": 6436,
+      "clock_ok": true,
+      "monotonic_seconds": 171,
+      "monotonic_nanoseconds": 125806000,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "flush-end",
+      "pid": 6436,
+      "clock_ok": true,
+      "monotonic_seconds": 171,
+      "monotonic_nanoseconds": 125808784,
+      "value": 0
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 4841,
+      "child_pid": 6436,
+      "clock_ok": true,
+      "monotonic_seconds": 171,
+      "monotonic_nanoseconds": 378085513,
+      "wait_result": 6436,
+      "wait_status": 0,
+      "reaped": true,
+      "signal": 0,
+      "exit_code": 0,
+      "parent_timeout": false,
+      "clock_failure": false,
+      "completed": true,
+      "deadline_seconds": 60,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 161,
+      "parent_start_nanoseconds": 487803538
+    }
+  ],
+  "observed_intervals_seconds": [
+    {
+      "start": "dispatch-start",
+      "end": "report-start",
+      "seconds": 8.540024786
+    },
+    {
+      "start": "report-start",
+      "end": "report-returned",
+      "seconds": 3.665e-06
+    },
+    {
+      "start": "report-returned",
+      "end": "dispatch-returned",
+      "seconds": 1.097871856
+    },
+    {
+      "start": "dispatch-returned",
+      "end": "completion-written",
+      "seconds": 3.4562e-05
+    },
+    {
+      "start": "completion-written",
+      "end": "flush-start",
+      "seconds": 2.204e-06
+    },
+    {
+      "start": "flush-start",
+      "end": "flush-end",
+      "seconds": 2.784e-06
+    },
+    {
+      "start": "flush-end",
+      "end": "supervisor-status",
+      "seconds": 0.252276729
+    }
+  ],
+  "qualification": false,
+  "original_release_gate_passed": false
+}
