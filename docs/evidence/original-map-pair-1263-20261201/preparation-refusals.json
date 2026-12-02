@@ -1,0 +1,21 @@
+{
+  "changed_original_compressed_chunk_refused": true,
+  "missing_host_closure_refused": true,
+  "failure_verdict": {
+    "terminal": true,
+    "commands": [],
+    "roles": {},
+    "ordinary_seconds": 10,
+    "build_seconds": 600,
+    "run_seconds": 60,
+    "new_bootstrap": false,
+    "paired_five_routes_accepted": false,
+    "current_producer_accepted": false,
+    "release_accepted": false,
+    "exception": "ValueError('I refuse my original map pair: my admitted producer metadata changed.')",
+    "inputs_after": {},
+    "all_guards_match": true,
+    "owned_cleanup": null
+  },
+  "product_executed": false
+}

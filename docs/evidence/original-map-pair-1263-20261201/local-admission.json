@@ -1,0 +1,29 @@
+{
+  "disks": [
+    {
+      "path": "/home/jkh/.worktrees/nanolang/original-map-pair-1263-20261201",
+      "free": 1736373972992,
+      "total": 4031871553536
+    },
+    {
+      "path": "/tmp",
+      "free": 1736373972992,
+      "total": 4031871553536
+    },
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp",
+      "free": 30882897920,
+      "total": 1093986078720
+    },
+    {
+      "path": "/var/cache/apt",
+      "free": 1736373972992,
+      "total": 4031871553536
+    }
+  ],
+  "memory": {
+    "MemTotal": 130660773888,
+    "MemAvailable": 83228372992
+  },
+  "cpus": 20
+}

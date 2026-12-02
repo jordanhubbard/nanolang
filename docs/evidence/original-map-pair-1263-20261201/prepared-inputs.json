@@ -1,0 +1,88 @@
+{
+  "producer_revision": "5be26e7477bbca021c9d37b459a835bf267773c5",
+  "original_archive_revision": "428f6a2d1c347e1c696230da3ea71895ff64e744",
+  "producer_run": 46646740088,
+  "producer_artifact": 15491462118,
+  "producer_zip_sha256": "b29cb41e40a3ec736958522dda67f7d191de37446f94b8f10e2f7742ee97c5bc",
+  "producer_sha256": "04a44db81c65c3052ddb7e836a7633de8a92007684c3ae63d5df5b642bbb57f1",
+  "original_archive_manifest_sha256": "d22a3e68664b7de7f3645f6b7f9e47e5eade80a3ec76e053601a794a544fcbbe",
+  "producer_bootstrap_steps": 17,
+  "producer_native_methods": 36,
+  "producer_emitter_methods": 0,
+  "producer_emitter_accepted": false,
+  "producer_root": "/home/runner/work/nanolang/nanolang",
+  "producer_hosts": {
+    "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-28022bb712ea1e51a68558c68e5dc4cf592b1daae43921e207897e88a11c7815/.nano-gen-TJJJVM/libfile_source_catalog.so": "0f48e9f38a487b8e8c3782eadefffe4a435c5a37601592e03fa2b523d25515a1",
+    "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-8d03a728ac61553124de317b63296fd0e8546cbf6de3baa969550294aaf1f83f/.nano-gen-QH2f44/libstd.so": "261e1635dde32ab81be766cc1e959e2216ec0143586284543cc3d61049fabafd",
+    "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-c3ed3fb2944c3da1e159167877bf9ba6b1021554180964d8c4a77fd1c056170d/.nano-gen-IVFHtu/libfile_product.so": "c1d18fadb25a064cd27487bb08527f372d00a381bf97406a0b7ba317598fbf5a",
+    "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-d44b20b5bbf222092c3155e5fc53fdb616106e95db224f2845490819d5517ce0/.nano-gen-9t8xAI/libfile_source_inputs.so": "93160044e9ec5a8a77201a7b2acaac74cdd235ee8447082673745fc7e5ab30e3",
+    "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-e29ed75f66c105a471fbe916524a86109e5ead5da3e3bf196801736791433e4e/.nano-gen-CwrukE/libcompiler_support.so": "d413eefb110d07b4eb83623722654ed465d64e366b8574a2191af47401f8689e",
+    "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-ec55e1f8eb7e3285e6068209faa8bdd49107c72832bf05f90148b92b193c817e/.nano-gen-HPc6fr/libnanoisa.so": "ffbca412a199fb9a19c106c0afad258d8d1bdc5e6def1d2d3b06d683c5ebc496"
+  },
+  "new_bootstrap": false,
+  "product_executed": false,
+  "paired_five_routes_accepted": false,
+  "release_accepted": false,
+  "files": {
+    "hosts/obj/module_cache/v2-28022bb712ea1e51a68558c68e5dc4cf592b1daae43921e207897e88a11c7815/.nano-gen-TJJJVM/libfile_source_catalog.so": {
+      "bytes": 62144,
+      "sha256": "0f48e9f38a487b8e8c3782eadefffe4a435c5a37601592e03fa2b523d25515a1"
+    },
+    "hosts/obj/module_cache/v2-8d03a728ac61553124de317b63296fd0e8546cbf6de3baa969550294aaf1f83f/.nano-gen-QH2f44/libstd.so": {
+      "bytes": 37728,
+      "sha256": "261e1635dde32ab81be766cc1e959e2216ec0143586284543cc3d61049fabafd"
+    },
+    "hosts/obj/module_cache/v2-c3ed3fb2944c3da1e159167877bf9ba6b1021554180964d8c4a77fd1c056170d/.nano-gen-IVFHtu/libfile_product.so": {
+      "bytes": 1652808,
+      "sha256": "c1d18fadb25a064cd27487bb08527f372d00a381bf97406a0b7ba317598fbf5a"
+    },
+    "hosts/obj/module_cache/v2-d44b20b5bbf222092c3155e5fc53fdb616106e95db224f2845490819d5517ce0/.nano-gen-9t8xAI/libfile_source_inputs.so": {
+      "bytes": 164808,
+      "sha256": "93160044e9ec5a8a77201a7b2acaac74cdd235ee8447082673745fc7e5ab30e3"
+    },
+    "hosts/obj/module_cache/v2-e29ed75f66c105a471fbe916524a86109e5ead5da3e3bf196801736791433e4e/.nano-gen-CwrukE/libcompiler_support.so": {
+      "bytes": 259408,
+      "sha256": "d413eefb110d07b4eb83623722654ed465d64e366b8574a2191af47401f8689e"
+    },
+    "hosts/obj/module_cache/v2-ec55e1f8eb7e3285e6068209faa8bdd49107c72832bf05f90148b92b193c817e/.nano-gen-HPc6fr/libnanoisa.so": {
+      "bytes": 1967816,
+      "sha256": "ffbca412a199fb9a19c106c0afad258d8d1bdc5e6def1d2d3b06d683c5ebc496"
+    },
+    "original/baseline.nano": {
+      "bytes": 568440,
+      "sha256": "e2ad4f5e935f57b9b619d7ddcaf1ba7b178f5e592440d4fc04a477666be47772"
+    },
+    "original/baseline/owned_cleanup.py": {
+      "bytes": 2072,
+      "sha256": "0cac65c73a168d790ee424ad5209afcaec9e86acb0ad6b7ee9c7bca76f72586b"
+    },
+    "original/binding.json": {
+      "bytes": 1649,
+      "sha256": "8fb79d2ce19f839f0d5e11cb436d612bb98ad371828abce51c0959a7a74d7b95"
+    },
+    "original/candidate.nano": {
+      "bytes": 558833,
+      "sha256": "48a9d27349c0860fb5c74dca6b512904332d60a4f8c1052f912a9110f4751c2f"
+    },
+    "original/cases.json": {
+      "bytes": 13395,
+      "sha256": "82f8fdf7ff42e6229b2970e43ae48c8c7614022d495b9a1452ccf0b7e6d597e5"
+    },
+    "original/harness.nano": {
+      "bytes": 22824,
+      "sha256": "d4fb122c3ded6c7ac156b6c106b023515ec534217bc22d4a98e69f710708613f"
+    },
+    "original/qualify.py": {
+      "bytes": 8224,
+      "sha256": "ba8bd5fffc4465d376eaeea97fcebde45299ca2eae4d15163baba948590a3ded"
+    },
+    "producer/bootstrap.json": {
+      "bytes": 159039,
+      "sha256": "59321643f22a01e49868ea9974ab7eaf27820c98eb208f51f902329065cfd18d"
+    },
+    "producer/nanoc_stage2": {
+      "bytes": 21197368,
+      "sha256": "04a44db81c65c3052ddb7e836a7633de8a92007684c3ae63d5df5b642bbb57f1"
+    }
+  }
+}

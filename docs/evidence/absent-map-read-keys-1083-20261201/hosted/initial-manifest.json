@@ -1,0 +1,15 @@
+{
+  "run-pty4ztkr-commands.json.gz": "82e7ca4b2d941ee9c53da809598dd48724e93f61d33904f741fe1ce675ec27ab",
+  "summary.json": "39ee9e7ff5524419a16c5b7e73f36bfd74c9f49b11254847307fb0020d2441ae",
+  "corrected-tests.stderr": "33b090eaf4fdc9c448e413e54de0c17ecbe39a6947650399038f87eb1fa9d4d6",
+  "adjacent-tests.stderr": "fd530469b160169188b033cd0c823fa00ac5230f69ad6eebdec36ef4a55bde44",
+  "build-result.json.gz": "dc4f0cabd4aab2d1e9bc097bbdc86e132b519008163e942fbae6984a7523eb61",
+  "run-e0jbjyeo-commands.json.gz": "be6b547290335bce665fc57d127e530969af0305cdc82902075a6073f7bba8aa",
+  "README.md": "205c8c7879327e346280c52d1b53d1605540c9f63f41fe243f6a1b63f02693af",
+  "tests.stderr.gz": "39668d2e29c7dbbec3b4af197aae8b2dc0bbcbae2715af82509b208523a20252",
+  "claude-review.md": "f92548a980fed4e43dde465610be0d70b2a09c67dc4ed39d85cb7be728ee7df4",
+  "run-ch11d6gi-commands.json.gz": "df9ea24b7af004002eb659a2630cbd544bd14256e8f1ed14d0cb26c90910d4e9",
+  "build-inputs.json.gz": "7f919d1f76bc5a9be72cca4157fe5d38c0f7d5fdf26ba6e57436f928b31a0d64",
+  "initial-call-harnesses.json.gz": "7010fe922ad8ddcebc132b2df5f4b38a748077f9c24791d5a8fdb09e89440d6f",
+  "present-tests.stderr": "d41dddc37639a6b7d6a806f2672765ff88878375fe5f5f5b266ab3260874a116"
+}
