@@ -1,0 +1,16 @@
+{
+  "baseline": "30996ea94e04c442c24dacbaf59fd5d668a5c790",
+  "exact_expected_difference_paths": [
+    "Makefile.gnu",
+    "src/eval.c",
+    "src/eval/eval_io.c",
+    "tests/test_eval_assignment_tracing.c",
+    "tests/test_eval_fresh_record_arguments.c",
+    "tests/test_eval_io_features.py"
+  ],
+  "only_additional_shared_path": "tests/test_eval_assignment_tracing.c",
+  "baseline_evaluator_unchanged": true,
+  "final_evaluator_only_guard_preserved": true,
+  "product_executed": false,
+  "qualification": false
+}
