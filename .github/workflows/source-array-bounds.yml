@@ -2,10 +2,13 @@ name: Source array bounds qualification
 
 on:
   push:
-    branches: [work/5.1-source-array-bounds-1303-20261201, work/5.1-source-bounds-qualification-1303-20261201, work/5.1-source-bounds-capture-1303-20261201]
+    branches: [work/5.1-source-array-bounds-1303-20261201, work/5.1-source-bounds-qualification-1303-20261201, work/5.1-source-bounds-capture-1303-20261201, work/5.1-map-prefix-deadline-1298-20261201]
     paths:
       - '.github/workflows/source-array-bounds.yml'
       - 'Makefile.gnu'
+      - 'src_nano/typecheck.nano'
+      - 'tests/test_native_shadow_emitter.py'
+      - 'tests/selfhost_shadow_emitter.nano'
       - 'src/nanovirt/**'
       - 'src_nano/compiler/nanoisa_codegen.nano'
       - 'src_nano/compiler/nanoisa_borrows.nano'
@@ -110,6 +113,55 @@ jobs:
       - name: Select my verified native capture assembler
         timeout-minutes: 15
         uses: ./.github/actions/setup-capture-assembler
+      - name: Preserve my original C-seed emitter-fixture factory deadline
+        timeout-minutes: 7
+        run: |
+          python3 .test_output/source-array-bounds-qualification/require-headroom.py before-original-factory
+          python3 - <<'PYFACTORY'
+          import hashlib, json, os, shutil, tempfile, time
+          from pathlib import Path
+          from tests.test_native_shadow_emitter import NativeShadowEmitter, ROOT
+          evidence = ROOT / '.test_output/source-array-bounds-qualification'
+          assert 'NANO_SHADOW_TIMEOUT_SECONDS' not in os.environ
+          inputs = [ROOT / 'bin/nanoc_c', ROOT / 'tests/test_native_shadow_emitter.py',
+                    ROOT / 'tests/selfhost_shadow_emitter.nano', ROOT / 'src_nano/typecheck.nano']
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          before = {str(path): digest(path) for path in inputs}
+          state = dict(terminal=False, component_only=True, native_emitter_suite_accepted=False,
+                       release_accepted=False, timeout_seconds=300, ordinary_seconds=10,
+                       inputs_before=before)
+          start = time.monotonic()
+          try:
+              with tempfile.TemporaryDirectory(prefix='nano-native-shadows-') as temporary:
+                  NativeShadowEmitter.directory = Path(temporary)
+                  binary = NativeShadowEmitter.directory / 'nanoc_c'
+                  argv = [ROOT / 'bin/nanoc_c', ROOT / 'tests/selfhost_shadow_emitter.nano', '-o', binary]
+                  state['argv'] = list(map(str, argv))
+                  result = NativeShadowEmitter.run_command(argv, 300)
+                  (evidence / 'original-factory.stdout').write_text(result.stdout)
+                  (evidence / 'original-factory.stderr').write_text(result.stderr)
+                  state['exit_code'] = result.returncode
+                  assert result.returncode == 0, result.stderr
+                  shutil.copy2(binary, evidence / 'original-cseed-emitter')
+                  state['image_sha256'] = digest(evidence / 'original-cseed-emitter')
+                  state['factory_command_passed'] = True
+          except BaseException as error:
+              state['exception'] = repr(error)
+              for stream in ['stdout', 'stderr']:
+                  raw = getattr(error, stream, None)
+                  if raw is not None:
+                      if isinstance(raw, bytes): raw = raw.decode(errors='replace')
+                      (evidence / ('original-factory.' + stream)).write_text(raw)
+              raise
+          finally:
+              state['seconds'] = time.monotonic() - start
+              state['inputs_after'] = {str(path): digest(path) for path in inputs}
+              state['guards_equal'] = state['inputs_before'] == state['inputs_after']
+              state['factory_command_passed'] = bool(state.get('factory_command_passed') and state['guards_equal'])
+              state['terminal'] = True
+              (evidence / 'original-factory.json').write_text(json.dumps(state, indent=2) + '\n')
+              assert state['guards_equal']
+          PYFACTORY
       - name: Build my changed NanoLang emitter with original shadow and command limits
         timeout-minutes: 7
         run: |
