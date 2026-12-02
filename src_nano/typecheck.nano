@@ -48,7 +48,7 @@ let mut tc_enclosing_function: string = ""
 let mut tc_enclosing_return: string = "void"
 
 # I index one completed global prefix during sequential advisory checking.
-let mut tc_global_prefix_names: array<string> = []
+let mut tc_global_prefix_names: HashMap<string, int> = (map_new)
 let mut tc_global_prefix_count: int = 0
 let mut tc_global_prefix_active: bool = false
 
@@ -9207,7 +9207,7 @@ shadow resource_check_function_context {
 fn tc_global_prefix_clear() -> void {
     set tc_global_prefix_active false
     set tc_global_prefix_count 0
-    set tc_global_prefix_names []
+    set tc_global_prefix_names (map_new)
 }
 
 fn tc_global_prefix_begin(symbols: array<Symbol>) -> void {
@@ -9216,7 +9216,7 @@ fn tc_global_prefix_begin(symbols: array<Symbol>) -> void {
     if (or (< count 0) (> count 4294967295)) { return }
     let mut index: int = 0
     while (< index count) {
-        set tc_global_prefix_names (array_push tc_global_prefix_names (at symbols index).name)
+        (map_set tc_global_prefix_names (at symbols index).name index)
         set index (+ index 1)
     }
     set tc_global_prefix_count count
@@ -9225,11 +9225,7 @@ fn tc_global_prefix_begin(symbols: array<Symbol>) -> void {
 
 fn tc_global_prefix_last(name: string) -> int {
     if (not tc_global_prefix_active) { return -1 }
-    let mut index: int = (- (array_length tc_global_prefix_names) 1)
-    while (>= index 0) {
-        if (== (at tc_global_prefix_names index) name) { return index }
-        set index (- index 1)
-    }
+    if (map_has tc_global_prefix_names name) { return (map_get tc_global_prefix_names name) }
     return -1
 }
 
