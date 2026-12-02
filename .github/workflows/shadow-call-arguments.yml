@@ -2,7 +2,7 @@ name: Checked shadow call arguments
 
 on:
   push:
-    branches: [fix/5.1-shadow-call-arguments, work/5.1-fresh-call-arguments-1298-20261202]
+    branches: [fix/5.1-shadow-call-arguments, work/5.1-fresh-call-arguments-1298-20261202, work/5.1-disabled-trace-metadata-1298-20261202]
     paths:
       - '.github/workflows/shadow-call-arguments.yml'
       - 'src/eval.c'
@@ -101,7 +101,7 @@ jobs:
         if: always() && steps.providers.outcome == 'success'
         run: |
           set -o pipefail
-          make -f Makefile.gnu -j2 CC="$CC" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" test-eval \
+          make -f Makefile.gnu -j2 CC="$CC" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" test-eval test-eval-assignment-tracing \
             2>&1 | tee .test_output/shadow-call-arguments/eval.log
       - name: Retain complete original array alias regression routes
         if: always() && steps.providers.outcome == 'success'

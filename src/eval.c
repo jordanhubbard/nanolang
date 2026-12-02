@@ -5364,6 +5364,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
         return create_void();
     }
 
+#ifdef TRACING_ENABLED
     /* Trace function call */
     const char **param_names = NULL;
     if (func->params) {
@@ -5376,6 +5377,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     trace_function_call(name, args, node->as.call.arg_count, param_names, 
                         node->line, node->column);
     if (param_names) free(param_names);
+#endif
 
     /* Create new environment for function */
     Environment *saved_value_owner = g_value_owner;
