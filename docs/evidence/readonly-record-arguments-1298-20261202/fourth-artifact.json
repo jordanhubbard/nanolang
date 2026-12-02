@@ -1,0 +1,20 @@
+{
+  "id": 15591819615,
+  "node_id": "MDg6QXJ0aWZhY3QxNTU5MTgxOTYxNQ==",
+  "name": "readonly-record-census-6ac907f2cd160152a9f249822848ffdb0cf1dba5",
+  "size_in_bytes": 34631890,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15591819615",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15591819615/zip",
+  "expired": false,
+  "digest": "sha256:a75f54958629d354a17ce18b6cfe4743aa612a07026bb46101c4ead6d4167b59",
+  "created_at": "2026-12-02T10:22:05Z",
+  "updated_at": "2026-12-02T10:22:05Z",
+  "expires_at": "2026-12-16T10:22:01Z",
+  "workflow_run": {
+    "id": 46859845054,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-readonly-record-arguments-1298-20261202",
+    "head_sha": "6ac907f2cd160152a9f249822848ffdb0cf1dba5"
+  }
+}

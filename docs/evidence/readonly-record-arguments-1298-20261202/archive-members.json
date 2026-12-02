@@ -1,0 +1,117 @@
+[
+  {
+    "path": ".test_output/readonly-record-census/admission-initial.json",
+    "size": 533,
+    "sha256": "f9c7f3d7be2e68250f1474c194a5b344ad9914b340c2f135229c8aa2a5c46ab4"
+  },
+  {
+    "path": ".test_output/readonly-record-census/build.log",
+    "size": 71720,
+    "sha256": "5b730c2e8b06bab40ad9ffb9ea9635eb9b5c918b9661dc2bf810b973eea90bdb"
+  },
+  {
+    "path": ".test_output/readonly-record-census/census-readback.json",
+    "size": 235895,
+    "sha256": "f94edcbb8610049cdbb03cd304e90fb95b4722cd6dcb79a5c89c874426c69f38"
+  },
+  {
+    "path": ".test_output/readonly-record-census/census.mk",
+    "size": 54,
+    "sha256": "2bf42d5967d44b0e31d0e071b6f4d17ed3e6213ce35fa0d9f944e9b0085aa6b6"
+  },
+  {
+    "path": ".test_output/readonly-record-census/command.stderr",
+    "size": 162129,
+    "sha256": "a800b88e4ef09993bca49184ffac4655f3c79221130b6143f8ea6be63b2f542d"
+  },
+  {
+    "path": ".test_output/readonly-record-census/command.stdout",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": ".test_output/readonly-record-census/controls.log",
+    "size": 30154,
+    "sha256": "5e0553ec6194d4e6a67fb26ce726824b7c95dd7c204bd805c3036ff9f71f0675"
+  },
+  {
+    "path": ".test_output/readonly-record-census/emitter",
+    "size": 21240992,
+    "sha256": "02c68994ef7b54db22f5f76b872edeae9532cb626c29327253cc847dcfc3d48d"
+  },
+  {
+    "path": ".test_output/readonly-record-census/identities-after.json",
+    "size": 973835,
+    "sha256": "2641df3d5684765cbd832d9f8b62efcebe6e00390717e2d76cae18a44f39804e"
+  },
+  {
+    "path": ".test_output/readonly-record-census/identities-before.json",
+    "size": 973835,
+    "sha256": "2641df3d5684765cbd832d9f8b62efcebe6e00390717e2d76cae18a44f39804e"
+  },
+  {
+    "path": ".test_output/readonly-record-census/invocation.json",
+    "size": 916,
+    "sha256": "ff8bdd82d68631f8c43f2b277e223977cf0435c72febef90c823598a925800fc"
+  },
+  {
+    "path": ".test_output/readonly-record-census/main.o.nm",
+    "size": 15891,
+    "sha256": "76423c45d7cd3dfccb5731643241dad7c489300c53a7d9fdeb7c1fa9d97ff469"
+  },
+  {
+    "path": ".test_output/readonly-record-census/nanoc_c.nm",
+    "size": 239446,
+    "sha256": "fef8e898eeb13a062d44f41d41ef5dd53fbb4ed6f70277bdb4f7bbab37049849"
+  },
+  {
+    "path": ".test_output/readonly-record-census/parsed-events.json",
+    "size": 235367,
+    "sha256": "dca8c523b826707342f5ffdf15bfc320220ee66a8877e31860a9663d0367351b"
+  },
+  {
+    "path": ".test_output/readonly-record-census/result.json",
+    "size": 170,
+    "sha256": "46e5acfc925de5aaf4140efd801015155d43d8cb5bfd527994b269ef355677a2"
+  },
+  {
+    "path": ".test_output/readonly-record-census/revision.json",
+    "size": 116,
+    "sha256": "841d64b2a3efcd3486d0e0f7a97c9efb66270e501dad49898ccab40814c5db43"
+  },
+  {
+    "path": ".test_output/readonly-record-census/threshold.json",
+    "size": 170,
+    "sha256": "a4e1406e38adfecc657e2c40352870fb73ef42388d900d970941d205910928ab"
+  },
+  {
+    "path": "bin/nanoc_c",
+    "size": 28697512,
+    "sha256": "4073fc3a9459794d7f586b6185668d5c16c5fdcd8f6452e3764ee03342532c6e"
+  },
+  {
+    "path": "bin/nano_virt",
+    "size": 28549864,
+    "sha256": "b0a691a96a5759a22982ca60490cdc09bc6fc1c3b233532d226f607a1e24eec7"
+  },
+  {
+    "path": "bin/nano_vm",
+    "size": 26422136,
+    "sha256": "161dfdfb636beb94a83473791919f0b7f5c03e705e5096002a783f148408388c"
+  },
+  {
+    "path": "bin/nvm2c",
+    "size": 6724176,
+    "sha256": "52878d51adea5e6250b37d1e965de7115a39e82835f8ff97a8ce7a1a457c6c65"
+  },
+  {
+    "path": "bin/nanoisa",
+    "size": 4749448,
+    "sha256": "f5220e12a164783d37adb527f5ead1c443c0cca5780c35317a52c5a84eabb0eb"
+  },
+  {
+    "path": "bin/nano_aot_runtime.o",
+    "size": 8606872,
+    "sha256": "a43dffec69108ebc7dbaf30bd4dbf7cda94cff30f59197438d190a969d07b699"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "minimum_eligible_bindings": 1000,
+  "minimum_eligible_direct_cells_fraction": 0.25,
+  "required_selected_shadows": 1139,
+  "rule_defined_before_observation": true
+}

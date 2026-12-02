@@ -1,0 +1,11 @@
+{
+  "prior_head": "b2f90b10c55dd1a625bc6f571fa056d6a8ff86db",
+  "prior_run": 46857869614,
+  "prior_created_at": "2026-12-02T10:07:03Z",
+  "observed_run": 46859845054,
+  "observed_created_at": "2026-12-02T10:18:41Z",
+  "ancestor": true,
+  "prior_workflow_sha256": "ffcae3f8b50a353178a370a0a98de109317773ab5ae819c734d387d8034205a4",
+  "minimum_eligible_bindings": 1000,
+  "minimum_eligible_direct_cells_fraction": 0.25
+}

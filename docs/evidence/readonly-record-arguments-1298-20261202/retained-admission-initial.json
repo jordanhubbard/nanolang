@@ -1,0 +1,29 @@
+{
+  "disks": [
+    {
+      "path": "/home/runner/work/nanolang/nanolang",
+      "free": 92680945664,
+      "total": 154993672192
+    },
+    {
+      "path": "/tmp",
+      "free": 92680945664,
+      "total": 154993672192
+    },
+    {
+      "path": "/home/runner/work/_temp",
+      "free": 92680945664,
+      "total": 154993672192
+    },
+    {
+      "path": "/var/cache/apt",
+      "free": 92680945664,
+      "total": 154993672192
+    }
+  ],
+  "memory": {
+    "MemTotal": 16759431168,
+    "MemAvailable": 15524913152
+  },
+  "cpus": 4
+}

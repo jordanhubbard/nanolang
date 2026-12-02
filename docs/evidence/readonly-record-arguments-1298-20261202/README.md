@@ -1,3 +1,5 @@
+I complete this measurement with a **no-go** decision. See [my outcome and evidence boundaries](OUTCOME.md). No borrowing binder is installed.
+
 # My read-only record opportunity census
 
 I retain the measured parameter-binding call paths from parent538d8c80f918. The proposal and actual installed Claude reviews identify a narrowly checked read-only call as an allocation opportunity. I first implement a test-only admission census: the existing parameter copies, cleanup and ownership remain unchanged. I extract only six existing read-selector conditions, shared by dispatch and the proposed qualifier; source normalization verifies the rest of eval/env/main exactly against the parent. No new borrowing binder is installed.

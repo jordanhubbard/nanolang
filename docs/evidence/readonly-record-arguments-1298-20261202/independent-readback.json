@@ -1,0 +1,36 @@
+{
+  "artifact_sha256": "a75f54958629d354a17ce18b6cfe4743aa612a07026bb46101c4ead6d4167b59",
+  "archive_members": 23,
+  "head": "6ac907f2cd160152a9f249822848ffdb0cf1dba5",
+  "git_sources_verified": 6252,
+  "actual_elf_x64_images": [
+    "nanoc_c",
+    "nano_virt",
+    "nano_vm",
+    "nvm2c",
+    "nanoisa",
+    "nano_aot_runtime.o"
+  ],
+  "controls": 34,
+  "selected_shadows": 1139,
+  "remaining_record_bindings": 595806,
+  "eligible_bindings": 95655,
+  "direct_field_cells": 45201829,
+  "eligible_direct_field_cells": 7651630,
+  "eligible_fraction": 0.16927699983113514,
+  "refusals": {
+    "tracing": 0,
+    "call_site": 0,
+    "function_flags": 0,
+    "body_shape": 447186,
+    "formal": 0,
+    "carrier": 0,
+    "owner_context": 0,
+    "journal_private": 0,
+    "expression": 52965
+  },
+  "go_to_implementation": false,
+  "optimization_enabled": false,
+  "release_qualification": false,
+  "limits": "I verify a diagnostic opportunity count, not speedup, original10 acceptance, native memory safety or complete platform/release acceptance. External tool hashes have no retained tool bytes."
+}

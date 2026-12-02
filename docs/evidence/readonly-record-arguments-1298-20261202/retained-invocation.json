@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+    "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/tmp/nano-native-shadows-wnlcc9jf/nanoc_c"
+  ],
+  "cwd": "/home/runner/work/nanolang/nanolang",
+  "environment": {
+    "CC": "gcc",
+    "CFLAGS": null,
+    "LDFLAGS": null,
+    "PATH": "/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+    "TMPDIR": "/tmp/nano-native-shadows-wnlcc9jf",
+    "NANO_BUILD_CACHE": null,
+    "NANO_SHADOW_TIMEOUT_SECONDS": "60",
+    "NANO_SHADOW_PHASE_TRACE": "1"
+  },
+  "command_seconds": 300,
+  "shadow_seconds": 60,
+  "original_shadow_seconds": 10,
+  "optimization_enabled": false,
+  "qualification": false
+}

@@ -1,0 +1,17 @@
+# My stopped read-only parameter candidate
+
+My hosted [run46859845054](https://github.com/jordanhubbard/nanolang/actions/runs/46859845054), job143385930352, succeeds at6ac907f2cd160152a9f249822848ffdb0cf1dba5. All34 semantic/admission controls complete. My supervised emitter reports1139 selected shadows, successful dispatch/completion and a reaped child, under diagnostic60/command300. Original parameter copies still execute.
+
+My exact selector counts595806 remaining record bindings and95655 eligible bindings. It counts45201829 direct field cells and7651630 eligible cells:16.9276999831percent. My prospective rule, already present in b2f90b10c55 before the first dispatch, requires at least1000 bindings and25percent eligible cells. The count passes; the fraction fails. **I stop this candidate before implementing a borrowing binder.** This does not bound the opportunity of a broader selector and does not establish a speedup.
+
+I independently verify the complete34631890-byte/23-member official ZIP, SHA256 a75f54958629d354a17ce18b6cfe4743aa612a07026bb46101c4ead6d4167b59, CRCs,6252 declared Git-source hashes, before/after equality, six actual ELF64 x86-64 images, raw supervisor/census events, all counter/row sums and the34-row control matrix. My digest/source-head/inconsistent-counter mutations refuse. The complete ZIP remains on the mounted shared volume under nanolang/tmp/readonly-record-arguments-1298-20261202/census-15591819615.zip; its API metadata and every member digest are retained here.
+
+## My evidence boundaries
+
+I validate the reported counter arithmetic against raw events and the implemented source, not an independently instrumented field-cell oracle. My native fixture reports calls and admissions, but not per-case weighted cells or refusal reasons. Most workload refusals are body_shape; zero-valued reasons do not prove those branches. The source-level controls for shared/exported/unregistered handles are separate from full workload admission.
+
+My unit executable and emitter use separate build objects in the same hosted checkout. The retained build logs link their source/commands to this run; the unit executable bytes are not retained, and I claim no binary identity between it and the emitter. My image/source hashes and build logs are not an independent reproducible-build proof or a hermetic dependency closure. The source manifest supplies the declared population; I do not prove complete dependency coverage from its count. External tools have stable declared hashes without retained bytes.
+
+My unchanged driver/default import selection and successful1139-count dispatch support this workload observation. This receipt does not independently enumerate and attest every shadow assertion. Diagnostic60 is not original10 acceptance, and this GCC run does not qualify Darwin. No native memory-safety, full platform, canonical integration or release gate is cleared. Shutdown accounting is bookkeeping; the earlier GC object count is not classified as a product leak. The negative reader controls cover their named mutations only.
+
+Actual installed Claude confirms the no-go arithmetic and these narrower limits. I retain the review and its concerns verbatim. The prior checkout, teardown-boundary and invalid-mutation fixture refusals remain recorded in first/second/third receipts, API snapshots and full retained control logs. No original product assertion or deadline was weakened.

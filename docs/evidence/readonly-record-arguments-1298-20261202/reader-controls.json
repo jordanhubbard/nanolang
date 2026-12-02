@@ -1,0 +1,23 @@
+{
+  "native_product_execution": false,
+  "controls": [
+    {
+      "control": "wrong-digest",
+      "refused": true,
+      "exit_code": 1,
+      "last_error": "AssertionError"
+    },
+    {
+      "control": "wrong-source-head",
+      "refused": true,
+      "exit_code": 1,
+      "last_error": "AssertionError"
+    },
+    {
+      "control": "inconsistent-aggregate",
+      "refused": true,
+      "exit_code": 1,
+      "last_error": "AssertionError"
+    }
+  ]
+}
