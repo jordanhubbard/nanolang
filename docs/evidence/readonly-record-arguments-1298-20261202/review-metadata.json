@@ -1,0 +1,21 @@
+{
+  "proposal-claude-review": {
+    "session_id": "c18016d1-b4a3-46b8-94e6-0a5971255b23",
+    "duration_ms": 157209,
+    "is_error": false,
+    "raw_sha256": "79600f10c685da93d177a00542e5067b49f65ee52df7a476e9943ac3a9468d68"
+  },
+  "census-source-claude-review": {
+    "session_id": "0910e30e-d28e-4005-9fe9-13be5b08df91",
+    "duration_ms": 154688,
+    "is_error": false,
+    "raw_sha256": "aca7d183c295940e4f5f15dcb6b6a317beafe7854201f4eed54fcfde1b262775"
+  },
+  "census-final-claude-review": {
+    "session_id": "eda24a89-0010-48c8-be25-63e6242ae758",
+    "duration_ms": 98579,
+    "is_error": false,
+    "raw_sha256": "10408b3b56979c42ef349fd393bb0a4af8d93c1806fdaebf023fae15957a74d3"
+  },
+  "boundary": "Native controls and census have not run. I retain actual review findings and source-grounded dispositions; no borrowing implementation or release approval is claimed."
+}

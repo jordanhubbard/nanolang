@@ -1,237 +1,137 @@
-name: Current Darwin exact-seed shadow60 CPU diagnostic (not release qualification)
-
+name: Read-only record opportunity census (not qualification)
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-  actions: read
-
 jobs:
-  diagnostic:
-    name: My Darwin shadow60 diagnostic (qualification=false)
-    runs-on: xcode-27
+  census:
+    name: My GCC record admission census (copy elision disabled)
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
       run:
         shell: bash
+    env:
+      CC: gcc
     steps:
-      - name: Require my hosted diagnostic worker
+      - name: Require my hosted observation worker
         timeout-minutes: 1
         run: test '${{ runner.environment }}' = github-hosted
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         timeout-minutes: 3
         with:
           persist-credentials: false
-          ref: 7eb2fbafa4354ac5466ba01811ec0974f711bb55
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
-            !/docs/evidence/
-      - name: Admit my pinned source and original storage headroom
+            !/docs/evidence/*
+      - name: Admit my original storage and memory floor
         timeout-minutes: 1
         run: |
-          test "$(git rev-parse HEAD)" = 7eb2fbafa4354ac5466ba01811ec0974f711bb55
-          mkdir -p .test_output/shadow-completion-diagnostic
-          python3 - <<'PY'
-          import json,os,platform,shutil,tempfile
-          from pathlib import Path
-          assert platform.system()=='Darwin' and platform.machine()=='arm64'
-          rows=[]
-          for name in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
-              d=shutil.disk_usage(name);rows.append(dict(path=name,free=d.free,total=d.total))
-          Path('.test_output/shadow-completion-diagnostic/storage.json').write_text(json.dumps(rows,indent=2)+'\n')
-          assert all(r['free']>=20*1024**3 and r['free']/r['total']>=.10 for r in rows)
-          PY
-      - name: Install my original Darwin dependencies
+          mkdir -p .test_output/readonly-record-census
+          python3 scripts/qualify_original_map_pair.py --admission-only --admission-label initial --output .test_output/readonly-record-census
+      - name: Install my original native prerequisites
         timeout-minutes: 8
-        run: ./scripts/ci-brew-install.sh pkg-config openssl sqlite sdl2 sdl2_image sdl2_mixer sdl2_ttf utf8proc
-      - name: Select my original Apple compiler and SDK
-        timeout-minutes: 1
-        run: python3 scripts/ci_select_capture_clang.py
-      - name: Install my original Python dependency
-        timeout-minutes: 2
-        run: |
-          python3 -c 'import yaml' 2>/dev/null && exit 0
-          python3 -m pip install --user pyyaml \
-            || python3 -m pip install --user --break-system-packages pyyaml
-          python3 -c 'import yaml'
-      - name: Recheck my original storage floor before native support builds
-        timeout-minutes: 1
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import json,os,shutil,tempfile
-          rows=[]
-          for name in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
-              disk=shutil.disk_usage(name);rows.append(dict(path=name,free=disk.free,total=disk.total))
-          Path('.test_output/shadow-completion-diagnostic/before-build-storage.json').write_text(json.dumps(rows,indent=2)+'\n')
-          assert all(r['free']>=20*1024**3 and r['free']/r['total']>=.10 for r in rows)
-          PY
-      - name: Build my original production tools
-        timeout-minutes: 5
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
+      - name: Select my existing verified capture assembler
+        timeout-minutes: 10
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Build my actual tools and execute census controls
+        timeout-minutes: 8
         run: |
           set -o pipefail
-          make -f Makefile.gnu -j2 CC="${CC:-cc}" bin/nanoc_c nano_virt nano_vm nvm2c nanoisa_dump bin/nanoisa nvm2c-runtime \
-            2>&1 | tee .test_output/shadow-completion-diagnostic/cold-tools.log
-      - name: Restore my exact failed Darwin C seed after fresh support preparation
-        timeout-minutes: 8
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api repos/jordanhubbard/nanolang/actions/artifacts/15581750855 > .test_output/shadow-completion-diagnostic/source-artifact.json
-          gh api repos/jordanhubbard/nanolang/actions/artifacts/15581750855/zip > "$RUNNER_TEMP/failed-darwin-source.zip"
-          python3 - <<'PYRESTORE'
-          from pathlib import Path
-          import hashlib,json,os,subprocess,zipfile
-          q=Path('.test_output/shadow-completion-diagnostic');metadata=json.loads((q/'source-artifact.json').read_text())
-          assert metadata['id']==15581750855 and metadata['workflow_run']['id']==46828912086 and not metadata['expired']
-          assert metadata['name']=='c-repair-original-xcode-27-bootstrap-7eb2fbafa4354ac5466ba01811ec0974f711bb55'
-          assert metadata['workflow_run']['head_sha']=='7eb2fbafa4354ac5466ba01811ec0974f711bb55'
-          raw=(Path(os.environ['RUNNER_TEMP'])/'failed-darwin-source.zip').read_bytes()
-          assert len(raw)==metadata['size_in_bytes']==73579771
-          assert 'sha256:'+hashlib.sha256(raw).hexdigest()==metadata['digest']=='sha256:06e062b13beef7db171859d5987dc0ad3f09d16cb2e019b78db4406e1ec6c631'
-          prefix='nanolang/nanolang/';guard=prefix+'.test_output/c-repair-original-gates/'
-          with zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'failed-darwin-source.zip') as z:
-              assert len(z.namelist())==len(set(z.namelist()))==1912 and z.testzip() is None
-              assert z.read(guard+'revision.txt').decode().strip()=='7eb2fbafa4354ac5466ba01811ec0974f711bb55'
-              assert z.read(guard+'source-tree.txt')==subprocess.check_output(['git','ls-tree','-r','HEAD'])
-              images=json.loads(z.read(guard+'images-before.json'));assert images==json.loads(z.read(guard+'images-after.json'))
-              log=z.read(guard+'native-suites.log');assert b'Ran 36 tests' in log and b'Ran 0 tests' in log and b'I stopped shadow execution after 10 seconds.' in log
-              data=z.read(prefix+'bin/nanoc_c');assert hashlib.sha256(data).hexdigest()==images['nanoc_c']=='e64cbf8fd0732a6cbc74d1bfc7cf23288ea45f8ff12ef15773038d56fde1705e'
-              assert all(marker in data for marker in [b'NANO_SHADOW_PHASE_TRACE',b'cseed-shadow-phase',b'NANO_SHADOW_TIMEOUT_SECONDS'])
-              assert data[:4]==bytes.fromhex('cffaedfe') and int.from_bytes(data[4:8],'little')==0x0100000c
-              seed=Path('bin/nanoc_c');seed.write_bytes(data);seed.chmod(0o755)
-              (q/'retained-seed.sha256').write_text(images['nanoc_c']+'\n')
-              (q/'retained-source-images.json').write_text(json.dumps(images,indent=2)+'\n')
-          subprocess.run(['git','diff','--exit-code','HEAD'],check=True)
-          PYRESTORE
-      - name: Read my exact observer adapter without changing product source
-        timeout-minutes: 1
-        env:
-          GH_TOKEN: ${{ github.token }}
-          OBSERVER_REVISION: ${{ github.sha }}
-        run: |
-          gh api "repos/jordanhubbard/nanolang/contents/scripts/ci_darwin_emitter_cpu.py?ref=$OBSERVER_REVISION" > .test_output/shadow-completion-diagnostic/observer-api.json
-          python3 - <<'PYADAPTER'
-          import base64,hashlib,json
-          from pathlib import Path
-          q=Path('.test_output/shadow-completion-diagnostic')
-          row=json.loads((q/'observer-api.json').read_text());data=base64.b64decode(row['content'])
-          assert row['path']=='scripts/ci_darwin_emitter_cpu.py' and row['type']=='file'
-          assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==row['sha']
-          (q/'ci_darwin_emitter_cpu.py').write_bytes(data)
-          PYADAPTER
-      - name: Observe one original emitter setup at the approved diagnostic limit
-        timeout-minutes: 8
-        env:
-          OBSERVER_REVISION: ${{ github.sha }}
-        run: |
-          cat > .test_output/shadow-completion-diagnostic/run.py <<'PY'
-          from pathlib import Path
-          import hashlib,json,os,platform,shlex,shutil,signal,subprocess,tempfile,time
-          from ci_darwin_emitter_cpu import prepare,communicate_observed
-          root=Path.cwd();q=root/'.test_output/shadow-completion-diagnostic'
-          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-          def save(name,value):(q/name).write_text(json.dumps(value,indent=2)+'\n')
-          revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-          assert revision=='7eb2fbafa4354ac5466ba01811ec0974f711bb55'
-          assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS','10')=='10'
-          assert 'NANO_SHADOW_TRACE' not in os.environ
-          assert sha(root/'bin/nanoc_c')==(q/'retained-seed.sha256').read_text().strip()
-          images=[root/'bin'/n for n in ['nanoc_c','nano_virt','nano_vm','nvm2c','nanoisa','nano_aot_runtime.o']]
-          compiler=shlex.split(os.environ.get('CC','cc'))
-          tools=[Path(shutil.which(n)).resolve() for n in [compiler[0],'as','ld','make','python3']]
-          selected={n:Path(subprocess.check_output(['xcrun','--find',n],text=True).strip()).resolve() for n in ['clang','as','ld']}
-          tools=list(dict.fromkeys(tools+list(selected.values())+[Path('/usr/bin/sample'),Path('/bin/ps')]))
-          save('apple-tool-selection.json',dict(paths={n:str(v) for n,v in selected.items()},xcode_version=subprocess.check_output(['xcodebuild','-version'],text=True)))
-          names=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
-          sources=[root/n for n in names if n and (root/n).is_file()]
-          paths=list(dict.fromkeys(sources+images+tools+[Path(__file__)]))
-          prepare(root,q)
-          paths.extend([q/'ci_darwin_emitter_cpu.py',q/'cpu-observer.c',q/'cpu-observer'])
-          before={str(p):sha(p) for p in paths};save('identities-before.json',before)
-          cache=Path(os.environ['NANO_BUILD_CACHE'])
-          assert cache.resolve()==(root/'obj/module_cache').resolve()
-          def cache_state():return {str(p.relative_to(cache)):{'bytes':p.stat().st_size,'sha256':sha(p)} for p in cache.rglob('*') if p.is_file()}
-          save('cache-before.json',cache_state())
-          status=None;timeout=False;stdout=stderr='';started=time.monotonic()
-          with tempfile.TemporaryDirectory(prefix='nano-native-shadows-') as tmp:
-              directory=Path(tmp);output=directory/'nanoc_c'
-              command=list(map(str,[root/'bin/nanoc_c',root/'tests/selfhost_shadow_emitter.nano','-o',output]))
-              env=dict(os.environ,TMPDIR=str(directory),NANO_SHADOW_TIMEOUT_SECONDS='60',NANO_SHADOW_PHASE_TRACE='1')
-              keys=['CC','CFLAGS','LDFLAGS','NANO_BUILD_CACHE','TMPDIR','PATH','DEVELOPER_DIR','SDKROOT','NANO_SHADOW_TIMEOUT_SECONDS','NANO_SHADOW_PHASE_TRACE','NANO_SHADOW_TRACE']
-              save('invocation.json',dict(product_revision=revision,observer_revision=os.environ['OBSERVER_REVISION'],command=command,cwd=str(root),environment={n:env.get(n) for n in keys},host=list(platform.uname()),shadow_seconds=60,command_seconds=300,original_release_shadow_seconds=10,qualification=False,run_count=1,cache_context='Exact retained failed Darwin C seed; other providers/support/cache/SDK are fresh on this hosted worker. I reproduce no historical worker/cache/host closure and infer no paired speedup or original10 acceptance.'))
-              # I preserve the original factory's absolute input, pipes, private
-              # TMPDIR, process session and 300-second command bound.
-              process=subprocess.Popen(command,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
-              try:
-                  stdout,stderr=communicate_observed(process,root,q,timeout=300)
-              except BaseException as error:
-                  timeout=isinstance(error,subprocess.TimeoutExpired)
-                  if process.poll() is None:
-                      try:os.killpg(process.pid,signal.SIGKILL)
-                      except ProcessLookupError:pass
-                  stdout=(q/'command.stdout').read_text() if (q/'command.stdout').exists() else ''
-                  stderr=(q/'command.stderr').read_text() if (q/'command.stderr').exists() else ''
-                  if not timeout:raise
-              finally:
-                  (q/'command.stdout').write_text(stdout);(q/'command.stderr').write_text(stderr)
-                  status=dict(parent_pid=process.pid,exit_code=process.returncode,command_timeout=timeout,elapsed_seconds=time.monotonic()-started,qualification=False,original_release_gate_passed=False)
-                  if output.is_file():
-                      shutil.copyfile(output,q/'emitter');status['output_sha256']=sha(q/'emitter')
-                  save('result.json',status)
-                  after={str(p):sha(p) for p in paths};save('identities-after.json',after);save('cache-after.json',cache_state());assert before==after
-                  hosts={str(p):sha(p) for base in [root/'modules',cache] for p in base.rglob('*') if p.is_file() and p.suffix in ['.dylib','.so']}
-                  save('present-host-libraries.json',hosts)
-                  copies=q/'present-host-inputs';copies.mkdir()
-                  for n,digest in hosts.items():
-                      target=copies/(digest+'-'+Path(n).name)
-                      if not target.exists():shutil.copyfile(n,target)
-                      assert sha(target)==digest
-          decoder=json.JSONDecoder();events=[];offset=0
-          while True:
-              offset=stderr.find('{"event":"cseed-shadow-phase"',offset)
-              if offset<0:break
-              row,size=decoder.raw_decode(stderr[offset:]);events.append(row);offset+=size
-          save('phase-events.json',events)
-          assert status['exit_code']==0 and not timeout
-          labels=['dispatch-start','report-start','report-returned','dispatch-returned','completion-written','flush-start','flush-end','supervisor-status']
-          assert [r['phase'] for r in events]==labels
-          supervisor=events[-1];assert supervisor['pid']==status['parent_pid'] and supervisor['parent_start_clock_ok']
-          assert supervisor['completed'] and supervisor['reaped'] and not supervisor['parent_timeout'] and not supervisor['clock_failure']
-          assert supervisor['deadline_seconds']==60 and supervisor['exit_code']==supervisor['signal']==0
-          assert all(r['clock_ok'] for r in events) and all(r['pid']==supervisor['child_pid'] for r in events[:-1])
-          assert events[0]['value']==60 and events[1]['value']==1139
-          assert all(events[n]['value']==1 for n in [2,3,4])
-          ns=lambda r:r['monotonic_seconds']*10**9+r['monotonic_nanoseconds']
-          start=supervisor['parent_start_seconds']*10**9+supervisor['parent_start_nanoseconds']
-          # My child can dispatch before its parent timestamps the fork.
-          # I retain that offset rather than inventing a nonnegative bound.
-          times=[(ns(r)-start)/1e9 for r in events];assert times==sorted(times)
-          image=(q/'emitter').read_bytes();assert image[:4]==bytes.fromhex('cffaedfe') and int.from_bytes(image[4:8],'little')==0x0100000c
-          save('phase-readback.json',dict(product_revision=revision,parent_pid=status['parent_pid'],child_pid=supervisor['child_pid'],selected_tests=1139,aggregate_success=True,times_from_parent_start_seconds=dict(zip(labels,times)),qualification=False,original_release_gate_passed=False))
-          PY
+          make -f Makefile.gnu -j2 CC=gcc test-eval-readonly-record-census \
+            2>&1 | tee .test_output/readonly-record-census/controls.log
           python3 - <<'PY'
           from pathlib import Path
-          import json,os,shutil,tempfile
-          rows=[]
-          for name in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
-              disk=shutil.disk_usage(name);rows.append(dict(path=name,free=disk.free,total=disk.total))
-          Path('.test_output/shadow-completion-diagnostic/before-observation-storage.json').write_text(json.dumps(rows,indent=2)+'\n')
-          assert all(r['free']>=20*1024**3 and r['free']/r['total']>=.10 for r in rows)
-          Path('.test_output/shadow-completion-diagnostic/diagnostic.mk').write_text('.PHONY: __nano_observe_emitter_completion\n__nano_observe_emitter_completion:\n\t@python3 .test_output/shadow-completion-diagnostic/run.py\n')
+          Path('.test_output/readonly-record-census/census.mk').write_text('override CFLAGS += -DNANO_TEST_READONLY_RECORD_CENSUS\n')
           PY
-          make -f Makefile.gnu -f .test_output/shadow-completion-diagnostic/diagnostic.mk -j1 CC="${CC:-cc}" __nano_observe_emitter_completion
-      - name: Retain my diagnostic evidence without claiming release qualification
+          # I use a separate object directory so no old non-census object can
+          # satisfy an instrumented dependency, or vice versa.
+          make -f Makefile.gnu -f .test_output/readonly-record-census/census.mk -j2 CC=gcc \
+            OBJ_DIR=obj/readonly-record-census \
+            bin/nanoc_c nano_virt nano_vm nvm2c nanoisa_dump bin/nanoisa nvm2c-runtime \
+            2>&1 | tee .test_output/readonly-record-census/build.log
+          python3 - <<'PYIMAGE'
+          from pathlib import Path
+          import subprocess
+          out=Path('.test_output/readonly-record-census')
+          for name in ['bin/nanoc_c','obj/readonly-record-census/main.o']:
+              raw=subprocess.check_output(['nm',name]);(out/(Path(name).name+'.nm')).write_bytes(raw)
+              assert b'nano_test_readonly_record_census_emit' in raw and b'nano_test_readonly_record_census_reset' in raw
+          PYIMAGE
+      - name: Observe my original emitter once at diagnostic60 and command300
+        timeout-minutes: 7
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,shlex,shutil,signal,subprocess,tempfile,time
+          root=Path.cwd();out=root/'.test_output/readonly-record-census'
+          save=lambda n,r:(out/n).write_text(json.dumps(r,indent=2)+'\n')
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS','10')=='10'
+          assert 'NANO_SHADOW_TRACE' not in os.environ
+          seed=root/'bin/nanoc_c';assert seed.is_file()
+          images=[root/'bin'/name for name in ['nanoc_c','nano_virt','nano_vm','nvm2c','nanoisa','nano_aot_runtime.o']]
+          names=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          sources=[root/n for n in names if n and (root/n).is_file()]
+          tools=[Path(shutil.which(n)).resolve() for n in ['gcc','as','ld','make','python3']]
+          paths=list(dict.fromkeys(sources+tools+images))
+          before={str(p):sha(p) for p in paths};save('identities-before.json',before)
+          save('revision.json',dict(head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),optimization_enabled=False,qualification=False))
+          save('threshold.json',dict(minimum_eligible_bindings=1000,minimum_eligible_direct_cells_fraction=.25,required_selected_shadows=1139,rule_defined_before_observation=True))
+          with tempfile.TemporaryDirectory(prefix='nano-native-shadows-') as temporary:
+              directory=Path(temporary);output=directory/'nanoc_c'
+              argv=[str(seed),str(root/'tests/selfhost_shadow_emitter.nano'),'-o',str(output)]
+              env=dict(os.environ,TMPDIR=str(directory),NANO_SHADOW_TIMEOUT_SECONDS='60',NANO_SHADOW_PHASE_TRACE='1')
+              save('invocation.json',dict(argv=argv,cwd=str(root),environment={k:env.get(k) for k in ['CC','CFLAGS','LDFLAGS','PATH','TMPDIR','NANO_BUILD_CACHE','NANO_SHADOW_TIMEOUT_SECONDS','NANO_SHADOW_PHASE_TRACE']},command_seconds=300,shadow_seconds=60,original_shadow_seconds=10,optimization_enabled=False,qualification=False))
+              started=time.monotonic();process=subprocess.Popen(argv,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+              timed_out=False
+              try:stdout,stderr=process.communicate(timeout=300)
+              except subprocess.TimeoutExpired:
+                  timed_out=True
+                  try:os.killpg(process.pid,signal.SIGKILL)
+                  except ProcessLookupError:pass
+                  stdout,stderr=process.communicate()
+              finally:
+                  (out/'command.stdout').write_bytes(stdout);(out/'command.stderr').write_bytes(stderr)
+                  save('result.json',dict(exit_code=process.returncode,command_timeout=timed_out,elapsed_seconds=time.monotonic()-started,parent_pid=process.pid,optimization_enabled=False,qualification=False))
+                  after={str(p):sha(p) for p in paths};save('identities-after.json',after)
+                  if output.is_file():shutil.copyfile(output,out/'emitter')
+              assert before==after and process.returncode==0 and not timed_out
+          decoder=json.JSONDecoder();events=[];offset=0;text=stderr.decode()
+          while True:
+              offset=text.find('{"event":',offset)
+              if offset<0:break
+              try:row,size=decoder.raw_decode(text[offset:])
+              except json.JSONDecodeError:offset+=1;continue
+              events.append(row);offset+=size
+          save('parsed-events.json',events)
+          phases=[r for r in events if r['event']=='cseed-shadow-phase']
+          assert [r['phase'] for r in phases]==['dispatch-start','report-start','report-returned','dispatch-returned','completion-written','flush-start','flush-end','supervisor-status']
+          supervisor=phases[-1];assert supervisor['pid']==process.pid and supervisor['parent_start_clock_ok'] and supervisor['completed'] and supervisor['reaped']
+          assert not supervisor['parent_timeout'] and not supervisor['clock_failure'] and supervisor['deadline_seconds']==60
+          assert supervisor['signal']==supervisor['exit_code']==0 and all(r['clock_ok'] for r in phases)
+          assert all(r['pid']==supervisor['child_pid'] for r in phases[:-1]) and phases[1]['value']==1139
+          censuses=[r for r in events if r['event']=='readonly-record-census' and r['pid']==supervisor['child_pid']];assert len(censuses)==1
+          assert censuses[0]['parent_pid']==process.pid
+          census=censuses[0];assert not census['overflow'] and not census['optimization_enabled'] and not census['tracing_compiled']
+          assert census['eligible_bindings']+sum(census['refusals'].values())==census['remaining_record_bindings']
+          assert sum(r['calls'] for r in census['rows'])==census['remaining_record_bindings']
+          assert sum(r['eligible'] for r in census['rows'])==census['eligible_bindings']
+          assert sum(r['cells'] for r in census['rows'])==census['direct_field_cells']
+          assert sum(r['eligible_cells'] for r in census['rows'])==census['eligible_direct_field_cells']
+          fraction=census['eligible_direct_field_cells']/max(1,census['direct_field_cells'])
+          save('census-readback.json',dict(census=census,phases=phases,eligible_direct_cells_fraction=fraction,go_to_implementation=census['eligible_bindings']>=1000 and fraction>=.25,qualification=False,limits='I measure opportunity with copy elision disabled. Static table shapes are necessary, not complete static proofs. Counter/guard overhead and diagnostic60 do not qualify original10 or establish speedup.'))
+          PY
+      - name: Retain my complete census evidence
         if: always()
-        timeout-minutes: 5
+        timeout-minutes: 2
         uses: actions/upload-artifact@v4
         with:
-          name: shadow60-current-Darwin-diagnostic-${{ github.sha }}
+          name: readonly-record-census-${{ github.sha }}
           path: |
-            .test_output/shadow-completion-diagnostic
-            .test_output/capture-clang
+            .test_output/readonly-record-census
             bin/nanoc_c
             bin/nano_virt
             bin/nano_vm

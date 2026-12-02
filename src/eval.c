@@ -3,6 +3,7 @@
 #endif
 
 #include "eval/call_dispatch.h"
+#include "eval/readonly_record_calls.h"
 
 #include "nanolang.h"
 #include "eval/carrier_runtime.h"
@@ -3702,6 +3703,8 @@ static bool eval_bind_fresh_record_argument(ASTNode *node, Function *func,
     return true;
 }
 
+#include "eval/readonly_record_census.inc"
+
 static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *name,
                                  EvalCallName call_name, Value *args, const unsigned char *origins, bool *record_snapshot) {
     /* I retain contextual lookup before arguments. Here I resolve only a
@@ -4220,8 +4223,8 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     }
     
     /* Array operations */
-    if (call_name == EVAL_CALL_at || call_name == EVAL_CALL_array_get) return builtin_at(args);
-    if (call_name == EVAL_CALL_array_length) return builtin_array_length(args);
+    if (eval_read_call(name, call_name) == EVAL_READ_ARRAY_GET) return builtin_at(args);
+    if (eval_read_call(name, call_name) == EVAL_READ_ARRAY_LENGTH) return builtin_array_length(args);
     if (call_name == EVAL_CALL_array_new) return builtin_array_new(args);
     if (call_name == EVAL_CALL_array_set) return builtin_array_set(args);
     if (call_name == EVAL_CALL_array_slice) return builtin_array_slice(args);
@@ -4533,6 +4536,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
         const char *last_underscore = strrchr(name, '_');
         if (last_underscore) {
             const char *operation = last_underscore + 1;
+            EvalReadCall read_operation = eval_read_call(name, call_name);
             
             /* Use list_int as the underlying implementation (stores pointers as int64) */
             if (strcmp(operation, "new") == 0) {
@@ -4611,7 +4615,7 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                     return create_int(stored_val);
                 }
             }
-            if (strcmp(operation, "get") == 0) {
+            if (read_operation == EVAL_READ_LIST_GET) {
                 List_int *list = (List_int*)args[0].as.int_val;
                 int64_t stored_val = list_int_get(list, args[1].as.int_val);
                 
@@ -4660,15 +4664,15 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                 List_int *list = (List_int*)args[0].as.int_val;
                 return create_int(list_int_remove(list, args[1].as.int_val));
             }
-            if (strcmp(operation, "length") == 0) {
+            if (read_operation == EVAL_READ_LIST_LENGTH) {
                 List_int *list = (List_int*)args[0].as.int_val;
                 return create_int(list_int_length(list));
             }
-            if (strcmp(operation, "capacity") == 0) {
+            if (read_operation == EVAL_READ_LIST_CAPACITY) {
                 List_int *list = (List_int*)args[0].as.int_val;
                 return create_int(list_int_capacity(list));
             }
-            if (strcmp(operation, "is_empty") == 0) {
+            if (read_operation == EVAL_READ_LIST_EMPTY) {
                 List_int *list = (List_int*)args[0].as.int_val;
                 return create_bool(list_int_is_empty(list));
             }
@@ -5400,6 +5404,9 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
         }
 
         if (!eval_bind_fresh_record_argument(node, func, args, &param_value, origins, i, env)) {
+#ifdef NANO_TEST_READONLY_RECORD_CENSUS
+            eval_read_argument_census(node, func, args, i, env);
+#endif
             eval_define_runtime_var(env, func->params[i].name, func->params[i].type, false, param_value);
 #ifdef NANO_TEST_FRESH_RECORD_ARGUMENTS
             if (func->params[i].type == TYPE_STRUCT && param_value.type == VAL_STRUCT &&

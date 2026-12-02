@@ -8947,3 +8947,14 @@ test-parser-spread-ownership: build-parser-spread-ownership
 	$(OBJ_DIR)/test_parser_spread_ownership error
 
 test-units: test-parser-spread-ownership
+
+# I measure read-only argument opportunities without changing parameter copies.
+.PHONY: test-eval-readonly-record-census
+$(OBJ_DIR)/eval_readonly_census_test.o: src/eval.c src/eval/readonly_record_census.inc src/eval/readonly_record_census.h src/eval/readonly_record_calls.h tests/support/eval_frame_metadata.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -DNANO_TEST_READONLY_RECORD_CENSUS -Dclock_gettime=nano_test_clock_gettime -include tests/support/eval_frame_metadata.h -c $< -o $@
+$(OBJ_DIR)/env_readonly_census_test.o: src/env.c src/eval/value_journal.inc src/eval/readonly_record_census.h tests/support/eval_frame_metadata.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -DNANO_TEST_READONLY_RECORD_CENSUS -DNANO_TEST_BINDING_ALLOCATIONS -include tests/support/eval_frame_metadata.h -c $< -o $@
+$(OBJ_DIR)/test_eval_readonly_record_census: tests/test_eval_readonly_record_census.c tests/test_eval.c src/eval/readonly_record_census.h $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_readonly_census_test.o $(OBJ_DIR)/env_readonly_census_test.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o
+	$(CC) $(CFLAGS) -DNANO_TEST_READONLY_RECORD_CENSUS -o $@ tests/test_eval_readonly_record_census.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o $(OBJ_DIR)/eval/carrier_values.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_readonly_census_test.o $(OBJ_DIR)/env_readonly_census_test.o $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+test-eval-readonly-record-census: $(OBJ_DIR)/test_eval_readonly_record_census
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_eval_readonly_record_census

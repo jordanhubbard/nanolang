@@ -1,0 +1,23 @@
+{
+  "baseline": "538d8c80f91846ef976cff1f3f96b44d540370c4",
+  "files": {
+    "src/eval.c": {
+      "normalized_exact_baseline": true,
+      "current_sha256": "b85808e4392d056ed07703012b25ffb5669e6bc355d04e75862778fd9ae9abed"
+    },
+    "src/env.c": {
+      "normalized_exact_baseline": true,
+      "current_sha256": "7437982c432714b02c3b1eb566330d973ef5710ca2cd2acd2ac478e9d81df4c9"
+    },
+    "src/main.c": {
+      "normalized_exact_baseline": true,
+      "current_sha256": "105f123280183454df40981b54ff575850ef8017c647d7e86291986b433deadc"
+    }
+  },
+  "normalization": "I remove only test-macro blocks/includes and reverse the six declared shared-selector substitutions.",
+  "original_parameter_bindings_and_assertions_unchanged": true,
+  "layout_and_owner_sources_unchanged": true,
+  "makefile_original_prefix_identical": true,
+  "optimization_enabled": false,
+  "native_execution": false
+}

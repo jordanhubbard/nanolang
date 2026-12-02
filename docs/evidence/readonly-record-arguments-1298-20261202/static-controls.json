@@ -1,0 +1,13 @@
+{
+  "workflow_yaml_parses": true,
+  "embedded_python_parses": true,
+  "manual_dispatch_only": true,
+  "source_normalization_passed": true,
+  "declared_step_minutes": 40,
+  "job_minutes": 45,
+  "optimization_enabled": false,
+  "native_build_or_execution_locally": false,
+  "native_controls_passed": false,
+  "census_completed": false,
+  "qualification": false
+}

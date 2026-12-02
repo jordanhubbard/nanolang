@@ -2,6 +2,9 @@
 #include "runtime/shadow_observation.h"
 #include "nanovirt/shadow_runner.h"
 #include "nanolang.h"
+#ifdef NANO_TEST_READONLY_RECORD_CENSUS
+#include "eval/readonly_record_census.h"
+#endif
 #include "colors.h"
 #include "version.h"
 #include "module_builder.h"
@@ -584,6 +587,9 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         return false;
     }
     fflush(NULL);
+#ifdef NANO_TEST_READONLY_RECORD_CENSUS
+    nano_test_readonly_record_census_reset();
+#endif
     pid_t child = fork();
     if (child == 0) {
         close(completion[0]);
@@ -597,6 +603,9 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         bool passed = callback_status != 0 ? callback_status > 0 :
             run_shadow_tests_scope(program, env, modules, input,
                                    opts->test_imports, opts->verbose);
+#ifdef NANO_TEST_READONLY_RECORD_CENSUS
+        nano_test_readonly_record_census_emit(env);
+#endif
         /* I retire ordinary shadow arrays before publishing child completion. */
         if (callback_status == 0) env_clear_variables(env);
         nl_shadow_observe_phase(observe, "dispatch-returned", passed);

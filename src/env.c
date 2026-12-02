@@ -514,6 +514,16 @@ static void env_value_owner_remove(EnvValueOwners *owners, Environment *env) {
 }
 
 #include "eval/value_journal.inc"
+#ifdef NANO_TEST_READONLY_RECORD_CENSUS
+#include "eval/readonly_record_census.h"
+bool nano_test_readonly_journal_private(Environment *env, Value value) {
+    JournalValue *handle = journal_find_handle(env, value);
+    if (!handle || handle->shared || !handle->owned || handle->owners.count) return false;
+    for (size_t i = 0; i < handle->count; ++i)
+        if (!handle->resources[i].owned) return false;
+    return true;
+}
+#endif
 
 /* I defer only explicitly registered binding storage to its owner. */
 static void env_release_binding_value(Environment *env, Value value) {
