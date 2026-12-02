@@ -1,0 +1,9 @@
+test_actual_tail_and_phases (__main__.Controls.test_actual_tail_and_phases) ... ok
+test_changed_api_refuses_before_archive (__main__.Controls.test_changed_api_refuses_before_archive) ... ok
+test_original_phase_refusals (__main__.Controls.test_original_phase_refusals) ... ok
+test_tail_refusals (__main__.Controls.test_tail_refusals) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.119s
+
+OK

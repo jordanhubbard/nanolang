@@ -1,0 +1,21 @@
+{
+  "run": 46828912086,
+  "run_conclusion": "failure",
+  "job": 143280826277,
+  "job_conclusion": "success",
+  "artifact": 15587475219,
+  "product_revision": "7eb2fbafa4354ac5466ba01811ec0974f711bb55",
+  "archive_bytes": 38138823,
+  "archive_sha256": "5389649706d2be47ced6567b3abb9dc6a4484483f80eeba0e7634d0090f228f3",
+  "outer_members": 164,
+  "git_tree_manifest_bound": true,
+  "actual_macho_arm64_images": 6,
+  "actual_copied_tools": 7,
+  "cache_methods": 284,
+  "original_skips": 26,
+  "worker_methods": 3,
+  "array_methods": 6,
+  "full_platform_accepted": false,
+  "release_accepted": false,
+  "limits": "I bind the retained Git tree manifest, provider/tool bytes and raw completion groups. I replay no native product or nested cache capsule, bind no per-case skip reasons and infer no Linux/Darwin equivalence. This cache leg passes while the other Darwin emitter leg fails original10."
+}

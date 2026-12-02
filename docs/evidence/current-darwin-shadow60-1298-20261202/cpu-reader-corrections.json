@@ -1,0 +1,10 @@
+{
+  "native_reruns": 0,
+  "original_cpu_validation_passed": false,
+  "diagnostic_job_passed": false,
+  "corrections": [
+    "I select exactly three terminal API files; my initial glob also matched an earlier live snapshot and refused before writing the reader.",
+    "My initial negative controls mutated a process-event row instead of a failed sample; I select the actual failed sample and all nine tail refusals pass.",
+    "My accepted rule is explicitly post-hoc; all six failed BSD rows remain raw and are checked as same-start, already-exited kernel observations outside both measured intervals."
+  ]
+}
