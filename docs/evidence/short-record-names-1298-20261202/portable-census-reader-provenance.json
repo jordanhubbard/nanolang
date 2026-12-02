@@ -1,0 +1,18 @@
+{
+  "source_revision": "2a2c9bd80db",
+  "source_path": "docs/evidence/short-record-names-1298-20261202/read-census-controls.py",
+  "source_sha256": "39b275d70bbe6279c6af9c27d0d853ab32a30ef6a165bc0e9345c6e4fead3669",
+  "reader_sha256": "2145d62486b92b14f3dd516e644c0560badd057625ee27324d5db043905447c5",
+  "changes": {
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d": "d75a8de3f121486a563e41e9b5bf1afee30667b5",
+    "3c8d20504d14d1ed37b74d854e989da25752fa9b": "8d00927dc07e497e7c9f26a27f08a9d26d83bdd5",
+    "15661245977": "15660634708",
+    "46982392813": "46985258099",
+    "143826792921": "143837131485",
+    "857057": "858391",
+    "331c02f2530dedca75040bda70113ba12bf4b18c8a86167c65bf65666511d82a": "31f5f753b764a969890b925d911986a0a67b55f320d3f038d44475af9bf436e3",
+    "census-controls.job.json": "census-portable-controls.job.json",
+    "len(original) == 5428": "len(original) == 5430"
+  },
+  "limits": "I retain every original assertion and update only exact packet/source/observer/job pins and the actual non-evidence Git source count."
+}
