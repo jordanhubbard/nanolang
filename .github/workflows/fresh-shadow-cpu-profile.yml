@@ -1,4 +1,4 @@
-name: Current private-buffer Darwin shadow10 CPU diagnostic (not release qualification)
+name: Current short-name Darwin shadow10 CPU diagnostic (not release qualification)
 
 on:
   workflow_dispatch:
@@ -23,7 +23,7 @@ jobs:
         timeout-minutes: 3
         with:
           persist-credentials: false
-          ref: 1e8dedb9605a4ec50fca570252109f8cc73677cf
+          ref: 1154eb21e70f6af78114aca5b7d5002bb1eac83d
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -31,7 +31,7 @@ jobs:
       - name: Admit my pinned source and original storage headroom
         timeout-minutes: 1
         run: |
-          test "$(git rev-parse HEAD)" = 1e8dedb9605a4ec50fca570252109f8cc73677cf
+          test "$(git rev-parse HEAD)" = 1154eb21e70f6af78114aca5b7d5002bb1eac83d
           mkdir -p .test_output/shadow-completion-diagnostic
           python3 - <<'PY'
           import json,os,platform,shutil,tempfile
@@ -79,26 +79,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/jordanhubbard/nanolang/actions/artifacts/15646320453 > .test_output/shadow-completion-diagnostic/source-artifact.json
-          gh api repos/jordanhubbard/nanolang/actions/artifacts/15646320453/zip > "$RUNNER_TEMP/failed-darwin-source.zip"
+          gh api repos/jordanhubbard/nanolang/actions/artifacts/15657746393 > .test_output/shadow-completion-diagnostic/source-artifact.json
+          gh api repos/jordanhubbard/nanolang/actions/artifacts/15657746393/zip > "$RUNNER_TEMP/failed-darwin-source.zip"
           python3 - <<'PYRESTORE'
           from pathlib import Path
           import hashlib,json,os,subprocess,zipfile
           q=Path('.test_output/shadow-completion-diagnostic');metadata=json.loads((q/'source-artifact.json').read_text())
-          assert metadata['id']==15646320453 and metadata['workflow_run']['id']==46946908782 and not metadata['expired']
-          assert metadata['name']=='c-repair-original-xcode-27-bootstrap-1e8dedb9605a4ec50fca570252109f8cc73677cf'
-          assert metadata['workflow_run']['head_sha']=='1e8dedb9605a4ec50fca570252109f8cc73677cf'
+          assert metadata['id']==15657746393 and metadata['workflow_run']['id']==46965850616 and not metadata['expired']
+          assert metadata['name']=='c-repair-original-xcode-27-bootstrap-1154eb21e70f6af78114aca5b7d5002bb1eac83d'
+          assert metadata['workflow_run']['head_sha']=='1154eb21e70f6af78114aca5b7d5002bb1eac83d'
           raw=(Path(os.environ['RUNNER_TEMP'])/'failed-darwin-source.zip').read_bytes()
-          assert len(raw)==metadata['size_in_bytes']==73584798
-          assert 'sha256:'+hashlib.sha256(raw).hexdigest()==metadata['digest']=='sha256:23a4c32a3cd6d87f723b23103ae90042f5e89d8853994e97ae72c170eed08cb4'
+          assert len(raw)==metadata['size_in_bytes']==73588853
+          assert 'sha256:'+hashlib.sha256(raw).hexdigest()==metadata['digest']=='sha256:4ff26a808f917a24cf85927a48d5a0adb19f5f40879ac16a646529f7996dec14'
           prefix='nanolang/nanolang/';guard=prefix+'.test_output/c-repair-original-gates/'
           with zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'failed-darwin-source.zip') as z:
               assert len(z.namelist())==len(set(z.namelist()))==1912 and z.testzip() is None
-              assert z.read(guard+'revision.txt').decode().strip()=='1e8dedb9605a4ec50fca570252109f8cc73677cf'
+              assert z.read(guard+'revision.txt').decode().strip()=='1154eb21e70f6af78114aca5b7d5002bb1eac83d'
               assert z.read(guard+'source-tree.txt')==subprocess.check_output(['git','ls-tree','-r','HEAD'])
               images=json.loads(z.read(guard+'images-before.json'));assert images==json.loads(z.read(guard+'images-after.json'))
               log=z.read(guard+'native-suites.log');assert b'Ran 36 tests' in log and b'Ran 0 tests' in log and b'I stopped shadow execution after 10 seconds.' in log
-              data=z.read(prefix+'bin/nanoc_c');assert hashlib.sha256(data).hexdigest()==images['nanoc_c']=='317450d9703639e3903165fa0f472f271097a6eefe651ca3695f97e71bc1e155'
+              data=z.read(prefix+'bin/nanoc_c');assert hashlib.sha256(data).hexdigest()==images['nanoc_c']=='5da859501cb8b58fe925e79040f68123a3268f5596e65f5ffa7f73f11a359859'
               assert all(marker in data for marker in [b'NANO_SHADOW_PHASE_TRACE',b'cseed-shadow-phase',b'NANO_SHADOW_TIMEOUT_SECONDS'])
               assert data[:4]==bytes.fromhex('cffaedfe') and int.from_bytes(data[4:8],'little')==0x0100000c
               seed=Path('bin/nanoc_c');seed.write_bytes(data);seed.chmod(0o755)
@@ -135,7 +135,7 @@ jobs:
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
           def save(name,value):(q/name).write_text(json.dumps(value,indent=2)+'\n')
           revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-          assert revision=='1e8dedb9605a4ec50fca570252109f8cc73677cf'
+          assert revision=='1154eb21e70f6af78114aca5b7d5002bb1eac83d'
           assert os.environ.get('NANO_SHADOW_TIMEOUT_SECONDS','10')=='10'
           assert 'NANO_SHADOW_TRACE' not in os.environ
           assert sha(root/'bin/nanoc_c')==(q/'retained-seed.sha256').read_text().strip()
@@ -219,7 +219,7 @@ jobs:
         timeout-minutes: 5
         uses: actions/upload-artifact@v4
         with:
-          name: private-buffer-shadow10-cpu-diagnostic-${{ github.sha }}
+          name: short-name-shadow10-stack-diagnostic-${{ github.sha }}
           path: |
             .test_output/shadow-completion-diagnostic
             .test_output/capture-clang
