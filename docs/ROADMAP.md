@@ -1,5 +1,7 @@
 # My 5.1 compiler architecture and release order
 
+- [ ] Under #1298 I qualify my supported array-mutation refusal fixture after run46859419019 passes the first12 default-lane cases and teardown accounting, then rejects my invalid direct nonborrowed field setter at typechecking. I preserve this fixture refusal, use supported array_set on the record field and keep the result7/one-binding/zero-eligibility assertions and complete two-lane selection. No emitter census ran.
+
 - [ ] Under #1298 I qualify my corrected census-control runtime teardown boundary after run46858652159 passes compilation/ownership/selector controls and its first admission case, then fails my added pre-shutdown zero-GC assertion with18 objects. I retain this failure, independently review the collector lifetime and require explicit complete runtime teardown accounting plus all semantic/admission controls before observing the emitter. I infer no object type, product leak or completed census from the count alone.
 
 - [x] Under #1298 I retain run46857869614/job143379039634 stopping before native controls/census because my sparse checkout omitted the assembler fixture manifest. I restore the exact three retained evidence directories from the existing qualification workflow, preserve all assembler assertions/source/limits and require a corrected source-bound dispatch. This is my workflow-input error, not a product failure or completed census.

@@ -33,7 +33,7 @@ static const struct {
     {"whole-root","p: CensusRecord","CensusRecord","return p","value",".number",5,1,0,false},
     {"nested-record","p: CensusRecord","CensusLeaf","return p.inner","value",".text",6,1,0,false},
     {"nested-read","p: CensusRecord","string","return p.inner.text","value","",6,1,0,false},
-    {"setter","p: CensusRecord","int","set p.number 7 return p.number","value","",7,1,0,false},
+    {"array-setter","p: CensusRecord","int","(array_set p.items 0 7) return (at p.items 0)","value","",7,1,0,false},
     {"ordinary-call","p: CensusRecord","int","return (census_other p)","value","",5,1,0,false},
     {"computed-call","p: CensusRecord, action: fn(int) -> int","int","return (action p.number)","value census_identity","",5,1,0,false},
     {"same-object","p: CensusRecord, q: CensusRecord","int","return (+ p.number q.number)","value value","",10,2,2,false},
