@@ -1906,6 +1906,19 @@ test-eval-record-call-origins: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/t
 
 test-units: test-eval-record-call-origins
 
+NANO_FRESH_ARGUMENT_EXPECT ?= 1
+.PHONY: test-eval-fresh-record-arguments
+$(OBJ_DIR)/test_eval_fresh_record_arguments: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_fresh_arguments_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o
+	$(CC) $(CFLAGS) -DNANO_EXPECT_FRESH_ARGUMENT_ADOPTION=$(NANO_FRESH_ARGUMENT_EXPECT) -o $(OBJ_DIR)/test_eval_fresh_record_arguments tests/test_eval_fresh_record_arguments.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o $(OBJ_DIR)/eval/carrier_values.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_fresh_arguments_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+test-eval-fresh-record-arguments: $(OBJ_DIR)/test_eval_fresh_record_arguments
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_eval_fresh_record_arguments
+
+test-units: test-eval-fresh-record-arguments
+
+$(OBJ_DIR)/eval_fresh_arguments_test.o: src/eval.c tests/support/eval_frame_metadata.h src/runtime/binary64_parse.h $(NANOISA_DIR)/binary64_parse.h $(HEADERS) Makefile.gnu | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -DNANO_TEST_FRESH_RECORD_ARGUMENTS -Dclock_gettime=nano_test_clock_gettime -include tests/support/eval_frame_metadata.h -c $< -o $@
+
 $(OBJ_DIR)/eval_io_faults.o: src/eval/eval_io.c src/eval/eval_io.h src/eval/carrier_runtime.h src/runtime/gc.h src/runtime/file_write.h tests/support/file_write_faults.h Makefile.gnu | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -include tests/support/file_write_faults.h -c $< -o $@
 

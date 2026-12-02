@@ -3663,8 +3663,41 @@ static Value eval_call(ASTNode *node, Environment *env, bool *record_snapshot) {
 /* I dispatch already evaluated arguments without owning their carrier. */
 static void discard_copied_binding_literal(ASTNode *expression, Value value, const Symbol *binding);
 
+#ifdef NANO_TEST_FRESH_RECORD_ARGUMENTS
+static size_t s_fresh_record_arguments;
+void nano_test_reset_fresh_record_arguments(void) { s_fresh_record_arguments = 0; }
+size_t nano_test_fresh_record_arguments(void) { return s_fresh_record_arguments; }
+#endif
+
+/* I keep a proven temporary in the same journal across an ordinary call. */
+static bool eval_bind_fresh_record_argument(ASTNode *node, Function *func,
+        Value *args, const Value *parameter_value, const unsigned char *origins, int index, Environment *env) {
+    if (!origins || !node->checked_function_name || node->as.call.func_expr ||
+        index < 0 || index >= node->as.call.arg_count ||
+        index >= func->param_count || !(origins[index] & 2u) ||
+        func->is_async || func->is_extern || func->params[index].type != TYPE_STRUCT ||
+        env_carrier_scopes_enabled(env) || g_value_owner != env ||
+        !node->as.call.args[index] || node->as.call.args[index]->type != AST_CALL ||
+        !node->as.call.args[index]->checked_function_name ||
+        args[index].type != VAL_STRUCT || parameter_value->type != VAL_STRUCT ||
+        parameter_value->as.struct_val != args[index].as.struct_val || !args[index].as.struct_val ||
+        parameter_value->is_return || parameter_value->is_break || parameter_value->is_continue ||
+        !env_journal_owns(env, args[index]))
+        return false;
+    env_define_evaluated_runtime_var_with_record_origin(env,
+        func->params[index].name, func->params[index].type, TYPE_UNKNOWN, NULL,
+        false, *parameter_value, node->as.call.args[index], true, true);
+#ifdef NANO_TEST_FRESH_RECORD_ARGUMENTS
+    if (env->symbols[env->symbol_count - 1].value.as.struct_val != parameter_value->as.struct_val) {
+        fputs("I copied a record instead of adopting its proven argument.\n", stderr); abort();
+    }
+    ++s_fresh_record_arguments;
+#endif
+    return true;
+}
+
 static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *name,
-                                 EvalCallName call_name, Value *args, bool *record_snapshot) {
+                                 EvalCallName call_name, Value *args, const unsigned char *origins, bool *record_snapshot) {
     /* I retain contextual lookup before arguments. Here I resolve only a
      * declaration that can change the already selected dispatch. */
     Function *named_func = NULL;
@@ -5358,7 +5391,8 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             param_value = create_function(param_value.as.function_val.function_name, sig_copy);
         }
 
-        eval_define_runtime_var(env, func->params[i].name, func->params[i].type, false, param_value);
+        if (!eval_bind_fresh_record_argument(node, func, args, &param_value, origins, i, env))
+            eval_define_runtime_var(env, func->params[i].name, func->params[i].type, false, param_value);
         /* I retire a fresh literal only after this binding copied its fields. */
         discard_copied_binding_literal(node->as.call.args[i], args[i],
                                        &env->symbols[env->symbol_count - 1]);
@@ -5698,8 +5732,13 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         fputs("I cannot retain my call argument origins.\n", stderr); exit(1);
     }
     for (int i = 0; i < node->as.call.arg_count; i++) {
-        args[i] = eval_expression(node->as.call.args[i], env);
-        origins[i] = args[i].type == VAL_STRING && args[i].as.string_val == g_owned_string_result;
+        bool argument_snapshot = false;
+        args[i] = eval_expression_with_record_origin(node->as.call.args[i], env, &argument_snapshot);
+        bool owned_string = args[i].type == VAL_STRING && args[i].as.string_val == g_owned_string_result;
+        bool owned_record = argument_snapshot && node->as.call.args[i]->type == AST_CALL &&
+            node->as.call.args[i]->checked_function_name &&
+            args[i].type == VAL_STRUCT && !args[i].is_return && !args[i].is_break && !args[i].is_continue;
+        origins[i] = (owned_string ? 1u : 0u) | (owned_record ? 2u : 0u);
         if (args[i].is_return) {
             Value result = args[i];
             eval_release_call_arguments(args, inline_args, i);
@@ -5708,12 +5747,12 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         }
     }
 
-    Value result = eval_evaluated_call(node, env, name, call_name, args, record_snapshot);
+    Value result = eval_evaluated_call(node, env, name, call_name, args, origins, record_snapshot);
     if (result.type == VAL_STRING) {
         bool alias = false, owned = false;
         for (int i = 0; i < node->as.call.arg_count; ++i) {
             if (args[i].type == VAL_STRING && args[i].as.string_val == result.as.string_val) {
-                alias = true; owned = owned || origins[i];
+                alias = true; owned = owned || (origins[i] & 1u);
             }
         }
         /* STRING calls return a fresh copy or an argument reference. I retain

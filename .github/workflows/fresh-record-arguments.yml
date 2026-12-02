@@ -1,0 +1,162 @@
+name: Fresh record argument qualification
+on:
+  push:
+    branches: [work/5.1-fresh-call-arguments-1298-20261202]
+    paths:
+      - '.github/workflows/fresh-record-arguments.yml'
+      - 'src/eval.c'
+      - 'Makefile.gnu'
+      - 'tests/test_eval_fresh_record_arguments.c'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arguments:
+    name: Fresh record arguments (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    env:
+      CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 30996ea94e04c442c24dacbaf59fd5d668a5c790
+          path: .test_output/fresh-argument-baseline
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - name: Require my original worker resource floor
+        run: |
+          mkdir -p .test_output/fresh-record-arguments
+          python3 scripts/qualify_original_map_pair.py --admission-only --admission-label initial --output .test_output/fresh-record-arguments
+      - name: Install my original native prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Bind my original source and explicit new-test overlay
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,shutil,subprocess
+          root=Path.cwd();baseline=root/'.test_output/fresh-argument-baseline';out=root/'.test_output/fresh-record-arguments'
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert subprocess.check_output(['git','-C',str(baseline),'rev-parse','HEAD']).decode().strip()=='30996ea94e04c442c24dacbaf59fd5d668a5c790'
+          def source_hashes(directory):
+              names=subprocess.check_output(['git','-C',str(directory),'ls-files','-z','--','src','src_nano','tests','modules','stdlib','std','scripts','Makefile.gnu','GNUmakefile','schema','spec']).decode().split('\0')
+              return {n:sha(directory/n) for n in names if n and (directory/n).is_file()}
+          old_sources=source_hashes(baseline);new_sources=source_hashes(root)
+          changes={n for n in old_sources.keys()|new_sources.keys() if old_sources.get(n)!=new_sources.get(n)}
+          assert changes=={'src/eval.c','Makefile.gnu','tests/test_eval_fresh_record_arguments.c'},changes
+          (out/'paired-source-difference.json').write_text(json.dumps(dict(baseline=old_sources,candidate=new_sources,changed=sorted(changes),release_accepted=False),indent=2)+'\n')
+          before={str(p.relative_to(baseline)):sha(p) for p in [baseline/'src/eval.c',baseline/'Makefile.gnu',baseline/'tests/test_eval_record_call_origins.c',baseline/'tests/test_eval_fresh_record_returns.c',baseline/'src/module_builder.c']}
+          (out/'baseline-before.json').write_text(json.dumps(before,indent=2)+'\n')
+          shutil.copyfile(root/'Makefile.gnu',baseline/'Makefile.gnu')
+          shutil.copyfile(root/'tests/test_eval_fresh_record_arguments.c',baseline/'tests/test_eval_fresh_record_arguments.c')
+          records={}
+          for role,directory in [('baseline',baseline),('candidate',root)]:
+              names=subprocess.check_output(['git','-C',str(directory),'ls-files','-z']).decode().split('\0')
+              selected=[directory/n for n in names if n and (directory/n).is_file()]
+              selected.append(directory/'tests/test_eval_fresh_record_arguments.c')
+              records[role]={str(p):sha(p) for p in dict.fromkeys(selected)}
+          (out/'source-inputs-before.json').write_text(json.dumps(records,indent=2)+'\n')
+          (out/'source-tree.txt').write_bytes(subprocess.check_output(['git','ls-tree','-r','HEAD']))
+          (out/'revision.txt').write_bytes(subprocess.check_output(['git','rev-parse','HEAD']))
+          PY
+      - name: Execute my paired original and candidate controls in both profiles
+        timeout-minutes: 90
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1:abort_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,os,signal,subprocess,time
+          from tests.native_process import run_captured
+          root=Path.cwd();out=root/'.test_output/fresh-record-arguments';records=[]
+          for profile in ['normal','san']:
+              for role in ['baseline','candidate']:
+                  source=root/'.test_output/fresh-argument-baseline' if role=='baseline' else root
+                  subprocess.run(['python3',str(root/'scripts/qualify_original_map_pair.py'),'--admission-only','--admission-label',role+'-'+profile,'--output',str(out)],check=True)
+                  obj=out/(role+'-'+profile)/'obj';obj.parent.mkdir(parents=True,exist_ok=True)
+                  command=['make','-f','Makefile.gnu','-j2','CC='+os.environ['CC'],'OBJ_DIR='+str(obj),'NANO_FRESH_ARGUMENT_EXPECT='+('0' if role=='baseline' else '1')]
+                  if profile=='san':command+=['CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer','LDFLAGS=-fsanitize=address,undefined -lm -lcrypto']
+                  command+=[str(obj/'test_eval_fresh_record_arguments')]
+                  row=dict(role=role,profile=profile,argv=command,cwd=str(source),timeout_seconds=600,phase='build',release_accepted=False);records.append(row)
+                  started=time.monotonic()
+                  with (out/(role+'-'+profile+'.log')).open('wb') as log:
+                      process=subprocess.Popen(command,cwd=source,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+                      try:row['exit_code']=process.wait(timeout=600)
+                      finally:
+                          try:os.killpg(process.pid,signal.SIGKILL)
+                          except ProcessLookupError:pass
+                          process.wait(timeout=5);row['elapsed_seconds']=time.monotonic()-started
+                          (out/'commands.json').write_text(json.dumps(records,indent=2)+'\n')
+                  assert row['exit_code']==0,row
+                  entry=run_captured([str(obj/'test_eval_fresh_record_arguments')],timeout=60,cwd=source,env=dict(os.environ))
+                  (out/(role+'-'+profile+'.stdout')).write_bytes(entry.stdout)
+                  (out/(role+'-'+profile+'.stderr')).write_bytes(entry.stderr)
+                  with (out/(role+'-'+profile+'.log')).open('ab') as log:log.write(entry.stdout);log.write(entry.stderr)
+                  records.append(dict(role=role,profile=profile,phase='entry',argv=[str(obj/'test_eval_fresh_record_arguments')],cwd=str(source),timeout_seconds=60,exit_code=entry.returncode,release_accepted=False))
+                  (out/'commands.json').write_text(json.dumps(records,indent=2)+'\n')
+                  assert entry.returncode==0,(role,profile,entry.returncode)
+          PY
+      - name: Compare my observed copy counts without changing original assertions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          out=Path('.test_output/fresh-record-arguments');summary=[]
+          for profile in ['normal','san']:
+              rows={}
+              for role in ['baseline','candidate']:
+                  selected=[json.loads(line) for line in (out/(role+'-'+profile+'.log')).read_text().splitlines() if line.startswith('{"argument_case":')]
+                  assert len(selected)==36 and len({(r['argument_case'],r['carrier']) for r in selected})==36
+                  rows[role]={(r['argument_case'],r['carrier']):r for r in selected}
+              assert rows['baseline'].keys()==rows['candidate'].keys()
+              for key,old in rows['baseline'].items():
+                  new=rows['candidate'][key]
+                  if new['adoptions']:
+                      assert not new['carrier'] and new['metadata']<old['metadata'] and new['journal_reclaimed']<old['journal_reclaimed'],(key,old,new)
+                  else:assert new['metadata']==old['metadata'] and new['journal_reclaimed']==old['journal_reclaimed'],(key,old,new)
+                  summary.append(dict(profile=profile,key=key,baseline=old,candidate=new))
+          (out/'comparison.json').write_text(json.dumps(summary,indent=2)+'\n')
+          PY
+      - name: Verify my final source and original fixture custody
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          out=Path('.test_output/fresh-record-arguments');p=out/'source-inputs-before.json'
+          if not p.exists():raise SystemExit('I have no admitted source inputs.')
+          before=json.loads(p.read_text());after={role:{name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in paths} for role,paths in before.items()}
+          (out/'source-inputs-after.json').write_text(json.dumps(after,indent=2)+'\n');assert before==after
+          PY
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fresh-record-arguments-${{ matrix.compiler }}-${{ github.sha }}
+          include-hidden-files: true
+          path: |
+            .test_output/fresh-record-arguments/*.json
+            .test_output/fresh-record-arguments/*.log
+            .test_output/fresh-record-arguments/*.stdout
+            .test_output/fresh-record-arguments/*.stderr
+            .test_output/fresh-record-arguments/*.txt
+            .test_output/fresh-record-arguments/*/obj/test_eval_fresh_record_arguments
+            src/eval.c
+            tests/test_eval_fresh_record_arguments.c
+          if-no-files-found: error
