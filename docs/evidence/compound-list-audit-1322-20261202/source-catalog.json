@@ -1,0 +1,29 @@
+{
+  "product_revision": "d75a8de3f121486a563e41e9b5bf1afee30667b5",
+  "source_sha256": {
+    "src/eval.c": "07d1463f52ad543db4be0a7367f6f8609ca55efe6545a8795f4bc86f67b7c026",
+    "src/typechecker.c": "02c2da5bc94754fe40ce46618e569e7b89ca63314a0435a8bdd2d3701329263c",
+    "scripts/generate_list.sh": "91cbbf94b451ddb8e8ca3f5b679ca22090363608e36a20c495ba9098fcffe0c8",
+    "tests/test_generic_list_struct.nano": "31ccb62e902826da4c47a244888816ba2cbb053e8c209066dc6a8b8f6465bd5d",
+    "tests/nl_types_bool_list.nano": "88dcb05be86bb3175f2fc651516154edcdf235959d6dd1e65304390b18503d7f",
+    "userguide/part1_fundamentals/06_collections.md": "039feba2a868037d1bae18504ccdcda9e690de7a147ee0d2e78f3e8e5a4eea26",
+    "docs/RELEASE_DELIVERY_PLAN.json": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+  },
+  "generated_c_declarations": [
+    "List_AuditPoint* nl_list_AuditPoint_with_capacity(int capacity);",
+    "bool nl_list_AuditPoint_is_empty(List_AuditPoint *list);"
+  ],
+  "intended_generic_source_spellings": [
+    "list_AuditPoint_with_capacity",
+    "list_AuditPoint_is_empty"
+  ],
+  "primitive_source_spellings": [
+    "list_bool_with_capacity",
+    "list_bool_is_empty",
+    "list_int_with_capacity",
+    "list_int_is_empty"
+  ],
+  "runtime_execution": false,
+  "qualification": false,
+  "scope_change": false
+}
