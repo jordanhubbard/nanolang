@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/fresh-record-arguments.yml'
       - 'src/eval.c'
+      - 'src/eval/eval_io.c'
+      - 'tests/test_eval_io_features.py'
+      - 'tests/support/file_write_faults.h'
       - 'Makefile.gnu'
       - 'tests/test_eval_fresh_record_arguments.c'
   workflow_dispatch:
@@ -45,6 +48,9 @@ jobs:
       - name: Install my original native prerequisites
         timeout-minutes: 20
         run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Verify my default and preselected feature macros under strict diagnostics
+        timeout-minutes: 5
+        run: python3 -m unittest -v tests.test_eval_io_features
       - name: Bind my original source and explicit new-test overlay
         run: |
           python3 - <<'PY'
@@ -53,22 +59,28 @@ jobs:
           root=Path.cwd();baseline=root/'.test_output/fresh-argument-baseline';out=root/'.test_output/fresh-record-arguments'
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
           assert subprocess.check_output(['git','-C',str(baseline),'rev-parse','HEAD']).decode().strip()=='30996ea94e04c442c24dacbaf59fd5d668a5c790'
+          new_tests=['tests/test_eval_fresh_record_arguments.c','tests/test_eval_io_features.py']
           def source_hashes(directory):
               names=subprocess.check_output(['git','-C',str(directory),'ls-files','-z','--','src','src_nano','tests','modules','stdlib','std','scripts','Makefile.gnu','GNUmakefile','schema','spec']).decode().split('\0')
-              return {n:sha(directory/n) for n in names if n and (directory/n).is_file()}
-          old_sources=source_hashes(baseline);new_sources=source_hashes(root)
-          changes={n for n in old_sources.keys()|new_sources.keys() if old_sources.get(n)!=new_sources.get(n)}
-          assert changes=={'src/eval.c','Makefile.gnu','tests/test_eval_fresh_record_arguments.c'},changes
-          (out/'paired-source-difference.json').write_text(json.dumps(dict(baseline=old_sources,candidate=new_sources,changed=sorted(changes),release_accepted=False),indent=2)+'\n')
-          before={str(p.relative_to(baseline)):sha(p) for p in [baseline/'src/eval.c',baseline/'Makefile.gnu',baseline/'tests/test_eval_record_call_origins.c',baseline/'tests/test_eval_fresh_record_returns.c',baseline/'src/module_builder.c']}
-          (out/'baseline-before.json').write_text(json.dumps(before,indent=2)+'\n')
-          shutil.copyfile(root/'Makefile.gnu',baseline/'Makefile.gnu')
-          shutil.copyfile(root/'tests/test_eval_fresh_record_arguments.c',baseline/'tests/test_eval_fresh_record_arguments.c')
+              names=list(dict.fromkeys([n for n in names if n]+new_tests))
+              return {n:sha(directory/n) for n in names if (directory/n).is_file()}
+          original=source_hashes(baseline);candidate=source_hashes(root)
+          changes={n for n in original.keys()|candidate.keys() if original.get(n)!=candidate.get(n)}
+          assert changes=={'src/eval.c','src/eval/eval_io.c','Makefile.gnu',*new_tests},changes
+          old_io=(baseline/'src/eval/eval_io.c').read_bytes();shared_io=(root/'src/eval/eval_io.c').read_bytes()
+          marker=b'#define _POSIX_C_SOURCE 200809L';assert old_io.count(marker)==1
+          assert old_io.replace(marker,b'#ifndef _POSIX_C_SOURCE\n'+marker+b'\n#endif',1)==shared_io
+          (out/'baseline-before.json').write_text(json.dumps(original,indent=2)+'\n')
+          for name in ['src/eval/eval_io.c','Makefile.gnu',*new_tests]:shutil.copyfile(root/name,baseline/name)
+          paired=source_hashes(baseline)
+          remaining={n for n in paired.keys()|candidate.keys() if paired.get(n)!=candidate.get(n)}
+          assert remaining=={'src/eval.c'},remaining
+          (out/'paired-source-difference.json').write_text(json.dumps(dict(original_baseline=original,compiled_baseline=paired,candidate=candidate,shared_portability_overlay={'original_io_sha256':__import__('hashlib').sha256(old_io).hexdigest(),'shared_io_sha256':__import__('hashlib').sha256(shared_io).hexdigest()},remaining_changes=sorted(remaining),release_accepted=False),indent=2)+'\n')
           records={}
           for role,directory in [('baseline',baseline),('candidate',root)]:
               names=subprocess.check_output(['git','-C',str(directory),'ls-files','-z']).decode().split('\0')
               selected=[directory/n for n in names if n and (directory/n).is_file()]
-              selected.append(directory/'tests/test_eval_fresh_record_arguments.c')
+              selected += [directory/n for n in new_tests]
               records[role]={str(p):sha(p) for p in dict.fromkeys(selected)}
           (out/'source-inputs-before.json').write_text(json.dumps(records,indent=2)+'\n')
           (out/'source-tree.txt').write_bytes(subprocess.check_output(['git','ls-tree','-r','HEAD']))
@@ -103,6 +115,7 @@ jobs:
                           except ProcessLookupError:pass
                           process.wait(timeout=5);row['elapsed_seconds']=time.monotonic()-started
                           (out/'commands.json').write_text(json.dumps(records,indent=2)+'\n')
+                  if row['exit_code']!=0:print((out/(role+'-'+profile+'.log')).read_text(errors='replace')[-10000:],flush=True)
                   assert row['exit_code']==0,row
                   entry=run_captured([str(obj/'test_eval_fresh_record_arguments')],timeout=60,cwd=source,env=dict(os.environ))
                   (out/(role+'-'+profile+'.stdout')).write_bytes(entry.stdout)
@@ -110,6 +123,7 @@ jobs:
                   with (out/(role+'-'+profile+'.log')).open('ab') as log:log.write(entry.stdout);log.write(entry.stderr)
                   records.append(dict(role=role,profile=profile,phase='entry',argv=[str(obj/'test_eval_fresh_record_arguments')],cwd=str(source),timeout_seconds=60,exit_code=entry.returncode,release_accepted=False))
                   (out/'commands.json').write_text(json.dumps(records,indent=2)+'\n')
+                  if entry.returncode!=0:print((entry.stdout+entry.stderr).decode(errors='replace')[-10000:],flush=True)
                   assert entry.returncode==0,(role,profile,entry.returncode)
           PY
       - name: Compare my observed copy counts without changing original assertions
@@ -157,6 +171,9 @@ jobs:
             .test_output/fresh-record-arguments/*.stderr
             .test_output/fresh-record-arguments/*.txt
             .test_output/fresh-record-arguments/*/obj/test_eval_fresh_record_arguments
+            .test_output/eval-io-features/result.json
             src/eval.c
+            src/eval/eval_io.c
             tests/test_eval_fresh_record_arguments.c
+            tests/test_eval_io_features.py
           if-no-files-found: error

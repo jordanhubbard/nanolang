@@ -1906,9 +1906,15 @@ test-eval-record-call-origins: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/t
 
 test-units: test-eval-record-call-origins
 
+.PHONY: test-eval-io-features
+test-eval-io-features:
+	python3 -m unittest -v tests.test_eval_io_features
+
+test-units: test-eval-io-features
+
 NANO_FRESH_ARGUMENT_EXPECT ?= 1
 .PHONY: test-eval-fresh-record-arguments
-$(OBJ_DIR)/test_eval_fresh_record_arguments: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_fresh_arguments_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o
+$(OBJ_DIR)/test_eval_fresh_record_arguments: tests/test_eval_fresh_record_arguments.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/test_interpreter_ffi_native.so $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/eval_fresh_arguments_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o
 	$(CC) $(CFLAGS) -DNANO_EXPECT_FRESH_ARGUMENT_ADOPTION=$(NANO_FRESH_ARGUMENT_EXPECT) -o $(OBJ_DIR)/test_eval_fresh_record_arguments tests/test_eval_fresh_record_arguments.c $(filter-out $(OBJ_DIR)/eval.o $(OBJ_DIR)/env.o $(OBJ_DIR)/eval/eval_io.o $(OBJ_DIR)/eval/carrier_values.o,$(COMMON_OBJECTS)) $(OBJ_DIR)/eval_fresh_arguments_test.o $(OBJ_DIR)/env_frame_metadata_test.o $(OBJ_DIR)/eval_io_faults.o $(OBJ_DIR)/carrier_values_frame_metadata_test.o $(RUNTIME_OBJECTS) $(LDFLAGS)
 
 test-eval-fresh-record-arguments: $(OBJ_DIR)/test_eval_fresh_record_arguments

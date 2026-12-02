@@ -1,0 +1,58 @@
+"""I preserve a caller's POSIX feature selection through my IO source."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shlex
+import tempfile
+import unittest
+
+from tests.native_process import run_captured
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class EvalIOFeatures(unittest.TestCase):
+    def test_default_and_preselected_features_with_original_fault_header(self):
+        source = ROOT / 'src/eval/eval_io.c'
+        header = ROOT / 'tests/support/file_write_faults.h'
+        parent = Path(os.environ.get('NANO_EVAL_IO_FEATURES_EVIDENCE',
+                                     ROOT / '.test_output/eval-io-features'))
+        parent.mkdir(parents=True, exist_ok=True)
+        inputs = {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in [source, header, Path(__file__), ROOT / 'tests/native_process.py']}
+        records = []
+        compiler = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', os.environ.get('CC', 'cc')))
+        with tempfile.TemporaryDirectory(prefix='feature-', dir=parent) as temporary:
+            directory = Path(temporary)
+            for selected in [None, 200809, 202405]:
+                with self.subTest(selected=selected):
+                    wrapper = directory / 'features.c'
+                    text = '#include ' + json.dumps(str(source)) + '\n'
+                    if selected is not None:
+                        text += ('#if _POSIX_C_SOURCE != ' + str(selected) + 'L\n'
+                                 '#error I changed the caller feature selection.\n#endif\n')
+                    wrapper.write_text(text)
+                    command = [*compiler, '-std=c99', '-D_GNU_SOURCE', '-Isrc',
+                               '-Wall', '-Wextra', '-Werror', '-fsyntax-only']
+                    if selected is not None:
+                        prelude = directory / 'preselected.h'
+                        prelude.write_text('#include ' + json.dumps(str(header)) + '\n'
+                                           '#undef _POSIX_C_SOURCE\n#define _POSIX_C_SOURCE ' +
+                                           str(selected) + 'L\n')
+                        command += ['-include', str(prelude)]
+                    command += [str(wrapper)]
+                    result = run_captured(command, timeout=60, cwd=ROOT)
+                    records.append(dict(selected=selected, argv=command,
+                                        timeout_seconds=60, returncode=result.returncode,
+                                        stdout=result.stdout.decode(errors='replace'),
+                                        stderr=result.stderr.decode(errors='replace')))
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        after = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in inputs}
+        (parent / 'result.json').write_text(json.dumps(dict(inputs=inputs, after=after,
+            commands=records, native_runtime_executed=False, release_accepted=False), indent=2) + '\n')
+        self.assertEqual(after, inputs)
+
+
+if __name__ == '__main__':
+    unittest.main()
