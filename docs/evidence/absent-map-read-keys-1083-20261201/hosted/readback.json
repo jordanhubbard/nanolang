@@ -1,0 +1,78 @@
+[
+  {
+    "artifact": 15525381279,
+    "name": "late-map-key-gcc-d9ee0eff698bdb7795219c756e7c33ea07089216",
+    "source": "d9ee0eff698bdb7795219c756e7c33ea07089216",
+    "bytes": 65477067,
+    "sha256": "42eb9ee28fd863f59afecead57f785fc1f09c67d0f60fecdba2ea353bb5616be",
+    "members": 34,
+    "providers": {
+      "bin/nanoisa": "f5220e12a164783d37adb527f5ead1c443c0cca5780c35317a52c5a84eabb0eb",
+      "bin/nano_vm": "82d291b896b69400150b4668e61d75bdc233d42e28e74e1eb0f57f3185fccbd5",
+      "bin/nvm2c": "52878d51adea5e6250b37d1e965de7115a39e82835f8ff97a8ce7a1a457c6c65"
+    },
+    "seven_original_commands": true,
+    "external_tool_live_guards_only": [
+      "/usr/bin/x86_64-linux-gnu-gcc-15"
+    ],
+    "full_five_routes_accepted": false,
+    "verified": true
+  },
+  {
+    "artifact": 15523885094,
+    "name": "scalar-map-aot-gcc-d9ee0eff698bdb7795219c756e7c33ea07089216",
+    "source": "d9ee0eff698bdb7795219c756e7c33ea07089216",
+    "bytes": 46051199,
+    "sha256": "d274e4e9ed052bf3d5237a2422bbea5e92d93173406b3627226ac873345f577e",
+    "members": 1289,
+    "providers": {
+      "bin/nanoisa": "f5220e12a164783d37adb527f5ead1c443c0cca5780c35317a52c5a84eabb0eb",
+      "bin/nano_vm": "82d291b896b69400150b4668e61d75bdc233d42e28e74e1eb0f57f3185fccbd5",
+      "bin/nvm2c": "52878d51adea5e6250b37d1e965de7115a39e82835f8ff97a8ce7a1a457c6c65"
+    },
+    "reported_executions": 44,
+    "distinct_methods": 37,
+    "original_repeats": 7,
+    "absent_key_commands": 224,
+    "allocation_count_pairs": 8,
+    "verified": true
+  },
+  {
+    "artifact": 15522848158,
+    "name": "scalar-map-aot-clang-d9ee0eff698bdb7795219c756e7c33ea07089216",
+    "source": "d9ee0eff698bdb7795219c756e7c33ea07089216",
+    "bytes": 60909710,
+    "sha256": "4c95571580c520a46b8ae2965e408e4178f52d23c47dc2411aa39b38f6b1f462",
+    "members": 1289,
+    "providers": {
+      "bin/nanoisa": "822c0e1d7439360ed90b4c6c81ef4240bff5488c1c5ed6e74a9f3e49de9810b0",
+      "bin/nano_vm": "cfb9719f9f01f397377313db1382249706bc3ead95561194e7790a674683b8b1",
+      "bin/nvm2c": "123a919c58c0cf2ad215d3db7a6386f103644e80a6dc042c61fad22f27c91d1d"
+    },
+    "reported_executions": 44,
+    "distinct_methods": 37,
+    "original_repeats": 7,
+    "absent_key_commands": 224,
+    "allocation_count_pairs": 8,
+    "verified": true
+  },
+  {
+    "artifact": 15521814311,
+    "name": "late-map-key-clang-d9ee0eff698bdb7795219c756e7c33ea07089216",
+    "source": "d9ee0eff698bdb7795219c756e7c33ea07089216",
+    "bytes": 55261102,
+    "sha256": "5ce1c64ed1e7d17a1b61eea5c08de56b0ddfc260a4ff048e101d6394d74c217c",
+    "members": 34,
+    "providers": {
+      "bin/nanoisa": "822c0e1d7439360ed90b4c6c81ef4240bff5488c1c5ed6e74a9f3e49de9810b0",
+      "bin/nano_vm": "cfb9719f9f01f397377313db1382249706bc3ead95561194e7790a674683b8b1",
+      "bin/nvm2c": "123a919c58c0cf2ad215d3db7a6386f103644e80a6dc042c61fad22f27c91d1d"
+    },
+    "seven_original_commands": true,
+    "external_tool_live_guards_only": [
+      "/usr/lib/llvm-21/bin/clang"
+    ],
+    "full_five_routes_accepted": false,
+    "verified": true
+  }
+]

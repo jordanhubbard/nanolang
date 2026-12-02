@@ -1,0 +1,18 @@
+{
+  "nonempty_runtime_stderr": 0,
+  "reader_sha256": "02d1f16429c4c4ff402938c35ebaed8978b6686fa4bf9f8db134aaa04f130fd9",
+  "run": 46776319623,
+  "revision": "4af19ab21555cb86dbd5d578a2cf13522c9629a3",
+  "artifact": 15557736810,
+  "artifact_bytes": 269007088,
+  "artifact_sha256": "79dd22ab8434369bd8a579c6ccbaea86362e4ad3b009e227e6f57964043d6a4e",
+  "members": 11870,
+  "elf64_x86_64_images_or_objects": 108,
+  "guarded_inputs": 16369,
+  "commands": 268,
+  "controls": 10,
+  "reports": 240,
+  "paired_five_routes_accepted": true,
+  "exception": null,
+  "release_accepted": false
+}

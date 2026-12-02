@@ -1,0 +1,11 @@
+{
+  "current_sha256": "e078e3614995339e34a46777f61675f195824a3f65a4c01e4c99a6c0c25989c3",
+  "candidate_sha256": "48a9d27349c0860fb5c74dca6b512904332d60a4f8c1052f912a9110f4751c2f",
+  "source_bytes": {
+    "current": 558944,
+    "candidate": 558833
+  },
+  "review_only": true,
+  "implemented": false,
+  "qualified": false
+}

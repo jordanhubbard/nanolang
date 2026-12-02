@@ -1,0 +1,11 @@
+{
+  "original_product_run_repeated": false,
+  "generated_libraries_verified_as_retained_outputs": true,
+  "generated_index_bound_to_both_role_copies": true,
+  "all_command_cwds_checked": true,
+  "seven_recorded_tools_pinned": true,
+  "dynamic_runtime_sdk_closure_archived": false,
+  "old_unused_nanoisa_not_required_in_two_provider_late_guard": true,
+  "old_scalar_original_san_flags_preserved": true,
+  "new_reader_missing_re_import_corrected": true
+}

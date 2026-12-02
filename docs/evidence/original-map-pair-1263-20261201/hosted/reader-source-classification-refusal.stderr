@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/retained24-map-key-1263-20261201/read_pair.py", line 41, in <module>
+    end=blobs.index(b'\n',offset);head=blobs[offset:end].split();assert len(head)==3 and head[1]==b'blob';size=int(head[-1]);raw=blobs[end+1:end+1+size];offset=end+2+size
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

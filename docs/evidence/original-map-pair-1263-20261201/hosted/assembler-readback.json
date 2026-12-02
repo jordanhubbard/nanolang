@@ -1,0 +1,10 @@
+{
+  "artifact": 15554851726,
+  "bytes": 5675203,
+  "sha256": "ccd807eba04a56ef644f5626f9af3c6b04edcd082760792cacb4f14161dc6687",
+  "members": 20,
+  "actual_selected_assembler_verified": true,
+  "fresh_selection_controls": 8,
+  "reused_gas_cases": 2095,
+  "gas_suite_rerun": false
+}
