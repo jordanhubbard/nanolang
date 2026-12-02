@@ -1,0 +1,26 @@
+{
+  "dead_leader_exit": 0,
+  "inherited_pipe_timeout_reproduced": true,
+  "unconditional_group_kill": true,
+  "cleanup": {
+    "terminal": true,
+    "owned_only": true,
+    "pidfd_identity": true,
+    "records": [
+      {
+        "pid": 864537,
+        "ppid": 864389,
+        "pgid": 864530,
+        "starttime": "30625078",
+        "argv": [],
+        "waitpid": [
+          864537,
+          9
+        ]
+      }
+    ],
+    "remaining": [],
+    "seconds": 0.0028670550091192126
+  },
+  "product_executed": false
+}

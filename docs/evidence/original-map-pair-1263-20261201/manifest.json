@@ -1,0 +1,63 @@
+{
+  "product_executed": false,
+  "paired_five_routes_accepted": false,
+  "release_accepted": false,
+  "files": {
+    "docs/evidence/original-map-pair-1263-20261201/prepared-inputs.json": {
+      "bytes": 5059,
+      "sha256": "434b822bcd8c49422811bbfa66e193ab496bfbedc5472875a45457aa0fc0f555"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/preparation-refusals.json": {
+      "bytes": 614,
+      "sha256": "8e3e46ac6d1bbc3b150e96222e6854c4d77809ac095dd6604b60d36f41e8fbf4"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/pair-local-admission.stderr": {
+      "bytes": 232,
+      "sha256": "520e7e00a20e966b7be7b29e085fa6c3dc4335054403f0bf01a835cde7609ad0"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/final-host-refusal.json": {
+      "bytes": 568,
+      "sha256": "2965939899f5b5c911b390c9f64d8432e1b1042d206ef362a01a787ea793a37f"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/pair-local-admission-fixed.stderr": {
+      "bytes": 1114,
+      "sha256": "882dc4ae5f52c9a0b6b1b16ac8ddada7e13af2431e1d3c48432deb2650ef988d"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/README.md": {
+      "bytes": 4795,
+      "sha256": "44f3fd423a9c38a4847d9a0f43a2dc54bf4bc7307fd83d95e9147e21d52bf723"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/dead-leader-cleanup.json": {
+      "bytes": 515,
+      "sha256": "b7aa4c0910092b2c022a8c300619c5a513464e8ea4bdcc86a6b0feaae193bc09"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/claude-initial.md": {
+      "bytes": 7688,
+      "sha256": "c08bc25c45cf497e38cc85e7e5e1effac174d012cb1962dd13cb380db819a521"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/claude-followup.md": {
+      "bytes": 3552,
+      "sha256": "fd31ff068be62b28f60fd2dd8a8226d651b8636ccc8feb59c2271611ea3003aa"
+    },
+    "docs/evidence/original-map-pair-1263-20261201/local-admission.json": {
+      "bytes": 611,
+      "sha256": "b4629200e0922734fabf32e4a4abb67eb925330c866894e887a32a5522555a32"
+    },
+    "scripts/prepare_original_map_pair.py": {
+      "bytes": 11582,
+      "sha256": "01125c9dd38b675ccd85c766aa9481816fa309f0f8eb2f7ec09ae054c417f002"
+    },
+    "scripts/qualify_original_map_pair.py": {
+      "bytes": 19058,
+      "sha256": "499bb2580e5a4a02530d1fd30b1711f892ed3c0bbbabe9c0d33a66d8aabfd9b0"
+    },
+    "tests/test_original_map_pair_preparation.py": {
+      "bytes": 2254,
+      "sha256": "cd57603871da55f909399e9754d5fc9042800c8a0f3bb579234b3ea6424f0a90"
+    },
+    ".github/workflows/original-map-pair.yml": {
+      "bytes": 4833,
+      "sha256": "33bc54b306eed44c1f539d0a16a4744ee7f1c3bfbeb2385a559e1eb1ac6b408c"
+    }
+  }
+}

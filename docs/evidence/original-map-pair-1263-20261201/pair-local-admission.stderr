@@ -1,0 +1,3 @@
+usage: qualify_original_map_pair.py [-h] [--repo REPO] --prepared PREPARED
+                                    --output OUTPUT [--admission-only]
+qualify_original_map_pair.py: error: the following arguments are required: --prepared

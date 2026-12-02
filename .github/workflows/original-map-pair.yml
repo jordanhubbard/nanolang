@@ -1,0 +1,111 @@
+name: Original map pair qualification
+
+on:
+  push:
+    branches: [work/5.1-original-map-pair-1263-20261201]
+    paths:
+      - '.github/workflows/original-map-pair.yml'
+      - '.github/actions/setup-capture-assembler/**'
+      - 'scripts/**'
+      - 'src/**'
+      - 'src_nano/**'
+      - 'modules/**'
+      - 'stdlib/**'
+      - 'tests/**'
+      - 'Makefile.gnu'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  original-map-pair:
+    name: Original paired five routes (GCC, retained Stage2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      CC: gcc
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
+      - name: Require my original worker headroom before provisioning
+        run: python3 scripts/qualify_original_map_pair.py --admission-only --admission-label initial --output .test_output/original-map-pair-setup
+      - name: Install my existing native prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
+      - name: Download and verify my genuine retained Stage2 and original pair
+        timeout-minutes: 25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          git fetch --filter=blob:none --no-tags --depth=1 origin \
+            5be26e7477bbca021c9d37b459a835bf267773c5 \
+            428f6a2d1c347e1c696230da3ea71895ff64e744
+          gh api repos/jordanhubbard/nanolang/actions/artifacts/15491462118/zip > "$RUNNER_TEMP/original-map-pair-producer.zip"
+          python3 scripts/prepare_original_map_pair.py \
+            --producer-zip "$RUNNER_TEMP/original-map-pair-producer.zip" \
+            --output .test_output/original-map-pair-prepared
+      - name: Check my original-input refusal and admission CLI regressions
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_original_map_pair_preparation \
+            2>&1 | tee .test_output/original-map-pair-setup/preparation-controls.log
+      - name: Require headroom before selecting my capture assembler
+        run: python3 scripts/qualify_original_map_pair.py --admission-only --admission-label before-capture --output .test_output/original-map-pair-setup
+      - name: Select my verified native capture assembler
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Build my current C consumers without substituting a Stage2 producer
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          python3 scripts/qualify_original_map_pair.py --admission-only --admission-label before-provider-build --output .test_output/original-map-pair-setup
+          make -f Makefile.gnu -j2 CC="$CC" bin/nanoc_c nano_virt nanoisa_dump nano_vm nvm2c bin/nanoisa bin/nano_aot_runtime.o bin/nano_as_capture.so modules-index \
+            2>&1 | tee .test_output/original-map-pair-setup/providers.log
+          git rev-parse HEAD > .test_output/original-map-pair-setup/revision.txt
+          git ls-tree -r HEAD > .test_output/original-map-pair-setup/source-tree.txt
+          "$CC" --version > .test_output/original-map-pair-setup/compiler.txt
+      - name: Execute both original roles with all five routes and24 reports
+        timeout-minutes: 180
+        run: |
+          set -o pipefail
+          python3 scripts/qualify_original_map_pair.py \
+            --prepared .test_output/original-map-pair-prepared \
+            --output .test_output/original-map-pair \
+            2>&1 | tee .test_output/original-map-pair-setup/qualification.log
+      - name: Verify my original checkout remains unchanged
+        if: always()
+        run: git diff --exit-code
+      - name: Retain my complete inputs, commands, streams and products
+        if: always()
+        uses: actions/upload-artifact@v4
+        timeout-minutes: 15
+        with:
+          name: original-map-pair-gcc-${{ github.sha }}
+          path: |
+            .test_output/original-map-pair-setup/
+            .test_output/original-map-pair-prepared/
+            .test_output/original-map-pair/
+            bin/nanoc_c
+            bin/nano_virt
+            bin/nano_vm
+            bin/nvm2c
+            bin/nanoisa
+            bin/nano_aot_runtime.o
+            bin/nano_as_capture.so
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

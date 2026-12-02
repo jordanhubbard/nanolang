@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/original-map-pair-1263-20261201/scripts/qualify_original_map_pair.py", line 325, in <module>
+    main()
+    ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/original-map-pair-1263-20261201/scripts/qualify_original_map_pair.py", line 317, in main
+    admission(args.output, 'worker')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/original-map-pair-1263-20261201/scripts/qualify_original_map_pair.py", line 48, in admission
+    require(all(r['free'] >= 20 * 1024**3 and r['free'] / r['total'] >= .10
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                for r in disks), 'I require20GiB and10 percent disk headroom.')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/original-map-pair-1263-20261201/scripts/prepare_original_map_pair.py", line 42, in require
+    raise ValueError('I refuse my original map pair: ' + message)
+ValueError: I refuse my original map pair: I require20GiB and10 percent disk headroom.
