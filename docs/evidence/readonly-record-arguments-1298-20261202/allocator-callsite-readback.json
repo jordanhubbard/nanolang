@@ -1,0 +1,30 @@
+{
+  "root_samples": 584,
+  "allocate_struct_carrier_allocator_leaf_samples": 100,
+  "return_offset_counts": {
+    "148": 1,
+    "160": 50,
+    "180": 49
+  },
+  "meaning": "I match sample return offsets to the exact retained Mach-O disassembly, independent of ASLR slide. Counts are sampled leaves, not allocation counts or exclusive CPU seconds.",
+  "archive_id": 15587526412,
+  "source_run": 46844944025,
+  "exact_seed_sha256": "e64cbf8fd0732a6cbc74d1bfc7cf23288ea45f8ff12ef15773038d56fde1705e",
+  "static_function_address": "0x100029438",
+  "sampled_function_address": "0x100921438",
+  "aslr_slide": "0x8f8000",
+  "callsite_interpretation": {
+    "148": "record header malloc",
+    "160": "packed name storage malloc",
+    "180": "field value storage malloc"
+  },
+  "tool_sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f",
+  "tool_version": "LLVM (http://llvm.org/):\n  LLVM version 23.0.0git\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n",
+  "full_command": [
+    "llvm-objdump",
+    "--macho",
+    "--disassemble-symbols=_allocate_struct_carrier",
+    "retained-darwin-seed.macho"
+  ],
+  "qualification": false
+}
