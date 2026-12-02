@@ -1,0 +1,45 @@
+{
+  "product": "53f627d33f4493b1c90f3d904b2418f9fd2a8257",
+  "observer": "7c781f06cb44f0fd939aad0cfb94ad0c102cbf28",
+  "run": 46809434822,
+  "diagnostics": [
+    {
+      "mode": "final-cleanup",
+      "artifact": 15570057045,
+      "archive_bytes": 59081973,
+      "members": 61,
+      "source_guards": 6247,
+      "total_guards": 6264,
+      "timing": {
+        "dispatch": 8.511717515,
+        "cleanup": 0.982667929,
+        "completion": 9.494409531,
+        "journal_retirement": 0.924624377,
+        "journal_entries": 1541251,
+        "gc": {
+          "event": "cseed-cleanup-gc",
+          "pid": 6428,
+          "num_objects": 2799138,
+          "current_usage": 136952001
+        }
+      },
+      "seed_sha256": "a0d22a09ad1ee3af6a0d821c2c29981ba161c9f7005629982b06f353c46414da"
+    },
+    {
+      "mode": "production-phases",
+      "artifact": 15570031991,
+      "archive_bytes": 58944934,
+      "members": 52,
+      "source_guards": 6247,
+      "total_guards": 6264,
+      "timing": {
+        "dispatch": 5.890589464,
+        "cleanup": 0.816420869,
+        "completion": 6.707052116
+      },
+      "seed_sha256": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25"
+    }
+  ],
+  "qualification": false,
+  "limits": "I verify every retained member CRC/digest, recorded source guard against Git, image guards, normalized clones and raw phase times. Host tools/SDK are not byte-closed; original84MB failure archive is represented by its pinned metadata and restored seed, not independently reread here. No historical-host/cache or cross-mode timing comparison, original10 or release acceptance follows."
+}
