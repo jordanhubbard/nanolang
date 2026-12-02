@@ -86,7 +86,14 @@ static void census_case(size_t index,int carrier) {
     nano_test_readonly_record_census_reset();run_ctx_free(&ctx);
     list_int_free(caller_list);free(caller_leaf->field_values[0].as.string_val);
     release_struct_carrier_names(caller_leaf);free(caller_leaf->field_values);free(caller_leaf);
-    ASSERT_EQ(gc_get_stats().num_objects,0);ASSERT_EQ(gc_get_stats().current_usage,0);gc_shutdown();
+    /* My collector outlives the environment. These are shutdown-accounting
+     * controls; actual memory safety still requires native sanitizers. */
+    GCStats before_shutdown=gc_get_stats();gc_shutdown();GCStats after_shutdown=gc_get_stats();
+    ASSERT_EQ(after_shutdown.num_objects,0);ASSERT_EQ(after_shutdown.current_usage,0);
+    ASSERT_EQ(after_shutdown.total_allocated,before_shutdown.total_allocated);
+    ASSERT_EQ(after_shutdown.total_freed-before_shutdown.total_freed,before_shutdown.current_usage);
+    printf("{\"shutdown_accounting\":true,\"carrier\":%d,\"objects_before\":%zu,\"bytes_before\":%zu,\"bytes_reclaimed\":%zu}\n",
+        carrier,before_shutdown.num_objects,before_shutdown.current_usage,after_shutdown.total_freed-before_shutdown.total_freed);
 }
 
 static void selector_controls(void) {

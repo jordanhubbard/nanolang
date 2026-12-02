@@ -1,0 +1,5 @@
+# My census control teardown refusal
+
+My corrected run46858652159 at b364411a7a37ac2a3b05d6521303441e87e1a138 passes checkout, resource admission, all assembler controls and native compilation. Selector and private/shared/exported/unregistered owner controls pass. The first number case returns1 binding/1 eligible, then my new pre-shutdown zero-object assertion fails with18 managed objects. The emitter census never starts.
+
+I correct the harness lifetime boundary: my GC runtime outlives an environment, and gc_shutdown explicitly destroys remaining objects. My existing fresh-argument fixture already shuts down the collector after environment teardown. I preserve the zero object/byte checks after full runtime teardown and add cumulative shutdown accounting. These checks verify bookkeeping; they do not prove absence of leaks or immediate environment reclamation. No exact object type is established for the18 retained objects. Actual Claude independently agrees with the boundary correction and its limits. Native sanitizer controls remain required before any optimization; no original runtime assertion, emitter selection or deadline changes.
