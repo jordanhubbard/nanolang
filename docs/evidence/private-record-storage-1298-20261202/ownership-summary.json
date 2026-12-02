@@ -1,0 +1,13 @@
+{
+  "run": 46945784841,
+  "head": "1e8dedb9605a4ec50fca570252109f8cc73677cf",
+  "profiles": 5,
+  "bytes": 242810197,
+  "members": 120,
+  "declared_source_guard_comparisons": 20420,
+  "retained_native_images": 60,
+  "darwin_macho_arm64_images": 12,
+  "linux_elf_x64_images": 48,
+  "native_execution": false,
+  "release_accepted": false
+}

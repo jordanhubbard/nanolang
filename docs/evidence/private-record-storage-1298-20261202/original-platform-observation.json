@@ -1,0 +1,35 @@
+{
+  "query_started_at": "2026-12-02T19:40:46.249639+00:00",
+  "query_completed_at": "2026-12-02T19:40:47.421622+00:00",
+  "run_id": 46946908782,
+  "head": "1e8dedb9605a4ec50fca570252109f8cc73677cf",
+  "status": "in_progress",
+  "conclusion": null,
+  "jobs": [
+    {
+      "id": 143697687759,
+      "name": "C repair original gates (xcode-27, bootstrap)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 143697688329,
+      "name": "C repair original gates (ubuntu-latest, bootstrap)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143697688373,
+      "name": "C repair original gates (xcode-27, cache)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 143697688375,
+      "name": "C repair original gates (ubuntu-latest, cache)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "qualification": false
+}

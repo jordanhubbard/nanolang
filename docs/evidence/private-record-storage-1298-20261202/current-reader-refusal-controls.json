@@ -1,0 +1,66 @@
+[
+  {
+    "case": "wrong-run",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 24, in <module>\n    assert meta['workflow_run']['id'] == a.run_id\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "expected_run_id": 46945511128,
+    "native_execution": false
+  },
+  {
+    "case": "wrong-digest",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 22, in <module>\n    assert 'sha256:' + sha(raw) == meta['digest']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "expected_run_id": 46945511128,
+    "native_execution": false
+  },
+  {
+    "case": "wrong-head",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 28, in <module>\n    assert identity and identity[3] == head\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "expected_run_id": 46945511128,
+    "native_execution": false
+  },
+  {
+    "case": "wrong-profile",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 139, in <module>\n    assert any('-fsanitize=address,undefined' in arg for arg in row['argv']) == (profile == 'san')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "expected_run_id": 46945511128,
+    "native_execution": false
+  },
+  {
+    "case": "stable-but-wrong-source",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 129, in <module>\n    assert sha(body) == digest, (role, name)\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: ('candidate', 'src/env.c')\n",
+    "expected_run_id": 46945511128,
+    "native_execution": false
+  },
+  {
+    "case": "missing-cohort-command",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 185, in <module>\n    assert [(row['role'], row['phase']) for row in commands] == expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "expected_run_id": 46945511128,
+    "native_execution": false
+  },
+  {
+    "case": "wrong-fixture-overlay-hash",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 119, in <module>\n    assert sha(blobs[head + ':' + fixture['path']]) == fixture['fixed_sha256']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "expected_run_id": 46945511128,
+    "native_execution": false
+  },
+  {
+    "case": "missing-poison-log",
+    "refused": true,
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 215, in <module>\n    assert b'use-after-poison' in get('candidate-expected-poison.stderr')\n                                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jkh/.worktrees/nanolang/private-record-storage-1298-20261202/docs/evidence/private-record-storage-1298-20261202/read-component.py\", line 59, in get\n    assert n in names, n\n           ^^^^^^^^^^\nAssertionError: candidate-expected-poison.stderr\n",
+    "expected_run_id": 46945511128,
+    "native_execution": false
+  }
+]

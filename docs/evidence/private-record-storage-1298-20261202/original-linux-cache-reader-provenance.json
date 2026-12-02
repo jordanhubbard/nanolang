@@ -1,0 +1,11 @@
+{
+  "origin": "1e8dedb9605a4ec50fca570252109f8cc73677cf:docs/evidence/original-linux-4b0d-20261201/verify_linux_cache.py",
+  "origin_sha256": "ef6dd12b99dc5365806d86f5242b843ba3491c8f22d497ff9a3e31ed1931572c",
+  "adapted_sha256": "a0054e3584fb7ed054196cbdae2a2d7b6ad76946a847a44bda2774e6179230ff",
+  "changes": [
+    "I select current product revision1e8 and artifact15645336225 only.",
+    "I additionally require current run/job identity and actual ELF64 x86-64 image bytes after all legacy assertions."
+  ],
+  "native_deadlines_and_assertions_unchanged": true,
+  "native_execution": false
+}

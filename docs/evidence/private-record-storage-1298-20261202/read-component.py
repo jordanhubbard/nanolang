@@ -13,6 +13,7 @@ p = argparse.ArgumentParser()
 p.add_argument('archive', type=Path)
 p.add_argument('metadata', type=Path)
 p.add_argument('--repository', type=Path, required=True)
+p.add_argument('--run-id', type=int, required=True, help='I require this independently selected workflow run.')
 a = p.parse_args()
 meta = json.loads(a.metadata.read_text())
 raw = a.archive.read_bytes()
@@ -20,7 +21,9 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 assert len(raw) == meta['size_in_bytes']
 assert 'sha256:' + sha(raw) == meta['digest']
 head = meta['workflow_run']['head_sha']
+assert meta['workflow_run']['id'] == a.run_id
 base = '2332535accb3f5149c068d2c90af26dc8ad156ce'
+cohort_contract = '06ca8bfec94b72fe7d5154d43a7d6712c6d98175'
 identity = re.fullmatch(r'private-record-storage-(gcc|clang)-(normal|san)-([0-9a-f]{40})', meta['name'])
 assert identity and identity[3] == head
 compiler, profile = identity[1], identity[2]
@@ -86,6 +89,7 @@ with zipfile.ZipFile(a.archive) as z:
                 requests.add(revision + ':' + name)
     requests.add(head + ':Makefile.gnu')
     requests.add(head + ':scripts/qualify_private_record_storage.py')
+    requests.add(cohort_contract + ':scripts/qualify_private_record_storage.py')
     if fixture: requests.add(base + ':' + fixture['path'])
     keys = sorted(requests)
     data = subprocess.check_output(['git', 'cat-file', '--batch'], cwd=a.repository,
@@ -105,6 +109,7 @@ with zipfile.ZipFile(a.archive) as z:
     candidate_make = blobs[head + ':Makefile.gnu']
     assert candidate_make.count(marker) == 1
     original_make = blobs[base + ':Makefile.gnu']
+    assert candidate_make.split(marker)[0] == original_make + b'\n'
     baseline_make = original_make + b'\n' + (marker + candidate_make.split(marker)[1]).replace(b' src/eval/record_storage.inc', b'')
     assert sha(original_make) == overlay['baseline_make_original_sha256']
     assert sha(baseline_make) == overlay['baseline_make_overlay_sha256']
@@ -159,6 +164,9 @@ with zipfile.ZipFile(a.archive) as z:
             assert row['role'] + '/test_eval_match_miss_child' in diagnostic_images
     failures = [r for r in commands if r['exit_code'] != 0]
     report = dict(head=head, baseline=base, compiler=compiler, profile=profile,
+                  artifact_run_id=meta['workflow_run']['id'], expected_run_id=a.run_id,
+                  expected_run_verified=True, original_make_prefix_verified=True,
+                  cohort_contract_commit=cohort_contract,
                   archive_sha256=sha(raw), archive_bytes=len(raw),
                   members=members, declared_git_source_guards_verified=len(sources),
                   retained_elf64_x64_controls=sorted(images), commands=commands,
@@ -180,6 +188,10 @@ with zipfile.ZipFile(a.archive) as z:
         targets = [ast.literal_eval(node.value) for node in tree.body
                    if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'TARGETS' for t in node.targets)]
         assert len(targets) == 1 and len(targets[0]) == 21
+        contract_tree = ast.parse(blobs[cohort_contract + ':scripts/qualify_private_record_storage.py'])
+        contract_targets = [ast.literal_eval(node.value) for node in contract_tree.body
+                            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'TARGETS' for t in node.targets)]
+        assert targets == contract_targets
         assert result['original_component_targets'] == overlay['targets'] == targets[0]
         observed = []
         for role in ['baseline', 'candidate', 'disabled']:

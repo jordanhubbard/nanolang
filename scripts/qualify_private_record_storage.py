@@ -48,7 +48,8 @@ def main():
     assert git(sources['disabled'], 'rev-parse', 'HEAD').decode().strip() == head
     allowed = {'src/env.c', 'src/eval/value_journal.inc', 'src/eval/record_storage.inc',
                'tests/test_env_record_storage.c', MATCH_FIXTURE, 'scripts/qualify_private_record_storage.py',
-               'Makefile.gnu', 'docs/ROADMAP.md', '.github/workflows/shadow-completion-diagnostic.yml'}
+               'Makefile.gnu', 'docs/ROADMAP.md', 'docs/RELEASE_5.1_STATUS.md',
+               '.github/workflows/shadow-completion-diagnostic.yml'}
     # Both shallow checkouts contain their own tree; I compare object identities
     # across repositories without fetching this repository's large history.
     def tree(source, revision):

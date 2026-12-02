@@ -1,0 +1,8 @@
+{
+  "error": "NameError",
+  "message": "name 'json' is not defined",
+  "location": "frozen ownership verifier line25, called by controller line49",
+  "reader_sha256_before_fix": "76a3173f54b031b8bfd6bcb7e135cf42777383ed97141908bfdb913f3e0bea06",
+  "native_execution": false,
+  "ownership_archive_acceptance": false
+}

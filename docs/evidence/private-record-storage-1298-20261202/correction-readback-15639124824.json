@@ -3,6 +3,11 @@
   "baseline": "2332535accb3f5149c068d2c90af26dc8ad156ce",
   "compiler": "clang",
   "profile": "san",
+  "artifact_run_id": 46943359722,
+  "expected_run_id": 46943359722,
+  "expected_run_verified": true,
+  "original_make_prefix_verified": true,
+  "cohort_contract_commit": "06ca8bfec94b72fe7d5154d43a7d6712c6d98175",
   "archive_sha256": "6768c2ac97adc6b3cef24891a7c84f6b74a1623c0c86ac07fe6d4210c50d69c3",
   "archive_bytes": 18786186,
   "members": {
