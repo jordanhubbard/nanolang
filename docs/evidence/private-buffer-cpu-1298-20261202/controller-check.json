@@ -1,0 +1,1 @@
+{"valid_partial": true, "refusals": ["birth", "parent", "counter", "failed-read", "stack-crossing", "forced-stop"], "embedded_python_blocks": 6, "legacy_validator_ast_unchanged": true}

@@ -1,4 +1,5 @@
 # My 5.1 compiler architecture and release order
+- [ ] Under #1298 I observe the exact retained failed private-buffer Darwin C seed with external CPU counters and one dispatch stack window under unchanged command300/shadow10. I bind process birth/parent/image identity, preserve raw terminal evidence and refuse phase-crossing samples. This partial diagnostic supplies no report/retirement or release acceptance.
 
 - [ ] Under #1298 I retain the private-buffer candidate original Darwin refusal in46946908782/job143697687759: recorded bootstrap17/raw equality and native36 pass, followed by ordinary10 C-seed emitter setup failure with0/12 methods run. My complete73,584,798-byte/1912-member packet binds actual compiler/host/tool bytes. The separate traced10 diagnostic completes1058 bodies before timeout and does not localize the untraced cutoff. I keep the candidate unadopted, preserve all original gates and require current-image phase/CPU/allocation measurement before the next owned repair; no smaller-page or other allocator hypothesis is accepted without evidence. [My retained refusal](evidence/private-record-storage-1298-20261202/DARWIN-ORIGINAL-REFUSAL.md).
 
