@@ -1,0 +1,26 @@
+[
+  {
+    "compiler": "gcc",
+    "compiler_sha256": "f6960dee805e34c1e438103f070ece8497d24aa6a05eda6f282710f77636796a",
+    "whole_command_seconds": 29.822264169999983,
+    "ordinary_shadow_seconds": 10,
+    "command_limit_seconds": 300,
+    "exit_code": 0,
+    "input_guards_equal": true,
+    "compiled_trace_allocation_sites_absent": true,
+    "native_emitter_suite_accepted": false,
+    "release_accepted": false
+  },
+  {
+    "compiler": "clang",
+    "compiler_sha256": "54e3821b8df340172dafea4bc44135cf6b759c062ca01c1e0e6f0308e0808367",
+    "whole_command_seconds": 22.409789574,
+    "ordinary_shadow_seconds": 10,
+    "command_limit_seconds": 300,
+    "exit_code": 0,
+    "input_guards_equal": true,
+    "compiled_trace_allocation_sites_absent": true,
+    "native_emitter_suite_accepted": false,
+    "release_accepted": false
+  }
+]

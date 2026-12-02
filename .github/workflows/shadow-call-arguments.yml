@@ -2,13 +2,16 @@ name: Checked shadow call arguments
 
 on:
   push:
-    branches: [fix/5.1-shadow-call-arguments]
+    branches: [fix/5.1-shadow-call-arguments, work/5.1-fresh-call-arguments-1298-20261202, work/5.1-disabled-trace-metadata-1298-20261202]
     paths:
       - '.github/workflows/shadow-call-arguments.yml'
       - 'src/eval.c'
+      - 'src/tracing.c'
+      - 'src/tracing.h'
       - 'src/transpiler_iterative_v3_twopass.c'
       - 'src/eval/call_arguments.h'
       - 'tests/test_eval_call_arguments.py'
+      - 'tests/test_eval_assignment_tracing.c'
       - 'Makefile.gnu'
   workflow_dispatch:
 
@@ -33,7 +36,16 @@ jobs:
       NANO_STRING_OPERAND_COMPILERS: nanoc_c,nano_virt
       NANOLANG_SELFHOST_COMPILER: ${{ github.workspace }}/bin/nano_virt
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
       - name: Require worker headroom before provisioning or building
         run: |
           python3 - <<'PY'
@@ -59,6 +71,9 @@ jobs:
       - name: Install my existing native compiler prerequisites
         timeout-minutes: 20
         run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Select my existing verified capture assembler
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-capture-assembler
       - name: Build actual fresh VM and C AOT providers
         id: providers
         timeout-minutes: 25
@@ -89,7 +104,7 @@ jobs:
         if: always() && steps.providers.outcome == 'success'
         run: |
           set -o pipefail
-          make -f Makefile.gnu -j2 CC="$CC" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" test-eval \
+          make -f Makefile.gnu -j2 CC="$CC" CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" test-eval test-eval-assignment-tracing \
             2>&1 | tee .test_output/shadow-call-arguments/eval.log
       - name: Retain complete original array alias regression routes
         if: always() && steps.providers.outcome == 'success'

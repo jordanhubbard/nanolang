@@ -1,0 +1,3280 @@
+{
+  "head": "53f627d33f4493b1c90f3d904b2418f9fd2a8257",
+  "run": 46807091986,
+  "profiles": [
+    {
+      "compiler": "clang",
+      "artifact": 15568772488,
+      "archive_sha256": "e9b663b98bba77b98fa8d843226bb07c8a5d61d7409b92c22beff8291d2caf69",
+      "bytes": 48150637,
+      "members": 34,
+      "source_guards": {
+        "baseline": 5420,
+        "candidate": 5421
+      },
+      "rows": 152,
+      "comparisons": [
+        {
+          "profile": "normal",
+          "key": [
+            "whole",
+            0
+          ],
+          "baseline": {
+            "argument_case": "whole",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "whole",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 194
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "nested",
+            0
+          ],
+          "baseline": {
+            "argument_case": "nested",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "nested",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 196,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "callable",
+            0
+          ],
+          "baseline": {
+            "argument_case": "callable",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "callable",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 196,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "string",
+            0
+          ],
+          "baseline": {
+            "argument_case": "string",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "string",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "two-fresh",
+            0
+          ],
+          "baseline": {
+            "argument_case": "two-fresh",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 9
+          },
+          "candidate": {
+            "argument_case": "two-fresh",
+            "carrier": 0,
+            "adoptions": 2,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "forwarded",
+            0
+          ],
+          "baseline": {
+            "argument_case": "forwarded",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "forwarded",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 194
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "recursive",
+            0
+          ],
+          "baseline": {
+            "argument_case": "recursive",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 22
+          },
+          "candidate": {
+            "argument_case": "recursive",
+            "carrier": 0,
+            "adoptions": 4,
+            "metadata": 12,
+            "journal_reclaimed": 14
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "named-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "conditional-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "conditional-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "conditional-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-binding",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-binding",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          },
+          "candidate": {
+            "argument_case": "named-binding",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "computed-consumer",
+            0
+          ],
+          "baseline": {
+            "argument_case": "computed-consumer",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "computed-consumer",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "computed-constructor",
+            0
+          ],
+          "baseline": {
+            "argument_case": "computed-constructor",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "computed-constructor",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "borrowed-formal-api",
+            0
+          ],
+          "baseline": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          },
+          "candidate": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "public-c-call",
+            0
+          ],
+          "baseline": {
+            "argument_case": "public-c-call",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 1
+          },
+          "candidate": {
+            "argument_case": "public-c-call",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 1
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "identity-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 199
+          },
+          "candidate": {
+            "argument_case": "identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 199
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "repeated-identity-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 12
+          },
+          "candidate": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 12
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-field-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-field-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          },
+          "candidate": {
+            "argument_case": "named-field-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "wrapping-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "wrapping-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 5
+          },
+          "candidate": {
+            "argument_case": "wrapping-return",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 4,
+            "journal_reclaimed": 3
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "array-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "array-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          },
+          "candidate": {
+            "argument_case": "array-return",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 5,
+            "journal_reclaimed": 6
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "whole",
+            1
+          ],
+          "baseline": {
+            "argument_case": "whole",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "whole",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "nested",
+            1
+          ],
+          "baseline": {
+            "argument_case": "nested",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "nested",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "callable",
+            1
+          ],
+          "baseline": {
+            "argument_case": "callable",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "callable",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "string",
+            1
+          ],
+          "baseline": {
+            "argument_case": "string",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "string",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "two-fresh",
+            1
+          ],
+          "baseline": {
+            "argument_case": "two-fresh",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "two-fresh",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "forwarded",
+            1
+          ],
+          "baseline": {
+            "argument_case": "forwarded",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "forwarded",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "recursive",
+            1
+          ],
+          "baseline": {
+            "argument_case": "recursive",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "recursive",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "conditional-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "conditional-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "conditional-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-binding",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-binding",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-binding",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "computed-consumer",
+            1
+          ],
+          "baseline": {
+            "argument_case": "computed-consumer",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "computed-consumer",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "computed-constructor",
+            1
+          ],
+          "baseline": {
+            "argument_case": "computed-constructor",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "computed-constructor",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "borrowed-formal-api",
+            1
+          ],
+          "baseline": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "public-c-call",
+            1
+          ],
+          "baseline": {
+            "argument_case": "public-c-call",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "public-c-call",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "identity-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "repeated-identity-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-field-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-field-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-field-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "wrapping-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "wrapping-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "wrapping-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "array-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "array-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "array-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "whole",
+            0
+          ],
+          "baseline": {
+            "argument_case": "whole",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "whole",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 194
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "nested",
+            0
+          ],
+          "baseline": {
+            "argument_case": "nested",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "nested",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 196,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "callable",
+            0
+          ],
+          "baseline": {
+            "argument_case": "callable",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "callable",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 196,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "string",
+            0
+          ],
+          "baseline": {
+            "argument_case": "string",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "string",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "two-fresh",
+            0
+          ],
+          "baseline": {
+            "argument_case": "two-fresh",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 9
+          },
+          "candidate": {
+            "argument_case": "two-fresh",
+            "carrier": 0,
+            "adoptions": 2,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "forwarded",
+            0
+          ],
+          "baseline": {
+            "argument_case": "forwarded",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "forwarded",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 194
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "recursive",
+            0
+          ],
+          "baseline": {
+            "argument_case": "recursive",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 22
+          },
+          "candidate": {
+            "argument_case": "recursive",
+            "carrier": 0,
+            "adoptions": 4,
+            "metadata": 12,
+            "journal_reclaimed": 14
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "named-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "conditional-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "conditional-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "conditional-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-binding",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-binding",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          },
+          "candidate": {
+            "argument_case": "named-binding",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "computed-consumer",
+            0
+          ],
+          "baseline": {
+            "argument_case": "computed-consumer",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "computed-consumer",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "computed-constructor",
+            0
+          ],
+          "baseline": {
+            "argument_case": "computed-constructor",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "computed-constructor",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "borrowed-formal-api",
+            0
+          ],
+          "baseline": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          },
+          "candidate": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "public-c-call",
+            0
+          ],
+          "baseline": {
+            "argument_case": "public-c-call",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 1
+          },
+          "candidate": {
+            "argument_case": "public-c-call",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 1
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "identity-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 199
+          },
+          "candidate": {
+            "argument_case": "identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 199
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "repeated-identity-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 12
+          },
+          "candidate": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 12
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-field-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-field-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          },
+          "candidate": {
+            "argument_case": "named-field-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "wrapping-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "wrapping-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 5
+          },
+          "candidate": {
+            "argument_case": "wrapping-return",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 4,
+            "journal_reclaimed": 3
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "array-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "array-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          },
+          "candidate": {
+            "argument_case": "array-return",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 5,
+            "journal_reclaimed": 6
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "whole",
+            1
+          ],
+          "baseline": {
+            "argument_case": "whole",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "whole",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "nested",
+            1
+          ],
+          "baseline": {
+            "argument_case": "nested",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "nested",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "callable",
+            1
+          ],
+          "baseline": {
+            "argument_case": "callable",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "callable",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "string",
+            1
+          ],
+          "baseline": {
+            "argument_case": "string",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "string",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "two-fresh",
+            1
+          ],
+          "baseline": {
+            "argument_case": "two-fresh",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "two-fresh",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "forwarded",
+            1
+          ],
+          "baseline": {
+            "argument_case": "forwarded",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "forwarded",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "recursive",
+            1
+          ],
+          "baseline": {
+            "argument_case": "recursive",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "recursive",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "conditional-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "conditional-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "conditional-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-binding",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-binding",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-binding",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "computed-consumer",
+            1
+          ],
+          "baseline": {
+            "argument_case": "computed-consumer",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "computed-consumer",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "computed-constructor",
+            1
+          ],
+          "baseline": {
+            "argument_case": "computed-constructor",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "computed-constructor",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "borrowed-formal-api",
+            1
+          ],
+          "baseline": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "public-c-call",
+            1
+          ],
+          "baseline": {
+            "argument_case": "public-c-call",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "public-c-call",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "identity-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "repeated-identity-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-field-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-field-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-field-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "wrapping-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "wrapping-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "wrapping-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "array-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "array-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "array-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        }
+      ],
+      "images": [
+        {
+          "role": "baseline",
+          "profile": "normal",
+          "sha256": "e5888f38d0f290fea1513ab09acde3f093de9ab196bc246a17cb2be18892fa99",
+          "bytes": 14363520
+        },
+        {
+          "role": "candidate",
+          "profile": "normal",
+          "sha256": "36f2891f267f222485e1401d9c3028868e737df47ee95635f5867dc83381928b",
+          "bytes": 14364504
+        },
+        {
+          "role": "baseline",
+          "profile": "san",
+          "sha256": "97ff57e3857bbc5ed9adaeb9075994c9af0c61e3fce812c57bd7a3581dd7e07e",
+          "bytes": 24178384
+        },
+        {
+          "role": "candidate",
+          "profile": "san",
+          "sha256": "3d0903125dede0bb3aa8313b3c0b3cfd985ecfce341cf4a0588c4029dad52b4e",
+          "bytes": 24192896
+        }
+      ]
+    },
+    {
+      "compiler": "gcc",
+      "artifact": 15568533329,
+      "archive_sha256": "51921b3558c595f3bb9811f5a193852cab0d3f8a10dc0b6ebdf87a5a5327f02e",
+      "bytes": 53107726,
+      "members": 34,
+      "source_guards": {
+        "baseline": 5420,
+        "candidate": 5421
+      },
+      "rows": 152,
+      "comparisons": [
+        {
+          "profile": "normal",
+          "key": [
+            "whole",
+            0
+          ],
+          "baseline": {
+            "argument_case": "whole",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "whole",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 194
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "nested",
+            0
+          ],
+          "baseline": {
+            "argument_case": "nested",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "nested",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 196,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "callable",
+            0
+          ],
+          "baseline": {
+            "argument_case": "callable",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "callable",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 196,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "string",
+            0
+          ],
+          "baseline": {
+            "argument_case": "string",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "string",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "two-fresh",
+            0
+          ],
+          "baseline": {
+            "argument_case": "two-fresh",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 9
+          },
+          "candidate": {
+            "argument_case": "two-fresh",
+            "carrier": 0,
+            "adoptions": 2,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "forwarded",
+            0
+          ],
+          "baseline": {
+            "argument_case": "forwarded",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "forwarded",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 194
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "recursive",
+            0
+          ],
+          "baseline": {
+            "argument_case": "recursive",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 22
+          },
+          "candidate": {
+            "argument_case": "recursive",
+            "carrier": 0,
+            "adoptions": 4,
+            "metadata": 12,
+            "journal_reclaimed": 14
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "named-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "conditional-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "conditional-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "conditional-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-binding",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-binding",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          },
+          "candidate": {
+            "argument_case": "named-binding",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "computed-consumer",
+            0
+          ],
+          "baseline": {
+            "argument_case": "computed-consumer",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "computed-consumer",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "computed-constructor",
+            0
+          ],
+          "baseline": {
+            "argument_case": "computed-constructor",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "computed-constructor",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "borrowed-formal-api",
+            0
+          ],
+          "baseline": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          },
+          "candidate": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "public-c-call",
+            0
+          ],
+          "baseline": {
+            "argument_case": "public-c-call",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 1
+          },
+          "candidate": {
+            "argument_case": "public-c-call",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 1
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "identity-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 199
+          },
+          "candidate": {
+            "argument_case": "identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 199
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "repeated-identity-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 12
+          },
+          "candidate": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 12
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-field-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-field-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          },
+          "candidate": {
+            "argument_case": "named-field-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "wrapping-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "wrapping-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 5
+          },
+          "candidate": {
+            "argument_case": "wrapping-return",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 4,
+            "journal_reclaimed": 3
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "array-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "array-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          },
+          "candidate": {
+            "argument_case": "array-return",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 5,
+            "journal_reclaimed": 6
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "whole",
+            1
+          ],
+          "baseline": {
+            "argument_case": "whole",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "whole",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "nested",
+            1
+          ],
+          "baseline": {
+            "argument_case": "nested",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "nested",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "callable",
+            1
+          ],
+          "baseline": {
+            "argument_case": "callable",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "callable",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "string",
+            1
+          ],
+          "baseline": {
+            "argument_case": "string",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "string",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "two-fresh",
+            1
+          ],
+          "baseline": {
+            "argument_case": "two-fresh",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "two-fresh",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "forwarded",
+            1
+          ],
+          "baseline": {
+            "argument_case": "forwarded",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "forwarded",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "recursive",
+            1
+          ],
+          "baseline": {
+            "argument_case": "recursive",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "recursive",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "conditional-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "conditional-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "conditional-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-binding",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-binding",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-binding",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "computed-consumer",
+            1
+          ],
+          "baseline": {
+            "argument_case": "computed-consumer",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "computed-consumer",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "computed-constructor",
+            1
+          ],
+          "baseline": {
+            "argument_case": "computed-constructor",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "computed-constructor",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "borrowed-formal-api",
+            1
+          ],
+          "baseline": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "public-c-call",
+            1
+          ],
+          "baseline": {
+            "argument_case": "public-c-call",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "public-c-call",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "identity-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "repeated-identity-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "named-field-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-field-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-field-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "wrapping-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "wrapping-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "wrapping-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "normal",
+          "key": [
+            "array-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "array-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "array-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "whole",
+            0
+          ],
+          "baseline": {
+            "argument_case": "whole",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "whole",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 194
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "nested",
+            0
+          ],
+          "baseline": {
+            "argument_case": "nested",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "nested",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 196,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "callable",
+            0
+          ],
+          "baseline": {
+            "argument_case": "callable",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "callable",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 196,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "string",
+            0
+          ],
+          "baseline": {
+            "argument_case": "string",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "string",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "two-fresh",
+            0
+          ],
+          "baseline": {
+            "argument_case": "two-fresh",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 9
+          },
+          "candidate": {
+            "argument_case": "two-fresh",
+            "carrier": 0,
+            "adoptions": 2,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "forwarded",
+            0
+          ],
+          "baseline": {
+            "argument_case": "forwarded",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "forwarded",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 195,
+            "journal_reclaimed": 194
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "recursive",
+            0
+          ],
+          "baseline": {
+            "argument_case": "recursive",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 22
+          },
+          "candidate": {
+            "argument_case": "recursive",
+            "carrier": 0,
+            "adoptions": 4,
+            "metadata": 12,
+            "journal_reclaimed": 14
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "named-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "conditional-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "conditional-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          },
+          "candidate": {
+            "argument_case": "conditional-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 197
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-binding",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-binding",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          },
+          "candidate": {
+            "argument_case": "named-binding",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "computed-consumer",
+            0
+          ],
+          "baseline": {
+            "argument_case": "computed-consumer",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "computed-consumer",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "computed-constructor",
+            0
+          ],
+          "baseline": {
+            "argument_case": "computed-constructor",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          },
+          "candidate": {
+            "argument_case": "computed-constructor",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 196
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "borrowed-formal-api",
+            0
+          ],
+          "baseline": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          },
+          "candidate": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 195
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "public-c-call",
+            0
+          ],
+          "baseline": {
+            "argument_case": "public-c-call",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 1
+          },
+          "candidate": {
+            "argument_case": "public-c-call",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 1
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "identity-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 199
+          },
+          "candidate": {
+            "argument_case": "identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 199
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "repeated-identity-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 12
+          },
+          "candidate": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 12
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-field-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "named-field-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          },
+          "candidate": {
+            "argument_case": "named-field-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 5
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "wrapping-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "wrapping-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 5
+          },
+          "candidate": {
+            "argument_case": "wrapping-return",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 4,
+            "journal_reclaimed": 3
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "array-return",
+            0
+          ],
+          "baseline": {
+            "argument_case": "array-return",
+            "carrier": 0,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 8
+          },
+          "candidate": {
+            "argument_case": "array-return",
+            "carrier": 0,
+            "adoptions": 1,
+            "metadata": 5,
+            "journal_reclaimed": 6
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "whole",
+            1
+          ],
+          "baseline": {
+            "argument_case": "whole",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "whole",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "nested",
+            1
+          ],
+          "baseline": {
+            "argument_case": "nested",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "nested",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "callable",
+            1
+          ],
+          "baseline": {
+            "argument_case": "callable",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "callable",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "string",
+            1
+          ],
+          "baseline": {
+            "argument_case": "string",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "string",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "two-fresh",
+            1
+          ],
+          "baseline": {
+            "argument_case": "two-fresh",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "two-fresh",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 8,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "forwarded",
+            1
+          ],
+          "baseline": {
+            "argument_case": "forwarded",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "forwarded",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "recursive",
+            1
+          ],
+          "baseline": {
+            "argument_case": "recursive",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "recursive",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 16,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "conditional-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "conditional-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "conditional-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-binding",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-binding",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-binding",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "computed-consumer",
+            1
+          ],
+          "baseline": {
+            "argument_case": "computed-consumer",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "computed-consumer",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "computed-constructor",
+            1
+          ],
+          "baseline": {
+            "argument_case": "computed-constructor",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "computed-constructor",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 196,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "borrowed-formal-api",
+            1
+          ],
+          "baseline": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "borrowed-formal-api",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 195,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "public-c-call",
+            1
+          ],
+          "baseline": {
+            "argument_case": "public-c-call",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "public-c-call",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 4,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "identity-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 197,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "repeated-identity-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "repeated-identity-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 7,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "named-field-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "named-field-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "named-field-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "wrapping-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "wrapping-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "wrapping-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 5,
+            "journal_reclaimed": 0
+          }
+        },
+        {
+          "profile": "san",
+          "key": [
+            "array-return",
+            1
+          ],
+          "baseline": {
+            "argument_case": "array-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          },
+          "candidate": {
+            "argument_case": "array-return",
+            "carrier": 1,
+            "adoptions": 0,
+            "metadata": 6,
+            "journal_reclaimed": 0
+          }
+        }
+      ],
+      "images": [
+        {
+          "role": "baseline",
+          "profile": "normal",
+          "sha256": "aee99fc5756a69bc823687a5bd548f060b267c1b8d64b0dc69d0865808f853ae",
+          "bytes": 17497536
+        },
+        {
+          "role": "candidate",
+          "profile": "normal",
+          "sha256": "3087f29a5e4640da3e7eb19819e897ebde8d713129576c79492440585ba1968f",
+          "bytes": 17500552
+        },
+        {
+          "role": "baseline",
+          "profile": "san",
+          "sha256": "fd5f07c2ed549673770854ac93fb9aa08f2f7b9213a2e3abc1abbf1a209b3790",
+          "bytes": 33905960
+        },
+        {
+          "role": "candidate",
+          "profile": "san",
+          "sha256": "4cfc39c6405b4e63a38f9561b634e49c05381d923f16f7c8e4d63a524d99bf03",
+          "bytes": 33939272
+        }
+      ]
+    }
+  ],
+  "release_accepted": false,
+  "limits": "I record ELF image hashes/markers and verify source/Git bindings, logs/counts, commands and custody records. Image-to-output execution rests on the pinned CI/controller; generated macro wrappers are not retained. I execute no artifact, reconstruct no full host SDK, and infer no wall-clock speedup or complete release acceptance."
+}

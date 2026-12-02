@@ -6,6 +6,8 @@ on:
       - 'src/parser.c'
       - 'src/env.c'
       - 'src/eval.c'
+      - 'src/tracing.c'
+      - 'src/tracing.h'
       - 'src/eval/**'
       - 'src/coroutine.c'
       - 'tests/test_eval*.c'
@@ -22,6 +24,8 @@ on:
       - 'src/parser.c'
       - 'src/env.c'
       - 'src/eval.c'
+      - 'src/tracing.c'
+      - 'src/tracing.h'
       - 'src/eval/**'
       - 'src/coroutine.c'
       - 'tests/test_eval*.c'
@@ -147,7 +151,7 @@ jobs:
             test-eval-value-journal test-eval-hashmap-ownership \
             stage1 test-shadow-array-ownership test-eval-public-temporary-arrays \
             test-eval-scalar-projection-ownership test-eval-carrier-string-scopes \
-            test-eval-effect-metadata-ownership test-eval \
+            test-eval-effect-metadata-ownership test-eval test-eval-assignment-tracing \
             2>&1 | tee .test_output/parser-ownership/interpreter.log
       - name: Verify my reusable journal resource storage
         timeout-minutes: 10

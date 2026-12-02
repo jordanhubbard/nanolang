@@ -1,0 +1,23 @@
+{
+  "run": 46806421163,
+  "head": "b9bd9ed729eab7b3b833d4acd23de7e7070711f7",
+  "profiles": {
+    "gcc": {
+      "log_sha256": "e288a51a4e51bb4428ffc6e8ae8f616083c41664ccb94bd56e732d6349fb9473",
+      "diagnostics": [
+        "2026-12-02T03:59:44.9287843Z     FAILED: ctx.program at line 108",
+        "2026-12-02T03:59:44.9288441Z Error at line 29, column 68: Unexpected token in expression: DOT (type=18)",
+        "2026-12-02T03:59:45.1109411Z AssertionError: ('baseline', 'normal', 1)"
+      ]
+    },
+    "clang": {
+      "log_sha256": "52aa6eba457cfaf6998c9099fd21624849a662592c37b83b61b30216f438250e",
+      "diagnostics": [
+        "2026-12-02T03:58:53.1430075Z     FAILED: ctx.program at line 108",
+        "2026-12-02T03:58:53.1430437Z Error at line 29, column 68: Unexpected token in expression: DOT (type=18)",
+        "2026-12-02T03:58:53.1939474Z AssertionError: ('baseline', 'normal', 1)"
+      ]
+    }
+  },
+  "release_accepted": false
+}

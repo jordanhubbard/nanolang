@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "cc",
+    "-std=c99",
+    "-D_GNU_SOURCE",
+    "-Isrc",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-include",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-arguments-1298-20261202/preselected-posix.h",
+    "-fsyntax-only",
+    "src/eval/eval_io.c"
+  ],
+  "returncode": 1,
+  "stderr": "src/eval/eval_io.c:5: error: \"_POSIX_C_SOURCE\" redefined [-Werror]\n    5 | #define _POSIX_C_SOURCE 200809L\n      | \nIn file included from <command-line>:\n/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/fresh-call-arguments-1298-20261202/preselected-posix.h:3: note: this is the location of the previous definition\n    3 | #define _POSIX_C_SOURCE 202405L\n      | \ncc1: all warnings being treated as errors\n",
+  "source_sha256": "52b5655f42b03a00edf42be840999e8a20c3439b43ea1f06ba4f617a46a76455",
+  "runtime_executed": false
+}
