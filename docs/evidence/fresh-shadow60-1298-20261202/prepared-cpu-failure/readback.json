@@ -1,0 +1,30 @@
+{
+  "run": 46813047220,
+  "artifact": 15571948661,
+  "archive_bytes": 50104939,
+  "archive_sha256": "54ad3ac2159a9b3cfe2883b82e51c7031fb02587a0093deac71cc6ff9ab201ff",
+  "members": 61,
+  "guard_records_equal": true,
+  "seed_sha256": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25",
+  "preparation_selected_tests": 1139,
+  "preparation_exit_code": 0,
+  "persistent_objects": [
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_1_0.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__shared_0.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_0.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_0_1.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_2.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_0_2.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_0_0.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_3.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_helper.so",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/libcompiler_support.so",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_0_3.o",
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_1.o"
+  ],
+  "sampler_exit_code": 1,
+  "shadow_dispatch_seen": false,
+  "child_cpu_profile_accepted": false,
+  "qualification": false
+}

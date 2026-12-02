@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+    "/home/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/tmp/nano-native-shadows-w5vsq17k/nanoc_c"
+  ],
+  "shadow_seconds": 60,
+  "command_seconds": 300,
+  "qualification": false,
+  "sampled": false,
+  "cache_preparation": true,
+  "completed": true,
+  "exit_code": 0,
+  "seconds": 41.620707775000014,
+  "images_before": {
+    "/home/runner/work/nanolang/nanolang/bin/nanoc_c": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25",
+    "/home/runner/work/nanolang/nanolang/bin/nano_virt": "f9b8e9b16ea4952f240fa067ec782388d3e7e3330cc64275b831a4e60edf01af",
+    "/home/runner/work/nanolang/nanolang/bin/nano_vm": "05cfb37e5a872314b9eed7c8e682afc98e2194a6d1686b57ce864dff0a429ef1",
+    "/home/runner/work/nanolang/nanolang/bin/nvm2c": "52878d51adea5e6250b37d1e965de7115a39e82835f8ff97a8ce7a1a457c6c65",
+    "/home/runner/work/nanolang/nanolang/bin/nanoisa": "f5220e12a164783d37adb527f5ead1c443c0cca5780c35317a52c5a84eabb0eb"
+  },
+  "images_after": {
+    "/home/runner/work/nanolang/nanolang/bin/nanoc_c": "6e47a8f646c27954a3109c54d03c683643b4545d7221ba0c399734734b051a25",
+    "/home/runner/work/nanolang/nanolang/bin/nano_virt": "f9b8e9b16ea4952f240fa067ec782388d3e7e3330cc64275b831a4e60edf01af",
+    "/home/runner/work/nanolang/nanolang/bin/nano_vm": "05cfb37e5a872314b9eed7c8e682afc98e2194a6d1686b57ce864dff0a429ef1",
+    "/home/runner/work/nanolang/nanolang/bin/nvm2c": "52878d51adea5e6250b37d1e965de7115a39e82835f8ff97a8ce7a1a457c6c65",
+    "/home/runner/work/nanolang/nanolang/bin/nanoisa": "f5220e12a164783d37adb527f5ead1c443c0cca5780c35317a52c5a84eabb0eb"
+  },
+  "selected_tests": 1139,
+  "selection_checked": true,
+  "child_pid": 5394
+}

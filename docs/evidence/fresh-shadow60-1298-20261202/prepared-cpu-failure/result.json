@@ -1,0 +1,9 @@
+{
+  "collector_pid": 5522,
+  "exit_code": 1,
+  "primary_error": null,
+  "command_timeout": false,
+  "elapsed_seconds": 17.60943827599999,
+  "qualification": false,
+  "original_release_gate_passed": false
+}

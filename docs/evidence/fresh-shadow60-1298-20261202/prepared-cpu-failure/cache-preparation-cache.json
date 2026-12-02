@@ -1,0 +1,1836 @@
+{
+  "before": {
+    "/home/runner/work/nanolang/nanolang/modules/std/collections/.build/source_hashes.json": {
+      "bytes": 75,
+      "sha256": "f751b00ecf73663046a08268c6bcd9cdd1015b382c81fdef27689fff0852b8db"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/json/.build/source_hashes.json": {
+      "bytes": 684,
+      "sha256": "194fe94c0d7052c74fdb4bcc83682a956a41610c27ea6dec4f1fd1bd5a073947"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/peg/.build/source_hashes.json": {
+      "bytes": 67,
+      "sha256": "3a733d36d40768fb0f2e5fb50696840c06cd5939d886f9c77931141031542345"
+    }
+  },
+  "after": {
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.build.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_0_0.s": {
+      "bytes": 11352,
+      "sha256": "a4f7fb571dfbb4637b0491690eddfe013921d9f1ba14e1d9e3b9fcfd56c9d873"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_2.input0": {
+      "bytes": 7976,
+      "sha256": "42bd0466993c25783e0912da70082c464c5aea39d8411fc62beb705c8339828e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_0_0.i": {
+      "bytes": 218263,
+      "sha256": "b76dbd41f9e96727edbcfb8dd36051c934a56500586f3d3f344738aa9ed1314d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_1_0.o": {
+      "bytes": 5704,
+      "sha256": "501b8874ccad876a3c7ea9b0ccd4f70c1c850f7c9ff0773c08fc93e36cedf9ba"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__shared_0.d": {
+      "bytes": 1311,
+      "sha256": "432643571f72536a9e5bfde1827487540be61621fc59b8c59e30312eeb014dc8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_0_3.s": {
+      "bytes": 137843,
+      "sha256": "4dc538f480ccab398510ace73f8277552e767f48b751f833dd6fea9a06b8a893"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__shared_0.o": {
+      "bytes": 5704,
+      "sha256": "501b8874ccad876a3c7ea9b0ccd4f70c1c850f7c9ff0773c08fc93e36cedf9ba"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_0.o": {
+      "bytes": 6824,
+      "sha256": "a1bf8ac18e679eb12d929f5593980ded3652586b8439208de27559e2a2bc8ada"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_2.manifest0": {
+      "bytes": 175,
+      "sha256": "1787fa3da1f068806f4fdd32fdfce7887969f6330f04b6c140ce7cc90d4e83f2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/as": {
+      "bytes": 588,
+      "sha256": "bb382d0b3d0577a32f24acaecd3fd1bc454b8f75be5bfd98e08e72d540725307"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_0_1.o": {
+      "bytes": 267600,
+      "sha256": "05f3647bfa3af99901ef3d1e74f96b337a1a2813323d44a9e855c123bc1dbd89"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_2.o": {
+      "bytes": 4672,
+      "sha256": "57af273cfc269579fc89193229263ce9dc3cb535fd0f7d1901a1c7efa6d75f1b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_3.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support.o": {
+      "bytes": 313696,
+      "sha256": "a84bf0be70bf6e0e976fde2d0abb0ed9d0633f1f4902ef2a7ba6e2cbe561dc69"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_0.input0": {
+      "bytes": 11352,
+      "sha256": "a4f7fb571dfbb4637b0491690eddfe013921d9f1ba14e1d9e3b9fcfd56c9d873"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_0_3.i": {
+      "bytes": 402927,
+      "sha256": "7b20dd5140365e9e029c12be1291a3fe9ff5f42795faef1706ea20cd025d7a16"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_0_2.s": {
+      "bytes": 7976,
+      "sha256": "42bd0466993c25783e0912da70082c464c5aea39d8411fc62beb705c8339828e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_0_2.i": {
+      "bytes": 128176,
+      "sha256": "7f108caf1d4af1d9463ff36b4364c5a1adfa2e31aa7d07c257ea68ab17542aa1"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_1.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_1.d": {
+      "bytes": 8790,
+      "sha256": "4c8727cab0f611e7f7feffc8ca484c6e6adc6efbde768c87dbcfec3f4f829a3b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_0_1.i": {
+      "bytes": 927834,
+      "sha256": "8a5163713f0055b440a37e816cd53af5e45179939236c7cdb7a05fd524561a31"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_0_2.o": {
+      "bytes": 4672,
+      "sha256": "57af273cfc269579fc89193229263ce9dc3cb535fd0f7d1901a1c7efa6d75f1b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_2.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_0_0.o": {
+      "bytes": 6824,
+      "sha256": "a1bf8ac18e679eb12d929f5593980ded3652586b8439208de27559e2a2bc8ada"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__shared_0.d.includes": {
+      "bytes": 1995,
+      "sha256": "8b71592acfdfc92bdd9ac1c7e49057b63a99b27b5569b5acfb65238ba143f756"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_1_0.s": {
+      "bytes": 16659,
+      "sha256": "fd95e6718f9e5d320e71accba5842e60b19a6ab304501c42d83a60c1a0db4e52"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_1.input0": {
+      "bytes": 735756,
+      "sha256": "7e6f8a0e3e40a4c02c08b5795fbe8db7d7ccf0118e1827cda4fb12fed5f2566b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_3.d.includes": {
+      "bytes": 7484,
+      "sha256": "1494dcae3b12249be3c92d3877d826fe269a9f596fc9a223fd47c75e3849b74c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_1.d.includes": {
+      "bytes": 12796,
+      "sha256": "0d3747e6e46e470244e4ff7cae9b3090b6cb2020b84bb42de0b5bcae12300bc4"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_0.d": {
+      "bytes": 5249,
+      "sha256": "f4595b9d9d5a500ed39faf1b8bdd0d0641a94b5f11d49e1481b3abe8dcd699dc"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_3.o": {
+      "bytes": 40328,
+      "sha256": "a10a4aa243ce0c16a85e8c7942b86f02541fce914cdd81bdeed439225b3d9aa2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_1_0.manifest0": {
+      "bytes": 175,
+      "sha256": "ab11e12dfa61658a77e080aaf5aff12fd28c2e1da34c29ac42307635ed988906"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_3.manifest0": {
+      "bytes": 175,
+      "sha256": "3b0a379c4f5bd417d0c5b389ef8e9fd792072f3bf0b04750e2c83c972a356997"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_0.manifest0": {
+      "bytes": 175,
+      "sha256": "e7908463437eb5dca321b3e3320f3e681eed6ae7a74ef1a6e2e9d55f228c1078"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_helper.so": {
+      "bytes": 51936,
+      "sha256": "cd0910f4850c863c5b9742eb7b248fd5ca405a3783f2ee03a471be4b00094de7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/libcompiler_support.so": {
+      "bytes": 259408,
+      "sha256": "d413eefb110d07b4eb83623722654ed465d64e366b8574a2191af47401f8689e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_0_1.s": {
+      "bytes": 735756,
+      "sha256": "7e6f8a0e3e40a4c02c08b5795fbe8db7d7ccf0118e1827cda4fb12fed5f2566b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__snapshot_1_0.i": {
+      "bytes": 28070,
+      "sha256": "f6372d59e28168b6450ba6b8e1415dbaf2dcb10e4feb62c323fdcb6da933727d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_3.d": {
+      "bytes": 4182,
+      "sha256": "47d1b7c3a33e33c1e0432ceeb548453d5198211aa56668cc88ef2e96977c9660"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_2.d.includes": {
+      "bytes": 7366,
+      "sha256": "d67ed5395825b1da89d820c7b79fe3f32793582bf325d9cc8b1331a74faca1c6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_1_0.input0": {
+      "bytes": 16659,
+      "sha256": "fd95e6718f9e5d320e71accba5842e60b19a6ab304501c42d83a60c1a0db4e52"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_0.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_capture_0_3.o": {
+      "bytes": 40328,
+      "sha256": "a10a4aa243ce0c16a85e8c7942b86f02541fce914cdd81bdeed439225b3d9aa2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_1.manifest0": {
+      "bytes": 175,
+      "sha256": "4b898056ef6ffdad85f10e47c6d73fd969dadbccf252970ae50f735f0c5202bb"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_0_3.input0": {
+      "bytes": 137843,
+      "sha256": "4dc538f480ccab398510ace73f8277552e767f48b751f833dd6fea9a06b8a893"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/__as_read_1_0.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_0.d.includes": {
+      "bytes": 7741,
+      "sha256": "e32b57da4b1581229c6f518f4e0ff92fa138bfdea57fa121cc50fcf3c2512235"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_1.o": {
+      "bytes": 267600,
+      "sha256": "05f3647bfa3af99901ef3d1e74f96b337a1a2813323d44a9e855c123bc1dbd89"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/compiler_support_2.d": {
+      "bytes": 5051,
+      "sha256": "398597377509e82522aa5726c7211048e067e52d3502701d04b815f513d336cc"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/compiler_support/.build/.nano-gen-bPTYT2/source_hashes.json": {
+      "bytes": 15717,
+      "sha256": "291163ecb71f94bc3f0f5b40d5b5890ab0e8085db5a87e7fde802f57557ecb19"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.build.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_23.s": {
+      "bytes": 6725,
+      "sha256": "7f085d4e493c8d84a771621529b3e854ae4a1803aeca94479b5f7645ffe75585"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_16.d.includes": {
+      "bytes": 2982,
+      "sha256": "988b8e497a9032d3ecf3e8c096d51a8f310db55cf50082766a21e26078f0d274"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_28.manifest0": {
+      "bytes": 167,
+      "sha256": "378cd16552562a184b563fbd0014a880e835c0f4dd7899f3c7ad5902b0baa831"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_26.o": {
+      "bytes": 36408,
+      "sha256": "2f80229e81e1c2e22a2a063fe840dab6cac72cb121d81b9aa7133c9150341996"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_22.input0": {
+      "bytes": 17360,
+      "sha256": "b9ac5af2295b191f731109299b83dcb8062d2accc74969e7e5751fdbf3fec6ca"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_0.s": {
+      "bytes": 89854,
+      "sha256": "854d2cb7a9edf2e2f4ed8c93b71b50ba8f7a8c4c871a4614605f0b17bfbdb3af"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_21.o": {
+      "bytes": 79608,
+      "sha256": "1a94694dcff77fb1da0613ead1c1d557dccd4f4bf4f983d3dc5118c7ab7778f1"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_23.input0": {
+      "bytes": 6725,
+      "sha256": "7f085d4e493c8d84a771621529b3e854ae4a1803aeca94479b5f7645ffe75585"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_19.o": {
+      "bytes": 14656,
+      "sha256": "96a731c294e203e345395e48fac59109ac4762c84efb05a671e41c072cb69a64"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_37.manifest0": {
+      "bytes": 167,
+      "sha256": "e37a46642433c7a18734dd93c8a20d3c849a50bf72787e5258df5d99aac68dd2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_36.s": {
+      "bytes": 73202,
+      "sha256": "6fefc46745707c356d448e61784b83dba08b643d7e334da5672ea2195d246f5e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_17.d": {
+      "bytes": 3043,
+      "sha256": "448093589f91432b644386d0ccdaebb5041b17bfb683e140d7a0d150d8fa9e43"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_2.input0": {
+      "bytes": 257237,
+      "sha256": "bd2e5eeb9f9e79bb4652fa591735446a064c6e8e8334ad2aeb5f48d82adb3c94"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_32.o": {
+      "bytes": 88160,
+      "sha256": "37c70331f32b2ef0736f13735bdb6d02f096995a8af4553d1d083bad52fca874"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_41.o": {
+      "bytes": 38656,
+      "sha256": "1aa557b647932b693dc02b0288bf6655364da1055d6a8b7d4e858f960015660d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_0.i": {
+      "bytes": 194971,
+      "sha256": "20f604fdeaa05f1fb2c740b9a99f19d3fd3a758c305ee11f61ae799a871aa3fd"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_10.input0": {
+      "bytes": 9430,
+      "sha256": "5e1a7ff01f6cd3a45c34989ef553917d7d1fc9d7e7303232cc8f19d594746365"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_13.i": {
+      "bytes": 131686,
+      "sha256": "d36ac0a66a2606d2381e8eb6ecb89930de60e284ba52b887c10bf422971ed42a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_3.s": {
+      "bytes": 104443,
+      "sha256": "ac80638ddd0346529ff64fc4af3f9fa3551c3674ad4b688947eb4262c0fa33a6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_14.o": {
+      "bytes": 4800,
+      "sha256": "8c1cf9cad006681f1970ef6e06101d338b3843a6764bd292b94c9bff0be19da2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_41.d": {
+      "bytes": 2728,
+      "sha256": "686bae7564db093d4c5bf1323e911cc4cb1c7bf99e9855f5bad61c5591d04317"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_35.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_17.o": {
+      "bytes": 39392,
+      "sha256": "69105d6a5eee7653451bc450e64d566a00fb9601e4473d22b8de5454dcd2594e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_31.d.includes": {
+      "bytes": 3226,
+      "sha256": "d897e7164c93aa9d54a3250e7a99fffda2224e0f08dacac1ec3ec283be7b4754"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_31.o": {
+      "bytes": 35752,
+      "sha256": "f225ca0623e9974f6be30c93150628e6340ebf4d5d844dfdf88fd3acba637f75"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_23.o": {
+      "bytes": 3176,
+      "sha256": "2e11f592d63b27606956aa1e057d58997e0befdffb3ad74a4c8993d1f02d15d8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_26.manifest0": {
+      "bytes": 167,
+      "sha256": "c3edeb3e34e9642112880a7408b510d91c589315ace541b04096795d1d9c32d8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_3.o": {
+      "bytes": 45616,
+      "sha256": "44ee994acd85dae0e435947c258c46dbcb538536ca7292eb68aa8996d21f3ad4"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_23.manifest0": {
+      "bytes": 167,
+      "sha256": "6f6b2eafc9943098269261b1f5b410fff2be0db3dac1d5a5f8020457f9fd4822"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_35.o": {
+      "bytes": 226128,
+      "sha256": "2d4a44c7d74709be9bfc61537defaf3dffe768e1bbd7a074e9a03b769db8b5de"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_11.input0": {
+      "bytes": 75402,
+      "sha256": "67a653a20e5a8dd0c597306d5b2f22af554d977db20c091c748f5fd9eb09add5"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_40.i": {
+      "bytes": 204566,
+      "sha256": "09a11d81fe93d0d9d79733ffe6db57acc6f70b4fca692ae5ef8ea5f56aee3ee7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_16.manifest0": {
+      "bytes": 167,
+      "sha256": "2bb153bca7c52cac9d17a1531ed4104ff9701c41f7c9457fa4848377d36bb9ad"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_27.d.includes": {
+      "bytes": 3340,
+      "sha256": "4aa136251c17314f9c586f9c90821d20c7ffb846583ac0538a6de7fa9db6fa91"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_28.o": {
+      "bytes": 10160,
+      "sha256": "a0b6cc598a45d258edfe320b72f5fa6f3512da0a854778b685d0100830c26cd4"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_26.d": {
+      "bytes": 2369,
+      "sha256": "48f321272c1df7f39081a75a5cebe40abe5e4b2e69c01bd36dc0babab6aa8cb6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_30.input0": {
+      "bytes": 105809,
+      "sha256": "7a06cc20f5680f1a3624f2f694a8b223918935cf6031265f5bc1e3c03c2a410f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_14.o": {
+      "bytes": 4800,
+      "sha256": "8c1cf9cad006681f1970ef6e06101d338b3843a6764bd292b94c9bff0be19da2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_7.i": {
+      "bytes": 240966,
+      "sha256": "da25c8ab4fc6fe8d6b98c58e49cb7aee47ce5d338aaec363e6cb906ed3c440cb"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_25.o": {
+      "bytes": 33264,
+      "sha256": "5e9d54f680d6b37c1b9e724343037be7f30c0c898934f73283f9a3b74caa0327"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_8.manifest0": {
+      "bytes": 166,
+      "sha256": "465900b4b20b01afecaf40dcb5514e57acbb5c38a49b18457998ff3a9d107c84"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_7.d.includes": {
+      "bytes": 7408,
+      "sha256": "217b00047d6e6c1053b7ac4807a5e5ab12fe44e3beeab3d08d346ce801550347"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_34.o": {
+      "bytes": 126280,
+      "sha256": "786cade2022c54028396c1213e46739911d65ad0687489aecaa9756ca2817c96"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_26.s": {
+      "bytes": 66821,
+      "sha256": "e1fb67a8d2c5bf25832f5a2694f9e4fa97a9a89d17eeaf2d84bf1a16097fdacf"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_3.d.includes": {
+      "bytes": 3149,
+      "sha256": "69e220c82ffab59a98c00d68bb99948efbe6bd22919f3c839835f75741d21448"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_12.o": {
+      "bytes": 3296,
+      "sha256": "23496b1e57548199e2aea3dbfc2a711f6470361e3a6d085893f9c76445a58a23"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_24.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_28.o": {
+      "bytes": 10160,
+      "sha256": "a0b6cc598a45d258edfe320b72f5fa6f3512da0a854778b685d0100830c26cd4"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_24.i": {
+      "bytes": 89162,
+      "sha256": "5d0d395b88066e823d7d5556b5b7c7c3d295a676415a949b19768ad4c1cf4d59"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa.o": {
+      "bytes": 2028096,
+      "sha256": "7270ee07944d7a9be65da0ca036c5b64d8c9baa7de4e3affb37aab9bd5e7b243"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_25.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_28.d.includes": {
+      "bytes": 3117,
+      "sha256": "fdc65b67a2f5da03fdf92b56b59d2f65dc2b5b6f5286d8bdd2b87a223e824e30"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_24.s": {
+      "bytes": 50743,
+      "sha256": "08b99894106b942c85b7b3a17fe3b3b08b937ae72e3f3f5043675253356538cf"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_12.d.includes": {
+      "bytes": 1896,
+      "sha256": "52fb5a493910667f3e6767903407b3ecd631e7f876c04c9336a9ea64b1b36be3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_37.s": {
+      "bytes": 56756,
+      "sha256": "e63e565a172ef38dd5d1a492d924c2c63fc54af173d87bd1ac76ee368b8ed30e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_30.manifest0": {
+      "bytes": 167,
+      "sha256": "8d8daa0a671a65c402d6aa1cdcf8cbd000c9e3e1ee4277cb8c526e8d62d69e16"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_19.o": {
+      "bytes": 14656,
+      "sha256": "96a731c294e203e345395e48fac59109ac4762c84efb05a671e41c072cb69a64"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_2.manifest0": {
+      "bytes": 166,
+      "sha256": "266f18a96592f78ce818c127d1a90616e4f9bd828c02f14551d3335a0ca28051"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_38.s": {
+      "bytes": 59987,
+      "sha256": "237c33ba9d4db5e5b02937e155e0385b4f961c5d0608a0980087a6b960f7cdc2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_31.i": {
+      "bytes": 81742,
+      "sha256": "9d61118c5bc253f35fa7c06177c82fd863a3d92f0fd1d29a8f3af30a307e62b1"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_17.d.includes": {
+      "bytes": 4496,
+      "sha256": "cba6211669fa74cb36b6ee5afce26753b67fa43ac73b5c3054dd355cbcc9cd5f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/as": {
+      "bytes": 579,
+      "sha256": "4d2f68269704eedf5b686cb48bb33e36d60f06a45d53244958a190a0f68da60e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_19.s": {
+      "bytes": 27570,
+      "sha256": "48804314c2c49a1ffafaa963d889aa745acd703a479614b16d916c5b443d4d14"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_7.d": {
+      "bytes": 5478,
+      "sha256": "f754286ed61301ed87a1b065358b387c9ba6c7ab766ead89963402b82279eaa6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_34.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_1.o": {
+      "bytes": 36456,
+      "sha256": "cc1b8a4f7c2658612fa9bf38f0c09af3ca4812a21ce2228a878228e716529be7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_15.d": {
+      "bytes": 3122,
+      "sha256": "eb20a7998ea9e4072770742d4fe3382888820a145e9399a23681deaaa4be2456"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_18.i": {
+      "bytes": 56972,
+      "sha256": "8d11419c195f6059a837c1f6000f66a82eb7892c97552d0606fc17a9c9f64f74"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/libnanoisa.so": {
+      "bytes": 1967816,
+      "sha256": "ffbca412a199fb9a19c106c0afad258d8d1bdc5e6def1d2d3b06d683c5ebc496"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_27.o": {
+      "bytes": 34512,
+      "sha256": "ea5feee3d9e8782c50b0138cfe1c61620d49b93601ebc16fec95cd08fda85c51"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_3.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_24.d.includes": {
+      "bytes": 3340,
+      "sha256": "4aa136251c17314f9c586f9c90821d20c7ffb846583ac0538a6de7fa9db6fa91"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_25.manifest0": {
+      "bytes": 167,
+      "sha256": "051ac7573df8adf7f8fbd38bf4b099667a0c95d4311151c8deac8566a8ddf7eb"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_24.d": {
+      "bytes": 2270,
+      "sha256": "ddedbea59976a79739f7c5d79f20c0701cfcee47aea36ffdd72b076800acbb1c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_39.i": {
+      "bytes": 101795,
+      "sha256": "13bb4ef1b8ec3b89823ea9ab7c4ac14dc115a4a35a50461303b6e6d46c7c2111"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_21.d.includes": {
+      "bytes": 4288,
+      "sha256": "54dba44f44421a01f3a9787d900e393b5bb12030ae46d63aaa4ca2670627f2b3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_37.d.includes": {
+      "bytes": 3873,
+      "sha256": "0a52c97bdb8e120b695449b4980f8e726febdbb6fc25182e7b48b85f5b378708"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_8.i": {
+      "bytes": 82769,
+      "sha256": "7ff966de67bc446461501edbd5d696316d20b2e63cd210349c1efb17bb98a167"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_39.o": {
+      "bytes": 38016,
+      "sha256": "d14f9d6f87ba3dc908d0850c90d184959378d5b7fee06450fa36faade54efb69"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_33.manifest0": {
+      "bytes": 167,
+      "sha256": "4aeb1661cd92b652cb9b1c162c487c61222c135c13386c8e1846a2761d6e0b63"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_15.manifest0": {
+      "bytes": 167,
+      "sha256": "23f857885c66aded4de29699ff66c1c6fd20fff3c15a57dc4d6df2484435ee64"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_29.o": {
+      "bytes": 47048,
+      "sha256": "40fb5566419d3263d84a4dcb696ed85f2cd6ae8a9ed55b858eec9c106bba5de3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_22.o": {
+      "bytes": 6392,
+      "sha256": "cc55c9c29b91649461c903169697be500ab116a6363243f627a78219d60cb523"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_37.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_5.input0": {
+      "bytes": 395516,
+      "sha256": "a45eb7d3b4a059730b5488b9e9a984ffd5e059991b3004fb8de6fd3b4e1c5a80"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_12.input0": {
+      "bytes": 7868,
+      "sha256": "73a247d26a36c56b0ec0aa372e58540a326482a53ae79450abe31aad247107f0"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_18.s": {
+      "bytes": 27386,
+      "sha256": "7d6a5a2587cb3a735cd464d7ebf07d483eeb1b7752367242270f6875c85eae84"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_33.d": {
+      "bytes": 3685,
+      "sha256": "24d55ff4d9509149a7de8175795f4f96d40c3461b1e44df82f2470b4dae35cf2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_14.d": {
+      "bytes": 1495,
+      "sha256": "19d13a8c24b0aea18a5ba431000d4f722a44307ff412f5f2dbff846b0a640979"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_15.d.includes": {
+      "bytes": 4320,
+      "sha256": "d4acab12e06cd32538ff5f9fc6e010f7e0e5e61930e56ebe434f1c30793b3f26"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_41.manifest0": {
+      "bytes": 167,
+      "sha256": "e874e7c24ddefa35851c1b9971676e5372e7b1bc2acea915d523ad3422c4711d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_27.o": {
+      "bytes": 34512,
+      "sha256": "ea5feee3d9e8782c50b0138cfe1c61620d49b93601ebc16fec95cd08fda85c51"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_22.d.includes": {
+      "bytes": 1892,
+      "sha256": "b8c1b6eb203afec15ca0679aa45405710940a4f92df026ad3b2bf5386c105954"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_8.d": {
+      "bytes": 2228,
+      "sha256": "a84207c9449dd57bffde0976ba19061b9f0f534aaf61d329c5a6e62d28185b51"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_20.manifest0": {
+      "bytes": 167,
+      "sha256": "aa7f0eda933f7ecda98020c3e596877dbef366c133b53b3d2e8b92d7d32553a4"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_17.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_19.d.includes": {
+      "bytes": 3301,
+      "sha256": "9d8b78f015b8e1f21b035db13058684c1cb856e2cc1413ea628d421d44b808ce"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_0.input0": {
+      "bytes": 89854,
+      "sha256": "854d2cb7a9edf2e2f4ed8c93b71b50ba8f7a8c4c871a4614605f0b17bfbdb3af"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_26.o": {
+      "bytes": 36408,
+      "sha256": "2f80229e81e1c2e22a2a063fe840dab6cac72cb121d81b9aa7133c9150341996"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_3.i": {
+      "bytes": 89442,
+      "sha256": "52f4d8976c59d22214cae60a8008caf3a13b1cbb7b54a0f883265b725363efac"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_2.s": {
+      "bytes": 257237,
+      "sha256": "bd2e5eeb9f9e79bb4652fa591735446a064c6e8e8334ad2aeb5f48d82adb3c94"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_36.o": {
+      "bytes": 39376,
+      "sha256": "b5fb44aeb09a539b5dbe01fbf3bbb179cb0e4f2a6d55e8ab5bc68d1061d2b41a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_34.manifest0": {
+      "bytes": 167,
+      "sha256": "58280effe91bdaaefd234c3be09b409650d0980b1c1662e6e35f5f3a9084bbfa"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_25.d.includes": {
+      "bytes": 3340,
+      "sha256": "4aa136251c17314f9c586f9c90821d20c7ffb846583ac0538a6de7fa9db6fa91"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_20.o": {
+      "bytes": 13976,
+      "sha256": "c4ca3875131539bedf11061713443d03284021e04450b011e871224d8a3d1a51"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_18.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_11.s": {
+      "bytes": 75402,
+      "sha256": "67a653a20e5a8dd0c597306d5b2f22af554d977db20c091c748f5fd9eb09add5"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_41.o": {
+      "bytes": 38656,
+      "sha256": "1aa557b647932b693dc02b0288bf6655364da1055d6a8b7d4e858f960015660d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_40.input0": {
+      "bytes": 191627,
+      "sha256": "5966f880d65cadd9c8f83e92a2fb323667e84ea511101b44fa9365ef170a8d72"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_38.i": {
+      "bytes": 100826,
+      "sha256": "45d96e44f59b7017a2d1e8b155b501f35c62156bd7430522c0362c1e4d08da8c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_38.o": {
+      "bytes": 35072,
+      "sha256": "c8e23e4c93bad0d8618aff351fdc069e5e280315fcd41fbb4368a5c542274bee"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_12.manifest0": {
+      "bytes": 167,
+      "sha256": "26dee135d0458faee7563457b95ad79b2e9e3639951ac229784fbd006e04f3fa"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_38.d": {
+      "bytes": 2740,
+      "sha256": "50aaa841b66b36ab3bcb5e67d4126135e65125963f660be91028bd18ef5ad07e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_15.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_17.manifest0": {
+      "bytes": 167,
+      "sha256": "7aad7eb51b3e78945072a6b9c4703ae55c5664e5c791d642a3bd8b99ede6ca45"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_7.o": {
+      "bytes": 93048,
+      "sha256": "a50198810c7b9550452e436673d424a9718b97b1e80f57d8f2c89e34eb33e967"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_30.d": {
+      "bytes": 5834,
+      "sha256": "3e71825e7dafeab6fa970f389639a4a2d9c92ed44573026afb320bdc70e27f1f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_25.i": {
+      "bytes": 90712,
+      "sha256": "2cd65433cd9d0dc6c7dd344f5406c89161d73bd00f273848deede272bc43fdb9"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_6.input0": {
+      "bytes": 143498,
+      "sha256": "ac57700026c2380055d51e905c3c04cb2424664a644eae2bc518d8ba5ccdd655"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_33.o": {
+      "bytes": 44592,
+      "sha256": "d5f9bf891407e0fd8e97c5c7f4a3ed52da6c31ba64403add796c1aff170d59e6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_33.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_2.i": {
+      "bytes": 185532,
+      "sha256": "a514569cb7143b4cc67da8adf26d6025899d85a73e433df6bfc44e72516f3506"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_26.input0": {
+      "bytes": 66821,
+      "sha256": "e1fb67a8d2c5bf25832f5a2694f9e4fa97a9a89d17eeaf2d84bf1a16097fdacf"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_32.i": {
+      "bytes": 249046,
+      "sha256": "13cb0b8a7bc1173addb157182304694f48c7d2d2f7f132d7cf8896c3318f4fac"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_33.o": {
+      "bytes": 44592,
+      "sha256": "d5f9bf891407e0fd8e97c5c7f4a3ed52da6c31ba64403add796c1aff170d59e6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_37.input0": {
+      "bytes": 56756,
+      "sha256": "e63e565a172ef38dd5d1a492d924c2c63fc54af173d87bd1ac76ee368b8ed30e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_9.input0": {
+      "bytes": 551689,
+      "sha256": "969cf9bd03be0ccf81a9d165e2e51ba363fc3404da9afdd6c77cfdd80412fdab"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_7.manifest0": {
+      "bytes": 166,
+      "sha256": "08a45cb28d0cbd757de69ab212bc1d5878bc13f24fb682e3f493dce77263e5e0"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_27.d": {
+      "bytes": 2270,
+      "sha256": "4ba6d07cdea743f6eefe5c126fe0672594306726ef32fcd96a95393384022885"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_21.o": {
+      "bytes": 79608,
+      "sha256": "1a94694dcff77fb1da0613ead1c1d557dccd4f4bf4f983d3dc5118c7ab7778f1"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_28.d": {
+      "bytes": 2097,
+      "sha256": "c0341c44d26141c6c956c85e94f48112a4d05f2f123d521a1172aa1a3f57008b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_9.s": {
+      "bytes": 551689,
+      "sha256": "969cf9bd03be0ccf81a9d165e2e51ba363fc3404da9afdd6c77cfdd80412fdab"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_4.o": {
+      "bytes": 91024,
+      "sha256": "afe1f9fd6292c114312576091925a9cea7650f6b5f93097cea0a98691cc79970"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_40.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_16.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_13.o": {
+      "bytes": 45504,
+      "sha256": "2517bae9330b4c89ac22db7861eae1d697feab788117cceb2f82f587ab9e0bef"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_9.i": {
+      "bytes": 324330,
+      "sha256": "c41e0883aea59dee760a192e0ef4aef6782c1d88213425950eecb3ab31bebb77"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_1.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_26.d.includes": {
+      "bytes": 3440,
+      "sha256": "029d98f5131c4b110e3692cf92b4e995bbef9997b8caf193506529018e48a934"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_11.i": {
+      "bytes": 110205,
+      "sha256": "ef8bc953cbb3103af2907b7911ea00b83a11e4d884a1ab4f66ff17c804f8e303"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_5.i": {
+      "bytes": 234673,
+      "sha256": "3ea63b7940707983d7d5082ac60775202ec91f36901c0b363f91ecce7f55ea87"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_30.o": {
+      "bytes": 52464,
+      "sha256": "9335b8506221dc20c90769171fa57e5f85282dbff0e3097780e53b47d1456193"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_8.o": {
+      "bytes": 32632,
+      "sha256": "548c104770e6f515197b8b42a9d1e6777bf605a409b9e20efd4baa0440ee2704"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_7.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_34.s": {
+      "bytes": 333817,
+      "sha256": "658958831624194bd75d1644d642c47a6c322c092ce332ec8b5d52544d86d648"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_8.d.includes": {
+      "bytes": 3243,
+      "sha256": "91dc0918693d33c55dac9c4942d64306859c0bdd184ed1ed017e9214a80192b1"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_38.input0": {
+      "bytes": 59987,
+      "sha256": "237c33ba9d4db5e5b02937e155e0385b4f961c5d0608a0980087a6b960f7cdc2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_9.d": {
+      "bytes": 5612,
+      "sha256": "8f73340e633917b4b05dea14e2fa55a86d917d0ed8a4beb55a3f3c7adb93d200"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_9.manifest0": {
+      "bytes": 166,
+      "sha256": "380443a85fe033cd75c815e5bb93845c3d52d035b8cd93a212f4909943b0f91b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_1.i": {
+      "bytes": 60570,
+      "sha256": "7d8e528ccfcbecf3a96c7e91761a18e1c0fbc7d16e6c9cf8575bfdbc1b78bdbe"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_15.o": {
+      "bytes": 41272,
+      "sha256": "26e4abdc4278808b7415e7e48b2ae5111879d022519f888d34ac4cdc8eab7f35"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_12.s": {
+      "bytes": 7868,
+      "sha256": "73a247d26a36c56b0ec0aa372e58540a326482a53ae79450abe31aad247107f0"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_0.o": {
+      "bytes": 50024,
+      "sha256": "abfe3fe2f7038ef693f39c44b477d158422281d6368fd92cac65ccd59ae97521"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_10.d.includes": {
+      "bytes": 3073,
+      "sha256": "ae094a38761ad4f32f4910de62fcdda44aa189752ef613e25f641e6bf42b3223"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_2.o": {
+      "bytes": 92552,
+      "sha256": "e75e61ca16199801a0a1ee004b7d249523e5b5b6b877ca53746253f2ff6463ed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_2.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_39.d": {
+      "bytes": 2867,
+      "sha256": "a0ad2dbda527a8eb051270c9029a602ae2979da7fb455032b046bd2867f5d349"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_0.o": {
+      "bytes": 50024,
+      "sha256": "abfe3fe2f7038ef693f39c44b477d158422281d6368fd92cac65ccd59ae97521"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_28.s": {
+      "bytes": 31271,
+      "sha256": "5581a38665938f154d9eef4402ebb5e7a38813cccb5755aa242a0f93bf4246d5"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_1.o": {
+      "bytes": 36456,
+      "sha256": "cc1b8a4f7c2658612fa9bf38f0c09af3ca4812a21ce2228a878228e716529be7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_1.d.includes": {
+      "bytes": 2029,
+      "sha256": "e23484a8bbcaefd38041752c7ba1993a9f55483e4da6dd3c39cb30edfc5ceee3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_12.o": {
+      "bytes": 3296,
+      "sha256": "23496b1e57548199e2aea3dbfc2a711f6470361e3a6d085893f9c76445a58a23"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_13.d": {
+      "bytes": 3995,
+      "sha256": "1994e75cc4735c884241f6909735650d790e1f5b40b21e8c2f53ecd7c1fed30b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_40.o": {
+      "bytes": 68384,
+      "sha256": "7892d9e60c7a3d0b45696dabf41d0f79affecd69a94641ff1df6162327a59ebd"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_26.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_38.d.includes": {
+      "bytes": 3989,
+      "sha256": "0572a196d76c975fe1b3871ec445c754bb6fa50c02585da631628fc1c8dbb6d9"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_30.o": {
+      "bytes": 52464,
+      "sha256": "9335b8506221dc20c90769171fa57e5f85282dbff0e3097780e53b47d1456193"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_10.s": {
+      "bytes": 9430,
+      "sha256": "5e1a7ff01f6cd3a45c34989ef553917d7d1fc9d7e7303232cc8f19d594746365"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_39.input0": {
+      "bytes": 64963,
+      "sha256": "ec661b26175a2980ecbf45c9dc992de5d70956a3709be11d4cb681b4a189e66c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_23.i": {
+      "bytes": 30555,
+      "sha256": "879e2f2a07509d8571ae9987a860ffc9308c37604e1c2e6013ecf608a7eade9c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_29.d.includes": {
+      "bytes": 5814,
+      "sha256": "88d22112a299bfc9d1f8886e3c0971dc3e7dc782f293b55f15ef43793ab94600"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_31.s": {
+      "bytes": 63775,
+      "sha256": "49e97697dfa9cb108a3f567da476ef7caaeb68a314b39561f7ba32a5b9b5957f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_18.o": {
+      "bytes": 15744,
+      "sha256": "838f5a20352474db9f881eeaf939fb61a83a78ad370b28f869e283c786448efc"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_40.d": {
+      "bytes": 4679,
+      "sha256": "f57f5b41a950e46ee21f478da7fe125f7ca27ef58c5641ed4b1658c57a8e0473"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_21.d": {
+      "bytes": 2825,
+      "sha256": "42dc7f068cf1feadbe6277d2afa3579af23530119c9c616e1e7e499924e99436"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_24.manifest0": {
+      "bytes": 167,
+      "sha256": "c9b5e9a3036f0cddddd42a02a843d6b09a999c49d0f48962349d370018202499"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_41.s": {
+      "bytes": 77441,
+      "sha256": "4ee97d59de5ab550a6f658b073e9295ed6235472fabc6ce699b1551fa0f3d013"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_34.o": {
+      "bytes": 126280,
+      "sha256": "786cade2022c54028396c1213e46739911d65ad0687489aecaa9756ca2817c96"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_1.input0": {
+      "bytes": 62943,
+      "sha256": "772870f03720bdee73fcd5b9da5d3047f867e4378548bc32cbf2ee229b7f7332"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_6.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_34.d.includes": {
+      "bytes": 11992,
+      "sha256": "ff8e04cb7f4a830f54b250fce8d49802364d7d96416c0c78ec66f01b15f70bf8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_18.o": {
+      "bytes": 15744,
+      "sha256": "838f5a20352474db9f881eeaf939fb61a83a78ad370b28f869e283c786448efc"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_11.o": {
+      "bytes": 39368,
+      "sha256": "d5628105bf5a45b7a65539158973e2e4562ba326d37ddb5a0ba3c26718723276"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_32.d": {
+      "bytes": 4438,
+      "sha256": "6f84b9e481f9cefa1e94681e1c6af51810f8018710bd3030a704d85535640918"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_13.s": {
+      "bytes": 90096,
+      "sha256": "02268c37e6e34282b34c9e5ba618d8c76cfac04814a97e7078fd96fa07f7c125"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_37.o": {
+      "bytes": 34240,
+      "sha256": "274a777203ef96bbd5e578303528fca41d22a37ce3a6b8c14e5fcef51b48ab73"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_5.s": {
+      "bytes": 395516,
+      "sha256": "a45eb7d3b4a059730b5488b9e9a984ffd5e059991b3004fb8de6fd3b4e1c5a80"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_32.s": {
+      "bytes": 209438,
+      "sha256": "c5bc6da61ad1705bd72a4b26feaa01910f4016248d7fe6de62b2306a565a7b43"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_11.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_8.input0": {
+      "bytes": 53831,
+      "sha256": "4a620b0aea52bf633ad4d5f960552e2dd7f7b466775f36acfe554b18da7643c3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_28.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_20.input0": {
+      "bytes": 25509,
+      "sha256": "bea27b469b815f2966f6e732ba75169231b094217aa6abca5e26bb46f0302721"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_18.d.includes": {
+      "bytes": 3298,
+      "sha256": "a167f079edff0e762f5810710ff4f0eb458b05efeef8dd9b03d04c63bb98ee11"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_22.i": {
+      "bytes": 27071,
+      "sha256": "f559ae9ca02afdcfaf060a8f265b2c5dc9571e022e358874a92702e6ac5c93a9"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_35.input0": {
+      "bytes": 750079,
+      "sha256": "3b1c1a55521568040b467bc36804f0e95a0aaa28807b09987b839d05e4d87ea0"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_41.d.includes": {
+      "bytes": 4051,
+      "sha256": "352f21240f934feec5adf5881c6a19765bbacd5706ecc69962bff6089c3c5326"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_5.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_39.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_39.manifest0": {
+      "bytes": 167,
+      "sha256": "17f5c72661022ee319615167434efe215e926ed799ddfe5112b7efa7bae625b8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_27.s": {
+      "bytes": 57924,
+      "sha256": "83cd8f88a4fa0dcc73a49256cead8724a541b5b104f62c29de6e9a18767c7340"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_21.i": {
+      "bytes": 185282,
+      "sha256": "4d19faa3a448e007fbad07b9dc8f80ef1161f32a322f8892aa17a79b87fd616b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_15.input0": {
+      "bytes": 81800,
+      "sha256": "f8813eafc2eb007e3477baeed44f9370f42726d693c24ce23de6078a96dc5155"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_13.d.includes": {
+      "bytes": 5254,
+      "sha256": "172a1c2169cd63d3ceeaa9f209119fb04b20401b3ffa7abb0646c4455274e514"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_19.input0": {
+      "bytes": 27570,
+      "sha256": "48804314c2c49a1ffafaa963d889aa745acd703a479614b16d916c5b443d4d14"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_12.d": {
+      "bytes": 1253,
+      "sha256": "1d264e46fbb42969e7173e695b2ee390a0f36884dbe20f0a7ee964754dead183"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_17.i": {
+      "bytes": 109864,
+      "sha256": "c7bc444ab6207584c57a893551585a749070d96c1f91b13c33f6f1e6abff238c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_16.o": {
+      "bytes": 3800,
+      "sha256": "9d0985494996c4416a1175c88a4e6bd679930efb11acaf57cc1152db7d53ce78"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_37.o": {
+      "bytes": 34240,
+      "sha256": "274a777203ef96bbd5e578303528fca41d22a37ce3a6b8c14e5fcef51b48ab73"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_27.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_29.i": {
+      "bytes": 156141,
+      "sha256": "0dc9f58414e70ab2a4a4db611ae2153fbcdef8e213290057dd70d5469e096f8e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_4.input0": {
+      "bytes": 231692,
+      "sha256": "f67ecf4e0c39f5b282550882b2689cc11369393cf7edf4aa52ea3ce6b6554123"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_5.d": {
+      "bytes": 3932,
+      "sha256": "b6bf23d77882c2487d0c6e9410160098b0ed42bd2f3a5433372ee1417fa37579"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_5.o": {
+      "bytes": 122848,
+      "sha256": "569075a36ff9f5b9604eabd6638cf0a4b9552346736b132e73e3aa8ac0278bc2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_36.i": {
+      "bytes": 128126,
+      "sha256": "349c27c61f1a8f26cc1e2757646248bd02e8a9f40663319fd1a1830cc4c0b69b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_36.o": {
+      "bytes": 39376,
+      "sha256": "b5fb44aeb09a539b5dbe01fbf3bbb179cb0e4f2a6d55e8ab5bc68d1061d2b41a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_31.o": {
+      "bytes": 35752,
+      "sha256": "f225ca0623e9974f6be30c93150628e6340ebf4d5d844dfdf88fd3acba637f75"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_12.i": {
+      "bytes": 20136,
+      "sha256": "5477ebb82720fa8f4b8b155040df60fc7cd6f95d33c664cc0fb05444e6d4e8c6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_38.manifest0": {
+      "bytes": 167,
+      "sha256": "fc4654376ad8fe8580a0f250fb5b2d62ee54e7657435d7a9e87c8013cb469561"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_10.i": {
+      "bytes": 38395,
+      "sha256": "d8f37010f13a1026dcb13cc142baa0ce1c946c67fba17e6252be71a7016503e7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_29.manifest0": {
+      "bytes": 167,
+      "sha256": "5207f92794b9f310f98b7f0637588d30880af4600e5c0883ed9bbe8c0800c5ff"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_30.i": {
+      "bytes": 182252,
+      "sha256": "860f4940d85fe9746474fa7a07d327c720d9c50c47821b850071be10d3f7f8d3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_35.d": {
+      "bytes": 8542,
+      "sha256": "60324a8d1207cd3a8c973ad7a321557d383bb06d4468421a802df1d52c44cc86"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_29.input0": {
+      "bytes": 92576,
+      "sha256": "ce6fff47bab28d71b339306803df9bd3f09b0bc987ea56f4c246ab779de0cfb9"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_4.i": {
+      "bytes": 276908,
+      "sha256": "8cc235e9aed15f6343df52b35e3a2972e508018cd9cede3d154729afdb260980"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_19.d": {
+      "bytes": 2245,
+      "sha256": "b2b72d526cfdd8b8c6bcd7079ea7f82a21969148b2144e41c334f1bb2c210040"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_23.d": {
+      "bytes": 1344,
+      "sha256": "e6d073e7a52928d9413070bcb2e24374551ce716f5d5056a6a7651aaef196a69"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_30.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_21.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_15.o": {
+      "bytes": 41272,
+      "sha256": "26e4abdc4278808b7415e7e48b2ae5111879d022519f888d34ac4cdc8eab7f35"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_27.i": {
+      "bytes": 91651,
+      "sha256": "47e17c4a1eb9f1c2c485d5e61ef9925ad1721122ba92bc4cd31616d9882b0ef8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_6.manifest0": {
+      "bytes": 166,
+      "sha256": "592860b77edd0bff402630e1cff0dd90e39d9a675bac4fda24212f671327a73e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_4.s": {
+      "bytes": 231692,
+      "sha256": "f67ecf4e0c39f5b282550882b2689cc11369393cf7edf4aa52ea3ce6b6554123"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_21.s": {
+      "bytes": 230345,
+      "sha256": "797b72174d713703f429082b0c361f9bac9f9c94acff06bac328f3ccfb532a8a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_29.o": {
+      "bytes": 47048,
+      "sha256": "40fb5566419d3263d84a4dcb696ed85f2cd6ae8a9ed55b858eec9c106bba5de3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_16.s": {
+      "bytes": 9466,
+      "sha256": "3e875f3d6a533ba6223dd3a06f0d0600bd49400997cb1a3001b0906aeb9d993d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_27.input0": {
+      "bytes": 57924,
+      "sha256": "83cd8f88a4fa0dcc73a49256cead8724a541b5b104f62c29de6e9a18767c7340"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_0.d.includes": {
+      "bytes": 8169,
+      "sha256": "b83001080f052c68f844653a07a2532aa3774ea03318c3330bc0159c381d822a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_24.o": {
+      "bytes": 32488,
+      "sha256": "4a2125a57beee322344bfc2cdd10cc19d7145f665f9308c158a280e6514fb50c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_8.s": {
+      "bytes": 53831,
+      "sha256": "4a620b0aea52bf633ad4d5f960552e2dd7f7b466775f36acfe554b18da7643c3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_31.d": {
+      "bytes": 2178,
+      "sha256": "3aca71479d575e7009b9ab69a34cf9b1d28d9a69a7f46f25fc4a05e9197c0ac0"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_7.input0": {
+      "bytes": 271569,
+      "sha256": "66aaa5c8a1ae0f0b01e03c326dc43a7debea4e1b8c14eca602821b67ab47438e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_19.manifest0": {
+      "bytes": 167,
+      "sha256": "40cb920175c6b002d397aebfb422b2900fe114803c844095bcf1025e8ce779dc"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_6.o": {
+      "bytes": 58832,
+      "sha256": "79eeca32c2fc5150e593d0e19c919f4ca75f998cc944d730e47a40dff280aeb2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_28.input0": {
+      "bytes": 31271,
+      "sha256": "5581a38665938f154d9eef4402ebb5e7a38813cccb5755aa242a0f93bf4246d5"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_18.d": {
+      "bytes": 2239,
+      "sha256": "848b62f73d79bd2aa0570e00f6da914acb7fae01c5f9b4b3ac0f3d19e07540ca"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_4.manifest0": {
+      "bytes": 166,
+      "sha256": "b03d3063b485d04e84909b08136f695391758cd3953f6b85a8080aae4af6b3e1"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_4.d": {
+      "bytes": 5521,
+      "sha256": "bd9197b533ffca4ed960fded7079408b6e5ba2af80ef1d24bce1cfe2031fae1d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_16.d": {
+      "bytes": 1978,
+      "sha256": "ede4a1afddc2a0cb7508b4a5824dee43412a21f6b1c694960d6021f22abfba7d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_19.i": {
+      "bytes": 57203,
+      "sha256": "81297bdc6bc34dcc1bddb6225b43841214e27c692bb11c9bc0750c3b4829fbce"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_3.manifest0": {
+      "bytes": 166,
+      "sha256": "a0ff58ff869c83063cdfff63ad54722095ba40602366cf596512f75bd76ec5a8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_27.manifest0": {
+      "bytes": 167,
+      "sha256": "3806adf3bd309c1982162997d40cf1744e9fe31083bbeb3b3c152434996b87ff"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_40.s": {
+      "bytes": 191627,
+      "sha256": "5966f880d65cadd9c8f83e92a2fb323667e84ea511101b44fa9365ef170a8d72"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_0.manifest0": {
+      "bytes": 166,
+      "sha256": "31a4cf3a661fb0594f9fe88ac1cbc72857e746e44a1ee154fc18a8cbea45f9c6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_9.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_41.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_38.o": {
+      "bytes": 35072,
+      "sha256": "c8e23e4c93bad0d8618aff351fdc069e5e280315fcd41fbb4368a5c542274bee"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_10.manifest0": {
+      "bytes": 167,
+      "sha256": "decba0f1a39d9c017534a4ecdaa49d5b9c0d80aa71497be2e6054fa3f5c9d650"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_30.s": {
+      "bytes": 105809,
+      "sha256": "7a06cc20f5680f1a3624f2f694a8b223918935cf6031265f5bc1e3c03c2a410f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_15.i": {
+      "bytes": 113607,
+      "sha256": "6479aa71f446e7869172a71590b135cdfe34c98673b4ae9b0b01b811418f103d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_32.manifest0": {
+      "bytes": 167,
+      "sha256": "40be60a465dfcb25316599a0b12377d37a319058df04b360356a1806709c4b28"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_39.s": {
+      "bytes": 64963,
+      "sha256": "ec661b26175a2980ecbf45c9dc992de5d70956a3709be11d4cb681b4a189e66c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_31.input0": {
+      "bytes": 63775,
+      "sha256": "49e97697dfa9cb108a3f567da476ef7caaeb68a314b39561f7ba32a5b9b5957f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_11.o": {
+      "bytes": 39368,
+      "sha256": "d5628105bf5a45b7a65539158973e2e4562ba326d37ddb5a0ba3c26718723276"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_20.o": {
+      "bytes": 13976,
+      "sha256": "c4ca3875131539bedf11061713443d03284021e04450b011e871224d8a3d1a51"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_0.d": {
+      "bytes": 6269,
+      "sha256": "8ab7bd797ea711e0f323f02d0b5a3dc8095fb7317f3b01622be6f21b6bb80e7f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_helper.so": {
+      "bytes": 51936,
+      "sha256": "cd0910f4850c863c5b9742eb7b248fd5ca405a3783f2ee03a471be4b00094de7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_17.input0": {
+      "bytes": 75498,
+      "sha256": "c7255b1d94a27ccf86f7395a49921d704e1948fe238932494e9521a25014200b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_7.s": {
+      "bytes": 271569,
+      "sha256": "66aaa5c8a1ae0f0b01e03c326dc43a7debea4e1b8c14eca602821b67ab47438e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_6.s": {
+      "bytes": 143498,
+      "sha256": "ac57700026c2380055d51e905c3c04cb2424664a644eae2bc518d8ba5ccdd655"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_11.d": {
+      "bytes": 3130,
+      "sha256": "48a9d5790291c9191a4309321271d75fcc48f776282a1005ec37c09319ada0da"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_40.manifest0": {
+      "bytes": 167,
+      "sha256": "07857226a576c2896918c067169fa1a707aebbc13d9852c12f068a5a0fb942f4"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_36.manifest0": {
+      "bytes": 167,
+      "sha256": "afde05c87b946a3c0c7a47a1a6551916ce984700402c16a10871cf0249cdbaa2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_6.i": {
+      "bytes": 122527,
+      "sha256": "ab803077b4e10552f0fe89b8ebea6af20864162241060932a37bb94214ce6066"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_40.o": {
+      "bytes": 68384,
+      "sha256": "7892d9e60c7a3d0b45696dabf41d0f79affecd69a94641ff1df6162327a59ebd"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_37.d": {
+      "bytes": 2652,
+      "sha256": "6a46b6318c7633bdb363eb2fdb75f4f1b50db504bfbf95fe187d34f21f054f6f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_23.d.includes": {
+      "bytes": 2011,
+      "sha256": "92ce113c6f9dbcedf5ae704ece1f153f619d8ebe2f02441e4e4048587f77ebfc"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_14.s": {
+      "bytes": 13417,
+      "sha256": "b379055f8708e0981b9b610ec1d8a18158f572afd428324f99a8bc1d4654c495"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_14.manifest0": {
+      "bytes": 167,
+      "sha256": "5634567718b8d219434b442de9d217e0ebb871434bf4271ba29bafd2b2e4fdc6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_7.o": {
+      "bytes": 93048,
+      "sha256": "a50198810c7b9550452e436673d424a9718b97b1e80f57d8f2c89e34eb33e967"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_1.s": {
+      "bytes": 62943,
+      "sha256": "772870f03720bdee73fcd5b9da5d3047f867e4378548bc32cbf2ee229b7f7332"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_9.o": {
+      "bytes": 160512,
+      "sha256": "940b9f462b35aa94e4b24bce37e8c7c6fe9e7d0cd2fc26862d9d727ea976bdf7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_35.s": {
+      "bytes": 750079,
+      "sha256": "3b1c1a55521568040b467bc36804f0e95a0aaa28807b09987b839d05e4d87ea0"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_20.i": {
+      "bytes": 55316,
+      "sha256": "711dfb14b4eda9efb84b2cc66110ceb787657e6e59ba3280d2820e003a6aab4a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_33.input0": {
+      "bytes": 83078,
+      "sha256": "e395b973fffe9a2f21451c19dba4aa21a48fb51780fe427be06232e086c3f5e6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_36.input0": {
+      "bytes": 73202,
+      "sha256": "6fefc46745707c356d448e61784b83dba08b643d7e334da5672ea2195d246f5e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_32.d.includes": {
+      "bytes": 6949,
+      "sha256": "a8f31fbc8aa45e71ee5ad2a9d52f9253ad68c945c868ed86751daddb54606c29"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_35.d.includes": {
+      "bytes": 11400,
+      "sha256": "1f10dcecfb988042238e268cadaeeccc07490705d3c9665fb7405b67f9593d19"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_16.i": {
+      "bytes": 37927,
+      "sha256": "3487339703012dfd49f39e1e191c06a982d0e8182309d93a289537fe1257c092"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_38.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_10.o": {
+      "bytes": 3792,
+      "sha256": "bf8ccfc99faa2210264b02ba5a627cd69d5111c72def26d0ddf04899c12175ce"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_9.o": {
+      "bytes": 160512,
+      "sha256": "940b9f462b35aa94e4b24bce37e8c7c6fe9e7d0cd2fc26862d9d727ea976bdf7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_13.manifest0": {
+      "bytes": 167,
+      "sha256": "ceb941fa28174d585b1c36c7fcf540a9df763b801d32cfb54265138646563798"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_14.d.includes": {
+      "bytes": 2213,
+      "sha256": "bcd55e8534208c130c95a821037e8e533616b416beb575d20d0dd7bddc3fc3d3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_14.i": {
+      "bytes": 33664,
+      "sha256": "870b0ee31d78df4745b909281bb798fcf46246c45a9f93c370d7b86705260176"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_2.d.includes": {
+      "bytes": 5569,
+      "sha256": "46893992ebdd4420526a776f904174f18cc18ae09897238a776ed31df00797c8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_33.s": {
+      "bytes": 83078,
+      "sha256": "e395b973fffe9a2f21451c19dba4aa21a48fb51780fe427be06232e086c3f5e6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_15.s": {
+      "bytes": 81800,
+      "sha256": "f8813eafc2eb007e3477baeed44f9370f42726d693c24ce23de6078a96dc5155"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_1.d": {
+      "bytes": 1376,
+      "sha256": "460191e2ba1ca4cf4b13faa8f7478d7d2efbab4174bfd1799fa942804e4bcfd7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_30.d.includes": {
+      "bytes": 7031,
+      "sha256": "909639ef6eebeaa57e364d24347408db21dac23dc7d6943fd4c39717e6bac9e7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_6.d.includes": {
+      "bytes": 3808,
+      "sha256": "48af71064e14b1f8e2a68caae1b463677cdfd9413e8f88573c33652f4e80922c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_39.d.includes": {
+      "bytes": 4217,
+      "sha256": "95d59f53020e06940cf01ca2bf230ccf2da1818580b206489ee4a431cc30e3a6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_8.o": {
+      "bytes": 32632,
+      "sha256": "548c104770e6f515197b8b42a9d1e6777bf605a409b9e20efd4baa0440ee2704"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_11.manifest0": {
+      "bytes": 167,
+      "sha256": "fa19b526d02e4a6e2c99608674ee56276feb9c2aa90fa44a0ebc1583dfae5cac"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_22.s": {
+      "bytes": 17360,
+      "sha256": "b9ac5af2295b191f731109299b83dcb8062d2accc74969e7e5751fdbf3fec6ca"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_5.manifest0": {
+      "bytes": 166,
+      "sha256": "242223429c97aa453050c246086f725d8e1319114ee232b720c2e3ef6fdb2779"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_2.o": {
+      "bytes": 92552,
+      "sha256": "e75e61ca16199801a0a1ee004b7d249523e5b5b6b877ca53746253f2ff6463ed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_14.input0": {
+      "bytes": 13417,
+      "sha256": "b379055f8708e0981b9b610ec1d8a18158f572afd428324f99a8bc1d4654c495"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_22.o": {
+      "bytes": 6392,
+      "sha256": "cc55c9c29b91649461c903169697be500ab116a6363243f627a78219d60cb523"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_0.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_29.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_10.o": {
+      "bytes": 3792,
+      "sha256": "bf8ccfc99faa2210264b02ba5a627cd69d5111c72def26d0ddf04899c12175ce"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_20.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_16.o": {
+      "bytes": 3800,
+      "sha256": "9d0985494996c4416a1175c88a4e6bd679930efb11acaf57cc1152db7d53ce78"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_20.s": {
+      "bytes": 25509,
+      "sha256": "bea27b469b815f2966f6e732ba75169231b094217aa6abca5e26bb46f0302721"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_35.o": {
+      "bytes": 226128,
+      "sha256": "2d4a44c7d74709be9bfc61537defaf3dffe768e1bbd7a074e9a03b769db8b5de"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_3.o": {
+      "bytes": 45616,
+      "sha256": "44ee994acd85dae0e435947c258c46dbcb538536ca7292eb68aa8996d21f3ad4"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_1.manifest0": {
+      "bytes": 166,
+      "sha256": "aee0dabfe814c92998e6621e9515c2f5748e4b39a79ea75c3462d4542d5e1b7e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_20.d.includes": {
+      "bytes": 3379,
+      "sha256": "c98412a4e5e3776f5a392a382c4cf9001749bb149c3709fb5fc9aff5b9e6081e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_10.d": {
+      "bytes": 2065,
+      "sha256": "2522c4a378eb087d05851116455b856f23a2fd8ee95d257b5269154f25b3c231"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_26.i": {
+      "bytes": 98204,
+      "sha256": "341634cb52937b06d5a47b210cff5da5634660f9f01a0e485274f95bdc3497c7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_31.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_31.manifest0": {
+      "bytes": 167,
+      "sha256": "994e967da5b715e1beb7e860fe6d40c07c8c99408b0d1a4feec7409e01057a1d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_36.d.includes": {
+      "bytes": 4963,
+      "sha256": "851b2dc1bb58e727616769d0bae3bc88e814a214b41a46e4c413ef7d062140db"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_21.manifest0": {
+      "bytes": 167,
+      "sha256": "34acbed977a78136ac815d224f2138f446ad015c7539978df38b47c255a71292"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_3.input0": {
+      "bytes": 104443,
+      "sha256": "ac80638ddd0346529ff64fc4af3f9fa3551c3674ad4b688947eb4262c0fa33a6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_17.s": {
+      "bytes": 75498,
+      "sha256": "c7255b1d94a27ccf86f7395a49921d704e1948fe238932494e9521a25014200b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_41.i": {
+      "bytes": 105095,
+      "sha256": "72ce872d1382caa63c9052cf9d89c1e823c44de809457f6540783f0b2a4e91e1"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_29.d": {
+      "bytes": 4607,
+      "sha256": "cb3b29218677f352b338d7ea6b901e6730eb05f73349a002dad1191e6d44f010"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_29.s": {
+      "bytes": 92576,
+      "sha256": "ce6fff47bab28d71b339306803df9bd3f09b0bc987ea56f4c246ab779de0cfb9"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_22.manifest0": {
+      "bytes": 167,
+      "sha256": "e4f90059e5b47b6ae6b74c11c539cb83e7356a1f576297ce9947dec212a3240a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_10.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_14.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_25.input0": {
+      "bytes": 53883,
+      "sha256": "9aa9d4e9bb69943b3e52f5d78a1f5deb599dce156cccb3fc5ef797bc2d77db9f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_32.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_8.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_41.input0": {
+      "bytes": 77441,
+      "sha256": "4ee97d59de5ab550a6f658b073e9295ed6235472fabc6ce699b1551fa0f3d013"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_35.manifest0": {
+      "bytes": 167,
+      "sha256": "0c13647fcc29107866681833a77651c2bb50b7f3ede99508c2ed884014f2e506"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_20.d": {
+      "bytes": 2319,
+      "sha256": "55f42c9ac214b275b1e461178a36f072166a9690bb08513c65ce9c1b7b97f943"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_9.d.includes": {
+      "bytes": 8746,
+      "sha256": "60c11c42d9eeca7375eac5300db2ca335e39cd5ac2e24bedaceeb09f93e8859d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_13.input0": {
+      "bytes": 90096,
+      "sha256": "02268c37e6e34282b34c9e5ba618d8c76cfac04814a97e7078fd96fa07f7c125"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_33.i": {
+      "bytes": 136141,
+      "sha256": "0e39a0e4cd755e384107e881451c17caf757278a15e7e7adefa67db6628599e3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_35.i": {
+      "bytes": 470787,
+      "sha256": "1622bd4a1fd6c9768bce5ab6bf7d331647824a2627752ca983f681b68aeca7ca"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_19.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_23.o": {
+      "bytes": 3176,
+      "sha256": "2e11f592d63b27606956aa1e057d58997e0befdffb3ad74a4c8993d1f02d15d8"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_28.i": {
+      "bytes": 63809,
+      "sha256": "15f389fff3640036afbf80b6be0845818473b7de354c8d66ad2898575a732929"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_13.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_39.o": {
+      "bytes": 38016,
+      "sha256": "d14f9d6f87ba3dc908d0850c90d184959378d5b7fee06450fa36faade54efb69"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_4.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_34.i": {
+      "bytes": 365183,
+      "sha256": "eb34be58b2da9f04f2ae7de8819fc6af93090b04650312212074deff459c9338"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_6.o": {
+      "bytes": 58832,
+      "sha256": "79eeca32c2fc5150e593d0e19c919f4ca75f998cc944d730e47a40dff280aeb2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_5.o": {
+      "bytes": 122848,
+      "sha256": "569075a36ff9f5b9604eabd6638cf0a4b9552346736b132e73e3aa8ac0278bc2"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_32.o": {
+      "bytes": 88160,
+      "sha256": "37c70331f32b2ef0736f13735bdb6d02f096995a8af4553d1d083bad52fca874"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_33.d.includes": {
+      "bytes": 5084,
+      "sha256": "b626212431e9755b500f5a910db9668445ecc40aad6bed82c9f369a2cc547487"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_4.d.includes": {
+      "bytes": 7428,
+      "sha256": "678deb71ee4890b927e1b1adc95c50398961e27552205a28dc20c178a5b781b7"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_4.o": {
+      "bytes": 91024,
+      "sha256": "afe1f9fd6292c114312576091925a9cea7650f6b5f93097cea0a98691cc79970"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_18.input0": {
+      "bytes": 27386,
+      "sha256": "7d6a5a2587cb3a735cd464d7ebf07d483eeb1b7752367242270f6875c85eae84"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_25.d": {
+      "bytes": 2271,
+      "sha256": "63daab5467e2068a3979ae4d6b41535819be2a59f2c2a2b01f2ae4571b0110e9"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_3.d": {
+      "bytes": 2121,
+      "sha256": "4a5b1d7ad6a118cf06c3986489feb998ac80d813e859092eba0db57c6a8e1478"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_25.s": {
+      "bytes": 53883,
+      "sha256": "9aa9d4e9bb69943b3e52f5d78a1f5deb599dce156cccb3fc5ef797bc2d77db9f"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_16.input0": {
+      "bytes": 9466,
+      "sha256": "3e875f3d6a533ba6223dd3a06f0d0600bd49400997cb1a3001b0906aeb9d993d"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_18.manifest0": {
+      "bytes": 167,
+      "sha256": "e5e4ce98d71d92dda56d498f8cdb95b1a67cd3dd1e833d1e5e302694e1e9591b"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/source_hashes.json": {
+      "bytes": 37371,
+      "sha256": "0ab432b09ce0b4d95609abd345e6279e1930431c71b54e8dcb99882392b76b02"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_36.d": {
+      "bytes": 3636,
+      "sha256": "83691aab356ea7d0aac2e8248ac36d5abe8e14e8563869028bb7929437a53aac"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_34.d": {
+      "bytes": 9602,
+      "sha256": "4324dce36e7640075b874f43f5f03e74f3d8f3f12c81cf7e4ea1e5cc8aab99a9"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_21.input0": {
+      "bytes": 230345,
+      "sha256": "797b72174d713703f429082b0c361f9bac9f9c94acff06bac328f3ccfb532a8a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_22.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_24.input0": {
+      "bytes": 50743,
+      "sha256": "08b99894106b942c85b7b3a17fe3b3b08b937ae72e3f3f5043675253356538cf"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_32.input0": {
+      "bytes": 209438,
+      "sha256": "c5bc6da61ad1705bd72a4b26feaa01910f4016248d7fe6de62b2306a565a7b43"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_34.input0": {
+      "bytes": 333817,
+      "sha256": "658958831624194bd75d1644d642c47a6c322c092ce332ec8b5d52544d86d648"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_11.d.includes": {
+      "bytes": 4587,
+      "sha256": "abf1e12f3b493c0d46e37f2e88437d59d74a839be1d3963938c49855a53e6122"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_2.d": {
+      "bytes": 4067,
+      "sha256": "8e3cc98b3df72614839d64a1d646a8d5308b52cb9c5f768e7318e5edeedf9609"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_6.d": {
+      "bytes": 2647,
+      "sha256": "c1115d921eb371fa219faaf56ee1deb36259d5d8ce07f475d95dcf5813d023a3"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_capture_0_17.o": {
+      "bytes": 39392,
+      "sha256": "69105d6a5eee7653451bc450e64d566a00fb9601e4473d22b8de5454dcd2594e"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_5.d.includes": {
+      "bytes": 5635,
+      "sha256": "0094f04ea1b85eff5d7c847fe381079d75ca2f6c891aea57ca317f79450052e6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_13.o": {
+      "bytes": 45504,
+      "sha256": "2517bae9330b4c89ac22db7861eae1d697feab788117cceb2f82f587ab9e0bef"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_22.d": {
+      "bytes": 1253,
+      "sha256": "4ab5bc0389afe7c55526e7ca4182ef2ca4d089b93e90b46f27cc6c61cbb4665c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_36.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_25.o": {
+      "bytes": 33264,
+      "sha256": "5e9d54f680d6b37c1b9e724343037be7f30c0c898934f73283f9a3b74caa0327"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__snapshot_0_37.i": {
+      "bytes": 98317,
+      "sha256": "51b74083fe095a579fd89ffac8591733a15ecc837b082e08a2afb363c398321a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_23.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_24.o": {
+      "bytes": 32488,
+      "sha256": "4a2125a57beee322344bfc2cdd10cc19d7145f665f9308c158a280e6514fb50c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/nanoisa_40.d.includes": {
+      "bytes": 6363,
+      "sha256": "baed63f3cc1217df2c43d568800ee19a547d2ab18b00ad8c52e3f8c2f6c02eba"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/nanoisa/.build/.nano-gen-MeOjHr/__as_read_0_12.replayed0": {
+      "bytes": 8,
+      "sha256": "ced72fd219ce882246984f67fdf55b571af4310de7cbe82c5f77b5127bb20bed"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.build.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/__snapshot_0_0.s": {
+      "bytes": 48762,
+      "sha256": "b6240fffc483dba0425d3b600696788ca733d607061cdea00b12d08bf7116b68"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/__snapshot_0_0.i": {
+      "bytes": 117227,
+      "sha256": "9a9cad4589935bb4f7b017f08e8bb53883faf2ceafdcbf69f5a09cf9fd50267c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/std.o": {
+      "bytes": 30872,
+      "sha256": "7090a3e55a0c669c8aeb7db8aa2948e7fc8c656917c4cb6e5439994fc9298c13"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/std_1.o": {
+      "bytes": 12472,
+      "sha256": "610b2e4af32f7e6ca2cbf41b7f88f3ec3234748d590e4f0f5be64b8b2207b2fa"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/std_0.d": {
+      "bytes": 4263,
+      "sha256": "757e92ca79805cbc8075d2d137461d8ee16467f82f1a45fc7241e75e872ab9f9"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/std_0.o": {
+      "bytes": 19984,
+      "sha256": "d56cf13eda71fe20a8f9dd9f8459b5d5f901e05a7f5af0ad00cadf8438164543"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/__snapshot_0_1.i": {
+      "bytes": 111448,
+      "sha256": "c8ee9dd1e466a96aba6a9fc52f15340f5eeb88e33f79b9b9119b97491d67fd02"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/std_0.d.includes": {
+      "bytes": 6075,
+      "sha256": "5a07b13d3a635da32fbec4a9bd728f7bef900e14fdb6e5076f5724f6c7f2beae"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/libstd.so": {
+      "bytes": 37728,
+      "sha256": "261e1635dde32ab81be766cc1e959e2216ec0143586284543cc3d61049fabafd"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/std_1.d": {
+      "bytes": 4789,
+      "sha256": "fc1f45cf7da15946fe0ecfc86732cf140da1eaee28defb8b2987118b327339b6"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/std_1.d.includes": {
+      "bytes": 6746,
+      "sha256": "8045bd23844dda0ce19df76b0415af88558b55d6e89ddf8653b5f8d6ca2fc51c"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/__assembly_0_1.s": {
+      "bytes": 27421,
+      "sha256": "6a122bf7d0d6389ff72c4082a2ac99f040f8bc50bdd14a8764620f9ea36df5cb"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/__snapshot_0_1.s": {
+      "bytes": 27421,
+      "sha256": "6a122bf7d0d6389ff72c4082a2ac99f040f8bc50bdd14a8764620f9ea36df5cb"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/source_hashes.json": {
+      "bytes": 8558,
+      "sha256": "a4a34bb19c9743772f789f5ef78c1e26302dbfb98d4395c5c0d223144efd2d9a"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/.build/.nano-gen-CsXZbI/__assembly_0_0.s": {
+      "bytes": 48762,
+      "sha256": "b6240fffc483dba0425d3b600696788ca733d607061cdea00b12d08bf7116b68"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/collections/.build/source_hashes.json": {
+      "bytes": 75,
+      "sha256": "f751b00ecf73663046a08268c6bcd9cdd1015b382c81fdef27689fff0852b8db"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/json/.build/source_hashes.json": {
+      "bytes": 684,
+      "sha256": "194fe94c0d7052c74fdb4bcc83682a956a41610c27ea6dec4f1fd1bd5a073947"
+    },
+    "/home/runner/work/nanolang/nanolang/modules/std/peg/.build/source_hashes.json": {
+      "bytes": 67,
+      "sha256": "3a733d36d40768fb0f2e5fb50696840c06cd5939d886f9c77931141031542345"
+    }
+  },
+  "private_tmpdir_retired": true,
+  "qualification": false
+}
