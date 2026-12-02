@@ -1,0 +1,375 @@
+{
+  "source": "30996ea94e04c442c24dacbaf59fd5d668a5c790",
+  "run": 46797054267,
+  "profiles": [
+    {
+      "compiler": "gcc",
+      "artifact": 15563584085,
+      "bytes": 40359429,
+      "sha256": "f19e732348a56254fd6a09b4f9a1e673c83b9d23caec5d3ddb7f082ced59e716",
+      "members": 32,
+      "source_guards": 7,
+      "direct_commands": 6,
+      "direct_cases": 19,
+      "allocation_failure_recovery": true,
+      "original_buffer_controls": [
+        "normal",
+        "strictSAN"
+      ],
+      "products": [
+        "cstr-substring-bounds/run-bahii888/bounds-False",
+        "cstr-substring-bounds/run-bahii888/bounds-True",
+        "cstr-substring-qualification/obj-normal/test_eval_string_buffer_failures",
+        "cstr-substring-qualification/obj-san/test_eval_string_buffer_failures"
+      ],
+      "release_accepted": false,
+      "member_index": [
+        {
+          "name": "cstr-substring-qualification/before-direct.json",
+          "bytes": 486,
+          "sha256": "15f84627c2c980b862df62f3e5ebb3316fc95aa3ebddd2274de3e6939b25ac1e"
+        },
+        {
+          "name": "cstr-substring-qualification/before-original-san.json",
+          "bytes": 486,
+          "sha256": "49148a5710d8db349d58620790ef3af5169ab9728b0f7a1d208dcb2ba31d2cea"
+        },
+        {
+          "name": "cstr-substring-qualification/before-original.json",
+          "bytes": 486,
+          "sha256": "0c68fdd7e52086af47c5937333724f4e8a42cc474d2dd3fa3ae038d89b37827a"
+        },
+        {
+          "name": "cstr-substring-qualification/compiler.txt",
+          "bytes": 239,
+          "sha256": "6e876a25bb7fdb71ab2914e8f1eeaa00cc61d20a36a6c2981ab7d4d7ceab42f8"
+        },
+        {
+          "name": "cstr-substring-qualification/direct.log",
+          "bytes": 273,
+          "sha256": "5e61bd15ea1ec9b266fd98f80775c0b4afed6608d5bcd71eebfd5a77d0666980"
+        },
+        {
+          "name": "cstr-substring-qualification/initial.json",
+          "bytes": 486,
+          "sha256": "c10f8edf36d1d4c726df3200f47e04b1d647d6d8adb9b71925e022097b7bd7bc"
+        },
+        {
+          "name": "cstr-substring-qualification/obj-normal/test_eval_string_buffer_failures",
+          "bytes": 17029976,
+          "sha256": "301cf749647a6680b8721bdefc6a4a099084d1cb15e789e8c45529ec681fdbd9"
+        },
+        {
+          "name": "cstr-substring-qualification/obj-san/test_eval_string_buffer_failures",
+          "bytes": 32998824,
+          "sha256": "9752546dc8c0882d5af3072cc27a7dda4a9d5ec56d8719b4baa1d9b0077454a8"
+        },
+        {
+          "name": "cstr-substring-qualification/original-normal.log",
+          "bytes": 36195,
+          "sha256": "55a318149a0640b149e0806db0db45970274b40f61d7f645e2e115a2062f31f3"
+        },
+        {
+          "name": "cstr-substring-qualification/original-san.log",
+          "bytes": 43501,
+          "sha256": "83d7257ef90a209e24eeefde296d8d2bdfbf06f2dbdca575f33af89c29844562"
+        },
+        {
+          "name": "cstr-substring-qualification/revision.txt",
+          "bytes": 41,
+          "sha256": "903a061247c013c11a44c545f4c032d3106562e95512fbf9ee8af9b95a85309b"
+        },
+        {
+          "name": "cstr-substring-qualification/source-tree.txt",
+          "bytes": 118341937,
+          "sha256": "c22a2780ea148053b6235e254818ec3a96199584b2e2bd5566b9df9bc884088a"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/1.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/1.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/2.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/2.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/3.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/3.stdout",
+          "bytes": 15,
+          "sha256": "572fdc87803c3bedd147ca4e2a83a9cbec46cc9c2580ea2d26ec48c45fe88460"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/4.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/4.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/5.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/5.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/6.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/6.stdout",
+          "bytes": 15,
+          "sha256": "572fdc87803c3bedd147ca4e2a83a9cbec46cc9c2580ea2d26ec48c45fe88460"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/bounds-False",
+          "bytes": 50544,
+          "sha256": "fd64200f64537280bb243abc9beac1b06b3114a00addc00d946db425c2726384"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/bounds-True",
+          "bytes": 154112,
+          "sha256": "e1674e1328d4560c81d525db80b9b80790086347b7744cbfd8daa2dc38e42264"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/commands.json",
+          "bytes": 2387,
+          "sha256": "85a7ad5db252f89caa019e924efe88538cd84bb0064f3f7b2abac81649bf923b"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/bounds.c",
+          "bytes": 1819,
+          "sha256": "5a001dab7683ccded8a1764976837b43741c88848af65956ea1cad87b736e90b"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/guards.json",
+          "bytes": 1005,
+          "sha256": "7099d338f83559178744e52c0b8cd0926894552d473299625546838a5d365ce1"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/inputs.json",
+          "bytes": 924,
+          "sha256": "e85dffbd2adb24fd397b1918e098a8a379e3f8aac53c2229f3407ca2eef6e7cd"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/string-False.o",
+          "bytes": 38512,
+          "sha256": "ea606eafa417fcf66855fa651b7109d3fed4dc9a70be2491dbfb4f7d3d26fb72"
+        },
+        {
+          "name": "cstr-substring-bounds/run-bahii888/string-True.o",
+          "bytes": 117488,
+          "sha256": "c75a3c5bcfecf008447e4bbb0515731ca3956e9bb194e31d9ade582141ebf27d"
+        }
+      ]
+    },
+    {
+      "compiler": "clang",
+      "artifact": 15563219831,
+      "bytes": 38545184,
+      "sha256": "75ba37ebf2620cca86a71d639900671c54e1174dd495840921f16b5545f5910f",
+      "members": 32,
+      "source_guards": 7,
+      "direct_commands": 6,
+      "direct_cases": 19,
+      "allocation_failure_recovery": true,
+      "original_buffer_controls": [
+        "normal",
+        "strictSAN"
+      ],
+      "products": [
+        "cstr-substring-bounds/run-evo9kdiz/bounds-False",
+        "cstr-substring-bounds/run-evo9kdiz/bounds-True",
+        "cstr-substring-qualification/obj-normal/test_eval_string_buffer_failures",
+        "cstr-substring-qualification/obj-san/test_eval_string_buffer_failures"
+      ],
+      "release_accepted": false,
+      "member_index": [
+        {
+          "name": "cstr-substring-qualification/before-direct.json",
+          "bytes": 486,
+          "sha256": "201b48fbc5f77102cb51a8db39fe21d90f9d0ef75bd9b83d26599ead99bd4e4d"
+        },
+        {
+          "name": "cstr-substring-qualification/before-original-san.json",
+          "bytes": 486,
+          "sha256": "ea23fd5d2a3c5dc71c326e90fd51decc5cfa873a9ee24bd68bd31b06ddda93ff"
+        },
+        {
+          "name": "cstr-substring-qualification/before-original.json",
+          "bytes": 486,
+          "sha256": "f0ba27e7b24ddb7e51d8ba42fcb80a39436d3df42c2a6c170f22995c7ad1bce6"
+        },
+        {
+          "name": "cstr-substring-qualification/compiler.txt",
+          "bytes": 122,
+          "sha256": "77467400b91c4cebb6c3e29d8a611af518a2f4078c22baf276b0a1373e996bf5"
+        },
+        {
+          "name": "cstr-substring-qualification/direct.log",
+          "bytes": 273,
+          "sha256": "ca5d479f505d7754b88cd7bf7fe2cc07a923c63be9462792101cceaaa1404551"
+        },
+        {
+          "name": "cstr-substring-qualification/initial.json",
+          "bytes": 486,
+          "sha256": "90168ccdd10e6398c52ba75709cede55639cd6d43974b53f581de69f72a68af9"
+        },
+        {
+          "name": "cstr-substring-qualification/obj-normal/test_eval_string_buffer_failures",
+          "bytes": 13993952,
+          "sha256": "13698697a21aaf799483ebc662844a3437860db5abab5634b3643657a66c19bc"
+        },
+        {
+          "name": "cstr-substring-qualification/obj-san/test_eval_string_buffer_failures",
+          "bytes": 23424136,
+          "sha256": "6057f19c9a63aeec368bcedd5472dd4e8b72d6e8ce9e9a18051434fa69d53c82"
+        },
+        {
+          "name": "cstr-substring-qualification/original-normal.log",
+          "bytes": 36455,
+          "sha256": "a4eda8cd4d3aead9748b4070a5bba37c71c9eff8bf931782a835997f51376a85"
+        },
+        {
+          "name": "cstr-substring-qualification/original-san.log",
+          "bytes": 43761,
+          "sha256": "87f888b62ee9a0329ef032768ed4b40ad824399c22cf83154f27a108220f5133"
+        },
+        {
+          "name": "cstr-substring-qualification/revision.txt",
+          "bytes": 41,
+          "sha256": "903a061247c013c11a44c545f4c032d3106562e95512fbf9ee8af9b95a85309b"
+        },
+        {
+          "name": "cstr-substring-qualification/source-tree.txt",
+          "bytes": 118341937,
+          "sha256": "c22a2780ea148053b6235e254818ec3a96199584b2e2bd5566b9df9bc884088a"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/1.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/1.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/2.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/2.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/3.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/3.stdout",
+          "bytes": 15,
+          "sha256": "572fdc87803c3bedd147ca4e2a83a9cbec46cc9c2580ea2d26ec48c45fe88460"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/4.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/4.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/5.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/5.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/6.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/6.stdout",
+          "bytes": 15,
+          "sha256": "572fdc87803c3bedd147ca4e2a83a9cbec46cc9c2580ea2d26ec48c45fe88460"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/bounds-False",
+          "bytes": 43688,
+          "sha256": "c5b6ad459f8e41f801282438633dbf1a71aa0f3d2a5d924e41720481206a38f1"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/bounds-True",
+          "bytes": 2052168,
+          "sha256": "78c7a5fad15038ecdaaa00756bf1abe9aec7073e02af368882112ee684880389"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/bounds.c",
+          "bytes": 1819,
+          "sha256": "5a001dab7683ccded8a1764976837b43741c88848af65956ea1cad87b736e90b"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/commands.json",
+          "bytes": 2395,
+          "sha256": "837ee198504ef2c0d404d3ff08519c73280c64c62055a19e89cf1a5f56dd2ad9"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/guards.json",
+          "bytes": 1005,
+          "sha256": "7099d338f83559178744e52c0b8cd0926894552d473299625546838a5d365ce1"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/inputs.json",
+          "bytes": 924,
+          "sha256": "e85dffbd2adb24fd397b1918e098a8a379e3f8aac53c2229f3407ca2eef6e7cd"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/string-False.o",
+          "bytes": 28552,
+          "sha256": "4f4e06a42a5e47c6a9e145436583c38fbbb1cebf652c53c4424a22c44028159a"
+        },
+        {
+          "name": "cstr-substring-bounds/run-evo9kdiz/string-True.o",
+          "bytes": 56080,
+          "sha256": "b67a803ece5e59e8e05a576877fa5af0aafd7e81a4d60f1047beeb9ad9da7c2f"
+        }
+      ]
+    }
+  ],
+  "release_accepted": false
+}

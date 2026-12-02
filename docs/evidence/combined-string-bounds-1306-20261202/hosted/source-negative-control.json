@@ -1,0 +1,9 @@
+{
+  "changed_api_digest_refused": true,
+  "reader_sha256": "bb69cfdccaec49c9c68f634b923e701d43f214e78c965f473e0d4655c84f4a68",
+  "archive_digests_unchanged": {
+    "gcc": true,
+    "clang": true
+  },
+  "release_accepted": false
+}
