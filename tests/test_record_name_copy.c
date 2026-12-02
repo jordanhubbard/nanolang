@@ -1,4 +1,7 @@
 /* I compare exact metadata bytes at unaligned and protected-page boundaries. */
+#if defined(__APPLE__) && !defined(_DARWIN_C_SOURCE)
+#define _DARWIN_C_SOURCE 1
+#endif
 #include "../src/nanolang.h"
 #include <assert.h>
 #include <stdio.h>
