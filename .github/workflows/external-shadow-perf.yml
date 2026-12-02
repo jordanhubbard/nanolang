@@ -209,10 +209,26 @@ jobs:
                       time.sleep(.02)
                   assert verified,'I could not verify my collector executable and argv.'
                   os.write(control_fd,b'enable\n')
-                  readable,_,_=select.select([ack_fd],[],[],10)
-                  assert readable and os.read(ack_fd,64)==b'ack\n','I have no perf enable acknowledgement.'
+                  def await_enable_ack(fd,timeout_seconds):
+                      # Linux perf writes sizeof("ack\n"), including the NUL.
+                      expected=b'ack\n\0';received=b'';deadline=time.monotonic()+timeout_seconds
+                      try:
+                          while len(received)<len(expected):
+                              remaining=deadline-time.monotonic()
+                              if remaining<=0:break
+                              readable,_,_=select.select([fd],[],[],remaining)
+                              if not readable:break
+                              received+=os.read(fd,64)
+                              if not expected.startswith(received):break
+                      finally:
+                          save('perf-enable-ack.json',dict(expected_hex=expected.hex(),received_hex=received.hex(),matched=received==expected,timeout_seconds=timeout_seconds,qualification=False))
+                      assert received==expected,'I have no complete perf enable acknowledgement.'
+                      return received
+                  await_enable_ack(ack_fd,10)
+                  collector_identity_current=collector.poll() is None and process_start_ticks(collector_pid)==collector_ticks
+                  assert collector_identity_current,'I lost my identified collector before target execution.'
                   command_started=time.monotonic();resume_ns=time.monotonic_ns()
-                  save('attach-handshake.json',dict(target_pid=process.pid,collector_pid=collector_pid,collector_executable=str(perf),argv_verified=True,target_stopped_before_exec=True,enable_ack=True,resume_monotonic_ns=resume_ns,launcher=launcher,qualification=False))
+                  save('attach-handshake.json',dict(target_pid=process.pid,collector_pid=collector_pid,collector_executable=str(perf),argv_verified=True,target_stopped_before_exec=True,enable_ack=True,collector_identity_rechecked=collector_identity_current,resume_monotonic_ns=resume_ns,launcher=launcher,qualification=False))
                   os.kill(process.pid,signal.SIGCONT)
                   remaining=300-(time.monotonic()-command_started)
                   if remaining<=0:raise subprocess.TimeoutExpired(command,300)

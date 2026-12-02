@@ -1,0 +1,47 @@
+result.json {
+  "parent_pid": 3602,
+  "exit_code": -9,
+  "command_timeout": false,
+  "primary_error": {
+    "type": "AssertionError",
+    "message": "I have no perf enable acknowledgement."
+  },
+  "collector_error": null,
+  "command_elapsed_seconds": null,
+  "target_group_live_after_exit": false,
+  "elapsed_seconds": 0.7696414620000098,
+  "qualification": false,
+  "original_release_gate_passed": false
+}
+
+perf-collector.log Events disabled
+Events enabled
+[ perf record: Woken up 2 times to write data ]
+[ perf record: Captured and wrote 0.002 MB /home/runner/work/nanolang/nanolang/.test_output/shadow-completion-diagnostic/cpu.perf.data ]
+
+perf-probe.json {
+  "argv": [
+    "sudo",
+    "-n",
+    "/usr/bin/perf",
+    "stat",
+    "-e",
+    "cpu-clock:u",
+    "--",
+    "/bin/true"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "\n Performance counter stats for '/bin/true':\n\n              0.38 msec cpu-clock:u                                                           \n\n       0.001015525 seconds time elapsed\n\n       0.000000000 seconds user\n       0.001088000 seconds sys\n\n\n",
+  "kernel_settings_changed": false
+}
+
+perf-collector-status.json {
+  "sudo_pid": 3603,
+  "pid": 3605,
+  "start_ticks": "7369",
+  "exit_code": -2,
+  "terminal": true,
+  "qualification": false
+}
+

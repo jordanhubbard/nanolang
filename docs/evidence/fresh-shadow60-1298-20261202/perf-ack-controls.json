@@ -1,0 +1,72 @@
+{
+  "python_heredocs_parsed": 4,
+  "protocol_controls": [
+    {
+      "case": "complete",
+      "accepted": true,
+      "receipt": {
+        "expected_hex": "61636b0a00",
+        "received_hex": "61636b0a00",
+        "matched": true,
+        "timeout_seconds": 0.08,
+        "qualification": false
+      }
+    },
+    {
+      "case": "fragmented",
+      "accepted": true,
+      "receipt": {
+        "expected_hex": "61636b0a00",
+        "received_hex": "61636b0a00",
+        "matched": true,
+        "timeout_seconds": 0.08,
+        "qualification": false
+      }
+    },
+    {
+      "case": "four-bytes",
+      "accepted": false,
+      "receipt": {
+        "expected_hex": "61636b0a00",
+        "received_hex": "61636b0a",
+        "matched": false,
+        "timeout_seconds": 0.08,
+        "qualification": false
+      }
+    },
+    {
+      "case": "wrong",
+      "accepted": false,
+      "receipt": {
+        "expected_hex": "61636b0a00",
+        "received_hex": "6261640a00",
+        "matched": false,
+        "timeout_seconds": 0.08,
+        "qualification": false
+      }
+    },
+    {
+      "case": "extra",
+      "accepted": false,
+      "receipt": {
+        "expected_hex": "61636b0a00",
+        "received_hex": "61636b0a0078",
+        "matched": false,
+        "timeout_seconds": 0.08,
+        "qualification": false
+      }
+    },
+    {
+      "case": "missing",
+      "accepted": false,
+      "receipt": {
+        "expected_hex": "61636b0a00",
+        "received_hex": "",
+        "matched": false,
+        "timeout_seconds": 0.08,
+        "qualification": false
+      }
+    }
+  ],
+  "product_executed": false
+}
