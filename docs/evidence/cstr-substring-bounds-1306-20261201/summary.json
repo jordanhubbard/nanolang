@@ -1,0 +1,40 @@
+{
+  "issue": 1306,
+  "base": "b3ee980983bb1f3e0a2a36587be887143c73eec9",
+  "baseline": "UBSan signed overflow at start1/INT64_MAX; exit1",
+  "source_before_sha256": "59356897bd2a6d388686750f4b46bdb69eb2eced2f100f5877679d711072ec8b",
+  "source_after_sha256": "4c4aabe206fbb49e5e647edfc614cd31aa11d46e09846aee5c707fe75a98524c",
+  "original_fixture_sha256": "cc20e922b4559a50675a2d922edab2a3108c1e0fdff46f9b9025e69918f5cbbf",
+  "local_direct_runs": [
+    {
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/cstr-substring-bounds-1306-20261201/current/run-zsdfuyre",
+      "commands": 6,
+      "products": {
+        "bounds-False": "38ee4cc02f55066b780213b13623f2280860611d5bf502e6bd90e942f1a1cfb7",
+        "guards.json": "4dbcfed60a4f85a085ecee67ae83cb7d8de93f25acda8f4b7918df590dc9c218",
+        "2.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "inputs.json": "3fc9801fd3c7731c1f8d262dfc13940dff5ecdd59e5b62dfeea7f3bb5f17bd1f",
+        "bounds-True": "06c970f343d0c8039f1b7ae355bcb7ab4d0cbb9e574de0d5725e6245f71f5cf8",
+        "string-True.o": "b5acf21d57ff050745657f5523ae9041bbafc1231f0fc20d0971b336f1a2e17d",
+        "bounds.c": "5a001dab7683ccded8a1764976837b43741c88848af65956ea1cad87b736e90b",
+        "commands.json": "e7d1148609648230a112e832276cb59a22c4f7afe0f6852066f4cd2f23ba5cfa",
+        "4.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "4.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "string-False.o": "ce5ec0ee32302ab9875ba47a2801b6e4961caf9eca35b0d82a3bcf9c46658ac6",
+        "1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "6.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "3.stdout": "572fdc87803c3bedd147ca4e2a83a9cbec46cc9c2580ea2d26ec48c45fe88460",
+        "1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "5.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "5.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "6.stdout": "572fdc87803c3bedd147ca4e2a83a9cbec46cc9c2580ea2d26ec48c45fe88460"
+      },
+      "guards_unchanged": true
+    }
+  ],
+  "original_buffer_controls": "Normal and strictSAN pass using unchanged fixture and guarded retained common/runtime closures. Initial SAN link omitted existing libffi; corrected query-derived closure passes without recompiling retained inputs. Normal and SAN are separate invocations, not cold/full qualification.",
+  "hosted_pending": true,
+  "release_accepted": false
+}

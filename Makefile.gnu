@@ -1777,6 +1777,12 @@ test-env-generated-list-metadata: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 
 test-units: test-env-generated-list-metadata
 
+.PHONY: test-cstr-substring-bounds
+test-cstr-substring-bounds:
+	python3 -m unittest -v tests.test_cstr_substring_bounds
+
+test-units: test-cstr-substring-bounds
+
 .PHONY: test-eval-string-buffer-failures
 test-eval-string-buffer-failures: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/runtime_nl_string_faults.o
 	$(CC) $(CFLAGS) -o $(OBJ_DIR)/test_eval_string_buffer_failures tests/test_eval_string_buffer_failures.c $(COMMON_OBJECTS) $(filter-out $(OBJ_DIR)/runtime/nl_string.o,$(RUNTIME_OBJECTS)) $(OBJ_DIR)/runtime_nl_string_faults.o $(LDFLAGS)

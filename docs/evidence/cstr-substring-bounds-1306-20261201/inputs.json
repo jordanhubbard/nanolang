@@ -1,0 +1,9 @@
+{
+  "/home/jkh/.worktrees/nanolang/cstr-substring-bounds-1306-20261201/src/runtime/nl_string.c": "4c4aabe206fbb49e5e647edfc614cd31aa11d46e09846aee5c707fe75a98524c",
+  "/home/jkh/.worktrees/nanolang/cstr-substring-bounds-1306-20261201/src/runtime/nl_string.h": "bab2b987fa4a4e586b63f5dde08776c74bdc72506185d7eb55f8d91c7b0ee3ac",
+  "/home/jkh/.worktrees/nanolang/cstr-substring-bounds-1306-20261201/src/runtime/string_search.h": "db63b8f6754f2a414895e8f05ec19b89109458827fb60d46669770dfae0d9a16",
+  "/home/jkh/.worktrees/nanolang/cstr-substring-bounds-1306-20261201/src/utf8.c": "58ce385be488846c402e24e67b885dd39bb373360cacb3f521ddb9fcfd708b4c",
+  "/home/jkh/.worktrees/nanolang/cstr-substring-bounds-1306-20261201/src/utf8.h": "a03bc4dfa283b7acee20f108015690ebdc372c6be81c9e9c825c2d229c885e33",
+  "/home/jkh/.worktrees/nanolang/cstr-substring-bounds-1306-20261201/tests/native_process.py": "49bedb9078bf06f67cbc53eb77793d9917f58ccb70e742ff393d14d0145c626e",
+  "/home/jkh/.worktrees/nanolang/cstr-substring-bounds-1306-20261201/tests/test_cstr_substring_bounds.py": "be4348934ebd536c2fe24f0349c016cdd6a7e45b7617a1c8559e9f65e2a9a114"
+}
