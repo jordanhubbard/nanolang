@@ -1,0 +1,21 @@
+{
+  "source": "30996ea94e04c442c24dacbaf59fd5d668a5c790",
+  "command": [
+    "git",
+    "ls-tree",
+    "-rlz",
+    "HEAD",
+    "docs/evidence"
+  ],
+  "tracked_evidence_files": 671715,
+  "tracked_evidence_bytes": 31013830676,
+  "guide_run": 46797073109,
+  "guide_job": 143173715878,
+  "checkout_started_at": "2026-12-02T02:42:31Z",
+  "checkout_completed_at": "2026-12-02T02:51:43Z",
+  "checkout_elapsed_seconds": 552,
+  "checkout_conclusion": "success",
+  "exclusive_elapsed_cause_established": false,
+  "prior_host_crash_cause_established": false,
+  "release_accepted": false
+}

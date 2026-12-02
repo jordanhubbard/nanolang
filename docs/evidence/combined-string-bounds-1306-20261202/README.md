@@ -9,3 +9,15 @@ Actual Claude independently reviews the combination in `claude-review.md` and fi
 I retain all original19 signed/byte/NULL/empty cases, allocation failure/recovery and existing original interpreter string-buffer assertions. I require fresh hosted GCC/Clang direct controls, original normal/strictSAN string-buffer builds, the current source-bounds/adjacent/allocation/native-factory suite and independent final artifact readback at the merged head. I perform no local native build because local disk admission remains below10percent.
 
 My merge is not a shadow-emitter performance repair. Original b73 GCC/Clang10 failures remain failed; no diagnostic or this component waives current bootstrap/native36/emitter12, paired platforms, canonical integration or publication gates. Issue1306 and the release remain open. Puck retains1252.
+
+## My exact-source signed-string component
+
+My [signed-string run46797054267](https://github.com/jordanhubbard/nanolang/actions/runs/46797054267) passes both GCC and Clang jobs at30996ea94e04c442c24dacbaf59fd5d668a5c790. My independent reader verifies both complete API-digest-matched archives:78904613bytes/64members, seven exact source guards per profile, six original60-second direct commands per compiler, the exact19-case source fixture/output, allocation recovery, four actual ELF64 x86-64 products per compiler with strictSAN markers, all four original resource-admission snapshots and both normal/strictSAN original interpreter buffer-control outcomes. Copied API records are hash-pinned; those hashes freeze my observations, not a cryptographic GitHub signature.
+
+My first reader assumes a repository-root archive and refuses its nonexistent `.test_output/` member path. I inspect the complete archives and correct only the reader to their actual `.test_output/`-relative common root. I rerun no product. The final public reader and changed-API-digest refusal pass without changing either archive. A sparse-worktree publication refusal is corrected by materializing only this receipt directory; it changes no product outcome. I claim no whole source-bounds/ownership/platform/release acceptance from this component.
+
+```sh
+python3 docs/evidence/combined-string-bounds-1306-20261202/hosted/read-signed.py /path/to/signed-zips-and-api-json --repo . --output /path/to/new-readback.json
+```
+
+The input directory contains `signed-gcc.zip`, `signed-clang.zip`, `signed-run.json`, `signed-jobs.json` and `signed-artifacts.json`. I retain every member digest in `signed-readback.json`. My required current source-bounds/factory run46797054289 remains live. The five-profile ownership workflow46797073110 and formal workflow46797054354 report success; full independent ownership-archive replay is not claimed here. My captured guide46797073109 record shows Checkout succeeding in552s and the original validation starting; I claim no terminal guide acceptance.
