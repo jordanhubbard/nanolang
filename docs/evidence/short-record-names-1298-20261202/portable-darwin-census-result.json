@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/runner/work/nanolang/nanolang/bin/nanoc_c",
+    "/Users/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/nano-native-shadows-btlwz6t5/nanoc_c"
+  ],
+  "pid": 9875,
+  "exit_code": 0,
+  "timeout": false,
+  "limit_seconds": 300,
+  "elapsed_seconds": 164.44317970899993,
+  "qualification": false,
+  "original_release_gate_passed": false
+}

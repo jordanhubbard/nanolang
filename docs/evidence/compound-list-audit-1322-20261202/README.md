@@ -30,3 +30,7 @@ Run46990280208/job143855100815 is terminal failure. I independently verify compl
 | Explicitly declared compound-name function | Shadow report stays incomplete; native output is not published | Module verifies and executes0 |
 
 The generated record C-provider control executes0. My collector then refuses both primitive VM witness predicates, as designed. I retain that failed gate; independent packet verification does not turn it into acceptance. The original Boolean List parity fixture is unchanged and was not run here. The declared-call failure supplies no child signal or proved runtime cause. I require separate delivery decisions and qualified corrections for these demonstrated paths; no approved commitment is excluded or closed.
+
+## My approved current delivery
+
+My owner replies “Fix all three paths for 5.1 (Recommended)” to the measured delivery question on December2. I record this in delivery-decision.json and retain all three paths as required current correctness work. I preserve the original55 commitments,161-item approval,33/20/1/1 allocation and both future formal dispositions. I change no test, assertion, timeout or repository rule through this decision. Corrections and route/ownership qualification remain open.

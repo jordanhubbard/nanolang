@@ -20,18 +20,20 @@ RUN, JOB = 46985258099, 143837556124
 sha = lambda data: hashlib.sha256(data).hexdigest()
 git = lambda *args: subprocess.check_output(['git', *args], cwd=a.repo, env=os.environ | {'GIT_NO_REPLACE_OBJECTS': '1'})
 metadata = json.loads(a.metadata.read_text())
+assert a.artifact_id == 15665147815
 assert metadata['id'] == a.artifact_id and metadata['workflow_run']['id'] == RUN
 assert metadata['workflow_run']['head_sha'] == OBSERVER and not metadata['expired']
 assert metadata['name'] == 'private-record-storage-census-' + OBSERVER
 raw = a.archive.read_bytes()
 assert len(raw) == metadata['size_in_bytes'] and 'sha256:' + sha(raw) == metadata['digest']
+assert len(raw) == 19000086 and sha(raw) == '3d9f74f3cf1a89117190bbd6f3528a2c2386366413bcab0dd6115dfb99c1f7ca'
 job = json.loads(a.job.read_text())
 assert job['id'] == JOB and job['run_id'] == RUN and job['head_sha'] == OBSERVER
 assert job['conclusion'] == 'success' and all(s['conclusion'] == 'success' for s in job['steps'])
 prefix = '.test_output/record-storage-census/'
 with zipfile.ZipFile(a.archive) as z:
     names = z.namelist()
-    assert len(names) == len(set(names)) and z.testzip() is None
+    assert len(names) == len(set(names)) == 89 and z.testzip() is None
     assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in names)
     load = lambda name: json.loads(z.read(prefix + name))
     for name in ['ci_record_storage_census.py', 'ci_run_record_storage_census.py']:
@@ -126,6 +128,8 @@ with zipfile.ZipFile(a.archive) as z:
     assert all(result[k] == v for k, v in command.items())
     assert result['command'] == invocation['command'] and result['limit_seconds'] == 300
     assert not result['timeout'] and result['qualification'] is False and not result['original_release_gate_passed']
+    assert result['exit_code'] == 0
+    apple(z.read(prefix + 'emitter')); image_count += 1
     events = []
     decoder = json.JSONDecoder()
     for line in z.read(prefix + 'census-command.stderr').decode().splitlines():
@@ -175,7 +179,9 @@ with zipfile.ZipFile(a.archive) as z:
             assert r['pages_freed'] == sum(r[k] for k in ['retired_le_1_64', 'retired_le_1_16', 'retired_le_1_4', 'retired_gt_1_4'])
             assert r['detached_freed'] <= r['detached'] <= r['pages_created']
         sums = {k: sum(r[k] for r in classes) for k in ['page_bytes', 'live_requested', 'pages', 'acquisitions',
-            'fresh', 'reused', 'pages_created', 'pages_freed', 'retired_capacity', 'retired_used', 'retired_le_1_64']}
+            'fresh', 'reused', 'releases', 'live_slots', 'used_slots', 'capacity', 'requested_total',
+            'pages_created', 'pages_freed', 'retired_capacity', 'retired_used', 'retired_le_1_64']}
+        sums['unused_slot_bytes'] = sum((r['capacity'] - r['used_slots']) * r['stride'] for r in classes)
         snapshots.append(dict(phase=phase, arenas=arena['live'], arena_bytes=arena['live'] * 2056,
                               nominal_reserved_bytes=sums['page_bytes'] + arena['live'] * 2056, **sums, classes=classes))
     hosts = load('present-host-libraries.json')
@@ -186,9 +192,16 @@ with zipfile.ZipFile(a.archive) as z:
         if name.startswith(prefix) and name.endswith('-storage.json'):
             rows = json.loads(z.read(name))
             assert len(rows) == 3 and all(r['free'] >= 20 * 1024**3 and r['free'] / r['total'] >= .10 for r in rows)
+    at_report = next(s for s in snapshots if s['phase'] == 'report-start')
+    assert at_report['acquisitions'] == at_report['fresh'] == at_report['live_slots'] == 1054139
+    assert at_report['reused'] == at_report['releases'] == 0 and at_report['arenas'] == 1
+    assert at_report['pages'] == 44667 and at_report['capacity'] == 1054692
+    assert at_report['live_requested'] == 2795894560
+    assert all(s[k] == 0 for s in snapshots if s['phase'] in ['dispatch-returned', 'completion-written', 'flush-start', 'flush-end']
+               for k in ['arenas', 'page_bytes', 'pages', 'live_requested', 'live_slots'])
 report = dict(run=RUN, job=JOB, artifact=a.artifact_id, product_revision=PRODUCT, observer_revision=OBSERVER,
     zip_bytes=len(raw), zip_members=len(names), zip_sha256=sha(raw), git_sources_verified=len(original),
-    actual_macho_arm64_images=image_count, normal_portability_controls_passed=True,
+    actual_macho_arm64_images=image_count, retained_macho_arm64_hosts=len(hosts), normal_portability_controls_passed=True,
     selected_shadows=phases[1]['value'], shadow_dispatch_completed=terminal['completed'],
     command_exit=result['exit_code'], snapshots=snapshots, qualification=False, original_release_gate_passed=False,
     limits='I verify a changed instrumented diagnostic60 image and nominal allocation arithmetic, including inherited fork state. I establish no RSS, faults, cache misses, paired speedup, full SDK/tool closure, original10 or full emitter/platform acceptance.')

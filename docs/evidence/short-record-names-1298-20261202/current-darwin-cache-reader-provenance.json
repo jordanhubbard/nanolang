@@ -1,0 +1,19 @@
+{
+  "source_revision": "c47e93d1c90",
+  "source_path": "docs/evidence/short-record-names-1298-20261202/read-prior-darwin-cache.py",
+  "source_sha256": "2616ba12e594ed3a4c6535179455a41ebe9a53db0ce71c8629147c4426b093ee",
+  "reader_sha256": "8aaf18a401e279b68b97d83eb8838c79d719a6f510a0e8fd5936656d653b1b70",
+  "identity_substitutions": {
+    "1e8dedb9605a4ec50fca570252109f8cc73677cf": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+    "15652787440": "15666161555",
+    "46946908782": "46965850616",
+    "143697688373": "143766488636"
+  },
+  "legacy_assertions_preserved": 52,
+  "changes": [
+    "I bind the current known artifact size/digest before acceptance.",
+    "I preserve every legacy assertion after four identity substitutions.",
+    "I publish only after actual Mach-O ARM64 header checks, preserving earlier successful legacy receipts."
+  ],
+  "qualification": false
+}

@@ -1,0 +1,12 @@
+{
+  "source_reader_revision": "23cb3cbdbe2",
+  "source_reader_path": "docs/evidence/short-record-names-1298-20261202/read-portable-census-darwin.py",
+  "reader_sha256": "8f63767d53d80594ab874f1be7cc54c0801bb46fa56719ef8f62d49613f7a001",
+  "changes": [
+    "I freeze actual archive ID/size/digest/member count after complete readback.",
+    "I additionally inspect the retained emitted Mach-O ARM64 program.",
+    "I retain every original source/control/phase/accounting assertion and expose capacity/release/unused-byte sums.",
+    "I assert the actual reported occupancy and zero tracked private storage before completion."
+  ],
+  "qualification": false
+}
