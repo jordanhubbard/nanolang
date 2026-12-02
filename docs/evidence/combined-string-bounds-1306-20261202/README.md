@@ -21,3 +21,17 @@ python3 docs/evidence/combined-string-bounds-1306-20261202/hosted/read-signed.py
 ```
 
 The input directory contains `signed-gcc.zip`, `signed-clang.zip`, `signed-run.json`, `signed-jobs.json` and `signed-artifacts.json`. I retain every member digest in `signed-readback.json`. My required current source-bounds/factory run46797054289 remains live. The five-profile ownership workflow46797073110 and formal workflow46797054354 report success; full independent ownership-archive replay is not claimed here. My captured guide46797073109 record shows Checkout succeeding in552s and the original validation starting; I claim no terminal guide acceptance.
+
+My unchanged guide46797073109/job143173715878 now reports success for snippet validation and HTML generation; I retain its terminal API record. No success product artifact is uploaded by the inherited pull-request workflow, so I claim CI command success rather than an independently rendered HTML artifact. The552-second successful checkout cost remains future Native lifecycle infrastructure maintenance under1316 and adds no5.1 product commitment or release blocker. My required source-bounds run46797054289 passes25 C/raw cases and allocation/capture setup on both compilers, then both original factories report shadow10 timeout; the later NanoLang emitter/source methods remain unexecuted. Full terminal artifact replay follows separately.
+
+## My original combined-source factory failures
+
+Both jobs in [source run46797054289](https://github.com/jordanhubbard/nanolang/actions/runs/46797054289) pass all25 preceding C/raw source/control methods, allocation/local metadata and verified capture setup, then fail the exact original first C-seed emitter-fixture command at shadow10/command300. GCC parent command37.919059586s and Clang28.752216345s are whole-command times, not child-phase measurements. Later NanoLang emitter construction and all15 source methods are skipped. I preserve both actual10-second refusal messages.
+
+My complete independent readback verifies the196613665-byte/4106-member main archives, all member digests/CRC, source/tree and exact four factory-input guards, five retained ELF providers per profile and unchanged original invocation/flags/budgets/false acceptance fields. I bind the reported25 methods to their original test source, job step and terminal log; I do not replay every C-test subcommand result or claim a captured SDK/tool closure. The separate capture helper archives stay available but are not independently replayed by this reader. Copied terminal API responses are hash-pinned; the changed-digest control refuses before product execution. I rerun no failed gate.
+
+```sh
+python3 docs/evidence/combined-string-bounds-1306-20261202/hosted/read-source-failures.py /path/to/repository
+```
+
+For replay I place `gcc.zip`, `clang.zip`, the four copied terminal API JSON files and the reader in the same directory. The signed-helper success and guide/ownership CI successes accept only their scoped components. The original emitter/full NanoLang source/bootstrap/platform/canonical/release gates remain open. I have not repaired the saved-verdict cleanup-exception ambiguity; these failed jobs record false command-pass flags and remain failed.

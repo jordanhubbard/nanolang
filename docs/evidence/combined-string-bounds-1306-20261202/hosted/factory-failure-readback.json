@@ -1,0 +1,34 @@
+[
+  {
+    "compiler": "gcc",
+    "artifact": 15564807269,
+    "bytes": 84098197,
+    "sha256": "3dcf647b9388706434ff1693dd3a8d678333466f116d19d3a9d9d9269ccb69e3",
+    "members": 2053,
+    "factory_exit": 1,
+    "shadow_deadline": 10,
+    "command_deadline": 300,
+    "factory_seconds": 37.919059586,
+    "factory_passed": false,
+    "source_guards": true,
+    "preceding_c_control_methods": 25,
+    "nanolang_source_suite_executed": false,
+    "release_accepted": false
+  },
+  {
+    "compiler": "clang",
+    "artifact": 15566150107,
+    "bytes": 112515468,
+    "sha256": "2a74489b9fdd50039bcf333ea10ec03558bf35cc340051dfc787e1efa6b05878",
+    "members": 2053,
+    "factory_exit": 1,
+    "shadow_deadline": 10,
+    "command_deadline": 300,
+    "factory_seconds": 28.752216344999965,
+    "factory_passed": false,
+    "source_guards": true,
+    "preceding_c_control_methods": 25,
+    "nanolang_source_suite_executed": false,
+    "release_accepted": false
+  }
+]
