@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "cpu",
+    "pid": 12548,
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/shadow-completion-diagnostic/cpu-observer",
+      "12545",
+      "8188",
+      "60000",
+      "/Users/runner/work/nanolang/nanolang/.test_output/shadow-completion-diagnostic/cpu.jsonl"
+    ],
+    "returncode": 0,
+    "forced_stop": false,
+    "terminal_seen_ns": 445131418000
+  },
+  {
+    "kind": "dispatch-start",
+    "pid": 12550,
+    "argv": [
+      "/usr/bin/sample",
+      "12545",
+      "8",
+      "10",
+      "-file",
+      "/Users/runner/work/nanolang/nanolang/.test_output/shadow-completion-diagnostic/dispatch-start.sample.txt"
+    ],
+    "returncode": 0,
+    "forced_stop": false,
+    "terminal_seen_ns": 444000227000
+  }
+]
