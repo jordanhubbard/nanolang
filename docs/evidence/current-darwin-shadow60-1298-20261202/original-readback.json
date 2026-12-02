@@ -1,0 +1,72 @@
+{
+  "product_revision": "7eb2fbafa4354ac5466ba01811ec0974f711bb55",
+  "artifact": 15581750855,
+  "bytes": 73579771,
+  "sha256": "06e062b13beef7db171859d5987dc0ad3f09d16cb2e019b78db4406e1ec6c631",
+  "outer_members": 1912,
+  "whole_digest_and_outer_crcs_verified": true,
+  "complete_git_tree_equal": true,
+  "bootstrap_git_source_hashes_verified": 1389,
+  "retained_generated_index_verified": true,
+  "bootstrap_steps": 17,
+  "original_stage_seconds": 1800,
+  "original_bootstrap_shadow_seconds": 30,
+  "raw_stage1_stage2_equal": true,
+  "raw_module_bytes": 1116572,
+  "tools_copies_verified": 7,
+  "images_verified": {
+    "nanoc_c": "e64cbf8fd0732a6cbc74d1bfc7cf23288ea45f8ff12ef15773038d56fde1705e",
+    "nano_virt": "5e28767fcbdc3192e6c10b2b696c864c567cf46b3b55d324b8a6fe95562c5d15",
+    "nano_vm": "079cfa872e3a3c8f250e1ae50b8f0ad7c5aa4a4addcce49b81fae883f83fb4ec",
+    "nvm2c": "0e63aa074a37bdfd8a23dde7ee8e980c24caa7c5fbf21e89e90dcb50419d9280",
+    "nanoisa": "8419c7074288d2ec420b0f48e1088e2c8ebc0acbbc3faaec57aca14e981d6f1b",
+    "nano_aot_runtime.o": "aad255d072916cc286c1ee32dee525f9e1fb672aaaecb9cc0c6fba6555b09d4c"
+  },
+  "bootstrap_artifact_names": [
+    "nanoc_seed.nvm",
+    "nanoc_stage1.nvm",
+    "nanoc_stage1",
+    "nanoc_stage2.nvm",
+    "nanoc_stage2"
+  ],
+  "host_inputs": [
+    {
+      "recorded_path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f/.nano-gen-ukKSmk/libnanoisa.dylib",
+      "sha256": "f686b1f71030d5af0e87f16fb2b659fe02665291f6dc6a109609dbe82aab9df5",
+      "bytes": 973056
+    },
+    {
+      "recorded_path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-5bd17f08f966499131391000880b97edf2e6f4947fa4b6628ea2264ff8174936/.nano-gen-DddqAp/libfile_product.dylib",
+      "sha256": "29a874a34a516dee15c403682495958364fa59840652858093ba02157792547b",
+      "bytes": 1289976
+    },
+    {
+      "recorded_path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281/.nano-gen-4GUBEF/libstd.dylib",
+      "sha256": "08db43266396e861e0155b2a610258e8d6211c25051123f0e5267a51bfda3312",
+      "bytes": 72944
+    },
+    {
+      "recorded_path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-65ca85d8510a2c13efe6a716496e77b77c5f191b2d356183d19ef0d7ba66461d/.nano-gen-roGHYN/libfile_source_catalog.dylib",
+      "sha256": "aa3e4db85b60b10b4e71bc470fb29b8892e32b26fbb297597c657c93d993a791",
+      "bytes": 72880
+    },
+    {
+      "recorded_path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788/.nano-gen-Pgxosf/libcompiler_support.dylib",
+      "sha256": "c2e50650c985ed87c6ebd114b6d0d14a612f97c6d087feb03e2e8de22e11f146",
+      "bytes": 270712
+    },
+    {
+      "recorded_path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-dc95d46b243587a75dc6fe3403406dc92b203d19c75c570a69559869a5ed5bb3/.nano-gen-Y2ixOa/libfile_source_inputs.dylib",
+      "sha256": "01d55421b532fd96db6bcbba32349e9924b2ed01e05256469a2fb6896136556d",
+      "bytes": 167224
+    }
+  ],
+  "native_methods_reported": 36,
+  "emitter_methods_run": 0,
+  "ordinary_shadow_seconds": 10,
+  "original_command_seconds": 300,
+  "emitter_setup_accepted": false,
+  "whole_platform_accepted": false,
+  "release_accepted": false,
+  "limits": "I verify retained bytes/Git and controller records; I replay no native product, reconstruct no full SDK and infer no untraced child phase from the separate traced diagnostic."
+}

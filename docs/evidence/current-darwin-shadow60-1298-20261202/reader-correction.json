@@ -1,0 +1,8 @@
+{
+  "initial_reader": "I first treated every one of1390 saved source inputs as a Git blob; the strict batch reader refused modules/index.json as missing.",
+  "corrected_boundary": "1389 inputs match exact Git blobs; the one generated modules/index.json is retained in the official archive and matches its declared bootstrap digest.",
+  "bootstrap_source_inputs": 1390,
+  "git_verified": 1389,
+  "generated_index_byte_verified": true,
+  "assertions_waived": false
+}

@@ -1,0 +1,37 @@
+{
+  "embedded_python": [
+    {
+      "step": "Admit my pinned source and original storage headroom",
+      "delimiter": "PY",
+      "lines": 8
+    },
+    {
+      "step": "Recheck my original storage floor before native support builds",
+      "delimiter": "PY",
+      "lines": 7
+    },
+    {
+      "step": "Restore my exact failed Darwin C seed after fresh support preparation",
+      "delimiter": "PYRESTORE",
+      "lines": 23
+    },
+    {
+      "step": "Observe one original emitter setup at the approved diagnostic limit",
+      "delimiter": "PY",
+      "lines": 78
+    },
+    {
+      "step": "Observe one original emitter setup at the approved diagnostic limit",
+      "delimiter": "PY",
+      "lines": 8
+    }
+  ],
+  "all_shell_blocks_syntax_checked": true,
+  "manual_dispatch_only": true,
+  "step_budget_minutes": 41,
+  "job_budget_minutes": 45,
+  "source_test_make_bytes_equal_parent": true,
+  "ordinary_shadow_seconds": 10,
+  "diagnostic_shadow_seconds": 60,
+  "command_seconds": 300
+}

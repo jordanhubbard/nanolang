@@ -1,0 +1,55 @@
+{
+  "starts": 1091,
+  "completed": 1090,
+  "last_start": {
+    "event": "shadow-start",
+    "name": "nisa_call_has_result",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 8659,
+    "elapsed_seconds": 0.0,
+    "failures": 0
+  },
+  "last_complete": {
+    "event": "shadow-complete",
+    "name": "nisa_emit_assert",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 8621,
+    "elapsed_seconds": 0.00629,
+    "failures": 0
+  },
+  "phases": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 68561,
+      "clock_ok": true,
+      "monotonic_seconds": 2186,
+      "monotonic_nanoseconds": 481656000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 65461,
+      "child_pid": 68561,
+      "clock_ok": true,
+      "monotonic_seconds": 2196,
+      "monotonic_nanoseconds": 918699000,
+      "wait_result": 68561,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2186,
+      "parent_start_nanoseconds": 480798000
+    }
+  ],
+  "per_shadow_trace_enabled": true,
+  "original_untraced_failure_localized": false,
+  "qualification": false
+}
