@@ -1,0 +1,23 @@
+{
+  "actual_phase_control_passed": true,
+  "refusals": [
+    {
+      "control": "wrong-child",
+      "refused": true
+    },
+    {
+      "control": "failed-clock",
+      "refused": true
+    },
+    {
+      "control": "missing-report",
+      "refused": true
+    },
+    {
+      "control": "changed-api-bytes",
+      "refused": true,
+      "before_archive_processing": true
+    }
+  ],
+  "locally_executed_product": false
+}

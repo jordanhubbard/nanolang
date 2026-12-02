@@ -1,0 +1,73 @@
+{
+  "product_revision": "7eb2fbafa4354ac5466ba01811ec0974f711bb55",
+  "artifact": 15580704816,
+  "bytes": 128816164,
+  "sha256": "0d02519e03a38ac95bf0f2a38816470bb7263a72bc78fbac939025c8114c34a3",
+  "outer_members": 3292,
+  "whole_digest_and_outer_crcs_verified": true,
+  "complete_git_tree_equal": true,
+  "bootstrap_git_source_hashes_verified": 1389,
+  "retained_generated_index_verified": true,
+  "bootstrap_steps": 17,
+  "original_stage_seconds": 1800,
+  "original_bootstrap_shadow_seconds": 30,
+  "raw_stage1_stage2_equal": true,
+  "raw_module_bytes": 1116548,
+  "tools_copies_verified": 6,
+  "images_verified": {
+    "nanoc_c": "f6960dee805e34c1e438103f070ece8497d24aa6a05eda6f282710f77636796a",
+    "nano_virt": "9e54696f9e8b51b47662f672af7e4268969b92a4e8430cd975a75d88a5ca1d56",
+    "nano_vm": "0d6e5b49cce61e966f88d148e6ec069cd426d5b7c942c528d18d6999319a7c3a",
+    "nvm2c": "52878d51adea5e6250b37d1e965de7115a39e82835f8ff97a8ce7a1a457c6c65",
+    "nanoisa": "f5220e12a164783d37adb527f5ead1c443c0cca5780c35317a52c5a84eabb0eb",
+    "nano_aot_runtime.o": "2ad61dff76b7497cf13c06338acb640a3c7765b04f8f63ca8f3cfd47d5fe9cfe",
+    "nano_as_capture.so": "cd0910f4850c863c5b9742eb7b248fd5ca405a3783f2ee03a471be4b00094de7"
+  },
+  "bootstrap_artifact_names": [
+    "nanoc_seed.nvm",
+    "nanoc_stage1.nvm",
+    "nanoc_stage1",
+    "nanoc_stage2.nvm",
+    "nanoc_stage2"
+  ],
+  "host_inputs": [
+    {
+      "recorded_path": "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-28022bb712ea1e51a68558c68e5dc4cf592b1daae43921e207897e88a11c7815/.nano-gen-CuCvYK/libfile_source_catalog.so",
+      "sha256": "0f48e9f38a487b8e8c3782eadefffe4a435c5a37601592e03fa2b523d25515a1",
+      "bytes": 62144
+    },
+    {
+      "recorded_path": "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-8d03a728ac61553124de317b63296fd0e8546cbf6de3baa969550294aaf1f83f/.nano-gen-215rEN/libstd.so",
+      "sha256": "261e1635dde32ab81be766cc1e959e2216ec0143586284543cc3d61049fabafd",
+      "bytes": 37728
+    },
+    {
+      "recorded_path": "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-c3ed3fb2944c3da1e159167877bf9ba6b1021554180964d8c4a77fd1c056170d/.nano-gen-w1qe8y/libfile_product.so",
+      "sha256": "c1d18fadb25a064cd27487bb08527f372d00a381bf97406a0b7ba317598fbf5a",
+      "bytes": 1652808
+    },
+    {
+      "recorded_path": "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-d44b20b5bbf222092c3155e5fc53fdb616106e95db224f2845490819d5517ce0/.nano-gen-X7DrVj/libfile_source_inputs.so",
+      "sha256": "93160044e9ec5a8a77201a7b2acaac74cdd235ee8447082673745fc7e5ab30e3",
+      "bytes": 164808
+    },
+    {
+      "recorded_path": "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-e29ed75f66c105a471fbe916524a86109e5ead5da3e3bf196801736791433e4e/.nano-gen-xVyveA/libcompiler_support.so",
+      "sha256": "d413eefb110d07b4eb83623722654ed465d64e366b8574a2191af47401f8689e",
+      "bytes": 259408
+    },
+    {
+      "recorded_path": "/home/runner/work/nanolang/nanolang/obj/module_cache/v2-ec55e1f8eb7e3285e6068209faa8bdd49107c72832bf05f90148b92b193c817e/.nano-gen-DlFPDZ/libnanoisa.so",
+      "sha256": "ffbca412a199fb9a19c106c0afad258d8d1bdc5e6def1d2d3b06d683c5ebc496",
+      "bytes": 1967816
+    }
+  ],
+  "native_shadow_suite_methods": 36,
+  "native_emitter_suite_methods": 12,
+  "compiler_line_methods": 2,
+  "ordinary_shadow_seconds": 10,
+  "original_command_seconds": 300,
+  "whole_platform_accepted": false,
+  "release_accepted": false,
+  "limits": "I verify retained bytes/Git and original controller outcomes. The36-method suite spans five original unit modules; this is not36 distinct generated native executables. I replay no native product or full SDK and accept no final canonical/release gate."
+}

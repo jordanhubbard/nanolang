@@ -4,5 +4,6 @@
   "bootstrap_source_inputs": 1390,
   "git_verified": 1389,
   "generated_index_byte_verified": true,
-  "assertions_waived": false
+  "assertions_waived": false,
+  "diagnostic_reader_correction": "My first workflow selector indexed name on an unnamed checkout action and refused before phase acceptance. I select the named run step with get(name), preserving every assertion and using NUL-delimited Git paths for coverage."
 }

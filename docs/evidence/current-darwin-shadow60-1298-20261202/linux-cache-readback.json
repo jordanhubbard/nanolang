@@ -1,0 +1,67 @@
+{
+  "product_revision": "7eb2fbafa4354ac5466ba01811ec0974f711bb55",
+  "artifact": 15580651915,
+  "archive_bytes": 75441427,
+  "archive_sha256": "bd9973f9eeee0fa2110f272ef7b31f47f2f744ba80250ec93b1300f32e79a120",
+  "outer_members": 179,
+  "whole_digest_and_outer_crcs_verified": true,
+  "source_tree_equal": true,
+  "provider_image_hashes_verified": {
+    "nanoc_c": "f6960dee805e34c1e438103f070ece8497d24aa6a05eda6f282710f77636796a",
+    "nano_virt": "9e54696f9e8b51b47662f672af7e4268969b92a4e8430cd975a75d88a5ca1d56",
+    "nano_vm": "0d6e5b49cce61e966f88d148e6ec069cd426d5b7c942c528d18d6999319a7c3a",
+    "nvm2c": "52878d51adea5e6250b37d1e965de7115a39e82835f8ff97a8ce7a1a457c6c65",
+    "nanoisa": "f5220e12a164783d37adb527f5ead1c443c0cca5780c35317a52c5a84eabb0eb",
+    "nano_aot_runtime.o": "2ad61dff76b7497cf13c06338acb640a3c7765b04f8f63ca8f3cfd47d5fe9cfe",
+    "nano_as_capture.so": "cd0910f4850c863c5b9742eb7b248fd5ca405a3783f2ee03a471be4b00094de7"
+  },
+  "copied_tools_verified": 6,
+  "original_cache_unit_methods": 284,
+  "original_cache_skips": 34,
+  "worker_methods": 3,
+  "array_regression_methods": 6,
+  "groups": [
+    {
+      "methods": 42,
+      "seconds": 41.02,
+      "outcome": "OK"
+    },
+    {
+      "methods": 57,
+      "seconds": 36.931,
+      "outcome": "OK (skipped=9)"
+    },
+    {
+      "methods": 4,
+      "seconds": 4.169,
+      "outcome": "OK"
+    },
+    {
+      "methods": 132,
+      "seconds": 772.668,
+      "outcome": "OK (skipped=24)"
+    },
+    {
+      "methods": 20,
+      "seconds": 41.308,
+      "outcome": "OK (skipped=1)"
+    },
+    {
+      "methods": 16,
+      "seconds": 1.323,
+      "outcome": "OK"
+    },
+    {
+      "methods": 13,
+      "seconds": 10.204,
+      "outcome": "OK"
+    },
+    {
+      "methods": 3,
+      "seconds": 1.331,
+      "outcome": "OK"
+    }
+  ],
+  "release_accepted": false,
+  "limits": "I bind the source tree, actual provider/tool bytes, unchanged guards and original controller logs. I replay no native test, semantically inspect no nested storage capsule, bind no per-case skip reasons and infer no final candidate or cross-platform equivalence."
+}

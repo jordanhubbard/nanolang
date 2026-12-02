@@ -1,0 +1,50 @@
+{
+  "run": 46836755869,
+  "artifact": 15581923762,
+  "archive_bytes": 9917240,
+  "archive_sha256": "5901e2dee56129ac203e097d31f2dbbbad9b3157f81aa98aa05edbc02cd06d66",
+  "outer_members": 31,
+  "product_revision": "7eb2fbafa4354ac5466ba01811ec0974f711bb55",
+  "observer_revision": "de85142562a208eda0065ed4c30b12ef04e92e4a",
+  "guard_records": 5436,
+  "git_inputs": 5421,
+  "image_inputs": 6,
+  "tool_hash_declarations_without_retained_bytes": 8,
+  "generated_observer_bound": true,
+  "selected_tests": 1139,
+  "aggregate_success": true,
+  "present_hosts": [
+    {
+      "path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788/.nano-gen-ExIAfv/libcompiler_support.dylib",
+      "sha256": "7d5c3e5944fbd9f753639596d9523fe001da94baacb6d41f4830a50764c357ae",
+      "bytes": 270712
+    },
+    {
+      "path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281/.nano-gen-dXpTkb/libstd.dylib",
+      "sha256": "f0ff72b1e356e125d4f5b99f0bf4501f8f9bff8c20630606c4733f3f6847b805",
+      "bytes": 72944
+    },
+    {
+      "path": "/Users/runner/work/nanolang/nanolang/obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f/.nano-gen-H6DrUB/libnanoisa.dylib",
+      "sha256": "3c33431a1b427a74205ed7563df694cd12320b968be8d5238571acb24b8e1684",
+      "bytes": 973056
+    }
+  ],
+  "times_from_parent_start_seconds": {
+    "dispatch-start": -0.001503,
+    "report-start": 21.956079,
+    "report-returned": 21.956116,
+    "dispatch-returned": 32.581583,
+    "completion-written": 32.58167,
+    "flush-start": 32.581672,
+    "flush-end": 32.581674,
+    "supervisor-status": 32.687234
+  },
+  "dispatch_to_report_seconds": 21.957582,
+  "post_report_to_dispatch_return_seconds": 10.625467,
+  "parent_pid": 8265,
+  "child_pid": 13199,
+  "original_release_gate_passed": false,
+  "qualification": false,
+  "limits": "I measure this exact seed with fresh host/support/cache/SDK. I infer no historical-cache reproduction, paired speedup or original10 acceptance. Tool hashes are unchanged declarations without copied tool bytes. Present host copies are verified; I claim no complete SDK or every actually loaded library path."
+}
