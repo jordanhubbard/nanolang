@@ -9,6 +9,7 @@ on:
       - 'src/transpiler_iterative_v3_twopass.c'
       - 'src/eval/call_arguments.h'
       - 'tests/test_eval_call_arguments.py'
+      - 'tests/test_eval_assignment_tracing.c'
       - 'Makefile.gnu'
   workflow_dispatch:
 
