@@ -20,6 +20,10 @@ static const char *argument_prefix =
 "shadow arg_target { assert (== (arg_target 7) 8) }\n"
 "fn arg_make() -> ArgBox { return ArgBox { inner: ArgLeaf { text: \"kept\", action: arg_target } } }\n"
 "shadow arg_make { assert (== (arg_make).inner.text \"kept\") }\n"
+"fn arg_make_text(text: string) -> ArgBox { return ArgBox { inner: ArgLeaf { text: text, action: arg_target } } }\n"
+"shadow arg_make_text { assert (== (arg_make_text \"left\").inner.text \"left\") }\n"
+"fn arg_ordered_pair(left: ArgBox, right: ArgBox) -> ArgBox { assert (== left.inner.text \"left\") assert (== right.inner.text \"right\") return left }\n"
+"shadow arg_ordered_pair { assert (== (arg_ordered_pair (arg_make_text \"left\") (arg_make_text \"right\")).inner.text \"left\") }\n"
 "fn arg_forward_one() -> ArgBox { return (arg_make) }\n"
 "shadow arg_forward_one { assert (== (arg_forward_one).inner.text \"kept\") }\n"
 "fn arg_forward_two() -> ArgBox { return (arg_forward_one) }\n"
@@ -42,8 +46,8 @@ static const char *argument_prefix =
 "shadow arg_take_callback { let action: fn(int) -> int = (arg_take_callback (arg_make) 64) assert (== (action 7) 8) }\n"
 "fn arg_take_text(value: ArgBox, n: int) -> string { assert (== n 64) return value.inner.text }\n"
 "shadow arg_take_text { assert (== (arg_take_text (arg_make) 64) \"kept\") }\n"
-"fn arg_pair(left: ArgBox, right: ArgBox) -> ArgBox { set left.inner.text \"left\" assert (== right.inner.text \"kept\") return left }\n"
-"shadow arg_pair { assert (== (arg_pair (arg_make) (arg_make)).inner.text \"left\") }\n"
+"fn arg_pair(left: ArgBox, right: ArgBox) -> ArgBox { assert (== left.inner.text \"kept\") assert (== right.inner.text \"kept\") return left }\n"
+"shadow arg_pair { assert (== (arg_pair (arg_make) (arg_make)).inner.text \"kept\") }\n"
 "fn arg_recursive(n: int, value: ArgBox) -> ArgBox { if (> n 0) { return (arg_recursive (- n 1) (arg_make)) } return value }\n"
 "shadow arg_recursive { assert (== (arg_recursive 2 (arg_make)).inner.text \"kept\") }\n"
 "fn arg_identity(value: ArgBox) -> ArgBox { return value }\n"
@@ -65,17 +69,18 @@ static const struct ArgumentCase {
  {"nested", "ArgLeaf", "return (arg_take_leaf (arg_make) (arg_pressure 64))", "assert (== (arg_driver).text \"kept\")", "kept",1,false,false},
  {"callable", "fn(int) -> int", "return (arg_take_callback (arg_make) (arg_pressure 64))", "let action: fn(int) -> int = (arg_driver) assert (== (action 7) 8)", "kept",1,false,false},
  {"string", "string", "return (arg_take_text (arg_make) (arg_pressure 64))", "assert (== (arg_driver) \"kept\")", "kept",1,false,false},
- {"two-fresh", "ArgBox", "return (arg_pair (arg_make) (arg_make))", "assert (== (arg_driver).inner.text \"left\")", "left",2,false,false},
+ {"two-fresh", "ArgBox", "return (arg_ordered_pair (arg_make_text \"left\") (arg_make_text \"right\"))", "assert (== (arg_driver).inner.text \"left\")", "left",2,false,false},
  {"forwarded", "ArgBox", "return (arg_take_box (arg_forward_three) (arg_pressure 64))", "assert (== (arg_driver).inner.text \"kept\")", "kept",1,false,false},
  {"recursive", "ArgBox", "return (arg_recursive 3 (arg_make))", "assert (== (arg_driver).inner.text \"kept\")", "kept",4,false,false},
  {"named-return", "ArgBox", "return (arg_take_box (arg_named) (arg_pressure 64))", "assert (== (arg_driver).inner.text \"kept\")", "kept",0,false,false},
  {"conditional-return", "ArgBox", "return (arg_take_box (arg_conditional) (arg_pressure 64))", "assert (== (arg_driver).inner.text \"kept\")", "kept",0,false,false},
- {"named-binding", "ArgBox", "let saved: ArgBox = (arg_make) let result: ArgBox = (arg_pair saved saved) assert (== saved.inner.text \"kept\") return result", "assert (== (arg_driver).inner.text \"left\")", "left",0,false,false},
+ {"named-binding", "ArgBox", "let saved: ArgBox = (arg_make) let result: ArgBox = (arg_pair saved saved) assert (== saved.inner.text \"kept\") return result", "assert (== (arg_driver).inner.text \"kept\")", "kept",0,false,false},
  {"computed-consumer", "ArgBox", "let consumer: fn(ArgBox, int) -> ArgBox = arg_take_box return (consumer (arg_make) (arg_pressure 64))", "assert (== (arg_driver).inner.text \"kept\")", "kept",0,false,false},
  {"computed-constructor", "ArgBox", "let maker: fn() -> ArgBox = arg_make return (arg_take_box (maker) (arg_pressure 64))", "assert (== (arg_driver).inner.text \"kept\")", "kept",0,false,false},
  {"borrowed-formal-api", "int", "return (arg_borrow_observe (arg_make) (arg_pressure 64))", "assert (== (arg_driver) 64)", "kept",0,true,false},
  {"public-c-call", "ArgBox", "return (arg_take_box (arg_make) (arg_pressure 64))", "assert (== (arg_driver).inner.text \"kept\")", "kept",0,false,true}
  ,{"identity-return", "ArgBox", "let saved: ArgBox = (arg_make) return (arg_take_box (arg_identity saved) (arg_pressure 64))", "assert (== (arg_driver).inner.text \"kept\")", "kept",0,false,false}
+ ,{"repeated-identity-return", "ArgBox", "let saved: ArgBox = (arg_make) return (arg_pair (arg_identity saved) (arg_identity saved))", "assert (== (arg_driver).inner.text \"kept\")", "kept",0,false,false}
  ,{"named-field-return", "ArgLeaf", "return (arg_leaf_identity (arg_named_field))", "assert (== (arg_driver).text \"kept\")", "kept",0,false,false}
  ,{"wrapping-return", "ArgBox", "return (arg_wrap (arg_make))", "assert (== (arg_driver).inner.text \"kept\")", "kept",1,false,false}
  ,{"array-return", "ArgBox", "return (arg_container (arg_make))", "assert (== (arg_driver).inner.text \"kept\")", "kept",1,false,false}

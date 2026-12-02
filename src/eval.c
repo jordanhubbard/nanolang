@@ -3691,6 +3691,12 @@ static bool eval_bind_fresh_record_argument(ASTNode *node, Function *func,
     if (env->symbols[env->symbol_count - 1].value.as.struct_val != parameter_value->as.struct_val) {
         fputs("I copied a record instead of adopting its proven argument.\n", stderr); abort();
     }
+    for (int previous = 0; previous < index; ++previous) {
+        if ((origins[previous] & 2u) && args[previous].type == VAL_STRUCT &&
+            args[previous].as.struct_val == parameter_value->as.struct_val) {
+            fputs("I reused one proven fresh record root for distinct arguments.\n", stderr); abort();
+        }
+    }
     ++s_fresh_record_arguments;
 #endif
     return true;
@@ -5391,8 +5397,15 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
             param_value = create_function(param_value.as.function_val.function_name, sig_copy);
         }
 
-        if (!eval_bind_fresh_record_argument(node, func, args, &param_value, origins, i, env))
+        if (!eval_bind_fresh_record_argument(node, func, args, &param_value, origins, i, env)) {
             eval_define_runtime_var(env, func->params[i].name, func->params[i].type, false, param_value);
+#ifdef NANO_TEST_FRESH_RECORD_ARGUMENTS
+            if (func->params[i].type == TYPE_STRUCT && param_value.type == VAL_STRUCT &&
+                env->symbols[env->symbol_count - 1].value.as.struct_val == param_value.as.struct_val) {
+                fputs("I aliased an ordinary record argument without its adoption proof.\n", stderr); abort();
+            }
+#endif
+        }
         /* I retire a fresh literal only after this binding copied its fields. */
         discard_copied_binding_literal(node->as.call.args[i], args[i],
                                        &env->symbols[env->symbol_count - 1]);

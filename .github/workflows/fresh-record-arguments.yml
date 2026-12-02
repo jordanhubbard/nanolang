@@ -136,7 +136,7 @@ jobs:
               rows={}
               for role in ['baseline','candidate']:
                   selected=[json.loads(line) for line in (out/(role+'-'+profile+'.log')).read_text().splitlines() if line.startswith('{"argument_case":')]
-                  assert len(selected)==36 and len({(r['argument_case'],r['carrier']) for r in selected})==36
+                  assert len(selected)==38 and len({(r['argument_case'],r['carrier']) for r in selected})==38
                   rows[role]={(r['argument_case'],r['carrier']):r for r in selected}
               assert rows['baseline'].keys()==rows['candidate'].keys()
               for key,old in rows['baseline'].items():
