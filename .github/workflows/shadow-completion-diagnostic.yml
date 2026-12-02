@@ -1,4 +1,4 @@
-name: Current Darwin exact-seed shadow60 diagnostic (not release qualification)
+name: Current Darwin exact-seed shadow60 CPU diagnostic (not release qualification)
 
 on:
   workflow_dispatch:
@@ -106,14 +106,31 @@ jobs:
               (q/'retained-source-images.json').write_text(json.dumps(images,indent=2)+'\n')
           subprocess.run(['git','diff','--exit-code','HEAD'],check=True)
           PYRESTORE
+      - name: Read my exact observer adapter without changing product source
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OBSERVER_REVISION: ${{ github.sha }}
+        run: |
+          gh api "repos/jordanhubbard/nanolang/contents/scripts/ci_darwin_emitter_cpu.py?ref=$OBSERVER_REVISION" > .test_output/shadow-completion-diagnostic/observer-api.json
+          python3 - <<'PYADAPTER'
+          import base64,hashlib,json
+          from pathlib import Path
+          q=Path('.test_output/shadow-completion-diagnostic')
+          row=json.loads((q/'observer-api.json').read_text());data=base64.b64decode(row['content'])
+          assert row['path']=='scripts/ci_darwin_emitter_cpu.py' and row['type']=='file'
+          assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==row['sha']
+          (q/'ci_darwin_emitter_cpu.py').write_bytes(data)
+          PYADAPTER
       - name: Observe one original emitter setup at the approved diagnostic limit
-        timeout-minutes: 6
+        timeout-minutes: 8
         env:
           OBSERVER_REVISION: ${{ github.sha }}
         run: |
           cat > .test_output/shadow-completion-diagnostic/run.py <<'PY'
           from pathlib import Path
           import hashlib,json,os,platform,shlex,shutil,signal,subprocess,tempfile,time
+          from ci_darwin_emitter_cpu import prepare,communicate_observed
           root=Path.cwd();q=root/'.test_output/shadow-completion-diagnostic'
           sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
           def save(name,value):(q/name).write_text(json.dumps(value,indent=2)+'\n')
@@ -126,11 +143,13 @@ jobs:
           compiler=shlex.split(os.environ.get('CC','cc'))
           tools=[Path(shutil.which(n)).resolve() for n in [compiler[0],'as','ld','make','python3']]
           selected={n:Path(subprocess.check_output(['xcrun','--find',n],text=True).strip()).resolve() for n in ['clang','as','ld']}
-          tools=list(dict.fromkeys(tools+list(selected.values())))
+          tools=list(dict.fromkeys(tools+list(selected.values())+[Path('/usr/bin/sample'),Path('/bin/ps')]))
           save('apple-tool-selection.json',dict(paths={n:str(v) for n,v in selected.items()},xcode_version=subprocess.check_output(['xcodebuild','-version'],text=True)))
           names=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
           sources=[root/n for n in names if n and (root/n).is_file()]
           paths=list(dict.fromkeys(sources+images+tools+[Path(__file__)]))
+          prepare(root,q)
+          paths.extend([q/'ci_darwin_emitter_cpu.py',q/'cpu-observer.c',q/'cpu-observer'])
           before={str(p):sha(p) for p in paths};save('identities-before.json',before)
           cache=Path(os.environ['NANO_BUILD_CACHE'])
           assert cache.resolve()==(root/'obj/module_cache').resolve()
@@ -144,15 +163,17 @@ jobs:
               keys=['CC','CFLAGS','LDFLAGS','NANO_BUILD_CACHE','TMPDIR','PATH','DEVELOPER_DIR','SDKROOT','NANO_SHADOW_TIMEOUT_SECONDS','NANO_SHADOW_PHASE_TRACE','NANO_SHADOW_TRACE']
               save('invocation.json',dict(product_revision=revision,observer_revision=os.environ['OBSERVER_REVISION'],command=command,cwd=str(root),environment={n:env.get(n) for n in keys},host=list(platform.uname()),shadow_seconds=60,command_seconds=300,original_release_shadow_seconds=10,qualification=False,run_count=1,cache_context='Exact retained failed Darwin C seed; other providers/support/cache/SDK are fresh on this hosted worker. I reproduce no historical worker/cache/host closure and infer no paired speedup or original10 acceptance.'))
               # I preserve the original factory's absolute input, pipes, private
-              # TMPDIR, process session and 300-second communicate bound.
-              process=subprocess.Popen(command,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+              # TMPDIR, process session and 300-second command bound.
+              process=subprocess.Popen(command,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
               try:
-                  stdout,stderr=process.communicate(timeout=300)
+                  stdout,stderr=communicate_observed(process,root,q,timeout=300)
               except BaseException as error:
                   timeout=isinstance(error,subprocess.TimeoutExpired)
-                  try:os.killpg(process.pid,signal.SIGKILL)
-                  except ProcessLookupError:pass
-                  stdout,stderr=process.communicate()
+                  if process.poll() is None:
+                      try:os.killpg(process.pid,signal.SIGKILL)
+                      except ProcessLookupError:pass
+                  stdout=(q/'command.stdout').read_text() if (q/'command.stdout').exists() else ''
+                  stderr=(q/'command.stderr').read_text() if (q/'command.stderr').exists() else ''
                   if not timeout:raise
               finally:
                   (q/'command.stdout').write_text(stdout);(q/'command.stderr').write_text(stderr)

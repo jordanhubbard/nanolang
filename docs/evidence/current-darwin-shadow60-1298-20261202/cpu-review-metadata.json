@@ -1,0 +1,16 @@
+{
+  "cpu-claude-review": {
+    "raw_sha256": "a2a439abfcde0a1f0e32834945818ba11fa6f4b28510109030a7b438df797409",
+    "session_id": "a85eb250-e1a3-442d-90e7-f77bcd52cbf4",
+    "duration_ms": 114336,
+    "is_error": false
+  },
+  "cpu-second-claude-review": {
+    "raw_sha256": "2e06b0f696671c85626f1b08e778bd1574969613df080a64fded5e127ed0d2ca",
+    "session_id": "5aed04c0-0695-4370-adfb-f8d223983b59",
+    "duration_ms": 91767,
+    "is_error": false
+  },
+  "final_adapter_sha256": "deee770d38efcaba92316ea8899c815221f2a2c62d4572111cc2e99c9ac27300",
+  "review_boundary": "My second review precedes the documented arming-predicate/retention fixes, controls and two added tool guards. I preserve findings and corrections; I claim no final-source review approval."
+}

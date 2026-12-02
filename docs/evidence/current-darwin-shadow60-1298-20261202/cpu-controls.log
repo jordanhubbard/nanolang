@@ -1,0 +1,13 @@
+test_failed_read_after_exit (__main__.Controls.test_failed_read_after_exit) ... ok
+test_positive (__main__.Controls.test_positive) ... ok
+test_refusals (__main__.Controls.test_refusals) ... ok
+test_arming_receipt_need_not_be_last (__main__.LaunchControls.test_arming_receipt_need_not_be_last) ... ok
+test_ps_identity_refusal (__main__.LaunchControls.test_ps_identity_refusal) ... ok
+test_both_pipes_drained_without_phase (__main__.PipeControls.test_both_pipes_drained_without_phase) ... ok
+test_invalid_child_refused_before_attachment (__main__.PipeControls.test_invalid_child_refused_before_attachment) ... ok
+test_timeout_stops_owned_command (__main__.PipeControls.test_timeout_stops_owned_command) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.377s
+
+OK

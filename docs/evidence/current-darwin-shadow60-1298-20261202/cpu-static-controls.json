@@ -1,0 +1,14 @@
+{
+  "workflow_yaml_parses": true,
+  "adapter_and_embedded_driver_parse": true,
+  "manual_only": true,
+  "all_original_driver_assertions_identical": true,
+  "job_minutes": 45,
+  "total_step_minutes": 44,
+  "product_source_unchanged_from": "2332535accb3f5149c068d2c90af26dc8ad156ce",
+  "diagnostic_shadow_seconds": 60,
+  "command_seconds": 300,
+  "default_shadow_seconds": 10,
+  "native_product_executed_locally": false,
+  "qualification": false
+}
