@@ -1,0 +1,5 @@
+# My publication handoff design checkpoint
+
+I track this incomplete work in #1280. proposal.md and both actual installed Claude reviews define the intended boundary and corrections. I retain my initial controller/shell prototype as text and a patch for later source review and full hermetic shell tests. Both Python prototypes parse; that establishes no runtime or publication acceptance. My release entry point and scope classifier remain byte-identical to parent2332535accb3. I publish no tag/release and keep root976 open.
+
+My runtime prerequisite takes priority: full original Darwin job143280826720 in run46828912086 passes bootstrap and36 native methods, then ordinary10 C-seed emitter setup refuses with0/12 emitter methods run. I preserve that failure and inspect its retained exact source/image/phase evidence under #1298. Linux bootstrap and Darwin cache retain their original live handles; Linux cache passes by CI. The publication implementation, all shell mocks, machine/attestation boundaries, source review and real final-candidate handoff remain unchecked.
