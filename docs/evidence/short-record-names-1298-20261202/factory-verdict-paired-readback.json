@@ -1,0 +1,29 @@
+{
+  "baseline_revision": "2a2c9bd80db",
+  "workflow_path": ".github/workflows/source-array-bounds.yml",
+  "test_source_sha256": "d7439e1e76f75a234ef65a9592146a9a08e42af1e0dcb3475c2890c34091654e",
+  "python_version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]",
+  "roles": [
+    {
+      "role": "baseline",
+      "workflow_sha256": "1c0919c77d2d64d74ff4986e92f73defe51bb8fa2276ac45742befc7b8db5039",
+      "tests_run": 5,
+      "failures": [
+        "tests.test_source_factory_verdict.SourceFactoryVerdictTests.test_cleanup_failure_refuses_saved_pass_and_propagates"
+      ],
+      "errors": [],
+      "passed": false
+    },
+    {
+      "role": "candidate",
+      "workflow_sha256": "a0a4d849d707803e5439b7bb5f2da8e4115cc4ebbc5e18da4408cb0c055b5e9c",
+      "tests_run": 5,
+      "failures": [],
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "qualification": false,
+  "original_release_gate_passed": false
+}

@@ -1,0 +1,60 @@
+name: Factory verdict metadata controls
+
+on:
+  push:
+    branches: [main, develop, work/5.1-factory-verdict-cleanup-1298-20261202]
+    paths:
+      - '.github/workflows/factory-verdict-controls.yml'
+      - '.github/workflows/source-array-bounds.yml'
+      - 'tests/test_source_factory_verdict.py'
+  pull_request:
+    paths:
+      - '.github/workflows/factory-verdict-controls.yml'
+      - '.github/workflows/source-array-bounds.yml'
+      - 'tests/test_source_factory_verdict.py'
+
+permissions:
+  contents: read
+
+jobs:
+  metadata-controls:
+    name: My saved factory verdict controls (no native qualification)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/source-array-bounds.yml
+            /.github/workflows/factory-verdict-controls.yml
+            /tests/test_source_factory_verdict.py
+            /tests/__init__.py
+      - name: Bind my metadata control inputs
+        run: |
+          mkdir -p .test_output/factory-verdict-controls
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,subprocess,sys
+          names=['.github/workflows/source-array-bounds.yml','.github/workflows/factory-verdict-controls.yml','tests/test_source_factory_verdict.py']
+          report=dict(revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+              inputs={n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in names},
+              python_version=sys.version,qualification=False,native_execution=False)
+          Path('.test_output/factory-verdict-controls/inputs.json').write_text(json.dumps(report,indent=2)+'\n')
+          PY
+      - name: Exercise command, cleanup, timeout and source guards
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_source_factory_verdict 2>&1 | tee .test_output/factory-verdict-controls/tests.log
+          git diff --exit-code
+      - name: Retain my metadata control evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: factory-verdict-controls-${{ github.sha }}
+          path: .test_output/factory-verdict-controls
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

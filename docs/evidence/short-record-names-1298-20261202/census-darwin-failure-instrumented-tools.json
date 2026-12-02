@@ -1,0 +1,22 @@
+{
+  "command": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j2",
+    "CC=cc",
+    "bin/nanoc_c",
+    "nano_virt",
+    "nano_vm",
+    "nvm2c",
+    "nanoisa_dump",
+    "bin/nanoisa",
+    "nvm2c-runtime"
+  ],
+  "pid": 5195,
+  "exit_code": 0,
+  "timeout": false,
+  "limit_seconds": 600,
+  "elapsed_seconds": 50.10685508399996,
+  "qualification": false
+}

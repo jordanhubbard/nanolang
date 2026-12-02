@@ -1,0 +1,18 @@
+{
+  "run": 46982392813,
+  "job": 143827177726,
+  "artifact": 15661242521,
+  "zip_bytes": 7485428,
+  "zip_members": 48,
+  "zip_sha256": "65c2eb093e12a8d79bafb5c65ac3b5f913af6f0bb63875afdc5077bb8b8bbbc9",
+  "observer_revision": "3c8d20504d14d1ed37b74d854e989da25752fa9b",
+  "product_revision": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "normal_accounting_control_passed": true,
+  "instrumented_tools_built": true,
+  "original_control_build_exit": 2,
+  "anonymous_mapping_identifier_errors": 2,
+  "observation_reached": false,
+  "closing_source_tool_guards_reached": false,
+  "qualification": false,
+  "limits": "I retain this pre-observation test portability refusal. I verify provider archive identity, observer scripts and the failing test source pin, but accept no complete after-guard closure or utilization result."
+}
