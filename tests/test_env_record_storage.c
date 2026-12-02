@@ -138,9 +138,9 @@ static void reuse_and_counts(void) {
         drop_bindings(env); assert(env_journal_discard_fresh(env, value));
     }
 #if STORAGE_EXPECTED
-    size_t pages = 0, live = 0;
-    for (RecordStoragePage *p = env->value_journal->record_arena->all; p; p = p->all_next) { ++pages; live += p->live; }
-    assert(pages == 1 && live == 0);
+    size_t pages = 0, reused_live = 0;
+    for (RecordStoragePage *p = env->value_journal->record_arena->all; p; p = p->all_next) { ++pages; reused_live += p->live; }
+    assert(pages == 1 && reused_live == 0);
 #endif
     free_environment(env); release_value(input);
     puts("I reuse retired buffers without accumulating pages.");

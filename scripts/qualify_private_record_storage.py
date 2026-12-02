@@ -109,10 +109,11 @@ def main():
     if args.profile == 'san':
         common += ['CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer',
                    'LDFLAGS=-fsanitize=address,undefined -lm -lcrypto']
-    def run(role, phase, argv, seconds):
+    def run(role, phase, argv, seconds, require_success=True):
         source = sources[role]
         row = dict(role=role, phase=phase, argv=argv, cwd=str(source), timeout_seconds=seconds,
-                   started_monotonic=time.monotonic(), terminal=False, release_accepted=False)
+                   started_monotonic=time.monotonic(), terminal=False, release_accepted=False,
+                   diagnostic=not require_success)
         commands.append(row); save('commands.json', commands)
         with (out / (role + '-' + phase + '.stdout')).open('wb') as stdout, (out / (role + '-' + phase + '.stderr')).open('wb') as stderr:
             process = subprocess.Popen(argv, cwd=source, env=env, stdout=stdout, stderr=stderr, start_new_session=True)
@@ -131,7 +132,26 @@ def main():
                     process.wait(timeout=10)
                 row['terminal'] = True; row['elapsed_seconds'] = time.monotonic() - row['started_monotonic']
                 save('commands.json', commands)
-        assert row['exit_code'] == 0 and not row.get('timed_out'), row
+        failed = row['exit_code'] != 0 or row.get('timed_out')
+        if failed and phase == 'original-components':
+            # I preserve the parent's original failure. A separate direct child
+            # run can expose stderr that its unchanged 512-byte capture refused.
+            child = source / 'tests/test_eval_match_miss_child'
+            retained = {}
+            for name in ['test_eval', 'test_eval_match_miss_child']:
+                image = source / 'tests' / name
+                if not image.is_file(): continue
+                destination = out / 'diagnostics' / role / name
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(image, destination)
+                retained[name] = dict(sha256=sha(image), retained=str(destination), path=str(image))
+            save(role + '-failure-images.json', retained)
+            if child.is_file():
+                child_sha = sha(child)
+                run(role, 'match-child-diagnostic', [str(child)], 60, require_success=False)
+                assert sha(child) == child_sha
+        if require_success: assert not failed, row
+        return row
     try:
         for role, source in sources.items():
             subprocess.run(['python3', str(root / 'scripts/qualify_original_map_pair.py'), '--admission-only', '--admission-label', role, '--output', str(out)], check=True)

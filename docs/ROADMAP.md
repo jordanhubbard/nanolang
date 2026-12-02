@@ -1,5 +1,9 @@
 # My 5.1 compiler architecture and release order
 
+- [ ] Under #1149/#1298 I retain the independent Clang strictSAN original-baseline match-miss failure in46941840556: the parent refuses truncated child stderr at the unchanged512-byte assertion, before candidate compilation. I preserve its complete archive and add bounded failure-only direct capture of the same built terminal child/image without changing the parent, sanitizer policy or exit assertions. I require actual full stderr before assigning cause; GCC strictSAN baseline success is not an explanation.
+
+- [ ] Under #1298 I retain first private-buffer run46941840556: the original baseline control/cohort passes in the complete Clang-normal archive, then the new candidate control refuses compilation because reuse_and_counts redeclares live in one C scope. I correct only the new control name, preserve original runtime/test/assertion/deadline bytes, retain complete source-bound refusal evidence and require a fresh exact-source component result before adoption.
+
 - [x] Under #1298 I retain literal source-review prompt bytes in hash-bound JSON after the staged whitespace gate rejects copied diff context. I verify exact round-trip equality and rerun the gate; product, control and workflow bytes are unchanged.
 
 - [ ] Under #1298 I correct my pre-dispatch private-storage qualification gaps: observe each intended allocation failure and its diagnostic, exercise full-page reentry and partial-live multi-page detachment, enforce the baseline change allowlist without requiring shallow-checkout history, rebuild profile objects after assembler preparation and align the outer workflow budget with its bounded commands. I retain the actual source-only review and require hosted original controls before any acceptance.
