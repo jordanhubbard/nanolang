@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/runner/work/nanolang/nanolang/.test_output/record-storage-census/control-san"
+  ],
+  "pid": 2294,
+  "exit_code": 0,
+  "timeout": false,
+  "limit_seconds": 60,
+  "elapsed_seconds": 0.11266042699999446,
+  "qualification": false
+}

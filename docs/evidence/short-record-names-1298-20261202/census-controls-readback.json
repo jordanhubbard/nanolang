@@ -1,0 +1,20 @@
+{
+  "run": 46982392813,
+  "job": 143826792921,
+  "artifact": 15661245977,
+  "product_revision": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "observer_revision": "3c8d20504d14d1ed37b74d854e989da25752fa9b",
+  "zip_bytes": 857057,
+  "zip_sha256": "331c02f2530dedca75040bda70113ba12bf4b18c8a86167c65bf65666511d82a",
+  "zip_members": 42,
+  "git_sources_verified": 5428,
+  "actual_elf_x86_64_images": 2,
+  "profiles": [
+    "normal",
+    "strict-ASan-UBSan-leak"
+  ],
+  "accounting_controls_passed": true,
+  "qualification": false,
+  "original_release_gate_passed": false,
+  "limits": "I verify synthetic accounting controls and declared stable tool hashes. I establish no Darwin utilization, complete retained tool/SDK closure, timing improvement or original10 acceptance."
+}

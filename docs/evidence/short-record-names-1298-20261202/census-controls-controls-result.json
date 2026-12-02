@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "qualification": false,
+  "product_revision": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "observer_revision": "3c8d20504d14d1ed37b74d854e989da25752fa9b",
+  "profiles": [
+    "normal",
+    "san"
+  ],
+  "asan_options": "detect_leaks=1:halt_on_error=1",
+  "ubsan_options": "halt_on_error=1:print_stacktrace=1"
+}
