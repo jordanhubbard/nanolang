@@ -1,0 +1,13 @@
+# My final-only cleanup diagnostic proposal
+
+My [first observation](../map-prefix-shadow60-1298-20261201/README.md) reaches1139 selected shadows at9.703556s and returns from final cleanup at10.642758s. I require final-cleanup subphase evidence before changing retirement logic.
+
+I preserve pinned b73 production files in Git. My hosted observer reuses the existing final-only generator from that exact source, keeps all three ordinary cleanup definitions and the entire journal include byte-identical under normalization, and builds a distinct instrumented C seed. I retain original and observed source/image bytes. My actual current derivative pins are recorded in `current-clone-proof.json`; the old derivative-hash test fails on its earlier source pin and is not redefined as passing. The source-normalization and changed-destructor controls pass.
+
+I change only the diagnostic workflow and this evidence/roadmap. My run uses one original emitter-fixture command with command300, diagnostic shadow60 and phase-only tracing on an admitted hosted GCC worker. It preserves all1139 selected shadows, original ordinary10 acceptance, cleanup-before-completion and existing assertions. The observed binary differs from the original seed; I claim no object-code identity, controlled speedup, historical worker/cache replay or release qualification.
+
+Actual Claude reviewed the initial workflow in `claude-initial.md`. I repair its concrete missing observer invocation before publication. I also verify that all three existing generator modules are byte-identical at b73, assert exact current derivative hashes and actual function-definition anchors, require one same-child GC sample, recheck all four unchanged retained providers after the observer build and recheck resource admission immediately before observation. The captured native support target produces the guarded runtime object. I do not copy a new instrumenter over b73 or change its historical Darwin main/old hash constant; the workflow imports its already-present helper and never invokes that historical main.
+
+My original-deadline failures, complete compiler/platform/release gates and Puck-owned module-builder repair remain open. This diagnostic does not accept any of them.
+
+My follow-up actual Claude review in `claude-followup.md` finds no remaining definite execution blocker beyond a possible hidden-evidence upload omission. My preceding actual47-member artifact already contains the explicitly named hidden directories with the old setting; I nevertheless enable hidden-file retention explicitly for the same bounded evidence paths and pin the upload action before launch. The follow-up confirms the corrected invocation, Python/heredoc structure, observer-seed binding and same-child GC check.
