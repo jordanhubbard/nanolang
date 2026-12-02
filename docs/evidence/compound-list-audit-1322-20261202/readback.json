@@ -1,0 +1,57 @@
+{
+  "run": 46990280208,
+  "job": 143855100815,
+  "artifact": 15663499081,
+  "product_revision": "d75a8de3f121486a563e41e9b5bf1afee30667b5",
+  "audit_revision": "cd437b29bd44baf02d1d09b13b0294ddae783e34",
+  "zip_bytes": 25750518,
+  "zip_members": 185,
+  "zip_sha256": "7e880cec2f272b13473c206b20817dd0673c75d5c924889fd84827be6481477a",
+  "source_inputs_verified": 5430,
+  "declared_artifacts_verified": 180,
+  "terminal_commands": 33,
+  "actual_elf_x86_64_images": 8,
+  "matrix": {
+    "primitive-bool": {
+      "cseed": "executes-zero",
+      "nanovirt": "compile-refused"
+    },
+    "primitive-int": {
+      "cseed": "executes-zero",
+      "nanovirt": "compile-refused"
+    },
+    "AuditPoint-neighbors": {
+      "cseed": "executes-zero",
+      "nanovirt": "executes-zero"
+    },
+    "AuditPoint-with_capacity": {
+      "cseed": "compile-refused",
+      "nanovirt": "compile-refused"
+    },
+    "AuditPoint-is_empty": {
+      "cseed": "compile-refused",
+      "nanovirt": "compile-refused"
+    },
+    "Audit_Point-neighbors": {
+      "cseed": "executes-zero",
+      "nanovirt": "executes-zero"
+    },
+    "Audit_Point-with_capacity": {
+      "cseed": "compile-refused",
+      "nanovirt": "compile-refused"
+    },
+    "Audit_Point-is_empty": {
+      "cseed": "compile-refused",
+      "nanovirt": "compile-refused"
+    },
+    "declared-compound": {
+      "cseed": "compile-refused",
+      "nanovirt": "executes-zero"
+    }
+  },
+  "collection_gate_passed": false,
+  "qualification": false,
+  "original_release_gate_passed": false,
+  "scope_change": false,
+  "limits": "I verify a failed unmodified-source audit and its raw outcome matrix. Primitive with_capacity VM lowering fails before any VM runtime or separate is_empty lowering result. The incomplete declared-call C-seed shadow report supplies no signal/cause. I establish no full provider closure, sanitizer/custody guarantee, original Boolean List fixture failure or authorized delivery exclusion."
+}

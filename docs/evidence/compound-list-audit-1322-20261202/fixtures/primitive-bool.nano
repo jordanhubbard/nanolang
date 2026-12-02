@@ -1,0 +1,15 @@
+
+fn probe() -> int {
+
+    let items: List<bool> = (list_bool_with_capacity 8)
+    let before: bool = (list_bool_is_empty items)
+    (list_bool_push items true)
+    let valid: bool = (and before (and (not (list_bool_is_empty items)) (list_bool_get items 0)))
+    (list_bool_free items)
+    if valid { return 42 }
+    return 0
+
+}
+shadow probe { assert (== (probe) 42) }
+fn main() -> int { return (- (probe) 42) }
+shadow main { assert (== (main) 0) }

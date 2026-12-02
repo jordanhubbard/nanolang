@@ -1,0 +1,17 @@
+struct Audit_Point { value: int }
+
+fn probe() -> int {
+
+    let items: List<Audit_Point> = (list_Audit_Point_new)
+    let before: bool = (list_Audit_Point_is_empty items)
+    (list_Audit_Point_push items Audit_Point { value: 42 })
+    let item: Audit_Point = (list_Audit_Point_get items 0)
+    let valid: bool = (and before (and (== item.value 42) (== (list_Audit_Point_length items) 1)))
+    (list_Audit_Point_free items)
+    if valid { return 42 }
+    return 0
+
+}
+shadow probe { assert (== (probe) 42) }
+fn main() -> int { return (- (probe) 42) }
+shadow main { assert (== (main) 0) }

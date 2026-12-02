@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/generated-provider/driver"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "timeout_seconds": 10,
+  "elapsed_seconds": 0.0006251730000030875,
+  "qualification": false
+}
