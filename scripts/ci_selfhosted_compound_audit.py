@@ -226,6 +226,8 @@ def main():
                     proc.wait(timeout=10)
                 row.update(terminal=True, elapsed_seconds=time.monotonic() - start)
                 save(out / 'commands.json', commands)
+        if label == 'compiler-seed' and row['exit_code'] != 0:
+            print((out / (label + '.stderr')).read_text(errors='replace')[-12000:], flush=True)
         return row['exit_code'] == 0 and not row.get('timed_out')
     try:
         assert run('build', ['make', '-f', 'Makefile.gnu', '-j2', 'CC=cc',
