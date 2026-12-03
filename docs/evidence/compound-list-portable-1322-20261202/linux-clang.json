@@ -1,0 +1,325 @@
+{
+  "role": "linux-clang",
+  "artifact_id": 15673287136,
+  "run_id": 47007716183,
+  "job_id": 143917212593,
+  "product": "506137534212b789bb2a6a3048e590ddc5ca91b2",
+  "focused_methods": 12,
+  "positive_modules": 30,
+  "completed_cseed_reports": 28,
+  "completed_cseed_shadows": 44,
+  "expected_failed_shadow_reports": 1,
+  "recorded_commands": 187,
+  "expected_frontend_refusals": 7,
+  "preserved_sentinels": 15,
+  "sanitized_native_products": 30,
+  "images": [
+    {
+      "path": "original-bool",
+      "size": 8644168,
+      "sha256": "8068d167cc4d77032d223c6d232f7ac26b71e80a72447d0a7c4c615ab9d96238"
+    },
+    {
+      "path": "test_callable_binding_is_selected_before_arguments-nqli250u/program",
+      "size": 8644784,
+      "sha256": "b224f7c853d2b39c1d76fb83533ec97ededed86967c6ea7980cc51df3385955a"
+    },
+    {
+      "path": "test_callable_binding_is_selected_before_arguments-vm-k8nml5q4/native-program",
+      "size": 1956192,
+      "sha256": "178e5bc02e88957cee09e08a0fd0a3185b13e9e18e56bcf3ad3ecc49fc01cb5e"
+    },
+    {
+      "path": "test_capacity_expression_runs_once-8oon37xe/program",
+      "size": 8644624,
+      "sha256": "c82a48735bc571d14931823cd4f86ffa5e2fc48cdeef0bd31dfae0a2b2ba6908"
+    },
+    {
+      "path": "test_capacity_expression_runs_once-vm-vi64wmn_/native-program",
+      "size": 1991440,
+      "sha256": "fccfd4a3a2c5dbaaa0f86b02980b40cee35001909606f3971309384541180143"
+    },
+    {
+      "path": "test_declared_compound_names_and_indirect_target-_xx_ghju/program",
+      "size": 8648752,
+      "sha256": "a235830c4be92c399ff5c0b7ed77667068a87a966ae79d37663a69d3e92192f1"
+    },
+    {
+      "path": "test_enum_reserved_list-mzob0s95/program",
+      "size": 8648840,
+      "sha256": "9cc07df2d8a987a2683e2f0bb64db17d1859d6d9995dbc4114a7e01abbe7e5f0"
+    },
+    {
+      "path": "test_enum_reserved_list-vm-vmxgrabr/native-program",
+      "size": 2016552,
+      "sha256": "fa140e3ba980506f0180e1cd1284a35fd2ac6435f8d22fee22af237e57fed11a"
+    },
+    {
+      "path": "test_original_boolean_list_fixture-c3urxife/program",
+      "size": 8644272,
+      "sha256": "bfb6211124fd67e5302f0cf003e15ec24d8f3460b2087e2227069909d1a74765"
+    },
+    {
+      "path": "test_original_boolean_list_fixture-vm-6qly3qu7/native-program",
+      "size": 2192976,
+      "sha256": "9717936a4ba21286d7098172c8faf9b4b97401076c9ed13d60345bab2640ac3e"
+    },
+    {
+      "path": "test_primitive_default_capacity-9h156m98/program",
+      "size": 8644280,
+      "sha256": "9a6d7cb0d9473dc963ec69d8a45330cb0f91cf68c4b790d06abd3186e9322a30"
+    },
+    {
+      "path": "test_primitive_default_capacity-q_9df5th/program",
+      "size": 8644280,
+      "sha256": "5b36e17b534adf75617891880eae87554fcbb0fc16695bf347b21ec874817302"
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-0v3rfp3n/native-program",
+      "size": 1952632,
+      "sha256": "cc88e17c010108bbff7f04df53581887f59aedaec110b336e4a4aaf247623c5c"
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-c0qtscyv/native-program",
+      "size": 1962576,
+      "sha256": "302c21e7e18818e3c4cabfefa4c0a4619d651c5d3e63aa7e4aa73b195a207852"
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-follflsh/native-program",
+      "size": 1962576,
+      "sha256": "e16edb7f0892e3deefcc7f975d69138e473e416bf7a70800e8e2ad88fc1c3b32"
+    },
+    {
+      "path": "test_primitive_default_capacity-vt6r1y8p/program",
+      "size": 8644280,
+      "sha256": "f69c0642b0eabd471c7932d3737b242d26fe10f1c221bb9ec84027ba4e30d71a"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-0szq0z9h/program",
+      "size": 8644320,
+      "sha256": "5dc077aaea20febecd78acbd5c996f431187b9f485d4840565937a6feda4b070"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-1ampeomi/program",
+      "size": 8644320,
+      "sha256": "538bee41b22c1babc0a8e470ff934bea6920d07d357f9082fa3d132e7fc04ab7"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-2mfduol3/program",
+      "size": 8644320,
+      "sha256": "55461af0a115f4cef1f4cd4c5908ace2efa82a4c895a5b4c721b273ff16ef3f1"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-ac55prpx/program",
+      "size": 8644280,
+      "sha256": "c26c33a5b5a32eb98a9ef727534085548bbf2272fdc9106fda58636a250e9fc6"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-bb1mgy_g/program",
+      "size": 8644280,
+      "sha256": "a8a446f1756ccb60a3c8e0cff73c39b0362236cd4144a131f699303b38c4db2e"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-be4m9734/program",
+      "size": 8644320,
+      "sha256": "4da301a639f897e4b461f629ef30f01115fd223a556cecbeeee8e503c01596b7"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-bldv_852/program",
+      "size": 8644280,
+      "sha256": "3756dcdfcaae2c8231555de7fe5e8c2c76e45bab5f4bb76f9dec78f7448e9dfd"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-co7eltwm/program",
+      "size": 8644280,
+      "sha256": "de733dd30c74a27106297e6038811223ba4dcb622b5e8a5a69a73f0117bbabbc"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-db4epk57/program",
+      "size": 8644280,
+      "sha256": "8bf1a05aab9999aaaf34cf1df899a492b0cf671093e952be6bf16b10bc74c234"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-stukb8mv/program",
+      "size": 8644280,
+      "sha256": "c93ee8cf172932f822a3201934bdbbf404496dcdd65bcfb7f369d2814196c61e"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-t8p9ktbj/program",
+      "size": 8644280,
+      "sha256": "c6fa513ada505cc4cdf3f93addcefc6f9a267309110866ad0924b051148ed20f"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-v3dgku7k/program",
+      "size": 8644280,
+      "sha256": "9f78bcc3a5c6eec39fefcc3e414a8d51f47553898c234008b0319bdc2cb751d0"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-3dc9df_z/native-program",
+      "size": 2001488,
+      "sha256": "351d5766eab7779365eb3b18afa28354376abf629eb3fd6378345b8ecec31dd5"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-52ahjp6c/native-program",
+      "size": 2001488,
+      "sha256": "9e07b87b183d7b728f7fa34262aaa6b47547373ff7229107f69c37bffb1a9410"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-7ljs1c47/native-program",
+      "size": 2020936,
+      "sha256": "b599ddf76f920f529885e1af4f681eecf46091c62ded966acca9389d27e27401"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-84cbjs9e/native-program",
+      "size": 2020904,
+      "sha256": "1cc18a2f277fb6edac39327e8b5f35c160823e044cd1e27307d19300c1b3cd89"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-b1rq2av8/native-program",
+      "size": 2020936,
+      "sha256": "e0aea7c356e755be8d7569c727189b37008bd313af44011142e00181b442d253"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-dy82_ki5/native-program",
+      "size": 2020904,
+      "sha256": "43ba53ea1c90d3135c5c9af089c4f9287798ca2e06446bf64ad0591df95a9f03"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-fkxdjfuf/native-program",
+      "size": 2001488,
+      "sha256": "ac5f96e2a3b1a51f07dfc1dee2f9727606ef486c758fb6edd6094b6acc487f51"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-l99qotsr/native-program",
+      "size": 2020936,
+      "sha256": "f92ef910069452a453e729af65f65759975cb41522b6de0271974b1a07cde0ea"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-ojjigsl1/native-program",
+      "size": 2001488,
+      "sha256": "81e5183ebdb489b9a7a67ad16a0fd6af7c984d69d137e4d47d7c88812561e45c"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-t0ysazgn/native-program",
+      "size": 2020936,
+      "sha256": "264226eb4ae40133c4c4b57873eadd33cc7609276c86e29873f0017dd840b94b"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-tbvesw0d/native-program",
+      "size": 2020904,
+      "sha256": "ddff3e373a28c5a39991f9ae64986a4c547ac336e7cdc60075889a96f5c36e50"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-xv6iepvh/native-program",
+      "size": 2020904,
+      "sha256": "33aba20210bfde139b2c38bb10bc808f6f5629aa6ea0dd7b9c6894349630dc68"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-0hlljx0r/program",
+      "size": 8648816,
+      "sha256": "74234bdb3218f7f974b93bd05857f5f85ba36a278f52b2b43d7665616c5be56d"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-7owisj12/program",
+      "size": 8648776,
+      "sha256": "2f322ec9555e220b765aab3ac4160fc150c6ccff0bc138f753abf9c702bf4691"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-8t7gsqoq/program",
+      "size": 8648808,
+      "sha256": "3729f345ea7aa34cd94f24168cfa862d825a21a097a27759158f3cb92b946665"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-ryc5v8mh/program",
+      "size": 8648800,
+      "sha256": "4e28cd0d365da5e21becd04980ec522cdcfdeae32b0717987e11c9915f884034"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-9_cm3bx6/native-program",
+      "size": 1991648,
+      "sha256": "dad3664e7647d61a42b3378dd994e8aa5e15671a49e9c0838f1b4a72c2bf69d1"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-ikklbbn6/native-program",
+      "size": 1991648,
+      "sha256": "06a126cc92c8d1ce6722fbc68a146e435c3a9e6ad7e4d9273359e32df17767ed"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-ry_3mp0g/native-program",
+      "size": 1991648,
+      "sha256": "8c7d3c74fdfdac08ec9686dfad565d4589a0b3626c25061bdd68923ded66c856"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-wxy1fnd_/native-program",
+      "size": 1991648,
+      "sha256": "c0e3b47fb20110f16905e35da2e70c91142d173dbd96894b42aa4177f5ea26f1"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-0sd04cqk/program",
+      "size": 8644552,
+      "sha256": "ef8908e24f861356d540b6ef000a85c711a1065236432d47f3d93f859dd2ea0c"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-hfg8jqc8/program",
+      "size": 8644304,
+      "sha256": "05b5dc8dae143b7ce18aaa56100ef43feab651ae59a246044737c992cc8b6e8b"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-r78m6k7d/program",
+      "size": 8644336,
+      "sha256": "a4d560bf9b7a804d71e6b8c02ccbc6fe928d52991a285036c290e921df952ef9"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vm-2biz_h8h/native-program",
+      "size": 1975664,
+      "sha256": "15421b1f311e4f25bba2d9cf00477a67803a032ec25c4dbbc7a7b7a207ec3190"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vm-6_95wcj5/native-program",
+      "size": 1996472,
+      "sha256": "866497efb6bfc61b78996dca39e1fbbb096b10a58edb3801a3723ce7bdf162da"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vm-lz28dfst/native-program",
+      "size": 1976608,
+      "sha256": "8972b4f7b20c1ba82625f41bf88315392593a111d7f6b60aae239ec39f0c1481"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vm-vm5genvo/native-program",
+      "size": 1996120,
+      "sha256": "8e64cee15daec2968bc40be29213cb745906b07f943c2750cfbaa7ee485ce9aa"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vqwzpvrt/program",
+      "size": 8644304,
+      "sha256": "9aa435e1d1a99e3723fd71dec993a059c2bc9afc9085ed0c522b96953daa8a08"
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-gtjdmlp7/native-program",
+      "size": 1980608,
+      "sha256": "b0d694222616a48d2fd9c7aab2d81d35c65c459445f8afcba12d2a0a73533df7"
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-lmkesmzu/native-program",
+      "size": 1980608,
+      "sha256": "58cc35735fb8ed1da60a6bcbc3420937d27ca8c2f04283e565c95d0c82509f03"
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-mq4y91s5/native-program",
+      "size": 1956504,
+      "sha256": "86b86b2df7a415645789f3645b9a1564f64eadc11d7fa4227a846d6d3406ba38"
+    }
+  ],
+  "custody": {
+    "source_byte_manifest_available": false,
+    "compiler_images_retained": false
+  },
+  "size": 21735606,
+  "sha256": "0874a30a70cf1ebe4532751613488001e06494a38a3619baa3a6cee3d0f3c340",
+  "members": 926,
+  "compiler": [
+    "clang"
+  ],
+  "release_gate_passed": false,
+  "scope": "I accept this C-backed component only; complete producer, platform, integration and release gates remain open."
+}

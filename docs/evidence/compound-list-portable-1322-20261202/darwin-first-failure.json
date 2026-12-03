@@ -1,0 +1,73 @@
+{
+  "artifact_id": 15673090911,
+  "members": 837,
+  "size": 56963046,
+  "sha256": "050aab3937997df8236c64d20fe1af585f447efb2c8ca75d158bd1943eb4c1d7",
+  "result": {
+    "product": "b956e74be777a2cbd1b8d788343a88c62b8b6ea6",
+    "observer": "a689b060c9e6ba044cb2401590cbba32a4c7056b",
+    "terminal": true,
+    "targeted_component_passed": false,
+    "original_release_gate_passed": false,
+    "ordinary_shadow_seconds": 10,
+    "fixture_compile_seconds": 300,
+    "commands": [
+      {
+        "label": "compiler-version",
+        "argv": [
+          "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+          "--version"
+        ],
+        "limit_seconds": 30,
+        "terminal": true,
+        "pid": 3228,
+        "timeout": false,
+        "exit_code": 0,
+        "elapsed_seconds": 0.07721958400000517
+      },
+      {
+        "label": "build",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+          "bin/nanoc_c",
+          "nano_virt",
+          "nano_vm",
+          "nvm2c",
+          "nanoisa_dump"
+        ],
+        "limit_seconds": 600,
+        "terminal": true,
+        "pid": 3231,
+        "timeout": false,
+        "exit_code": 0,
+        "elapsed_seconds": 43.598206583999996
+      },
+      {
+        "label": "focused",
+        "argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "-v",
+          "tests.test_compound_list_dispatch"
+        ],
+        "limit_seconds": 1800,
+        "terminal": true,
+        "pid": 4953,
+        "timeout": false,
+        "exit_code": 1,
+        "elapsed_seconds": 54.199806583000026
+      }
+    ],
+    "full_sdk_or_host_library_closure": false,
+    "exception": "AssertionError('focused')",
+    "sources_match": true,
+    "tools_match": true,
+    "images_match": true
+  },
+  "diagnosis": "I reject an emitted unimported reservation helper under strict Clang; this is a product defect, not an infrastructure classification."
+}

@@ -1,4 +1,6 @@
 #include "../bstring_contracts.h"
+#include "../generic_list_operation.h"
+#include "../list_intrinsic_contracts.h"
 /*
  * codegen.c - NanoISA bytecode generation from nanolang AST
  *
@@ -2370,7 +2372,7 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
     /* Generic list operations: list_T_new, list_T_push, list_T_get, list_T_length, list_T_set */
     if (strncmp(name, "list_", 5) == 0 || strncmp(name, "List_", 5) == 0) {
         /* Find the operation suffix */
-        const char *suffix = strrchr(name, '_');
+        const char *suffix = nano_list_operation_suffix(cg->env, name);
         if (suffix) {
             if (strcmp(suffix, "_free") == 0) {
                 if (extern_find(cg, name) >= 0) return false;
@@ -2380,6 +2382,7 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
                 }
                 Type type = check_expression(args[0], cg->env);
                 const char *element = type == TYPE_LIST_INT ? "int" :
+                    type == TYPE_LIST_BOOL ? "bool" :
                     type == TYPE_LIST_STRING ? "string" :
                     type == TYPE_LIST_TOKEN ? "Token" : NULL;
                 char *owned_element = NULL;
@@ -2438,6 +2441,30 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
                 compile_list_mutation(cg, node, suffix + 1);
                 return true;
             }
+            if ((strcmp(suffix, "_with_capacity") == 0 && argc == 1) ||
+                (strcmp(suffix, "_capacity") == 0 && argc == 1)) {
+                if (extern_find(cg, name) >= 0) return false;
+                bool reserve = !strcmp(suffix, "_with_capacity");
+                const NanoListIntrinsicContract *contract = nano_list_intrinsic_contract(
+                    reserve ? "vm_list_reserve_empty" : "vm_list_capacity");
+                compile_expr(cg, args[0]);
+                if (reserve) {
+                    /* I evaluate capacity once, before publishing the empty receiver. */
+                    uint16_t capacity = local_add(cg, "", node->line);
+                    emit_op(cg, OP_STORE_LOCAL, (int)capacity);
+                    emit_op(cg, OP_ARR_NEW, (int)list_element_tag(cg, name, suffix));
+                    emit_op(cg, OP_DUP);
+                    emit_op(cg, OP_LOAD_LOCAL, (int)capacity);
+                }
+                int32_t external = extern_find(cg, contract->name);
+                if (external < 0) {
+                    register_extern(cg, contract->name, "", contract->argc,
+                                    contract->result, contract->parameters);
+                    external = extern_find(cg, contract->name);
+                }
+                if (external >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)external);
+                return true;
+            }
             if (strcmp(suffix, "_new") == 0 && argc == 0) {
                 /* list_T_new() -> create empty array */
                 emit_op(cg, OP_ARR_NEW, (int)list_element_tag(cg, name, suffix));
@@ -2456,6 +2483,14 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
                 compile_expr(cg, args[0]);
                 compile_expr(cg, args[1]);
                 emit_op(cg, OP_ARR_GET);
+                return true;
+            }
+            if (strcmp(suffix, "_is_empty") == 0 && argc == 1) {
+                if (extern_find(cg, name) >= 0) return false;
+                compile_expr(cg, args[0]);
+                emit_op(cg, OP_ARR_LEN);
+                emit_op(cg, OP_PUSH_I64, (int64_t)0);
+                emit_op(cg, OP_I64_EQ);
                 return true;
             }
             if (strcmp(suffix, "_length") == 0 && argc == 1) {

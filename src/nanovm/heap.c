@@ -677,6 +677,7 @@ VmArray *vm_array_new(VmHeap *heap, uint8_t elem_type, uint32_t initial_capacity
     a->header.buffered = 0;
     a->elem_type = elem_type;
     a->unboxed = vm_array_type_unboxable(elem_type) ? 1u : 0u;
+    a->list_reservation = 0;
     a->length = 0;
     a->capacity = initial_capacity;
     a->elements = NULL;
@@ -697,10 +698,30 @@ VmArray *vm_array_new(VmHeap *heap, uint8_t elem_type, uint32_t initial_capacity
     return a;
 }
 
+bool vm_array_reserve_empty(VmHeap *heap, VmArray *array, uint32_t capacity) {
+    if (!heap || !array || array->header.obj_type != TAG_ARRAY || array->length ||
+        array->elem_type >= TAG_COUNT ||
+        array->unboxed != vm_array_type_unboxable(array->elem_type)) return false;
+    size_t width = array->unboxed ? vm_array_elem_size(array->elem_type) : sizeof(NanoValue);
+    if (!width || capacity > UINT32_MAX / width || capacity > SIZE_MAX / width) return false;
+    if (capacity == array->capacity) { array->list_reservation = 1; return true; }
+    void *replacement = capacity ? calloc(capacity, width) : NULL;
+    if (capacity && !replacement) return false;
+    size_t previous_bytes = (size_t)array->capacity * width;
+    if (array->unboxed) { free(array->packed); array->packed = replacement; }
+    else { free(array->elements); array->elements = replacement; }
+    array->capacity = capacity;
+    array->list_reservation = 1;
+    heap->stats.freed += previous_bytes;
+    heap->stats.allocated += (size_t)capacity * width;
+    if (capacity) heap->stats.allocation_calls++;
+    return true;
+}
+
 /* Returns true on success, false if the array could not grow (overflow or
  * OOM). Callers MUST NOT write past a->length when this returns false. */
 static bool array_grow(VmHeap *heap, VmArray *a) {
-    uint32_t new_cap = a->capacity ? a->capacity * 2 : 4;
+    uint32_t new_cap = a->capacity ? a->capacity * 2 : (a->list_reservation ? 8 : 4);
     size_t esz = a->unboxed ? vm_array_elem_size(a->elem_type) : sizeof(NanoValue);
     /* capacity*2 wraps to 0 for a 2^31-element array; reject rather than
      * realloc(0) and then write out of bounds. */

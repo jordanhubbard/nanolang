@@ -1,0 +1,435 @@
+{
+  "run_id": 47003456816,
+  "job_id": 143902091593,
+  "head": "b956e74be777a2cbd1b8d788343a88c62b8b6ea6",
+  "artifact_id": 15669783934,
+  "size": 4390816,
+  "sha256": "8c0771e4be0e7c15bb962f5219504917ef22af13841fe586903b8824bf867596",
+  "members": 810,
+  "focused_methods": 11,
+  "images": [
+    {
+      "path": "original-bool",
+      "size": 8727368,
+      "sha256": "c63facc7b26b104655a0873282819f283116dbc9e918c7508ef0e3de2e10fbff"
+    },
+    {
+      "path": "test_callable_binding_is_selected_before_arguments-vm-kjow2m7t/native-program",
+      "size": 229224,
+      "sha256": "aa49263b98c41922f342d13b584a7b46e8eab9bcf040f76229d3ca0e2c5f85a2",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_callable_binding_is_selected_before_arguments-yn2_b60o/program",
+      "size": 8723720,
+      "sha256": "132f56e4df43fd66291e2c7416ec94302941cf7bfe1b60671070335aecabd9bd"
+    },
+    {
+      "path": "test_capacity_expression_runs_once-8es0uqzf/program",
+      "size": 8723512,
+      "sha256": "ef885a7eebfc07ed7e5a35a1ab448e7b3257002b730074800f8512bc154649f3"
+    },
+    {
+      "path": "test_capacity_expression_runs_once-vm-bd41q0p0/native-program",
+      "size": 258504,
+      "sha256": "09b381b265c9528fe64fa2f499fbf17af8a502186c2edd5c7a7de9c0a5025b2f",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_declared_compound_names_and_indirect_target-r7kji2x0/program",
+      "size": 8727688,
+      "sha256": "76a0bc374f53185c4fae9b133f8fa4bea2e4547ae0fea3879b384e4abd409d55"
+    },
+    {
+      "path": "test_enum_reserved_list-kuunjhvf/program",
+      "size": 8727792,
+      "sha256": "180eaeda2ffeb14856dc3f0ab3a06c96b915b56e78ddfb562278ead637b7e8fa"
+    },
+    {
+      "path": "test_enum_reserved_list-vm-dkrg5e84/native-program",
+      "size": 304984,
+      "sha256": "ce52c004d9c0b8969fa5387a63b97003e6a01c880a98f280557e3a891afada7e",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_original_boolean_list_fixture-utfzettz/program",
+      "size": 8727480,
+      "sha256": "7b0d1d892acd8e95c44fa28c52d567e8e187db1449844e0fbf0c2339ff270e6f"
+    },
+    {
+      "path": "test_original_boolean_list_fixture-vm-iux9sx5_/native-program",
+      "size": 349328,
+      "sha256": "61bf6e89e043dae1dcdf8fef6a6b9a7dc48dffaca10c743ef1b172421707a0a6",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_default_capacity-9zby9ent/program",
+      "size": 8723168,
+      "sha256": "97c0b2b2e55bb260b9caf6e3e148aae1720a33899aa5957a7984c63c10e505a2"
+    },
+    {
+      "path": "test_primitive_default_capacity-j8mbn3_r/program",
+      "size": 8723168,
+      "sha256": "63fbae63408e00ce48d33b9f9afa3f12fcc949cca57dbc80aa2e8a078a6f455f"
+    },
+    {
+      "path": "test_primitive_default_capacity-up7i75nj/program",
+      "size": 8723168,
+      "sha256": "bd0ef4e10496c0816ed141d03592b3b991d2cc41579cc2d05bf49bffa9dd387e"
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-1n75inkz/native-program",
+      "size": 235664,
+      "sha256": "042f8171114e74887d2cc7ebb9615a3a23ec38245df0bc6a43c582ced435c3c8",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-m18zvox0/native-program",
+      "size": 235384,
+      "sha256": "731c96fa71c08dd537056e5e684c8d317f63c4760040ce3893d741e82f4692e7",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-oc16169z/native-program",
+      "size": 235664,
+      "sha256": "36fd90682b6c56b4949ead6658792b4485c3d26afd4534ee323fa30f4a8211d0",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-0wxauavs/program",
+      "size": 8727408,
+      "sha256": "c63833268cffd3122bb3281112f3c6cc1f327b880fe0b8787c5d5c50c10cee7f"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-35e6auxl/program",
+      "size": 8727408,
+      "sha256": "7d8ca9c36d1936f67220625f2a6f2e47fe1345aad2111f383e5041ddebead40e"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-69gzij06/program",
+      "size": 8727408,
+      "sha256": "1c414d67ad346b0918bb27ef7a0890b348c0d364033f694bdb91bc2ddde6ddfd"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-9n9z2tgb/program",
+      "size": 8727408,
+      "sha256": "fd7609787127cfcbba33b7b46bb0929ec22650024697ab7716dada25fd277981"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-avsx7v_3/program",
+      "size": 8727408,
+      "sha256": "6d449b399c99b1351343180e496246fc6b191b67678975eb3dfb49a0e8319e61"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-j8l39q2q/program",
+      "size": 8727408,
+      "sha256": "2c1f748ec5cb079275f6c52460c528d32d00d125a17528b29cfdce651ccb376e"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-mb4xldkc/program",
+      "size": 8727408,
+      "sha256": "ae27f4b23eb5d89c3981a569b81e8d7cb733721dc521a702123131da8ce52b1d"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-qtmx68t6/program",
+      "size": 8727408,
+      "sha256": "fa207f05f0ba48fe1d7fb502f575696b056385c8e499a3f115a27155db845519"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-snw6iob5/program",
+      "size": 8727408,
+      "sha256": "9e537c12ddd8abcd976a3dd79544e49102bb03e544e0edead128a10d00102135"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-sszv5105/program",
+      "size": 8727408,
+      "sha256": "4384b239d59e2e8090c195b398a866394d9ae262da6db36da58184b671705752"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-v58_29pq/program",
+      "size": 8727408,
+      "sha256": "fb22cb29618f461157c7aef12f7347771169beb93abe98a6b3d2e7cbe78b7def"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-166t1cxl/native-program",
+      "size": 300784,
+      "sha256": "0198af2a9637438b2bf69dc2af73017212c06a7053dce4237eeea67e689b5ff9",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-9pe33h6h/native-program",
+      "size": 300784,
+      "sha256": "1bc8cb129a9cb2a4ed28d31ff4cb2f23df5e61ca830df3089335794d4999d01b",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-_vnkfxdv/native-program",
+      "size": 300936,
+      "sha256": "90711ea6c127f995ca2395361c9de75b6b3567846d3e56b3a376e64340a3c52e",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-cnwjgd7n/native-program",
+      "size": 294480,
+      "sha256": "ee8a4546af453832d1f8fd4abc11e4079e4cf94d82042253919254a6b607b3fb",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-g7w5wami/native-program",
+      "size": 294480,
+      "sha256": "9ac3dbbc8ae46687ff3aa20cf7e92d0df62411d78918abaade4d1b45d1e5c843",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-is6x_t8c/native-program",
+      "size": 300784,
+      "sha256": "d59233f6e80596c87f1ce09c75a4a85c747f9dbc75aba5abf3b476cf95ce8db0",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-khngs2ml/native-program",
+      "size": 300936,
+      "sha256": "1447d5c7c0c0b0fcb3fb73a340efa1a5236961a2d4e11f48eb374d59a578f07a",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-n0bhwy_i/native-program",
+      "size": 294480,
+      "sha256": "91a8d2ecdda933b8782ea0e33a00c4ab7243972b20c8d22e87a21cdee3c869fb",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-nx958ya0/native-program",
+      "size": 294480,
+      "sha256": "8aa9263025bdf1472c044ef438fa59a728ad8df10d7a3d317392bb6e47cbc370",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-q369ltam/native-program",
+      "size": 300936,
+      "sha256": "1f1813da6a51d7b33675027bef89a58226356725bec0b98dfcef06bec20751e1",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-q_s37u4o/native-program",
+      "size": 300936,
+      "sha256": "6106b2d12c0371d1e9d834a0bbe677c84faa3fe62c4f44ba39078a0a9f630a39",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-qku2y1z3/native-program",
+      "size": 300784,
+      "sha256": "d7675c1b27b5818602bc7d852bb6192e7ff0b574ee6d2abfbde01c39d9347f99",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_primitive_reserved_capacity-zagpeswr/program",
+      "size": 8727408,
+      "sha256": "de0f78405811e5147e62d50a998b8929f3c3538cf267536547e0dbee3e74bd73"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-ahschmnd/program",
+      "size": 8727712,
+      "sha256": "7ef646c363a3fd7762bed21896c6a91347e912cf646de2531939157eef4a0e34"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-dm9xbl96/program",
+      "size": 8727752,
+      "sha256": "c578067ba2f677060ed400cd53f419435170099a1f701f6574e6e7c5d39fb19d"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-fkp71wd5/program",
+      "size": 8727736,
+      "sha256": "ce810487ca5e6562c2e01a1ff9b323702cfe5f9bfccd58ed3aab66cc7f4673fa"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-nyakeoej/program",
+      "size": 8727752,
+      "sha256": "bda98aaa332f1d5bb3ae917ca5e72e24fe14a0cc728646d39a1bf3919ad82ec8"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-1zmyixbc/native-program",
+      "size": 286968,
+      "sha256": "161a1a5dfc60fa0eb66e8b60418b42c829a0680fd1ca5b1309edf34ff47de31b",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-cy3jt5q5/native-program",
+      "size": 286968,
+      "sha256": "a9262c9aa229f0d99a3f66a8ef430e1ac87114e116ae59814fe4cf2b0d2b441e",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-rr4tk9_v/native-program",
+      "size": 286968,
+      "sha256": "921f29b4da4943713b02b81cb4e01c930ab6b9bd71ff991f42f29b8bf5c6e4e7",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-ul1bebcn/native-program",
+      "size": 286968,
+      "sha256": "27ab270988c4c5d117c94c9abd282b75668a439a37f17cebdba9c568c3d2d32b",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-bh63_h1p/native-program",
+      "size": 255352,
+      "sha256": "e8590ae0af17c7e956dcfa4c9c86416adbeb1d6c86dcf64a7c2e12fad1d2c668",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-n2gq2ghv/native-program",
+      "size": 255352,
+      "sha256": "2c320c9479ba0ab135d8882b0e5a5e9d6d690ca39f40dbc7735c7bcbe0f900e6",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-tyb9cekx/native-program",
+      "size": 245248,
+      "sha256": "61af99a3cf9f4ab0e968eaa267417cd39d6a23a4ed61fef9106b1b001ee2669b",
+      "needed": [
+        "libasan.so.8",
+        "libm.so.6",
+        "libubsan.so.1",
+        "libc.so.6"
+      ]
+    }
+  ],
+  "positive_modules": 26,
+  "passed_cseed_reports": 24,
+  "passed_cseed_shadows": 40,
+  "expected_failed_shadow_reports": 1,
+  "recorded_commands": 163,
+  "passed_commands": 156,
+  "expected_frontend_refusals": 7,
+  "preserved_sentinels": 15,
+  "source_byte_manifest_available": false,
+  "compiler_images_retained": false,
+  "scope": "I verify a targeted hosted Linux component, not full source/tool custody or a release gate.",
+  "release_gate_passed": false
+}

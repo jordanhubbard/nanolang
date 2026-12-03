@@ -9,6 +9,7 @@
 #include "generic_bindings.h"
 #include "native_type_key.h"
 #include "module_symbol.h"
+#include "generic_list_operation.h"
 
 /* Use json_diagnostics without including json_diagnostics.h (DiagnosticSeverity conflict
  * with compiler_schema.h). Declare only what we need via extern. */
@@ -1347,7 +1348,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
             /* Special handling for generic list get functions: List_TypeName_get */
             const char *func_name = expr->as.call.name;
             if (func_name && (!strncmp(func_name, "List_", 5) || !strncmp(func_name, "list_", 5))) {
-                const char *func_suffix = strrchr(func_name, '_');
+                const char *func_suffix = nano_list_operation_suffix(env, func_name);
                 if (func_suffix && strcmp(func_suffix, "_get") == 0) {
                     /* Extract type name: "List_MyToken_get" -> "MyToken" */
                     const char *type_start = func_name + 5;  /* Skip "List_" */
@@ -4010,7 +4011,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 const char *func_name = expr->as.call.name;
                 if (func_name && strncmp(func_name, "list_", 5) == 0) {
                     /* Find the last underscore to identify the operation */
-                    const char *func_suffix = strrchr(func_name, '_');
+                    const char *func_suffix = nano_list_operation_suffix(env, func_name);
                     if (func_suffix) {
                         /* Extract type name: "list_MyType_new" -> "MyType" */
                         const char *type_start = func_name + 5;  /* Skip "list_" */
@@ -4048,16 +4049,34 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                              "list_%s%s", owner_name, func_suffix);
                                     free(expr->as.call.name);
                                     expr->as.call.name = bound;
-                                    func_suffix = strrchr(bound, '_');
+                                    func_suffix = bound + 5 + owner_length;
                                     free(type_name);
                                     type_name = element;
                                 }
                                 /* Type check based on the operation */
                                 const char *operation = func_suffix + 1;  /* Skip the '_' */
                                 
-                                /* Type check arguments */
+                                /* I validate newly admitted compound calls before lowering them. */
+                                bool constructor = !strcmp(operation, "with_capacity");
+                                bool receiver = !strcmp(operation, "is_empty") || !strcmp(operation, "capacity");
+                                if ((constructor || receiver) && expr->as.call.arg_count != 1) {
+                                    emit_context_error("E003 ARITY MISMATCH", expr->line, expr->column, 1,
+                                        "I require one argument for this compound list operation.",
+                                        "Pass a capacity integer or a matching list receiver.");
+                                    free(type_name);
+                                    return TYPE_UNKNOWN;
+                                }
                                 for (int i = 0; i < expr->as.call.arg_count; i++) {
-                                    check_expression(expr->as.call.args[i], env);
+                                    Type actual = check_expression(expr->as.call.args[i], env);
+                                    const char *element = receiver ? get_nominal_list_element_name(expr->as.call.args[i], env) : NULL;
+                                    if ((constructor && actual != TYPE_INT) ||
+                                        (receiver && (actual != TYPE_LIST_GENERIC || !element || strcmp(element, type_name)))) {
+                                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                            "I require the declared compound list operand type.",
+                                            "Pass an integer capacity or a list of this declared element type.");
+                                        free(type_name);
+                                        return TYPE_UNKNOWN;
+                                    }
                                 }
                                 
                                 /* Return appropriate type based on operation */
