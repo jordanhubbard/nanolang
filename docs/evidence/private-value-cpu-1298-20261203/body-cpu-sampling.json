@@ -1,0 +1,26 @@
+[
+  {
+    "phase": "dispatch-start",
+    "event": {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 3977,
+      "clock_ok": true,
+      "monotonic_seconds": 197,
+      "monotonic_nanoseconds": 369200000,
+      "value": 10
+    },
+    "child_identity": " 1979 /Users/runner/work/nanolang/nanolang/bin/nanoc_c\n",
+    "sampler_pid": 3982,
+    "argv": [
+      "/usr/bin/sample",
+      "3977",
+      "8",
+      "10",
+      "-file",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/dispatch-start.sample.txt"
+    ],
+    "before_launch_ns": 197397179000,
+    "after_launch_ns": 197403386000
+  }
+]

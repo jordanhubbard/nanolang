@@ -1,0 +1,17 @@
+{
+  "candidate": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "actual_claude_approved": true,
+  "sources_unchanged_during_review": true,
+  "source_sha256": {
+    "scripts/ci_private_value_cleanup.py": "4d5c3309aee4ef9df46a9c5d782c5ce7ad4bbe6e9a99598decc0c12072ca2456",
+    ".github/workflows/private-value-cleanup.yml": "4f89f36fea5d0e465fe9341e02a92984d304c907276c0cba60fcae0144663b32",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/private-value-cleanup-1298-20261203/check-prefix-reader.py": "a1c685dbda6ba60cd80bfce40f534cdd7afcb6151dcc5cda629d1a516124cbdd"
+  },
+  "synthetic_control_count": 14,
+  "native_product_executed_locally": false,
+  "qualification": false,
+  "release_accepted": false
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "runtime-cleanup",
+  "cwd": "/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202",
+  "head": "e6ec2c54e954291724d3b3641576690896760f48",
+  "started_at": "2026-12-03T19:48:50.527992+00:00",
+  "seconds": 72.1707560950017,
+  "pid": 1811842,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "c08ad69ebabcbda1f93594d69a38a1f272e17596d252f81b9665dae634e9b605",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/ci_private_value_cleanup.py": "8e1fcb9958d2dfe6441453f4ccc7143f8765c32f5dfa10ae95f596d737f61a23",
+    ".github/workflows/private-value-cleanup.yml": "4f89f36fea5d0e465fe9341e02a92984d304c907276c0cba60fcae0144663b32",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/private-value-cleanup-1298-20261203/check-prefix-reader.py": "67e5fa421837a6e1f8e8def62ae6d9aec1ed3431d4abbb53a65e6c362e2e7cad"
+  },
+  "source_before_sha256": {
+    "scripts/ci_private_value_cleanup.py": "8e1fcb9958d2dfe6441453f4ccc7143f8765c32f5dfa10ae95f596d737f61a23",
+    ".github/workflows/private-value-cleanup.yml": "4f89f36fea5d0e465fe9341e02a92984d304c907276c0cba60fcae0144663b32",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/private-value-cleanup-1298-20261203/check-prefix-reader.py": "67e5fa421837a6e1f8e8def62ae6d9aec1ed3431d4abbb53a65e6c362e2e7cad"
+  },
+  "sources_unchanged": true
+}

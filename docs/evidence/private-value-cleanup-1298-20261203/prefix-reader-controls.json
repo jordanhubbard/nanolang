@@ -1,0 +1,62 @@
+{
+  "synthetic_only": true,
+  "native_product_executed": false,
+  "checks": [
+    {
+      "case": "live-prefix-with-later-symbol-processing",
+      "passed": true
+    },
+    {
+      "case": "nine-before-ack",
+      "refused": true
+    },
+    {
+      "case": "nine-after-ack",
+      "refused": true
+    },
+    {
+      "case": "duplicate-report",
+      "refused": true
+    },
+    {
+      "case": "different-parent",
+      "refused": true
+    },
+    {
+      "case": "changed-birth",
+      "refused": true
+    },
+    {
+      "case": "decreasing-cpu",
+      "refused": true
+    },
+    {
+      "case": "foreign-stack-pid",
+      "refused": true
+    },
+    {
+      "case": "missing-interrupt",
+      "refused": true
+    },
+    {
+      "case": "ack-after-deadline",
+      "refused": true
+    },
+    {
+      "case": "ack-before-interrupt",
+      "refused": true
+    },
+    {
+      "case": "ack-without-live-after-bracket",
+      "refused": true
+    },
+    {
+      "case": "foreign-supervisor",
+      "refused": true
+    },
+    {
+      "case": "failed-short-control",
+      "refused": true
+    }
+  ]
+}

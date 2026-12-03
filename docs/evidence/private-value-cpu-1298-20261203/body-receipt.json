@@ -1,0 +1,10 @@
+{
+  "run": 47181098539,
+  "head": "e6ec2c54e954291724d3b3641576690896760f48",
+  "artifact": 15760994531,
+  "sha256": "8d2e84c4b476a9c0cdec245c408608f9aa566a9c84d67ee86a1193e5b4f2b9fb",
+  "bytes": 83257331,
+  "members": 83,
+  "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/cpu-run-47181098539/15760994531.zip",
+  "release_accepted": false
+}

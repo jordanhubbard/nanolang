@@ -1,0 +1,23 @@
+{
+  "product": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "observer": "e6ec2c54e954291724d3b3641576690896760f48",
+  "provider_artifact": 15761473180,
+  "provider_zip_bytes": 73685057,
+  "provider_zip_sha256": "05d2f7c7cfc613bf2714421f4ac2f23aed50a14dafaccdfea17e1d83caa72880",
+  "command_seconds": 300,
+  "shadow_seconds": 10,
+  "cpu_sample_window_milliseconds": 9000,
+  "blocked_control_ready_handshake": true,
+  "run_count": 1,
+  "observation_passed": true,
+  "original_release_gate_passed": false,
+  "paired_speedup_accepted": false,
+  "complete_sdk_or_executed_host_closure": false,
+  "parent_pid": 1979,
+  "command_exit_code": 1,
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true,
+  "hosts_match": true,
+  "terminal": true
+}

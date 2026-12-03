@@ -1,0 +1,116 @@
+{
+  "id": 144520263650,
+  "run_id": 47181098539,
+  "workflow_name": "My private Value-copy seed CPU observation",
+  "head_branch": "work/5.1-current-copy-census-1298-20261203",
+  "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47181098539",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOP5bOts8AAAAhphQ34g",
+  "head_sha": "e6ec2c54e954291724d3b3641576690896760f48",
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144520263650",
+  "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47181098539/job/144520263650",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-03T19:05:23Z",
+  "started_at": "2026-12-03T19:05:27Z",
+  "completed_at": "2026-12-03T19:08:08Z",
+  "name": "My exact retained Darwin C seed at original limits",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-03T19:05:27Z",
+      "completed_at": "2026-12-03T19:05:28Z"
+    },
+    {
+      "name": "Require my hosted worker",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-03T19:05:28Z",
+      "completed_at": "2026-12-03T19:05:28Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-03T19:05:28Z",
+      "completed_at": "2026-12-03T19:05:41Z"
+    },
+    {
+      "name": "Admit my original storage floor",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-03T19:05:41Z",
+      "completed_at": "2026-12-03T19:05:42Z"
+    },
+    {
+      "name": "Install my Darwin prerequisites",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-03T19:05:42Z",
+      "completed_at": "2026-12-03T19:05:52Z"
+    },
+    {
+      "name": "Select my qualified compiler and SDK",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-03T19:05:52Z",
+      "completed_at": "2026-12-03T19:05:57Z"
+    },
+    {
+      "name": "Retain my exact observation controller",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-03T19:05:57Z",
+      "completed_at": "2026-12-03T19:05:59Z"
+    },
+    {
+      "name": "Observe my exact retained image once without changing original limits",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-03T19:05:59Z",
+      "completed_at": "2026-12-03T19:07:50Z"
+    },
+    {
+      "name": "Retain my actual observation and any refusal",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-03T19:07:50Z",
+      "completed_at": "2026-12-03T19:07:58Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-03T19:07:58Z",
+      "completed_at": "2026-12-03T19:08:00Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-03T19:08:00Z",
+      "completed_at": "2026-12-03T19:08:06Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144520263650",
+  "labels": [
+    "xcode-27"
+  ],
+  "runner_id": 1000242982,
+  "runner_name": "GitHub Actions 1000242982",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

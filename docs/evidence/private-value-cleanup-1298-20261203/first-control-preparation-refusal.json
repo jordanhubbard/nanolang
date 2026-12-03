@@ -1,0 +1,1 @@
+{"synthetic_only":true,"native_product_executed":false,"refusal":"My initial synthetic phase fixture used spaced JSON; the actual compact event prefix was absent, so the reader refused before publication. I correct only the fixture encoding."}

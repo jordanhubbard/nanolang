@@ -1,0 +1,60 @@
+{
+  "frozen_revision": "b249466a473a21def789c3396b9a34a9ddf10d2d",
+  "frozen_path": "docs/evidence/current-packed-copy-1298-20261203/read-current-cpu.py",
+  "frozen_sha256": "077295846e7da1bead6d2f9eaf8a39245e154789c769ece62b016067c5691feb",
+  "adapted_sha256": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+  "frozen_assertions": 81,
+  "adapted_assertions": 81,
+  "exact_substitutions": [
+    [
+      "af4c62e10e2559c49494c393586d046fce39ca8d",
+      "08e38a2a83a6981ababd0f587c5d19676a07e0c6"
+    ],
+    [
+      "cedb7316514a662f69fe633bb317caa3fbff86bb",
+      "e6ec2c54e954291724d3b3641576690896760f48"
+    ],
+    [
+      "47037966683",
+      "47181098539"
+    ],
+    [
+      "144018851128",
+      "144520263650"
+    ],
+    [
+      "59cbdb4c057afb59f321fcb3e9477c14c268d36189890e6afc96c1494d3c8683",
+      "05d2f7c7cfc613bf2714421f4ac2f23aed50a14dafaccdfea17e1d83caa72880"
+    ],
+    [
+      "'current-emitter-cpu-'",
+      "'private-value-cpu-'"
+    ],
+    [
+      "('ci_current_emitter_cpu.py', 'ci_selfhosted_compound_audit.py', 'ci_darwin_emitter_cpu.py')",
+      "('ci_private_value_cpu.py', 'ci_current_emitter_cpu.py', 'ci_selfhosted_compound_audit.py', 'ci_darwin_emitter_cpu.py')"
+    ],
+    [
+      "'observer.py' if name == 'ci_current_emitter_cpu.py'",
+      "'observer.py' if name == 'ci_private_value_cpu.py'"
+    ],
+    [
+      "73683092",
+      "73685057"
+    ],
+    [
+      "15690877120",
+      "15761473180"
+    ],
+    [
+      "47043201704",
+      "47171708592"
+    ],
+    [
+      "144036453853",
+      "144486543324"
+    ]
+  ],
+  "native_execution": false,
+  "release_accepted": false
+}
