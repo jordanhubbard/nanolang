@@ -1,0 +1,54 @@
+test_malformed_local_tag_header_refuses_before_push (tests.test_release_publication.PublicationShellTest.test_malformed_local_tag_header_refuses_before_push) ... 
+  test_malformed_local_tag_header_refuses_before_push (tests.test_release_publication.PublicationShellTest.test_malformed_local_tag_header_refuses_before_push) (mutation={'local_internal_name': 'v5.0.0'}) ... FAIL
+  test_malformed_local_tag_header_refuses_before_push (tests.test_release_publication.PublicationShellTest.test_malformed_local_tag_header_refuses_before_push) (mutation={'local_object_type': 'tag'}) ... FAIL
+  test_malformed_local_tag_header_refuses_before_push (tests.test_release_publication.PublicationShellTest.test_malformed_local_tag_header_refuses_before_push) (mutation={'local_direct_target': '0000000000000000000000000000000000000000'}) ... FAIL
+
+======================================================================
+FAIL: test_malformed_local_tag_header_refuses_before_push (tests.test_release_publication.PublicationShellTest.test_malformed_local_tag_header_refuses_before_push) (mutation={'local_internal_name': 'v5.0.0'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 564, in test_malformed_local_tag_header_refuses_before_push
+    self.refuse("direct candidate annotation")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 301, in refuse
+    result = self.invoke("--publish-handoff", str(self.handoff_path), success=False)
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 273, in invoke
+    self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : I published; my root remains open. Receipt: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/publication-handoff-1280-20261203/nano-publication-lycz_54u/external/handoff.json.publication.json
+
+
+======================================================================
+FAIL: test_malformed_local_tag_header_refuses_before_push (tests.test_release_publication.PublicationShellTest.test_malformed_local_tag_header_refuses_before_push) (mutation={'local_object_type': 'tag'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 564, in test_malformed_local_tag_header_refuses_before_push
+    self.refuse("direct candidate annotation")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 301, in refuse
+    result = self.invoke("--publish-handoff", str(self.handoff_path), success=False)
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 273, in invoke
+    self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : I published; my root remains open. Receipt: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/publication-handoff-1280-20261203/nano-publication-lycz_54u/external/handoff.json.publication.json
+
+
+======================================================================
+FAIL: test_malformed_local_tag_header_refuses_before_push (tests.test_release_publication.PublicationShellTest.test_malformed_local_tag_header_refuses_before_push) (mutation={'local_direct_target': '0000000000000000000000000000000000000000'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 564, in test_malformed_local_tag_header_refuses_before_push
+    self.refuse("direct candidate annotation")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 301, in refuse
+    result = self.invoke("--publish-handoff", str(self.handoff_path), success=False)
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 273, in invoke
+    self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : I published; my root remains open. Receipt: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/publication-handoff-1280-20261203/nano-publication-lycz_54u/external/handoff.json.publication.json
+
+
+----------------------------------------------------------------------
+Ran 1 test in 37.359s
+
+FAILED (failures=3)

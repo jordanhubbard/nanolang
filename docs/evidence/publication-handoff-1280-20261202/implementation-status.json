@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "hermetic implementation tests passed; actual source review and adoption pending",
+  "tested_baseline": "97aa3cfa1c3b55b363919e5581c55ed6263635a3",
+  "publication_shell_tests": {
+    "methods": 57,
+    "seconds": 181.35,
+    "passed": true,
+    "command": "python3 -m unittest -v tests.test_release_publication",
+    "real_tag_push_release_actions": false
+  },
+  "original_release_gate_tests": {
+    "methods": 34,
+    "seconds": 18.762,
+    "passed": true,
+    "unchanged": true,
+    "initial_failure": "Sparse checkout omitted tracked docs/evidence/delivery-split-20261128/snapshots/issues-before.json; I restored it from HEAD without changing tests."
+  },
+  "negative_controls": [
+    "Stale published receipt survived constructor refusal.",
+    "UTF-16 handoff passed despite the UTF-8 contract.",
+    "Three malformed local annotations passed publication simulation.",
+    "The tag push omitted --no-follow-tags."
+  ],
+  "source_sha256": {
+    "scripts/release.sh": "1185fe7cec967dfc8e9c98590681bf66ad768e673dcd146dff3cbabe285fa22c",
+    "skills/releasing/lib/publication.py": "d9f34a92de404f2203edad24a90617735dc88b75b72836eaf77ad7198562760b",
+    "skills/releasing/publish_handoff.py": "eaa9c784a77ce9f543db3c345a2179ca5011f0e101fc1897cd3cc2a7d0aa895c",
+    "tests/test_release_publication.py": "6ffa0a960124526a77536c7b93cb88a384e97cf4dcec7fdc7264b43489c64064",
+    "skills/releasing/lib/scope.py": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac",
+    "tests/test_release_gates.py": "759ae7cadfc6e4a7d51a8d95db91e52b3d2886184b0cd7ff1693e0aa548d7fa0",
+    "docs/RELEASE_DELIVERY_PLAN.json": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+    ".github/merge-gates.json": "d63fad8615c44a33b068c2460b0ac38893fb390a6611a81d63222f6ddebd41aa",
+    "docs/RELEASE_SCOPE_SUPPLEMENT.json": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+    "Makefile.gnu": "e4222d304b4b904fe19877df400ce558643d31947289c137eae95bf768798b90"
+  },
+  "retained_files": [
+    {
+      "path": "initial-shell-tests.log",
+      "bytes": 5543,
+      "sha256": "ba4fd998bf8859c9e92c63b4eca9f296483963879b92db1477682624339fb0d1"
+    },
+    {
+      "path": "full-shell-tests.log",
+      "bytes": 8060,
+      "sha256": "8f7b4aeaae3fc09431d6b8877e18254062bdea98f923cbd9a040d59af35d4f50"
+    },
+    {
+      "path": "final-shell-tests.log",
+      "bytes": 8374,
+      "sha256": "3cfa07cfefd07b5e3a9c74c05b537e0d44c657ec3ac84f282a7d0d5ec8719af8"
+    },
+    {
+      "path": "stale-receipt-before.log",
+      "bytes": 1014,
+      "sha256": "52b983dfdf8a5fe4f0115147ab1ae08a93ca562dc7f8675a6521c3b176d845c2"
+    },
+    {
+      "path": "utf8-before.log",
+      "bytes": 1425,
+      "sha256": "28fdb0c3334dadb2806371f3497226ab8acf7667babb1c47e472406dfa1aaa69"
+    },
+    {
+      "path": "local-tag-before.log",
+      "bytes": 5193,
+      "sha256": "78e98f5abcc6a0a7dffaeacb99fe9fd3a8fca5b17ed6608c9d0a395343ddd8e9"
+    },
+    {
+      "path": "follow-tags-before.log",
+      "bytes": 959,
+      "sha256": "1761e3b9a5a2b789ae7ddd02b3041c8b61b9b09b7537179829a3c87002ca4b3c"
+    },
+    {
+      "path": "receipt-controls-after.log",
+      "bytes": 453,
+      "sha256": "771cb6693057cb890b1b28a83a49ba3258a13c0f0718591a37e83ea66b2898fc"
+    },
+    {
+      "path": "existing-release-gates.log",
+      "bytes": 7652,
+      "sha256": "d5ce742d91891dd9ecade6ef1cf25f4f2312dd01f35760936ab9282c79d65b5a"
+    },
+    {
+      "path": "existing-release-gates-restored.log",
+      "bytes": 6135,
+      "sha256": "960030a73c58d648fd0b497002345cad44297f67cb887c2d4b2d1e9d6ee892e0"
+    },
+    {
+      "path": "source-guards.json",
+      "bytes": 734,
+      "sha256": "06d2219829d29606ab3981da0036505f1a0cd6f9d1add1773c999445845b75e0"
+    }
+  ],
+  "source_review_completed": false,
+  "evidence_semantics": "attested; not machine verified",
+  "reviewer_independence": "not machine verified",
+  "real_final_candidate_qualified": false,
+  "real_publication_executed": false,
+  "release_root_closed": false,
+  "release_goal_complete": false
+}

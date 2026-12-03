@@ -1,0 +1,19 @@
+test_handoff_must_be_utf8_json (tests.test_release_publication.PublicationShellTest.test_handoff_must_be_utf8_json) ... FAIL
+
+======================================================================
+FAIL: test_handoff_must_be_utf8_json (tests.test_release_publication.PublicationShellTest.test_handoff_must_be_utf8_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 627, in test_handoff_must_be_utf8_json
+    self.invoke("--verify-handoff", str(self.handoff_path), success=False, rewrite=False)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 267, in invoke
+    self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : I verified_for_publication; my root remains open. Receipt: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/publication-handoff-1280-20261203/nano-publication-p8kl46y0/external/handoff.json.verification.json
+
+
+----------------------------------------------------------------------
+Ran 1 test in 3.247s
+
+FAILED (failures=1)
