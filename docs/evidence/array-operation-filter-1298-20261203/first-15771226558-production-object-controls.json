@@ -1,0 +1,223 @@
+{
+  "function_sha256": {
+    "baseline": "b4d1dfa53f90dc41eea3394e809596a4232583bc74313cf872e066b0c98dce11",
+    "candidate": "7f5fa2de174f6506ba116c6492bcaffa5813ec9b0591fb0ebe2e8a844dee2c92",
+    "disabled": "b4d1dfa53f90dc41eea3394e809596a4232583bc74313cf872e066b0c98dce11"
+  },
+  "baseline_equals_disabled": true,
+  "candidate_differs": true,
+  "unrelocated_function_bytes_only": true,
+  "assembly_byte_load_regex_matched": true,
+  "assembly_regex_is_not_mode_proof": true,
+  "compile_flags": {
+    "baseline": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+        ]
+      }
+    },
+    "candidate": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+        ]
+      }
+    },
+    "disabled": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+        ]
+      }
+    }
+  },
+  "production_object_sanitizer_symbols_checked": true
+}

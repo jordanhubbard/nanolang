@@ -1,0 +1,223 @@
+{
+  "function_sha256": {
+    "baseline": "fe973d18d69be4639592519058fac3d940f241a8bac150deb87bcef77c854f81",
+    "candidate": "d958350b2d50cd5b1d72ddf30f7b4b5e95a9846ac21874149293485a5dd4be73",
+    "disabled": "fe973d18d69be4639592519058fac3d940f241a8bac150deb87bcef77c854f81"
+  },
+  "baseline_equals_disabled": true,
+  "candidate_differs": true,
+  "unrelocated_function_bytes_only": true,
+  "assembly_byte_load_regex_matched": true,
+  "assembly_regex_is_not_mode_proof": true,
+  "compile_flags": {
+    "baseline": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer"
+        ]
+      }
+    },
+    "candidate": {
+      "actual": {
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-MMD",
+          "-MP"
+        ],
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ]
+      },
+      "normalized": {
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer"
+        ],
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer"
+        ]
+      }
+    },
+    "disabled": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+        ]
+      }
+    }
+  },
+  "production_object_sanitizer_symbols_checked": true
+}

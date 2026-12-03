@@ -1,0 +1,43 @@
+{
+  "product": "33204f3a94a0f621cfb6b08cf876f96fd38be05d",
+  "baseline": "c01f192b35ae33a84182469234cd248a7cbfcc11",
+  "profile": "san",
+  "compiler": "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+  "passed": false,
+  "qualification": false,
+  "release_accepted": false,
+  "measured_benefit_accepted": false,
+  "adopted": false,
+  "complete_spawned_tool_or_sdk_closure": false,
+  "positive_leak_detected": true,
+  "fixture_results": {
+    "baseline": {
+      "cases": 1593387,
+      "boundary_cases": 12651,
+      "registry_names": 158,
+      "rejected_initials": 252,
+      "filtered": 0
+    },
+    "candidate": {
+      "cases": 1593387,
+      "boundary_cases": 12651,
+      "registry_names": 158,
+      "rejected_initials": 252,
+      "filtered": 1
+    },
+    "disabled": {
+      "cases": 1593387,
+      "boundary_cases": 12651,
+      "registry_names": 158,
+      "rejected_initials": 252,
+      "filtered": 0
+    }
+  },
+  "error": "AssertionError('original-resolution-and-evaluator')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/nanolang/nanolang/scripts/ci_array_operation_filter.py\", line 248, in qualify\n    run('original-resolution-and-evaluator',make('candidate')+['SHELL='+str(root/'scripts/capture_private_value_shell.py'),'test-eval-builtin-resolution','test-eval','nanoc_c','nano_virt','nano_vm'],seconds=600)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/nanolang/nanolang/scripts/ci_array_operation_filter.py\", line 174, in run\n    if success:assert p.returncode==0,label\n                      ^^^^^^^^^^^^^^^\nAssertionError: original-resolution-and-evaluator\n",
+  "terminal": true,
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true,
+  "guard_errors": []
+}

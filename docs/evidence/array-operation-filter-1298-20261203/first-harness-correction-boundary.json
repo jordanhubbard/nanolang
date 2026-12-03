@@ -1,0 +1,10 @@
+{
+  "old_head": "33204f3a94a0f621cfb6b08cf876f96fd38be05d",
+  "only_two_controller_edits": true,
+  "linked_image_all_symbols": true,
+  "production_object_undefined_sanitizer_checks_retained": true,
+  "existing_make_target_selected": "bin/nanoc_c",
+  "positive_leak_assertion_unchanged": true,
+  "original_budgets_assertions_unchanged": true,
+  "native_execution": false
+}

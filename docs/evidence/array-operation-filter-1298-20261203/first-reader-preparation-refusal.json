@@ -1,0 +1,6 @@
+{
+  "reason": "My new reader initially assumes modern Make single quotes; actual Darwin Make uses a backtick opening quote.",
+  "first_readback_accepted": false,
+  "correction": "I retain the exact same missing target identity and accept the two observed exact Make messages only.",
+  "product_or_original_test_changed": false
+}

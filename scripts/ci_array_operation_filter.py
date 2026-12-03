@@ -208,7 +208,7 @@ def qualify():
             row=json.loads(lines[0]);assert row['filtered']==int(role=='candidate') and row['rejected_initials']==252
             assert row['cases']>1000000 and row['boundary_cases']>12000 and row['registry_names']>0
             results[role]=row
-            run(role+'-symbols',[selected['nm'],'-u',binary],source,30)
+            run(role+'-symbols',[selected['nm'],binary],source,30)
             symbols=(out/(role+'-symbols.stdout')).read_bytes()
             assert (b'__asan_init' in symbols)==(args.profile=='san')
             if args.profile=='san':assert b'__ubsan_' in symbols
@@ -245,7 +245,7 @@ def qualify():
         normalized=[{k:v for k,v in row.items() if k!='filtered'} for row in results.values()]
         assert normalized[0]==normalized[1]==normalized[2]
         result['fixture_results']=results
-        run('original-resolution-and-evaluator',make('candidate')+['SHELL='+str(root/'scripts/capture_private_value_shell.py'),'test-eval-builtin-resolution','test-eval','nanoc_c','nano_virt','nano_vm'],seconds=600)
+        run('original-resolution-and-evaluator',make('candidate')+['SHELL='+str(root/'scripts/capture_private_value_shell.py'),'test-eval-builtin-resolution','test-eval','bin/nanoc_c','nano_virt','nano_vm'],seconds=600)
         output=(out/'original-resolution-and-evaluator.stdout').read_text()
         assert 'All eval tests passed!' in output
         capture=json.loads((out/'eval-capture/capture.json').read_text())

@@ -1,0 +1,247 @@
+{
+  "function_sha256": {
+    "baseline": "8b0351c83f4657b3d2a1180398f9e410a90995460953f426029764edb48e91fa",
+    "candidate": "c2fe68d15d5304dcef0d67ce9e02a6a3582fa41fd4fbd0a502a4372df1b48431",
+    "disabled": "8b0351c83f4657b3d2a1180398f9e410a90995460953f426029764edb48e91fa"
+  },
+  "baseline_equals_disabled": true,
+  "candidate_differs": true,
+  "unrelocated_function_bytes_only": true,
+  "assembly_byte_load_regex_matched": true,
+  "assembly_regex_is_not_mode_proof": true,
+  "compile_flags": {
+    "baseline": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+        ]
+      }
+    },
+    "candidate": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+        ]
+      }
+    },
+    "disabled": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O1",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-fsanitize=address,undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+          "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+        ]
+      }
+    }
+  },
+  "production_object_sanitizer_symbols_checked": true
+}

@@ -1,0 +1,199 @@
+{
+  "function_sha256": {
+    "baseline": "150f1146ac5f6be0a6350ed207154a87102773bd2019605af5b79705592e89d3",
+    "candidate": "7f65709a9027c713592e32cc13fa5a93a35976369165ee00445e24fba526e0e5",
+    "disabled": "150f1146ac5f6be0a6350ed207154a87102773bd2019605af5b79705592e89d3"
+  },
+  "baseline_equals_disabled": true,
+  "candidate_differs": true,
+  "unrelocated_function_bytes_only": true,
+  "assembly_byte_load_regex_matched": true,
+  "assembly_regex_is_not_mode_proof": true,
+  "compile_flags": {
+    "baseline": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE"
+        ]
+      }
+    },
+    "candidate": {
+      "actual": {
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-MMD",
+          "-MP"
+        ],
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ]
+      },
+      "normalized": {
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE"
+        ],
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE"
+        ]
+      }
+    },
+    "disabled": {
+      "actual": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+          "-MMD",
+          "-MP",
+          "-UNDEBUG",
+          "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+          "-MMD",
+          "-MP"
+        ]
+      },
+      "normalized": {
+        "tests/test_builtin_array_operation_filter.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+        ],
+        "src/builtins_registry.c": [
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-std=c99",
+          "-g",
+          "-O3",
+          "-ftree-vectorize",
+          "-fPIC",
+          "-Isrc",
+          "-D_GNU_SOURCE",
+          "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+        ]
+      }
+    }
+  },
+  "production_object_sanitizer_symbols_checked": true
+}

@@ -1,0 +1,20 @@
+{
+  "artifact": 15769204701,
+  "zip_bytes": 14039968,
+  "zip_sha256": "cdae78573ad79421412df10bd112497885a908fa7e068d3489520dfeb59eaf9b",
+  "members": 49,
+  "full_manifest_passed": true,
+  "positive_leak_detected": true,
+  "baseline_fixture_cases": 1593387,
+  "baseline_boundary_cases": 12651,
+  "actual_static_asan_symbol": {
+    "name": "__asan_init",
+    "section": 13,
+    "value": 1216560,
+    "size": 75,
+    "defined": true
+  },
+  "undefined_only_scan_misses_defined_symbol": true,
+  "native_execution": false,
+  "component_accepted": false
+}

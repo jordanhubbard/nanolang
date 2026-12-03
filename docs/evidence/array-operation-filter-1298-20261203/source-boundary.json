@@ -6,12 +6,12 @@
     "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
     "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
     "tests/test_builtin_array_operation_filter.c": "b8355b483bfc8715c34690de53435a72b472ead44fef1959778025a24a9a3579",
-    "scripts/ci_array_operation_filter.py": "1eaeeba640ee8f8cd92d451ba2f9de2e48391db79f2662dd1f5de8435dab147b",
+    "scripts/ci_array_operation_filter.py": "441a75313cc1b5138e7014c44e0f188ac106198a84569450bec05c0c0090327a",
     "scripts/capture_private_value_shell.py": "54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7",
     ".github/workflows/array-operation-filter.yml": "b5bc867f79f0954bc44ee2c249743c703c2a17f292a1a02a486c1ad920763a8e",
     "Makefile.gnu": "b0031794dbe463ef322398c292eb0e486ccbf9ef2f10d387e7cd6f8df930e033"
   },
-  "actual_claude_final_verdict": "approve",
+  "actual_claude_final_verdict": "approve corrected two-command qualification",
   "approval_scope": "first hosted six-profile qualification only",
   "original_env_header_module_builder_unchanged": true,
   "all_original_tests_unchanged": true,
@@ -20,5 +20,7 @@
   "initial_byte_distribution_accepted": false,
   "paired_speedup_accepted": false,
   "original_platform_accepted": false,
-  "release_accepted": false
+  "release_accepted": false,
+  "previous_failed_head": "33204f3a94a0f621cfb6b08cf876f96fd38be05d",
+  "previous_failed_run": 47198434626
 }
