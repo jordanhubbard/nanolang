@@ -1,0 +1,28 @@
+{
+  "product": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "generator_sha256": "afeb8a7c472147e80254f4620df79041d6424dfa5b4659314223ef067405193b",
+  "exact_original_recovery": true,
+  "changed_paths": [
+    "src/env.c",
+    "src/main.c"
+  ],
+  "changed_anchor_refusals": [
+    [
+      "src/env.c",
+      "removed"
+    ],
+    [
+      "src/env.c",
+      "duplicated"
+    ],
+    [
+      "src/main.c",
+      "removed"
+    ],
+    [
+      "src/main.c",
+      "duplicated"
+    ]
+  ],
+  "native_execution": false
+}
