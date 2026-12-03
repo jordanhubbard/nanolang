@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "observed_date_utc": "2026-12-03",
+  "observer_source": "2c3bc68a4ef1faf02ee69874e9a2777d9f6678d3",
+  "issue": 1316,
+  "issue_snapshot_sha256": "a2c07545c9c7a8fa16e795379bfdaee07b99636e43045c31502b5d3578ff14d5",
+  "body_sha256": "1bab06831b478953d58fb578388160735f1f292e239fb0c3c65d9769b7c1d75d",
+  "milestone": "Native lifecycle infrastructure",
+  "baseline_assignment_present": false,
+  "approved_plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "supplement_sha256": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+  "scope_classifier_sha256": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac",
+  "actual_blockers": [
+    {
+      "kind": "issue",
+      "number": 1316,
+      "title": "Bound my guide checkout while preserving required capture evidence",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1316",
+      "reason": "I require review of unregistered work before excluding it."
+    }
+  ],
+  "exemption_established": false,
+  "primary_commitments_added": 0,
+  "approved_scope_or_gate_changed": false,
+  "resolution": "I retain the conservative refusal until an approved specific disposition is recorded or the tracked work is completed and qualified.",
+  "release_ready": false
+}
