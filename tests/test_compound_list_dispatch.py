@@ -47,7 +47,7 @@ class CompoundListDispatch(unittest.TestCase):
         self.assertEqual(native.returncode, 0, native.stderr)
         return row
 
-    def check_vm(self, source, *, reject=None):
+    def check_vm(self, source, *, reject=None, assembly=False):
         parent = os.environ.get('NANO_COMPOUND_OUTPUT_ROOT')
         if parent:
             folder = Path(tempfile.mkdtemp(prefix=self._testMethodName + '-vm-', dir=parent))
@@ -55,14 +55,16 @@ class CompoundListDispatch(unittest.TestCase):
             temporary = tempfile.TemporaryDirectory(prefix='nano-compound-vm-')
             self.addCleanup(temporary.cleanup)
             folder = Path(temporary.name)
-        path, module = folder/'main.nano', folder/'program.nvm'
+        path, module = folder/('main.nasm' if assembly else 'main.nano'), folder/'program.nvm'
         path.write_text(source)
         sentinel = b'I retain my previous compound-list module.\n'
         module.write_bytes(sentinel)
         env = dict(os.environ)
         self.assertNotIn('NANO_SHADOW_TIMEOUT_SECONDS', env)
+        producer = ([ROOT/'bin/nanoisa', 'asm', path, '-o', module] if assembly else
+                    [ROOT/'bin/nano_virt', path, '--emit-nvm', '-o', module])
         commands = [
-            [ROOT/'bin/nano_virt', path, '--emit-nvm', '-o', module],
+            producer,
             [ROOT/'bin/nano_vm', '--verify-only', module],
             [ROOT/'bin/nano_vm', module],
         ]
@@ -78,7 +80,7 @@ class CompoundListDispatch(unittest.TestCase):
             ]
         for index, command in enumerate(commands):
             result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True,
-                                    timeout=300 if index in (0, 3, 4) else 10)
+                                    timeout=30 if assembly and index == 0 else 300 if index in (0, 3, 4) else 10)
             (folder/f'command-{index}.stdout').write_bytes(result.stdout)
             (folder/f'command-{index}.stderr').write_bytes(result.stderr)
             (folder/f'command-{index}.json').write_text(json.dumps(dict(
@@ -146,6 +148,19 @@ shadow main { assert (== (main) 0) }
 '''.replace('ELEMENT', element)
                 self.check(source)
                 self.check_vm(source)
+
+    def test_unreachable_list_imports(self):
+        for name, signature, body in [
+            ('vm_list_reserve_empty', 'void array int',
+             'ARR_NEW 1\nDUP\nPUSH_I64 9\nCALL_EXTERN 0\nPOP\n'),
+            ('vm_list_capacity', 'int array',
+             'ARR_NEW 1\nCALL_EXTERN 0\nPOP\n'),
+        ]:
+            with self.subTest(name=name):
+                assembly = ('.import "" "'+name+'" '+signature+'\n.entry main\n'
+                            '.function main 0 0 0 int 1\nPUSH_BOOL 0\nJMP_FALSE done\n'
+                            +body+'done:\nPUSH_I64 0\nRET\n.end\n')
+                self.check_vm(assembly, assembly=True)
 
     def test_reserved_constructor_without_observers(self):
         for element, definition, value, check in [
