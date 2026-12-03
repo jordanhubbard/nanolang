@@ -1,0 +1,174 @@
+{
+  "run": 47021588673,
+  "job": 143964360518,
+  "artifact": 15680640381,
+  "observer": "b48253add2faa83493e896ed5b8d8e2d1feebcaf",
+  "product": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "zip_bytes": 37883028,
+  "zip_sha256": "7682c9f274c804a0fd4e006db448dbddc5e1860419467da6579e85e96ae1fe13",
+  "members": 293,
+  "declared_artifacts": 291,
+  "git_sources": 5443,
+  "copied_tools": 5,
+  "actual_elf_x64_products_and_hosts": 14,
+  "source_bound_host_libraries": 6,
+  "fixture_sources": 39,
+  "expected_positive": 31,
+  "expected_refusals": 8,
+  "positive_routes_passed": [
+    0,
+    9,
+    38
+  ],
+  "expected_refusals_passed": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11
+  ],
+  "undefined_compounds": [
+    {
+      "case": 1,
+      "name": "list_int_with_capacity"
+    },
+    {
+      "case": 12,
+      "name": "list_bool_capacity"
+    },
+    {
+      "case": 13,
+      "name": "list_int_capacity"
+    },
+    {
+      "case": 14,
+      "name": "list_string_capacity"
+    },
+    {
+      "case": 15,
+      "name": "list_bool_with_capacity"
+    },
+    {
+      "case": 16,
+      "name": "list_bool_with_capacity"
+    },
+    {
+      "case": 17,
+      "name": "list_bool_with_capacity"
+    },
+    {
+      "case": 18,
+      "name": "list_bool_with_capacity"
+    },
+    {
+      "case": 19,
+      "name": "list_int_with_capacity"
+    },
+    {
+      "case": 20,
+      "name": "list_int_with_capacity"
+    },
+    {
+      "case": 21,
+      "name": "list_int_with_capacity"
+    },
+    {
+      "case": 22,
+      "name": "list_int_with_capacity"
+    },
+    {
+      "case": 23,
+      "name": "list_string_with_capacity"
+    },
+    {
+      "case": 24,
+      "name": "list_string_with_capacity"
+    },
+    {
+      "case": 25,
+      "name": "list_string_with_capacity"
+    },
+    {
+      "case": 26,
+      "name": "list_string_with_capacity"
+    },
+    {
+      "case": 27,
+      "name": "list_Point_with_capacity"
+    },
+    {
+      "case": 28,
+      "name": "list_Audit_Point_with_capacity"
+    },
+    {
+      "case": 29,
+      "name": "list_Point_with_with_capacity"
+    },
+    {
+      "case": 30,
+      "name": "list_Point_is_with_capacity"
+    },
+    {
+      "case": 31,
+      "name": "list_int_with_capacity"
+    },
+    {
+      "case": 32,
+      "name": "list_bool_with_capacity"
+    },
+    {
+      "case": 33,
+      "name": "list_string_with_capacity"
+    },
+    {
+      "case": 34,
+      "name": "list_Point_with_capacity"
+    },
+    {
+      "case": 35,
+      "name": "list_int_is_empty"
+    },
+    {
+      "case": 36,
+      "name": "list_bool_is_empty"
+    },
+    {
+      "case": 37,
+      "name": "list_Audit_Point_is_empty"
+    }
+  ],
+  "enum_identity_refusals": [
+    10
+  ],
+  "captured_shadow_modules": [
+    {
+      "case": 0,
+      "count": 4
+    },
+    {
+      "case": 9,
+      "count": 3
+    },
+    {
+      "case": 11,
+      "count": 2
+    },
+    {
+      "case": 38,
+      "count": 6
+    }
+  ],
+  "successful_selected_shadows": 13,
+  "expected_failed_shadows": 2,
+  "verified_positive_modules": 3,
+  "strict_sanitized_native_products": 3,
+  "recorded_commands": 64,
+  "preserved_prior_modules": 36,
+  "raw_compiler_sha256": "07d7db2f0b4267825c960b881a1542d346e9e19c0c9ba1f2af0a7865c91e5cab",
+  "accepted_outcome_matrix": true,
+  "accepted_product_corrections": false,
+  "accepted_release": false
+}

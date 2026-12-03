@@ -1,0 +1,32 @@
+[
+  {
+    "control": "run-id",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 14, in <module>\n    assert m['workflow_run']['id']==RUN and m['workflow_run']['head_sha']==HEAD\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "control": "head",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 14, in <module>\n    assert m['workflow_run']['id']==RUN and m['workflow_run']['head_sha']==HEAD\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "control": "profile",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 15, in <module>\n    assert m['name']==f'packed-record-copy-{a.compiler}-{a.profile}-{HEAD}' and not m['expired']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "control": "digest",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 16, in <module>\n    assert a.archive.stat().st_size==m['size_in_bytes'] and 'sha256:'+digest==m['digest']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "control": "stable-source-drift",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 46, in <module>\n    size=int(header[-1]);assert sha(data[end+1:end+1+size])==h,(role,rel);offset=end+size+2;source_checked+=1\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('candidate', 'src/env.c')\n"
+  },
+  {
+    "control": "missing-cohort",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 27, in <module>\n    assert [(r['role'],r['phase']) for r in commands]==[(role,phase) for role in roles for phase in phases]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  }
+]

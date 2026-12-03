@@ -1,0 +1,26 @@
+[
+  {
+    "change": "run",
+    "refused": true,
+    "output_written": false,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 147, in <module>\n    main()\n    ~~~~^^\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 140, in main\n    report = read(args)\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 40, in read\n    assert metadata['workflow_run']['id'] == job['run_id'] == RUN\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "change": "head",
+    "refused": true,
+    "output_written": false,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 147, in <module>\n    main()\n    ~~~~^^\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 140, in main\n    report = read(args)\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 41, in read\n    assert metadata['workflow_run']['head_sha'] == job['head_sha'] == HEAD\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "change": "job",
+    "refused": true,
+    "output_written": false,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 147, in <module>\n    main()\n    ~~~~^^\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 140, in main\n    report = read(args)\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 42, in read\n    assert metadata['name'] == name and job['id'] == job_id\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "change": "digest",
+    "refused": true,
+    "output_written": false,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 147, in <module>\n    main()\n    ~~~~^^\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 140, in main\n    report = read(args)\n  File \"/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py\", line 112, in read\n    exec(compile(ast.fix_missing_locations(tree), filename, 'exec'), scope)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"read-linux-cache.py\", line 28, in <module>\nAssertionError\n"
+  }
+]

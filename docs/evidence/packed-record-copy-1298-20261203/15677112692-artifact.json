@@ -1,0 +1,20 @@
+{
+  "id": 15677112692,
+  "node_id": "MDg6QXJ0aWZhY3QxNTY3NzExMjY5Mg==",
+  "name": "c-repair-original-ubuntu-latest-bootstrap-bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "size_in_bytes": 128898176,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15677112692",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15677112692/zip",
+  "expired": false,
+  "digest": "sha256:f526993077e367d386e495efdedc58de20ef38e6eaa706371b1e04d5a75a8e85",
+  "created_at": "2026-12-03T02:11:41Z",
+  "updated_at": "2026-12-03T02:11:41Z",
+  "expires_at": "2027-01-02T02:11:31Z",
+  "workflow_run": {
+    "id": 47013148082,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-packed-record-copy-1298-20261203",
+    "head_sha": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "head": "51a02a79a8bd7246ddb8c7466c489b1a98882315",
+  "run": 47028215598,
+  "job": 143986321803,
+  "job_log_sha256": "079dd4772a5cb11090e5f1d8d0784c5ac0683aba07402d1bd51844d24ea85921",
+  "diagnostic": "I refused my compound shadow emission: undefined function list_int_capacity",
+  "failed_shadow": "$shadow_1085_nisa_emit_compound_list",
+  "failed_assertion": "nisa_ok",
+  "full_packet_readback_pending": true,
+  "accepted_product": false
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "control": "wrong-run",
+    "exit_code": 1,
+    "output_published": false
+  },
+  {
+    "control": "wrong-head",
+    "exit_code": 1,
+    "output_published": false
+  },
+  {
+    "control": "wrong-size",
+    "exit_code": 1,
+    "output_published": false
+  },
+  {
+    "control": "wrong-digest",
+    "exit_code": 1,
+    "output_published": false
+  }
+]

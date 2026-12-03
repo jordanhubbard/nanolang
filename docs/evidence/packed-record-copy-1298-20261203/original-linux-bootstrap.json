@@ -1,0 +1,57 @@
+{
+  "cohort": "linux-bootstrap",
+  "run": 47013148082,
+  "job": 143935866843,
+  "artifact": 15677112692,
+  "product": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "legacy_revision": "b487ea329a1022c6c902b77a2767b9dc607edbe5",
+  "legacy_path": "docs/evidence/short-record-names-1298-20261202/read-linux-bootstrap.py",
+  "legacy_sha256": "e47543df867570d0e5ba4ae0b51bed0ede227ea222c25b2ad351af29dd728c24",
+  "identity_substitutions": {
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+    "46965850616": "47013148082",
+    "143766488743": "143935866843",
+    "15656211832": "15677112692"
+  },
+  "legacy_assertions_retained": 57,
+  "premature_writes_withheld": 2,
+  "accepted_original_cohort": true,
+  "accepted_release": false,
+  "reports": [
+    {
+      "cohort": "linux-bootstrap",
+      "revision": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+      "job_success": true,
+      "zip_bytes": 128898176,
+      "zip_sha256": "f526993077e367d386e495efdedc58de20ef38e6eaa706371b1e04d5a75a8e85",
+      "zip_members": 3292,
+      "source_tree_sha256": "8c6b61f151f3381045c134746fa59fe97cc1119c1c7347d3c53a2979a80631ea",
+      "source_tool_image_guards_verified": true,
+      "direct_split_lifetime_cases": 9,
+      "whole_release": false,
+      "gc_working_set_epochs": 12,
+      "gc_growth_boundary_reports": 8,
+      "gc_injected_failures_normal_and_sanitized": 48,
+      "original_gc_sources_unchanged": true,
+      "native_elf_x86_64": true,
+      "bootstrap_steps": 17,
+      "raw_module_equal": true,
+      "raw_module_sha256": "07d7db2f0b4267825c960b881a1542d346e9e19c0c9ba1f2af0a7865c91e5cab",
+      "installed_image_matches_stage2": true,
+      "no_c_seed_probe": true,
+      "host_libraries": 6,
+      "all_recorded_source_bytes_verified": true,
+      "git_source_files": 1394,
+      "retained_generated_sources": [
+        "modules/index.json"
+      ],
+      "native_methods": 36,
+      "emitter_methods": 12,
+      "full_original_native_gate_passed": true,
+      "line_splitting_methods": 2,
+      "expected_run_verified": 47013148082,
+      "expected_job_verified": 143935866843,
+      "actual_elf_x64_images": 7
+    }
+  ]
+}
