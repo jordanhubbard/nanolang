@@ -1,0 +1,215 @@
+"""I independently read a complete copy-census packet without executing its native images."""
+import argparse
+import base64
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import zipfile
+
+PRODUCT = 'af4c62e10e2559c49494c393586d046fce39ca8d'
+PREFIX = '.test_output/current-copy-census/'
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ('archive', 'metadata', 'job', 'repo', 'out'):
+        p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--observer', required=True)
+    p.add_argument('--run', type=int, required=True)
+    p.add_argument('--job-id', type=int, required=True)
+    p.add_argument('--platform', choices=['linux', 'darwin'], required=True)
+    p.add_argument('--refused-atomic-bound', action='store_true')
+    args = p.parse_args()
+    darwin = args.platform == 'darwin'
+    os_name = 'xcode-27' if darwin else 'ubuntu-latest'
+    git = lambda *argv, **kw: subprocess.check_output(['git', *argv], cwd=args.repo, **kw)
+    meta = json.loads(args.metadata.read_text())
+    job = json.loads(args.job.read_text())
+    assert meta['workflow_run']['id'] == job['run_id'] == args.run
+    assert meta['workflow_run']['head_sha'] == job['head_sha'] == args.observer
+    assert job['id'] == args.job_id and job['name'] == f'My source-bound copy census ({os_name})'
+    assert job['status'] == 'completed' and job['conclusion'] == ('failure' if args.refused_atomic_bound else 'success')
+    assert meta['name'] == f'current-copy-census-{os_name}-{PRODUCT}-{args.observer}' and not meta['expired']
+    packed = args.archive.read_bytes()
+    assert len(packed) == meta['size_in_bytes'] and 'sha256:' + sha(packed) == meta['digest']
+    with zipfile.ZipFile(args.archive) as archive:
+        names = archive.namelist()
+        assert len(names) == len(set(names)) and archive.testzip() is None
+        assert all(not Path(name).is_absolute() and '..' not in Path(name).parts for name in names)
+        files = {name: archive.read(name) for name in names if not name.endswith('/')}
+    load = lambda name: json.loads(files[name])
+    result = load('result.json')
+    assert result['terminal'] and result['product'] == PRODUCT and result['observer'] == args.observer
+    assert result['controls_only'] is not darwin
+    assert result['original_shadow_seconds'] == 10 and result['command_seconds'] == 300
+    assert result['passed'] is not args.refused_atomic_bound
+    assert result['accepted_original_emitter'] is False and result['accepted_release'] is False
+    index = load('artifacts.json')
+    assert set(index) == set(files) - {'result.json', 'artifacts.json'}
+    for name, row in index.items():
+        assert row == dict(size=len(files[name]), sha256=sha(files[name]))
+    for name, retained in [('ci_run_current_copy_census.py', 'observer.py'),
+                           ('ci_current_copy_census.py', 'ci_current_copy_census.py'),
+                           ('ci_selfhosted_compound_audit.py', 'ci_selfhosted_compound_audit.py')]:
+        api = load(name + '.api.json')
+        body = git('show', args.observer + ':scripts/' + name)
+        assert files[retained] == base64.b64decode(api['content']) == body
+        assert api['path'] == 'scripts/' + name and api['type'] == 'file' and api['size'] == len(body)
+        assert api['sha'] == hashlib.sha1(b'blob ' + str(len(body)).encode() + b'\0' + body).hexdigest()
+    sources = load('sources-original.json')
+    tree = {}
+    for row in git('ls-tree', '-r', '-z', PRODUCT).split(b'\0'):
+        if row:
+            info, path = row.split(b'\t', 1)
+            _, kind, oid = info.split()
+            if kind == b'blob' and not path.startswith(b'docs/evidence/'):
+                tree[path.decode()] = oid.decode()
+    assert set(sources) == set(tree)
+    raw = git('cat-file', '--batch', input=''.join(PRODUCT + ':' + name + '\n' for name in sources).encode())
+    offset = 0
+    originals = {}
+    for name, declared in sources.items():
+        end = raw.index(b'\n', offset)
+        header = raw[offset:end].split()
+        size = int(header[-1])
+        body = raw[end + 1:end + 1 + size]
+        offset = end + 2 + size
+        assert header[0].decode() == tree[name]
+        assert declared == dict(git_blob=tree[name], size=size, sha256=sha(body))
+        if name in ('src/env.c', 'src/main.c'):
+            originals[name] = body.decode()
+    assert offset == len(raw)
+    generator = {'__name__': 'frozen_copy_generator'}
+    exec(compile(files['ci_current_copy_census.py'], 'frozen-generator.py', 'exec'), generator)
+    overlay = generator['overlay'](originals)
+    expected = {name: row['sha256'] for name, row in sources.items()}
+    declaration = load('overlay/overlay.json')
+    assert declaration['product'] == PRODUCT and set(declaration['changes']) == set(overlay)
+    for name, text in overlay.items():
+        assert files['overlay/' + Path(name).name + '.original'] == originals[name].encode()
+        assert files['overlay/' + Path(name).name + '.instrumented'] == text.encode()
+        assert declaration['changes'][name] == dict(original_sha256=sha(originals[name].encode()), instrumented_sha256=sha(text.encode()))
+        expected[name] = sha(text.encode())
+    assert files['overlay/control.c'] == (generator['FEATURE'] + '#include "nanolang.h"\n' + generator['COUNTERS'] + generator['CONTROL']).encode()
+    assert load('sources-overlay-before.json') == load('sources-overlay-after.json') == expected
+    tools = load('tools-before.json')
+    assert tools == load('tools-after.json')
+    for name, row in tools.items():
+        body = files['selected-tools/' + name]
+        assert row['size'] == len(body) and row['sha256'] == sha(body)
+    assert all(result[name + '_match'] for name in ('sources', 'tools', 'images'))
+    image_reader = {'__name__': 'frozen_image_reader'}
+    exec(compile(git('show', PRODUCT + ':docs/evidence/compound-list-portable-1322-20261202/readback.py'), 'frozen-image.py', 'exec'), image_reader)
+    images = load('images-before.json')
+    assert images == load('images-after.json')
+    for name, digest in images.items():
+        member = name.removeprefix(PREFIX) if name.startswith(PREFIX) else 'images/' + Path(name).name
+        body = files[member]
+        assert sha(body) == digest
+        assert image_reader['image'](body, darwin) == name.endswith('/control-san')
+    commands = load('commands.json')
+    assert len({r['label'] for r in commands}) == len(commands)
+    assert all(not r['timeout'] for r in commands)
+    by_name = {r['label']: r for r in commands}
+    summaries = {}
+    if args.refused_atomic_bound:
+        assert not darwin and not images and result['run_count'] == 0
+        assert [r['label'] for r in commands] == ['generate-overlay', 'control-build-normal']
+        assert commands[0]['exit_code'] == 0 and commands[1]['exit_code'] == 1
+        assert '-std=c99' in commands[1]['argv'] and '-Werror' in commands[1]['argv']
+        assert b'variably modified' in files['control-build-normal.stderr'] and b'NLCopyAtomic' in files['control-build-normal.stderr']
+        assert 'control-normal' not in files and 'control-run-normal.stdout' not in files
+    else:
+        assert all(r['exit_code'] == 0 for r in commands if r['label'] != 'census')
+        sanitizer = load('sanitizer-environment.json')
+        assert sanitizer == dict(ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1', UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+        controller = {'__name__': 'frozen_census_events'}
+        # I reuse only the frozen decoder, without importing or executing its controller.
+        import ast
+        node = next(n for n in ast.parse(files['observer.py']).body if isinstance(n, ast.FunctionDef) and n.name == 'events')
+        controller['json'] = json
+        exec(compile(ast.Module(body=[node], type_ignores=[]), 'frozen-events.py', 'exec'), controller)
+        decode = controller['events']
+        expected_sizes = {n: 1 for n in (0, 1, 16, 17, 32, 33, 64, 65, 128, 129, 1024, 16384)}
+        expected_sizes[16385] = 2
+        for profile in ('normal', 'san'):
+            build = by_name['control-build-' + profile]
+            assert build['seconds'] == by_name['control-run-' + profile]['seconds'] == 60
+            assert '-std=c99' in build['argv'] and '-Werror' in build['argv'] and '-DNDEBUG' not in build['argv']
+            if profile == 'san':
+                assert all(flag in build['argv'] for flag in ('-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-fno-omit-frame-pointer'))
+            rows = decode(files['control-run-' + profile + '.stderr'])
+            groups = []
+            for row in rows:
+                if row['event'] == 'copy-census-terminal':
+                    groups.append([row])
+                else:
+                    assert groups
+                    groups[-1].append(row)
+            assert len(groups) == 2
+            for group in groups:
+                terminal = group[0]
+                assert terminal['reaped'] and terminal['exact_size_limit'] == 16384 and terminal['value_bytes'] == 32
+                assert terminal['pid'] == by_name['control-run-' + profile]['pid'] and terminal['pid'] != terminal['child_pid']
+                sizes = [r for r in group if r['event'] == 'copy-census-size']
+                assert len(sizes) == 39
+                for kind in ('packed-characters', 'ordinary-characters', 'private-requested'):
+                    subset = [r for r in sizes if r['kind'] == kind]
+                    assert len(subset) == 13 and {r['bytes']: r['count'] for r in subset} == expected_sizes
+                    assert all(r['tail'] == (r['bytes'] > 16384) for r in subset)
+                assert [r for r in group if r['event'] == 'copy-census-fields'] == [dict(event='copy-census-fields', raw=4, string=5, function=6, struct=7)]
+            assert b'I retain exact histogram and field observations after normal and killed children.' in files['control-run-' + profile + '.stdout']
+        if darwin:
+            assert result['run_count'] == 1 and by_name['census']['seconds'] == 300
+            invocation = load('invocation.json')
+            assert invocation['environment']['NANO_SHADOW_TIMEOUT_SECONDS'] is None and invocation['environment']['NANO_SHADOW_TRACE'] is None
+            assert invocation['environment']['NANO_SHADOW_PHASE_TRACE'] == '1'
+            assert invocation['argv'] == by_name['census']['argv']
+            assert by_name['census']['argv'][1].endswith('/tests/selfhost_shadow_emitter.nano')
+            for name in ('original-boundary-controls', 'instrumented-boundary-controls'):
+                assert by_name[name]['seconds'] == 600
+                assert by_name[name]['argv'][-3:] == ['test-env-record-storage', 'test-record-name-copy', 'test-packed-record-copy']
+            rows = decode(files['census.stderr'])
+            assert rows == load('events.json')
+            start, = [r for r in rows if r['event'] == 'cseed-shadow-phase' and r['phase'] == 'dispatch-start']
+            status, = [r for r in rows if r['event'] == 'cseed-shadow-phase' and r['phase'] == 'supervisor-status']
+            terminal, = [r for r in rows if r['event'] == 'copy-census-terminal']
+            assert status['reaped'] and terminal['reaped'] and not status['clock_failure']
+            assert start['pid'] == status['child_pid'] == terminal['child_pid']
+            assert terminal['pid'] == status['pid'] == by_name['census']['pid']
+            assert start['value'] == status['deadline_seconds'] == 10 and terminal['value_bytes'] == 32
+            for kind in ('packed-characters', 'ordinary-characters', 'private-requested'):
+                bins = [r for r in rows if r['event'] == 'copy-census-size' and r['kind'] == kind]
+                assert len({r['bytes'] for r in bins}) == len(bins)
+                assert all(r['count'] > 0 and r['tail'] == (r['bytes'] > 16384) for r in bins)
+                summaries[kind] = dict(bins=bins, observations=sum(r['count'] for r in bins),
+                    exact_bytes=sum(r['bytes'] * r['count'] for r in bins if not r['tail']),
+                    larger_span_observations=sum(r['count'] for r in bins if r['tail']))
+            assert summaries['packed-characters']['observations'] > 0
+            summaries['fields'], = [r for r in rows if r['event'] == 'copy-census-fields']
+            hosts = load('hosts-after.json')
+            assert all(hosts[n] == value for n, value in load('hosts-before.json').items())
+            for name, digest in hosts.items():
+                body = files['present-hosts/' + digest + '-' + Path(name).name]
+                assert sha(body) == digest and image_reader['image'](body, True) is False
+        else:
+            assert result['run_count'] == 0 and len(images) == 2
+    report = dict(product=PRODUCT, observer=args.observer, run=args.run, job=args.job_id,
+        platform=args.platform, artifact=meta['id'], zip_bytes=len(packed), zip_sha256=sha(packed),
+        members=len(files), git_sources=len(sources), selected_tools=len(tools), images=len(images),
+        commands=len(commands), census=summaries, retained_control_build_refusal=args.refused_atomic_bound,
+        accepted_counter_controls=not args.refused_atomic_bound,
+        accepted_census=darwin and not args.refused_atomic_bound, accepted_original_emitter=False,
+        accepted_speedup=False, accepted_physical_memory_or_faults=False,
+        complete_executed_host_or_sdk_closure=False, accepted_release=False, native_execution=False)
+    args.out.write_text(json.dumps(report, indent=2) + '\n')
+    print(json.dumps({key: report[key] for key in ('artifact', 'zip_bytes', 'git_sources', 'images', 'accepted_counter_controls', 'accepted_census', 'retained_control_build_refusal')}))
+
+
+if __name__ == '__main__':
+    main()

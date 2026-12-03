@@ -20,7 +20,10 @@ typedef struct {
     unsigned long long sizes[3][NL_COPY_LIMIT + 2];
     unsigned long long fields[4];
 } NLCopyCensus;
-typedef char NLCopyAtomic[__atomic_always_lock_free(sizeof(unsigned long long), 0) ? 1 : -1];
+#if !defined(__GCC_ATOMIC_LLONG_LOCK_FREE) || __GCC_ATOMIC_LLONG_LOCK_FREE != 2
+#error I require always-lock-free long-long atomics for my diagnostic counters.
+#endif
+typedef char NLCopyAtomicWidth[sizeof(unsigned long long) == 8 ? 1 : -1];
 static NLCopyCensus *nl_copy_census;
 static bool nl_copy_active;
 void nl_copy_census_prepare(void) {
