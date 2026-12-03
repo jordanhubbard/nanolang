@@ -26,12 +26,18 @@ TARGETS = [
 ]
 
 def main():
+    global BASE
     parser = argparse.ArgumentParser()
     parser.add_argument('--compiler', choices=['gcc', 'clang'], required=True)
     parser.add_argument('--profile', choices=['normal', 'san'], required=True)
+    parser.add_argument('--packed', action='store_true')
     args = parser.parse_args()
+    if args.packed:
+        BASE = '5cc975383194a87e8c5ffd660c1195cf45b29121'
+    fixture = 'test_packed_record_copy' if args.packed else 'test_record_name_copy'
+    target_list = TARGETS + (['test-record-name-copy'] if args.packed else [])
     root = Path.cwd()
-    out = root / '.test_output/short-record-names'
+    out = root / ('.test_output/packed-record-copy' if args.packed else '.test_output/short-record-names')
     out.mkdir(parents=True, exist_ok=True)
     save = lambda name, value: (out / name).write_text(json.dumps(value, indent=2) + '\n')
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -47,6 +53,8 @@ def main():
     allowed = {'src/env.c', 'tests/test_record_name_copy.c',
                'scripts/qualify_short_record_names.py', 'Makefile.gnu',
                'docs/ROADMAP.md', '.github/workflows/shadow-completion-diagnostic.yml'}
+    if args.packed:
+        allowed.update({'tests/test_packed_record_copy.c', '.github/workflows/packed-record-copy.yml'})
     # Both shallow checkouts contain their own tree; I compare object identities
     # across repositories without fetching this repository's large history.
     def tree(source, revision):
@@ -59,29 +67,30 @@ def main():
     old_tree, new_tree = tree(sources['baseline'], BASE), tree(root, head)
     changed = sorted(n for n in old_tree.keys() | new_tree.keys()
                      if old_tree.get(n) != new_tree.get(n))
-    assert all(n in allowed or n.startswith('docs/evidence/short-record-names-1298-20261202/')
+    assert all(n in allowed or n.startswith(('docs/evidence/short-record-names-1298-20261202/', 'docs/evidence/packed-record-copy-1298-20261203/'))
                for n in changed), changed
     for source in sources.values():
         git(source, 'diff', '--exit-code', 'HEAD', '--')
     # I append only the new target and fixture; original test bytes stay equal.
-    marker = '# I check my metadata copy bounds without changing original test recipes.'
+    marker = ('# I validate private packed clones while retaining every public name-copy test.' if args.packed
+              else '# I check my metadata copy bounds without changing original test recipes.')
     target = (root / 'Makefile.gnu').read_bytes().split(marker.encode(), 1)
     assert len(target) == 2
     baseline_make = sources['baseline'] / 'Makefile.gnu'
     original_make = baseline_make.read_bytes()
     assert target[0] == original_make + b'\n'
     baseline_make.write_bytes(original_make + b'\n' + marker.encode() + target[1])
-    shutil.copyfile(root / 'tests/test_record_name_copy.c', sources['baseline'] / 'tests/test_record_name_copy.c')
+    shutil.copyfile(root / ('tests/' + fixture + '.c'), sources['baseline'] / ('tests/' + fixture + '.c'))
     disabled = sources['disabled'] / '.short-record-disabled.mk'
-    disabled.write_text('override CFLAGS += -DNANO_DISABLE_SHORT_RECORD_NAMES\n')
-    names = ['src/nanolang.h', *[n for n in git(root, 'ls-files', '-z', '--', 'tests').decode().split('\0') if n and n != 'tests/test_record_name_copy.c']]
+    disabled.write_text('override CFLAGS += -D' + ('NANO_DISABLE_PACKED_RECORD_COPY' if args.packed else 'NANO_DISABLE_SHORT_RECORD_NAMES') + '\n')
+    names = ['src/nanolang.h', *[n for n in git(root, 'ls-files', '-z', '--', 'tests').decode().split('\0') if n and n != 'tests/' + fixture + '.c']]
     for name in names:
         assert (root / name).read_bytes() == (sources['baseline'] / name).read_bytes(), name
     save('overlay.json', dict(baseline=BASE, candidate=head,
         baseline_make_original_sha256=hashlib.sha256(original_make).hexdigest(),
         baseline_make_overlay_sha256=sha(baseline_make),
-        fixture_sha256=sha(root / 'tests/test_record_name_copy.c'),changed_paths=changed,
-        public_header_unchanged=True,original_tests_unchanged=True,targets=TARGETS,release_accepted=False))
+        fixture_sha256=sha(root / ('tests/' + fixture + '.c')),changed_paths=changed,
+        public_header_unchanged=True,original_tests_unchanged=True,targets=target_list,release_accepted=False))
     # Assembler preparation builds ordinary objects. I preserve them, then
     # rebuild every profile dependency rather than trusting make to notice flags.
     prepared = {}
@@ -97,7 +106,7 @@ def main():
     for role, source in sources.items():
         names = git(source, 'ls-files', '-z').decode().split('\0')
         paths = [source / n for n in names if n and (source / n).is_file()]
-        paths += [source / 'tests/test_record_name_copy.c']
+        paths += [source / ('tests/' + fixture + '.c')]
         if role == 'disabled': paths += [disabled]
         guards[role] = {str(p): sha(p) for p in dict.fromkeys(paths)}
     save('sources-before.json', guards)
@@ -167,8 +176,8 @@ def main():
         for role, source in sources.items():
             subprocess.run(['python3', str(root / 'scripts/qualify_original_map_pair.py'), '--admission-only', '--admission-label', role, '--output', str(out)], check=True)
             make = common + (['-f', str(disabled)] if role == 'disabled' else [])
-            run(role, 'build-control', make + ['obj/test_record_name_copy'], 600)
-            binary = source / 'obj/test_record_name_copy'
+            run(role, 'build-control', make + ['obj/' + fixture], 600)
+            binary = source / ('obj/' + fixture)
             image_hash = sha(binary); raw_nm = subprocess.check_output(['nm', str(binary)])
             (out / (role + '-control.nm')).write_bytes(raw_nm)
             assert (b'__asan_init' in raw_nm) == (args.profile == 'san')
@@ -183,13 +192,21 @@ def main():
             save('images.json',images)
             text = (out / (role + '-control.stdout')).read_text()
             rows = [json.loads(line) for line in text.splitlines() if line.startswith('{')]
-            assert rows == [dict(alignment_cases=129*16*16),dict(protected_page_cases=129),
-                            dict(independent_public_names=129),dict(short_name_copy=int(role=='candidate'))]
-            assert 'I complete my record-name copy controls.' in text
+            if args.packed:
+                expected_rows = [dict(layout_case=i, canonical=i in (0,1,4),
+                    single_copy=int(role == 'candidate' and i in (0,1,4))) for i in range(8)]
+                expected_rows += [dict(empty_and_oversized=2), dict(protected_packed_spans=16),
+                                  dict(packed_record_copy=int(role == 'candidate'))]
+                assert rows == expected_rows
+                assert 'I preserve independent packed record metadata and every fallback.' in text
+            else:
+                assert rows == [dict(alignment_cases=129*16*16),dict(protected_page_cases=129),
+                                dict(independent_public_names=129),dict(short_name_copy=int(role=='candidate'))]
+                assert 'I complete my record-name copy controls.' in text
             outcomes.append(dict(role=role,rows=rows,control_passed=True))
             save('outcomes.json',outcomes)
             env['NANO_RECORD_STORAGE_POISON_LOG'] = str(out/(role+'-expected-poison.stderr'))
-            run(role, 'original-components', make + TARGETS, 600)
+            run(role, 'original-components', make + target_list, 600)
             storage_image = source/'obj/test_env_record_storage'
             shutil.copyfile(storage_image,destination/storage_image.name)
             images[role]['original_storage_control_sha256'] = sha(storage_image)
@@ -197,9 +214,9 @@ def main():
             if args.profile == 'san':
                 assert 'use-after-poison' in (out/(role+'-expected-poison.stderr')).read_text()
 
-        save('result.json', dict(compiler=args.compiler, profile=args.profile, head=head, baseline=BASE,
-                                outcomes=outcomes, original_component_targets=TARGETS,
-                                original_shadow_seconds=10, original_factory_seconds=300, release_accepted=False))
+        result = dict(compiler=args.compiler, profile=args.profile, head=head, baseline=BASE,
+                                outcomes=outcomes, original_component_targets=target_list,
+                                original_shadow_seconds=10, original_factory_seconds=300, release_accepted=False)
     finally:
         after = {role: {name: sha(Path(name)) for name in paths} for role, paths in guards.items()}
         save('sources-after.json', after)
@@ -207,6 +224,7 @@ def main():
         tools_after = {name:sha(path) for name,path in tool_paths.items()}
         save('selected-tools-after.json',tools_after)
         assert tools_after == {name:row['sha256'] for name,row in tools_before.items()}
+    save('result.json', result)
 
 
 if __name__ == '__main__':

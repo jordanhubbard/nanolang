@@ -1,0 +1,80 @@
+name: Packed record metadata-copy components (not release acceptance)
+on:
+  push:
+    branches: [work/5.1-packed-record-copy-1298-20261203]
+    paths:
+      - .github/workflows/packed-record-copy.yml
+      - scripts/qualify_short_record_names.py
+      - src/env.c
+      - src/eval/value_journal.inc
+      - src/eval/record_storage.inc
+      - tests/test_record_name_copy.c
+      - tests/test_packed_record_copy.c
+      - tests/test_eval.c
+      - tests/test_eval_match_miss_child.c
+      - Makefile.gnu
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  storage:
+    name: My packed record copies (${{ matrix.compiler }}, ${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+        profile: [normal, san]
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 5cc975383194a87e8c5ffd660c1195cf45b29121
+          path: .test_output/short-names-baseline
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          path: .test_output/short-names-disabled
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - name: Admit my original resource floor
+        run: |
+          mkdir -p .test_output/packed-record-copy
+          python3 scripts/qualify_original_map_pair.py --admission-only --admission-label initial --output .test_output/packed-record-copy
+      - name: Install my existing native prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Select my verified capture assembler
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Compare my original, candidate and disabled components
+        timeout-minutes: 70
+        run: python3 scripts/qualify_short_record_names.py --compiler '${{ matrix.compiler }}' --profile '${{ matrix.profile }}' --packed
+      - name: Retain my complete component evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: packed-record-copy-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.sha }}
+          path: .test_output/packed-record-copy
+          if-no-files-found: error
+          retention-days: 14
