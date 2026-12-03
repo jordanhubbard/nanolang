@@ -45,6 +45,48 @@ class CompoundListDispatch(unittest.TestCase):
         (folder/'native.stderr').write_bytes(native.stderr)
         self.assertEqual(native.returncode, 0, native.stderr)
 
+    def check_vm(self, source):
+        parent = os.environ.get('NANO_COMPOUND_OUTPUT_ROOT')
+        if parent:
+            folder = Path(tempfile.mkdtemp(prefix=self._testMethodName + '-vm-', dir=parent))
+        else:
+            temporary = tempfile.TemporaryDirectory(prefix='nano-compound-vm-')
+            self.addCleanup(temporary.cleanup)
+            folder = Path(temporary.name)
+        path, module = folder/'main.nano', folder/'program.nvm'
+        path.write_text(source)
+        env = dict(os.environ)
+        self.assertNotIn('NANO_SHADOW_TIMEOUT_SECONDS', env)
+        commands = [
+            [ROOT/'bin/nano_virt', path, '--emit-nvm', '-o', module],
+            [ROOT/'bin/nano_vm', '--verify-only', module],
+            [ROOT/'bin/nano_vm', module],
+        ]
+        for index, command in enumerate(commands):
+            result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True,
+                                    timeout=300 if index == 0 else 10)
+            (folder/f'command-{index}.stdout').write_bytes(result.stdout)
+            (folder/f'command-{index}.stderr').write_bytes(result.stderr)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_vm_empty_transitions(self):
+        for element, definition, value in [
+            ('int', '', '42'), ('bool', '', 'true'),
+            ('Audit_Point', 'struct Audit_Point { value:int }', 'Audit_Point { value:42 }'),
+        ]:
+            with self.subTest(element=element):
+                source = definition + '\n' + '''fn main()->int {
+ let items:List<ELEMENT> = (list_ELEMENT_new)
+ assert (list_ELEMENT_is_empty items)
+ (list_ELEMENT_push items VALUE)
+ assert (not (list_ELEMENT_is_empty items))
+ (list_ELEMENT_free items)
+ return 0
+}
+shadow main { assert (== (main) 0) }
+'''.replace('ELEMENT', element).replace('VALUE', value)
+                self.check_vm(source)
+
     def test_record_reservation_and_empty_transitions(self):
         for element in ['Point', 'Audit_Point', 'Point_with', 'Point_is']:
             with self.subTest(element=element):

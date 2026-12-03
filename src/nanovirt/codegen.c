@@ -1,4 +1,5 @@
 #include "../bstring_contracts.h"
+#include "../generic_list_operation.h"
 /*
  * codegen.c - NanoISA bytecode generation from nanolang AST
  *
@@ -2370,7 +2371,7 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
     /* Generic list operations: list_T_new, list_T_push, list_T_get, list_T_length, list_T_set */
     if (strncmp(name, "list_", 5) == 0 || strncmp(name, "List_", 5) == 0) {
         /* Find the operation suffix */
-        const char *suffix = strrchr(name, '_');
+        const char *suffix = nano_list_operation_suffix(cg->env, name);
         if (suffix) {
             if (strcmp(suffix, "_free") == 0) {
                 if (extern_find(cg, name) >= 0) return false;
@@ -2456,6 +2457,14 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
                 compile_expr(cg, args[0]);
                 compile_expr(cg, args[1]);
                 emit_op(cg, OP_ARR_GET);
+                return true;
+            }
+            if (strcmp(suffix, "_is_empty") == 0 && argc == 1) {
+                if (extern_find(cg, name) >= 0) return false;
+                compile_expr(cg, args[0]);
+                emit_op(cg, OP_ARR_LEN);
+                emit_op(cg, OP_PUSH_I64, (int64_t)0);
+                emit_op(cg, OP_I64_EQ);
                 return true;
             }
             if (strcmp(suffix, "_length") == 0 && argc == 1) {

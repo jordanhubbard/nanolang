@@ -4011,7 +4011,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                 const char *func_name = expr->as.call.name;
                 if (func_name && strncmp(func_name, "list_", 5) == 0) {
                     /* Find the last underscore to identify the operation */
-                    const char *func_suffix = strrchr(func_name, '_');
+                    const char *func_suffix = nano_list_operation_suffix(env, func_name);
                     if (func_suffix) {
                         /* Extract type name: "list_MyType_new" -> "MyType" */
                         const char *type_start = func_name + 5;  /* Skip "list_" */

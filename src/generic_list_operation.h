@@ -16,7 +16,8 @@ static inline const char *nano_list_operation_suffix(Environment *env, const cha
     if (!element) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
     bool known = env_get_struct(env, element) || env_get_enum(env, element);
     free(element);
-    if (known) return last;
+    /* An element ending in _is does not turn is_empty into an empty operation. */
+    if (known && strcmp(last, "_empty")) return last;
     const char *compounds[] = {"_with_capacity", "_is_empty"};
     size_t length = strlen(name);
     for (size_t i = 0; i < sizeof compounds / sizeof *compounds; ++i) {

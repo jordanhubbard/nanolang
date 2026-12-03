@@ -33,7 +33,7 @@ jobs:
         run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
       - name: Build my corrected C seed once
         timeout-minutes: 15
-        run: make -f Makefile.gnu -j2 bin/nanoc_c
+        run: make -f Makefile.gnu -j2 bin/nanoc_c nano_virt nano_vm
       - name: Check my compounds and unchanged neighboring ownership
         timeout-minutes: 50
         env:
