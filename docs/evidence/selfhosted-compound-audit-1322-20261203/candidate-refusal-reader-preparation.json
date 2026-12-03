@@ -1,0 +1,4 @@
+{
+  "failure": "I initially required hosts-before.json after a seed refusal before host discovery; my reader refused without output. The packet has an empty hosts-after.json and no established host closure.",
+  "accepted_product": false
+}

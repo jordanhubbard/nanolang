@@ -1,0 +1,7 @@
+-- E026 UNDEFINED IDENTIFIER --- /home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-is_empty/fixture.nano
+Unknown list element type `Audit_Point_is` in `list_Audit_Point_is_empty`.
+
+6|     let before: bool = (list_Audit_Point_is_empty items)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+Hint: Define the struct/enum before using it in List<T>.
+error: type check failed

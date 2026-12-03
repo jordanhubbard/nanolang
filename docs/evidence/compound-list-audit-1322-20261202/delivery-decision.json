@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "repository": "jordanhubbard/nanolang",
+  "issue": 1322,
+  "delivery": "v5.1.0",
+  "milestone_number": 3,
+  "approved": true,
+  "owner_message": "Fix all three paths for 5.1 (Recommended)",
+  "source": "User reply to request_user_input_async call_13f5c7bb66274b0f8be913ab075d8b1f, item 0",
+  "recorded_at_utc": "2026-12-02T23:35:58Z",
+  "paths": [
+    "shared-frontend generic-record with_capacity/is_empty",
+    "primitive with_capacity VM parity",
+    "ordinary declared compound-name callable through C-seed shadows"
+  ],
+  "base_plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "primary_allocation_changed": false,
+  "current_product_defects_waived": false,
+  "test_selections_changed": false,
+  "assertions_changed": false,
+  "timeouts_changed": false,
+  "ruleset_changed": false
+}

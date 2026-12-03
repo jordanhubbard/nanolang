@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/Users/runner/work/nanolang/nanolang/.test_output/record-storage-census/control-normal"
+  ],
+  "pid": 5192,
+  "exit_code": 0,
+  "timeout": false,
+  "limit_seconds": 60,
+  "elapsed_seconds": 0.009397707999994509,
+  "qualification": false
+}

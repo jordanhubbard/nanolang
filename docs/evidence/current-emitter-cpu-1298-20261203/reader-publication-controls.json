@@ -1,0 +1,43 @@
+{
+  "artifact": 15688351626,
+  "controls": [
+    {
+      "control": "unchanged",
+      "exit_code": 0,
+      "output_published": true,
+      "coherent_packet_hashes": false,
+      "expected_semantic_refusal": null
+    },
+    {
+      "control": "wrong-head",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": false,
+      "expected_semantic_refusal": null
+    },
+    {
+      "control": "wrong-digest",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": false,
+      "expected_semantic_refusal": null
+    },
+    {
+      "control": "late-birth",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": true,
+      "expected_semantic_refusal": "I refuse a changed process birth identity."
+    },
+    {
+      "control": "late-stack-window",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": true,
+      "expected_semantic_refusal": "I refuse incomplete or phase-crossing stack windows."
+    }
+  ],
+  "accepted_reader_publication": true,
+  "accepted_release": false,
+  "native_execution": false
+}

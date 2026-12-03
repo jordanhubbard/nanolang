@@ -1,0 +1,19 @@
+{
+  "run": 46965850616,
+  "artifact": 15657746393,
+  "head": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "argv": [
+    "/usr/local/bin/llvm-objdump",
+    "--macho",
+    "--disassemble",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/short-record-names-1298-20261202/original-1154-failed-Darwin-nanoc_c.macho"
+  ],
+  "returncode": 0,
+  "tool_sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f",
+  "image_sha256": "5da859501cb8b58fe925e79040f68123a3268f5596e65f5ffa7f73f11a359859",
+  "full_output_sha256": "ffd6772449d25e95301f695546985db59729b87035ad01ee4be69abac065ac92",
+  "retained_output_sha256": "89802141a6097eed57c53bdf327581e04433d11e005ad3cc55d2db07f4ffe6b5",
+  "crop": "I retain complete named function blocks through their next symbol labels.",
+  "native_execution": false,
+  "release_accepted": false
+}

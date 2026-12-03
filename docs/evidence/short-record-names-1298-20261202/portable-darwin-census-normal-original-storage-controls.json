@@ -1,0 +1,17 @@
+{
+  "command": [
+    "make",
+    "-f",
+    "Makefile.gnu",
+    "-j1",
+    "CC=cc",
+    "test-env-record-storage",
+    "test-record-name-copy"
+  ],
+  "pid": 9327,
+  "exit_code": 0,
+  "timeout": false,
+  "limit_seconds": 600,
+  "elapsed_seconds": 5.903150374999996,
+  "qualification": false
+}

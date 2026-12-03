@@ -1,0 +1,3 @@
+
+{"event":"record-storage-census-arenas","phase":"control-complete","pid":5192,"created":2,"freed":2,"live":0,"arena_bytes":2056}
+{"event":"record-storage-census-class","phase":"control-complete","pid":5192,"stride":128,"pages_created":2,"pages_freed":2,"capacity_created":1024,"fresh":3,"reused":1,"acquisitions":4,"releases":4,"requested_total":256,"live_requested":0,"peak_requested":128,"page_bytes":0,"peak_page_bytes":65608,"pages":0,"capacity":0,"used_slots":0,"live_slots":0,"retired_capacity":1024,"retired_used":3,"retired_le_1_64":2,"retired_le_1_16":0,"retired_le_1_4":0,"retired_gt_1_4":0,"detached":1,"detached_freed":1}

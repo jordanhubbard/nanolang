@@ -1,7 +1,7 @@
 /* I own only allocations registered by an explicit runtime constructor.
  * Resource snapshots survive field replacement; retirement never walks live
  * aggregate fields. Export transfers only resources still in the live value. */
-typedef enum { JOURNAL_FREE, JOURNAL_STRING, JOURNAL_SIGNATURE, JOURNAL_HASHMAP } JournalRelease;
+typedef enum { JOURNAL_FREE, JOURNAL_STRING, JOURNAL_SIGNATURE, JOURNAL_HASHMAP, JOURNAL_SLOT } JournalRelease;
 typedef enum { JOURNAL_BODY, JOURNAL_TEXT, JOURNAL_NAME, JOURNAL_SIG } JournalPart;
 typedef struct {
     void *pointer;
@@ -37,6 +37,7 @@ typedef struct JournalResourceChunk {
     JournalResourceQuad quads[JOURNAL_RESOURCE_CHUNK_QUADS];
 } JournalResourceChunk;
 struct EnvValueJournal {
+    RecordStorageArena *record_arena;
     JournalValue *values;
     size_t count, capacity;
     size_t *slots;
@@ -129,12 +130,15 @@ static void journal_fields(Value value, Value **fields, int *count) {
 }
 /* This API requires a completed constructor's exact copy policy. It never
  * registers descendants by inspecting their pointer shape or current value. */
-static JournalValue *journal_new_handle(Environment *env, Value value) {
+static struct EnvValueJournal *journal_get(Environment *env) {
     if (!env->value_journal) {
         env->value_journal = calloc(1, sizeof *env->value_journal);
         if (!env->value_journal) journal_failure();
     }
-    struct EnvValueJournal *journal = env->value_journal;
+    return env->value_journal;
+}
+static JournalValue *journal_new_handle(Environment *env, Value value) {
+    struct EnvValueJournal *journal = journal_get(env);
     const void *key = journal_key(value);
     size_t slot = journal->slot_count ? journal_slot(journal, key) : 0;
     size_t encoded = journal->slot_count ? journal->slots[slot] : 0;
@@ -180,29 +184,32 @@ static void journal_count_resource(size_t *count, const void *pointer) {
     if (*count == SIZE_MAX) journal_failure();
     ++*count;
 }
-static size_t journal_reserve_constructor_resources(Environment *env, JournalValue *entry, Value value) {
+static size_t journal_reserve_constructor_resources(Environment *env, JournalValue *entry, Value value, RecordStorageBlock *storage) {
     size_t needed = 0;
     journal_count_resource(&needed, journal_key(value));
     if (value.type != VAL_HASHMAP) {
         Value *fields; int count;
         journal_fields(value, &fields, &count);
         if (count < 0 || (count && !fields)) journal_failure();
-        journal_count_resource(&needed, fields);
-        if (value.type == VAL_STRUCT) {
-            StructValue *record = value.as.struct_val;
-            if (!record->packed_names) {
-                journal_count_resource(&needed, record->struct_name);
+        if (storage) journal_count_resource(&needed, storage);
+        else {
+            journal_count_resource(&needed, fields);
+            if (value.type == VAL_STRUCT) {
+                StructValue *record = value.as.struct_val;
+                if (!record->packed_names) {
+                    journal_count_resource(&needed, record->struct_name);
+                    for (int i = 0; i < count; ++i)
+                        journal_count_resource(&needed, record->field_names[i]);
+                }
+                journal_count_resource(&needed, record->field_names);
+            } else if (value.type == VAL_UNION) {
+                UnionValue *record = value.as.union_val;
+                journal_count_resource(&needed, record->union_name);
+                journal_count_resource(&needed, record->variant_name);
                 for (int i = 0; i < count; ++i)
                     journal_count_resource(&needed, record->field_names[i]);
+                journal_count_resource(&needed, record->field_names);
             }
-            journal_count_resource(&needed, record->field_names);
-        } else if (value.type == VAL_UNION) {
-            UnionValue *record = value.as.union_val;
-            journal_count_resource(&needed, record->union_name);
-            journal_count_resource(&needed, record->variant_name);
-            for (int i = 0; i < count; ++i)
-                journal_count_resource(&needed, record->field_names[i]);
-            journal_count_resource(&needed, record->field_names);
         }
         for (int i = 0; i < count; ++i) {
             if (fields[i].type == VAL_STRING)
@@ -242,13 +249,14 @@ static size_t journal_reserve_constructor_resources(Environment *env, JournalVal
     entry->capacity = needed;
     return needed;
 }
-void env_journal_record(Environment *env, Value value, bool managed_strings) {
+static void env_journal_record_storage(Environment *env, Value value, bool managed_strings, RecordStorageBlock *storage) {
+    if (storage && (!env || env_carrier_enabled(env) || value.type != VAL_STRUCT)) journal_failure();
     if (!env || (env_carrier_enabled(env) && value.type != VAL_HASHMAP) || !journal_key(value)) return;
     JournalValue *entry = journal_new_handle(env, value);
     if (s_journal_generation == UINT64_MAX) journal_failure();
     entry->generation = ++s_journal_generation;
     entry->owned = true;
-    size_t constructor_resources = journal_reserve_constructor_resources(env, entry, value);
+    size_t constructor_resources = journal_reserve_constructor_resources(env, entry, value, storage);
     if (value.type == VAL_HASHMAP) {
         journal_resource(env, entry, (void *)(intptr_t)value.as.int_val, -1, JOURNAL_HASHMAP, JOURNAL_BODY);
         if (entry->count != constructor_resources || entry->capacity != constructor_resources) journal_failure();
@@ -258,22 +266,25 @@ void env_journal_record(Environment *env, Value value, bool managed_strings) {
     Value *fields; int count;
     journal_fields(value, &fields, &count);
     if (count < 0 || (count && !fields)) journal_failure();
-    journal_resource(env, entry, fields, -1, JOURNAL_FREE, JOURNAL_BODY);
-    if (value.type == VAL_STRUCT) {
-        StructValue *record = value.as.struct_val;
-        if (!record->packed_names) {
-            journal_resource(env, entry, record->struct_name, -1, JOURNAL_FREE, JOURNAL_BODY);
+    if (storage) journal_resource(env, entry, storage, -1, JOURNAL_SLOT, JOURNAL_BODY);
+    else {
+        journal_resource(env, entry, fields, -1, JOURNAL_FREE, JOURNAL_BODY);
+        if (value.type == VAL_STRUCT) {
+            StructValue *record = value.as.struct_val;
+            if (!record->packed_names) {
+                journal_resource(env, entry, record->struct_name, -1, JOURNAL_FREE, JOURNAL_BODY);
+                for (int i = 0; i < count; ++i)
+                    journal_resource(env, entry, record->field_names[i], -1, JOURNAL_FREE, JOURNAL_BODY);
+            }
+            journal_resource(env, entry, record->field_names, -1, JOURNAL_FREE, JOURNAL_BODY);
+        } else if (value.type == VAL_UNION) {
+            UnionValue *record = value.as.union_val;
+            journal_resource(env, entry, record->union_name, -1, JOURNAL_FREE, JOURNAL_BODY);
+            journal_resource(env, entry, record->variant_name, -1, JOURNAL_FREE, JOURNAL_BODY);
             for (int i = 0; i < count; ++i)
                 journal_resource(env, entry, record->field_names[i], -1, JOURNAL_FREE, JOURNAL_BODY);
+            journal_resource(env, entry, record->field_names, -1, JOURNAL_FREE, JOURNAL_BODY);
         }
-        journal_resource(env, entry, record->field_names, -1, JOURNAL_FREE, JOURNAL_BODY);
-    } else if (value.type == VAL_UNION) {
-        UnionValue *record = value.as.union_val;
-        journal_resource(env, entry, record->union_name, -1, JOURNAL_FREE, JOURNAL_BODY);
-        journal_resource(env, entry, record->variant_name, -1, JOURNAL_FREE, JOURNAL_BODY);
-        for (int i = 0; i < count; ++i)
-            journal_resource(env, entry, record->field_names[i], -1, JOURNAL_FREE, JOURNAL_BODY);
-        journal_resource(env, entry, record->field_names, -1, JOURNAL_FREE, JOURNAL_BODY);
     }
     size_t record_slots = 0;
     if (managed_strings && value.type != VAL_TUPLE) {
@@ -304,6 +315,9 @@ void env_journal_record(Environment *env, Value value, bool managed_strings) {
         }
     }
     if (entry->count != constructor_resources || entry->capacity != constructor_resources) journal_failure();
+}
+void env_journal_record(Environment *env, Value value, bool managed_strings) {
+    env_journal_record_storage(env, value, managed_strings, NULL);
 }
 static void env_journal_share_node(Environment *from, Environment *to, Value value) {
     JournalValue *source = journal_find_handle(from, value);
@@ -367,6 +381,18 @@ static bool journal_live_resource(JournalResource resource, Value field) {
 static void env_journal_export_node(Environment *env, Value value) {
     JournalValue *entry = journal_find(env, value);
     if (!entry || !entry->owned) return;
+    if (value.type == VAL_STRUCT) {
+        for (size_t i = 0; i < entry->count; ++i) {
+            if (entry->resources[i].release != JOURNAL_SLOT) continue;
+            if (!entry->resources[i].owned) journal_failure();
+            StructValue *record = value.as.struct_val;
+            StructValue *ordinary = allocate_struct_carrier(record->struct_name, record->field_names, record->field_count);
+            memcpy(ordinary->field_values, record->field_values, (size_t)record->field_count * sizeof(Value));
+            *record = *ordinary;
+            free(ordinary);
+            break;
+        }
+    }
     Value *fields; int count;
     journal_fields(value, &fields, &count);
     unsigned char *given = count ? calloc((size_t)count, 1) : NULL;
@@ -375,6 +401,7 @@ static void env_journal_export_node(Environment *env, Value value) {
      * The caller receives one reference per live field, never the history. */
     for (size_t i = entry->count; i > 0; --i) {
         JournalResource *resource = &entry->resources[i - 1];
+        if (resource->release == JOURNAL_SLOT) continue;
         if (resource->field < 0) { resource->owned = false; continue; }
         if (resource->field >= count || !resource->owned) continue;
         unsigned char bit = (unsigned char)(1u << resource->part);
@@ -393,7 +420,8 @@ static void journal_retire_entry(Environment *env, JournalValue *entry) {
     for (size_t i = 0; i < entry->count; ++i) {
         JournalResource resource = entry->resources[i];
         if (!resource.owned) continue;
-        if (resource.release == JOURNAL_STRING) gc_release(resource.pointer);
+        if (resource.release == JOURNAL_SLOT) record_storage_release(resource.pointer);
+        else if (resource.release == JOURNAL_STRING) gc_release(resource.pointer);
         else if (resource.release == JOURNAL_SIGNATURE) free_function_signature(resource.pointer);
         else if (resource.release == JOURNAL_HASHMAP) eval_hm_free(resource.pointer);
         else free(resource.pointer);
@@ -463,6 +491,7 @@ static void env_journal_clear(Environment *env) {
         free(chunk);
         chunk = next;
     }
+    record_storage_detach(journal->record_arena);
     free(journal->array_refs); free(journal->slots); free(journal->values); free(journal);
     env->value_journal = NULL;
 }

@@ -1,0 +1,26 @@
+{
+  "base": "5cc975383194a87e8c5ffd660c1195cf45b29121",
+  "qualified_nanolang_source": "26dad21b51c43a7b039608c8cb7706c82e85cee9",
+  "files": {
+    "src_nano/typecheck.nano": {
+      "sha256": "1bda9ee153ec8de370686a4117c645a5bf73019830052ca538db6d63e2644b95",
+      "qualified_source": "26dad21b51c43a7b039608c8cb7706c82e85cee9"
+    },
+    "src_nano/compiler/nanoisa_codegen.nano": {
+      "sha256": "676f27c9b9d0b43838c9a537e60214efa459fcd195248efdde152afdb26e47df",
+      "qualified_source": "26dad21b51c43a7b039608c8cb7706c82e85cee9"
+    },
+    "src/env.c": {
+      "sha256": "194bc88385386c69c308e1ed5c19d357a3c0e45a0223daea2c3f7a3eff8404df",
+      "unchanged_base": "5cc975383194a87e8c5ffd660c1195cf45b29121"
+    },
+    "src/module_builder.c": {
+      "sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+      "unchanged_base": "5cc975383194a87e8c5ffd660c1195cf45b29121"
+    }
+  },
+  "preserved_audit_branch": "ebf386673f02cd735a937f9a23fa9dce6595ba23",
+  "preserved_performance_branch": "d1bb8574573e656c581ff5495da33e63476b8772",
+  "qualified_isolated_source": false,
+  "accepted_release": false
+}

@@ -1,0 +1,15 @@
+{
+  "source_revision": "39856331d627c410644fc834c3d4844eb135cf19",
+  "source_path": "docs/evidence/private-record-storage-1298-20261202/read-original-linux-cache.py",
+  "source_sha256": "a0054e3584fb7ed054196cbdae2a2d7b6ad76946a847a44bda2774e6179230ff",
+  "legacy_reader_preserved_except_revision_run_job_artifact_pins": true,
+  "extra_checks_before_acceptance": [
+    "expected artifact id/run/head/profile",
+    "expected job id/run"
+  ],
+  "exit_code": 0,
+  "native_execution": false,
+  "receipt_assembly_initial_expected_image_count": 6,
+  "receipt_assembly_refused_before_writes": true,
+  "actual_image_entries": 7
+}

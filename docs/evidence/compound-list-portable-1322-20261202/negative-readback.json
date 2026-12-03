@@ -1,0 +1,22 @@
+[
+  {
+    "change": "run",
+    "refused": true,
+    "output_written": false
+  },
+  {
+    "change": "head",
+    "refused": true,
+    "output_written": false
+  },
+  {
+    "change": "size",
+    "refused": true,
+    "output_written": false
+  },
+  {
+    "change": "digest",
+    "refused": true,
+    "output_written": false
+  }
+]

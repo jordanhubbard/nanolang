@@ -1,0 +1,13 @@
+{
+  "source_revision": "39856331d627c410644fc834c3d4844eb135cf19",
+  "source_path": "docs/evidence/private-buffer-cpu-1298-20261202/read-darwin-stack.py",
+  "source_sha256": "1522cd9713e88c23474ac24474ee019dc63f6033ca167f310aef1b71475f8ea5",
+  "reader_sha256": "1de9c9d87a9f5333e579a0ff3396fb55fa4bb90bef72201d6ed447337548d179",
+  "changes": [
+    "I replace dataset source, observer, run, artifact, archive length/digest and seed identity pins.",
+    "I bind this observed supervisor signal14 instead of the prior signal9; I retain the original10-second deadline and failed product result.",
+    "I assert the current four memmove caller counts, Apple flat120 initializer/6 memmove and569 main-thread samples.",
+    "I retain source/image/process/timing guards and the failed full CPU validation."
+  ],
+  "qualification": false
+}

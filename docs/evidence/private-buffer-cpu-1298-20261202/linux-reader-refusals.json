@@ -1,0 +1,22 @@
+[
+  {
+    "control": "artifact-id",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-buffer-cpu-1298-20261202/docs/evidence/private-buffer-cpu-1298-20261202/read-linux-bootstrap.py\", line 16, in <module>\n    artifact=next(a for a in metadata if a['id']==artifact_id);path=base/(label+'.zip');job=json.loads((base/(label+'.job.json')).read_text());assert job['head_sha']==REV and job['conclusion']=='success'\nStopIteration\n"
+  },
+  {
+    "control": "job-head",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-buffer-cpu-1298-20261202/docs/evidence/private-buffer-cpu-1298-20261202/read-linux-bootstrap.py\", line 16, in <module>\n    artifact=next(a for a in metadata if a['id']==artifact_id);path=base/(label+'.zip');job=json.loads((base/(label+'.job.json')).read_text());assert job['head_sha']==REV and job['conclusion']=='success'\n                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "control": "zip-digest",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-buffer-cpu-1298-20261202/docs/evidence/private-buffer-cpu-1298-20261202/read-linux-bootstrap.py\", line 20, in <module>\n    assert path.stat().st_size==artifact['size_in_bytes'] and 'sha256:'+digest==artifact['digest']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "control": "run-id",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/private-buffer-cpu-1298-20261202/docs/evidence/private-buffer-cpu-1298-20261202/read-linux-bootstrap.py\", line 82, in <module>\n    assert artifact['workflow_run']['id']==job['run_id']==46946908782\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  }
+]

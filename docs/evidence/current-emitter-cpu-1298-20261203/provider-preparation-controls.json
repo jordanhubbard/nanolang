@@ -1,0 +1,22 @@
+{
+  "controls": [
+    {
+      "control": "unchanged",
+      "accepted_provider_data": true,
+      "images": 6,
+      "hosts": 6,
+      "source_records": 1395
+    },
+    {
+      "control": "wrong-job",
+      "accepted_provider_data": false
+    },
+    {
+      "control": "wrong-source",
+      "accepted_provider_data": false
+    }
+  ],
+  "native_execution": false,
+  "accepted_observation": false,
+  "accepted_release": false
+}

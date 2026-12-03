@@ -1,0 +1,62 @@
+{
+  "frozen_parent": "059f856c35a85919f3d1c257b6d141170bdc4a08",
+  "qualifier_sha256": "12c976ce78711c31e1a0f7f766f7cd90b6fa9247a930b0b5d4a3952973bba272",
+  "allowed_observer_paths": [
+    ".github/workflows/current-emitter-cpu.yml",
+    ".github/workflows/current-packed-stage2.yml",
+    "scripts/ci_current_emitter_cpu.py"
+  ],
+  "checks": [
+    {
+      "case": "actual-frozen-parent",
+      "accepted": true
+    },
+    {
+      "path": ".github/workflows/current-emitter-cpu.yml",
+      "case": "changed-blob",
+      "accepted": false
+    },
+    {
+      "path": ".github/workflows/current-emitter-cpu.yml",
+      "case": "missing-path",
+      "accepted": false
+    },
+    {
+      "path": ".github/workflows/current-emitter-cpu.yml",
+      "case": "changed-mode",
+      "accepted": false
+    },
+    {
+      "path": ".github/workflows/current-packed-stage2.yml",
+      "case": "changed-blob",
+      "accepted": false
+    },
+    {
+      "path": ".github/workflows/current-packed-stage2.yml",
+      "case": "missing-path",
+      "accepted": false
+    },
+    {
+      "path": ".github/workflows/current-packed-stage2.yml",
+      "case": "changed-mode",
+      "accepted": false
+    },
+    {
+      "path": "scripts/ci_current_emitter_cpu.py",
+      "case": "changed-blob",
+      "accepted": false
+    },
+    {
+      "path": "scripts/ci_current_emitter_cpu.py",
+      "case": "missing-path",
+      "accepted": false
+    },
+    {
+      "path": "scripts/ci_current_emitter_cpu.py",
+      "case": "changed-mode",
+      "accepted": false
+    }
+  ],
+  "other_driver_ast_unchanged": true,
+  "native_execution": false
+}

@@ -73,6 +73,7 @@ struct VmArray {
     VmHeapHeader header;
     uint8_t  elem_type;  /* Expected element type tag */
     uint8_t  unboxed;    /* 1 => `packed` holds raw payloads, `elements` unused */
+    uint8_t  list_reservation; /* An explicitly empty list grows from zero to eight. */
     uint32_t length;
     uint32_t capacity;
     NanoValue *elements; /* Boxed storage (unboxed == 0) */
@@ -233,6 +234,8 @@ VmString *vmstring_char_at(VmHeap *heap, VmString *s, uint32_t index);
 
 /* Array allocation */
 VmArray *vm_array_new(VmHeap *heap, uint8_t elem_type, uint32_t initial_capacity);
+/* I change only an empty array; refusal preserves its storage and accounting. */
+bool vm_array_reserve_empty(VmHeap *heap, VmArray *array, uint32_t capacity);
 /* I retain v only on success; failure leaves the array and v unchanged. */
 bool vm_array_push(VmHeap *heap, VmArray *a, NanoValue v);
 NanoValue vm_array_pop(VmArray *a);

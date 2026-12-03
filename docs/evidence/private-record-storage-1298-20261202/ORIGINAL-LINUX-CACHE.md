@@ -1,0 +1,7 @@
+# My original Linux cache checkpoint
+
+I verify original run46946908782/job143697688375 at1e8dedb9605a4ec50fca570252109f8cc73677cf. The complete75,457,801-byte/179-member artifact15645336225 matches its official API digest and passes all ZIP CRC checks. My retained earlier Linux-cache reader changes its exact revision/artifact pins and adds current run/job and actual ELF64 little-endian x86-64 image checks after all unchanged legacy assertions.
+
+The original cache reports284 methods with34 existing skips, plus3 worker and6 array methods. The reader verifies full source-tree identity, selected tool/image before-after equality with retained actual bytes, direct split lifetime/registry budget/allocation-refusal controls and unchanged original GC sources. I preserve all skips without claiming complete per-case skip reasons or cross-platform equivalence. This is the Linux cache/worker checkpoint only. Both original bootstrap jobs and Darwin cache remain separate pending handles; no emitter, whole-platform, canonical or release acceptance follows.
+
+The ZIP and exact reader-input aliases remain under mounted shared storage nanolang/tmp/private-record-storage-1298-20261202/original-platform-46946908782; the complete ZIP is stored as15645336225.zip. The published reader/provenance and independent readback retain the current pin changes and byte checks. I execute no retained native product locally.

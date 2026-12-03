@@ -1,0 +1,13 @@
+{
+  "run": 46984382954,
+  "job": 143833977355,
+  "artifact": 15658849523,
+  "source_revision": "06f63f1dc625970495c8af60d47dcd6cef151884",
+  "zip_bytes": 838,
+  "zip_sha256": "4f28f460a80b485b384925b55cdc03409e7033a267985050b10977d4ccba0f3d",
+  "zip_members": 2,
+  "git_inputs_verified": 3,
+  "tests_passed": 5,
+  "native_execution": false,
+  "qualification": false
+}

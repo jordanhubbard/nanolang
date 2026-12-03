@@ -1,0 +1,11 @@
+{
+  "source_revision": "39856331d627c410644fc834c3d4844eb135cf19",
+  "source_path": "docs/evidence/original-darwin-cache-4b0d-20261201/verify_darwin_cache.py",
+  "source_sha256": "21814d39552ad824e17aa0c7be9675ab59a5c0277880b0458884f9ccc6311268",
+  "legacy_source_preserved_except_revision_and_artifact_pins": true,
+  "additional_checks": [
+    "expected run/job/profile before legacy reader",
+    "six actual Mach-O ARM64 headers after legacy assertions"
+  ],
+  "native_execution": false
+}

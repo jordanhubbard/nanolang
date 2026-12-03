@@ -1,0 +1,4 @@
+{"event":"shadow-start","name":"probe","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/fixture.nano","line":15,"elapsed_seconds":0.000000,"failures":0}
+{"event":"shadow-complete","name":"probe","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/fixture.nano","line":15,"elapsed_seconds":0.000125,"failures":0}
+{"event":"shadow-start","name":"main","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/fixture.nano","line":17,"elapsed_seconds":0.000000,"failures":0}
+{"event":"shadow-complete","name":"main","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/fixture.nano","line":17,"elapsed_seconds":0.000041,"failures":0}

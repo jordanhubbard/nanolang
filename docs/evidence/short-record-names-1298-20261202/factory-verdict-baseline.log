@@ -1,0 +1,19 @@
+test_cleanup_failure_refuses_saved_pass_and_propagates (tests.test_source_factory_verdict.SourceFactoryVerdictTests.test_cleanup_failure_refuses_saved_pass_and_propagates) ... FAIL
+test_command_failure_refuses_saved_pass (tests.test_source_factory_verdict.SourceFactoryVerdictTests.test_command_failure_refuses_saved_pass) ... ok
+test_guard_drift_refuses_saved_pass (tests.test_source_factory_verdict.SourceFactoryVerdictTests.test_guard_drift_refuses_saved_pass) ... ok
+test_success_requires_command_cleanup_and_guards (tests.test_source_factory_verdict.SourceFactoryVerdictTests.test_success_requires_command_cleanup_and_guards) ... ok
+test_timeout_refuses_saved_pass_and_retains_partial_streams (tests.test_source_factory_verdict.SourceFactoryVerdictTests.test_timeout_refuses_saved_pass_and_retains_partial_streams) ... ok
+
+======================================================================
+FAIL: test_cleanup_failure_refuses_saved_pass_and_propagates (tests.test_source_factory_verdict.SourceFactoryVerdictTests.test_cleanup_failure_refuses_saved_pass_and_propagates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202/tests/test_source_factory_verdict.py", line 101, in test_cleanup_failure_refuses_saved_pass_and_propagates
+    self.assertFalse(state['factory_command_passed'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+FAILED (failures=1)

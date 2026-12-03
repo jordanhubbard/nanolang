@@ -1,0 +1,24 @@
+{
+  "command": [
+    "cc",
+    "-std=c99",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-D_GNU_SOURCE",
+    "-Isrc",
+    "-g",
+    "-O1",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "/home/runner/work/nanolang/nanolang/.test_output/record-storage-census/overlay/control.c",
+    "-o",
+    "/home/runner/work/nanolang/nanolang/.test_output/record-storage-census/control-san"
+  ],
+  "pid": 2289,
+  "exit_code": 0,
+  "timeout": false,
+  "limit_seconds": 60,
+  "elapsed_seconds": 0.640666276999994,
+  "qualification": false
+}

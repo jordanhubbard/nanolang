@@ -1,0 +1,8 @@
+{
+  "source_revision": "39856331d627c410644fc834c3d4844eb135cf19",
+  "source_path": "docs/evidence/private-record-storage-1298-20261202/read-darwin-original-failure.py",
+  "source_sha256": "b2180e09b4df23cea4aeae367bb33635950e9621f988453ca9b7c056072933eb",
+  "only_revision_run_job_artifact_pins_changed": true,
+  "exit_code": 0,
+  "native_execution": false
+}

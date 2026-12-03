@@ -1,0 +1,19 @@
+{
+  "run": 47037755861,
+  "job": 144018132463,
+  "artifact": 15687050876,
+  "observer": "02f1c84becdf2e73ae9c6ff5bc66f2edf5729225",
+  "zip_bytes": 10683,
+  "zip_sha256": "b9871648e06b69715ad39c949e26321f55b9e4095b392e9436dd3cc82075c521",
+  "members": [
+    "observer-api.json",
+    "observer.py"
+  ],
+  "observer_source_verified": true,
+  "provider_download_recorded": false,
+  "invocation_recorded": false,
+  "complete_guard_closure": false,
+  "accepted_observation": false,
+  "accepted_release": false,
+  "native_execution_by_reader": false
+}

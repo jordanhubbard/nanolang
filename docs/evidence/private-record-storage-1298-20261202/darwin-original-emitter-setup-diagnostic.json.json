@@ -1,0 +1,5 @@
+{
+  "member": "nanolang/nanolang/.test_output/c-repair-original-gates/emitter-setup-diagnostic.json",
+  "sha256": "df5506ed9634a0774d02afb40ff5047c8e901851e8fd547052962b9774feb4e3",
+  "text": "{\n  \"exit_code\": 1,\n  \"command_timeout\": false,\n  \"elapsed_seconds\": 108.81791483300003,\n  \"qualification\": false,\n  \"shadow_seconds\": 10\n}\n"
+}

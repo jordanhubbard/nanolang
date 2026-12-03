@@ -1,0 +1,8 @@
+tests/test_record_name_copy.c:50:79: error: use of undeclared identifier 'MAP_ANONYMOUS'
+   50 |     char *source = mmap(NULL, page * 2, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+      |                                                                               ^~~~~~~~~~~~~
+tests/test_record_name_copy.c:51:84: error: use of undeclared identifier 'MAP_ANONYMOUS'
+   51 |     char *destination = mmap(NULL, page * 2, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+      |                                                                                    ^~~~~~~~~~~~~
+2 errors generated.
+make: *** [obj/test_record_name_copy] Error 1

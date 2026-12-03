@@ -1,0 +1,3 @@
+{"event":"shadow-start","name":"list_AuditPoint_with_capacity","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/declared-compound/fixture.nano","line":4,"elapsed_seconds":0.000000,"failures":0}
+I will not publish output after failed shadow execution.
+Shadow tests failed

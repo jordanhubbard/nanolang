@@ -1,0 +1,12 @@
+{
+  "run": 46941840556,
+  "head": "06ca8bfec94b72fe7d5154d43a7d6712c6d98175",
+  "archives": 4,
+  "bytes": 27615915,
+  "members": 117,
+  "source_guard_comparisons": 68388,
+  "all_archives_crc_and_api_digest_verified": true,
+  "all_declared_source_guards_match_git_and_overlays": true,
+  "source_before_after_equal": true,
+  "release_accepted": false
+}

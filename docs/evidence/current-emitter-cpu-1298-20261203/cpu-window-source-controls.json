@@ -1,0 +1,22 @@
+{
+  "default_helper_matches_actual_prior_native_source": true,
+  "strict_validator_bodies_unchanged": [
+    "cpu_identity_records",
+    "validate_body",
+    "validate",
+    "communicate_observed"
+  ],
+  "bounded_window_ms": 9000,
+  "sole_c_change": "I guard only the loop CPU query; kernel exit monitoring and final snapshot remain.",
+  "invalid_windows_refused": [
+    0,
+    -1,
+    60001,
+    9.0,
+    true
+  ],
+  "actual_failed_trace_still_refused": true,
+  "native_execution": false,
+  "accepted_observation": false,
+  "accepted_release": false
+}

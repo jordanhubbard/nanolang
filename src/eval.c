@@ -5,6 +5,7 @@
 #include "eval/call_dispatch.h"
 
 #include "nanolang.h"
+#include "generic_list_operation.h"
 #include "eval/carrier_runtime.h"
 #include "eval/evaluated_binding.h"
 #include "eval/call_context.h"
@@ -4528,15 +4529,16 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
     /* Generic list functions: list_TypeName_operation for user-defined types */
     /* Pattern: list_ASTNumber_new, list_Point_push, etc. */
     /* For interpreter/shadow tests, we use a simple generic list that stores pointers */
-    if (strncmp(name, "list_", 5) == 0) {
+    if (!named_func && strncmp(name, "list_", 5) == 0) {
         /* Extract the operation: list_TypeName_op -> op */
-        const char *last_underscore = strrchr(name, '_');
+        const char *last_underscore = nano_list_operation_suffix(env, name);
         if (last_underscore) {
             const char *operation = last_underscore + 1;
             
             /* Use list_int as the underlying implementation (stores pointers as int64) */
-            if (strcmp(operation, "new") == 0) {
-                List_int *list = list_int_new();  /* Generic list stores pointers */
+            if (strcmp(operation, "new") == 0 || strcmp(operation, "with_capacity") == 0) {
+                List_int *list = strcmp(operation, "new") == 0 ? list_int_new() :
+                    list_int_with_capacity(args[0].as.int_val);
                 if (env_carrier_enabled(g_carrier_environment) && last_underscore > name + 5) {
                     const char *start = name + 5;
                     char *element = strndup(start, (size_t)(last_underscore - start));
@@ -4545,10 +4547,6 @@ static Value eval_evaluated_call(ASTNode *node, Environment *env, const char *na
                     else if (env_get_enum(env, element)) env_carrier_track_scalar_list(env, list);
                     free(element);
                 }
-                return create_int((long long)list);
-            }
-            if (strcmp(operation, "with_capacity") == 0) {
-                List_int *list = list_int_with_capacity(args[0].as.int_val);
                 return create_int((long long)list);
             }
             if (strcmp(operation, "push") == 0) {

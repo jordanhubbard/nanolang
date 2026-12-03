@@ -1,0 +1,37 @@
+[
+  {
+    "cohort": "linux-bootstrap",
+    "revision": "1e8dedb9605a4ec50fca570252109f8cc73677cf",
+    "job_success": true,
+    "zip_bytes": 128833171,
+    "zip_sha256": "9686b51fdfdd198ce4622e14f2db2ef4d5b42ee399159a8b61a7bf92df128eaa",
+    "zip_members": 3292,
+    "source_tree_sha256": "bc7e6301c32f9252a5df99ba8593d64b7d4967de73f0e2a3309f7d05024de39d",
+    "source_tool_image_guards_verified": true,
+    "direct_split_lifetime_cases": 9,
+    "whole_release": false,
+    "gc_working_set_epochs": 12,
+    "gc_growth_boundary_reports": 8,
+    "gc_injected_failures_normal_and_sanitized": 48,
+    "original_gc_sources_unchanged": true,
+    "native_elf_x86_64": true,
+    "bootstrap_steps": 17,
+    "raw_module_equal": true,
+    "raw_module_sha256": "32ca5e14208b20bd9e9ae107a489510ae8eaa14178fcf1dfd516e6ce9f41ed84",
+    "installed_image_matches_stage2": true,
+    "no_c_seed_probe": true,
+    "host_libraries": 6,
+    "all_recorded_source_bytes_verified": true,
+    "git_source_files": 1390,
+    "retained_generated_sources": [
+      "modules/index.json"
+    ],
+    "native_methods": 36,
+    "emitter_methods": 12,
+    "full_original_native_gate_passed": true,
+    "line_splitting_methods": 2,
+    "expected_run_verified": 46946908782,
+    "expected_job_verified": 143697688329,
+    "actual_elf_x64_images": 7
+  }
+]

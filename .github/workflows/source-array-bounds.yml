@@ -17,6 +17,7 @@ on:
       - 'src_nano/compiler/nanoisa_codegen.nano'
       - 'src_nano/compiler/nanoisa_borrows.nano'
       - 'tests/test_source_array_bounds.py'
+      - 'tests/test_source_factory_verdict.py'
       - 'tests/native_process.py'
       - '.github/actions/setup-capture-assembler/**'
       - 'scripts/ci_select_capture_assembler.py'
@@ -57,6 +58,9 @@ jobs:
             /docs/evidence/capture-complete-hosted-20261122/
             /docs/evidence/gas246-identified-x86-20261121/
             /docs/evidence/gas246-regression-20261121/
+      - name: Refuse a saved factory pass after cleanup failure
+        timeout-minutes: 1
+        run: python3 -m unittest -v tests.test_source_factory_verdict
       - name: Require worker headroom before provisioning or building
         run: |
           mkdir -p .test_output/source-array-bounds-qualification
@@ -148,8 +152,9 @@ jobs:
                   assert result.returncode == 0, result.stderr
                   shutil.copy2(binary, evidence / 'original-cseed-emitter')
                   state['image_sha256'] = digest(evidence / 'original-cseed-emitter')
-                  state['factory_command_passed'] = True
+              state['factory_command_passed'] = True
           except BaseException as error:
+              state['factory_command_passed'] = False
               state['exception'] = repr(error)
               for stream in ['stdout', 'stderr']:
                   raw = getattr(error, stream, None)

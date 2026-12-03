@@ -1,0 +1,11 @@
+{
+  "runtime_unchanged_from": "06ca8bfec94b72fe7d5154d43a7d6712c6d98175",
+  "new_control_change": "I rename only the conflicting second local and its uses.",
+  "inputs": {
+    "src/env.c": "4e2925688dc11e9024f6fd57583566d7f60e3da960a207b680a9892e3c8fd199",
+    "src/eval/value_journal.inc": "0ef3bc82d37d65f6e0db2c69b4b69a299be6489783fcae67242a30e87bbf80c4",
+    "src/eval/record_storage.inc": "ea7657969beb29f58020498870e269e15f50c4a6ae4bbb878cde7fe9d9e0717a",
+    "tests/test_env_record_storage.c": "ef1a31734baa9f86d5fdae32e703704ebf191d25dcd181632418d923be4fbb43",
+    "scripts/qualify_private_record_storage.py": "40d1ccdd6eef6a48ef47850a78c98da6c0f5eee10f7c0b3babaa60a1fdc7ef66"
+  }
+}

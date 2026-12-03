@@ -1,0 +1,37 @@
+[
+  {
+    "reader": "read-original-platform.py",
+    "artifact": 15677112692,
+    "control": "unchanged",
+    "exit_code": 0,
+    "output_published": true
+  },
+  {
+    "reader": "read-original-platform.py",
+    "artifact": 15677112692,
+    "control": "wrong-run",
+    "exit_code": 1,
+    "output_published": false
+  },
+  {
+    "reader": "read-original-platform.py",
+    "artifact": 15677112692,
+    "control": "wrong-head",
+    "exit_code": 1,
+    "output_published": false
+  },
+  {
+    "reader": "read-original-platform.py",
+    "artifact": 15677112692,
+    "control": "wrong-size",
+    "exit_code": 1,
+    "output_published": false
+  },
+  {
+    "reader": "read-original-platform.py",
+    "artifact": 15677112692,
+    "control": "wrong-digest",
+    "exit_code": 1,
+    "output_published": false
+  }
+]

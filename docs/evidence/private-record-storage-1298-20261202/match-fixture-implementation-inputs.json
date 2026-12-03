@@ -1,0 +1,15 @@
+{
+  "original_fixture_sha256": "2393254199c6d022f87e4f93d02dc13439b3fbaaaba81989338d78c0c73f15ea",
+  "fixed_fixture_sha256": "512e06766146827bb20083b7ff7cd7d823cb867fe78bdfddcca36a0e82d411b6",
+  "every_original_line_preserved": true,
+  "runtime_unchanged_from": "369e916d6eb693c1c5fc8aa7a255f0693b113a93",
+  "inputs": {
+    "src/env.c": "4e2925688dc11e9024f6fd57583566d7f60e3da960a207b680a9892e3c8fd199",
+    "src/eval/value_journal.inc": "0ef3bc82d37d65f6e0db2c69b4b69a299be6489783fcae67242a30e87bbf80c4",
+    "src/eval/record_storage.inc": "ea7657969beb29f58020498870e269e15f50c4a6ae4bbb878cde7fe9d9e0717a",
+    "tests/test_eval.c": "512e06766146827bb20083b7ff7cd7d823cb867fe78bdfddcca36a0e82d411b6",
+    "scripts/qualify_private_record_storage.py": "6f923b78bb69352c0f43e952aef8981015ae90aa3ff9a2cb5481430d3f56803b",
+    ".github/workflows/shadow-completion-diagnostic.yml": "538eefd23feef16ea77a58201438514b98dee954db314a4cf7167f39e25d19f8",
+    "docs/evidence/private-record-storage-1298-20261202/read-component.py": "fe6a4dc7fa717c7e2c8ec35e2a5cb26751fb37670fd403a056c20e3d7588519f"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "cc",
+    "-std=c99",
+    "-D_GNU_SOURCE",
+    "-Isrc",
+    "-D_POSIX_C_SOURCE=200112L",
+    "-dM",
+    "-E",
+    "tests/test_record_name_copy.c"
+  ],
+  "pid": 7410,
+  "exit_code": 0,
+  "timeout": false,
+  "limit_seconds": 60,
+  "elapsed_seconds": 0.259427125000002,
+  "qualification": false
+}

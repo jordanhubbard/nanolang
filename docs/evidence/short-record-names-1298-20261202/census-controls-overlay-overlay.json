@@ -1,0 +1,15 @@
+{
+  "product_revision": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "qualification": false,
+  "changes": {
+    "src/eval/record_storage.inc": {
+      "source_sha256": "ea7657969beb29f58020498870e269e15f50c4a6ae4bbb878cde7fe9d9e0717a",
+      "overlay_sha256": "9e428a726d778a1947d167b2e0ff40c35b3deff482d89e1ef6849f816bc1cbd1"
+    },
+    "src/runtime/shadow_observation.h": {
+      "source_sha256": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c",
+      "overlay_sha256": "6475275e8399a932728a8d00192b73a53b8e09801c4dc3a229aca3b48892a607"
+    }
+  },
+  "limits": "I count instrumented nominal allocation, including inherited fork state. I establish no RSS, faults, cache misses, timing improvement or original10 acceptance."
+}

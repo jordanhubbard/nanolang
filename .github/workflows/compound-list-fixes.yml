@@ -1,0 +1,79 @@
+name: Compound-list correction components
+on:
+  push:
+    branches: [work/5.1-compound-list-fixes-1322-20261202]
+  pull_request:
+    paths:
+      - '.github/workflows/compound-list-fixes.yml'
+      - 'Makefile.gnu'
+      - 'src/eval.c'
+      - 'src/typechecker.c'
+      - 'src/generic_list_operation.h'
+      - 'src/list_intrinsic_contracts.h'
+      - 'src/transpiler.c'
+      - 'src/nanovirt/codegen.c'
+      - 'src/nanovm/**'
+      - 'src/nanoisa/nvm2c*'
+      - 'tests/test_compound_list_dispatch.py'
+      - 'tests/nanovm/test_list_intrinsics.c'
+permissions:
+  contents: read
+jobs:
+  checked-dispatch:
+    name: List dispatch (${{ matrix.compiler }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    env:
+      CC: ${{ matrix.compiler }}
+    timeout-minutes: 100
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Admit my original headroom
+        run: |
+          python3 - <<'PY'
+          import os,shutil,tempfile
+          for path in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP'],'/var/cache/apt']:
+              disk=shutil.disk_usage(path)
+              assert disk.free>=20*1024**3 and disk.free/disk.total>=.10
+          memory={line.split(':')[0]:int(line.split()[1]) for line in open('/proc/meminfo') if line.startswith(('MemTotal:','MemAvailable:'))}
+          assert memory['MemAvailable']/memory['MemTotal']>.10
+          PY
+      - name: Install my core prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
+      - name: Build my corrected C seed once
+        timeout-minutes: 15
+        run: make -f Makefile.gnu -j2 "CC=$CC" bin/nanoc_c nano_virt nano_vm nvm2c nanoisa_dump
+      - name: Check my compounds and unchanged neighboring ownership
+        timeout-minutes: 50
+        env:
+          NANO_COMPOUND_NATIVE: '1'
+          NANO_COMPOUND_OUTPUT_ROOT: ${{ github.workspace }}/.test_output/compound-list-fixes
+        run: |
+          mkdir -p "$NANO_COMPOUND_OUTPUT_ROOT"
+          python3 -m unittest -v tests.test_compound_list_dispatch 2>&1 | tee "$NANO_COMPOUND_OUTPUT_ROOT/methods.log"
+          test "${PIPESTATUS[0]}" = 0
+          make -f Makefile.gnu -j2 "CC=$CC" test-eval-legacy-record-lists test-carrier-legacy-list-values test-eval-legacy-list-free test-carrier-legacy-list-free test-carrier-scalar-list-values test-eval-enum-list-values test-cseed-enum-lists test-vm-list-intrinsics test-vm-heap-allocation-sanitizers
+          python3 -m unittest -v tests.test_native_aggregate_retention tests.test_native_closure_arrays
+          bin/nanoc_c tests/nl_types_bool_list.nano -o .test_output/compound-list-fixes/original-bool
+          .test_output/compound-list-fixes/original-bool
+      - name: Retain my component evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compound-list-dispatch-${{ matrix.compiler }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .test_output/compound-list-fixes
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,22 @@
+{
+  "product": "966cbd14d56e1cc74498427a3415103976a1a93c",
+  "observer": "cedb7316514a662f69fe633bb317caa3fbff86bb",
+  "run": 47037966683,
+  "job": 144018851128,
+  "artifact": 15687176199,
+  "zip_bytes": 83264152,
+  "zip_sha256": "3ab66a47c7d1d525590e9268c5e5e9c3322c543f8725708ddd633ad2bdc39749",
+  "members": 79,
+  "git_sources": 5443,
+  "images": 6,
+  "provider_hosts": 6,
+  "copied_tools": 8,
+  "cpu": null,
+  "command_exit_code": 1,
+  "identity_refusal": "I refuse failed CPU identity reads before child exit.",
+  "accepted_observation": false,
+  "accepted_original_emitter": false,
+  "accepted_paired_speedup": false,
+  "accepted_release": false,
+  "native_execution": false
+}

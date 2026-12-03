@@ -1,0 +1,99 @@
+{
+  "run": 46965850616,
+  "head": "1154eb21e70f6af78114aca5b7d5002bb1eac83d",
+  "job": 143766487969,
+  "artifact": 15657746393,
+  "archive_bytes": 73588853,
+  "archive_sha256": "4ff26a808f917a24cf85927a48d5a0adb19f5f40879ac16a646529f7996dec14",
+  "members": 1912,
+  "source_tree_verified": true,
+  "selected_tool_image_guards": {
+    "tools": {
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/as": "06770364632b454317238e79d670c094e27301c7322c3a488323bd42e4d0bcbc",
+      "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15": "6cc907e4a022fefc843bcd93954eaf5a2cbfc77a095640bfadeeed96154190c5",
+      "/usr/bin/make": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/usr/bin/as": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld": "40bb100edb05d0f5c2758aa74cda23355e91cd625af61f03fe8e7ec4a8e3938e",
+      "/usr/bin/ld": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc": "28ce03503938ac0a13ddd9126e44929807c48327119e820cfc8835fd1d97a6a0"
+    },
+    "images": {
+      "nanoc_c": "5da859501cb8b58fe925e79040f68123a3268f5596e65f5ffa7f73f11a359859",
+      "nano_virt": "001898edcb358166928c9fff2040de314fb2eb764485bcbdbccb819cf605803a",
+      "nano_vm": "207c99f6c050738e7c6ef68ea9aae49c6a149b8f393b4b2ebf57600740708d8f",
+      "nvm2c": "975cb2b5fde2153031cbb04f6ed2f0ad5503ac27f98ae767c94824df9cc80fdb",
+      "nanoisa": "2ce75a32ecdbc53b44631232a772cde0b606f8a9c3ea12fded5a7d940a9a9895",
+      "nano_aot_runtime.o": "34b03dde520f39257956dc96e6d5cab761e1114f3c21c6bcaf7cc8c496cedec0"
+    }
+  },
+  "actual_macho_arm64_production_images": 6,
+  "bootstrap_steps": 17,
+  "bootstrap_raw_equal": true,
+  "raw_module_bytes": 1116572,
+  "host_libraries": 6,
+  "native_methods_passed": 36,
+  "emitter_methods_run": 0,
+  "original_shadow_deadline": 10,
+  "original_emitter_gate_passed": false,
+  "separate_diagnostic": {
+    "exit_code": 1,
+    "command_timeout": false,
+    "elapsed_seconds": 120.12107429200023,
+    "qualification": false,
+    "shadow_seconds": 10
+  },
+  "diagnostic_trace_sha256": "53360cf44263acf6608a6381a7444fe7b8a7cf7f1b41c905a7658411842cbc91",
+  "diagnostic_phase_events": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 76944,
+      "clock_ok": true,
+      "monotonic_seconds": 2547,
+      "monotonic_nanoseconds": 671512000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 73106,
+      "child_pid": 76944,
+      "clock_ok": true,
+      "monotonic_seconds": 2558,
+      "monotonic_nanoseconds": 156413000,
+      "wait_result": 76944,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2547,
+      "parent_start_nanoseconds": 670912000
+    }
+  ],
+  "diagnostic_shadow_starts": 1105,
+  "diagnostic_shadows_completed": 1104,
+  "diagnostic_last_start": {
+    "event": "shadow-start",
+    "name": "nisa_emit_function",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 9598,
+    "elapsed_seconds": 0.0,
+    "failures": 0
+  },
+  "diagnostic_last_completion": {
+    "event": "shadow-complete",
+    "name": "nisa_result_tag",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 9408,
+    "elapsed_seconds": 0.01698,
+    "failures": 0
+  },
+  "limits": "I verify this failed packet and recorded bootstrap bytes/logs, not its complete declared source/tool/SDK closure or the untraced timeout phase.",
+  "release_accepted": false,
+  "native_execution": false
+}

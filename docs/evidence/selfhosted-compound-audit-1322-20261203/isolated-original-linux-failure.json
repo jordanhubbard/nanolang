@@ -1,0 +1,125 @@
+{
+  "run": 47031216066,
+  "head": "966cbd14d56e1cc74498427a3415103976a1a93c",
+  "job": 143996258307,
+  "artifact": 15685848056,
+  "archive_bytes": 138084962,
+  "archive_sha256": "eade37e17f7922a5ff2fb846b20cd418b120d16bbb12debec21523b7f2455a5b",
+  "members": 4065,
+  "source_tree_verified": true,
+  "selected_tool_image_guards": {
+    "tools": {
+      "/usr/bin/x86_64-linux-gnu-ld.bfd": "25a16b3e77ce7c7c4b13063d64c2a1f1a3b77a8a13e0d25b445bc77d11a50d17",
+      "/usr/bin/x86_64-linux-gnu-gcc-15": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136",
+      "/usr/bin/x86_64-linux-gnu-as": "1dc38597842d69589217d4dee742a3cf326acc8631ce72a4d3213c1880d9a458",
+      "/usr/bin/make": "59588d6a017dc48b12d525ddfd14dea52f214d81e89645de3d782eb3c684b698",
+      "/usr/bin/python3.14": "be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd",
+      "/home/runner/work/_temp/nanolang-capture-selected-r1/as": "7e9edb4b7fc0c7ce97fbcdd4ecb63e3eb1c1663e2452cd32ce0249110b253bf5"
+    },
+    "images": {
+      "nanoc_c": "fa4b83c72f4ad202a7d2124cba7580984ff11083473028fe8d9cce147365c701",
+      "nano_virt": "31e78d43a61c0d678d090166e579dfba4a4395d78cb234ac381463b6b87de01a",
+      "nano_vm": "c1d9962b6f1c64f045aa36ffff136ae192c036d67f41e535dd482e759c5f4715",
+      "nvm2c": "ac3c0da4a815d108f643ca8c80d5f9740e97e01ca9e792c34c71c4c65ff990db",
+      "nanoisa": "9c9683432ee67f72156c4a1e8ef93b180a73713be5747a47996c905c11554c4e",
+      "nano_aot_runtime.o": "2ad61dff76b7497cf13c06338acb640a3c7765b04f8f63ca8f3cfd47d5fe9cfe",
+      "nano_as_capture.so": "cd0910f4850c863c5b9742eb7b248fd5ca405a3783f2ee03a471be4b00094de7"
+    }
+  },
+  "actual_elf_x64_production_images": 7,
+  "bootstrap_steps": 17,
+  "bootstrap_raw_equal": true,
+  "raw_module_bytes": 1122572,
+  "host_libraries": 6,
+  "native_methods_passed": 36,
+  "emitter_methods_run": 0,
+  "original_shadow_deadline": 10,
+  "original_emitter_gate_passed": false,
+  "separate_diagnostic": {
+    "exit_code": 1,
+    "command_timeout": false,
+    "elapsed_seconds": 33.34534095400022,
+    "qualification": false,
+    "shadow_seconds": 10
+  },
+  "diagnostic_trace_sha256": "e833d116333b978688473f8f4e3bee91acb140eaf0709ae98a2216287e5b7ec1",
+  "diagnostic_phase_events": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 25384,
+      "clock_ok": true,
+      "monotonic_seconds": 2453,
+      "monotonic_nanoseconds": 516281823,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 25384,
+      "clock_ok": true,
+      "monotonic_seconds": 2463,
+      "monotonic_nanoseconds": 31739424,
+      "value": 1147
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 25384,
+      "clock_ok": true,
+      "monotonic_seconds": 2463,
+      "monotonic_nanoseconds": 31751813,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 23592,
+      "child_pid": 25384,
+      "clock_ok": true,
+      "monotonic_seconds": 2463,
+      "monotonic_nanoseconds": 824230914,
+      "wait_result": 25384,
+      "wait_status": 14,
+      "reaped": true,
+      "signal": 14,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2453,
+      "parent_start_nanoseconds": 516224473
+    }
+  ],
+  "diagnostic_shadow_starts": 1147,
+  "diagnostic_shadows_completed": 1147,
+  "diagnostic_last_start": {
+    "event": "shadow-start",
+    "name": "main",
+    "source": "tests/selfhost_shadow_emitter.nano",
+    "line": 36,
+    "elapsed_seconds": 0.0,
+    "failures": 0
+  },
+  "diagnostic_last_completion": {
+    "event": "shadow-complete",
+    "name": "main",
+    "source": "tests/selfhost_shadow_emitter.nano",
+    "line": 36,
+    "elapsed_seconds": 0.000632,
+    "failures": 0
+  },
+  "limits": "I verify this failed packet and recorded bootstrap bytes/logs, not its complete declared source/tool/SDK closure or the untraced timeout phase.",
+  "release_accepted": false,
+  "native_execution": false,
+  "legacy_sha256": "606642ff42f50fc28eec3fe29b146a4d3b6301f43b9ba47b72d077507f63f7e4",
+  "legacy_assertions_retained": 28,
+  "identity_substitutions": {
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d": "966cbd14d56e1cc74498427a3415103976a1a93c",
+    "46965850616": "47031216066",
+    "143766487969": "143996258307",
+    "15657746393": "15685848056"
+  }
+}

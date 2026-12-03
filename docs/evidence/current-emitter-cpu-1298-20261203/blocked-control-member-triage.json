@@ -1,0 +1,15 @@
+{
+  "run": 47039210371,
+  "job": 144023011365,
+  "artifact": 15688290198,
+  "full_archive_verified": false,
+  "member_crc_verified": true,
+  "run_count": 0,
+  "control_observed_result": 3,
+  "control_wait_status": 9,
+  "marker_ns": 0,
+  "marker_absolute": 0,
+  "accepted_observation": false,
+  "accepted_release": false,
+  "interpretation": "I have no readiness marker before the blocked watch expires. I infer no infrastructure cause. Full archive verification remains pending."
+}

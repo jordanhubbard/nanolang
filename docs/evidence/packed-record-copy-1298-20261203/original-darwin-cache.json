@@ -1,0 +1,48 @@
+{
+  "cohort": "darwin-cache",
+  "run": 47013148082,
+  "job": 143935866751,
+  "artifact": 15682716349,
+  "product": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "legacy_revision": "b487ea329a1022c6c902b77a2767b9dc607edbe5",
+  "legacy_path": "docs/evidence/short-record-names-1298-20261202/read-current-darwin-cache.py",
+  "legacy_sha256": "8aaf18a401e279b68b97d83eb8838c79d719a6f510a0e8fd5936656d653b1b70",
+  "identity_substitutions": {
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+    "46965850616": "47013148082",
+    "143766488636": "143935866751",
+    "15666161555": "15682716349",
+    "38147509": "38169436",
+    "fb3950736b1e2b9d58f04d7e76db0016a39a7588138c614ebea0964b728a8fc0": "e077e967143c8719ec46b78db10e6116d963589a35d9993d778f9113d948f958"
+  },
+  "legacy_assertions_retained": 53,
+  "premature_writes_withheld": 1,
+  "accepted_original_cohort": true,
+  "accepted_release": false,
+  "reports": [
+    {
+      "cohort": "darwin-cache",
+      "revision": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+      "job_success": true,
+      "zip_bytes": 38169436,
+      "zip_sha256": "e077e967143c8719ec46b78db10e6116d963589a35d9993d778f9113d948f958",
+      "zip_members": 164,
+      "source_tree_sha256": "8c6b61f151f3381045c134746fa59fe97cc1119c1c7347d3c53a2979a80631ea",
+      "source_tool_image_guards_verified": true,
+      "direct_split_lifetime_cases": 9,
+      "whole_release": false,
+      "gc_working_set_epochs": 12,
+      "gc_growth_boundary_reports": 8,
+      "gc_injected_failures_normal_and_sanitized": 48,
+      "original_gc_sources_unchanged": true,
+      "cache_reported_methods": 284,
+      "existing_skips": 26,
+      "worker_methods": 3,
+      "array_methods": 6,
+      "full_original_cache_worker_gate_passed": true,
+      "expected_run_verified": 47013148082,
+      "expected_job_verified": 143935866751,
+      "actual_macho_arm64_images": 6
+    }
+  ]
+}

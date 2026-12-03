@@ -1,0 +1,105 @@
+{
+  "total_count": 5,
+  "artifacts": [
+    {
+      "id": 15689340632,
+      "node_id": "MDg6QXJ0aWZhY3QxNTY4OTM0MDYzMg==",
+      "name": "parser-ownership-ubuntu-24.04-clang-normal",
+      "size_in_bytes": 33008200,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15689340632",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15689340632/zip",
+      "expired": false,
+      "digest": "sha256:b636acecbfd8596e0684db4ace46103223f0acbce61af3be8ee9b3de8cf2988f",
+      "created_at": "2026-12-03T05:24:48Z",
+      "updated_at": "2026-12-03T05:24:48Z",
+      "expires_at": "2026-12-17T05:24:45Z",
+      "workflow_run": {
+        "id": 47042208196,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-current-packed-copy-1298-20261203",
+        "head_sha": "af4c62e10e2559c49494c393586d046fce39ca8d"
+      }
+    },
+    {
+      "id": 15688621551,
+      "node_id": "MDg6QXJ0aWZhY3QxNTY4ODYyMTU1MQ==",
+      "name": "parser-ownership-ubuntu-24.04-clang-san",
+      "size_in_bytes": 68318631,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15688621551",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15688621551/zip",
+      "expired": false,
+      "digest": "sha256:ba0803a041ee4321d4521c5db69eea3a5cb7121fa5206bc83d1c02c9355fc90e",
+      "created_at": "2026-12-03T05:25:54Z",
+      "updated_at": "2026-12-03T05:25:54Z",
+      "expires_at": "2026-12-17T05:25:48Z",
+      "workflow_run": {
+        "id": 47042208196,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-current-packed-copy-1298-20261203",
+        "head_sha": "af4c62e10e2559c49494c393586d046fce39ca8d"
+      }
+    },
+    {
+      "id": 15688521629,
+      "node_id": "MDg6QXJ0aWZhY3QxNTY4ODUyMTYyOQ==",
+      "name": "parser-ownership-ubuntu-24.04-gcc-normal",
+      "size_in_bytes": 46228866,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15688521629",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15688521629/zip",
+      "expired": false,
+      "digest": "sha256:3fb8a8b37c8f55b07e6e8553ff48e12fd8993e2e50cad7b5725e8b113e4c09b1",
+      "created_at": "2026-12-03T05:25:24Z",
+      "updated_at": "2026-12-03T05:25:24Z",
+      "expires_at": "2026-12-17T05:25:18Z",
+      "workflow_run": {
+        "id": 47042208196,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-current-packed-copy-1298-20261203",
+        "head_sha": "af4c62e10e2559c49494c393586d046fce39ca8d"
+      }
+    },
+    {
+      "id": 15687339987,
+      "node_id": "MDg6QXJ0aWZhY3QxNTY4NzMzOTk4Nw==",
+      "name": "parser-ownership-ubuntu-24.04-gcc-san",
+      "size_in_bytes": 84925742,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15687339987",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15687339987/zip",
+      "expired": false,
+      "digest": "sha256:31275d10a6241be4f13c7571ac799ec41403c90fd276b64a4f54c5d9e008655b",
+      "created_at": "2026-12-03T05:25:52Z",
+      "updated_at": "2026-12-03T05:25:52Z",
+      "expires_at": "2026-12-17T05:25:44Z",
+      "workflow_run": {
+        "id": 47042208196,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-current-packed-copy-1298-20261203",
+        "head_sha": "af4c62e10e2559c49494c393586d046fce39ca8d"
+      }
+    },
+    {
+      "id": 15687239794,
+      "node_id": "MDg6QXJ0aWZhY3QxNTY4NzIzOTc5NA==",
+      "name": "parser-ownership-xcode-27-cc-normal",
+      "size_in_bytes": 10778210,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15687239794",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15687239794/zip",
+      "expired": false,
+      "digest": "sha256:51958c954ee3f91bf389c87f12fad37cd9a0e56f63a0a328ae921dbbca401f1e",
+      "created_at": "2026-12-03T05:25:08Z",
+      "updated_at": "2026-12-03T05:25:08Z",
+      "expires_at": "2026-12-17T05:25:04Z",
+      "workflow_run": {
+        "id": 47042208196,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-current-packed-copy-1298-20261203",
+        "head_sha": "af4c62e10e2559c49494c393586d046fce39ca8d"
+      }
+    }
+  ]
+}

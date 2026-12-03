@@ -1,0 +1,478 @@
+{
+  "collection_completed": true,
+  "controls": {
+    "primitive-bool": false,
+    "primitive-int": false
+  },
+  "qualification": false,
+  "generated_provider_exit_code": 0,
+  "refusals_preserved": true,
+  "scope_change": false,
+  "original_release_gate_passed": false,
+  "outcomes": {
+    "primitive-bool": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/shadow-report.json"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 1.2846499020000124,
+        "qualification": false,
+        "output_preserved": false,
+        "output_sha256": "0b8d0bffc410337d6c873db3bde80ba8e116169b5af4c27da1410f8c472a3660",
+        "shadow_report_sha256": "a8bf4d9d1d97e94a285cc877ae87cef5e25a936dbf3001ff7feea8e2cd3a1088",
+        "shadow_report": {
+          "tool": "nanoc_c",
+          "success": true,
+          "completed": true,
+          "test_count": 2,
+          "failures": []
+        },
+        "execution": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/product"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 10,
+          "elapsed_seconds": 0.0009718059999954676,
+          "qualification": false
+        }
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/product.nvm"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0021628050000117582,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      }
+    },
+    "primitive-int": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-int/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-int/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-int/shadow-report.json"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 1.2526007979999747,
+        "qualification": false,
+        "output_preserved": false,
+        "output_sha256": "0ab7be71cef372a8b83edd5349958a7a8d905e4110a6dcca61a5107b678e4ee8",
+        "shadow_report_sha256": "a8bf4d9d1d97e94a285cc877ae87cef5e25a936dbf3001ff7feea8e2cd3a1088",
+        "shadow_report": {
+          "tool": "nanoc_c",
+          "success": true,
+          "completed": true,
+          "test_count": 2,
+          "failures": []
+        },
+        "execution": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-int/product"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 10,
+          "elapsed_seconds": 0.0009309189999839873,
+          "qualification": false
+        }
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-int/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-int/product.nvm"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0021676119999938237,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      }
+    },
+    "AuditPoint-neighbors": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-neighbors/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-neighbors/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-neighbors/shadow-report.json"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 1.2587410999999804,
+        "qualification": false,
+        "output_preserved": false,
+        "output_sha256": "f82babb02ea6ce3977e366dd93f539150269c5a57dc4ec3d66ae3844774d5359",
+        "shadow_report_sha256": "a8bf4d9d1d97e94a285cc877ae87cef5e25a936dbf3001ff7feea8e2cd3a1088",
+        "shadow_report": {
+          "tool": "nanoc_c",
+          "success": true,
+          "completed": true,
+          "test_count": 2,
+          "failures": []
+        },
+        "execution": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-neighbors/product"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 10,
+          "elapsed_seconds": 0.0008541189999959897,
+          "qualification": false
+        }
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-neighbors/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-neighbors/product.nvm"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.012850509000003285,
+        "qualification": false,
+        "output_preserved": false,
+        "output_sha256": "22a9bef3738960b98ba4273ed6dadc0f374b54cae5eb19157db9f6220edb5305",
+        "verification": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+            "--verify-only",
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-neighbors/product.nvm"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 30,
+          "elapsed_seconds": 0.001586062999990645,
+          "qualification": false
+        },
+        "execution": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-neighbors/product.nvm"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 10,
+          "elapsed_seconds": 0.0014392859999929897,
+          "qualification": false
+        }
+      }
+    },
+    "AuditPoint-with_capacity": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-with_capacity/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-with_capacity/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-with_capacity/shadow-report.json"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0014889929999810647,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-with_capacity/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-with_capacity/product.nvm"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0014043150000020432,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      }
+    },
+    "AuditPoint-is_empty": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-is_empty/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-is_empty/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-is_empty/shadow-report.json"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0012732849999963491,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-is_empty/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-is_empty/product.nvm"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0017156360000001314,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      }
+    },
+    "Audit_Point-neighbors": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/shadow-report.json"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 1.268750990000001,
+        "qualification": false,
+        "output_preserved": false,
+        "output_sha256": "168093095213ddf9e94687977e20f3fd5882b299a7d8da9dc1fee2c93d4456a6",
+        "shadow_report_sha256": "a8bf4d9d1d97e94a285cc877ae87cef5e25a936dbf3001ff7feea8e2cd3a1088",
+        "shadow_report": {
+          "tool": "nanoc_c",
+          "success": true,
+          "completed": true,
+          "test_count": 2,
+          "failures": []
+        },
+        "execution": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/product"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 10,
+          "elapsed_seconds": 0.000834276999995609,
+          "qualification": false
+        }
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/product.nvm"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.012927141999995229,
+        "qualification": false,
+        "output_preserved": false,
+        "output_sha256": "c84b3b429dda7ecb044be89069f660468135fd8244bed5d5f2f4d0be79eb2fb7",
+        "verification": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+            "--verify-only",
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/product.nvm"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 30,
+          "elapsed_seconds": 0.0015485710000007202,
+          "qualification": false
+        },
+        "execution": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-neighbors/product.nvm"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 10,
+          "elapsed_seconds": 0.0015796520000037617,
+          "qualification": false
+        }
+      }
+    },
+    "Audit_Point-with_capacity": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-with_capacity/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-with_capacity/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-with_capacity/shadow-report.json"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.001591007999991234,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-with_capacity/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-with_capacity/product.nvm"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0014941069999849788,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      }
+    },
+    "Audit_Point-is_empty": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-is_empty/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-is_empty/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-is_empty/shadow-report.json"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0012800949999984823,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-is_empty/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/Audit_Point-is_empty/product.nvm"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.0015015010000070106,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4"
+      }
+    },
+    "declared-compound": {
+      "cseed": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nanoc_c",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/declared-compound/fixture.nano",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/declared-compound/product",
+          "--llm-shadow-json",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/declared-compound/shadow-report.json"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.09368386100001658,
+        "qualification": false,
+        "output_preserved": true,
+        "output_sha256": "2a64d5ffbb84bb848a40288c8cb51525875518be80f5e9ac3cd438de5f50fda4",
+        "shadow_report_sha256": "f1ae4fe800cfcfdcd187f9ed356221b9a6c573156aee56a031fbb617fe16307b",
+        "shadow_report": {
+          "tool": "nanoc_c",
+          "success": false,
+          "completed": false,
+          "test_count": null,
+          "failures": []
+        }
+      },
+      "nanovirt": {
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/bin/nano_virt",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/declared-compound/fixture.nano",
+          "--emit-nvm",
+          "-o",
+          "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/declared-compound/product.nvm"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "timeout_seconds": 300,
+        "elapsed_seconds": 0.012827581999999893,
+        "qualification": false,
+        "output_preserved": false,
+        "output_sha256": "922590781825099f09635b225f561215c0b4942bd7a6107c0c9e0b3c60790959",
+        "verification": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+            "--verify-only",
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/declared-compound/product.nvm"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 30,
+          "elapsed_seconds": 0.001673709000016288,
+          "qualification": false
+        },
+        "execution": {
+          "argv": [
+            "/home/runner/work/nanolang/nanolang/bin/nano_vm",
+            "/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/declared-compound/product.nvm"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "timeout_seconds": 10,
+          "elapsed_seconds": 0.0015781909999930122,
+          "qualification": false
+        }
+      }
+    }
+  }
+}

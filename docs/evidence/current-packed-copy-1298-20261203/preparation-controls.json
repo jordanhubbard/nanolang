@@ -1,0 +1,31 @@
+{
+  "baseline": "a41113f04b02f658f866770323f91ae24994de39",
+  "prior_component": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "exact_prior_env_fixture_and_make": true,
+  "public_header_and_puck_loader_unchanged": true,
+  "corrected_nanolang_sources_unchanged": true,
+  "qualifier_ast_unchanged_except_baseline_and_evidence_prefix": true,
+  "prior_publication_controls_retained": [
+    {
+      "case": "success",
+      "result_written": true,
+      "source_after_written": true,
+      "tool_after_written": true
+    },
+    {
+      "case": "source-drift",
+      "result_written": false,
+      "source_after_written": true,
+      "tool_after_written": false
+    },
+    {
+      "case": "tool-drift",
+      "result_written": false,
+      "source_after_written": true,
+      "tool_after_written": true
+    }
+  ],
+  "native_execution": false,
+  "accepted_component": false,
+  "accepted_release": false
+}

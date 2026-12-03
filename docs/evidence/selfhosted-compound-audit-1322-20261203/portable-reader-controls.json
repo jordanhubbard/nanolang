@@ -1,0 +1,45 @@
+{
+  "fixture_artifact": 15683545122,
+  "role": "raw",
+  "controls": [
+    {
+      "control": "unchanged",
+      "exit_code": 0,
+      "output_published": true,
+      "mutated_image": null
+    },
+    {
+      "control": "wrong-run",
+      "exit_code": 1,
+      "output_published": false,
+      "mutated_image": null
+    },
+    {
+      "control": "wrong-head",
+      "exit_code": 1,
+      "output_published": false,
+      "mutated_image": null
+    },
+    {
+      "control": "wrong-size",
+      "exit_code": 1,
+      "output_published": false,
+      "mutated_image": null
+    },
+    {
+      "control": "wrong-digest",
+      "exit_code": 1,
+      "output_published": false,
+      "mutated_image": null
+    },
+    {
+      "control": "late-machine",
+      "exit_code": 1,
+      "output_published": false,
+      "mutated_image": "case-38/program"
+    }
+  ],
+  "accepted_reader_publication": true,
+  "native_execution": false,
+  "accepted_release": false
+}

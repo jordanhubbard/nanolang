@@ -1,0 +1,4 @@
+{"event":"shadow-start","name":"probe","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/fixture.nano","line":13,"elapsed_seconds":0.000000,"failures":0}
+{"event":"shadow-complete","name":"probe","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/fixture.nano","line":13,"elapsed_seconds":0.000121,"failures":0}
+{"event":"shadow-start","name":"main","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/fixture.nano","line":15,"elapsed_seconds":0.000000,"failures":0}
+{"event":"shadow-complete","name":"main","source":"/home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/primitive-bool/fixture.nano","line":15,"elapsed_seconds":0.000032,"failures":0}

@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "artifact": 15677112692,
+      "platform": "linux",
+      "provider_product": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+      "bootstrap_steps": 17,
+      "raw_module_bytes": 1116548,
+      "native_stage2_bytes": 21522384,
+      "immutable_host_paths": [
+        "obj/module_cache/v2-28022bb712ea1e51a68558c68e5dc4cf592b1daae43921e207897e88a11c7815/.nano-gen-j6yghF/libfile_source_catalog.so",
+        "obj/module_cache/v2-8d03a728ac61553124de317b63296fd0e8546cbf6de3baa969550294aaf1f83f/.nano-gen-S5bc2k/libstd.so",
+        "obj/module_cache/v2-c3ed3fb2944c3da1e159167877bf9ba6b1021554180964d8c4a77fd1c056170d/.nano-gen-1VLcVg/libfile_product.so",
+        "obj/module_cache/v2-d44b20b5bbf222092c3155e5fc53fdb616106e95db224f2845490819d5517ce0/.nano-gen-l7CsWz/libfile_source_inputs.so",
+        "obj/module_cache/v2-e29ed75f66c105a471fbe916524a86109e5ead5da3e3bf196801736791433e4e/.nano-gen-8L8a9C/libcompiler_support.so",
+        "obj/module_cache/v2-ec55e1f8eb7e3285e6068209faa8bdd49107c72832bf05f90148b92b193c817e/.nano-gen-Zq7gme/libnanoisa.so"
+      ],
+      "refused_controls": [
+        "other-platform",
+        "wrong-machine",
+        "outside-root",
+        "wrong-suffix",
+        "mutable-generation"
+      ],
+      "native_execution": false,
+      "accepted_isolated_product": false
+    },
+    {
+      "artifact": 15677797485,
+      "platform": "darwin",
+      "provider_product": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+      "bootstrap_steps": 17,
+      "raw_module_bytes": 1116572,
+      "native_stage2_bytes": 19281224,
+      "immutable_host_paths": [
+        "obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f/.nano-gen-tRuYwa/libnanoisa.dylib",
+        "obj/module_cache/v2-5bd17f08f966499131391000880b97edf2e6f4947fa4b6628ea2264ff8174936/.nano-gen-kx84Bw/libfile_product.dylib",
+        "obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281/.nano-gen-tznnjD/libstd.dylib",
+        "obj/module_cache/v2-65ca85d8510a2c13efe6a716496e77b77c5f191b2d356183d19ef0d7ba66461d/.nano-gen-mVjcpe/libfile_source_catalog.dylib",
+        "obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788/.nano-gen-UCd1hh/libcompiler_support.dylib",
+        "obj/module_cache/v2-dc95d46b243587a75dc6fe3403406dc92b203d19c75c570a69559869a5ed5bb3/.nano-gen-v2Wvy1/libfile_source_inputs.dylib"
+      ],
+      "refused_controls": [
+        "other-platform",
+        "wrong-machine",
+        "outside-root",
+        "wrong-suffix",
+        "mutable-generation"
+      ],
+      "native_execution": false,
+      "accepted_isolated_product": false
+    }
+  ],
+  "accepted_preparation": true,
+  "accepted_release": false
+}

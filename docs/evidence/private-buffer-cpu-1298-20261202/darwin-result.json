@@ -1,0 +1,8 @@
+{
+  "parent_pid": 7117,
+  "exit_code": 1,
+  "command_timeout": false,
+  "elapsed_seconds": 141.55271162499997,
+  "qualification": false,
+  "original_release_gate_passed": false
+}

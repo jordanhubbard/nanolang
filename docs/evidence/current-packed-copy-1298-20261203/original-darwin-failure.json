@@ -1,0 +1,125 @@
+{
+  "run": 47043201704,
+  "head": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "job": 144036453853,
+  "artifact": 15690877120,
+  "archive_bytes": 73683092,
+  "archive_sha256": "59cbdb4c057afb59f321fcb3e9477c14c268d36189890e6afc96c1494d3c8683",
+  "members": 1912,
+  "source_tree_verified": true,
+  "selected_tool_image_guards": {
+    "tools": {
+      "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc": "28ce03503938ac0a13ddd9126e44929807c48327119e820cfc8835fd1d97a6a0",
+      "/usr/bin/make": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/usr/bin/as": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15": "6cc907e4a022fefc843bcd93954eaf5a2cbfc77a095640bfadeeed96154190c5",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/as": "06770364632b454317238e79d670c094e27301c7322c3a488323bd42e4d0bcbc",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld": "40bb100edb05d0f5c2758aa74cda23355e91cd625af61f03fe8e7ec4a8e3938e",
+      "/usr/bin/ld": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"
+    },
+    "images": {
+      "nanoc_c": "2b93a2870ffa82da53565be30c0bde4dc9749a7d09042014f83166199c9f0269",
+      "nano_virt": "2c5d29a3979fc10ba3640bb55cceabd4d28d66b43af86a10ba741b482f8db95c",
+      "nano_vm": "21881c78abc0c91ccbd5be1a1ac91a6c44ce27bfb4f5b1d01a03e383a4728ef8",
+      "nvm2c": "da0e76b17df35bb8cddd7b4c7a27c92b2a123b1b36fae737c415e579b889f20e",
+      "nanoisa": "4ed8f60769f4f00d03ff8de22c82484d86929f67914dbe24e22c9c40cb519fb2",
+      "nano_aot_runtime.o": "c5639617a162d55099fc15a2c9481e3e53aeebc5b65e01bf2fb464a0dff47537"
+    }
+  },
+  "actual_macho_arm64_production_images": 6,
+  "bootstrap_steps": 17,
+  "bootstrap_raw_equal": true,
+  "raw_module_bytes": 1122596,
+  "host_libraries": 6,
+  "native_methods_passed": 36,
+  "emitter_methods_run": 0,
+  "original_shadow_deadline": 10,
+  "original_emitter_gate_passed": false,
+  "separate_diagnostic": {
+    "exit_code": 1,
+    "command_timeout": false,
+    "elapsed_seconds": 81.73893016600005,
+    "qualification": false,
+    "shadow_seconds": 10
+  },
+  "diagnostic_trace_sha256": "4e46bb15a598e9cf991d39b2fff9900303feed5744e62787cc4f2c216a536f52",
+  "diagnostic_phase_events": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 70477,
+      "clock_ok": true,
+      "monotonic_seconds": 2216,
+      "monotonic_nanoseconds": 856651000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 70477,
+      "clock_ok": true,
+      "monotonic_seconds": 2224,
+      "monotonic_nanoseconds": 509650000,
+      "value": 1147
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 70477,
+      "clock_ok": true,
+      "monotonic_seconds": 2224,
+      "monotonic_nanoseconds": 509654000,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 68005,
+      "child_pid": 70477,
+      "clock_ok": true,
+      "monotonic_seconds": 2227,
+      "monotonic_nanoseconds": 361920000,
+      "wait_result": 70477,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2216,
+      "parent_start_nanoseconds": 856316000
+    }
+  ],
+  "diagnostic_shadow_starts": 1147,
+  "diagnostic_shadows_completed": 1147,
+  "diagnostic_last_start": {
+    "event": "shadow-start",
+    "name": "main",
+    "source": "tests/selfhost_shadow_emitter.nano",
+    "line": 36,
+    "elapsed_seconds": 0.0,
+    "failures": 0
+  },
+  "diagnostic_last_completion": {
+    "event": "shadow-complete",
+    "name": "main",
+    "source": "tests/selfhost_shadow_emitter.nano",
+    "line": 36,
+    "elapsed_seconds": 0.001736,
+    "failures": 0
+  },
+  "limits": "I verify this failed packet and recorded bootstrap bytes/logs, not its complete declared source/tool/SDK closure or the untraced timeout phase.",
+  "release_accepted": false,
+  "native_execution": false,
+  "legacy_sha256": "606642ff42f50fc28eec3fe29b146a4d3b6301f43b9ba47b72d077507f63f7e4",
+  "legacy_assertions_retained": 28,
+  "identity_substitutions": {
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d": "af4c62e10e2559c49494c393586d046fce39ca8d",
+    "46965850616": "47043201704",
+    "143766487969": "144036453853",
+    "15657746393": "15690877120"
+  }
+}

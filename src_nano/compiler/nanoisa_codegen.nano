@@ -1,6 +1,6 @@
 from "src_nano/compiler/native_product.nano" import native_phase_marker
 from "src_nano/compiler/checked_borrow_facts.nano" import borrow_fact_lookup, field_read_fact_lookup, field_write_fact_lookup
-from "src_nano/typecheck.nano" import frontend_advisory_effects, typecheck_for_immediate_emission, is_float_math_builtin, character_builtin_result, string_stdlib_result, string_stdlib_arity, array_sort_type_supported, byte_conversion_result, bstring_builtin_result, bstring_builtin_arity, bstring_builtin_parameter
+from "src_nano/typecheck.nano" import compound_list_suffix, compound_list_kind, compound_list_element, frontend_advisory_effects, typecheck_for_immediate_emission, is_float_math_builtin, character_builtin_result, string_stdlib_result, string_stdlib_arity, array_sort_type_supported, byte_conversion_result, bstring_builtin_result, bstring_builtin_arity, bstring_builtin_parameter
 from "src_nano/compiler/effect_declarations.nano" import effect_decl_index, effect_operation_index, effect_handler_owner
 import "src_nano/compiler/generic_types.nano"
 from "src_nano/compiler/function_signature.nano" import function_type_parts
@@ -3633,6 +3633,8 @@ shadow nisa_bstring_source {
 
 # I name a bounded host ABI. Other externs need an explicit future contract.
 fn nisa_host_result(name: string) -> string {
+    if (== name "vm_list_reserve_empty") { return "void" }
+    if (== name "vm_list_capacity") { return "int" }
     if (str_starts_with name "vm_bstring_") { return (bstring_builtin_result (nisa_bstring_source name)) }
     if (or (== name "nl_os_setenv") (== name "nl_os_unsetenv")) { return "int" }
     if (== name "getenv") { return "string" }
@@ -3669,6 +3671,8 @@ fn nisa_host_result(name: string) -> string {
     return ""
 }
 shadow nisa_host_result {
+    assert (== (nisa_host_result "vm_list_reserve_empty") "void")
+    assert (== (nisa_host_result "vm_list_capacity") "int")
     assert (== (nisa_host_result "vm_bstring_new") "bstring")
     assert (== (nisa_host_result "vm_bstring_to_cstr") "string")
     assert (== (nisa_host_result "vm_bstring_free") "void")
@@ -3704,6 +3708,8 @@ shadow nisa_host_result {
 }
 
 fn nisa_host_arity(name: string) -> int {
+    if (== name "vm_list_reserve_empty") { return 2 }
+    if (== name "vm_list_capacity") { return 1 }
     if (str_starts_with name "vm_bstring_") { return (bstring_builtin_arity (nisa_bstring_source name)) }
     if (== name "nl_os_setenv") { return 3 }
     if (== name "vm_str_join") { return 2 }
@@ -3718,6 +3724,8 @@ fn nisa_host_arity(name: string) -> int {
     return 1
 }
 shadow nisa_host_arity {
+    assert (== (nisa_host_arity "vm_list_reserve_empty") 2)
+    assert (== (nisa_host_arity "vm_list_capacity") 1)
     assert (== (nisa_host_arity "vm_bstring_substring") 3)
     assert (== (nisa_host_arity "vm_bstring_concat") 2)
     assert (== (nisa_host_arity "vm_bstring_new") 1)
@@ -3743,6 +3751,11 @@ shadow nisa_host_arity {
 }
 
 fn nisa_host_parameter_at(name: string, index: int) -> string {
+    if (or (== name "vm_list_reserve_empty") (== name "vm_list_capacity")) {
+        if (== index 0) { return "array" }
+        if (and (== name "vm_list_reserve_empty") (== index 1)) { return "int" }
+        return ""
+    }
     if (str_starts_with name "vm_bstring_") { return (bstring_builtin_parameter (nisa_bstring_source name) index) }
     if (== name "nl_os_setenv") {
         if (== index 2) { return "int" }
@@ -3754,6 +3767,11 @@ fn nisa_host_parameter_at(name: string, index: int) -> string {
     return (nisa_host_parameter name)
 }
 shadow nisa_host_parameter_at {
+    assert (== (nisa_host_parameter_at "vm_list_reserve_empty" 0) "array")
+    assert (== (nisa_host_parameter_at "vm_list_reserve_empty" 1) "int")
+    assert (== (nisa_host_parameter_at "vm_list_reserve_empty" 2) "")
+    assert (== (nisa_host_parameter_at "vm_list_capacity" 0) "array")
+    assert (== (nisa_host_parameter_at "vm_list_capacity" 1) "")
     assert (== (nisa_host_parameter_at "vm_bstring_substring" 0) "bstring")
     assert (== (nisa_host_parameter_at "vm_bstring_substring" 1) "int")
     assert (== (nisa_host_parameter_at "vm_bstring_new_binary" 0) "array")
@@ -3930,6 +3948,10 @@ fn nisa_import_add(symbol: string) -> int {
     return index
 }
 shadow nisa_import_add {
+    let list_reset: int = (nisa_reset)
+    assert (== (nisa_import_add "vm_list_reserve_empty") 0)
+    assert (== (nisa_import_add "vm_list_capacity") 1)
+    assert (== nisa_import_text ".import \"\" \"vm_list_reserve_empty\" void array int\n.import \"\" \"vm_list_capacity\" int array\n")
     let binary_reset: int = (nisa_reset)
     assert (== (nisa_import_add "vm_bstring_substring") 0)
     assert (== nisa_import_text ".import \"\" \"vm_bstring_substring\" bstring bstring int int\n")
@@ -5350,6 +5372,9 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
             return (at parts (- (array_length parts) 1))
         }
         let target_name: string = (nisa_call_name parser call)
+        if (and (> (compound_list_suffix target_name) 0) (< (nisa_call_index parser call) 0)) {
+            return (nisa_compound_list_result parser call target_name)
+        }
         if (and (< (nisa_call_index parser call) 0) (!= (string_stdlib_result target_name) "")) { return (string_stdlib_result target_name) }
         if (and (nisa_is_print_builtin target_name) (< (nisa_call_index parser call) 0)) { return "void" }
         if (and (== target_name "format") (< (nisa_call_index parser call) 0)) { return "string" }
@@ -5487,6 +5512,11 @@ fn nisa_expr_type(parser: Parser, node_id: int, node_type: int) -> string {
 }
 
 shadow nisa_expr_type {
+    let compound_reset: int = (nisa_reset)
+    let compound_tokens: List<LexerToken> = (tokenize_string "fn main()->int{(list_bool_with_capacity 9) return 0}" "compound.nano" (diag_list_new))
+    let compound_parser: Parser = (parse_program compound_tokens (list_LexerToken_length compound_tokens) "compound.nano")
+    assert (== (nisa_expr_type compound_parser 0 ParseNodeType.PNODE_CALL) "List<bool>")
+    assert (== (nisa_reset) 0)
     let empty_reset: int = (nisa_reset)
     let empty_tokens: List<LexerToken> = (tokenize_string "struct Item{n:int} fn f()->array<Item>{return []}" "empty.nano" (diag_list_new))
     let empty_parser: Parser = (parse_program empty_tokens (list_LexerToken_length empty_tokens) "empty.nano")
@@ -7624,6 +7654,66 @@ shadow nisa_emit_format {
     let reset: int = (nisa_reset)
 }
 
+fn nisa_compound_list_result(parser: Parser, call: ASTCall, name: string) -> string {
+    let operation: int = (compound_list_kind parser name)
+    if (== operation 0) { return (nisa_fail "I require a declared compound list element") }
+    if (!= call.arg_count 1) { return (nisa_fail "I require one operand for a compound list operation") }
+    let element: string = (compound_list_element name operation)
+    let container: string = (+ "List<" (+ element ">"))
+    if (== (nisa_element_type parser container) "") { return (nisa_fail "I cannot represent this compound list element") }
+    let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+    let actual: string = (nisa_expr_type parser argument.node_id argument.node_type)
+    if (== operation 1) {
+        if (!= actual "int") { return (nisa_fail "I require an integer list capacity") }
+        return container
+    }
+    if (or (!= (nisa_element_type parser actual) element) (not (or (str_starts_with actual "List<") (str_starts_with actual "list_")))) {
+        return (nisa_fail "I require the exact declared list receiver")
+    }
+    if (== operation 3) { return "bool" }
+    return "int"
+}
+shadow nisa_compound_list_result {
+    let reset: int = (nisa_reset)
+    let diagnostics: List<CompilerDiagnostic> = (diag_list_new)
+    let tokens: List<LexerToken> = (tokenize_string "fn main()->int{(list_int_with_capacity 1) return 0}" "compound.nano" diagnostics)
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "compound.nano")
+    assert (== (nisa_compound_list_result parser (parser_get_call parser 0) "list_int_with_capacity") "List<int>")
+    assert (== (nisa_reset) 0)
+}
+
+fn nisa_emit_compound_list(parser: Parser, call: ASTCall, name: string) -> string {
+    if (== (nisa_compound_list_result parser call name) "") { return "" }
+    let operation: int = (compound_list_kind parser name)
+    let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+    let mut text: string = (nisa_emit_expr parser argument.node_id argument.node_type)
+    if (== operation 3) { return (+ text (nisa_line "ARR_LEN\n  PUSH_I64 0\n  EQ")) }
+    let mut symbol: string = "vm_list_capacity"
+    if (== operation 1) {
+        set symbol "vm_list_reserve_empty"
+        let capacity: string = (nisa_temp_local "int")
+        set text (+ text (nisa_line_imm "STORE_LOCAL" capacity))
+        let constructor: string = (+ "list_" (+ (compound_list_element name operation) "_new"))
+        set text (+ text (nisa_line_imm "ARR_NEW" (nisa_list_element_tag parser constructor)))
+        set text (+ text (nisa_line "DUP"))
+        set text (+ text (nisa_line_imm "LOAD_LOCAL" capacity))
+    }
+    let mut index: int = (nisa_import_find symbol)
+    if (< index 0) { set index (nisa_import_add symbol) }
+    return (+ text (nisa_line_imm "CALL_EXTERN" (int_to_string index)))
+}
+shadow nisa_emit_compound_list {
+    let text: string = (nanoisa_emit_nasm "fn main()->int{let xs:List<int> = (list_int_with_capacity 0) assert (list_int_is_empty xs) return (list_int_capacity xs)}")
+    if (not nisa_ok) { (println (+ "I refused my compound shadow emission: " nisa_err)) }
+    assert nisa_ok
+    assert (str_contains text "vm_list_reserve_empty\" void array int")
+    assert (str_contains text "vm_list_capacity\" int array")
+    assert (str_contains text "ARR_NEW 1")
+    assert (str_contains text "ARR_LEN\n  PUSH_I64 0\n  EQ")
+    assert (== (nanoisa_emit_nasm "fn main()->int{return (list_int_capacity 1)}") "")
+    assert (== (nisa_reset) 0)
+}
+
 fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
     if (nisa_indirect_call parser call) { return (nisa_emit_indirect_call parser call) }
     let function_name: string = (nisa_call_name parser call)
@@ -7649,6 +7739,7 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
         return (nisa_fail "I cannot use a bound value as a binary64 bit intrinsic")
     }
     if (< declared_index 0) {
+        if (> (compound_list_suffix function_name) 0) { return (nisa_emit_compound_list parser call function_name) }
         if (== function_name "format") { return (nisa_emit_format parser call) }
         if (or (== function_name "array_pop") (== function_name "array_remove_at")) { return (nisa_emit_array_removal parser call function_name) }
         if (nisa_is_list_free function_name) { return (nisa_emit_list_free parser call function_name) }
@@ -7967,6 +8058,11 @@ fn nisa_emit_call(parser: Parser, call: ASTCall) -> string {
 }
 
 shadow nisa_emit_call {
+    let compound: string = (nanoisa_emit_nasm "fn main()->bool{return (list_bool_is_empty (list_bool_with_capacity 0))}")
+    assert nisa_ok
+    assert (str_contains compound "vm_list_reserve_empty")
+    assert (str_contains compound "ARR_LEN")
+    assert (== (nisa_reset) 0)
     let stdlib: string = (nanoisa_emit_nasm "fn main()->int{let parts:array<string> = (str_split (str_to_lower \"A,B\") \",\") let text:string=(str_replace (str_to_upper \"a\") \"A\" \"B\") return (array_length parts)}")
     assert nisa_ok
     for opcode in ["STR_SPLIT", "STR_TO_LOWER", "STR_TO_UPPER", "STR_REPLACE"] { assert (str_contains stdlib opcode) }
@@ -9143,6 +9239,9 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
                             (nisa_cast_string_name function_name)) (< call_index 0)) {
                     return (+ (nisa_emit_call parser call) (nisa_line "RET"))
                 }
+                if (and (< call_index 0) (> (compound_list_suffix function_name) 0)) {
+                    return (+ (nisa_emit_call parser call) (nisa_line "RET"))
+                }
                 if (or (nisa_is_inline_call function_name) (!= (nisa_call_host_symbol parser function_name) "")) {
                     return (+ (nisa_emit_call parser call) (nisa_line "RET"))
                 } else {
@@ -9243,6 +9342,16 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
 }
 
 shadow nisa_emit_stmt {
+    let compounds: string = (nanoisa_emit_nasm "fn fresh()->List<int>{return (list_int_with_capacity 0)} fn empty(xs:List<int>)->bool{return (list_int_is_empty xs)} fn capacity(xs:List<int>)->int{return (list_int_capacity xs)} fn main()->int{return (capacity (fresh))}")
+    assert nisa_ok
+    assert (str_contains compounds "vm_list_reserve_empty")
+    assert (str_contains compounds "vm_list_capacity")
+    assert (str_contains compounds "ARR_LEN\n  PUSH_I64 0\n  EQ\n  RET")
+    let declared_compound: string = (nanoisa_emit_nasm "fn list_int_capacity(value:int)->int{return value} fn main()->int{return (list_int_capacity 7)}")
+    assert nisa_ok
+    assert (str_contains declared_compound "TAIL_CALL list_int_capacity")
+    assert (not (str_contains declared_compound "vm_list_capacity"))
+    assert (== (nisa_reset) 0)
     let map_return: string = (nanoisa_emit_nasm "fn choose(flag:int)->HashMap<int,int>{return (match flag{1=>{(map_new)} _=>{(map_new)}})} fn main()->int{let values:HashMap<int,int> = (choose 1) return (map_size values)}")
     assert nisa_ok
     assert (str_contains map_return "HM_NEW 1 1")

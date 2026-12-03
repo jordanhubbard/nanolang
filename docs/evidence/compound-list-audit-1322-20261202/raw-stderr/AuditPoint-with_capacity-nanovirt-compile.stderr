@@ -1,0 +1,7 @@
+-- E026 UNDEFINED IDENTIFIER --- /home/runner/work/nanolang/nanolang/.test_output/compound-list-audit/AuditPoint-with_capacity/fixture.nano
+Unknown list element type `AuditPoint_with` in `list_AuditPoint_with_capacity`.
+
+5|     let items: List<AuditPoint> = (list_AuditPoint_with_capacity 8)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Hint: Define the struct/enum before using it in List<T>.
+error: type check failed

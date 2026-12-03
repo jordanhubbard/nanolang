@@ -1,0 +1,30 @@
+{
+  "product_revision": "d75a8de3f121486a563e41e9b5bf1afee30667b5",
+  "observer_revision": "8d00927dc07e497e7c9f26a27f08a9d26d83bdd5",
+  "command": [
+    "/Users/runner/work/nanolang/nanolang/bin/nanoc_c",
+    "/Users/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/nano-native-shadows-btlwz6t5/nanoc_c"
+  ],
+  "cwd": "/Users/runner/work/nanolang/nanolang",
+  "shadow_seconds": 60,
+  "command_seconds": 300,
+  "run_count": 1,
+  "original_release_shadow_seconds": 10,
+  "qualification": false,
+  "environment": {
+    "CC": null,
+    "CFLAGS": null,
+    "LDFLAGS": null,
+    "NANO_BUILD_CACHE": "/Users/runner/work/nanolang/nanolang/obj/module_cache",
+    "TMPDIR": "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/nano-native-shadows-btlwz6t5",
+    "PATH": "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools",
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.0.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "NANO_SHADOW_TIMEOUT_SECONDS": "60",
+    "NANO_SHADOW_PHASE_TRACE": "1",
+    "NANO_SHADOW_TRACE": null
+  },
+  "limits": "I execute a changed instrumented image with fresh hosted support/cache. I count nominal allocations including inherited fork state; I establish no historical-image, RSS, paired timing or original10 acceptance."
+}
