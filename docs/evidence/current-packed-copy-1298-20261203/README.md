@@ -6,9 +6,9 @@ My accepted exact966 C-seed sample identifies struct_carrier_initialize as the l
 
 I require fresh baseline/candidate/disabled GCC/Clang normal/strict nonrecovering ASan/UBSan/leak-enabled component cohorts before new original platform gates. Every original fixture/assertion/target and600/60 component limit remains,including134 evaluator cases,allocation refusals and intentional poison controls. My baseline receives only the new fixture and appended target. A component pass proves no original300/10 emitter acceptance. Linux/Darwin17-step bootstrap1800/30,native36/emitter12/line2,cache284 and all55 release commitments remain required. No local native build is admitted while another project owns the heavy worker.
 
-At exactaf4c62e10e2,my paired run47041927206 is terminal success in all four profiles:clang strictSAN144032137041,clang normal144032137303,gcc strictSAN144032137336 andgcc normal144032137363. Full artifacts15689611097/15689200439/15689081121/15689495544 are downloading. I accept no current component until their complete independent readback.
+At exactaf4c62e10e2,my paired run47041927206 is terminal success in all four profiles:clang strictSAN144032137041,clang normal144032137303,gcc strictSAN144032137336 andgcc normal144032137363. I independently accept all four complete artifacts below.
 
-[My prepared reader](read-components.py) freezes the old accepted packed-copy reader from baselinea411,substitutes only current candidate/baseline/run identities and preserves every assertion. I additionally bind the terminal provider job/profile and exact helper source. I withhold legacy output in a private temporary path until the final helper guard passes. The new reader has accepted no current packet yet.
+[My prepared reader](read-components.py) freezes the old accepted packed-copy reader from baselinea411,substitutes only current candidate/baseline/run identities and preserves every assertion. I additionally bind the terminal provider job/profile and exact helper source. I withhold legacy output in a private temporary path until the final helper guard passes. Its complete readback is recorded below.
 
 ## My independently accepted current components
 
@@ -42,4 +42,10 @@ I preserve original parser/interpreter/spread/resource-journal logs,shared clear
 
 [My original Linux cache readback](original-linux-cache.json) accepts exactaf4/run47043201704/job144036454241 from complete75,520,306-byte artifact15690925299,SHA256c181988a16ec99bff91ccb1d4e096e28a3cfd65b395738319c39283d39338305. All55 frozen assertions remain. I verify284 reported methods with34 existing skips,three workers,six arrays,nine split lifetimes,twelve GC epochs,eight growth-boundary reports and48 normal/sanitized injected failures,with original source/tool/image guards and seven actual ELF64 production/runtime images. This accepts the normal cache/worker cohort and its selected sanitizer controls,not Puck's separate complete strict-loader contract.
 
-Both current original bootstraps and Darwin cache remain on their initial handles. I require their full outcomes,the original emitter10 deadline and genuine Stage2 readback before further adoption.
+Linux bootstrap and Darwin cache remain on their initial handles. I require their full outcomes,the original emitter10 deadline and genuine Stage2 readback before further adoption.
+
+## My current original Darwin emitter failure
+
+[My complete failed-packet readback](original-darwin-failure.json) retains all28 frozen assertions for artifact15690877120:73,683,092 bytes with metadata SHA25659cbdb4c057afb59f321fcb3e9477c14c268d36189890e6afc96c1494d3c8683. All17 bootstrap steps, raw equality and36 native compiler tests pass. Emitter setup stops at its original ten-second shadow deadline before any of12 methods run. I infer no elapsed gain from my component passes. This receipt checks recorded bootstrap bytes/logs and source-tree/tool/image guards, not complete declared source/tool/SDK closure or the untraced timeout phase.
+
+I repin my accepted CPU observer to this exact failed candidate image using only provider identity substitutions. [My preparation](cpu-provider-preparation.json) checks controller and independent-reader AST identity after those substitutions. The original validators,9000ms observation window,300-second command limit and10-second shadow limit remain. I require the complete new observation before choosing another runtime change.

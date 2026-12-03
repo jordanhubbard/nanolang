@@ -1,0 +1,23 @@
+{
+  "identity_substitutions": {
+    "966cbd14d56e1cc74498427a3415103976a1a93c": "af4c62e10e2559c49494c393586d046fce39ca8d",
+    "47031216066": "47043201704",
+    "143996258270": "144036453853",
+    "15684938159": "15690877120",
+    "73677208": "73683092",
+    "ac298b6208e2543d5b4656eec47a03cd86bf89d71c638f8b30e27064e6a64d69": "59cbdb4c057afb59f321fcb3e9477c14c268d36189890e6afc96c1494d3c8683"
+  },
+  "sources": {
+    "scripts/ci_current_emitter_cpu.py": {
+      "original_sha256": "b009f74f8ba75ef7e0e6d62b56a06818afa36daac7c893daa9b95a9f0682c524",
+      "assertions": 32,
+      "ast_identity_after_only_provider_pins": true
+    },
+    "docs/evidence/current-emitter-cpu-1298-20261203/read-observation.py": {
+      "original_sha256": "2da62c90679de662294c4e1dd0be9ef44f1a49383ec16911c038d6245514b300",
+      "assertions": 81,
+      "ast_identity_after_only_provider_pins": true
+    }
+  },
+  "native_execution": false
+}
