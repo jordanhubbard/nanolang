@@ -1,0 +1,20 @@
+{
+  "id": 15774569634,
+  "node_id": "MDg6QXJ0aWZhY3QxNTc3NDU2OTYzNA==",
+  "name": "packed-record-copy-gcc-normal-549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+  "size_in_bytes": 26140130,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774569634",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774569634/zip",
+  "expired": false,
+  "digest": "sha256:0b832c13f60f0b003ad2e6611e547e9ddbb5a8bba397839600adaa981450eb14",
+  "created_at": "2026-12-03T21:50:55Z",
+  "updated_at": "2026-12-03T21:50:55Z",
+  "expires_at": "2026-12-17T21:50:52Z",
+  "workflow_run": {
+    "id": 47210196966,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+    "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+  }
+}

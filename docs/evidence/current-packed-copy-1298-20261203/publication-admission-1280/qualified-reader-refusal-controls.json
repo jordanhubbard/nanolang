@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "case": "wrong-head",
+      "exit_code": 1,
+      "acceptance_withheld": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py\", line 17, in <module>\n    assert job['run_id']==meta['workflow_run']['id']==a.run and job['head_sha']==meta['workflow_run']['head_sha']==a.head\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "case": "wrong-run",
+      "exit_code": 1,
+      "acceptance_withheld": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py\", line 17, in <module>\n    assert job['run_id']==meta['workflow_run']['id']==a.run and job['head_sha']==meta['workflow_run']['head_sha']==a.head\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "case": "failed-job",
+      "exit_code": 1,
+      "acceptance_withheld": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py\", line 18, in <module>\n    assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='My packed record copies ('+a.compiler+', '+a.profile+')'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "case": "wrong-matrix",
+      "exit_code": 1,
+      "acceptance_withheld": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py\", line 18, in <module>\n    assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='My packed record copies ('+a.compiler+', '+a.profile+')'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "case": "expired-artifact",
+      "exit_code": 1,
+      "acceptance_withheld": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py\", line 37, in <module>\n    with contextlib.redirect_stdout(io.StringIO()):exec(compile(ast.fix_missing_locations(tree),FROZEN_PATH,'exec'),{'__name__':'frozen_published_component','__file__':str(legacy/'read-components.py')})\n                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 15, in <module>\nAssertionError\n"
+    },
+    {
+      "case": "wrong-digest",
+      "exit_code": 1,
+      "acceptance_withheld": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py\", line 37, in <module>\n    with contextlib.redirect_stdout(io.StringIO()):exec(compile(ast.fix_missing_locations(tree),FROZEN_PATH,'exec'),{'__name__':'frozen_published_component','__file__':str(legacy/'read-components.py')})\n                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 16, in <module>\nAssertionError\n"
+    },
+    {
+      "case": "wrong-size",
+      "exit_code": 1,
+      "acceptance_withheld": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py\", line 37, in <module>\n    with contextlib.redirect_stdout(io.StringIO()):exec(compile(ast.fix_missing_locations(tree),FROZEN_PATH,'exec'),{'__name__':'frozen_published_component','__file__':str(legacy/'read-components.py')})\n                                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"docs/evidence/packed-record-copy-1298-20261203/read-components.py\", line 16, in <module>\nAssertionError\n"
+    }
+  ],
+  "total": 7,
+  "native_product_execution": false
+}

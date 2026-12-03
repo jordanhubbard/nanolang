@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+    "-I",
+    "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/publication-admission-run-47210196966/15777063022.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/publication-admission-run-47210196966/gcc-san-metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/publication-admission-run-47210196966/gcc-san-job.json",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/publication-admission-run-47210196966/gcc-san-readback.json",
+    "--head",
+    "549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+    "--run",
+    "47210196966",
+    "--compiler",
+    "gcc",
+    "--profile",
+    "san"
+  ],
+  "reader_sha256": "462e0271660a6daa8ad03fe6e717b8de9b06ebf498cfec131827459c087d2029",
+  "exit_code": 0,
+  "seconds": 3.8507518768310547,
+  "native_product_execution": false
+}

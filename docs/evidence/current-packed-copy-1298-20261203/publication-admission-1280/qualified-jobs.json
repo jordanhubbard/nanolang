@@ -1,0 +1,565 @@
+{
+  "total_count": 4,
+  "jobs": [
+    {
+      "id": 144625216204,
+      "run_id": 47210196966,
+      "workflow_name": "Packed record metadata-copy components (not release acceptance)",
+      "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47210196966",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhrFWqzA",
+      "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144625216204",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47210196966/job/144625216204",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T21:46:17Z",
+      "started_at": "2026-12-03T21:46:19Z",
+      "completed_at": "2026-12-03T21:51:40Z",
+      "name": "My packed record copies (clang, normal)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T21:46:20Z",
+          "completed_at": "2026-12-03T21:46:20Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T21:46:20Z",
+          "completed_at": "2026-12-03T21:46:21Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T21:46:21Z",
+          "completed_at": "2026-12-03T21:46:33Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T21:46:33Z",
+          "completed_at": "2026-12-03T21:46:40Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T21:46:40Z",
+          "completed_at": "2026-12-03T21:46:48Z"
+        },
+        {
+          "name": "Admit my original resource floor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T21:46:48Z",
+          "completed_at": "2026-12-03T21:46:48Z"
+        },
+        {
+          "name": "Install my existing native prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T21:46:48Z",
+          "completed_at": "2026-12-03T21:48:29Z"
+        },
+        {
+          "name": "Select my verified capture assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T21:48:29Z",
+          "completed_at": "2026-12-03T21:48:41Z"
+        },
+        {
+          "name": "Compare my original, candidate and disabled components",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T21:48:41Z",
+          "completed_at": "2026-12-03T21:51:32Z"
+        },
+        {
+          "name": "Retain my complete component evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T21:51:32Z",
+          "completed_at": "2026-12-03T21:51:36Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-03T21:51:36Z",
+          "completed_at": "2026-12-03T21:51:36Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-03T21:51:36Z",
+          "completed_at": "2026-12-03T21:51:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-03T21:51:37Z",
+          "completed_at": "2026-12-03T21:51:37Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-03T21:51:37Z",
+          "completed_at": "2026-12-03T21:51:38Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144625216204",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000243207,
+      "runner_name": "GitHub Actions 1000243207",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144625216583,
+      "run_id": 47210196966,
+      "workflow_name": "Packed record metadata-copy components (not release acceptance)",
+      "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47210196966",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhrFWsRw",
+      "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144625216583",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47210196966/job/144625216583",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T21:46:17Z",
+      "started_at": "2026-12-03T21:46:19Z",
+      "completed_at": "2026-12-03T21:49:56Z",
+      "name": "My packed record copies (clang, san)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T21:46:19Z",
+          "completed_at": "2026-12-03T21:46:20Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T21:46:20Z",
+          "completed_at": "2026-12-03T21:46:20Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T21:46:20Z",
+          "completed_at": "2026-12-03T21:46:32Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T21:46:32Z",
+          "completed_at": "2026-12-03T21:46:40Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T21:46:40Z",
+          "completed_at": "2026-12-03T21:46:47Z"
+        },
+        {
+          "name": "Admit my original resource floor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T21:46:47Z",
+          "completed_at": "2026-12-03T21:46:47Z"
+        },
+        {
+          "name": "Install my existing native prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T21:46:47Z",
+          "completed_at": "2026-12-03T21:46:55Z"
+        },
+        {
+          "name": "Select my verified capture assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T21:46:55Z",
+          "completed_at": "2026-12-03T21:47:03Z"
+        },
+        {
+          "name": "Compare my original, candidate and disabled components",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T21:47:03Z",
+          "completed_at": "2026-12-03T21:49:48Z"
+        },
+        {
+          "name": "Retain my complete component evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T21:49:48Z",
+          "completed_at": "2026-12-03T21:49:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-03T21:49:52Z",
+          "completed_at": "2026-12-03T21:49:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-03T21:49:52Z",
+          "completed_at": "2026-12-03T21:49:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-03T21:49:53Z",
+          "completed_at": "2026-12-03T21:49:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-03T21:49:53Z",
+          "completed_at": "2026-12-03T21:49:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144625216583",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000243208,
+      "runner_name": "GitHub Actions 1000243208",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144625216711,
+      "run_id": 47210196966,
+      "workflow_name": "Packed record metadata-copy components (not release acceptance)",
+      "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47210196966",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhrFWsxw",
+      "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144625216711",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47210196966/job/144625216711",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T21:46:17Z",
+      "started_at": "2026-12-03T21:46:18Z",
+      "completed_at": "2026-12-03T21:53:08Z",
+      "name": "My packed record copies (gcc, san)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T21:46:19Z",
+          "completed_at": "2026-12-03T21:46:20Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T21:46:20Z",
+          "completed_at": "2026-12-03T21:46:20Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T21:46:20Z",
+          "completed_at": "2026-12-03T21:46:30Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T21:46:30Z",
+          "completed_at": "2026-12-03T21:46:38Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T21:46:38Z",
+          "completed_at": "2026-12-03T21:46:44Z"
+        },
+        {
+          "name": "Admit my original resource floor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T21:46:44Z",
+          "completed_at": "2026-12-03T21:46:45Z"
+        },
+        {
+          "name": "Install my existing native prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T21:46:45Z",
+          "completed_at": "2026-12-03T21:46:55Z"
+        },
+        {
+          "name": "Select my verified capture assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T21:46:55Z",
+          "completed_at": "2026-12-03T21:47:07Z"
+        },
+        {
+          "name": "Compare my original, candidate and disabled components",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T21:47:07Z",
+          "completed_at": "2026-12-03T21:53:00Z"
+        },
+        {
+          "name": "Retain my complete component evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T21:53:00Z",
+          "completed_at": "2026-12-03T21:53:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-03T21:53:05Z",
+          "completed_at": "2026-12-03T21:53:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-03T21:53:06Z",
+          "completed_at": "2026-12-03T21:53:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-03T21:53:06Z",
+          "completed_at": "2026-12-03T21:53:07Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-03T21:53:07Z",
+          "completed_at": "2026-12-03T21:53:07Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144625216711",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000243209,
+      "runner_name": "GitHub Actions 1000243209",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144625216744,
+      "run_id": 47210196966,
+      "workflow_name": "Packed record metadata-copy components (not release acceptance)",
+      "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47210196966",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhrFWs6A",
+      "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144625216744",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47210196966/job/144625216744",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T21:46:17Z",
+      "started_at": "2026-12-03T21:46:19Z",
+      "completed_at": "2026-12-03T21:51:00Z",
+      "name": "My packed record copies (gcc, normal)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T21:46:20Z",
+          "completed_at": "2026-12-03T21:46:21Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T21:46:21Z",
+          "completed_at": "2026-12-03T21:46:21Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T21:46:21Z",
+          "completed_at": "2026-12-03T21:46:34Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T21:46:34Z",
+          "completed_at": "2026-12-03T21:46:43Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T21:46:43Z",
+          "completed_at": "2026-12-03T21:46:52Z"
+        },
+        {
+          "name": "Admit my original resource floor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T21:46:52Z",
+          "completed_at": "2026-12-03T21:46:52Z"
+        },
+        {
+          "name": "Install my existing native prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T21:46:52Z",
+          "completed_at": "2026-12-03T21:47:02Z"
+        },
+        {
+          "name": "Select my verified capture assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T21:47:02Z",
+          "completed_at": "2026-12-03T21:47:13Z"
+        },
+        {
+          "name": "Compare my original, candidate and disabled components",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T21:47:13Z",
+          "completed_at": "2026-12-03T21:50:51Z"
+        },
+        {
+          "name": "Retain my complete component evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T21:50:51Z",
+          "completed_at": "2026-12-03T21:50:55Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-03T21:50:55Z",
+          "completed_at": "2026-12-03T21:50:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-03T21:50:56Z",
+          "completed_at": "2026-12-03T21:50:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-03T21:50:56Z",
+          "completed_at": "2026-12-03T21:50:57Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-03T21:50:57Z",
+          "completed_at": "2026-12-03T21:50:57Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144625216744",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000243210,
+      "runner_name": "GitHub Actions 1000243210",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

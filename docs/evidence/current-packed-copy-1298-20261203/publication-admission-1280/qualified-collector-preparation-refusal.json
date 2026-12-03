@@ -1,0 +1,6 @@
+{
+  "stage": "collector preparation",
+  "reason": "New gcc-normal artifact appeared before its job became terminal; no archive accepted or product command executed.",
+  "correction": "Wait for terminal job before applying unchanged success acceptance; continue already completed matrix profiles.",
+  "native_product_execution": false
+}

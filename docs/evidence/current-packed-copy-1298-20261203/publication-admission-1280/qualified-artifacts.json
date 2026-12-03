@@ -1,0 +1,165 @@
+{
+  "total_count": 8,
+  "artifacts": [
+    {
+      "id": 15777063022,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NzA2MzAyMg==",
+      "name": "packed-record-copy-gcc-san-549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+      "size_in_bytes": 43978148,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15777063022",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15777063022/zip",
+      "expired": false,
+      "digest": "sha256:558ebfa714cef2e44dacd22504e2fac80e2964bdc3756e037a2f76215fa735fe",
+      "created_at": "2026-12-03T21:53:05Z",
+      "updated_at": "2026-12-03T21:53:05Z",
+      "expires_at": "2026-12-17T21:53:00Z",
+      "workflow_run": {
+        "id": 47210196966,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+        "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+      }
+    },
+    {
+      "id": 15777012058,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NzAxMjA1OA==",
+      "name": "capture-assembler-storage-Linux-X64-0475f6a7576a",
+      "size_in_bytes": 5675196,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15777012058",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15777012058/zip",
+      "expired": false,
+      "digest": "sha256:57a4be94e26585d8818d47627f772914d0a055297560ff3d59889cdfff8293d4",
+      "created_at": "2026-12-03T21:47:13Z",
+      "updated_at": "2026-12-03T21:47:13Z",
+      "expires_at": "2026-12-17T21:47:11Z",
+      "workflow_run": {
+        "id": 47210196966,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+        "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+      }
+    },
+    {
+      "id": 15777007418,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NzAwNzQxOA==",
+      "name": "capture-assembler-storage-Linux-X64-6ad1ba7ad303",
+      "size_in_bytes": 5675198,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15777007418",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15777007418/zip",
+      "expired": false,
+      "digest": "sha256:ea8be98d08b1756cc9ef58dae36802a4d280ddc20093879cae1425a83c1b9be1",
+      "created_at": "2026-12-03T21:48:41Z",
+      "updated_at": "2026-12-03T21:48:41Z",
+      "expires_at": "2026-12-17T21:48:39Z",
+      "workflow_run": {
+        "id": 47210196966,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+        "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+      }
+    },
+    {
+      "id": 15776809368,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjgwOTM2OA==",
+      "name": "capture-assembler-storage-Linux-X64-970c74bdf9f4",
+      "size_in_bytes": 5675199,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15776809368",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15776809368/zip",
+      "expired": false,
+      "digest": "sha256:faff0fc16084670a1e8e4525baef54784d4975aa3cf2db4d1865f7efa3c4b5d5",
+      "created_at": "2026-12-03T21:47:02Z",
+      "updated_at": "2026-12-03T21:47:02Z",
+      "expires_at": "2026-12-17T21:47:01Z",
+      "workflow_run": {
+        "id": 47210196966,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+        "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+      }
+    },
+    {
+      "id": 15774818738,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDgxODczOA==",
+      "name": "capture-assembler-storage-Linux-X64-2a49505f104c",
+      "size_in_bytes": 5675197,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774818738",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774818738/zip",
+      "expired": false,
+      "digest": "sha256:7cc68b1c638bd4b1b76c783e2ebbdbbff8360e036897834fa448016b1c47c6f7",
+      "created_at": "2026-12-03T21:47:07Z",
+      "updated_at": "2026-12-03T21:47:07Z",
+      "expires_at": "2026-12-17T21:47:06Z",
+      "workflow_run": {
+        "id": 47210196966,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+        "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+      }
+    },
+    {
+      "id": 15774729355,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDcyOTM1NQ==",
+      "name": "packed-record-copy-clang-normal-549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+      "size_in_bytes": 18370606,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774729355",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774729355/zip",
+      "expired": false,
+      "digest": "sha256:5610a7cad2fd5ca338d7cb30e2e74524ea140bc4d1d2eca4b67e19c7391ce4b1",
+      "created_at": "2026-12-03T21:51:36Z",
+      "updated_at": "2026-12-03T21:51:36Z",
+      "expires_at": "2026-12-17T21:51:32Z",
+      "workflow_run": {
+        "id": 47210196966,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+        "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+      }
+    },
+    {
+      "id": 15774569634,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDU2OTYzNA==",
+      "name": "packed-record-copy-gcc-normal-549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+      "size_in_bytes": 26140130,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774569634",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774569634/zip",
+      "expired": false,
+      "digest": "sha256:0b832c13f60f0b003ad2e6611e547e9ddbb5a8bba397839600adaa981450eb14",
+      "created_at": "2026-12-03T21:50:55Z",
+      "updated_at": "2026-12-03T21:50:55Z",
+      "expires_at": "2026-12-17T21:50:52Z",
+      "workflow_run": {
+        "id": 47210196966,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+        "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+      }
+    },
+    {
+      "id": 15774279922,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDI3OTkyMg==",
+      "name": "packed-record-copy-clang-san-549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+      "size_in_bytes": 36050269,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774279922",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774279922/zip",
+      "expired": false,
+      "digest": "sha256:131a17c30a0e86ed41c8c33edd504d46c0b1443e37043a838bb8a735ff6c2176",
+      "created_at": "2026-12-03T21:49:52Z",
+      "updated_at": "2026-12-03T21:49:52Z",
+      "expires_at": "2026-12-17T21:49:48Z",
+      "workflow_run": {
+        "id": 47210196966,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-publication-component-admission-1280-20261203",
+        "head_sha": "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+      }
+    }
+  ]
+}
