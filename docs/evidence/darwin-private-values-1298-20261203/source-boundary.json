@@ -1,0 +1,13 @@
+{
+  "candidate": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "actual_claude_approved": true,
+  "source_sha256": {
+    "scripts/ci_darwin_private_values.py": "f56f81bb426102312329eb730189ad41579a2cbef27c1a9519df933940f76875",
+    ".github/workflows/darwin-private-values.yml": "058891cb6bdac53b39807439237df9f188c6f7fed6efc0c7652b9c65d3a944d8",
+    "scripts/ci_darwin_record_fixtures.py": "cc72cf52e456982fe7a258c0c2ac2128216888c48abf51313282745af9ee5c3d",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "scripts/ci_run_current_copy_census.py": "ee392b29443f4868e87b389400eb18ea3dca36289d0d9e1ffadb1283cbd81cc2"
+  },
+  "native_product_executed_locally": false,
+  "release_accepted": false
+}

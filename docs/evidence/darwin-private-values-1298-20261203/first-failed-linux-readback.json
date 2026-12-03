@@ -1,0 +1,538 @@
+[
+  {
+    "id": 15758995176,
+    "name": "private-value-copy-clang-san-82e94bf9f75c8d2ea8e8f25e40c0da5893fd9489",
+    "sha256": "f9049b2ef61a71629135e3724b90e53c990429adbfd9b8ef37a05ebbc9494695",
+    "bytes": 148131395,
+    "members": 89,
+    "zip_crc_pass": true,
+    "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/failed-run-47168582978/15758995176.zip",
+    "baseline_commands": [
+      {
+        "role": "baseline",
+        "phase": "build-control",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=clang",
+          "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+          "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+          "obj/test_private_value_copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 600,
+        "started_monotonic": 272.977999843,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 3473,
+        "exit_code": 0,
+        "elapsed_seconds": 36.053484855999955
+      },
+      {
+        "role": "baseline",
+        "phase": "control",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline/obj/test_private_value_copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 60,
+        "started_monotonic": 309.097090573,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 4434,
+        "exit_code": 0,
+        "elapsed_seconds": 0.03219107899997198
+      },
+      {
+        "role": "baseline",
+        "phase": "original-components",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=clang",
+          "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+          "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+          "SHELL=/home/runner/work/nanolang/nanolang/scripts/capture_private_value_shell.py",
+          "test-journal-resource-storage",
+          "test-env-borrowed-values",
+          "test-eval-record-binding-ownership",
+          "test-eval-value-journal",
+          "test-eval-hashmap-ownership",
+          "test-env-shared-values",
+          "test-eval-result-lifetime",
+          "test-eval-cross-environment-lifetime",
+          "test-eval-fresh-record-returns",
+          "test-eval-record-call-origins",
+          "test-eval-fresh-record-arguments",
+          "test-eval-callable-lifetimes",
+          "test-eval-callable-record-escape",
+          "test-eval-callable-expression-ownership",
+          "test-eval-assignment-tracing",
+          "test-env-string-binding-hint",
+          "test-checker-owned-contexts",
+          "test-eval",
+          "test-parser-spread-ownership",
+          "test-module-rejection-rollback",
+          "test-eval-carrier-collection-scratch",
+          "test-env-record-storage",
+          "test-record-name-copy",
+          "test-packed-record-copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 600,
+        "started_monotonic": 309.15301854,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 4436,
+        "exit_code": 0,
+        "elapsed_seconds": 35.45935639999999
+      }
+    ],
+    "baseline_direct_outcome": [
+      {
+        "role": "baseline",
+        "rows": [
+          {
+            "raw_flag_cases": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "managed_alias_export_cases": 1,
+            "value_copy_calls": 0
+          },
+          {
+            "public_zero_large_carrier_cases": 5,
+            "value_copy_calls": 0
+          },
+          {
+            "nested_fallback_cases": 2,
+            "outer_copy_calls": 0,
+            "inner_copy_calls": 0
+          },
+          {
+            "protected_value_spans": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "heap_exact_spans": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "private_value_copy": 0
+          }
+        ],
+        "control_passed": true
+      }
+    ],
+    "frozen_assertions": 23,
+    "candidate_accepted": false,
+    "release_accepted": false
+  },
+  {
+    "id": 15758020582,
+    "name": "private-value-copy-gcc-normal-82e94bf9f75c8d2ea8e8f25e40c0da5893fd9489",
+    "sha256": "231742e2e9131f15378c40392687c617d67ac3d3c4693701359357f798ed35de",
+    "bytes": 102689955,
+    "members": 88,
+    "zip_crc_pass": true,
+    "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/failed-run-47168582978/15758020582.zip",
+    "baseline_commands": [
+      {
+        "role": "baseline",
+        "phase": "build-control",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=gcc",
+          "obj/test_private_value_copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 600,
+        "started_monotonic": 98.694264196,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 3431,
+        "exit_code": 0,
+        "elapsed_seconds": 34.490768874999986
+      },
+      {
+        "role": "baseline",
+        "phase": "control",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline/obj/test_private_value_copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 60,
+        "started_monotonic": 133.237507603,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 4646,
+        "exit_code": 0,
+        "elapsed_seconds": 0.003941565999980412
+      },
+      {
+        "role": "baseline",
+        "phase": "original-components",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=gcc",
+          "SHELL=/home/runner/work/nanolang/nanolang/scripts/capture_private_value_shell.py",
+          "test-journal-resource-storage",
+          "test-env-borrowed-values",
+          "test-eval-record-binding-ownership",
+          "test-eval-value-journal",
+          "test-eval-hashmap-ownership",
+          "test-env-shared-values",
+          "test-eval-result-lifetime",
+          "test-eval-cross-environment-lifetime",
+          "test-eval-fresh-record-returns",
+          "test-eval-record-call-origins",
+          "test-eval-fresh-record-arguments",
+          "test-eval-callable-lifetimes",
+          "test-eval-callable-record-escape",
+          "test-eval-callable-expression-ownership",
+          "test-eval-assignment-tracing",
+          "test-env-string-binding-hint",
+          "test-checker-owned-contexts",
+          "test-eval",
+          "test-parser-spread-ownership",
+          "test-module-rejection-rollback",
+          "test-eval-carrier-collection-scratch",
+          "test-env-record-storage",
+          "test-record-name-copy",
+          "test-packed-record-copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 600,
+        "started_monotonic": 133.259726393,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 4647,
+        "exit_code": 0,
+        "elapsed_seconds": 28.744931347000005
+      }
+    ],
+    "baseline_direct_outcome": [
+      {
+        "role": "baseline",
+        "rows": [
+          {
+            "raw_flag_cases": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "managed_alias_export_cases": 1,
+            "value_copy_calls": 0
+          },
+          {
+            "public_zero_large_carrier_cases": 5,
+            "value_copy_calls": 0
+          },
+          {
+            "nested_fallback_cases": 2,
+            "outer_copy_calls": 0,
+            "inner_copy_calls": 0
+          },
+          {
+            "protected_value_spans": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "heap_exact_spans": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "private_value_copy": 0
+          }
+        ],
+        "control_passed": true
+      }
+    ],
+    "frozen_assertions": 23,
+    "candidate_accepted": false,
+    "release_accepted": false
+  },
+  {
+    "id": 15757164038,
+    "name": "private-value-copy-gcc-san-82e94bf9f75c8d2ea8e8f25e40c0da5893fd9489",
+    "sha256": "02c440dedba6c671b3b8f7a653ee1fc3351b59d2109ab3eeecbcdc507e96820b",
+    "bytes": 179166723,
+    "members": 89,
+    "zip_crc_pass": true,
+    "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/failed-run-47168582978/15757164038.zip",
+    "baseline_commands": [
+      {
+        "role": "baseline",
+        "phase": "build-control",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=gcc",
+          "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+          "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+          "obj/test_private_value_copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 600,
+        "started_monotonic": 143.688399539,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 3442,
+        "exit_code": 0,
+        "elapsed_seconds": 33.74479564700002
+      },
+      {
+        "role": "baseline",
+        "phase": "control",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline/obj/test_private_value_copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 60,
+        "started_monotonic": 177.495874259,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 4658,
+        "exit_code": 0,
+        "elapsed_seconds": 0.21455155600000353
+      },
+      {
+        "role": "baseline",
+        "phase": "original-components",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=gcc",
+          "CFLAGS=-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+          "LDFLAGS=-fsanitize=address,undefined -lm -lcrypto",
+          "SHELL=/home/runner/work/nanolang/nanolang/scripts/capture_private_value_shell.py",
+          "test-journal-resource-storage",
+          "test-env-borrowed-values",
+          "test-eval-record-binding-ownership",
+          "test-eval-value-journal",
+          "test-eval-hashmap-ownership",
+          "test-env-shared-values",
+          "test-eval-result-lifetime",
+          "test-eval-cross-environment-lifetime",
+          "test-eval-fresh-record-returns",
+          "test-eval-record-call-origins",
+          "test-eval-fresh-record-arguments",
+          "test-eval-callable-lifetimes",
+          "test-eval-callable-record-escape",
+          "test-eval-callable-expression-ownership",
+          "test-eval-assignment-tracing",
+          "test-env-string-binding-hint",
+          "test-checker-owned-contexts",
+          "test-eval",
+          "test-parser-spread-ownership",
+          "test-module-rejection-rollback",
+          "test-eval-carrier-collection-scratch",
+          "test-env-record-storage",
+          "test-record-name-copy",
+          "test-packed-record-copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 600,
+        "started_monotonic": 177.742794506,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 4661,
+        "exit_code": 0,
+        "elapsed_seconds": 36.51059466000001
+      }
+    ],
+    "baseline_direct_outcome": [
+      {
+        "role": "baseline",
+        "rows": [
+          {
+            "raw_flag_cases": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "managed_alias_export_cases": 1,
+            "value_copy_calls": 0
+          },
+          {
+            "public_zero_large_carrier_cases": 5,
+            "value_copy_calls": 0
+          },
+          {
+            "nested_fallback_cases": 2,
+            "outer_copy_calls": 0,
+            "inner_copy_calls": 0
+          },
+          {
+            "protected_value_spans": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "heap_exact_spans": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "private_value_copy": 0
+          }
+        ],
+        "control_passed": true
+      }
+    ],
+    "frozen_assertions": 23,
+    "candidate_accepted": false,
+    "release_accepted": false
+  },
+  {
+    "id": 15756179372,
+    "name": "private-value-copy-clang-normal-82e94bf9f75c8d2ea8e8f25e40c0da5893fd9489",
+    "sha256": "b2532b756eb48bac64bbea1cc99e889400598892337617ff0b2daab4eb1d3470",
+    "bytes": 71149317,
+    "members": 88,
+    "zip_crc_pass": true,
+    "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/failed-run-47168582978/15756179372.zip",
+    "baseline_commands": [
+      {
+        "role": "baseline",
+        "phase": "build-control",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=clang",
+          "obj/test_private_value_copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 600,
+        "started_monotonic": 100.726049871,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 3582,
+        "exit_code": 0,
+        "elapsed_seconds": 21.820996189
+      },
+      {
+        "role": "baseline",
+        "phase": "control",
+        "argv": [
+          "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline/obj/test_private_value_copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 60,
+        "started_monotonic": 122.592813625,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 4542,
+        "exit_code": 0,
+        "elapsed_seconds": 0.0037879690000011124
+      },
+      {
+        "role": "baseline",
+        "phase": "original-components",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=clang",
+          "SHELL=/home/runner/work/nanolang/nanolang/scripts/capture_private_value_shell.py",
+          "test-journal-resource-storage",
+          "test-env-borrowed-values",
+          "test-eval-record-binding-ownership",
+          "test-eval-value-journal",
+          "test-eval-hashmap-ownership",
+          "test-env-shared-values",
+          "test-eval-result-lifetime",
+          "test-eval-cross-environment-lifetime",
+          "test-eval-fresh-record-returns",
+          "test-eval-record-call-origins",
+          "test-eval-fresh-record-arguments",
+          "test-eval-callable-lifetimes",
+          "test-eval-callable-record-escape",
+          "test-eval-callable-expression-ownership",
+          "test-eval-assignment-tracing",
+          "test-env-string-binding-hint",
+          "test-checker-owned-contexts",
+          "test-eval",
+          "test-parser-spread-ownership",
+          "test-module-rejection-rollback",
+          "test-eval-carrier-collection-scratch",
+          "test-env-record-storage",
+          "test-record-name-copy",
+          "test-packed-record-copy"
+        ],
+        "cwd": "/home/runner/work/nanolang/nanolang/.test_output/value-copy-baseline",
+        "timeout_seconds": 600,
+        "started_monotonic": 122.613970597,
+        "terminal": true,
+        "release_accepted": false,
+        "diagnostic": false,
+        "pid": 4543,
+        "exit_code": 0,
+        "elapsed_seconds": 24.274372733999982
+      }
+    ],
+    "baseline_direct_outcome": [
+      {
+        "role": "baseline",
+        "rows": [
+          {
+            "raw_flag_cases": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "managed_alias_export_cases": 1,
+            "value_copy_calls": 0
+          },
+          {
+            "public_zero_large_carrier_cases": 5,
+            "value_copy_calls": 0
+          },
+          {
+            "nested_fallback_cases": 2,
+            "outer_copy_calls": 0,
+            "inner_copy_calls": 0
+          },
+          {
+            "protected_value_spans": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "heap_exact_spans": 16,
+            "value_copy_calls": 0
+          },
+          {
+            "private_value_copy": 0
+          }
+        ],
+        "control_passed": true
+      }
+    ],
+    "frozen_assertions": 23,
+    "candidate_accepted": false,
+    "release_accepted": false
+  }
+]

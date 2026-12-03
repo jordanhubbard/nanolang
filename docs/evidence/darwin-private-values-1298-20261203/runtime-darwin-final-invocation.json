@@ -1,0 +1,23 @@
+{
+  "kind": "runtime-darwin-final",
+  "cwd": "/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202",
+  "head": "364994e7cd1767bedde96156c7e9b231a929e2f5",
+  "started_at": "2026-12-03T18:21:03.156887+00:00",
+  "seconds": 38.05452787099057,
+  "pid": 1136114,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "6b1b5d083200ce1c446f3c8a07e8588225c340a3093b0ceac0d035893cea2d64",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {}
+}

@@ -1,0 +1,10 @@
+{
+  "candidate": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "make_target": "\n.PHONY: test-private-value-copy\n$(OBJ_DIR)/test_private_value_copy: tests/test_private_value_copy.c src/env.c src/eval/value_journal.inc src/eval/record_storage.inc $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)\n\t$(CC) $(CFLAGS) -UNDEBUG -o $@ tests/test_private_value_copy.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(LDFLAGS)\ntest-private-value-copy: $(OBJ_DIR)/test_private_value_copy\n\t@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_private_value_copy\ntest-units: test-private-value-copy\n",
+  "fixture_sha256": "46dd7a269cc10f9a94b66132102f5f7a9d8b8bb79791752971605fc598b8e61a",
+  "prerequisite_scripts_exist": true,
+  "python_ast_parse": true,
+  "workflow_yaml_parse": true,
+  "native_product_executed": false,
+  "makefile_sha256": "2d63ed89172dd7d1c4dc8b98d8b56363ae23791964892807b4cc4d3619504241"
+}
