@@ -131,10 +131,10 @@ def main():
         shutil.copyfile(p, out / 'selected-tools' / n)
     result = dict(product=PRODUCT, observer=args.observer, provider_artifact=ARTIFACT,
         provider_zip_bytes=ZIP_BYTES, provider_zip_sha256=ZIP_SHA, command_seconds=300, shadow_seconds=10,
-        run_count=0, observation_passed=False, original_release_gate_passed=False,
+        cpu_sample_window_milliseconds=9000, run_count=0, observation_passed=False, original_release_gate_passed=False,
         paired_speedup_accepted=False, complete_sdk_or_executed_host_closure=False)
     try:
-        cpu.prepare(root, out)
+        cpu.prepare(root, out, sample_window_ms=9000)
         cache = root / 'obj/module_cache'; cache.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, NANO_SHADOW_PHASE_TRACE='1', NANO_BUILD_CACHE=str(cache), TMPDIR=str(out))
         command = [str(root / 'bin/nanoc_c'), str(root / 'tests/selfhost_shadow_emitter.nano'), '-o', str(out / 'emitter')]
