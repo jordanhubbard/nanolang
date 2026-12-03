@@ -17,7 +17,7 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2) + '\n')
 
 
-def prepare(root, directory):
+def observer_source(root, sample_window_ms=None):
     source = (root / 'scripts/ci_darwin_shadow_lifecycle.c').read_text()
     # I retain the existing identity, kqueue and controls. Only this private
     # observer's duration and polling interval differ from the existing helper.
@@ -26,6 +26,27 @@ def prepare(root, directory):
     source = source.replace('limit > 30000', 'limit > 60000').replace(
         'struct timespec timeout = {0, 1000000L};',
         'struct timespec timeout = {0, 10000000L};')
+    if sample_window_ms is not None:
+        assert type(sample_window_ms) is int and 0 < sample_window_ms <= 60000
+        statement = 'if (snapshot(output, pid, parent, &identity) < 0) { result = 2; break; }'
+        assert source.count(statement) == 1
+        source = source.replace(statement,
+            'if (now_ns() - start < UINT64_C(' + str(sample_window_ms * 1000000) + ') &&\n'
+            '            snapshot(output, pid, parent, &identity) < 0) { result = 2; break; }')
+        # I establish this control's blocked-child precondition before its timer.
+        before = '    int observed = observe(child, getpid(), blocked ? 100 : 1000, output, trigger[0]);'
+        assert source.count(before) == 1
+        source = source.replace(before,
+            '    uint64_t clocks[2] = {0};\n'
+            '    bool marked = blocked ? transfer(marker[0], clocks, sizeof clocks, false) : false;\n' + before)
+        after = '    uint64_t clocks[2] = {0};\n    bool marked = transfer(marker[0], clocks, sizeof clocks, false);'
+        assert source.count(after) == 1
+        source = source.replace(after, '    if (!blocked) marked = transfer(marker[0], clocks, sizeof clocks, false);')
+    return source
+
+
+def prepare(root, directory, sample_window_ms=None):
+    source = observer_source(root, sample_window_ms)
     (directory / 'cpu-observer.c').write_text(source)
     argv = shlex.split(os.environ.get('CC', 'cc')) + [
         '-O2', '-Wall', '-Wextra', '-Werror', str(directory / 'cpu-observer.c'),

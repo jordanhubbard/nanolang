@@ -1,0 +1,164 @@
+{
+  "artifact": 15688351626,
+  "source_member": "dispatch-start.sample.txt",
+  "range_triage_matches_full_archive": true,
+  "collapsed_top": [
+    {
+      "symbol": "struct_carrier_initialize",
+      "image": "nanoc_c",
+      "collapsed_samples": 69
+    },
+    {
+      "symbol": "_platform_strcmp$VARIANT$Base",
+      "image": "libsystem_platform.dylib",
+      "collapsed_samples": 62
+    },
+    {
+      "symbol": "eval_expression_impl",
+      "image": "nanoc_c",
+      "collapsed_samples": 48
+    },
+    {
+      "symbol": "symbol_lookup",
+      "image": "nanoc_c",
+      "collapsed_samples": 40
+    },
+    {
+      "symbol": "create_struct_owned_impl",
+      "image": "nanoc_c",
+      "collapsed_samples": 30
+    },
+    {
+      "symbol": "function_named",
+      "image": "nanoc_c",
+      "collapsed_samples": 27
+    },
+    {
+      "symbol": "_platform_strlen",
+      "image": "libsystem_platform.dylib",
+      "collapsed_samples": 26
+    },
+    {
+      "symbol": "journal_new_handle",
+      "image": "nanoc_c",
+      "collapsed_samples": 25
+    },
+    {
+      "symbol": "_xzm_xzone_malloc_freelist_outlined",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 20
+    },
+    {
+      "symbol": "env_journal_record_storage",
+      "image": "nanoc_c",
+      "collapsed_samples": 17
+    },
+    {
+      "symbol": "eval_record_field_value",
+      "image": "nanoc_c",
+      "collapsed_samples": 17
+    },
+    {
+      "symbol": "eval_statement_impl",
+      "image": "nanoc_c",
+      "collapsed_samples": 16
+    },
+    {
+      "symbol": "_xzm_xzone_thread_cache_fill_and_malloc",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 12
+    },
+    {
+      "symbol": "eval_call",
+      "image": "nanoc_c",
+      "collapsed_samples": 12
+    },
+    {
+      "symbol": "eval_evaluated_call",
+      "image": "nanoc_c",
+      "collapsed_samples": 12
+    },
+    {
+      "symbol": "DYLD-STUB$$_platform_strcmp",
+      "image": "libsystem_platform.dylib",
+      "collapsed_samples": 11
+    },
+    {
+      "symbol": "struct_carrier_layout",
+      "image": "nanoc_c",
+      "collapsed_samples": 11
+    },
+    {
+      "symbol": "_xzm_malloc_tc",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 9
+    },
+    {
+      "symbol": "_platform_memmove",
+      "image": "libsystem_platform.dylib",
+      "collapsed_samples": 8
+    },
+    {
+      "symbol": "_xzm_free_tc",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 8
+    },
+    {
+      "symbol": "eval_expression_with_record_origin",
+      "image": "nanoc_c",
+      "collapsed_samples": 8
+    },
+    {
+      "symbol": "_xzm_xzone_malloc_tiny",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 7
+    },
+    {
+      "symbol": "symbol_index_sync",
+      "image": "nanoc_c",
+      "collapsed_samples": 7
+    },
+    {
+      "symbol": "DYLD-STUB$$strcmp",
+      "image": "nanoc_c",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "_malloc_zone_malloc",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "builtin_is_array_operation",
+      "image": "nanoc_c",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "env_define_var_impl",
+      "image": "nanoc_c",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "env_get_function_at",
+      "image": "nanoc_c",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "gc_alloc",
+      "image": "nanoc_c",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "DYLD-STUB$$strlen",
+      "image": "nanoc_c",
+      "collapsed_samples": 5
+    },
+    {
+      "symbol": "function_import_binding",
+      "image": "nanoc_c",
+      "collapsed_samples": 5
+    }
+  ],
+  "limits": "I retain Apple sample counts for one perturbed interior window,not whole-phase percentages,exclusive private-path counts,cleanup attribution or paired speedup.",
+  "accepted_release": false
+}

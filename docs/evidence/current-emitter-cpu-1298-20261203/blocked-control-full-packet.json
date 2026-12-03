@@ -1,0 +1,16 @@
+{
+  "run": 47039210371,
+  "job": 144023011365,
+  "artifact": 15688290198,
+  "zip_bytes": 82534669,
+  "zip_sha256": "71d72a64adaad4e5ba0f76a87e363836ae8bbda3d0a065efd6c23f7ce89318c1",
+  "members": 60,
+  "member_triage_matches_full_archive": true,
+  "all_declared_artifact_hashes_verified": true,
+  "before_after_guards_match": true,
+  "run_count": 0,
+  "accepted_observation": false,
+  "accepted_release": false,
+  "native_execution_by_reader": false,
+  "limits": "I verify complete ZIP/member identity,all declared hashes and before/after equality. I accept no CPU observation or complete source/tool/SDK closure from this preparation failure."
+}
