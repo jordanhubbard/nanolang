@@ -1,0 +1,20 @@
+{
+  "candidate": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "linux_profiles": 4,
+  "linux_raw_zip_bytes": 292745160,
+  "linux_zip_members": 338,
+  "linux_commands": 36,
+  "linux_source_comparisons": 68732,
+  "linux_declared_native_images": 36,
+  "linux_env_objects": 12,
+  "darwin_raw_zip_bytes": 53676471,
+  "darwin_zip_members": 65,
+  "darwin_manifest_hash_checks": 62,
+  "darwin_source_comparisons": 5453,
+  "all_component_packets_accepted": true,
+  "original_platform_gates_run": 47171708592,
+  "original_platform_gates_pending": true,
+  "measured_benefit_accepted": false,
+  "adopted": false,
+  "release_accepted": false
+}

@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15759551208,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc1OTU1MTIwOA==",
+      "name": "darwin-private-values-08e38a2a83a6981ababd0f587c5d19676a07e0c6-fd35c8bf32ac2231269d82568ca22def0f165368",
+      "size_in_bytes": 53676471,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15759551208",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15759551208/zip",
+      "expired": false,
+      "digest": "sha256:308e6743ce9933627e513f852e4291d50e94fd4af591d499bcc73b8e240cea9d",
+      "created_at": "2026-12-03T18:25:03Z",
+      "updated_at": "2026-12-03T18:25:03Z",
+      "expires_at": "2026-12-17T18:24:55Z",
+      "workflow_run": {
+        "id": 47173045069,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-current-copy-census-1298-20261203",
+        "head_sha": "fd35c8bf32ac2231269d82568ca22def0f165368"
+      }
+    }
+  ]
+}

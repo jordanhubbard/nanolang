@@ -1,0 +1,46 @@
+{
+  "id": 15759551208,
+  "sha256": "308e6743ce9933627e513f852e4291d50e94fd4af591d499bcc73b8e240cea9d",
+  "bytes": 53676471,
+  "members": 65,
+  "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/darwin-run-47173045069/15759551208.zip",
+  "product": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "observer": "fd35c8bf32ac2231269d82568ca22def0f165368",
+  "manifest_hash_checks": 62,
+  "source_before_after_checks": 5453,
+  "commands": 5,
+  "original_and_private_passed": true,
+  "exact_rows": [
+    {
+      "raw_flag_cases": 16,
+      "value_copy_calls": 16
+    },
+    {
+      "managed_alias_export_cases": 1,
+      "value_copy_calls": 1
+    },
+    {
+      "public_zero_large_carrier_cases": 5,
+      "value_copy_calls": 0
+    },
+    {
+      "nested_fallback_cases": 2,
+      "outer_copy_calls": 1,
+      "inner_copy_calls": 1
+    },
+    {
+      "protected_value_spans": 16,
+      "value_copy_calls": 16
+    },
+    {
+      "heap_exact_spans": 16,
+      "value_copy_calls": 16
+    },
+    {
+      "private_value_copy": 1
+    }
+  ],
+  "positive_leak_detected": true,
+  "release_accepted": false,
+  "measured_benefit_accepted": false
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "id": 15759323497,
+    "name": "private-value-copy-clang-san-08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+    "sha256": "751f6dc918f06c460d45de5872e335755728f7a74e36495f8166ed395d0184f8",
+    "bytes": 86073190,
+    "members": 86,
+    "commands": 9,
+    "source_hash_comparisons": 17183,
+    "declared_image_checks": 9,
+    "env_objects": 3,
+    "all_roles_passed": true,
+    "release_accepted": false
+  },
+  {
+    "id": 15758463185,
+    "name": "private-value-copy-gcc-normal-08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+    "sha256": "cdec34a1cb0c540186ca5c555cf3700d45bdff05e4d200e3ccf83b2a2f07e5d0",
+    "bytes": 60365397,
+    "members": 83,
+    "commands": 9,
+    "source_hash_comparisons": 17183,
+    "declared_image_checks": 9,
+    "env_objects": 3,
+    "all_roles_passed": true,
+    "release_accepted": false
+  },
+  {
+    "id": 15757848181,
+    "name": "private-value-copy-gcc-san-08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+    "sha256": "cda600ff8a52d297382384fae3bb281c9d0fd2d57e018c156f41544d82422c13",
+    "bytes": 104433963,
+    "members": 86,
+    "commands": 9,
+    "source_hash_comparisons": 17183,
+    "declared_image_checks": 9,
+    "env_objects": 3,
+    "all_roles_passed": true,
+    "release_accepted": false
+  },
+  {
+    "id": 15757213801,
+    "name": "private-value-copy-clang-normal-08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+    "sha256": "e1146e297585096a31a951958843cde1f5119dd5261ac58c2382dbb6ddc753f7",
+    "bytes": 41872610,
+    "members": 83,
+    "commands": 9,
+    "source_hash_comparisons": 17183,
+    "declared_image_checks": 9,
+    "env_objects": 3,
+    "all_roles_passed": true,
+    "release_accepted": false
+  }
+]

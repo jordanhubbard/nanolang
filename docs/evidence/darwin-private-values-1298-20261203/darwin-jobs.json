@@ -1,0 +1,129 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 144491330541,
+      "run_id": 47173045069,
+      "workflow_name": "My strict Darwin private Value fixtures",
+      "head_branch": "work/5.1-current-copy-census-1298-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47173045069",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhpFq77Q",
+      "head_sha": "fd35c8bf32ac2231269d82568ca22def0f165368",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144491330541",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47173045069/job/144491330541",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T18:22:27Z",
+      "started_at": "2026-12-03T18:22:32Z",
+      "completed_at": "2026-12-03T18:25:15Z",
+      "name": "My strict private Value fixtures (Darwin arm64)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T18:22:32Z",
+          "completed_at": "2026-12-03T18:22:34Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T18:22:34Z",
+          "completed_at": "2026-12-03T18:22:34Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T18:22:34Z",
+          "completed_at": "2026-12-03T18:22:51Z"
+        },
+        {
+          "name": "Admit my original storage floor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T18:22:51Z",
+          "completed_at": "2026-12-03T18:22:51Z"
+        },
+        {
+          "name": "Install my Darwin prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T18:22:51Z",
+          "completed_at": "2026-12-03T18:23:35Z"
+        },
+        {
+          "name": "Select my diagnostic compiler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T18:23:35Z",
+          "completed_at": "2026-12-03T18:23:35Z"
+        },
+        {
+          "name": "Select my qualified compiler and SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T18:23:35Z",
+          "completed_at": "2026-12-03T18:23:48Z"
+        },
+        {
+          "name": "Retain my exact fixture controller",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T18:23:48Z",
+          "completed_at": "2026-12-03T18:23:51Z"
+        },
+        {
+          "name": "Execute my unchanged strict fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T18:23:51Z",
+          "completed_at": "2026-12-03T18:24:55Z"
+        },
+        {
+          "name": "Retain my actual fixture results and any refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T18:24:55Z",
+          "completed_at": "2026-12-03T18:25:03Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-03T18:25:03Z",
+          "completed_at": "2026-12-03T18:25:05Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-03T18:25:05Z",
+          "completed_at": "2026-12-03T18:25:13Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144491330541",
+      "labels": [
+        "xcode-27"
+      ],
+      "runner_id": 1000242882,
+      "runner_name": "GitHub Actions 1000242882",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
