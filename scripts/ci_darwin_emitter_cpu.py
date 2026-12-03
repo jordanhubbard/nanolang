@@ -33,6 +33,15 @@ def observer_source(root, sample_window_ms=None):
         source = source.replace(statement,
             'if (now_ns() - start < UINT64_C(' + str(sample_window_ms * 1000000) + ') &&\n'
             '            snapshot(output, pid, parent, &identity) < 0) { result = 2; break; }')
+        # I establish this control's blocked-child precondition before its timer.
+        before = '    int observed = observe(child, getpid(), blocked ? 100 : 1000, output, trigger[0]);'
+        assert source.count(before) == 1
+        source = source.replace(before,
+            '    uint64_t clocks[2] = {0};\n'
+            '    bool marked = blocked ? transfer(marker[0], clocks, sizeof clocks, false) : false;\n' + before)
+        after = '    uint64_t clocks[2] = {0};\n    bool marked = transfer(marker[0], clocks, sizeof clocks, false);'
+        assert source.count(after) == 1
+        source = source.replace(after, '    if (!blocked) marked = transfer(marker[0], clocks, sizeof clocks, false);')
     return source
 
 

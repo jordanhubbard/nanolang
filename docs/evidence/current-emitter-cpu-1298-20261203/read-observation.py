@@ -149,6 +149,15 @@ def main():
         assert expected_c.count(statement) == 1
         expected_c = expected_c.replace(statement, 'if (now_ns() - start < UINT64_C(9000000000) &&\n'
             '            snapshot(output, pid, parent, &identity) < 0) { result = 2; break; }')
+    if result.get('blocked_control_ready_handshake'):
+        assert result['cpu_sample_window_milliseconds'] == 9000
+        watch = '    int observed = observe(child, getpid(), blocked ? 100 : 1000, output, trigger[0]);'
+        assert expected_c.count(watch) == 1
+        expected_c = expected_c.replace(watch, '    uint64_t clocks[2] = {0};\n'
+            '    bool marked = blocked ? transfer(marker[0], clocks, sizeof clocks, false) : false;\n' + watch)
+        after = '    uint64_t clocks[2] = {0};\n    bool marked = transfer(marker[0], clocks, sizeof clocks, false);'
+        assert expected_c.count(after) == 1
+        expected_c = expected_c.replace(after, '    if (!blocked) marked = transfer(marker[0], clocks, sizeof clocks, false);')
     assert files['cpu-observer.c'] == expected_c.encode()
     cpu = {'__name__': 'frozen_cpu_data'}
     exec(compile(files['ci_darwin_emitter_cpu.py'], 'frozen-cpu.py', 'exec'), cpu)

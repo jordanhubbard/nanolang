@@ -36,7 +36,16 @@ def main():
         assert ordinary.count(statement) == 1
         expected = ordinary.replace(statement, 'if (now_ns() - start < UINT64_C(9000000000) &&\n'
             '            snapshot(output, pid, parent, &identity) < 0) { result = 2; break; }')
+        watch = '    int observed = observe(child, getpid(), blocked ? 100 : 1000, output, trigger[0]);'
+        assert expected.count(watch) == 1
+        expected = expected.replace(watch, '    uint64_t clocks[2] = {0};\n'
+            '    bool marked = blocked ? transfer(marker[0], clocks, sizeof clocks, false) : false;\n' + watch)
+        after = '    uint64_t clocks[2] = {0};\n    bool marked = transfer(marker[0], clocks, sizeof clocks, false);'
+        assert expected.count(after) == 1
+        expected = expected.replace(after, '    if (!blocked) marked = transfer(marker[0], clocks, sizeof clocks, false);')
         assert module.observer_source(args.repo, 9000) == expected
+        passed = ordinary[ordinary.index('    bool passed = '):ordinary.index('    fprintf(output, "{\\\"event\\\":\\\"control')]
+        assert passed in expected
         assert expected.count('NOTE_EXIT') == ordinary.count('NOTE_EXIT')
         refused = []
         for value in (0, -1, 60001, 9.0, True):
@@ -61,7 +70,7 @@ def main():
             assert not (directory / 'cpu-readback.json').exists()
     report = dict(default_helper_matches_actual_prior_native_source=True,
         strict_validator_bodies_unchanged=list(validators), bounded_window_ms=9000,
-        sole_c_change='I guard only the loop CPU query; kernel exit monitoring and final snapshot remain.',
+        bounded_c_changes=['I guard only the loop CPU query.', 'I wait for blocked-control readiness before its unchanged timed watch.'],
         invalid_windows_refused=refused, actual_failed_trace_still_refused=True,
         native_execution=False, accepted_observation=False, accepted_release=False)
     args.out.write_text(json.dumps(report, indent=2) + '\n')
