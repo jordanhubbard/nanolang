@@ -20,7 +20,7 @@ I create qualification-only branch qualify/5.1-current-packed-copy-af4c62e10e2,p
 
 This accepts current paired metadata-copy correctness. I infer no elapsed gain or original emitter10/platform/integration/release acceptance. Fresh portable Stage2 compound qualification remains required on this C-source candidate when its genuine provider archives are available. All55 commitments remain in scope;Puck#1252 and security#1076 stay open.
 
-[My prepared Stage2 workflow](prepared-stage2-workflow.yml) retains the existing four Linux/Darwin raw/native roles and original observer/ordinary/sanitizer contracts,changing only the candidate,provider handles and current branch/workflow path. It is a nonexecuted template. I install it at.github/workflows/current-packed-stage2.yml only after the exact producer archives are available;I do not spend an observation timeout waiting on unfinished bootstraps or restart a producer. The independent generic reader requires the complete actual provider ZIPs.
+[My prepared Stage2 workflow](prepared-stage2-workflow.yml) retains the existing four Linux/Darwin raw/native roles and original observer/ordinary/sanitizer contracts,changing only the candidate,provider handles and current branch/workflow path. At preparation it is a nonexecuted template. I install it at.github/workflows/current-packed-stage2.yml after the exact producer archives are available;I do not spend an observation timeout waiting on unfinished bootstraps or restart a producer. The independent generic reader requires the complete actual provider ZIPs.
 
 I close superseded draft#1326 with a specific stale/evidence annotation after the current four complete component packets pass,while preserving its branch and historical receipts. Replacement#1330 remains draft;issue#1298 and every original gate remain open.
 
@@ -42,7 +42,7 @@ I preserve original parser/interpreter/spread/resource-journal logs,shared clear
 
 [My original Linux cache readback](original-linux-cache.json) accepts exactaf4/run47043201704/job144036454241 from complete75,520,306-byte artifact15690925299,SHA256c181988a16ec99bff91ccb1d4e096e28a3cfd65b395738319c39283d39338305. All55 frozen assertions remain. I verify284 reported methods with34 existing skips,three workers,six arrays,nine split lifetimes,twelve GC epochs,eight growth-boundary reports and48 normal/sanitized injected failures,with original source/tool/image guards and seven actual ELF64 production/runtime images. This accepts the normal cache/worker cohort and its selected sanitizer controls,not Puck's separate complete strict-loader contract.
 
-Linux bootstrap and Darwin cache remain on their initial handles. I require their full outcomes,the original emitter10 deadline and genuine Stage2 readback before further adoption.
+Darwin cache remains on its initial handle. Both bootstraps have complete failed-packet readbacks below. I require remaining full outcomes,the original emitter10 deadline and genuine Stage2 readback before further adoption.
 
 ## My current original Darwin emitter failure
 
@@ -59,3 +59,7 @@ The interior8.991606 seconds contains4.297386125 user and3.349446125 system seco
 [My source-bound stack reader](read-current-stacks.py) checks the full accepted archive,parses all26 collapsed leaves and independently reads the retained Mach-O image with recorded llvm-objdump bytes. [My stack and call-site evidence](current-stack-summary.json) identifies96 memory-copy leaf samples,89 returning to create_struct_owned_impl+796. The actual image maps that return immediately after my inlined canonical private-copy memcpy call. This establishes that my optimized path runs in this workload. I do not infer its byte-span distribution or a larger inline threshold. I require further measurement before another runtime repair.
 
 Both original bootstrap provider archives now exist:Darwin15690877120 and Linux15692545268. Their jobs both fail the original native/emitter suite step;the Linux packet still requires independent readback. I install the unchanged prepared four-role Stage2 workflow now,retaining both original failed verdicts separately. I restart neither bootstrap.
+
+[My complete Linux failed-packet readback](original-linux-failure.json) retains all28 frozen assertions with the existing ELF64 x86-64 predicate for artifact15692545268:141,274,700 bytes,SHA25629dce62e3deddc7caf9df0df55aaec1388166f9558d7aeb5fef3d3252e9b5b95. All17 bootstrap steps/raw equality and36 native tests pass;the same original10-second emitter setup stops with0/12 methods. The receipt retains the same declared-source/tool/SDK and untraced-phase limits as the Darwin failed packet.
+
+[My Stage2 dispatch record](stage2-dispatch.json) binds run47049939885 to observer4bd21f9c0c144d276ced915b092d58329605ca8d and exactaf4 product:Linux raw144059037927/native144059038359,Darwin raw144059038682/native144059038252. All four original routes are dispatched once. Dispatch is not acceptance;I require full independent packets and retain both original emitter failures.

@@ -1,0 +1,40 @@
+{
+  "run": 47049939885,
+  "observer": "4bd21f9c0c144d276ced915b092d58329605ca8d",
+  "product": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "jobs": [
+    {
+      "id": 144059037927,
+      "name": "My genuine Stage2 compound routes (ubuntu-latest, raw)",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-03T06:25:41Z",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47049939885/job/144059037927"
+    },
+    {
+      "id": 144059038252,
+      "name": "My genuine Stage2 compound routes (xcode-27, native)",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-03T06:25:41Z",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47049939885/job/144059038252"
+    },
+    {
+      "id": 144059038359,
+      "name": "My genuine Stage2 compound routes (ubuntu-latest, native)",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-03T06:25:41Z",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47049939885/job/144059038359"
+    },
+    {
+      "id": 144059038682,
+      "name": "My genuine Stage2 compound routes (xcode-27, raw)",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-03T06:25:42Z",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47049939885/job/144059038682"
+    }
+  ],
+  "acceptance": false
+}
