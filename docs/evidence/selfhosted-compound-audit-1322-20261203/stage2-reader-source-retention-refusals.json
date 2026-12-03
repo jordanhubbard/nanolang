@@ -1,0 +1,30 @@
+{
+  "reader_revision": "4be5d7549cd",
+  "product": "966cbd14d56e1cc74498427a3415103976a1a93c",
+  "platform": "darwin",
+  "provider_artifact": 15684938159,
+  "provider_sources": 1395,
+  "tracked_source_copies_not_retained": 1394,
+  "retained_generated_source": "modules/index.json",
+  "cases": [
+    {
+      "role": "raw",
+      "artifact": 15684613963,
+      "exit_code": 1,
+      "output_published": false,
+      "exception": "KeyError",
+      "missing_member": "nanolang/nanolang/Makefile.gnu"
+    },
+    {
+      "role": "native",
+      "artifact": 15686305805,
+      "exit_code": 1,
+      "output_published": false,
+      "exception": "KeyError",
+      "missing_member": "nanolang/nanolang/Makefile.gnu"
+    }
+  ],
+  "diagnosis": "I incorrectly required tracked source copies in the provider ZIP. I bind every recorded tracked source digest to independently verified exact-product Git blobs and require the actual generated index bytes.",
+  "native_execution": false,
+  "accepted_component": false
+}

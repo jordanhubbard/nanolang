@@ -225,10 +225,16 @@ def main():
                 relative = namespace['host_relative'](Path(receipt['root']), receipt, path, darwin)
                 assert sha(archive.read(prefix + str(relative))) == hosts[path]['sha256'] == digest
             for name, digest in receipt['sources'].items():
-                body = archive.read(prefix + name)
-                assert sha(body) == digest
-                if name in sources: assert digest == sources[name]['sha256']
-                else: assert name == 'modules/index.json' and body == files['generated-module-index.json']
+                assert not Path(name).is_absolute() and '..' not in Path(name).parts
+                if name in sources:
+                    # I already checked every source guard against its exact Git blob above.
+                    assert digest == sources[name]['sha256']
+                    if prefix + name in names:
+                        assert sha(archive.read(prefix + name)) == digest
+                else:
+                    assert name == 'modules/index.json'
+                    body = archive.read(prefix + name)
+                    assert body == files['generated-module-index.json'] and sha(body) == digest
             assert len(receipt['sources']) == result['bootstrap_source_records_verified']
             if args.role == 'native':
                 assert archive.read(prefix + 'bin/nanoc_stage2') == files['compiler']
