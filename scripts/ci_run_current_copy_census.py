@@ -200,7 +200,8 @@ def main():
         guard.save(out / 'tools-after.json', after_tools)
         guard.save(out / 'images-before.json', images)
         guard.save(out / 'images-after.json', after_images)
-        result.update(terminal=True, sources_match=patched == after_sources,
+        expected_sources = patched if patched is not None else {n: row['sha256'] for n, row in sources.items()}
+        result.update(terminal=True, sources_match=expected_sources == after_sources,
                       tools_match=tools == after_tools, images_match=images == after_images)
         result['passed'] = result['passed'] and all(result[n] for n in ('sources_match', 'tools_match', 'images_match'))
         guard.save(out / 'result.json', result)

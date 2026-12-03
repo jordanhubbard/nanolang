@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: af4c62e10e2559c49494c393586d046fce39ca8d
+          ref: 2863d2d7fb528d34746915265e4438c984458c48
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -75,7 +75,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: current-copy-census-${{ matrix.os }}-af4c62e10e2559c49494c393586d046fce39ca8d-${{ github.sha }}
+          name: current-copy-census-${{ matrix.os }}-2863d2d7fb528d34746915265e4438c984458c48-${{ github.sha }}
           path: .test_output/current-copy-census/
           include-hidden-files: true
           if-no-files-found: error

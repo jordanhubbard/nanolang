@@ -16,6 +16,7 @@ def sha(raw):
 
 
 def main():
+    global PRODUCT
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('archive', 'metadata', 'job', 'repo', 'out'):
         p.add_argument('--' + name, type=Path, required=True)
@@ -23,8 +24,14 @@ def main():
     p.add_argument('--run', type=int, required=True)
     p.add_argument('--job-id', type=int, required=True)
     p.add_argument('--platform', choices=['linux', 'darwin'], required=True)
-    p.add_argument('--refused-atomic-bound', action='store_true')
+    p.add_argument('--product', default=PRODUCT)
+    refusal = p.add_mutually_exclusive_group()
+    refusal.add_argument('--refused-atomic-bound', action='store_true')
+    refusal.add_argument('--refused-sdk-macro', action='store_true')
     args = p.parse_args()
+    assert len(args.product) == 40 and all(c in '0123456789abcdef' for c in args.product)
+    PRODUCT = args.product
+    refused = args.refused_atomic_bound or args.refused_sdk_macro
     darwin = args.platform == 'darwin'
     os_name = 'xcode-27' if darwin else 'ubuntu-latest'
     git = lambda *argv, **kw: subprocess.check_output(['git', *argv], cwd=args.repo, **kw)
@@ -33,7 +40,7 @@ def main():
     assert meta['workflow_run']['id'] == job['run_id'] == args.run
     assert meta['workflow_run']['head_sha'] == job['head_sha'] == args.observer
     assert job['id'] == args.job_id and job['name'] == f'My source-bound copy census ({os_name})'
-    assert job['status'] == 'completed' and job['conclusion'] == ('failure' if args.refused_atomic_bound else 'success')
+    assert job['status'] == 'completed' and job['conclusion'] == ('failure' if refused else 'success')
     assert meta['name'] == f'current-copy-census-{os_name}-{PRODUCT}-{args.observer}' and not meta['expired']
     packed = args.archive.read_bytes()
     assert len(packed) == meta['size_in_bytes'] and 'sha256:' + sha(packed) == meta['digest']
@@ -47,7 +54,7 @@ def main():
     assert result['terminal'] and result['product'] == PRODUCT and result['observer'] == args.observer
     assert result['controls_only'] is not darwin
     assert result['original_shadow_seconds'] == 10 and result['command_seconds'] == 300
-    assert result['passed'] is not args.refused_atomic_bound
+    assert result['passed'] is not refused
     assert result['accepted_original_emitter'] is False and result['accepted_release'] is False
     index = load('artifacts.json')
     assert set(index) == set(files) - {'result.json', 'artifacts.json'}
@@ -87,17 +94,23 @@ def main():
     generator = {'__name__': 'frozen_copy_generator'}
     exec(compile(files['ci_current_copy_census.py'], 'frozen-generator.py', 'exec'), generator)
     assert generator['PRODUCT'] == PRODUCT and set(generator['PATHS']) == {'src/env.c', 'src/main.c'}
-    overlay = generator['overlay'](originals)
+    overlay = {} if args.refused_sdk_macro else generator['overlay'](originals)
     expected = {name: row['sha256'] for name, row in sources.items()}
-    declaration = load('overlay/overlay.json')
-    assert declaration['product'] == PRODUCT and set(declaration['changes']) == set(overlay)
+    if not args.refused_sdk_macro:
+        declaration = load('overlay/overlay.json')
+        assert declaration['product'] == PRODUCT and set(declaration['changes']) == set(overlay)
     for name, text in overlay.items():
         assert files['overlay/' + Path(name).name + '.original'] == originals[name].encode()
         assert files['overlay/' + Path(name).name + '.instrumented'] == text.encode()
         assert declaration['changes'][name] == dict(original_sha256=sha(originals[name].encode()), instrumented_sha256=sha(text.encode()))
         expected[name] = sha(text.encode())
-    assert files['overlay/control.c'] == (generator['FEATURE'] + '#include "nanolang.h"\n' + generator['COUNTERS'] + generator['CONTROL']).encode()
-    assert load('sources-overlay-before.json') == load('sources-overlay-after.json') == expected
+    if args.refused_sdk_macro:
+        assert not any(name.startswith('overlay/') for name in files)
+        assert 'sources-overlay-before.json' not in files
+        assert load('sources-overlay-after.json') == expected
+    else:
+        assert files['overlay/control.c'] == (generator['FEATURE'] + '#include "nanolang.h"\n' + generator['COUNTERS'] + generator['CONTROL']).encode()
+        assert load('sources-overlay-before.json') == load('sources-overlay-after.json') == expected
     tools = load('tools-before.json')
     assert tools == load('tools-after.json')
     assert set(tools) == {'cc', 'make', 'python3', 'as', 'ld', 'nm'} | ({'compiler-clang', 'compiler-as', 'sdk-settings'} if darwin else set())
@@ -116,7 +129,12 @@ def main():
             assert tools['compiler-' + name]['path'] == config['tools'][name]['path']
         assert tools['cc']['sha256'] == config['wrappers']['cc']['sha256']
         assert files['selected-tools/cc'].decode().splitlines()[1:] == pins['wrapper_source'](Path(config['tools']['clang']['path'])).splitlines()[1:]
-    assert all(result[name + '_match'] for name in ('sources', 'tools', 'images'))
+    assert result['tools_match'] and result['images_match']
+    if args.refused_sdk_macro:
+        # I preserve the unset-overlay provider flag while independently checking every original input above.
+        assert result['sources_match'] is False
+    else:
+        assert result['sources_match']
     image_reader = {'__name__': 'frozen_image_reader'}
     exec(compile(git('show', PRODUCT + ':docs/evidence/compound-list-portable-1322-20261202/readback.py'), 'frozen-image.py', 'exec'), image_reader)
     images = load('images-before.json')
@@ -136,7 +154,16 @@ def main():
         assert admission['memory']['MemAvailable'] / admission['memory']['MemTotal'] > .10
     by_name = {r['label']: r for r in commands}
     summaries = {}
-    if args.refused_atomic_bound:
+    if args.refused_sdk_macro:
+        assert darwin and not images and result['run_count'] == 0
+        assert [r['label'] for r in commands] == ['original-tools', 'original-boundary-controls']
+        assert commands[0]['exit_code'] == 0 and commands[1]['exit_code'] == 2
+        assert b"'memcpy' macro redefined" in files['original-boundary-controls.stderr']
+        assert b'[-Werror,-Wmacro-redefined]' in files['original-boundary-controls.stderr']
+        assert b'I complete my binding storage controls.' in files['original-boundary-controls.stdout']
+        assert b'I complete my record-name copy controls.' in files['original-boundary-controls.stdout']
+        assert 'census.stderr' not in files and 'control-run-normal.stdout' not in files
+    elif args.refused_atomic_bound:
         assert not darwin and not images and result['run_count'] == 0
         assert [r['label'] for r in commands] == ['generate-overlay', 'control-build-normal']
         assert commands[0]['exit_code'] == 0 and commands[1]['exit_code'] == 1
@@ -237,8 +264,9 @@ def main():
         platform=args.platform, artifact=meta['id'], zip_bytes=len(packed), zip_sha256=sha(packed),
         members=len(files), git_sources=len(sources), selected_tools=len(tools), images=len(images),
         commands=len(commands), census=summaries, retained_control_build_refusal=args.refused_atomic_bound,
-        accepted_counter_controls=not args.refused_atomic_bound,
-        accepted_census=darwin and not args.refused_atomic_bound, accepted_original_emitter=False,
+        retained_sdk_macro_refusal=args.refused_sdk_macro,
+        accepted_counter_controls=not refused,
+        accepted_census=darwin and not refused, accepted_original_emitter=False,
         accepted_speedup=False, accepted_physical_memory_or_faults=False,
         complete_executed_host_or_sdk_closure=False, accepted_release=False, native_execution=False)
     args.out.write_text(json.dumps(report, indent=2) + '\n')

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-PRODUCT = 'af4c62e10e2559c49494c393586d046fce39ca8d'
+PRODUCT = '2863d2d7fb528d34746915265e4438c984458c48'
 PATHS = ('src/env.c', 'src/main.c')
 FEATURE = '#ifndef _POSIX_C_SOURCE\n#define _POSIX_C_SOURCE 200809L\n#endif\n'
 COUNTERS = r'''
