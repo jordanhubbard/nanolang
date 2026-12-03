@@ -1,0 +1,12 @@
+{
+  "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/original-run-47171708592/15765994502.zip",
+  "zip_bytes": 38176753,
+  "sha256": "ba316f7716c73d80db6f62a8a7fbfd24ae7f5e25a80eea180c11578df3577225",
+  "members": 164,
+  "run": 47171708592,
+  "job": 144486542674,
+  "artifact": 15765994502,
+  "legacy_assertions_retained": 53,
+  "accepted_original_cohort": true,
+  "accepted_release": false
+}

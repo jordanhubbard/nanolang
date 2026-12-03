@@ -1,0 +1,12 @@
+{
+  "target_pid": 1889,
+  "qualification": false,
+  "passed": true,
+  "launch_ns": 120650607000,
+  "observer_pid": 1890,
+  "interrupt_ns": 121192245000,
+  "ack_seen_ns": 121231608000,
+  "target_alive_at_ack": true,
+  "exit_code": 0,
+  "elapsed_seconds": 0.5936152919999955
+}

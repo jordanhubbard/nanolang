@@ -1,0 +1,9 @@
+{
+  "terminal": true,
+  "passed": false,
+  "qualification": false,
+  "release_accepted": false,
+  "error": "RuntimeError('I require both actual sampling windows.')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/observer.py\", line 204, in main\n    scope['main']()\n    ~~~~~~~~~~~~~^^\n  File \"/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/ci_current_emitter_cpu.py\", line 150, in main\n    cpu.communicate_observed(process, root, out, timeout=300, body_only=True)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/ci_darwin_emitter_cpu.py\", line 271, in communicate_observed\nRuntimeError: I require both actual sampling windows.\n",
+  "tools_match": true
+}

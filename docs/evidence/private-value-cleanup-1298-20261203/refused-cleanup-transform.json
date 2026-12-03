@@ -1,0 +1,26 @@
+{
+  "helper_sha256": "5ec2c6bb77cbd306f63a736c1b66a038e2269281285ab8908ef54f5b58f5b999",
+  "controller_sha256": "ab28d62e8e56f9246a51c72e1a6e7ebafae22ed58c550662664e283c099ec1cb",
+  "helper_replacements": [
+    [
+      "'dispatch-start'",
+      "'report-returned'"
+    ],
+    [
+      "    terminal_seen = {}",
+      "    terminal_seen = {}\n    capture_receipts = {}"
+    ],
+    [
+      "                if kind != 'cpu' and worker.poll() is None and time.monotonic()-started > 60:",
+      "                if kind != 'cpu':\n                    receipt = capture_receipts.setdefault(str(worker.pid), {})\n                    if worker.poll() is None and time.monotonic()-started >= .5 and 'interrupt_ns' not in receipt:\n                        worker.send_signal(signal.SIGINT)\n                        receipt['interrupt_ns'] = time.clock_gettime_ns(time.CLOCK_MONOTONIC)\n                        save(directory/'sampler-capture.json', capture_receipts)\n                    if 'ack_seen_ns' not in receipt and 'Sampling completed, processing symbols' in (directory/(kind+'.sample.stderr')).read_text():\n                        receipt['ack_seen_ns'] = time.clock_gettime_ns(time.CLOCK_MONOTONIC)\n                        save(directory/'sampler-capture.json', capture_receipts)\n                if kind != 'cpu' and worker.poll() is None and time.monotonic()-started > 60:"
+    ]
+  ],
+  "replacement_counts": [
+    9,
+    1,
+    1
+  ],
+  "requested_observer_interrupt_seconds": 0.5,
+  "cpu_snapshot_window_milliseconds": 900,
+  "product_deadline_seconds": 10
+}

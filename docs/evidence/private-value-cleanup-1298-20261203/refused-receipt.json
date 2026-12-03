@@ -1,0 +1,14 @@
+{
+  "run": 47190879272,
+  "job": 144555731464,
+  "artifact": 15765734344,
+  "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/cleanup-run-47190879272/packet.zip",
+  "zip_bytes": 83109907,
+  "sha256": "a4972a86cefaac403246aa21ec0e8d12415063fa0d7a8b2940cda7cc41e2beb0",
+  "members": 87,
+  "crc_passed": true,
+  "raw_job_log": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/cleanup-run-47190879272/job.log",
+  "accepted_observation": false,
+  "accepted_cleanup_cost": false,
+  "accepted_release": false
+}

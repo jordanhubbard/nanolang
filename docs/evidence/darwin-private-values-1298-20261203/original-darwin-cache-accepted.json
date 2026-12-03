@@ -1,0 +1,51 @@
+{
+  "cohort": "darwin-cache",
+  "run": 47171708592,
+  "job": 144486542674,
+  "artifact": 15765994502,
+  "product": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "legacy_revision": "b487ea329a1022c6c902b77a2767b9dc607edbe5",
+  "legacy_path": "docs/evidence/short-record-names-1298-20261202/read-current-darwin-cache.py",
+  "legacy_sha256": "8aaf18a401e279b68b97d83eb8838c79d719a6f510a0e8fd5936656d653b1b70",
+  "identity_substitutions": {
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+    "46965850616": "47171708592",
+    "143766488636": "144486542674",
+    "15666161555": "15765994502",
+    "38147509": "38176753",
+    "fb3950736b1e2b9d58f04d7e76db0016a39a7588138c614ebea0964b728a8fc0": "ba316f7716c73d80db6f62a8a7fbfd24ae7f5e25a80eea180c11578df3577225"
+  },
+  "legacy_assertions_retained": 53,
+  "premature_writes_withheld": 1,
+  "accepted_original_cohort": true,
+  "accepted_release": false,
+  "reports": [
+    {
+      "cohort": "darwin-cache",
+      "revision": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+      "job_success": true,
+      "zip_bytes": 38176753,
+      "zip_sha256": "ba316f7716c73d80db6f62a8a7fbfd24ae7f5e25a80eea180c11578df3577225",
+      "zip_members": 164,
+      "source_tree_sha256": "7b3fb5f3e06beefaa1d0352d46ca8de2f2041a5b542c8f81c302902266f71d6b",
+      "source_tool_image_guards_verified": true,
+      "direct_split_lifetime_cases": 9,
+      "whole_release": false,
+      "gc_working_set_epochs": 12,
+      "gc_growth_boundary_reports": 8,
+      "gc_injected_failures_normal_and_sanitized": 48,
+      "original_gc_sources_unchanged": true,
+      "cache_reported_methods": 284,
+      "existing_skips": 26,
+      "worker_methods": 3,
+      "array_methods": 6,
+      "full_original_cache_worker_gate_passed": true,
+      "expected_run_verified": 47171708592,
+      "expected_job_verified": 144486542674,
+      "actual_macho_arm64_images": 6
+    }
+  ],
+  "platform_reader_revision": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "platform_reader_path": "docs/evidence/packed-record-copy-1298-20261203/read-original-platform.py",
+  "platform_reader_sha256": "daa881d001b02298ffe04b10cccd0e086937c43eb90ffa8a5bb057a2a7dd3fc8"
+}
