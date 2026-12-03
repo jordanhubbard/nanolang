@@ -1,0 +1,18 @@
+{
+  "product": "2863d2d7fb528d34746915265e4438c984458c48",
+  "inputs": {
+    "scripts/ci_darwin_record_fixtures.py": {
+      "size": 7918,
+      "sha256": "cc72cf52e456982fe7a258c0c2ac2128216888c48abf51313282745af9ee5c3d"
+    },
+    ".github/workflows/darwin-record-fixtures.yml": {
+      "size": 3548,
+      "sha256": "c6b22ebbefde93ff31ed4221d6e3d6cb0f76b148d7c37241349ab07d940468ac"
+    }
+  },
+  "python_and_embedded_workflow_parse": true,
+  "strict_flags_and_original_targets_checked": true,
+  "native_execution": false,
+  "accepted_fixtures": false,
+  "accepted_release": false
+}
