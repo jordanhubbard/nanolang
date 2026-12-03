@@ -1,0 +1,9 @@
+{
+  "reader_sha256": "ce45b12818d2e5d3bde5aae439477c415202ad8a73edcc0137415e6646d70a17",
+  "actual_artifact": 15699031599,
+  "coherently_rehashed_wrong_leak_size_refused": true,
+  "refused_at_actual_leak_assertion": true,
+  "output_published": false,
+  "reader_source_unchanged": true,
+  "native_execution": false
+}
