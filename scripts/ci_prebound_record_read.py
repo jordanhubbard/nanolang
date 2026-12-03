@@ -82,6 +82,37 @@ def function_bytes(raw, darwin, name='eval_expression_impl'):
     return raw[begin:end]
 
 
+def prepare_cold_sources(roles, out, darwin):
+    """I retain only the known assembler probe outputs before cold product builds."""
+    retained = {}
+    objects = {'cJSON.o', 'utf8.o', 'runtime/module_build_dir.o',
+               'runtime/ffi_loader.o', 'test_module_generation_probe'}
+    allowed = objects | {name[:-2]+'.d' for name in objects if name.endswith('.o')} | {'test_module_generation_probe.d'}
+    for role, source in roles.items():
+        obj, binary = source/'obj', source/'bin'
+        if role == 'candidate' and not darwin:
+            assert obj.is_dir() and not obj.is_symlink()
+            assert binary.is_dir() and not binary.is_symlink()
+            entries = list(obj.rglob('*'))
+            assert all(not path.is_symlink() for path in entries)
+            assert all(path.is_file() or path.relative_to(obj).as_posix() == 'runtime' and path.is_dir() for path in entries)
+            files = {path.relative_to(obj).as_posix(): path for path in entries if path.is_file()}
+            assert objects <= files.keys() <= allowed, sorted(files)
+            assert {path.name for path in binary.iterdir()} == {'nano_as_capture.so'}
+            provider = binary/'nano_as_capture.so'
+            assert provider.is_file() and not provider.is_symlink()
+            retained[role] = {'objects': {name: {'size': path.stat().st_size, 'sha256': guard.sha(path.read_bytes())} for name, path in files.items()},
+                              'provider': {'size': provider.stat().st_size, 'sha256': guard.sha(provider.read_bytes())}}
+            destination = out/'provisioned-obj'
+            assert not os.path.lexists(destination)
+            obj.rename(destination)
+            assert all(guard.sha((destination/name).read_bytes()) == row['sha256'] for name, row in retained[role]['objects'].items())
+        else:
+            assert not os.path.lexists(binary)
+        assert not any(os.path.lexists(source/name) for name in ['obj', 'lib', 'build', '.cache', '.nanoc_cache'])
+    return retained
+
+
 def qualify():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler',required=True)
@@ -132,13 +163,15 @@ def qualify():
             answer[role]=values
         return answer
     sources=source_guards();save('sources-before.json',sources)
+    darwin=platform.system()=='Darwin'
+    provisioning=prepare_cold_sources(roles,out,darwin)
+    save('cold-build-admission.json',dict(retained_provisioning=provisioning,no_product_objects_reused=True))
     for source in roles.values():
-        assert not any((source/name).exists() for name in ['obj','bin','lib','build','.cache','.nanoc_cache'])
         assert git(source,'diff','--exit-code','HEAD')==b''
     compiler=Path(shutil.which(args.compiler)).resolve(strict=True)
     selected={n:Path(shutil.which(n)).resolve(strict=True) for n in ['make','python3','nm','as','ld']}
     selected['compiler']=compiler
-    darwin=platform.system()=='Darwin'
+    if provisioning:selected['capture-provider']=root/'bin/nano_as_capture.so'
     selected['disassembler']=Path(shutil.which('otool' if darwin else 'objdump')).resolve(strict=True)
     if darwin:
         selected['sdk-settings']=Path(os.environ['SDKROOT'])/'SDKSettings.json'

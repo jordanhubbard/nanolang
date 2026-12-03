@@ -1,0 +1,14 @@
+{
+  "baseline_originals_absent": true,
+  "exclusive_creation": true,
+  "fixtures": {
+    "tests/test_prebound_record_read.c": {
+      "size": 15938,
+      "sha256": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab"
+    },
+    "tests/test_prebound_record_product.c": {
+      "size": 2751,
+      "sha256": "c5555ab6553da1965916834981fb06bcf1cc6f8dec57550cef999f6cd621017a"
+    }
+  }
+}

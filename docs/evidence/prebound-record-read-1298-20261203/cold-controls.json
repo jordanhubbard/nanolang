@@ -1,0 +1,58 @@
+{
+  "controls": [
+    {
+      "scenario": "linux",
+      "refused": false
+    },
+    {
+      "scenario": "darwin",
+      "refused": false
+    },
+    {
+      "scenario": "eval-object",
+      "refused": true
+    },
+    {
+      "scenario": "unknown-object",
+      "refused": true
+    },
+    {
+      "scenario": "object-symlink",
+      "refused": true
+    },
+    {
+      "scenario": "provider-symlink",
+      "refused": true
+    },
+    {
+      "scenario": "unknown-binary",
+      "refused": true
+    },
+    {
+      "scenario": "baseline-binary",
+      "refused": true
+    },
+    {
+      "scenario": "disabled-object",
+      "refused": true
+    },
+    {
+      "scenario": "stale-build",
+      "refused": true
+    },
+    {
+      "scenario": "stale-cache",
+      "refused": true
+    },
+    {
+      "scenario": "retained-destination",
+      "refused": true
+    },
+    {
+      "scenario": "missing-probe",
+      "refused": true
+    }
+  ],
+  "native_product_execution": false,
+  "source_sha256": "f87703630b117e5f5595bc1890157644f04929c8224810b4578741ed1197077a"
+}
