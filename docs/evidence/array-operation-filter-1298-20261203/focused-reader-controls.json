@@ -1,0 +1,20 @@
+[
+  {
+    "case": "wrong-run-head",
+    "refused_before_acceptance": true,
+    "returncode": 1,
+    "native_execution": false
+  },
+  {
+    "case": "wrong-artifact-digest",
+    "refused_before_acceptance": true,
+    "returncode": 1,
+    "native_execution": false
+  },
+  {
+    "case": "failed-job",
+    "refused_before_acceptance": true,
+    "returncode": 1,
+    "native_execution": false
+  }
+]

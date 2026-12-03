@@ -1,0 +1,238 @@
+{
+  "run": 47200896572,
+  "head": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+  "packets": [
+    {
+      "profile": "ubuntu-latest-clang-normal",
+      "artifact": 15773586089,
+      "job": 144591912681,
+      "zip_bytes": 37979532,
+      "zip_sha256": "91917084411b8e4057f01663fd11eb3c5b20aa23f53dc0674e800d271dacd995",
+      "members": 103,
+      "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-filter-run-47200896572/15773586089.zip",
+      "direct_fixtures": {
+        "baseline": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        },
+        "candidate": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 1
+        },
+        "disabled": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        }
+      },
+      "guards_match": true,
+      "focused_component_accepted": true,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "xcode-27-cc-normal",
+      "artifact": 15773451455,
+      "job": 144591912798,
+      "zip_bytes": 54170571,
+      "zip_sha256": "39fa5faec82f2155f174136752cd00b618c93bf004bafd0505aa91fa71174643",
+      "members": 107,
+      "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-filter-run-47200896572/15773451455.zip",
+      "direct_fixtures": {
+        "baseline": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        },
+        "candidate": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 1
+        },
+        "disabled": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        }
+      },
+      "guards_match": true,
+      "focused_component_accepted": true,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "ubuntu-latest-gcc-san",
+      "artifact": 15772888100,
+      "job": 144591913021,
+      "zip_bytes": 96011898,
+      "zip_sha256": "110a4f628840bcb7026df1fb484c91f73e2d03478b788566558b9fde6cb1a8b4",
+      "members": 114,
+      "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-filter-run-47200896572/15772888100.zip",
+      "direct_fixtures": {
+        "baseline": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        },
+        "candidate": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 1
+        },
+        "disabled": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        }
+      },
+      "guards_match": true,
+      "focused_component_accepted": true,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "ubuntu-latest-clang-san",
+      "artifact": 15772778123,
+      "job": 144591912913,
+      "zip_bytes": 67547690,
+      "zip_sha256": "455d104b1281b9f550aa6dcf6f75d7b9e48c90b09497ad5c501f24437c4488b5",
+      "members": 112,
+      "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-filter-run-47200896572/15772778123.zip",
+      "direct_fixtures": {
+        "baseline": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        },
+        "candidate": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 1
+        },
+        "disabled": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        }
+      },
+      "guards_match": true,
+      "focused_component_accepted": true,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "ubuntu-latest-gcc-normal",
+      "artifact": 15772258461,
+      "job": 144591912955,
+      "zip_bytes": 65774398,
+      "zip_sha256": "7d1571f647bbf3f8e13ad46b3e291ec2c06f2fe7748b7dcb72e770087d4253d9",
+      "members": 105,
+      "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-filter-run-47200896572/15772258461.zip",
+      "direct_fixtures": {
+        "baseline": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        },
+        "candidate": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 1
+        },
+        "disabled": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        }
+      },
+      "guards_match": true,
+      "focused_component_accepted": true,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "xcode-27-llvm-san",
+      "artifact": 15772249317,
+      "job": 144591912899,
+      "zip_bytes": 69103198,
+      "zip_sha256": "4deb469485590b1abde9aadc054ca15c986891528b1241fbd8d5ce1bdc8ee4ab",
+      "members": 120,
+      "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-filter-run-47200896572/15772249317.zip",
+      "direct_fixtures": {
+        "baseline": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        },
+        "candidate": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 1
+        },
+        "disabled": {
+          "cases": 1593387,
+          "boundary_cases": 12651,
+          "registry_names": 158,
+          "rejected_initials": 252,
+          "filtered": 0
+        }
+      },
+      "guards_match": true,
+      "focused_component_accepted": true,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "original_full_platform_accepted": false
+    }
+  ],
+  "complete_zip_bytes": 390587287,
+  "git_source_comparisons": 98136,
+  "distinct_git_blobs_read": 10902,
+  "successful_direct_fixture_invocations": 18,
+  "full_six_profile_component_accepted": true,
+  "original_resolution_and_alias_routes_accepted": true,
+  "paired_speedup_accepted": false,
+  "adopted": false,
+  "release_accepted": false,
+  "native_product_execution": false
+}
