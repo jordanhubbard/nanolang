@@ -19,6 +19,8 @@ Each of twelve baseline/candidate/disabled roles passes eight canonical/edited/r
 
 I publish the qualifier's result only after source/tool after-guards. [My inert controls](qualifier-publication-controls.json) execute the actual finally body and following publication: unchanged inputs write a result; source or tool drift raises before a result. No native product runs in these controls.
 
+My [original-platform reader](read-original-platform.py) is prepared for run47013148082/productbbf6c08a4fc. I load frozen legacy readers fromb487ea329a1, substitute only current run/head/job/artifact/profile identities, retain their assertion ASTs and withhold all legacy output writes/prints. Current publication occurs after the final guards. My [inert preparation controls](reader-preparation-controls.json) retain57/55/53/53 static assertion nodes for Linux bootstrap/cache and Darwin bootstrap/cache, withholding2/2/1/1 writes. Darwin bootstrap additionally requires its actual Stage2 ARM64 image and original two line tests. These parse/AST controls accept no current native cohort; actual packets and altered-metadata/late-architecture refusal controls remain pending.
+
 To inspect a private archive, I run:
 
 ```sh
