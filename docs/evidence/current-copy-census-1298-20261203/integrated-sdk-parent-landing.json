@@ -1,0 +1,14 @@
+{
+  "pr": 1333,
+  "checked_head": "f9d29577e9b62bf3cd892abc77faa3b0c3d39e8e",
+  "parent_merge": "b0dd8c7e50ddc0e4bcc1a91725716896ec914c41",
+  "parent_branch": "work/5.1-current-packed-copy-1298-20261203",
+  "remote_parent_ref_api_verified": true,
+  "merge_tree_identical_to_checked_head": true,
+  "fixture_and_parent_ancestry_preserved": true,
+  "accepted_exact_head_component_at": "f9d29577e9b62bf3cd892abc77faa3b0c3d39e8e",
+  "accepted_new_parent_check_results": false,
+  "accepted_canonical_main": false,
+  "accepted_original_emitter": false,
+  "accepted_release": false
+}

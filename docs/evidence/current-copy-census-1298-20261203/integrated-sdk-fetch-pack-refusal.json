@@ -1,0 +1,88 @@
+{
+  "fetch_session": 51731,
+  "operation": "git fetch origin work/5.1-current-packed-copy-1298-20261203",
+  "reason": "I stop my unexpected multi-gigabyte pack operation while the authoritative heavy worker belongs to another session.",
+  "processes": [
+    {
+      "pid": 2816600,
+      "command": "git",
+      "status": [
+        "Name:\tgit",
+        "Umask:\t0022",
+        "State:\tT (stopped)",
+        "Tgid:\t2816600"
+      ],
+      "io": [
+        "rchar: 266445",
+        "wchar: 29696",
+        "syscr: 987",
+        "syscw: 29",
+        "read_bytes: 327680",
+        "write_bytes: 0",
+        "cancelled_write_bytes: 0"
+      ],
+      "pack_files": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/Src/nanolang/.git/objects/pack/pack-fa04fd7221096443dbfe027070c200b529ec0620.pack",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/Src/nanolang/.git/objects/pack/pack-49b6a4b022533331271cf51ed16fea7558212cf8.pack"
+      ]
+    },
+    {
+      "pid": 2816622,
+      "command": "ssh",
+      "status": [
+        "Name:\tssh",
+        "State:\tZ (zombie)",
+        "Tgid:\t2816622",
+        "Ngid:\t0"
+      ],
+      "pack_files": [],
+      "fd_observation_unavailable": "PermissionError"
+    },
+    {
+      "pid": 2816929,
+      "command": "git",
+      "status": [
+        "Name:\tgit",
+        "Umask:\t0022",
+        "State:\tT (stopped)",
+        "Tgid:\t2816929"
+      ],
+      "io": [
+        "rchar: 69593",
+        "wchar: 2294",
+        "syscr: 55",
+        "syscw: 14",
+        "read_bytes: 0",
+        "write_bytes: 12288",
+        "cancelled_write_bytes: 0"
+      ],
+      "pack_files": []
+    },
+    {
+      "pid": 2816946,
+      "command": "git",
+      "status": [
+        "Name:\tgit",
+        "Umask:\t0022",
+        "State:\tT (stopped)",
+        "Tgid:\t2816946"
+      ],
+      "io": [
+        "rchar: 69465",
+        "wchar: 13615628288",
+        "syscr: 86",
+        "syscw: 103879",
+        "read_bytes: 14339244032",
+        "write_bytes: 13615628288",
+        "cancelled_write_bytes: 0"
+      ],
+      "pack_files": [
+        "/home/jkh/.local/share/fleet-migration/puck-volume/Src/nanolang/.git/objects/pack/pack-fa04fd7221096443dbfe027070c200b529ec0620.pack",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/Src/nanolang/.git/objects/pack/pack-49b6a4b022533331271cf51ed16fea7558212cf8.pack"
+      ]
+    }
+  ],
+  "terminated_by_owner": true,
+  "product_or_merge_failure": false,
+  "all_observed_fetch_processes_gone": true
+}
