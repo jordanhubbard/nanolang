@@ -1,0 +1,73 @@
+name: My private Value-copy seed CPU observation
+on:
+  push:
+    branches: [work/5.1-current-copy-census-1298-20261203]
+    paths:
+      - '.github/workflows/private-value-cpu.yml'
+      - 'scripts/ci_private_value_cpu.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    name: My exact retained Darwin C seed at original limits
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 08e38a2a83a6981ababd0f587c5d19676a07e0c6
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Admit my original storage floor
+        run: |
+          python3 - <<'PY'
+          import os,shutil,tempfile
+          for path in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
+              usage=shutil.disk_usage(path)
+              assert usage.free>=20*1024**3 and usage.free/usage.total>=.10
+          PY
+      - name: Install my Darwin prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Select my qualified compiler and SDK
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Retain my exact observation controller
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OBSERVER_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p .test_output/current-emitter-cpu
+          python3 - <<'PY'
+          import base64,hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path('.test_output/current-emitter-cpu')
+          for name in ['ci_private_value_cpu.py','ci_current_emitter_cpu.py','ci_selfhosted_compound_audit.py','ci_darwin_emitter_cpu.py']:
+              raw_api=subprocess.check_output(['gh','api','repos/jordanhubbard/nanolang/contents/scripts/'+name+'?ref='+os.environ['OBSERVER_SHA']])
+              (root/(name+'.api.json')).write_bytes(raw_api)
+              row=json.loads(raw_api)
+              assert row['path']=='scripts/'+name and row['type']=='file'
+              raw=base64.b64decode(row['content']);assert len(raw)==row['size']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==row['sha']
+              (root/('observer.py' if name=='ci_private_value_cpu.py' else name)).write_bytes(raw)
+          PY
+      - name: Observe my exact retained image once without changing original limits
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: python3 -u .test_output/current-emitter-cpu/observer.py --observer '${{ github.sha }}'
+      - name: Retain my actual observation and any refusal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-value-cpu-08e38a2a83a6981ababd0f587c5d19676a07e0c6-${{ github.sha }}
+          path: .test_output/current-emitter-cpu/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

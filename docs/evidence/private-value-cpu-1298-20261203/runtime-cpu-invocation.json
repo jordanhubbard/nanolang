@@ -1,0 +1,23 @@
+{
+  "kind": "runtime-cpu",
+  "cwd": "/home/jkh/.worktrees/nanolang/short-record-names-1298-20261202",
+  "head": "b249466a473a21def789c3396b9a34a9ddf10d2d",
+  "started_at": "2026-12-03T19:01:37.152527+00:00",
+  "seconds": 49.082664432004094,
+  "pid": 1486019,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "535c80543aab5aab0c94016f69807ac5f43d1d5f103be22f46172cbf04d785e9",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {}
+}

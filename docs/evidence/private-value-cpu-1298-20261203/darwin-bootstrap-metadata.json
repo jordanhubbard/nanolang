@@ -1,0 +1,20 @@
+{
+  "id": 15761473180,
+  "node_id": "MDg6QXJ0aWZhY3QxNTc2MTQ3MzE4MA==",
+  "name": "c-repair-original-xcode-27-bootstrap-08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "size_in_bytes": 73685057,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15761473180",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15761473180/zip",
+  "expired": false,
+  "digest": "sha256:05d2f7c7cfc613bf2714421f4ac2f23aed50a14dafaccdfea17e1d83caa72880",
+  "created_at": "2026-12-03T18:54:47Z",
+  "updated_at": "2026-12-03T18:54:47Z",
+  "expires_at": "2027-01-02T18:54:35Z",
+  "workflow_run": {
+    "id": 47171708592,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-private-value-copy-1298-20261203",
+    "head_sha": "08e38a2a83a6981ababd0f587c5d19676a07e0c6"
+  }
+}

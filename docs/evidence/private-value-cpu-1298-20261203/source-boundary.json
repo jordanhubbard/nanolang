@@ -1,0 +1,18 @@
+{
+  "candidate": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "actual_claude_approved": true,
+  "source_sha256": {
+    "scripts/ci_private_value_cpu.py": "f2de5425ab718b470b5df622a9f7ed24c2d81c458b01f6e019b335ddee717e4a",
+    ".github/workflows/private-value-cpu.yml": "f7ec813bfcd0be648b3f4755afabb53c50c09ef01376607d7488356a513ca0e6",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "provider_zip_bytes": 73685057,
+  "provider_zip_sha256": "05d2f7c7cfc613bf2714421f4ac2f23aed50a14dafaccdfea17e1d83caa72880",
+  "provider_bootstrap_steps": 17,
+  "provider_hosts": 6,
+  "provider_declared_bootstrap_sources": 1395,
+  "native_product_executed_locally": false,
+  "release_accepted": false
+}
