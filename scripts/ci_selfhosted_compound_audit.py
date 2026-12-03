@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""I audit unchanged self-hosted compound-list routes on a hosted worker."""
+import argparse
+import hashlib
+import importlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import signal
+import struct
+import subprocess
+import sys
+import time
+import unittest
+import zipfile
+
+PRODUCT = 'bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4'
+RUN = 47013148082
+JOB = 143935866843
+SENTINEL = b'I retain my previous self-hosted compound-list module.\n'
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2) + '\n')
+
+
+def fixtures(root):
+    """I enumerate existing fixture data; I do not count this as a test run."""
+    sys.path.insert(0, str(root))
+    cls = importlib.import_module('tests.test_compound_list_dispatch').CompoundListDispatch
+    collected = {}
+    for method in unittest.defaultTestLoader.getTestCaseNames(cls):
+        if method in ('test_original_boolean_list_fixture', 'test_unreachable_list_imports'):
+            continue
+        case = cls(method)
+        def collect(source, *, reject=None, assembly=False):
+            assert not assembly
+            key = sha(source.encode())
+            row = collected.setdefault(key, dict(source=source, sha256=key,
+                expected_refusal=bool(reject), origins=[], failing_shadow=False))
+            assert row['expected_refusal'] == bool(reject)
+            row['origins'].append(method)
+            row['failing_shadow'] |= method == 'test_failing_declared_shadow_preserves_output'
+        case.check = collect
+        case.check_vm = collect
+        getattr(case, method)()
+        case.doCleanups()
+    source = (root / 'tests/nl_types_bool_list.nano').read_text()
+    key = sha(source.encode())
+    assert key not in collected
+    collected[key] = dict(source=source, sha256=key, expected_refusal=False,
+        origins=['test_original_boolean_list_fixture'], failing_shadow=False,
+        expected_shadow_count=6)
+    rows = list(collected.values())
+    assert len(rows) == 39 and sum(not row['expected_refusal'] for row in rows) == 31
+    return rows
+
+
+def admission(root, out):
+    disks = []
+    for path in (root, Path(os.environ['RUNNER_TEMP']), Path('/tmp')):
+        usage = shutil.disk_usage(path)
+        disks.append(dict(path=str(path), free=usage.free, total=usage.total))
+    memory = {line.split(':')[0]: int(line.split()[1]) * 1024
+              for line in Path('/proc/meminfo').read_text().splitlines()
+              if line.startswith(('MemTotal:', 'MemAvailable:'))}
+    save(out / 'admission.json', dict(disks=disks, memory=memory))
+    assert all(r['free'] >= 20 * 1024**3 and r['free'] / r['total'] >= .10 for r in disks)
+    assert memory['MemAvailable'] / memory['MemTotal'] > .10
+
+
+def source_guard(root):
+    rows = {}
+    tree = subprocess.check_output(['git', 'ls-tree', '-r', '-z', PRODUCT], cwd=root)
+    for item in tree.split(b'\0'):
+        if not item:
+            continue
+        metadata, raw_name = item.split(b'\t', 1)
+        _, kind, oid = metadata.split()
+        name = raw_name.decode()
+        if kind != b'blob' or name.startswith('docs/evidence/'):
+            continue
+        raw = (root / name).read_bytes()
+        assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == oid.decode(), name
+        rows[name] = dict(git_blob=oid.decode(), sha256=sha(raw), size=len(raw))
+    return rows
+
+
+def api(path):
+    return json.loads(subprocess.check_output(['gh', 'api', path], timeout=60))
+
+
+def predecessor(out):
+    events = []
+    deadline = time.monotonic() + 45 * 60
+    while True:
+        try:
+            job = api(f'repos/jordanhubbard/nanolang/actions/jobs/{JOB}')
+            assert job['run_id'] == RUN and job['head_sha'] == PRODUCT
+            events.append(dict(time=time.time(), status=job['status'], conclusion=job['conclusion']))
+            save(out / 'predecessor-observations.json', events)
+            if job['status'] == 'completed':
+                save(out / 'predecessor-job.json', job)
+                steps = {r['name']: r['conclusion'] for r in job['steps']}
+                assert steps['Execute the original bootstrap with its default limits'] == 'success'
+                assert steps['Verify source and selected tool guards'] == 'success'
+                break
+        except (subprocess.SubprocessError, json.JSONDecodeError) as error:
+            events.append(dict(time=time.time(), observation_error=repr(error)))
+            save(out / 'predecessor-observations.json', events)
+        assert time.monotonic() < deadline, 'I stop observation without restarting the original job.'
+        time.sleep(45)
+    name = 'c-repair-original-ubuntu-latest-bootstrap-' + PRODUCT
+    rows = api(f'repos/jordanhubbard/nanolang/actions/runs/{RUN}/artifacts?per_page=100')['artifacts']
+    selected = [r for r in rows if r['name'] == name]
+    assert len(selected) == 1 and not selected[0]['expired']
+    metadata = selected[0]
+    assert metadata['workflow_run']['id'] == RUN and metadata['workflow_run']['head_sha'] == PRODUCT
+    save(out / 'predecessor-artifact.json', metadata)
+    return job, metadata
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--observer')
+    parser.add_argument('--list-fixtures', action='store_true')
+    args = parser.parse_args()
+    root = Path.cwd()
+    cases = fixtures(root)
+    if args.list_fixtures:
+        print(json.dumps(dict(cases=len(cases), positive=sum(not r['expected_refusal'] for r in cases),
+                              negative=sum(r['expected_refusal'] for r in cases))))
+        return
+    assert os.environ['RUNNER_ENVIRONMENT'] == 'github-hosted' and sys.platform.startswith('linux')
+    assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root).decode().strip() == PRODUCT
+    assert not any(os.environ.get(k) for k in ('NANO_SHADOW_TIMEOUT_SECONDS', 'NANO_SHADOW_ROOT_ONLY',
+        'NANO_SHADOW_TRACE', 'NANO_CFLAGS', 'NANO_LDFLAGS', 'CFLAGS', 'LDFLAGS'))
+    out = root / '.test_output/selfhosted-compound-audit'
+    out.mkdir(parents=True, exist_ok=True)
+    admission(root, out)
+    sources = source_guard(root); save(out / 'sources-before.json', sources)
+    commands = []
+    result = dict(product=PRODUCT, observer=args.observer, original_run=RUN, original_job=JOB,
+        terminal=False, audit_passed=False, original_release_gate_passed=False,
+        ordinary_shadow_seconds=10, compiler_command_seconds=300,
+        role='I audit the supported self-hosted driver as raw NanoISA on current NanoVM.',
+        complete_sdk_or_host_os_closure=False, expected_cases=len(cases), cases=[])
+    selected = {n: Path(shutil.which(n)).resolve() for n in ('cc', 'make', 'python3', 'as', 'ld')}
+    tools = {n: dict(path=str(p), sha256=sha(p.read_bytes())) for n, p in selected.items()}
+    save(out / 'tools-before.json', tools)
+    (out / 'selected-tools').mkdir()
+    for name, path in selected.items():
+        shutil.copyfile(path, out / 'selected-tools' / name)
+    images = {}
+    hosts = {}
+    def run(label, argv, seconds, env=None):
+        argv = list(map(str, argv))
+        row = dict(label=label, argv=argv, timeout_seconds=seconds, terminal=False)
+        commands.append(row); save(out / 'commands.json', commands)
+        start = time.monotonic()
+        with (out / (label + '.stdout')).open('wb') as stdout, (out / (label + '.stderr')).open('wb') as stderr:
+            proc = subprocess.Popen(argv, cwd=root, env=env, stdout=stdout, stderr=stderr, start_new_session=True)
+            row['pid'] = proc.pid
+            try:
+                row['exit_code'] = proc.wait(timeout=seconds)
+            except subprocess.TimeoutExpired:
+                row['timed_out'] = True
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                row['exit_code'] = proc.wait(timeout=10)
+            finally:
+                if proc.poll() is None:
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    proc.wait(timeout=10)
+                row.update(terminal=True, elapsed_seconds=time.monotonic() - start)
+                save(out / 'commands.json', commands)
+        return row['exit_code'] == 0 and not row.get('timed_out')
+    try:
+        assert run('build', ['make', '-f', 'Makefile.gnu', '-j2', 'CC=cc',
+            'bin/nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa_dump'], 600)
+        (out / 'images').mkdir()
+        for name in ('nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa'):
+            data = (root / 'bin' / name).read_bytes()
+            assert data[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<H', data, 18)[0] == 62
+            images[name] = sha(data); shutil.copyfile(root / 'bin' / name, out / 'images' / name)
+        save(out / 'images-before.json', images)
+        job, metadata = predecessor(out)
+        result['original_job_conclusion'] = job['conclusion']
+        archive = root / '.test_output/original-bootstrap-provider.zip'
+        with archive.open('wb') as stream:
+            subprocess.run(['gh', 'api', f"repos/jordanhubbard/nanolang/actions/artifacts/{metadata['id']}/zip"],
+                           stdout=stream, check=True, timeout=900)
+        assert archive.stat().st_size == metadata['size_in_bytes']
+        assert 'sha256:' + sha(archive.read_bytes()) == metadata['digest']
+        with zipfile.ZipFile(archive) as z:
+            names = z.namelist()
+            assert len(names) == len(set(names)) and z.testzip() is None
+            assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in names)
+            markers = [n for n in names if n.endswith('/bin/nanoc_bootstrap.json')]
+            assert len(markers) == 1
+            prefix = markers[0][:-len('bin/nanoc_bootstrap.json')]
+            q = json.loads(z.read(markers[0])); save(out / 'original-bootstrap.json', q)
+            assert Path(q['root']).resolve() == root.resolve()
+            assert q['phase'] == 'stage2' and q['raw_stage1_stage2_equal']
+            assert q['stage_timeout_seconds'] == 1800 and q['shadow_timeout_seconds'] == 30
+            assert len(q['steps']) == 17 and all(r['exit_code'] == 0 for r in q['steps'])
+            one, two = (z.read(prefix + 'bin/' + n) for n in ('nanoc_stage1.nvm', 'nanoc_stage2.nvm'))
+            assert one == two and sha(two) == q['artifacts']['nanoc_stage2.nvm']
+            (out / 'compiler.nvm').write_bytes(two)
+            source_names = list(q['sources'])
+            assert all(not Path(n).is_absolute() and '..' not in Path(n).parts and '\n' not in n for n in source_names)
+            data = subprocess.check_output(['git', 'cat-file', '--batch'], cwd=root,
+                input=''.join(PRODUCT + ':' + n + '\n' for n in source_names).encode())
+            offset, generated = 0, []
+            for name in source_names:
+                end = data.index(b'\n', offset); header = data[offset:end].split()
+                if len(header) == 2 and header[-1] == b'missing':
+                    generated.append(name); raw = z.read(prefix + name); offset = end + 1
+                    (out / 'generated-module-index.json').write_bytes(raw)
+                else:
+                    assert len(header) == 3
+                    size = int(header[-1]); raw = data[end + 1:end + 1 + size]; offset = end + size + 2
+                assert sha(raw) == q['sources'][name], name
+            assert offset == len(data) and generated == ['modules/index.json']
+            result['bootstrap_source_records_verified'] = len(source_names)
+            assert len(q['hosts']) == 6
+            (out / 'hosts').mkdir()
+            for index, (name, digest) in enumerate(q['hosts'].items()):
+                relative = Path(name).relative_to(q['root'])
+                assert '..' not in relative.parts and relative.parts[0] == 'modules' and '.build' in relative.parts
+                data = z.read(prefix + str(relative))
+                assert sha(data) == digest and data[:6] == b'\x7fELF\x02\x01'
+                assert struct.unpack_from('<H', data, 18)[0] == 62
+                path = root / relative
+                assert not path.exists() or sha(path.read_bytes()) == digest
+                path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
+                copied = out / 'hosts' / (str(index) + '-' + path.name); copied.write_bytes(data)
+                hosts[str(path)] = dict(sha256=digest, retained=str(copied.relative_to(out)))
+            guard = prefix + '.test_output/c-repair-original-gates/'
+            assert z.read(guard + 'revision.txt').decode().strip() == PRODUCT
+            assert z.read(guard + 'source-tree.txt') == subprocess.check_output(['git', 'ls-tree', '-r', PRODUCT], cwd=root)
+            save(out / 'provider-archive.json', dict(size=archive.stat().st_size, sha256=sha(archive.read_bytes()),
+                members=len(names), raw_module_sha256=sha(two)))
+        save(out / 'hosts-before.json', hosts)
+        assert run('compiler-verify', [root / 'bin/nano_vm', '--verify-only', out / 'compiler.nvm'], 30)
+        save(out / 'fixture-index.json', [{k: v for k, v in r.items() if k != 'source'} for r in cases])
+        for index, case in enumerate(cases):
+            directory = out / ('case-' + str(index)); directory.mkdir()
+            source, module = directory / 'main.nano', directory / 'program.nvm'
+            source.write_text(case['source']); module.write_bytes(SENTINEL)
+            wrapper = directory / 'shadow-vm'
+            wrapper.write_text('#!/bin/sh\nset -e\nif [ "$1" = "--check-shadows" ]; then\n  cp -- "$2" ' +
+                shlex.quote(str(directory / 'shadows.nvm')) + '\nfi\nexec ' + shlex.quote(str(root / 'bin/nano_vm')) + ' "$@"\n')
+            wrapper.chmod(0o700)
+            environment = dict(os.environ, NANO_VM=str(wrapper),
+                ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1',
+                UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+            passed = run(f'case-{index}-compile', [root / 'bin/nano_vm', out / 'compiler.nvm', '--',
+                source, '--emit-nvm', '-o', module], 300, environment)
+            compile_record = commands[-1]
+            row = dict(index=index, sha256=case['sha256'], origins=case['origins'],
+                expected_refusal=case['expected_refusal'], compile_passed=passed,
+                compile_exit_code=compile_record['exit_code'], compile_timed_out=bool(compile_record.get('timed_out')),
+                prior_output_preserved=module.is_file() and module.read_bytes() == SENTINEL, passed=False)
+            shadow = directory / 'shadows.nvm'
+            if shadow.exists():
+                row['shadows_sha256'] = sha(shadow.read_bytes())
+                row['shadows_verified'] = run(f'case-{index}-shadows-verify', [root / 'bin/nano_vm', '--verify-only', shadow], 10)
+                dumped = run(f'case-{index}-shadows-dump', [root / 'bin/nanoisa', 'dump', shadow], 10)
+                if dumped:
+                    text = (out / f'case-{index}-shadows-dump.stdout').read_text()
+                    row['selected_shadows'] = len(re.findall(r'^\.function __nanoisa_shadow_\d+\s', text, re.M))
+            if case['expected_refusal']:
+                row['passed'] = compile_record['exit_code'] == 1 and not compile_record.get('timed_out') and row['prior_output_preserved']
+                if case['failing_shadow']:
+                    diagnostic = ((out / f'case-{index}-compile.stdout').read_bytes() +
+                                  (out / f'case-{index}-compile.stderr').read_bytes()).lower()
+                    row['passed'] &= bool(row.get('shadows_verified') and row.get('selected_shadows') == 2
+                        and b'assertion failed' in diagnostic and b'after 10 seconds' not in diagnostic)
+            elif passed and module.is_file() and not row['prior_output_preserved']:
+                steps = [([root / 'bin/nano_vm', '--verify-only', module], 10),
+                         ([root / 'bin/nano_vm', module], 10),
+                         ([root / 'bin/nvm2c', module, '-o', directory / 'program.c'], 300),
+                         (['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic-errors',
+                           '-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-fno-omit-frame-pointer',
+                           directory / 'program.c', '-lm', '-o', directory / 'program'], 300),
+                         ([directory / 'program'], 10)]
+                row['passed'] = bool(row.get('shadows_verified') and row.get('selected_shadows', 0) > 0)
+                for position, (argv, limit) in enumerate(steps):
+                    if not run(f'case-{index}-consumer-{position}', argv, limit, environment):
+                        row['passed'] = False
+                        break
+                if 'expected_shadow_count' in case:
+                    row['passed'] &= row.get('selected_shadows') == case['expected_shadow_count']
+            result['cases'].append(row); save(out / 'result.json', result)
+        result['matrix_passed'] = len(result['cases']) == result['expected_cases'] and all(r['passed'] for r in result['cases'])
+    except BaseException as error:
+        result['exception'] = repr(error)
+        raise
+    finally:
+        after = source_guard(root); save(out / 'sources-after.json', after)
+        tool_after = {n: dict(path=str(p), sha256=sha(p.read_bytes())) for n, p in selected.items()}
+        save(out / 'tools-after.json', tool_after)
+        image_after = {n: sha((root / 'bin' / n).read_bytes()) for n in images}
+        save(out / 'images-after.json', image_after)
+        host_after = {n: dict(sha256=sha(Path(n).read_bytes()), retained=r['retained']) for n, r in hosts.items()}
+        save(out / 'hosts-after.json', host_after)
+        result.update(sources_match=sources == after, tools_match=tools == tool_after,
+            images_match=images == image_after, hosts_match=hosts == host_after, terminal=True)
+        result['audit_passed'] = bool(result.get('matrix_passed') and all(result[n + '_match'] for n in ('sources', 'tools', 'images', 'hosts')))
+        save(out / 'result.json', result)
+        files = {str(p.relative_to(out)): dict(size=p.stat().st_size, sha256=sha(p.read_bytes()))
+                 for p in out.rglob('*') if p.is_file() and p.name not in ('artifacts.json', 'result.json')}
+        save(out / 'artifacts.json', files)
+    assert result['audit_passed'], 'I retain the failed outcome matrix before proposing a correction.'
+
+
+if __name__ == '__main__':
+    main()
