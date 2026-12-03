@@ -25,6 +25,19 @@ TARGETS = [
     'test-env-record-storage',
 ]
 
+
+def packed_observer_paths(tree):
+    """I admit only the diagnostic blobs already frozen in parent059f856c35a."""
+    blobs = {
+        '.github/workflows/current-emitter-cpu.yml': 'a7ce9a74a01413053d738c474a34c3c2942ae794',
+        '.github/workflows/current-packed-stage2.yml': 'd64c4801c56e1fe11328cbab1206bfb7e04ea148',
+        'scripts/ci_current_emitter_cpu.py': 'b4225e9de560ea689d70b9622f701a78ba6b1e31',
+    }
+    for name, oid in blobs.items():
+        assert tree.get(name) == '100644 blob ' + oid, name
+    return set(blobs)
+
+
 def main():
     global BASE
     parser = argparse.ArgumentParser()
@@ -65,6 +78,8 @@ def main():
                 result[name.decode()] = metadata.decode()
         return result
     old_tree, new_tree = tree(sources['baseline'], BASE), tree(root, head)
+    if args.packed:
+        allowed.update(packed_observer_paths(new_tree))
     changed = sorted(n for n in old_tree.keys() | new_tree.keys()
                      if old_tree.get(n) != new_tree.get(n))
     assert all(n in allowed or n.startswith(('docs/evidence/short-record-names-1298-20261202/', 'docs/evidence/packed-record-copy-1298-20261203/', 'docs/evidence/current-packed-copy-1298-20261203/'))
