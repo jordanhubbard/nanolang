@@ -1,0 +1,21 @@
+{
+  "run": 47019285033,
+  "job": 143956615453,
+  "product": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "observer": "775c5aef90296decd8185e284220268521a61ad4",
+  "artifact": 15677953234,
+  "zip_bytes": 36303719,
+  "zip_sha256": "b10daaf6d2965d761e0c6a64f86d5a5dc865c7f4e6c8577293e66bed90c08bdf",
+  "members": 31,
+  "declared_artifacts": 29,
+  "git_sources": 5443,
+  "copied_tools": 5,
+  "actual_elf_x64_tools": 5,
+  "bootstrap_steps": 17,
+  "raw_compiler_sha256": "07d7db2f0b4267825c960b881a1542d346e9e19c0c9ba1f2af0a7865c91e5cab",
+  "actual_fixture_executions": 0,
+  "accepted_product_routes": false,
+  "accepted_release": false,
+  "diagnosis": "I refused the recorded obj/module_cache layout because my observer assumed modules/.build.",
+  "scope": "I verify this pre-execution observer refusal; I infer no self-hosted compound outcome."
+}

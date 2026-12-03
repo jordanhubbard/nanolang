@@ -127,6 +127,32 @@ def predecessor(out):
     return job, metadata
 
 
+
+def host_relative(root, receipt, name):
+    """I restore only my recorded immutable module generations inside this checkout."""
+    original = Path(receipt['root'])
+    path = Path(name)
+    assert original.is_absolute() and root == original and path.is_absolute()
+    relative = path.relative_to(original)
+    assert '..' not in relative.parts
+    modules = {'compiler_support', 'nanoisa', 'std', 'file_source_inputs',
+               'file_source_catalog', 'file_product'}
+    assert path.name in {'lib' + module + '.so' for module in modules}
+    assert path.parent.name.startswith('.nano-gen-')
+    assert 'module_build_cache' in receipt
+    if receipt['module_build_cache'] is None:
+        module = path.name[3:-3]
+        base = original / 'modules' / module / '.build'
+    else:
+        base = Path(receipt['module_build_cache'])
+        assert base.is_absolute()
+        base_relative = base.relative_to(original)
+        assert base_relative.parts and '..' not in base_relative.parts
+    inside = path.relative_to(base)
+    assert inside.parts and '..' not in inside.parts
+    return relative
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--observer')
@@ -236,10 +262,11 @@ def main():
             assert offset == len(data) and generated == ['modules/index.json']
             result['bootstrap_source_records_verified'] = len(source_names)
             assert len(q['hosts']) == 6
+            assert {Path(n).name for n in q['hosts']} == {'lib' + n + '.so' for n in
+                ('compiler_support', 'nanoisa', 'std', 'file_source_inputs', 'file_source_catalog', 'file_product')}
             (out / 'hosts').mkdir()
             for index, (name, digest) in enumerate(q['hosts'].items()):
-                relative = Path(name).relative_to(q['root'])
-                assert '..' not in relative.parts and relative.parts[0] == 'modules' and '.build' in relative.parts
+                relative = host_relative(root, q, name)
                 data = z.read(prefix + str(relative))
                 assert sha(data) == digest and data[:6] == b'\x7fELF\x02\x01'
                 assert struct.unpack_from('<H', data, 18)[0] == 62
