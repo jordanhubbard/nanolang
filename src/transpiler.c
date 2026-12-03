@@ -1454,6 +1454,7 @@ static void generate_c_headers(StringBuilder *sb) {
     
     sb_append(sb, "\n/* nanolang runtime */\n");
     sb_append(sb, "#include \"runtime/list_int.h\"\n");
+    sb_append(sb, "#include \"runtime/list_capacity.h\"\n");
     sb_append(sb, "#include \"runtime/list_string.h\"\n");
     sb_append(sb, "#include \"runtime/list_token.h\"\n");
     sb_append(sb, "#include \"runtime/list_bool.h\"\n");
@@ -1638,6 +1639,30 @@ static void generate_list_implementations(Environment *env, StringBuilder *sb) {
             sb_appendf(sb, "    int capacity;\n");
             sb_appendf(sb, "};\n\n");
 
+            char compound_name[512];
+            snprintf(compound_name, sizeof compound_name, "list_%s_with_capacity", type_name);
+            Function *compound_function = env_get_function(env, compound_name);
+            if (!compound_function || !compound_function->body) {
+                sb_appendf(sb, "static inline List_%s* nl_list_%s_with_capacity(int capacity) {\n", type_name, type_name);
+                sb_appendf(sb, "    nl_list_validate_capacity(capacity, sizeof(%s));\n", prefixed_elem_type);
+                sb_appendf(sb, "    %s *list = malloc(sizeof(%s));\n", specialized_name, specialized_name);
+                sb_append(sb, "    if (!list) return NULL;\n");
+                sb_append(sb, "    list->capacity = capacity; list->count = 0;\n");
+                sb_appendf(sb, "    list->data = capacity ? malloc(sizeof(%s) * (size_t)capacity) : NULL;\n", prefixed_elem_type);
+                sb_append(sb, "    if (capacity && !list->data) { free(list); return NULL; }\n");
+                sb_append(sb, "    return list;\n}\n\n");
+            }
+            snprintf(compound_name, sizeof compound_name, "list_%s_capacity", type_name);
+            compound_function = env_get_function(env, compound_name);
+            if (!compound_function || !compound_function->body) {
+                sb_appendf(sb, "static inline int nl_list_%s_capacity(List_%s *list) { return list ? list->capacity : 0; }\n\n", type_name, type_name);
+            }
+            snprintf(compound_name, sizeof compound_name, "list_%s_is_empty", type_name);
+            compound_function = env_get_function(env, compound_name);
+            if (!compound_function || !compound_function->body) {
+                sb_appendf(sb, "static inline bool nl_list_%s_is_empty(List_%s *list) { return !list || list->count == 0; }\n\n", type_name, type_name);
+            }
+
             sb_appendf(sb, "static inline List_%s* nl_list_%s_new(void) {\n", type_name, type_name);
             sb_appendf(sb, "    %s *list = malloc(sizeof(%s));\n", specialized_name, specialized_name);
             sb_appendf(sb, "    if (!list) return NULL;\n");
@@ -1652,7 +1677,7 @@ static void generate_list_implementations(Environment *env, StringBuilder *sb) {
                       type_name, type_name, prefixed_elem_type);
             sb_appendf(sb, "    if (!list) return;\n");
             sb_appendf(sb, "    if (list->count >= list->capacity) {\n");
-            sb_appendf(sb, "        int new_capacity = list->capacity * 2;\n");
+            sb_append(sb, "        int new_capacity = nl_list_grown_capacity(list->capacity, nl_list_next_length(list->count), sizeof(*list->data));\n");
             sb_appendf(sb, "        %s *new_data = realloc(list->data, sizeof(%s) * new_capacity);\n",
                       prefixed_elem_type, prefixed_elem_type);
             sb_appendf(sb, "        if (!new_data) return;\n");
@@ -1710,8 +1735,8 @@ static void generate_list_implementations(Environment *env, StringBuilder *sb) {
             sb_appendf(sb, "#define list_%s_length nl_list_%s_length\n", type_name, type_name);
             sb_appendf(sb, "#endif\n\n");
 
-            const char *retirement_ops[] = {"pop", "free"};
-            for (int op = 0; op < 2; ++op) {
+            const char *retirement_ops[] = {"pop", "free", "with_capacity", "capacity", "is_empty"};
+            for (int op = 0; op < 5; ++op) {
                 sb_appendf(sb, "#ifndef list_%s_%s\n", type_name, retirement_ops[op]);
                 sb_appendf(sb, "#define list_%s_%s nl_list_%s_%s\n",
                            type_name, retirement_ops[op], type_name, retirement_ops[op]);

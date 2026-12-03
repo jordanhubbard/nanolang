@@ -8963,3 +8963,11 @@ $(OBJ_DIR)/test_record_name_copy: tests/test_record_name_copy.c src/env.c src/ev
 test-record-name-copy: $(OBJ_DIR)/test_record_name_copy
 	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_record_name_copy
 test-units: test-record-name-copy
+
+.PHONY: test-vm-list-intrinsics
+test-vm-list-intrinsics: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o $(OBJ_DIR)/nanovm/test_list_intrinsics \
+		tests/nanovm/test_list_intrinsics.c src/nanovm/heap_cycles.c src/nanovm/value.c src/nanovm/vm_ffi.c \
+		$(filter-out $(OBJ_DIR)/nanovm/heap.o $(OBJ_DIR)/nanovm/heap_cycles.o $(OBJ_DIR)/nanovm/value.o $(OBJ_DIR)/nanovm/vm_ffi.o,$(NANOVM_OBJECTS)) \
+		$(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/nanovm/test_list_intrinsics

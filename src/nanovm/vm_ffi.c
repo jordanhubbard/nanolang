@@ -627,6 +627,7 @@ static ffi_type *callback_native_type(uint8_t tag) {
 
 /* I reuse the service check only inside one synchronous dispatch, before foreign code runs. */
 #include "bstring_intrinsics.inc"
+#include "list_intrinsics.inc"
 
 static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
                  NanoValue *args, int arg_count,
@@ -659,6 +660,15 @@ bool vm_ffi_call_vm_classified(VmState *vm, const NvmModule *module,
     const NvmCallbackContract *policy = NULL;
     for (uint32_t i = 0; i < module->callback_contract_count; i++)
         if (module->callback_contracts[i].import_idx == import_idx) { policy = &module->callback_contracts[i]; break; }
+    const NanoListIntrinsicContract *list = vm_list_import(module, import_idx);
+    if (list) {
+        if (policy) {
+            snprintf(error_msg, error_msg_size, "I do not attach callbacks to owner-heap list operations");
+            return false;
+        }
+        return vm_list_intrinsic(module, import_idx, list, args, arg_count,
+                                 result, &vm->heap, error_msg, error_msg_size);
+    }
     const NanoBstringContract *bstring = vm_bstring_import(module, import_idx);
     if (bstring) {
         if (policy) {
@@ -863,6 +873,9 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
     const NvmImportEntry *imp = &module->imports[import_idx];
     const char *func_name = nvm_get_string(module, imp->function_name_idx);
 
+    const NanoListIntrinsicContract *list = vm_list_import(module, import_idx);
+    if (list) return vm_list_intrinsic(module, import_idx, list, args, arg_count,
+                                     result, heap, error_msg, error_msg_size);
     const NanoBstringContract *bstring = vm_bstring_import(module, import_idx);
     if (bstring) return vm_bstring_intrinsic(module, import_idx, bstring, args, arg_count,
                                            result, heap, error_msg, error_msg_size);
@@ -1353,6 +1366,13 @@ bool vm_ffi_call_cop(VmState *vm, const NvmModule *module, uint32_t import_idx,
         snprintf(error_msg, error_msg_size, "I require a valid isolated argument count and result");
         return false;
     }
+    const NanoListIntrinsicContract *list = vm_list_import(module, import_idx);
+    if (list) {
+        if (!vm || heap != &vm->heap || !pthread_equal(vm->owner_thread, pthread_self()) ||
+            callback_contract_pending(module, import_idx, error_msg, error_msg_size)) return false;
+        return vm_list_intrinsic(module, import_idx, list, args, arg_count,
+                                 result, heap, error_msg, error_msg_size);
+    }
     if (vm_bstring_cop_refused(module, import_idx, args, arg_count, error_msg, error_msg_size)) return false;
     if (callback_contract_pending(module, import_idx, error_msg, error_msg_size)) return false;
     if (!cop_ensure(vm, module, error_msg, error_msg_size)) {
@@ -1535,6 +1555,13 @@ bool vm_ffi_call_cop_batch(VmState *vm, const NvmModule *module,
     for (int i = 0; i < count; ++i)
         if (vm_bstring_cop_refused(module, calls[i].import_idx, calls[i].args,
                                   calls[i].arg_count, error_msg, error_msg_size)) return false;
+
+    for (int i = 0; i < count; ++i) {
+        if (vm_list_import(module, calls[i].import_idx)) {
+            snprintf(error_msg, error_msg_size, "I require individual owner-heap dispatch for list operations");
+            return false;
+        }
+    }
 
     if (!cop_ensure(vm, module, error_msg, error_msg_size)) {
         snprintf(error_msg, error_msg_size,

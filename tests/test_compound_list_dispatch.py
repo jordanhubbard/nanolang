@@ -90,7 +90,7 @@ shadow main { assert (== (main) 0) }
     def test_record_reservation_and_empty_transitions(self):
         for element in ['Point', 'Audit_Point', 'Point_with', 'Point_is']:
             with self.subTest(element=element):
-                self.check('''struct ELEMENT { value:int }
+                source = '''struct ELEMENT { value:int }
 fn probe()->int {
  let items:List<ELEMENT> = (list_ELEMENT_with_capacity 9)
  assert (== (list_ELEMENT_capacity items) 9)
@@ -105,7 +105,31 @@ fn probe()->int {
 shadow probe { assert (== (probe) 42) }
 fn main()->int { return (- (probe) 42) }
 shadow main { assert (== (main) 0) }
-'''.replace('ELEMENT', element))
+'''.replace('ELEMENT', element)
+                self.check(source)
+                self.check_vm(source)
+
+    def test_primitive_reserved_capacity(self):
+        for element, value, expected in [('bool', 'true', '(list_bool_get items 0)'),
+                                         ('int', '42', '(== (list_int_get items 0) 42)')]:
+            for capacity in [0, 1, 9, 17]:
+                with self.subTest(element=element, capacity=capacity):
+                    source = '''fn main()->int {
+ let capacity:int = CAPACITY
+ let items:List<ELEMENT> = (list_ELEMENT_with_capacity capacity)
+ assert (== (list_ELEMENT_capacity items) capacity)
+ assert (list_ELEMENT_is_empty items)
+ (list_ELEMENT_push items VALUE)
+ assert (not (list_ELEMENT_is_empty items))
+ assert EXPECTED
+ assert (== (list_ELEMENT_capacity items) AFTER_PUSH)
+ (list_ELEMENT_free items)
+ return 0
+}
+shadow main { assert (== (main) 0) }
+'''.replace('ELEMENT', element).replace('VALUE', value).replace('EXPECTED', expected).replace('CAPACITY', str(capacity)).replace('AFTER_PUSH', str(capacity if capacity else 8))
+                    self.check(source)
+                    self.check_vm(source)
 
     def test_declared_compound_names_and_indirect_target(self):
         self.check('''struct Point { value:int }
@@ -114,6 +138,10 @@ shadow list_Point_with_capacity { assert (== (list_Point_with_capacity 41) 42) }
 fn list_Point_is_empty(value:int)->bool { return (== value 42) }
 shadow list_Point_is_empty { assert (list_Point_is_empty 42) }
 fn main()->int {
+ let items:List<Point> = (list_Point_new)
+ (list_Point_push items Point { value:7 })
+ assert (== (list_Point_length items) 1)
+ (list_Point_free items)
  let saved:fn(int)->int = list_Point_with_capacity
  assert (== (saved 41) 42)
  assert (list_Point_is_empty (list_Point_with_capacity 41))
