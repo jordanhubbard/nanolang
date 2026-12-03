@@ -1,0 +1,32 @@
+{
+  "kind": "runtime-custody-fixed",
+  "cwd": "/home/jkh/.worktrees/nanolang/private-value-copy-1298-20261203",
+  "head": "c01f192b35ae33a84182469234cd248a7cbfcc11",
+  "started_at": "2026-12-03T17:53:12.819246+00:00",
+  "seconds": 71.29075758100953,
+  "pid": 779282,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "72f8e39718418f2ebaec5842e31b58f593e7e386e929ab256230b1f33539228d",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "tests/test_private_value_copy.c": "46dd7a269cc10f9a94b66132102f5f7a9d8b8bb79791752971605fc598b8e61a",
+    "scripts/qualify_private_value_copy.py": "8a675f11ac9ceb8e0ad082aa2b6278df4b5c3d2794ed2494a9c4b2e9534ee48c",
+    "scripts/capture_private_value_shell.py": "54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7",
+    ".github/workflows/private-value-copy.yml": "4801e916e51c7da840e541434484db71d5438b1e4c5c8582bb46d7f70e198598",
+    "Makefile.gnu": "2d63ed89172dd7d1c4dc8b98d8b56363ae23791964892807b4cc4d3619504241",
+    "scripts/qualify_short_record_names.py": "12c976ce78711c31e1a0f7f766f7cd90b6fa9247a930b0b5d4a3952973bba272"
+  }
+}

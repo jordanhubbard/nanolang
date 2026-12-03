@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "capture_shell_sha256": "54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7",
+  "real_make_calibration": [
+    {
+      "program": "/usr/bin/true",
+      "program_sha256": "a82c1b5fd392d72148d53992a860224ff3753cb2dc8909e9bdd1620e54ee1b88",
+      "make_exit": 0,
+      "expected_exit": 0,
+      "captured_before_cleanup": true,
+      "original_removed_after_success": true,
+      "shell_argv": [
+        "-e",
+        "-o",
+        "pipefail",
+        "-c",
+        "./tests/test_eval"
+      ]
+    },
+    {
+      "program": "/usr/bin/false",
+      "program_sha256": "9082861f13e3e176b0b43839a36bc80b454393858e4f5ed24f3a7e51d9c255b7",
+      "make_exit": 2,
+      "expected_exit": 2,
+      "captured_before_cleanup": true,
+      "original_removed_after_success": false,
+      "shell_argv": [
+        "-e",
+        "-o",
+        "pipefail",
+        "-c",
+        "./tests/test_eval"
+      ]
+    },
+    {
+      "command": "false | true",
+      "exit": 1,
+      "matches_original_bash": true
+    },
+    {
+      "command": "exit 7",
+      "exit": 7,
+      "matches_original_bash": true
+    },
+    {
+      "command": "printf stable",
+      "exit": 0,
+      "matches_original_bash": true
+    }
+  ],
+  "product_native_tests_executed": false,
+  "release_accepted": false
+}
