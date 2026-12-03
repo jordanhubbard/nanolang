@@ -1,0 +1,107 @@
+{
+  "candidate": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "files": {
+    "Makefile.gnu": {
+      "sha256": "2d63ed89172dd7d1c4dc8b98d8b56363ae23791964892807b4cc4d3619504241",
+      "git_blob": "058614b4fd924b6199292e36fa00b1b87c76b711",
+      "excerpts": [
+        "OBJ_DIR = obj\nBIN_DIR = bin\nBUILD_DIR = $(OBJ_DIR)/build_bootstrap\n\n# Existing dependency files participate in the next make invocation. -MP gives\n# deleted headers empty rules, so make reaches the compiler and reports the real\n# missing include instead of failing while it reads a stale dependency file.\nDEPENDENCY_FILES := $(shell find $(OBJ_DIR) -type f -name '*.d' 2>/dev/null)\n-include $(DEPENDENCY_FILES)\n\n$(OBJ_DIR)/%.o: override CFLAGS += $(DEPFLAGS)\n# I retain the module FFI cache across ordinary clean: bytecode may still\n# reference immutable generations here after its source build is removed.\nMODULE_BUILD_CACHE ?= $(OBJ_DIR)/module_cache\nexport NANO_BUILD_CACHE ?= $(abspath $(MODULE_BUILD_CACHE))\nCOV_DIR = coverage\nRUNTIME_DIR = $(SRC_DIR)/runtime",
+        "# Build C reference compiler (nanoc_c) - used by self-hosted version\n$(COMPILER_C): $(COMPILER_OBJECTS) | $(BIN_DIR)\n\t@echo \"Stage 1: Building C reference compiler...\"\n\t@# If objects were built with sanitizers/coverage, ensure we link with matching flags.\n\t@if nm obj/lexer.o 2>/dev/null | grep -q \"__asan\"; then \\\n\t\techo \"  (Sanitizer instrumentation detected in objects - linking with sanitizer flags)\"; \\\n\t\t$(CC) $(CFLAGS) $(SANITIZE_FLAGS) -o $(COMPILER_C) $(COMPILER_OBJECTS) $(LDFLAGS) $(SANITIZE_FLAGS); \\\n\telif ls obj/*.gcno >/dev/null 2>&1; then \\\n\t\techo \"  (Coverage instrumentation detected in objects - linking with coverage flags)\"; \\\n\t\t$(CC) $(CFLAGS) $(COVERAGE_FLAGS) -o $(COMPILER_C) $(COMPILER_OBJECTS) $(LDFLAGS) $(COVERAGE_FLAGS); \\\n\telse \\\n\t\t$(CC) $(CFLAGS) -o $(COMPILER_C) $(COMPILER_OBJECTS) $(LDFLAGS); \\\n\tfi\n\t@echo \"\u2713 C Compiler: $(COMPILER_C)\"\n",
+        "\n.PHONY: test-private-value-copy\n$(OBJ_DIR)/test_private_value_copy: tests/test_private_value_copy.c src/env.c src/eval/value_journal.inc src/eval/record_storage.inc $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)\n\t$(CC) $(CFLAGS) -UNDEBUG -o $@ tests/test_private_value_copy.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(LDFLAGS)\ntest-private-value-copy: $(OBJ_DIR)/test_private_value_copy\n\t@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_private_value_copy\ntest-units: test-private-value-copy\n"
+      ]
+    },
+    "src/env.c": {
+      "sha256": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+      "git_blob": "692c4465a9daf1435ef484e8eef0bc16109a195c",
+      "excerpts": [
+        "#define NANO_PRIVATE_VALUE_COPY 1",
+        "#ifndef NANO_DISABLE_PRIVATE_VALUE_COPY",
+        "            fprintf(stderr, \"Error: Failed to reallocate memory for enums\\n\");",
+        "    snprintf(specialized, sizeof(specialized), \"List_%s\", element_type);",
+        "    snprintf(func_name, sizeof(func_name), \"%s_new\", specialized);",
+        "    snprintf(func_name, sizeof(func_name), \"%s_push\", specialized);",
+        "    snprintf(func_name, sizeof(func_name), \"%s_get\", specialized);",
+        "    snprintf(func_name, sizeof(func_name), \"%s_length\", specialized);",
+        "    snprintf(specialized, sizeof(specialized), \"HashMap_%s_%s\", key_type, value_type);",
+        "    int offset = snprintf(specialized, sizeof(specialized), \"%s\", union_name);",
+        "        offset += snprintf(specialized + offset, sizeof(specialized) - offset, ",
+        "        fprintf(stderr, \"I cannot represent this payload type metadata\\n\");",
+        "        fprintf(stderr, \"I cannot allocate payload type metadata\\n\");",
+        "        fprintf(stderr, \"I cannot copy payload signatures beyond my checked depth\\n\");",
+        "        fprintf(stderr, \"I cannot copy payload annotations beyond my checked depth\\n\");"
+      ]
+    },
+    "tests/test_private_value_copy.c": {
+      "sha256": "46dd7a269cc10f9a94b66132102f5f7a9d8b8bb79791752971605fc598b8e61a",
+      "git_blob": "dc3efdb6e535e3c6a26df83f4ba2a27cec725781",
+      "excerpts": [
+        "#if defined(NANO_PRIVATE_VALUE_COPY) && !defined(NANO_DISABLE_PRIVATE_VALUE_COPY)",
+        "    printf(\"{\\\"raw_flag_cases\\\":16,\\\"value_copy_calls\\\":%zu}\\n\", copies);",
+        "    printf(\"{\\\"managed_alias_export_cases\\\":1,\\\"value_copy_calls\\\":%zu}\\n\", copies);",
+        "    printf(\"{\\\"public_zero_large_carrier_cases\\\":5,\\\"value_copy_calls\\\":%zu}\\n\", copies);",
+        "    printf(\"{\\\"nested_fallback_cases\\\":2,\\\"outer_copy_calls\\\":%zu,\\\"inner_copy_calls\\\":%zu}\\n\", outer_copies, inner_copies);",
+        "    printf(\"{\\\"%s\\\":16,\\\"value_copy_calls\\\":%zu}\\n\", protected_page ? \"protected_value_spans\" : \"heap_exact_spans\", copies);",
+        "    printf(\"{\\\"private_value_copy\\\":%d}\\n\", COPY_EXPECTED);",
+        "    puts(\"I preserve private Value snapshots and all managed ownership boundaries.\");"
+      ]
+    },
+    "src/runtime/module_build_dir.c": {
+      "sha256": "367cdd3047ce59c69b62ee6da56c7f2d06b2883aff5257ac52230ecb08bfb178",
+      "git_blob": "f4941127edd647a494d216a2d8cf10c9fe1104d0",
+      "excerpts": [
+        "#include \"runtime/module_build_dir.h\"\n\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <sys/stat.h>\n#include <errno.h>\n#include <openssl/sha.h>\n\nbool nano_module_build_dir_at(const char *module_dir, const char *cache, char *dest, size_t dest_size) {\n    if (!dest || dest_size == 0) {\n        return false;\n    }\n    dest[0] = '\\0';\n    if (!module_dir || !module_dir[0]) return false;\n\n    if (cache && cache[0] != '\\0') {\n        char *canonical = realpath(module_dir, NULL);\n        struct stat st;\n        if (!canonical || stat(canonical, &st) != 0 || !S_ISDIR(st.st_mode)) {\n            free(canonical);\n            return false;\n        }\n        unsigned char digest[SHA256_DIGEST_LENGTH];\n        bool hashed = SHA256((const unsigned char *)canonical, strlen(canonical), digest) != NULL;\n        free(canonical);\n        if (!hashed) return false;\n        char key[SHA256_DIGEST_LENGTH * 2 + 1];\n        const char *hex = \"0123456789abcdef\";\n        for (size_t i = 0; i < sizeof(digest); i++) {\n            key[i * 2] = hex[digest[i] >> 4];\n            key[i * 2 + 1] = hex[digest[i] & 15];\n        }\n        key[sizeof(key) - 1] = '\\0';\n        /* I never read an ambiguous slash-to-underscore legacy namespace. */\n        int n = snprintf(dest, dest_size, \"%s/v2-%s\", cache, key);\n        if (n >= 0 && (size_t)n < dest_size) return true;\n        dest[0] = '\\0';\n        return false;\n    }\n\n    int n = snprintf(dest, dest_size, \"%s/.build\", module_dir);\n    if (n >= 0 && (size_t)n < dest_size) return true;\n    dest[0] = '\\0';\n    return false;\n}\n\nbool nano_module_build_dir(const char *module_dir, char *dest, size_t dest_size) {\n    return nano_module_build_dir_at(module_dir, getenv(\"NANO_BUILD_CACHE\"), dest, dest_size);\n}\n\nbool nano_module_artifact_dir(const char *module_dir, char *dest, size_t dest_size) {\n    char root[2048], pointer[2048], name[64], generation[2048];\n    if (!dest || !dest_size || !nano_module_build_dir(module_dir, root, sizeof(root))) return false;\n    int n = snprintf(pointer, sizeof(pointer), \"%s/current\", root);\n    if (n < 0 || (size_t)n >= sizeof(pointer)) return false;\n    ssize_t length = readlink(pointer, name, sizeof(name) - 1);\n    if (length < 0) {\n        if (errno != ENOENT) return false;\n        n = snprintf(dest, dest_size, \"%s\", root);\n        return n >= 0 && (size_t)n < dest_size;\n    }\n    name[length] = '\\0';\n    if (length != 16 || strncmp(name, \".nano-gen-\", 10) != 0 ||\n        strspn(name + 10, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\") != 6) return false;\n    n = snprintf(generation, sizeof(generation), \"%s/%s\", root, name);\n    if (n < 0 || (size_t)n >= sizeof(generation)) return false;\n    struct stat st;\n    if (lstat(generation, &st) != 0 || !S_ISDIR(st.st_mode)) return false;\n    char *resolved = realpath(generation, NULL);\n    if (!resolved) return false;\n    n = snprintf(dest, dest_size, \"%s\", resolved);\n    free(resolved);\n    return n >= 0 && (size_t)n < dest_size;\n}\n"
+      ]
+    },
+    "src/module.c": {
+      "sha256": "25515d79d41fcae68c6594eb0f2ca1e812ce78937aae0a08a3ac6520883056f6",
+      "git_blob": "cdfc6a217da4517b400178e7b4c025d265d4a629",
+      "excerpts": [
+        "    /* Add default path: ~/.nanolang/modules */\n    const char *home = getenv(\"HOME\");\n    if (home) {\n        char default_path[512];\n        snprintf(default_path, sizeof(default_path), \"%s/.nanolang/modules\", home);\n        \n        if (*count_out >= capacity) {\n            capacity *= 2;\n            paths = realloc(paths, sizeof(char*) * capacity);\n        }\n        paths[*count_out] = strdup(default_path);\n        (*count_out)++;"
+      ]
+    },
+    "src/main.c": {
+      "sha256": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+      "git_blob": "dea6b0eb8ef37c49b5dfbc0b343e05330ee6582c",
+      "excerpts": [
+        "        fprintf(stderr, \"Ensure nanoc-install.sh is in scripts/ relative to NANOLANG_ROOT.\\n\");",
+        "            fprintf(stderr, \"nanoc: invalid locale tag\\n\");",
+        "            fputs(locale_buf, stdout);",
+        "        fprintf(stderr, \"Usage: %s [OPTIONS] <input.nano>\\n\", argv[0]);",
+        "        fprintf(stderr, \"Try '%s --help' for more information.\\n\", argv[0]);",
+        "    snprintf(default_output, sizeof(default_output), \"%s/nanoc_a.out\", get_tmp_dir());",
+        "                fprintf(stderr, \"Unknown option: %s\\n\", argv[i]);",
+        "                fprintf(stderr, \"Try '%s --help' for more information.\\n\", argv[0]);",
+        "            fprintf(stderr, \"Unknown option: %s\\n\", argv[i]);",
+        "            fprintf(stderr, \"Try '%s --help' for more information.\\n\", argv[0]);",
+        "        fprintf(stderr, \"Usage: %s [OPTIONS] <input.nano>\\n\", argv[0]);",
+        "        fprintf(stderr, \"Try '%s --help' for more information.\\n\", argv[0]);",
+        "            fprintf(stderr,",
+        "            fprintf(stderr,",
+        "            fprintf(stderr,"
+      ]
+    },
+    "src/nanovirt/shadow_runner.c": {
+      "sha256": "3678b10bbf15276d272f316d5b74df84008ee0d3d239d575e82b5a4288893e1d",
+      "git_blob": "010336949429325add5fb80bceb772de4487ff95",
+      "excerpts": [
+        "            fprintf(stderr, \"I require a name in imported module metadata: %s\\n\", manifest);",
+        "                    int n = snprintf(library, sizeof(library), \"%s/lib%s.%s\", generation, meta->name, extension);",
+        "            fprintf(stderr, \"I could not build foreign support for %s\\n\", modules->module_paths[i]);",
+        "    int shadow_seconds = nl_shadow_timeout_seconds(10);",
+        "        fprintf(stderr, \"I could not compile shadows at line %d: %s\\n\", tests.error_line, tests.error_msg);",
+        "        fprintf(stderr, \"I could not bind shadow foreign imports\\n\");",
+        "        fprintf(stderr, \"I could not verify shadow bytecode: %s\\n\", verified.error_msg);",
+        "        fprintf(stderr, \"I could not create the shadow completion channel\\n\");",
+        "        fprintf(stderr, \"I could not configure the shadow completion channel\\n\");",
+        "            fprintf(stderr, \"I failed a shadow: %s\\n\", vm.error_msg[0] ? vm.error_msg : vm_error_string(status));",
+        "        fprintf(stderr, \"I could not supervise shadow execution: %s\\n\", strerror(supervision_error));",
+        "            fprintf(stderr, \"I could not measure the shadow execution deadline\\n\");",
+        "            fprintf(stderr, \"I stopped shadow execution after %d seconds\\n\", shadow_seconds);",
+        "            fprintf(stderr, \"I stopped shadow execution after signal %d\\n\", WTERMSIG(status));",
+        "            fprintf(stderr, \"I will not publish output after failed shadow execution\\n\");"
+      ]
+    }
+  },
+  "generated_roots_tracked": "",
+  "cache_boundary": "I observe NANO_BUILD_CACHE or module/.build; Make exports source-local obj/module_cache. HOME adds .nanolang/modules discovery. I isolate only child HOME/XDG/TMPDIR; I do not change my parent environment."
+}
