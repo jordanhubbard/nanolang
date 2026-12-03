@@ -147,6 +147,28 @@ shadow main { assert (== (main) 0) }
                 self.check(source)
                 self.check_vm(source)
 
+    def test_reserved_constructor_without_observers(self):
+        for element, definition, value, check in [
+            ('int', '', '42', '(== selected 42)'),
+            ('bool', '', 'true', 'selected'),
+            ('string', '', '"retained"', '(str_equals selected "retained")'),
+            ('Point', 'struct Point { value:int }', 'Point { value:42 }',
+             '(== selected.value 42)'),
+        ]:
+            with self.subTest(element=element):
+                source = definition + '\n' + """fn main()->int {
+ let items:List<ELEMENT> = (list_ELEMENT_with_capacity 9)
+ (list_ELEMENT_push items VALUE)
+ let selected:ELEMENT = (list_ELEMENT_get items 0)
+ assert CHECK
+ (list_ELEMENT_free items)
+ return 0
+}
+shadow main { assert (== (main) 0) }
+""".replace('ELEMENT', element).replace('VALUE', value).replace('CHECK', check)
+                self.check(source)
+                self.check_vm(source)
+
     def test_primitive_reserved_capacity(self):
         for element, value, expected in [('bool', 'true', '(list_bool_get items 0)'),
                                          ('int', '42', '(== (list_int_get items 0) 42)'),

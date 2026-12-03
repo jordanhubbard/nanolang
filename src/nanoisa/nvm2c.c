@@ -10041,8 +10041,10 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             emit_map_snapshots(&b, need_iarr, need_sarr);
         if (b.has_maps) emit_tagged_array_helpers(&b, need_iarr_push, need_sarr_push,
                                                 need_iarr_get, need_sarr_get, need_print, need_arr_get);
-        if (module_uses_host(mod, "nhost_vm_list_reserve_empty") || module_uses_host(mod, "nhost_vm_list_capacity"))
-            emit_list_intrinsic_runtime(&b);
+        int list_reserve_used = module_uses_host(mod, "nhost_vm_list_reserve_empty");
+        int list_capacity_used = module_uses_host(mod, "nhost_vm_list_capacity");
+        if (list_reserve_used || list_capacity_used)
+            emit_list_intrinsic_runtime(&b, list_reserve_used, list_capacity_used);
         if (need_arr_slice) emit_array_slices(&b, need_iarr, need_sarr, need_rarr);
         if (module_has_opcode(mod, OP_ARR_REMOVE) || module_has_opcode(mod, OP_ARR_POP))
             emit_array_removal(&b, need_iarr, need_sarr, need_rarr);
