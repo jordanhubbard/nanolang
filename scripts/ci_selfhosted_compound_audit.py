@@ -154,11 +154,18 @@ def host_relative(root, receipt, name):
 
 
 def main():
+    global PRODUCT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--observer')
     parser.add_argument('--list-fixtures', action='store_true')
+    parser.add_argument('--candidate')
+    parser.add_argument('--native-driver', action='store_true')
     args = parser.parse_args()
     root = Path.cwd()
+    if args.candidate:
+        assert re.fullmatch('[0-9a-f]{40}', args.candidate)
+        PRODUCT = args.candidate
+    assert not args.native_driver or args.candidate
     cases = fixtures(root)
     if args.list_fixtures:
         print(json.dumps(dict(cases=len(cases), positive=sum(not r['expected_refusal'] for r in cases),
@@ -215,71 +222,104 @@ def main():
         return row['exit_code'] == 0 and not row.get('timed_out')
     try:
         assert run('build', ['make', '-f', 'Makefile.gnu', '-j2', 'CC=cc',
-            'bin/nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa_dump'], 600)
+            'bin/nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa_dump', 'bin/nano_aot_runtime.o'], 600)
         (out / 'images').mkdir()
         for name in ('nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa'):
             data = (root / 'bin' / name).read_bytes()
             assert data[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<H', data, 18)[0] == 62
             images[name] = sha(data); shutil.copyfile(root / 'bin' / name, out / 'images' / name)
         save(out / 'images-before.json', images)
-        job, metadata = predecessor(out)
-        result['original_job_conclusion'] = job['conclusion']
-        archive = root / '.test_output/original-bootstrap-provider.zip'
-        with archive.open('wb') as stream:
-            subprocess.run(['gh', 'api', f"repos/jordanhubbard/nanolang/actions/artifacts/{metadata['id']}/zip"],
-                           stdout=stream, check=True, timeout=900)
-        assert archive.stat().st_size == metadata['size_in_bytes']
-        assert 'sha256:' + sha(archive.read_bytes()) == metadata['digest']
-        with zipfile.ZipFile(archive) as z:
-            names = z.namelist()
-            assert len(names) == len(set(names)) and z.testzip() is None
-            assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in names)
-            markers = [n for n in names if n.endswith('/bin/nanoc_bootstrap.json')]
-            assert len(markers) == 1
-            prefix = markers[0][:-len('bin/nanoc_bootstrap.json')]
-            q = json.loads(z.read(markers[0])); save(out / 'original-bootstrap.json', q)
-            assert Path(q['root']).resolve() == root.resolve()
-            assert q['phase'] == 'stage2' and q['raw_stage1_stage2_equal']
-            assert q['stage_timeout_seconds'] == 1800 and q['shadow_timeout_seconds'] == 30
-            assert len(q['steps']) == 17 and all(r['exit_code'] == 0 for r in q['steps'])
-            one, two = (z.read(prefix + 'bin/' + n) for n in ('nanoc_stage1.nvm', 'nanoc_stage2.nvm'))
-            assert one == two and sha(two) == q['artifacts']['nanoc_stage2.nvm']
-            (out / 'compiler.nvm').write_bytes(two)
-            source_names = list(q['sources'])
-            assert all(not Path(n).is_absolute() and '..' not in Path(n).parts and '\n' not in n for n in source_names)
-            data = subprocess.check_output(['git', 'cat-file', '--batch'], cwd=root,
-                input=''.join(PRODUCT + ':' + n + '\n' for n in source_names).encode())
-            offset, generated = 0, []
-            for name in source_names:
-                end = data.index(b'\n', offset); header = data[offset:end].split()
-                if len(header) == 2 and header[-1] == b'missing':
-                    generated.append(name); raw = z.read(prefix + name); offset = end + 1
-                    (out / 'generated-module-index.json').write_bytes(raw)
-                else:
-                    assert len(header) == 3
-                    size = int(header[-1]); raw = data[end + 1:end + 1 + size]; offset = end + size + 2
-                assert sha(raw) == q['sources'][name], name
-            assert offset == len(data) and generated == ['modules/index.json']
-            result['bootstrap_source_records_verified'] = len(source_names)
-            assert len(q['hosts']) == 6
-            assert {Path(n).name for n in q['hosts']} == {'lib' + n + '.so' for n in
+        if args.candidate:
+            result['role'] = ('I audit a fresh C-produced self-hosted seed driver as ' +
+                ('a translated native compiler.' if args.native_driver else 'raw NanoISA on current NanoVM.'))
+            result['fresh_stage2_fixed_point_accepted'] = False
+            seed_environment = dict(os.environ, NANO_SHADOW_TIMEOUT_SECONDS='30')
+            assert run('compiler-seed', [root / 'bin/nano_virt', 'src_nano/nanoc_v06.nano',
+                '--emit-nvm', '--strip-debug', '-o', out / 'compiler.nvm'], 1800, seed_environment)
+            result['compiler_dependency_shadows_passed'] = True
+            result['compiler_shadow_seconds'] = 30
+            result['compiler_build_seconds'] = 1800
+            assert run('compiler-dump', [root / 'bin/nanoisa', 'dump', out / 'compiler.nvm'], 300)
+            libraries = sorted({shlex.split(line)[1] for line in (out / 'compiler-dump.stdout').read_text().splitlines()
+                if line.startswith('.import ') and shlex.split(line)[1]})
+            assert len(libraries) == 6
+            assert {Path(n).name for n in libraries} == {'lib' + n + '.so' for n in
                 ('compiler_support', 'nanoisa', 'std', 'file_source_inputs', 'file_source_catalog', 'file_product')}
             (out / 'hosts').mkdir()
-            for index, (name, digest) in enumerate(q['hosts'].items()):
-                relative = host_relative(root, q, name)
-                data = z.read(prefix + str(relative))
-                assert sha(data) == digest and data[:6] == b'\x7fELF\x02\x01'
-                assert struct.unpack_from('<H', data, 18)[0] == 62
-                path = root / relative
-                assert not path.exists() or sha(path.read_bytes()) == digest
-                path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
+            for index, name in enumerate(libraries):
+                path = Path(name)
+                assert path.is_absolute() and path.parent.name.startswith('.nano-gen-')
+                assert '..' not in path.relative_to(root).parts
+                data = path.read_bytes()
+                assert data[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<H', data, 18)[0] == 62
                 copied = out / 'hosts' / (str(index) + '-' + path.name); copied.write_bytes(data)
-                hosts[str(path)] = dict(sha256=digest, retained=str(copied.relative_to(out)))
-            guard = prefix + '.test_output/c-repair-original-gates/'
-            assert z.read(guard + 'revision.txt').decode().strip() == PRODUCT
-            assert z.read(guard + 'source-tree.txt') == subprocess.check_output(['git', 'ls-tree', '-r', PRODUCT], cwd=root)
-            save(out / 'provider-archive.json', dict(size=archive.stat().st_size, sha256=sha(archive.read_bytes()),
-                members=len(names), raw_module_sha256=sha(two)))
+                hosts[str(path)] = dict(sha256=sha(data), retained=str(copied.relative_to(out)))
+            if args.native_driver:
+                assert run('compiler-native-translate', [root / 'bin/nvm2c', out / 'compiler.nvm', '-o', out / 'compiler.c'], 1800)
+                assert run('compiler-native-build', ['cc', '-std=c11', '-O1', out / 'compiler.c',
+                    root / 'bin/nano_aot_runtime.o', '-lm', '-rdynamic', '-ldl', '-o', out / 'compiler'], 1800)
+                for name, path in [('selfhosted-compiler', out / 'compiler'), ('nano_aot_runtime.o', root / 'bin/nano_aot_runtime.o')]:
+                    images[name] = sha(path.read_bytes()); shutil.copyfile(path, out / 'images' / name)
+                save(out / 'images-before.json', images)
+        else:
+            job, metadata = predecessor(out)
+            result['original_job_conclusion'] = job['conclusion']
+            archive = root / '.test_output/original-bootstrap-provider.zip'
+            with archive.open('wb') as stream:
+                subprocess.run(['gh', 'api', f"repos/jordanhubbard/nanolang/actions/artifacts/{metadata['id']}/zip"],
+                               stdout=stream, check=True, timeout=900)
+            assert archive.stat().st_size == metadata['size_in_bytes']
+            assert 'sha256:' + sha(archive.read_bytes()) == metadata['digest']
+            with zipfile.ZipFile(archive) as z:
+                names = z.namelist()
+                assert len(names) == len(set(names)) and z.testzip() is None
+                assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in names)
+                markers = [n for n in names if n.endswith('/bin/nanoc_bootstrap.json')]
+                assert len(markers) == 1
+                prefix = markers[0][:-len('bin/nanoc_bootstrap.json')]
+                q = json.loads(z.read(markers[0])); save(out / 'original-bootstrap.json', q)
+                assert Path(q['root']).resolve() == root.resolve()
+                assert q['phase'] == 'stage2' and q['raw_stage1_stage2_equal']
+                assert q['stage_timeout_seconds'] == 1800 and q['shadow_timeout_seconds'] == 30
+                assert len(q['steps']) == 17 and all(r['exit_code'] == 0 for r in q['steps'])
+                one, two = (z.read(prefix + 'bin/' + n) for n in ('nanoc_stage1.nvm', 'nanoc_stage2.nvm'))
+                assert one == two and sha(two) == q['artifacts']['nanoc_stage2.nvm']
+                (out / 'compiler.nvm').write_bytes(two)
+                source_names = list(q['sources'])
+                assert all(not Path(n).is_absolute() and '..' not in Path(n).parts and '\n' not in n for n in source_names)
+                data = subprocess.check_output(['git', 'cat-file', '--batch'], cwd=root,
+                    input=''.join(PRODUCT + ':' + n + '\n' for n in source_names).encode())
+                offset, generated = 0, []
+                for name in source_names:
+                    end = data.index(b'\n', offset); header = data[offset:end].split()
+                    if len(header) == 2 and header[-1] == b'missing':
+                        generated.append(name); raw = z.read(prefix + name); offset = end + 1
+                        (out / 'generated-module-index.json').write_bytes(raw)
+                    else:
+                        assert len(header) == 3
+                        size = int(header[-1]); raw = data[end + 1:end + 1 + size]; offset = end + size + 2
+                    assert sha(raw) == q['sources'][name], name
+                assert offset == len(data) and generated == ['modules/index.json']
+                result['bootstrap_source_records_verified'] = len(source_names)
+                assert len(q['hosts']) == 6
+                assert {Path(n).name for n in q['hosts']} == {'lib' + n + '.so' for n in
+                    ('compiler_support', 'nanoisa', 'std', 'file_source_inputs', 'file_source_catalog', 'file_product')}
+                (out / 'hosts').mkdir()
+                for index, (name, digest) in enumerate(q['hosts'].items()):
+                    relative = host_relative(root, q, name)
+                    data = z.read(prefix + str(relative))
+                    assert sha(data) == digest and data[:6] == b'\x7fELF\x02\x01'
+                    assert struct.unpack_from('<H', data, 18)[0] == 62
+                    path = root / relative
+                    assert not path.exists() or sha(path.read_bytes()) == digest
+                    path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
+                    copied = out / 'hosts' / (str(index) + '-' + path.name); copied.write_bytes(data)
+                    hosts[str(path)] = dict(sha256=digest, retained=str(copied.relative_to(out)))
+                guard = prefix + '.test_output/c-repair-original-gates/'
+                assert z.read(guard + 'revision.txt').decode().strip() == PRODUCT
+                assert z.read(guard + 'source-tree.txt') == subprocess.check_output(['git', 'ls-tree', '-r', PRODUCT], cwd=root)
+                save(out / 'provider-archive.json', dict(size=archive.stat().st_size, sha256=sha(archive.read_bytes()),
+                    members=len(names), raw_module_sha256=sha(two)))
         save(out / 'hosts-before.json', hosts)
         assert run('compiler-verify', [root / 'bin/nano_vm', '--verify-only', out / 'compiler.nvm'], 30)
         save(out / 'fixture-index.json', [{k: v for k, v in r.items() if k != 'source'} for r in cases])
@@ -294,8 +334,8 @@ def main():
             environment = dict(os.environ, NANO_VM=str(wrapper),
                 ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1',
                 UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
-            passed = run(f'case-{index}-compile', [root / 'bin/nano_vm', out / 'compiler.nvm', '--',
-                source, '--emit-nvm', '-o', module], 300, environment)
+            driver = [out / 'compiler'] if args.native_driver else [root / 'bin/nano_vm', out / 'compiler.nvm', '--']
+            passed = run(f'case-{index}-compile', [*driver, source, '--emit-nvm', '-o', module], 300, environment)
             compile_record = commands[-1]
             row = dict(index=index, sha256=case['sha256'], origins=case['origins'],
                 expected_refusal=case['expected_refusal'], compile_passed=passed,
@@ -340,7 +380,7 @@ def main():
         after = source_guard(root); save(out / 'sources-after.json', after)
         tool_after = {n: dict(path=str(p), sha256=sha(p.read_bytes())) for n, p in selected.items()}
         save(out / 'tools-after.json', tool_after)
-        image_after = {n: sha((root / 'bin' / n).read_bytes()) for n in images}
+        image_after = {n: sha((out / 'compiler' if n == 'selfhosted-compiler' else root / 'bin' / n).read_bytes()) for n in images}
         save(out / 'images-after.json', image_after)
         host_after = {n: dict(sha256=sha(Path(n).read_bytes()), retained=r['retained']) for n, r in hosts.items()}
         save(out / 'hosts-after.json', host_after)

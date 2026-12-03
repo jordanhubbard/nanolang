@@ -3254,6 +3254,136 @@ shadow tc_str_last_index_of {
     assert (== (tc_str_last_index_of "hello" "x") -1)
 }
 
+# I inspect compound suffixes before copying parser state for declaration lookup.
+pub fn compound_list_suffix(name: string) -> int {
+    if (not (or (str_starts_with name "list_") (str_starts_with name "List_"))) { return 0 }
+    if (and (> (str_length name) 19) (str_ends_with name "_with_capacity")) { return 1 }
+    if (and (> (str_length name) 14) (str_ends_with name "_capacity")) { return 2 }
+    if (and (> (str_length name) 14) (str_ends_with name "_is_empty")) { return 3 }
+    return 0
+}
+shadow compound_list_suffix {
+    assert (== (compound_list_suffix "list_int_with_capacity") 1)
+    assert (== (compound_list_suffix "List_Audit_Point_capacity") 2)
+    assert (== (compound_list_suffix "list_Point_is_empty") 3)
+    assert (== (compound_list_suffix "list__capacity") 0)
+    assert (== (compound_list_suffix "other_Point_capacity") 0)
+    assert (== (compound_list_suffix "list_Point_get") 0)
+}
+
+pub fn compound_list_element(name: string, operation: int) -> string {
+    let mut suffix_length: int = 9
+    if (== operation 1) { set suffix_length 14 }
+    if (or (< operation 1) (> operation 3)) { return "" }
+    let count: int = (- (- (str_length name) 5) suffix_length)
+    if (<= count 0) { return "" }
+    return (str_substring name 5 count)
+}
+shadow compound_list_element {
+    assert (== (compound_list_element "list_Audit_Point_with_capacity" 1) "Audit_Point")
+    assert (== (compound_list_element "list_Point_with_capacity" 2) "Point_with")
+    assert (== (compound_list_element "list_Point_is_empty" 3) "Point")
+    assert (== (compound_list_element "list__capacity" 2) "")
+    assert (== (compound_list_element "anything" 0) "")
+}
+
+fn compound_list_named_element(parser: Parser, element: string) -> bool {
+    if (or (== element "int") (or (== element "bool") (== element "string"))) { return true }
+    for index in (range 0 (parser_get_struct_def_count parser)) {
+        if (== (parser_get_struct_def parser index).name element) { return true }
+    }
+    for index in (range 0 (parser_get_enum_count parser)) {
+        if (== (parser_get_enum parser index).name element) { return true }
+    }
+    return false
+}
+shadow compound_list_named_element {
+    let parser: Parser = (resource_test_parser "struct Point { x:int } enum Mode { Off, On }")
+    assert (compound_list_named_element parser "int")
+    assert (compound_list_named_element parser "Point")
+    assert (compound_list_named_element parser "Mode")
+    assert (not (compound_list_named_element parser "Missing"))
+}
+
+pub fn compound_list_kind(parser: Parser, name: string) -> int {
+    let mut operation: int = (compound_list_suffix name)
+    if (== operation 0) { return 0 }
+    if (== operation 1) {
+        let primitive: bool = (or (== name "list_int_with_capacity") (or (== name "list_bool_with_capacity") (== name "list_string_with_capacity")))
+        if (and (not primitive) (compound_list_named_element parser (compound_list_element name 2))) { set operation 2 }
+    }
+    if (not (compound_list_named_element parser (compound_list_element name operation))) { return 0 }
+    return operation
+}
+shadow compound_list_kind {
+    let parser: Parser = (resource_test_parser "struct Point { x:int } struct Point_with { x:int } struct int_with { x:int } enum Mode { Off, On }")
+    assert (== (compound_list_kind parser "list_int_with_capacity") 1)
+    assert (== (compound_list_kind parser "list_Point_with_capacity") 2)
+    assert (== (compound_list_kind parser "list_Point_with_with_capacity") 1)
+    assert (== (compound_list_kind parser "list_Mode_with_capacity") 1)
+    assert (== (compound_list_kind parser "list_Point_is_empty") 3)
+    assert (== (compound_list_kind parser "list_Missing_capacity") 0)
+}
+
+# I resolve list getter enum identity without copying my parser on old scalar calls.
+fn tc_list_element_kind(value: NSType, enums: List<ASTEnum>) -> NSType {
+    if (!= value.kind TypeKind.TYPE_STRUCT) { return value }
+    for index in (range 0 (list_ASTEnum_length enums)) {
+        if (== (list_ASTEnum_get enums index).name value.name) {
+            return NSType { kind: TypeKind.TYPE_ENUM, name: value.name,
+                element_type_kind: TypeKind.TYPE_UNKNOWN, element_type_name: "" }
+        }
+    }
+    return value
+}
+shadow tc_list_element_kind {
+    let parser: Parser = (resource_test_parser "enum Mode { Off, On } struct Point { x:int }")
+    let resolved: NSType = (tc_list_element_kind (type_from_element_name "Mode") parser.enums)
+    assert (== resolved.kind TypeKind.TYPE_ENUM)
+    assert (== resolved.name "Mode")
+    assert (== (tc_list_element_kind (type_from_element_name "Point") parser.enums).kind TypeKind.TYPE_STRUCT)
+    assert (== (tc_list_element_kind (type_int) parser.enums).kind TypeKind.TYPE_INT)
+}
+
+fn check_compound_list_call(parser: Parser, call: ASTCall, name: string, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let operation: int = (compound_list_kind parser name)
+    if (== operation 0) { return (type_unknown_named name) }
+    let element: string = (compound_list_element name operation)
+    let container: NSType = (type_list_generic element)
+    let mut valid: bool = (== call.arg_count 1)
+    if valid {
+        let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+        let actual: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+        if (== operation 1) { set valid (== actual.kind TypeKind.TYPE_INT) }
+        else { set valid (and (== actual.kind TypeKind.TYPE_LIST_GENERIC) (== actual.element_type_name element)) }
+    }
+    if (not valid) {
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one integer capacity or the exact declared list receiver." (Diagnostics.diag_location file_name call.line call.column)))
+    }
+    if (== operation 1) { return container }
+    if (== operation 3) { return (type_bool) }
+    return (type_int)
+}
+shadow check_compound_list_call {
+    for source in [
+        "fn main()->bool{let xs:List<int>=(list_int_with_capacity 0) return (list_int_is_empty xs)}",
+        "enum Mode{Off,On} fn main()->int{let xs:List<Mode>=(list_Mode_with_capacity 1) return (list_Mode_capacity xs)}"
+    ] {
+        let parser: Parser = (resource_test_parser source)
+        assert (not parser.has_error)
+        assert (not (typecheck_phase parser "compound.nano").had_error)
+    }
+    for source in [
+        "fn main()->int{let xs:List<int>=(list_int_with_capacity true) return 0}",
+        "fn main()->int{return (list_int_capacity)}",
+        "fn main()->bool{let xs:List<bool>=(list_bool_new) return (list_int_is_empty xs)}"
+    ] {
+        let parser: Parser = (resource_test_parser source)
+        assert (not parser.has_error)
+        assert (typecheck_phase parser "compound.nano").had_error
+    }
+}
+
 /* Check type of a generic list function call
  * Handles: list_T_new, list_T_push, list_T_get, list_T_length
  * Returns: Appropriate type based on operation
@@ -6486,6 +6616,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         if (and array_search (< (env_lookup symbols fn_name) 0)) {
             return (check_array_search_builtin parser call_node fn_name symbols diags file_name)
         }
+        if (and (> (compound_list_suffix fn_name) 0) (< (env_lookup symbols fn_name) 0)) {
+            return (check_compound_list_call parser call_node fn_name symbols diags file_name)
+        }
         let mut builtin_type: NSType = (check_builtin_function fn_name)
         if (str_starts_with fn_name "bstr_") {
             if (and (!= (bstring_builtin_result fn_name) "") (>= (env_lookup symbols fn_name) 0)) { set builtin_type (type_unknown_named fn_name) }
@@ -6526,6 +6659,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             if (tc_str_starts_with fn_name "list_") {
                 let list_type: NSType = (check_list_function_call fn_name)
                 if (!= list_type.kind TypeKind.TYPE_UNKNOWN) {
+                    if (== list_type.kind TypeKind.TYPE_STRUCT) { return (tc_list_element_kind list_type parser.enums) }
                     return list_type
                 } else { (print "") }
             } else { (print "") }
@@ -6877,6 +7011,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
 }
 
 shadow check_expr_node {
+    let enum_list: Parser = (resource_test_parser "enum Mode{Off,On} fn main()->int{let xs:List<Mode>=(list_Mode_new) (list_Mode_push xs Mode.On) let result:Mode=(list_Mode_get xs 0) return 0}")
+    assert (not enum_list.has_error)
+    assert (not (typecheck_phase enum_list "enum-list.nano").had_error)
     # I check record identity on qualified calls before either backend sees them.
     let nominal_parser: Parser = (resource_test_parser "fn main()->int{return (lib.accept value)}")
     let nominal_return: ASTReturn = (parser_get_return nominal_parser 0)
