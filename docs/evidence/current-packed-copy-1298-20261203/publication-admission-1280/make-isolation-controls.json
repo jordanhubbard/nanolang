@@ -1,0 +1,40 @@
+{
+  "original_targets": [
+    "test-journal-resource-storage",
+    "test-env-borrowed-values",
+    "test-eval-record-binding-ownership",
+    "test-eval-value-journal",
+    "test-eval-hashmap-ownership",
+    "test-env-shared-values",
+    "test-eval-result-lifetime",
+    "test-eval-cross-environment-lifetime",
+    "test-eval-fresh-record-returns",
+    "test-eval-record-call-origins",
+    "test-eval-fresh-record-arguments",
+    "test-eval-callable-lifetimes",
+    "test-eval-callable-record-escape",
+    "test-eval-callable-expression-ownership",
+    "test-eval-assignment-tracing",
+    "test-env-string-binding-hint",
+    "test-checker-owned-contexts",
+    "test-eval",
+    "test-parser-spread-ownership",
+    "test-module-rejection-rollback",
+    "test-eval-carrier-collection-scratch",
+    "test-env-record-storage",
+    "test-record-name-copy",
+    "test-packed-record-copy"
+  ],
+  "publication_literal_prerequisite_ancestors": [
+    "test-impl",
+    "test-release-gates",
+    "test-release-publication",
+    "test-units"
+  ],
+  "no_original_target_reaches_publication_via_literal_dependencies": true,
+  "no_unittest_discover_literal_in_make": true,
+  "no_tests_py_glob_literal_in_make": true,
+  "scope": "I inspect literal Make dependencies and recipes. This is not a formal analysis of arbitrary shell or dynamically generated Make rules. Native qualification remains required.",
+  "native_execution": false,
+  "intersection_with_original_roots": []
+}

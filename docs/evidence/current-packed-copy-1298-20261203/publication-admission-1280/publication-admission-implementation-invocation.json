@@ -1,0 +1,43 @@
+{
+  "kind": "publication-admission-implementation",
+  "cwd": "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+  "head": "944633283df4c37329014ece5716930c9b269d80",
+  "started_at": "2026-12-03T21:33:37.342878+00:00",
+  "seconds": 100.09883821000403,
+  "pid": 2493397,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "4e589c60939786f66a259c894d558d7c0473fb4b23aeec42da6925ad9d4cd309",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/qualify_short_record_names.py": "d6d24a4599d99cd4e06de11205837a7cf475834aa35dfb44900f7a359c703d28",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31",
+    ".github/workflows/packed-record-copy.yml": "6caa535a23aa42ad0f42e765b17422051352a3700a290b7eac1f085e11877545",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/check-admission.py": "68dcf6d31c12269742dd2454d19ba631b67032543bf108d2a79ad1e5d7a11851",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/proposal.md": "d957c86bc40c4caad4ec19f73cf98c94f7e5067b14884285d806a51ea4f35db1"
+  },
+  "source_before_sha256": {
+    "scripts/qualify_short_record_names.py": "d6d24a4599d99cd4e06de11205837a7cf475834aa35dfb44900f7a359c703d28",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31",
+    ".github/workflows/packed-record-copy.yml": "6caa535a23aa42ad0f42e765b17422051352a3700a290b7eac1f085e11877545",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/check-admission.py": "68dcf6d31c12269742dd2454d19ba631b67032543bf108d2a79ad1e5d7a11851",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/proposal.md": "d957c86bc40c4caad4ec19f73cf98c94f7e5067b14884285d806a51ea4f35db1"
+  },
+  "sources_unchanged": true
+}

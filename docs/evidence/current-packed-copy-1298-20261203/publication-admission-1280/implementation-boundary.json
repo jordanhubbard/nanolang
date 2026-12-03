@@ -1,0 +1,16 @@
+{
+  "parent": "944633283df4c37329014ece5716930c9b269d80",
+  "sha256": {
+    "scripts/qualify_short_record_names.py": "d6d24a4599d99cd4e06de11205837a7cf475834aa35dfb44900f7a359c703d28",
+    ".github/workflows/packed-record-copy.yml": "6caa535a23aa42ad0f42e765b17422051352a3700a290b7eac1f085e11877545",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "tests/test_release_publication.py": "118c8e72c0fd51aaf2351dfc11471c1a83ee913111da86339ec4594940e6501e",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/check-admission.py": "68dcf6d31c12269742dd2454d19ba631b67032543bf108d2a79ad1e5d7a11851",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py": "462e0271660a6daa8ad03fe6e717b8de9b06ebf498cfec131827459c087d2029"
+  },
+  "native_product_execution": false,
+  "hosted_acceptance": false,
+  "release_acceptance": false
+}
