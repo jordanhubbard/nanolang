@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          ref: b956e74be777a2cbd1b8d788343a88c62b8b6ea6
+          ref: 506137534212b789bb2a6a3048e590ddc5ca91b2
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*

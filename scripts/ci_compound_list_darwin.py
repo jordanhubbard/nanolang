@@ -11,7 +11,7 @@ import signal
 import subprocess
 import time
 
-PRODUCT = 'b956e74be777a2cbd1b8d788343a88c62b8b6ea6'
+PRODUCT = '506137534212b789bb2a6a3048e590ddc5ca91b2'
 ROOT = Path.cwd()
 OUT = ROOT / '.test_output/compound-list-darwin'
 
