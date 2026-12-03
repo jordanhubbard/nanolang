@@ -1,0 +1,8 @@
+{
+  "stage": "artifact transport",
+  "artifact": 15778055008,
+  "partial_bytes": 45514752,
+  "error": "gh API ZIP stream: read tcp connection timed out; process exit1",
+  "product_rerun": false,
+  "accepted": false
+}

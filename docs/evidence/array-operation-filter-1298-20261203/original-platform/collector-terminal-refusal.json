@@ -1,0 +1,4 @@
+{
+  "reason": "My success-only collector reaches the completed failed Darwin bootstrap job after accepting both Linux packets, and refuses its success assertion. A separate original failure reader is required; no Darwin acceptance is written.",
+  "native_product_execution": false
+}

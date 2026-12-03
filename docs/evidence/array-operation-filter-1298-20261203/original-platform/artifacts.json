@@ -1,0 +1,105 @@
+{
+  "total_count": 5,
+  "artifacts": [
+    {
+      "id": 15778475478,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3ODQ3NTQ3OA==",
+      "name": "c-repair-original-xcode-27-bootstrap-42237bb7d07f61c79949d6271f1eaaf72418d000",
+      "size_in_bytes": 73684397,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15778475478",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15778475478/zip",
+      "expired": false,
+      "digest": "sha256:f2837c342d613a6c31ee1ef7c684212f42c0f80104b03c629010011047c2352e",
+      "created_at": "2026-12-03T22:01:01Z",
+      "updated_at": "2026-12-03T22:01:01Z",
+      "expires_at": "2027-01-02T22:00:48Z",
+      "workflow_run": {
+        "id": 47205039571,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-array-operation-filter-1298-20261203",
+        "head_sha": "42237bb7d07f61c79949d6271f1eaaf72418d000"
+      }
+    },
+    {
+      "id": 15778055008,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3ODA1NTAwOA==",
+      "name": "c-repair-original-ubuntu-latest-bootstrap-42237bb7d07f61c79949d6271f1eaaf72418d000",
+      "size_in_bytes": 128982801,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15778055008",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15778055008/zip",
+      "expired": false,
+      "digest": "sha256:ffe90c93ecd831dd33cc43b42302026eb53690611e968a34f069a078039381b5",
+      "created_at": "2026-12-03T21:54:12Z",
+      "updated_at": "2026-12-03T21:54:12Z",
+      "expires_at": "2027-01-02T21:54:01Z",
+      "workflow_run": {
+        "id": 47205039571,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-array-operation-filter-1298-20261203",
+        "head_sha": "42237bb7d07f61c79949d6271f1eaaf72418d000"
+      }
+    },
+    {
+      "id": 15776993179,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3Njk5MzE3OQ==",
+      "name": "c-repair-original-ubuntu-latest-cache-42237bb7d07f61c79949d6271f1eaaf72418d000",
+      "size_in_bytes": 75522999,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15776993179",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15776993179/zip",
+      "expired": false,
+      "digest": "sha256:ba9077ab4c5398b1554413aedf5abbc3614ac9d634211d4ea93ea0dc2f607f8b",
+      "created_at": "2026-12-03T21:50:22Z",
+      "updated_at": "2026-12-03T21:50:22Z",
+      "expires_at": "2027-01-02T21:50:15Z",
+      "workflow_run": {
+        "id": 47205039571,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-array-operation-filter-1298-20261203",
+        "head_sha": "42237bb7d07f61c79949d6271f1eaaf72418d000"
+      }
+    },
+    {
+      "id": 15776210781,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NjIxMDc4MQ==",
+      "name": "capture-assembler-original-gates-Linux-X64-844ba52ffe39",
+      "size_in_bytes": 5675204,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15776210781",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15776210781/zip",
+      "expired": false,
+      "digest": "sha256:afffd9cbe582663ddbec8ebb8504cb20ebcfcf3c9f4217da2286cab9dbd73b90",
+      "created_at": "2026-12-03T21:27:30Z",
+      "updated_at": "2026-12-03T21:27:30Z",
+      "expires_at": "2026-12-17T21:27:28Z",
+      "workflow_run": {
+        "id": 47205039571,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-array-operation-filter-1298-20261203",
+        "head_sha": "42237bb7d07f61c79949d6271f1eaaf72418d000"
+      }
+    },
+    {
+      "id": 15774187933,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc3NDE4NzkzMw==",
+      "name": "capture-assembler-original-gates-Linux-X64-cf0acb533a74",
+      "size_in_bytes": 5675201,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774187933",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15774187933/zip",
+      "expired": false,
+      "digest": "sha256:3688521b319b50777e286830d5d11c3b78e3a72fba4ae0ce9e189525197f012b",
+      "created_at": "2026-12-03T21:32:14Z",
+      "updated_at": "2026-12-03T21:32:14Z",
+      "expires_at": "2026-12-17T21:32:12Z",
+      "workflow_run": {
+        "id": 47205039571,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-array-operation-filter-1298-20261203",
+        "head_sha": "42237bb7d07f61c79949d6271f1eaaf72418d000"
+      }
+    }
+  ]
+}

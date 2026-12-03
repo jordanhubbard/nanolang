@@ -1,0 +1,24 @@
+{
+  "run": 47205039571,
+  "product": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+  "accepted_linux_zip_bytes": 204505800,
+  "accepted_cohorts": [
+    "linux-cache",
+    "linux-bootstrap"
+  ],
+  "legacy_assertions": [
+    55,
+    57
+  ],
+  "darwin_bootstrap_job": 144606751712,
+  "darwin_bootstrap_job_status": "completed",
+  "darwin_bootstrap_job_conclusion": "failure",
+  "darwin_failure_packet_accepted": false,
+  "darwin_cache_job": 144606750926,
+  "darwin_cache_status": "in_progress",
+  "whole_platform_accepted": false,
+  "measured_benefit_accepted": false,
+  "adopted": false,
+  "release_accepted": false,
+  "native_product_execution": false
+}
