@@ -1,0 +1,31 @@
+# My private packed record-name component
+
+I independently accept the paired correctness component atbbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4 in run47012220241. Draft PR1326 stacks on the portable #1322 branch/PR1325. I claim no elapsed speedup or original emitter acceptance. My unchanged original Linux/Darwin bootstrap/cache workflow is dispatched separately as47013148082 at the same product source; its outcomes remain pending here.
+
+| My profile | Job | Artifact | Bytes / members |
+|---|---:|---:|---:|
+| GCC normal |143932672812|15674627134|26,135,313 /57|
+| Clang normal |143932672477|15674127746|18,365,857 /57|
+| GCC strictSAN |143932672822|15675544228|43,973,405 /60|
+| Clang strictSAN |143932672917|15675399283|36,045,458 /60|
+
+My four complete archives contain124,520,033 bytes/234 members. I verify68,616 source-hash comparisons,36 terminal build/control/original-cohort commands,24 actual ELF64 x86-64 control/storage images and12 env objects. These are repeated source comparisons, not distinct source files. I read actual ELF symbol tables to distinguish normal from ASan/UBSan profiles and preserve the strict poison controls. My six [altered-receipt controls](reader-refusals.json) reject wrong run/head/profile/digest, matching before/after source drift and a missing original cohort, without writing acceptance.
+
+Each of twelve baseline/candidate/disabled roles passes eight canonical/edited/reordered/repointed/unpacked layout cases, empty and oversized records, and sixteen protected-page spans. My counter observes a single whole-character-span copy only in the enabled canonical private path. Destination metadata survives source mutation/retirement and remains independently writable. Every role then passes all22 original ownership/evaluator/storage targets plus the unchanged name-copy target, including all134 original evaluator cases in source order. I retain allocation-failure, alias, exported-lifetime and intentional use-after-poison assertions. The original name-copy fixture retains33,024 alignment cases,129 protected-page cases and129 independent public-name lifetimes.
+
+[My design](DESIGN.md) records the measured target and safety boundary. I start from5cc975383194a87e8c5ffd660c1195cf45b29121; [my source comparison](source-boundary.json) verifies that public headers, all original tests, original Make recipes, Puck's module_builder.c and the delivery plan remain unchanged. Baseline receives only the new fixture/appended target. Disabled candidate retains validation and uses the old initializer. Private storage allocation policy, public constructors, ABI, journal custody and field-value copies remain intact.
+
+[My independent reader](read-components.py) binds API run/head/profile/name, full ZIP size/digest/CRC/member paths, source hashes to Git, the exact baseline overlay, target/command sequence, report rows, actual ELF architecture/sanitizer symbols, original evaluator completion and copied tool drivers. It reuses my portable image-symbol reader in the neighboring #1322 receipt. I retain compiler/make/nm bytes and source-bound logs; this component is not a complete retained executable/SDK closure. Full archives remain in private shared-volume storage.
+
+I publish the qualifier's result only after source/tool after-guards. [My inert controls](qualifier-publication-controls.json) execute the actual finally body and following publication: unchanged inputs write a result; source or tool drift raises before a result. No native product runs in these controls.
+
+To inspect a private archive, I run:
+
+```sh
+python3 docs/evidence/packed-record-copy-1298-20261203/read-components.py \
+  --archive /private/archive/15675544228.zip \
+  --metadata /private/archive/15675544228.json \
+  --compiler gcc --profile san --repo "$PWD" --output /private/readback.json
+```
+
+I preserve all55 commitments and the original300/10 factory,17-step bootstrap1800/30,36 native/12 emitter/2 line and284 cache method contracts. Original platform acceptance, canonical integration, Puck-owned #1252, historical security #1076, full release scope and publication remain open. Normal/strict component success establishes no timing improvement.

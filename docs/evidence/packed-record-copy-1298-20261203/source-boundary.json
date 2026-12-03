@@ -1,0 +1,20 @@
+{
+  "baseline": "5cc975383194a87e8c5ffd660c1195cf45b29121",
+  "candidate": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "changed_paths": [
+    ".github/workflows/packed-record-copy.yml",
+    "Makefile.gnu",
+    "docs/ROADMAP.md",
+    "scripts/qualify_short_record_names.py",
+    "src/env.c",
+    "tests/test_packed_record_copy.c"
+  ],
+  "old_make_sha256": "e34e3e2efbfb98739bb026081747943974a2b9f510ec172fed1bb3564e628d05",
+  "candidate_make_sha256": "196a3961263df96e9e4fcd0478a23e18b4b2c3efd39f19502e6b33c0104c6e7f",
+  "original_make_recipes_unchanged": true,
+  "original_tests_unchanged": true,
+  "public_header_unchanged": true,
+  "puck_owned_module_builder_unchanged": true,
+  "delivery_plan_unchanged": true,
+  "accepted_native_component": false
+}

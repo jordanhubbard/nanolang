@@ -1,0 +1,24 @@
+{
+  "script_sha256": "4bff21f4ac097919e95e6da93ddcb8ab407dc8080a7a8275e50eb7d6cddfcf89",
+  "controls": [
+    {
+      "case": "success",
+      "result_written": true,
+      "source_after_written": true,
+      "tool_after_written": true
+    },
+    {
+      "case": "source-drift",
+      "result_written": false,
+      "source_after_written": true,
+      "tool_after_written": false
+    },
+    {
+      "case": "tool-drift",
+      "result_written": false,
+      "source_after_written": true,
+      "tool_after_written": true
+    }
+  ],
+  "native_product_executed": false
+}
