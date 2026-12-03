@@ -75,3 +75,9 @@ These measurements justify reviewing the raw-value copy loop while preserving ma
 [My Darwin publication control](darwin-reader-publication-controls.json),reproduced by [this data-only check](check-darwin-reader.py),changes the retained direct leak size from1,337 to1,338 bytes and coherently rehashes the member index,archive and provider metadata. The reader reaches the actual direct-leak assertion and refuses without publication. No target binary executes during readback.
 
 [My next copy proposal](value-copy-proposal.md) is recorded for source review. I have made no production implementation or performance claim for it.
+
+## My fixture-parent integration check
+
+I resolve draft#1333's roadmap-only parent conflict asf9d29577e9b62bf3cd892abc77faa3b0c3d39e8e,with immutable2863 and parent059f856c35a as direct ancestors. Every runtime,test and Make blob matches qualified2863. The paired qualifier admits only three exact frozen parent diagnostic blobs,with nine changed/missing/mode refusal controls;all other driver AST remains unchanged. The source boundary and controls live on that fixture branch under docs/evidence/current-packed-copy-1298-20261203/sdk-integration-1332/.
+
+Fresh four-profile paired47067539956 runs at the unchanged f9 head. I keep new readback tooling and later receipts on this observer branch so they cannot move that candidate during qualification. [My integrated-source reader](read-integrated-sdk-components.py) changes only HEAD and RUN from the accepted SDK wrapper;[its AST boundary](sdk-integration-reader-boundary.json) retains every frozen assertion and final helper guard. Actual integrated-source qualification remains pending full readback. Canonical-main,original emitter and release gates remain.

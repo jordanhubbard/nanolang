@@ -1,0 +1,10 @@
+{
+  "previous_reader_revision": "a8d58f80078a55940e4737b1eaf151037a2558d5",
+  "previous_reader_path": "docs/evidence/current-copy-census-1298-20261203/read-sdk-components.py",
+  "previous_reader_sha256": "e5a44b5c77268768e4ef960d1df5258061a4d880d52b9d00d46ed5b7d26fa79c",
+  "head": "f9d29577e9b62bf3cd892abc77faa3b0c3d39e8e",
+  "run": 47067539956,
+  "only_head_and_run_constants_changed": true,
+  "all_frozen_assertions_retained": true,
+  "native_execution": false
+}
