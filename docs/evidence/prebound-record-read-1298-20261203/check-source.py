@@ -29,7 +29,8 @@ shells=0
 for step in workflow['jobs']['names']['steps']:
  if 'run' in step:subprocess.run(['bash','-n'],input=step['run'].encode(),check=True);shells+=1
 product=(r/'tests/test_prebound_record_product.c').read_text();assert '../src/eval.c' not in product
-assert '$(CC) $(CFLAGS) -UNDEBUG -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)' in make.decode()
+assert not __import__('re').search(r'\bprivate\b',make.decode().split('# I compare actual receiver reads with counters absent and in separate observers.')[1])
+assert '$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)' in make.decode()
 paths=['src/eval.c','src/env.c','src/nanolang.h','src/module_builder.c','Makefile.gnu','tests/test_prebound_record_read.c','tests/test_prebound_record_product.c','scripts/ci_prebound_record_read.py','.github/workflows/prebound-record-read.yml']
 report=dict(base=BASE,original_eval_recovered_exactly=True,original_make_prefix_preserved=True,env_header_puck_module_unchanged=True,python_ast_valid=True,workflow_profiles=len(matrix),shell_blocks_parsed=shells,semantic_fixture_links_production_object=True,sha256={x:hashlib.sha256((r/x).read_bytes()).hexdigest() for x in paths},native_product_execution=False,original_shadow_seconds=10,original_factory_seconds=300)
 a.out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='sha256'}))

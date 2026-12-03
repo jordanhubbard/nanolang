@@ -1,0 +1,9 @@
+{
+  "terminal": true,
+  "passed": false,
+  "qualification": false,
+  "release_accepted": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 369, in main\n    qualify()\n    ~~~~~~~^^\n  File \"/home/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 167, in qualify\n    provisioning=prepare_cold_sources(roles,out,darwin)\n  File \"/home/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 98, in prepare_cold_sources\n    assert all(path.is_file() or path.relative_to(obj).as_posix() == 'runtime' and path.is_dir() for path in entries)\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "phase": "preflight-refusal"
+}

@@ -3,10 +3,10 @@ import argparse,ast,hashlib,json,tempfile,types
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
 r=Path.cwd();source=r/'scripts/ci_prebound_record_read.py';tree=ast.parse(source.read_text());node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='prepare_cold_sources')
-namespace={'os':__import__('os'),'guard':types.SimpleNamespace(sha=lambda b:hashlib.sha256(b).hexdigest())}
+namespace={'os':__import__('os'),'guard':types.SimpleNamespace(sha=lambda b:hashlib.sha256(b).hexdigest(),save=lambda p,v:p.write_text(json.dumps(v)))}
 exec(compile(ast.Module(body=[node],type_ignores=[]),str(source),'exec'),namespace)
 check=namespace['prepare_cold_sources'];rows=[]
-for scenario in ['linux','darwin','eval-object','unknown-object','object-symlink','provider-symlink','unknown-binary','baseline-binary','disabled-object','stale-build','stale-cache','retained-destination','missing-probe']:
+for scenario in ['linux','darwin','eval-object','unknown-object','object-symlink','provider-symlink','unknown-binary','baseline-binary','disabled-object','stale-build','stale-cache','retained-destination','missing-probe','linux-observed-empty-directories','unknown-directory']:
  with tempfile.TemporaryDirectory(prefix='prebound-cold-',dir=a.out.parent) as d:
   root=Path(d);out=root/'out';out.mkdir();roles={n:root/n for n in ['baseline','candidate','disabled']}
   for path in roles.values():path.mkdir()
@@ -15,6 +15,9 @@ for scenario in ['linux','darwin','eval-object','unknown-object','object-symlink
    (candidate/'obj/runtime').mkdir(parents=True);(candidate/'bin').mkdir()
    for name in ['cJSON.o','utf8.o','runtime/module_build_dir.o','runtime/ffi_loader.o','test_module_generation_probe','cJSON.d','test_module_generation_probe.d']:(candidate/'obj'/name).write_bytes(name.encode())
    (candidate/'bin/nano_as_capture.so').write_bytes(b'provider')
+  if scenario=='linux-observed-empty-directories':
+   (candidate/'obj/eval').mkdir();(candidate/'obj/build_bootstrap').mkdir()
+  if scenario=='unknown-directory':(candidate/'obj/unknown').mkdir()
   if scenario=='eval-object':(candidate/'obj/eval.o').write_bytes(b'stale')
   if scenario=='unknown-object':(candidate/'obj/unknown').write_bytes(b'stale')
   if scenario=='object-symlink':(candidate/'obj/cJSON.o').unlink();(candidate/'obj/cJSON.o').symlink_to(candidate/'obj/utf8.o')
@@ -29,7 +32,7 @@ for scenario in ['linux','darwin','eval-object','unknown-object','object-symlink
   refused=False
   try:result=check(roles,out,darwin)
   except AssertionError:refused=True
-  assert refused==(scenario not in ['linux','darwin']),scenario
+  assert refused==(scenario not in ['linux','darwin','linux-observed-empty-directories']),scenario
   if not refused:
    assert all(not (path/'obj').exists() for path in roles.values())
    if not darwin:

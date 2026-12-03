@@ -1,0 +1,17 @@
+{
+  "job": 144676627768,
+  "raw_job_log_sha256": "23f9aadc441f930c6e2c37b50dcc93ad54a34da37ef070ad567a70cea8a4f6cc",
+  "exact_selected_lines": [
+    "2026-12-03T23:11:57.1247707Z mkdir -p obj/build_bootstrap",
+    "2026-12-03T23:11:57.1310758Z mkdir -p obj",
+    "2026-12-03T23:11:57.1498103Z mkdir -p obj/runtime",
+    "2026-12-03T23:11:57.1607363Z mkdir -p obj/eval",
+    "2026-12-03T23:11:57.1817002Z cc  -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -fPIC -shared -o bin/nano_as_capture.so src/runtime/assembler_capture.c -lm -lcrypto -lffi -rdynamic -ldl",
+    "2026-12-03T23:11:57.2068761Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/cJSON.c -o obj/cJSON.o",
+    "2026-12-03T23:11:57.8596635Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/utf8.c -o obj/utf8.o",
+    "2026-12-03T23:11:57.9850122Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/runtime/module_build_dir.c -o obj/runtime/module_build_dir.o",
+    "2026-12-03T23:11:58.0723928Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/runtime/ffi_loader.c -o obj/runtime/ffi_loader.o",
+    "2026-12-03T23:11:58.2994509Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -o obj/test_module_generation_probe tests/test_module_generation_probe.c obj/cJSON.o obj/utf8.o obj/runtime/module_build_dir.o obj/runtime/ffi_loader.o -lm -lcrypto -lffi -rdynamic -pthread -ldl"
+  ],
+  "raw_log_retained_privately": true
+}

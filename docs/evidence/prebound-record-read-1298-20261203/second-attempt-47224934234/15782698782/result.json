@@ -1,0 +1,19 @@
+{
+  "product": "92f358106a9c7e7a05b50e6c7890f1ae21db4411",
+  "baseline": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "profile": "normal",
+  "compiler": "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+  "passed": false,
+  "qualification": false,
+  "release_accepted": false,
+  "measured_benefit_accepted": false,
+  "adopted": false,
+  "complete_spawned_tool_or_sdk_closure": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 308, in qualify\n    assert all(normal(v)==normal(flags['production']) for v in flags.values())\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "terminal": true,
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true,
+  "guard_errors": []
+}

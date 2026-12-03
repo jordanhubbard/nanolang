@@ -1,0 +1,37 @@
+{
+  "controls": [
+    {
+      "command_line_override": false,
+      "production": [
+        "echo common.o -O3 -Iffi -MMD -MP -ffp-contract=off -fno-fast-math",
+        "echo obj/eval.o -O3 -Iffi -MMD -MP -ffp-contract=off -fno-fast-math"
+      ],
+      "fixture": [
+        "echo common.o -O3 -Iffi",
+        "echo fixture -O3 -Iffi -ffp-contract=off -fno-fast-math"
+      ],
+      "matching_translation_flags": true,
+      "fixture_prerequisite_flags_unchanged": true,
+      "original_override_dependency_pattern_preserved": true,
+      "original_global_libffi_override_preserved": true
+    },
+    {
+      "command_line_override": true,
+      "production": [
+        "echo common.o -O1 -fsanitize=address,undefined -Iffi -MMD -MP -ffp-contract=off -fno-fast-math",
+        "echo obj/eval.o -O1 -fsanitize=address,undefined -Iffi -MMD -MP -ffp-contract=off -fno-fast-math"
+      ],
+      "fixture": [
+        "echo common.o -O1 -fsanitize=address,undefined -Iffi",
+        "echo fixture -O1 -fsanitize=address,undefined -Iffi -ffp-contract=off -fno-fast-math"
+      ],
+      "matching_translation_flags": true,
+      "fixture_prerequisite_flags_unchanged": true,
+      "original_override_dependency_pattern_preserved": true,
+      "original_global_libffi_override_preserved": true
+    }
+  ],
+  "makefile_sha256": "6238a4125fd208843897dc80e98196d1d9f48621d222163c85c4908f10f8bdd5",
+  "native_product_execution": false,
+  "product_make_invoked": false
+}

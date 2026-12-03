@@ -1,0 +1,8 @@
+{
+  "reader_sha256": "ba97bf254e376436d90f059b6cbca8935ad78f138a361bc77e583f52602eba62",
+  "exit_code": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-focused-packets.py\", line 9, in <module>\n    assert run['id']==RUN and run['head_sha']==HEAD and run['run_attempt']==1 and run['status'] in ['in_progress','completed'] and run['conclusion'] in [None,'success']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "output_absent": true,
+  "failed_run_not_accepted": true,
+  "native_product_execution": false
+}

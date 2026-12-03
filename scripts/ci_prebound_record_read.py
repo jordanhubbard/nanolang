@@ -85,6 +85,7 @@ def function_bytes(raw, darwin, name='eval_expression_impl'):
 def prepare_cold_sources(roles, out, darwin):
     """I retain only the known assembler probe outputs before cold product builds."""
     retained = {}
+    inventory = {}
     objects = {'cJSON.o', 'utf8.o', 'runtime/module_build_dir.o',
                'runtime/ffi_loader.o', 'test_module_generation_probe'}
     allowed = objects | {name[:-2]+'.d' for name in objects if name.endswith('.o')} | {'test_module_generation_probe.d'}
@@ -94,8 +95,10 @@ def prepare_cold_sources(roles, out, darwin):
             assert obj.is_dir() and not obj.is_symlink()
             assert binary.is_dir() and not binary.is_symlink()
             entries = list(obj.rglob('*'))
+            inventory[role] = {path.relative_to(obj).as_posix(): ('symlink' if path.is_symlink() else 'file' if path.is_file() else 'directory' if path.is_dir() else 'other') for path in entries}
+            guard.save(out/'cold-filesystem-before.json', inventory)
             assert all(not path.is_symlink() for path in entries)
-            assert all(path.is_file() or path.relative_to(obj).as_posix() == 'runtime' and path.is_dir() for path in entries)
+            assert all(path.is_file() or path.relative_to(obj).as_posix() in {'runtime', 'eval', 'build_bootstrap'} and path.is_dir() for path in entries)
             files = {path.relative_to(obj).as_posix(): path for path in entries if path.is_file()}
             assert objects <= files.keys() <= allowed, sorted(files)
             assert {path.name for path in binary.iterdir()} == {'nano_as_capture.so'}
