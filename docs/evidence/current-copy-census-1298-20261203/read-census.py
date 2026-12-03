@@ -86,6 +86,7 @@ def main():
     assert offset == len(raw)
     generator = {'__name__': 'frozen_copy_generator'}
     exec(compile(files['ci_current_copy_census.py'], 'frozen-generator.py', 'exec'), generator)
+    assert generator['PRODUCT'] == PRODUCT and set(generator['PATHS']) == {'src/env.c', 'src/main.c'}
     overlay = generator['overlay'](originals)
     expected = {name: row['sha256'] for name, row in sources.items()}
     declaration = load('overlay/overlay.json')
@@ -99,9 +100,22 @@ def main():
     assert load('sources-overlay-before.json') == load('sources-overlay-after.json') == expected
     tools = load('tools-before.json')
     assert tools == load('tools-after.json')
+    assert set(tools) == {'cc', 'make', 'python3', 'as', 'ld', 'nm'} | ({'compiler-clang', 'compiler-as', 'sdk-settings'} if darwin else set())
     for name, row in tools.items():
         body = files['selected-tools/' + name]
         assert row['size'] == len(body) and row['sha256'] == sha(body)
+    if darwin:
+        pins = {'__name__': 'frozen_capture_pins'}
+        exec(compile(git('show', PRODUCT + ':scripts/ci_select_capture_clang.py'), 'frozen-pins.py', 'exec'), pins)
+        config = load('capture-provisioning.json')
+        assert config['sdk_root'] == str(pins['SDK']) and config['sdk_version'] == pins['SDK_VERSION']
+        assert sha(files['selected-tools/sdk-settings']) == config['sdk_settings_sha256']
+        assert load('selected-tools/sdk-settings')['Version'] == pins['SDK_VERSION']
+        for name, digest in pins['PINS'].items():
+            assert tools['compiler-' + name]['sha256'] == config['tools'][name]['sha256'] == digest
+            assert tools['compiler-' + name]['path'] == config['tools'][name]['path']
+        assert tools['cc']['sha256'] == config['wrappers']['cc']['sha256']
+        assert files['selected-tools/cc'].decode().splitlines()[1:] == pins['wrapper_source'](Path(config['tools']['clang']['path'])).splitlines()[1:]
     assert all(result[name + '_match'] for name in ('sources', 'tools', 'images'))
     image_reader = {'__name__': 'frozen_image_reader'}
     exec(compile(git('show', PRODUCT + ':docs/evidence/compound-list-portable-1322-20261202/readback.py'), 'frozen-image.py', 'exec'), image_reader)
@@ -115,6 +129,11 @@ def main():
     commands = load('commands.json')
     assert len({r['label'] for r in commands}) == len(commands)
     assert all(not r['timeout'] for r in commands)
+    for command in commands:
+        admission = load(command['label'] + '-admission.json')
+        assert len(admission['disks']) == 3
+        assert all(row['free'] >= 20 * 1024**3 and row['free'] / row['total'] >= .10 for row in admission['disks'])
+        assert admission['memory']['MemAvailable'] / admission['memory']['MemTotal'] > .10
     by_name = {r['label']: r for r in commands}
     summaries = {}
     if args.refused_atomic_bound:
@@ -141,6 +160,8 @@ def main():
             build = by_name['control-build-' + profile]
             assert build['seconds'] == by_name['control-run-' + profile]['seconds'] == 60
             assert '-std=c99' in build['argv'] and '-Werror' in build['argv'] and '-DNDEBUG' not in build['argv']
+            assert build['argv'][-3].endswith('/' + PREFIX + 'overlay/control.c') and build['argv'][-2] == '-o'
+            assert [build['argv'][-1]] == by_name['control-run-' + profile]['argv']
             if profile == 'san':
                 assert all(flag in build['argv'] for flag in ('-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-fno-omit-frame-pointer'))
             rows = decode(files['control-run-' + profile + '.stderr'])
@@ -170,7 +191,9 @@ def main():
             assert invocation['environment']['NANO_SHADOW_TIMEOUT_SECONDS'] is None and invocation['environment']['NANO_SHADOW_TRACE'] is None
             assert invocation['environment']['NANO_SHADOW_PHASE_TRACE'] == '1'
             assert invocation['argv'] == by_name['census']['argv']
-            assert by_name['census']['argv'][1].endswith('/tests/selfhost_shadow_emitter.nano')
+            root = Path(invocation['cwd'])
+            assert invocation['argv'] == [str(root / 'bin/nanoc_c'), str(root / 'tests/selfhost_shadow_emitter.nano'),
+                '-o', str(root / PREFIX / 'emitter')]
             for name in ('original-boundary-controls', 'instrumented-boundary-controls'):
                 assert by_name[name]['seconds'] == 600
                 assert by_name[name]['argv'][-3:] == ['test-env-record-storage', 'test-record-name-copy', 'test-packed-record-copy']
@@ -183,15 +206,26 @@ def main():
             assert start['pid'] == status['child_pid'] == terminal['child_pid']
             assert terminal['pid'] == status['pid'] == by_name['census']['pid']
             assert start['value'] == status['deadline_seconds'] == 10 and terminal['value_bytes'] == 32
+            assert terminal['exact_size_limit'] == 16384 and start['clock_ok']
+            assert status['completed'] or (status['signal'] in (9, 14) and (status['parent_timeout'] or status['signal'] == 14))
+            summaries['supervisor'] = status
+            summaries['command_exit_code'] = by_name['census']['exit_code']
             for kind in ('packed-characters', 'ordinary-characters', 'private-requested'):
                 bins = [r for r in rows if r['event'] == 'copy-census-size' and r['kind'] == kind]
                 assert len({r['bytes'] for r in bins}) == len(bins)
                 assert all(r['count'] > 0 and r['tail'] == (r['bytes'] > 16384) for r in bins)
+                assert all(type(r['bytes']) is int and 0 < r['bytes'] <= 16385 and
+                    type(r['count']) is int and r['count'] < 2**64 for r in bins)
+                if kind == 'private-requested':
+                    assert all(not r['tail'] for r in bins)
                 summaries[kind] = dict(bins=bins, observations=sum(r['count'] for r in bins),
                     exact_bytes=sum(r['bytes'] * r['count'] for r in bins if not r['tail']),
                     larger_span_observations=sum(r['count'] for r in bins if r['tail']))
             assert summaries['packed-characters']['observations'] > 0
             summaries['fields'], = [r for r in rows if r['event'] == 'copy-census-fields']
+            assert set(summaries['fields']) == {'event', 'raw', 'string', 'function', 'struct'}
+            assert all(type(summaries['fields'][name]) is int and 0 <= summaries['fields'][name] < 2**64
+                for name in ('raw', 'string', 'function', 'struct'))
             hosts = load('hosts-after.json')
             assert all(hosts[n] == value for n, value in load('hosts-before.json').items())
             for name, digest in hosts.items():

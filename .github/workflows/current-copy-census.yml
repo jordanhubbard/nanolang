@@ -14,9 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # I retain the first Darwin observer on job144066228226.
-        # This changed GCC guard needs fresh Linux controls, not a duplicate Darwin census.
-        os: [ubuntu-latest]
+        # Corrected Linux controls47052876108 are independently accepted.
+        # First Darwin job144066228226 failed checkout before any observer execution.
+        os: [xcode-27]
     name: My source-bound copy census (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
