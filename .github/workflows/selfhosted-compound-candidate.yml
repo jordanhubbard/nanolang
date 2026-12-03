@@ -1,12 +1,6 @@
 name: My corrected self-hosted compound-list component
 on:
-  push:
-    branches: [work/5.1-selfhosted-compound-fixes-1322-20261203]
-    paths:
-      - '.github/workflows/selfhosted-compound-candidate.yml'
-      - 'src_nano/typecheck.nano'
-      - 'src_nano/compiler/nanoisa_codegen.nano'
-      - 'scripts/ci_selfhosted_compound_audit.py'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read

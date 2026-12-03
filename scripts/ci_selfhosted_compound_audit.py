@@ -63,14 +63,32 @@ def fixtures(root):
     return rows
 
 
+def native_image(raw, darwin=False):
+    if darwin:
+        assert raw[:4] == bytes.fromhex('cffaedfe') and struct.unpack_from('<I', raw, 4)[0] == 0x0100000c
+    else:
+        assert raw[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<H', raw, 18)[0] == 62
+
+
+def memory_admission():
+    if sys.platform != 'darwin':
+        return {line.split(':')[0]: int(line.split()[1]) * 1024
+                for line in Path('/proc/meminfo').read_text().splitlines()
+                if line.startswith(('MemTotal:', 'MemAvailable:'))}
+    total = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True, timeout=30))
+    report = subprocess.check_output(['vm_stat'], text=True, timeout=30)
+    page = int(re.search(r'page size of (\d+) bytes', report).group(1))
+    pages = {m.group(1): int(m.group(2)) for m in re.finditer(r'^(Pages [^:]+):\s+(\d+)\.', report, re.M)}
+    available = sum(pages[n] for n in ('Pages free', 'Pages inactive', 'Pages speculative')) * page
+    return dict(MemTotal=total, MemAvailable=available, vm_stat=report, page_size=page)
+
+
 def admission(root, out):
     disks = []
     for path in (root, Path(os.environ['RUNNER_TEMP']), Path('/tmp')):
         usage = shutil.disk_usage(path)
         disks.append(dict(path=str(path), free=usage.free, total=usage.total))
-    memory = {line.split(':')[0]: int(line.split()[1]) * 1024
-              for line in Path('/proc/meminfo').read_text().splitlines()
-              if line.startswith(('MemTotal:', 'MemAvailable:'))}
+    memory = memory_admission()
     save(out / 'admission.json', dict(disks=disks, memory=memory))
     assert all(r['free'] >= 20 * 1024**3 and r['free'] / r['total'] >= .10 for r in disks)
     assert memory['MemAvailable'] / memory['MemTotal'] > .10
@@ -97,7 +115,7 @@ def api(path):
     return json.loads(subprocess.check_output(['gh', 'api', path], timeout=60))
 
 
-def predecessor(out):
+def predecessor(out, darwin=False):
     events = []
     deadline = time.monotonic() + 45 * 60
     while True:
@@ -117,7 +135,7 @@ def predecessor(out):
             save(out / 'predecessor-observations.json', events)
         assert time.monotonic() < deadline, 'I stop observation without restarting the original job.'
         time.sleep(45)
-    name = 'c-repair-original-ubuntu-latest-bootstrap-' + PRODUCT
+    name = 'c-repair-original-' + ('xcode-27' if darwin else 'ubuntu-latest') + '-bootstrap-' + PRODUCT
     rows = api(f'repos/jordanhubbard/nanolang/actions/runs/{RUN}/artifacts?per_page=100')['artifacts']
     selected = [r for r in rows if r['name'] == name]
     assert len(selected) == 1 and not selected[0]['expired']
@@ -128,7 +146,7 @@ def predecessor(out):
 
 
 
-def host_relative(root, receipt, name):
+def host_relative(root, receipt, name, darwin=False):
     """I restore only my recorded immutable module generations inside this checkout."""
     original = Path(receipt['root'])
     path = Path(name)
@@ -137,11 +155,12 @@ def host_relative(root, receipt, name):
     assert '..' not in relative.parts
     modules = {'compiler_support', 'nanoisa', 'std', 'file_source_inputs',
                'file_source_catalog', 'file_product'}
-    assert path.name in {'lib' + module + '.so' for module in modules}
+    suffix = '.dylib' if darwin else '.so'
+    assert path.name in {'lib' + module + suffix for module in modules}
     assert path.parent.name.startswith('.nano-gen-')
     assert 'module_build_cache' in receipt
     if receipt['module_build_cache'] is None:
-        module = path.name[3:-3]
+        module = path.name[3:-len(suffix)]
         base = original / 'modules' / module / '.build'
     else:
         base = Path(receipt['module_build_cache'])
@@ -154,24 +173,34 @@ def host_relative(root, receipt, name):
 
 
 def main():
-    global PRODUCT
+    global PRODUCT, RUN, JOB
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--observer')
     parser.add_argument('--list-fixtures', action='store_true')
     parser.add_argument('--candidate')
     parser.add_argument('--native-driver', action='store_true')
+    parser.add_argument('--retained-stage2', action='store_true')
+    parser.add_argument('--provider-run', type=int)
+    parser.add_argument('--provider-job', type=int)
     args = parser.parse_args()
     root = Path.cwd()
     if args.candidate:
         assert re.fullmatch('[0-9a-f]{40}', args.candidate)
         PRODUCT = args.candidate
     assert not args.native_driver or args.candidate
+    if args.retained_stage2:
+        assert args.candidate and args.provider_run and args.provider_job
+        RUN, JOB = args.provider_run, args.provider_job
+    else:
+        assert not args.provider_run and not args.provider_job
+    darwin = sys.platform == 'darwin'
     cases = fixtures(root)
     if args.list_fixtures:
         print(json.dumps(dict(cases=len(cases), positive=sum(not r['expected_refusal'] for r in cases),
                               negative=sum(r['expected_refusal'] for r in cases))))
         return
-    assert os.environ['RUNNER_ENVIRONMENT'] == 'github-hosted' and sys.platform.startswith('linux')
+    assert os.environ['RUNNER_ENVIRONMENT'] == 'github-hosted'
+    assert sys.platform.startswith('linux') or (darwin and args.retained_stage2)
     assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root).decode().strip() == PRODUCT
     assert not any(os.environ.get(k) for k in ('NANO_SHADOW_TIMEOUT_SECONDS', 'NANO_SHADOW_ROOT_ONLY',
         'NANO_SHADOW_TRACE', 'NANO_CFLAGS', 'NANO_LDFLAGS', 'CFLAGS', 'LDFLAGS'))
@@ -182,11 +211,21 @@ def main():
     commands = []
     result = dict(product=PRODUCT, observer=args.observer, original_run=RUN, original_job=JOB,
         terminal=False, audit_passed=False, original_release_gate_passed=False,
-        ordinary_shadow_seconds=10, compiler_command_seconds=300,
+        ordinary_shadow_seconds=10, compiler_command_seconds=300, platform=sys.platform,
+        producer_kind='retained-stage2' if args.retained_stage2 else 'fresh-seed' if args.candidate else 'retained-stage2-baseline',
         role='I audit the supported self-hosted driver as raw NanoISA on current NanoVM.',
-        complete_sdk_or_host_os_closure=False, expected_cases=len(cases), cases=[])
+        complete_sdk_or_host_os_closure=False, expected_cases=len(cases), cases=[],
+        consumer_leak_detection=not darwin, consumer_sanitizers=['address', 'undefined'])
     selected = {n: Path(shutil.which(n)).resolve() for n in ('cc', 'make', 'python3', 'as', 'ld')}
-    if args.candidate:
+    if darwin:
+        provisioning = root / '.test_output/retirement/capture-toolchain.json'
+        toolchain = json.loads(provisioning.read_text())
+        for name, row in toolchain['tools'].items():
+            selected['compiler-' + name] = Path(row['path'])
+        selected['sdk-settings'] = Path(toolchain['sdk_root']) / 'SDKSettings.json'
+        assert sha(selected['sdk-settings'].read_bytes()) == toolchain['sdk_settings_sha256']
+        shutil.copyfile(provisioning, out / 'capture-provisioning.json')
+    elif args.candidate:
         assembler = subprocess.check_output(['cc', '-print-prog-name=as'], text=True, timeout=30).strip()
         selected['compiler-as'] = Path(shutil.which(assembler)).resolve()
         selected['capture-helper'] = root / 'bin/nano_as_capture.so'
@@ -235,10 +274,10 @@ def main():
         (out / 'images').mkdir()
         for name in ('nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa'):
             data = (root / 'bin' / name).read_bytes()
-            assert data[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<H', data, 18)[0] == 62
+            native_image(data, darwin)
             images[name] = sha(data); shutil.copyfile(root / 'bin' / name, out / 'images' / name)
         save(out / 'images-before.json', images)
-        if args.candidate:
+        if args.candidate and not args.retained_stage2:
             result['role'] = ('I audit a fresh C-produced self-hosted seed driver as ' +
                 ('a translated native compiler.' if args.native_driver else 'raw NanoISA on current NanoVM.'))
             result['fresh_stage2_fixed_point_accepted'] = False
@@ -260,7 +299,7 @@ def main():
                 assert path.is_absolute() and path.parent.name.startswith('.nano-gen-')
                 assert '..' not in path.relative_to(root).parts
                 data = path.read_bytes()
-                assert data[:6] == b'\x7fELF\x02\x01' and struct.unpack_from('<H', data, 18)[0] == 62
+                native_image(data, darwin)
                 copied = out / 'hosts' / (str(index) + '-' + path.name); copied.write_bytes(data)
                 hosts[str(path)] = dict(sha256=sha(data), retained=str(copied.relative_to(out)))
             if args.native_driver:
@@ -271,7 +310,7 @@ def main():
                     images[name] = sha(path.read_bytes()); shutil.copyfile(path, out / 'images' / name)
                 save(out / 'images-before.json', images)
         else:
-            job, metadata = predecessor(out)
+            job, metadata = predecessor(out, darwin)
             result['original_job_conclusion'] = job['conclusion']
             archive = root / '.test_output/original-bootstrap-provider.zip'
             with archive.open('wb') as stream:
@@ -294,6 +333,11 @@ def main():
                 one, two = (z.read(prefix + 'bin/' + n) for n in ('nanoc_stage1.nvm', 'nanoc_stage2.nvm'))
                 assert one == two and sha(two) == q['artifacts']['nanoc_stage2.nvm']
                 (out / 'compiler.nvm').write_bytes(two)
+                if args.retained_stage2:
+                    (out / 'compiler-stage1.nvm').write_bytes(one)
+                    result['retained_stage2_fixed_point_checked'] = True
+                    result['role'] = ('I audit genuine retained Stage2 as a native compiler.' if args.native_driver else
+                                      'I audit genuine retained Stage2 as raw NanoISA on current NanoVM.')
                 source_names = list(q['sources'])
                 assert all(not Path(n).is_absolute() and '..' not in Path(n).parts and '\n' not in n for n in source_names)
                 data = subprocess.check_output(['git', 'cat-file', '--batch'], cwd=root,
@@ -311,19 +355,27 @@ def main():
                 assert offset == len(data) and generated == ['modules/index.json']
                 result['bootstrap_source_records_verified'] = len(source_names)
                 assert len(q['hosts']) == 6
-                assert {Path(n).name for n in q['hosts']} == {'lib' + n + '.so' for n in
+                assert {Path(n).name for n in q['hosts']} == {'lib' + n + ('.dylib' if darwin else '.so') for n in
                     ('compiler_support', 'nanoisa', 'std', 'file_source_inputs', 'file_source_catalog', 'file_product')}
                 (out / 'hosts').mkdir()
                 for index, (name, digest) in enumerate(q['hosts'].items()):
-                    relative = host_relative(root, q, name)
+                    relative = host_relative(root, q, name, darwin)
                     data = z.read(prefix + str(relative))
-                    assert sha(data) == digest and data[:6] == b'\x7fELF\x02\x01'
-                    assert struct.unpack_from('<H', data, 18)[0] == 62
+                    assert sha(data) == digest
+                    native_image(data, darwin)
                     path = root / relative
                     assert not path.exists() or sha(path.read_bytes()) == digest
                     path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
                     copied = out / 'hosts' / (str(index) + '-' + path.name); copied.write_bytes(data)
                     hosts[str(path)] = dict(sha256=digest, retained=str(copied.relative_to(out)))
+                if args.retained_stage2 and args.native_driver:
+                    binary = z.read(prefix + 'bin/nanoc_stage2')
+                    assert sha(binary) == q['artifacts']['nanoc_stage2']
+                    native_image(binary, darwin)
+                    (out / 'compiler').write_bytes(binary); (out / 'compiler').chmod(0o700)
+                    (out / 'images/selfhosted-compiler').write_bytes(binary)
+                    images['selfhosted-compiler'] = sha(binary)
+                    save(out / 'images-before.json', images)
                 guard = prefix + '.test_output/c-repair-original-gates/'
                 assert z.read(guard + 'revision.txt').decode().strip() == PRODUCT
                 assert z.read(guard + 'source-tree.txt') == subprocess.check_output(['git', 'ls-tree', '-r', PRODUCT], cwd=root)
@@ -341,7 +393,7 @@ def main():
                 shlex.quote(str(directory / 'shadows.nvm')) + '\nfi\nexec ' + shlex.quote(str(root / 'bin/nano_vm')) + ' "$@"\n')
             wrapper.chmod(0o700)
             environment = dict(os.environ, NANO_VM=str(wrapper),
-                ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1',
+                ASAN_OPTIONS=('detect_leaks=0' if darwin else 'detect_leaks=1') + ':halt_on_error=1:abort_on_error=1',
                 UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
             driver = [out / 'compiler'] if args.native_driver else [root / 'bin/nano_vm', out / 'compiler.nvm', '--']
             passed = run(f'case-{index}-compile', [*driver, source, '--emit-nvm', '-o', module], 300, environment)
