@@ -101,7 +101,9 @@ def read(args):
         root = Path(temporary)
         (root / (args.cohort + '.zip')).symlink_to(args.archive.resolve())
         (root / (args.cohort + '.job.json')).write_text(json.dumps(job))
-        (root / ('artifacts-with-' + args.cohort + '.json')).write_text(json.dumps({'artifacts': [metadata]}))
+        manifest = ('artifacts-linux-cache.json' if args.cohort == 'linux-cache'
+                    else 'artifacts-with-' + args.cohort + '.json')
+        (root / manifest).write_text(json.dumps({'artifacts': [metadata]}))
         saved_argv = sys.argv
         try:
             sys.argv = [filename, '--root', str(root), '--repo', str(args.repo.resolve())]
