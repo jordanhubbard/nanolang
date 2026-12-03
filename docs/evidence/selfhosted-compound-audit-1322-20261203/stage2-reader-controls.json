@@ -1,0 +1,44 @@
+{
+  "artifact": 15684613963,
+  "provider_artifact": 15684938159,
+  "controls": [
+    {
+      "control": "unchanged",
+      "exit_code": 0,
+      "output_published": true,
+      "coherent_packet_hashes": false,
+      "expected_assertion": null
+    },
+    {
+      "control": "provider-job",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": true,
+      "expected_assertion": "provider['id'] == args.provider_job"
+    },
+    {
+      "control": "stage1-byte",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": true,
+      "expected_assertion": "files['compiler.nvm'] == files['compiler-stage1.nvm']"
+    },
+    {
+      "control": "source-digest",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": true,
+      "expected_assertion": "archive.read(markers[0]) == files['original-bootstrap.json']"
+    },
+    {
+      "control": "late-machine",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": true,
+      "expected_assertion": "struct.unpack_from('<I', data, 4)[0] == 0x0100000c"
+    }
+  ],
+  "accepted_reader_publication": true,
+  "native_execution": false,
+  "accepted_release": false
+}

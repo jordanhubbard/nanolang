@@ -1,0 +1,31 @@
+{
+  "jobs": [
+    143981218688,
+    143981219164
+  ],
+  "packets": [
+    {
+      "artifact": 15681082974,
+      "run": 47026685858,
+      "head": "d37678ff185df3e25d7d1600c528f09562caeaa1",
+      "members": 2,
+      "zip_bytes": 1366,
+      "zip_sha256": "7ab99b22aa449b893ea8120613040cf0405398edf938fee38389aa8047eab563",
+      "fixture_executions": 0,
+      "accepted_product": false
+    },
+    {
+      "artifact": 15680184853,
+      "run": 47026685858,
+      "head": "d37678ff185df3e25d7d1600c528f09562caeaa1",
+      "members": 2,
+      "zip_bytes": 1366,
+      "zip_sha256": "d220bf6bf4ddc7a8b7ca831c27aac30d4b5870f2d7f39ecec8b32e4f1b39a843",
+      "fixture_executions": 0,
+      "accepted_product": false
+    }
+  ],
+  "first_readback_refusal": "I initially expected null for the unexecuted qualification step; the terminal provider explicitly records skipped.",
+  "limits": "I bind both setup packets to their run and event SHA; I do not infer a unique packet-to-matrix-role assignment.",
+  "accepted_product": false
+}

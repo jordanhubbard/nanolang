@@ -1,0 +1,34 @@
+test_actual_native_archive_and_independent_drift_refusals (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_actual_native_archive_and_independent_drift_refusals) ... ERROR
+test_existing_native_inputs_are_never_overwritten (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_existing_native_inputs_are_never_overwritten) ... ok
+test_manifest_drift_refuses_before_returning_a_native_input (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_manifest_drift_refuses_before_returning_a_native_input) ... ok
+test_other_native_architecture_refuses_before_materialization (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_other_native_architecture_refuses_before_materialization) ... ok
+test_ambiguous_compiler_command_is_preserved_and_refused (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_ambiguous_compiler_command_is_preserved_and_refused) ... ok
+test_changed_producer_binding_never_materializes_or_exports (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_changed_producer_binding_never_materializes_or_exports) ... ok
+test_missing_supplied_profile_never_repeats_its_producer (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_missing_supplied_profile_never_repeats_its_producer) ... ok
+test_unknown_family_never_builds_or_exports_a_profile (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_unknown_family_never_builds_or_exports_a_profile) ... ok
+
+======================================================================
+ERROR: test_actual_native_archive_and_independent_drift_refusals (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_actual_native_archive_and_independent_drift_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/nanolang/nanolang/tests/test_capture_assembler_profile.py", line 42, in test_actual_native_archive_and_independent_drift_refusals
+    fixed_profile(root)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/home/runner/work/nanolang/nanolang/tests/retained_capture_evidence.py", line 15, in fixed_profile
+    materialize_retained_profile(directory, machine='x86_64')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nanolang/nanolang/scripts/ci_capture_assembler_profile.py", line 111, in materialize_retained_profile
+    path.write_bytes(retained_capture_bytes(RETAINED_PREFIX + name))
+                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nanolang/nanolang/scripts/ci_capture_assembler_profile.py", line 73, in retained_capture_bytes
+    path = (RETAINED / entry['artifact']).resolve(strict=True)
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/nanolang/nanolang/docs/evidence/gas246-regression-20261121'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.072s
+
+FAILED (errors=1)

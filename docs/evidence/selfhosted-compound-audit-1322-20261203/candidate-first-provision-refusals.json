@@ -1,0 +1,42 @@
+[
+  {
+    "role": "raw",
+    "run": 47025782932,
+    "job": 143978219059,
+    "head": "74915f2b80e709ae87812f5a0333cb4336721eea",
+    "artifact": 15682165014,
+    "zip_bytes": 35926068,
+    "zip_sha256": "c617dda3218e91bbce3dc53579ffa2103aa16ce6f367cb4ad079fb300e576d9b",
+    "members": 27,
+    "declared_artifacts": 25,
+    "git_sources": 5446,
+    "commands": 2,
+    "actual_elf_products": 5,
+    "fixture_executions": 0,
+    "compiler_seed_published": false,
+    "guards_match": true,
+    "diagnostic": "I cannot capture compiler_support compiler/assembler inputs.",
+    "accepted_outcome_evidence": true,
+    "accepted_product": false
+  },
+  {
+    "role": "native",
+    "run": 47025782932,
+    "job": 143978218788,
+    "head": "74915f2b80e709ae87812f5a0333cb4336721eea",
+    "artifact": 15681286699,
+    "zip_bytes": 35926059,
+    "zip_sha256": "75a0f530badefb84dc64a0324ef68f54fe7e552610ab71f441b0e23af40aeac3",
+    "members": 27,
+    "declared_artifacts": 25,
+    "git_sources": 5446,
+    "commands": 2,
+    "actual_elf_products": 5,
+    "fixture_executions": 0,
+    "compiler_seed_published": false,
+    "guards_match": true,
+    "diagnostic": "I cannot capture compiler_support compiler/assembler inputs.",
+    "accepted_outcome_evidence": true,
+    "accepted_product": false
+  }
+]

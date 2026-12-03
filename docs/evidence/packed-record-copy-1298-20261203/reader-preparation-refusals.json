@@ -1,0 +1,18 @@
+[
+  {
+    "stage": "first historical positive replay",
+    "outcome": "refused",
+    "cause": "I staged artifacts-with-linux-cache.json; the frozen Linux cache reader requires artifacts-linux-cache.json.",
+    "correction": "I preserve the actual legacy filename in staging.",
+    "native_product_executed": false,
+    "current_cohort_accepted": false
+  },
+  {
+    "stage": "first late-machine control assertion",
+    "outcome": "refused",
+    "cause": "I expected source text in an exec-compiled traceback whose file is absent; the image guard already rejected the altered machine.",
+    "correction": "I bind the traceback to the exact frozen final architecture assertion line through its AST.",
+    "native_product_executed": false,
+    "current_cohort_accepted": false
+  }
+]

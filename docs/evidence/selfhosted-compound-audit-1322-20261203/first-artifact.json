@@ -1,0 +1,20 @@
+{
+  "id": 15677953234,
+  "node_id": "MDg6QXJ0aWZhY3QxNTY3Nzk1MzIzNA==",
+  "name": "selfhosted-compound-audit-775c5aef90296decd8185e284220268521a61ad4",
+  "size_in_bytes": 36303719,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15677953234",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15677953234/zip",
+  "expired": false,
+  "digest": "sha256:b10daaf6d2965d761e0c6a64f86d5a5dc865c7f4e6c8577293e66bed90c08bdf",
+  "created_at": "2026-12-03T02:25:08Z",
+  "updated_at": "2026-12-03T02:25:08Z",
+  "expires_at": "2026-12-17T02:25:04Z",
+  "workflow_run": {
+    "id": 47019285033,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-selfhosted-compound-audit-1322-20261203",
+    "head_sha": "775c5aef90296decd8185e284220268521a61ad4"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "run": 47013148082,
+  "head": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "job": 143935866518,
+  "artifact": 15677797485,
+  "archive_bytes": 73616968,
+  "archive_sha256": "cd71ff108c139e9101152508b7cc17c13fa710889af75ebccb7bd578a326876f",
+  "members": 1912,
+  "source_tree_verified": true,
+  "selected_tool_image_guards": {
+    "tools": {
+      "/usr/bin/as": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc": "28ce03503938ac0a13ddd9126e44929807c48327119e820cfc8835fd1d97a6a0",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld": "40bb100edb05d0f5c2758aa74cda23355e91cd625af61f03fe8e7ec4a8e3938e",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/as": "06770364632b454317238e79d670c094e27301c7322c3a488323bd42e4d0bcbc",
+      "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15": "6cc907e4a022fefc843bcd93954eaf5a2cbfc77a095640bfadeeed96154190c5",
+      "/usr/bin/make": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/usr/bin/ld": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"
+    },
+    "images": {
+      "nanoc_c": "36d0d1802146b758f8aae584368ffd4d76436a8d22ccc6f7260dc277d3f65162",
+      "nano_virt": "2644cdb4bb6732c91d3721049baa7a31b1094a3153420f0fc4faaa30d1fff31d",
+      "nano_vm": "f0ac63fd95f0ef7da354184f374fed84b8ed1fa9bdab4495e588cd9a9202c0a7",
+      "nvm2c": "d507a66af549bddaac2b65a961de4080b1af5ef4a1ca19e80de29738381d9b26",
+      "nanoisa": "cdb00659758c911580dc58b12c59dddef54bd59510b6a9b7fb8e852bf9a732a9",
+      "nano_aot_runtime.o": "86a9c948e44b65867f8f86c095dfba4eef6d6e67999dd66376cb4cee4372898d"
+    }
+  },
+  "actual_macho_arm64_production_images": 6,
+  "bootstrap_steps": 17,
+  "bootstrap_raw_equal": true,
+  "raw_module_bytes": 1116572,
+  "host_libraries": 6,
+  "native_methods_passed": 36,
+  "emitter_methods_run": 0,
+  "original_shadow_deadline": 10,
+  "original_emitter_gate_passed": false,
+  "separate_diagnostic": {
+    "exit_code": 1,
+    "command_timeout": false,
+    "elapsed_seconds": 114.30236916600006,
+    "qualification": false,
+    "shadow_seconds": 10
+  },
+  "diagnostic_trace_sha256": "f5298b8228eb58379d7619aaf040cb38058fb3b2e10175015fc103448182a4b4",
+  "diagnostic_phase_events": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 71227,
+      "clock_ok": true,
+      "monotonic_seconds": 2233,
+      "monotonic_nanoseconds": 725640000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 67726,
+      "child_pid": 71227,
+      "clock_ok": true,
+      "monotonic_seconds": 2244,
+      "monotonic_nanoseconds": 67341000,
+      "wait_result": 71227,
+      "wait_status": 14,
+      "reaped": true,
+      "signal": 14,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2233,
+      "parent_start_nanoseconds": 725001000
+    }
+  ],
+  "diagnostic_shadow_starts": 1086,
+  "diagnostic_shadows_completed": 1085,
+  "diagnostic_last_start": {
+    "event": "shadow-start",
+    "name": "nisa_stmt_terminates",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 8445,
+    "elapsed_seconds": 0.0,
+    "failures": 0
+  },
+  "diagnostic_last_completion": {
+    "event": "shadow-complete",
+    "name": "nisa_block_falls_through",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 8400,
+    "elapsed_seconds": 0.008583,
+    "failures": 0
+  },
+  "limits": "I verify this failed packet and recorded bootstrap bytes/logs, not its complete declared source/tool/SDK closure or the untraced timeout phase.",
+  "release_accepted": false,
+  "native_execution": false,
+  "legacy_sha256": "606642ff42f50fc28eec3fe29b146a4d3b6301f43b9ba47b72d077507f63f7e4",
+  "legacy_assertions_retained": 28,
+  "identity_substitutions": {
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+    "46965850616": "47013148082",
+    "143766487969": "143935866518",
+    "15657746393": "15677797485"
+  }
+}

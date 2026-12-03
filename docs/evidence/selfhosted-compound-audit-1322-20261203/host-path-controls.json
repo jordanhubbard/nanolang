@@ -1,0 +1,57 @@
+{
+  "observer_sha256": "12c082853cb2ff8b04ab48ecb42a1a4576bba91a0124438287c9425680e5ad0e",
+  "provider_artifact": 15677112692,
+  "cases": [
+    {
+      "case": "recorded-generation",
+      "path": "obj/module_cache/v2-28022bb712ea1e51a68558c68e5dc4cf592b1daae43921e207897e88a11c7815/.nano-gen-j6yghF/libfile_source_catalog.so",
+      "accepted": true
+    },
+    {
+      "case": "recorded-generation",
+      "path": "obj/module_cache/v2-8d03a728ac61553124de317b63296fd0e8546cbf6de3baa969550294aaf1f83f/.nano-gen-S5bc2k/libstd.so",
+      "accepted": true
+    },
+    {
+      "case": "recorded-generation",
+      "path": "obj/module_cache/v2-c3ed3fb2944c3da1e159167877bf9ba6b1021554180964d8c4a77fd1c056170d/.nano-gen-1VLcVg/libfile_product.so",
+      "accepted": true
+    },
+    {
+      "case": "recorded-generation",
+      "path": "obj/module_cache/v2-d44b20b5bbf222092c3155e5fc53fdb616106e95db224f2845490819d5517ce0/.nano-gen-l7CsWz/libfile_source_inputs.so",
+      "accepted": true
+    },
+    {
+      "case": "recorded-generation",
+      "path": "obj/module_cache/v2-e29ed75f66c105a471fbe916524a86109e5ead5da3e3bf196801736791433e4e/.nano-gen-8L8a9C/libcompiler_support.so",
+      "accepted": true
+    },
+    {
+      "case": "recorded-generation",
+      "path": "obj/module_cache/v2-ec55e1f8eb7e3285e6068209faa8bdd49107c72832bf05f90148b92b193c817e/.nano-gen-Zq7gme/libnanoisa.so",
+      "accepted": true
+    },
+    {
+      "case": "outside-root",
+      "refused": true
+    },
+    {
+      "case": "outside-recorded-cache",
+      "refused": true
+    },
+    {
+      "case": "traversal",
+      "refused": true
+    },
+    {
+      "case": "wrong-library",
+      "refused": true
+    },
+    {
+      "case": "mutable-generation",
+      "refused": true
+    }
+  ],
+  "native_product_executed": false
+}

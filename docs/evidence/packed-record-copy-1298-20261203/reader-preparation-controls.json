@@ -1,0 +1,34 @@
+{
+  "reader_sha256": "daa881d001b02298ffe04b10cccd0e086937c43eb90ffa8a5bb057a2a7dd3fc8",
+  "profiles": [
+    {
+      "cohort": "linux-bootstrap",
+      "retained_assertions": 57,
+      "withheld_writes": 2,
+      "parse_passed": true,
+      "current_cohort_accepted": false
+    },
+    {
+      "cohort": "linux-cache",
+      "retained_assertions": 55,
+      "withheld_writes": 2,
+      "parse_passed": true,
+      "current_cohort_accepted": false
+    },
+    {
+      "cohort": "darwin-bootstrap",
+      "retained_assertions": 53,
+      "withheld_writes": 1,
+      "parse_passed": true,
+      "current_cohort_accepted": false
+    },
+    {
+      "cohort": "darwin-cache",
+      "retained_assertions": 53,
+      "withheld_writes": 1,
+      "parse_passed": true,
+      "current_cohort_accepted": false
+    }
+  ],
+  "native_product_executed": false
+}
