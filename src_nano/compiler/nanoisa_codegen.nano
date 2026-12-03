@@ -9239,6 +9239,9 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
                             (nisa_cast_string_name function_name)) (< call_index 0)) {
                     return (+ (nisa_emit_call parser call) (nisa_line "RET"))
                 }
+                if (and (< call_index 0) (> (compound_list_suffix function_name) 0)) {
+                    return (+ (nisa_emit_call parser call) (nisa_line "RET"))
+                }
                 if (or (nisa_is_inline_call function_name) (!= (nisa_call_host_symbol parser function_name) "")) {
                     return (+ (nisa_emit_call parser call) (nisa_line "RET"))
                 } else {
@@ -9339,6 +9342,16 @@ fn nisa_emit_stmt(parser: Parser, stmt: ASTStmtRef) -> string {
 }
 
 shadow nisa_emit_stmt {
+    let compounds: string = (nanoisa_emit_nasm "fn fresh()->List<int>{return (list_int_with_capacity 0)} fn empty(xs:List<int>)->bool{return (list_int_is_empty xs)} fn capacity(xs:List<int>)->int{return (list_int_capacity xs)} fn main()->int{return (capacity (fresh))}")
+    assert nisa_ok
+    assert (str_contains compounds "vm_list_reserve_empty")
+    assert (str_contains compounds "vm_list_capacity")
+    assert (str_contains compounds "ARR_LEN\n  PUSH_I64 0\n  EQ\n  RET")
+    let declared_compound: string = (nanoisa_emit_nasm "fn list_int_capacity(value:int)->int{return value} fn main()->int{return (list_int_capacity 7)}")
+    assert nisa_ok
+    assert (str_contains declared_compound "TAIL_CALL list_int_capacity")
+    assert (not (str_contains declared_compound "vm_list_capacity"))
+    assert (== (nisa_reset) 0)
     let map_return: string = (nanoisa_emit_nasm "fn choose(flag:int)->HashMap<int,int>{return (match flag{1=>{(map_new)} _=>{(map_new)}})} fn main()->int{let values:HashMap<int,int> = (choose 1) return (map_size values)}")
     assert nisa_ok
     assert (str_contains map_return "HM_NEW 1 1")
