@@ -1,0 +1,23 @@
+{
+  "TMPDIR": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/tmp-disabled",
+  "HOME": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/home-disabled",
+  "CFFIXED_USER_HOME": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/home-disabled",
+  "XDG_CACHE_HOME": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/cache-disabled",
+  "PATH": "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools",
+  "SDKROOT": "/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "DEVELOPER_DIR": "/Applications/Xcode_27.2.0.app/Contents/Developer",
+  "NANO_BUILD_CACHE": "/Users/runner/work/nanolang/nanolang/.test_output/private-pair-disabled/obj/module_cache",
+  "CMD_TIMEOUT": null,
+  "CFLAGS": null,
+  "CPPFLAGS": null,
+  "CXXFLAGS": null,
+  "LDFLAGS": null,
+  "CC": null,
+  "MAKEFLAGS": null,
+  "MAKEFILES": null,
+  "ASAN_OPTIONS": null,
+  "UBSAN_OPTIONS": null,
+  "LSAN_OPTIONS": null,
+  "LD_PRELOAD": null,
+  "LD_LIBRARY_PATH": null
+}

@@ -1,0 +1,11 @@
+{
+  "run": 47176721453,
+  "head": "360f83ecb33d946668f9d1916e7b2a0b5aa2c4b3",
+  "artifact": 15760869834,
+  "sha256": "fba96e48772552eb09274c54c284ec3b5efa5802ececdc016909401cac002ff9",
+  "bytes": 49728752,
+  "members": 50,
+  "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/pair-run-47176721453/15760869834.zip",
+  "measured_benefit_accepted": false,
+  "release_accepted": false
+}

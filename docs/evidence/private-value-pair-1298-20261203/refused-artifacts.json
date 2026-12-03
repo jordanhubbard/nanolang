@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15760869834,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc2MDg2OTgzNA==",
+      "name": "private-value-pair-08e38a2a83a6981ababd0f587c5d19676a07e0c6-360f83ecb33d946668f9d1916e7b2a0b5aa2c4b3-1",
+      "size_in_bytes": 49728752,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15760869834",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15760869834/zip",
+      "expired": false,
+      "digest": "sha256:fba96e48772552eb09274c54c284ec3b5efa5802ececdc016909401cac002ff9",
+      "created_at": "2026-12-03T18:48:14Z",
+      "updated_at": "2026-12-03T18:48:14Z",
+      "expires_at": "2026-12-17T18:48:07Z",
+      "workflow_run": {
+        "id": 47176721453,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-current-copy-census-1298-20261203",
+        "head_sha": "360f83ecb33d946668f9d1916e7b2a0b5aa2c4b3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "product": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "observer": "360f83ecb33d946668f9d1916e7b2a0b5aa2c4b3",
+  "order": [
+    "enabled",
+    "disabled",
+    "disabled",
+    "enabled",
+    "enabled",
+    "disabled"
+  ],
+  "commands": [
+    {
+      "role": "enabled",
+      "label": "enabled-build",
+      "argv": [
+        "/usr/bin/make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+        "bin/nanoc_c",
+        "obj/test_private_value_copy"
+      ],
+      "cwd": "/Users/runner/work/nanolang/nanolang",
+      "timeout_seconds": 600,
+      "terminal": true,
+      "stage": "process",
+      "tmpdir": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/tmp-enabled",
+      "executed": true,
+      "pid": 2247,
+      "exit_code": 0,
+      "elapsed_seconds": 51.60062549999998
+    },
+    {
+      "role": "enabled",
+      "label": "enabled-mode",
+      "argv": [
+        "/Users/runner/work/nanolang/nanolang/obj/test_private_value_copy"
+      ],
+      "cwd": "/Users/runner/work/nanolang/nanolang",
+      "timeout_seconds": 60,
+      "terminal": true,
+      "stage": "process",
+      "tmpdir": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/tmp-enabled",
+      "executed": true,
+      "pid": 4082,
+      "exit_code": 0,
+      "elapsed_seconds": 0.00972458300000767
+    },
+    {
+      "role": "disabled",
+      "label": "disabled-build",
+      "argv": [
+        "/usr/bin/make",
+        "-f",
+        "Makefile.gnu",
+        "-j2",
+        "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+        "-f",
+        "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/disable.mk",
+        "bin/nanoc_c",
+        "obj/test_private_value_copy"
+      ],
+      "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/private-pair-disabled",
+      "timeout_seconds": 600,
+      "terminal": true,
+      "stage": "process",
+      "tmpdir": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/tmp-disabled",
+      "executed": true,
+      "pid": 4090,
+      "exit_code": 0,
+      "elapsed_seconds": 50.45508587500001
+    },
+    {
+      "role": "disabled",
+      "label": "disabled-mode",
+      "argv": [
+        "/Users/runner/work/nanolang/nanolang/.test_output/private-pair-disabled/obj/test_private_value_copy"
+      ],
+      "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/private-pair-disabled",
+      "timeout_seconds": 60,
+      "terminal": true,
+      "stage": "process",
+      "tmpdir": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/tmp-disabled",
+      "executed": true,
+      "pid": 6090,
+      "exit_code": 0,
+      "elapsed_seconds": 0.009152083000003586
+    },
+    {
+      "role": "enabled",
+      "label": "factory-0-enabled",
+      "argv": [
+        "/Users/runner/work/nanolang/nanolang/bin/nanoc_c",
+        "/Users/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+        "-o",
+        "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/products/0-enabled"
+      ],
+      "cwd": "/Users/runner/work/nanolang/nanolang",
+      "timeout_seconds": 300,
+      "terminal": true,
+      "stage": "process",
+      "tmpdir": "/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/tmp-enabled",
+      "executed": true,
+      "pid": 6093,
+      "exit_code": 1,
+      "elapsed_seconds": 192.145390959
+    }
+  ],
+  "samples": [],
+  "terminal": true,
+  "comparison_complete": false,
+  "measured_benefit_accepted": false,
+  "original_command_seconds": 300,
+  "original_shadow_seconds": 10,
+  "adopted": false,
+  "release_accepted": false,
+  "path_asymmetry": "I use a nested disabled checkout; path lengths and debug paths differ.",
+  "interpretation": "I report three samples per role, not statistical proof or Stage2/platform acceptance.",
+  "failing_label": "factory-0-enabled",
+  "guard_errors": [],
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true,
+  "failure": {
+    "error": "AssertionError({'role': 'enabled', 'label': 'factory-0-enabled', 'argv': ['/Users/runner/work/nanolang/nanolang/bin/nanoc_c', '/Users/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano', '-o', '/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/products/0-enabled'], 'cwd': '/Users/runner/work/nanolang/nanolang', 'timeout_seconds': 300, 'terminal': True, 'stage': 'process', 'tmpdir': '/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/tmp-enabled', 'executed': True, 'pid': 6093, 'exit_code': 1, 'elapsed_seconds': 192.145390959})",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/observer.py\", line 186, in main\n    measure(args, root, out, state)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/observer.py\", line 140, in measure\n    row = run(role, 'factory-'+str(index)+'-'+role,\n              [source/'bin/nanoc_c', source/'tests/selfhost_shadow_emitter.nano', '-o', target], 300)\n  File \"/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/observer.py\", line 107, in run\n    assert row['exit_code'] == 0 and not row.get('timed_out'), row\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'role': 'enabled', 'label': 'factory-0-enabled', 'argv': ['/Users/runner/work/nanolang/nanolang/bin/nanoc_c', '/Users/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano', '-o', '/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/products/0-enabled'], 'cwd': '/Users/runner/work/nanolang/nanolang', 'timeout_seconds': 300, 'terminal': True, 'stage': 'process', 'tmpdir': '/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/tmp-enabled', 'executed': True, 'pid': 6093, 'exit_code': 1, 'elapsed_seconds': 192.145390959}\n",
+    "label": "factory-0-enabled"
+  }
+}
