@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "old_selector_reproduced_failure": true,
+  "corrected_selector_accepted_expected_images": true,
+  "expected_images": [
+    "obj/test_env_record_storage",
+    "obj/test_private_value_copy",
+    "tests/test_eval"
+  ],
+  "unrelated_native_input": "tests/test_cond_comprehensive",
+  "unrelated_magic": "cffaedfe0c0000010000000002000000",
+  "unrelated_sha256": "3c556c22ed865fa6c3e836bb9a60c488a2dd6e94ef4e46774b0d05aaccd9bd67",
+  "test_program": "/usr/bin/true",
+  "actual_project_native_code_executed": false,
+  "release_accepted": false
+}

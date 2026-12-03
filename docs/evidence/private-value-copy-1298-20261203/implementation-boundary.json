@@ -7,7 +7,7 @@
     "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
     "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
     "tests/test_private_value_copy.c": "46dd7a269cc10f9a94b66132102f5f7a9d8b8bb79791752971605fc598b8e61a",
-    "scripts/qualify_private_value_copy.py": "8a675f11ac9ceb8e0ad082aa2b6278df4b5c3d2794ed2494a9c4b2e9534ee48c",
+    "scripts/qualify_private_value_copy.py": "31649bc9adf9d8605d6a03f83633db163a70c441e03d74c84eef2a9aa3c46caa",
     "scripts/capture_private_value_shell.py": "54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7",
     ".github/workflows/private-value-copy.yml": "4801e916e51c7da840e541434484db71d5438b1e4c5c8582bb46d7f70e198598",
     "Makefile.gnu": "2d63ed89172dd7d1c4dc8b98d8b56363ae23791964892807b4cc4d3619504241",
@@ -25,5 +25,6 @@
   "native_product_tests_executed": false,
   "measured_benefit_accepted": false,
   "adopted": false,
-  "release_accepted": false
+  "release_accepted": false,
+  "actual_claude_explicit_selector_approved": true
 }

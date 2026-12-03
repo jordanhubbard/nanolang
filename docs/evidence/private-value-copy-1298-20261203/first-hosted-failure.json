@@ -1,0 +1,30 @@
+{
+  "run_id": 47168582978,
+  "head_sha": "82e94bf9f75c8d2ea8e8f25e40c0da5893fd9489",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 144475405138,
+      "name": "Private Value copies (gcc, normal)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144475405483,
+      "name": "Private Value copies (gcc, san)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144475405533,
+      "name": "Private Value copies (clang, san)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144475405824,
+      "name": "Private Value copies (clang, normal)",
+      "conclusion": "failure"
+    }
+  ],
+  "failure": "My broad post-component selector admits unrelated tracked ARM64 Mach-O tests/test_cond_comprehensive; GNU nm refuses it. I retain the failed packets separately. I have no complete candidate or performance acceptance.",
+  "packet_download_in_progress": true,
+  "release_accepted": false
+}

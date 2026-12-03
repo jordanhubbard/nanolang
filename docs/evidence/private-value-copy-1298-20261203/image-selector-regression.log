@@ -1,0 +1,7 @@
+nm: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/tmpwop03233/source/obj/test_env_record_storage: no symbols
+nm: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/tmpwop03233/source/obj/test_private_value_copy: no symbols
+nm: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/tmpwop03233/source/tests/test_cond_comprehensive: file format not recognized
+nm: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/tmpwop03233/source/obj/test_private_value_copy: no symbols
+nm: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/tmpwop03233/source/obj/test_env_record_storage: no symbols
+nm: /home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/tmpwop03233/out/eval-images/baseline/test_eval: no symbols
+{"actual_project_native_code_executed": false, "corrected_selector_accepted_expected_images": true, "expected_images": ["obj/test_env_record_storage", "obj/test_private_value_copy", "tests/test_eval"], "old_selector_reproduced_failure": true, "release_accepted": false}

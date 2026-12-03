@@ -71,13 +71,12 @@ def prepared_source():
 
 def retain_component_images(source, out, role, profile):
     retained = {}
-    for path in sorted([*source.glob('tests/test_*'), *source.glob('obj/test_*')]):
-        if not path.is_file() or not os.access(path, os.X_OK):
-            continue
+    for name in ['obj/test_private_value_copy', 'obj/test_env_record_storage']:
+        path = source/name
+        assert path.is_file() and os.access(path, os.X_OK)
         with path.open('rb') as stream:
             magic = stream.read(4)
-        if magic not in [b'\x7fELF', b'\xcf\xfa\xed\xfe', b'\xfe\xed\xfa\xcf']:
-            continue
+        assert magic in [b'\x7fELF', b'\xcf\xfa\xed\xfe', b'\xfe\xed\xfa\xcf']
         relative = str(path.relative_to(source))
         destination = out/'original-images'/role/relative
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -89,6 +88,7 @@ def retain_component_images(source, out, role, profile):
         assert hashlib.sha256(destination.read_bytes()).hexdigest() == before
         retained[relative] = {'sha256': before, 'bytes': path.stat().st_size,
                               'retained': str(destination), 'asan_symbol': b'__asan_init' in symbols}
+        assert retained[relative]['asan_symbol'] == (profile == 'san')
     capture = json.loads((out/'eval-images'/role/'capture.json').read_text())
     captured = out/'eval-images'/role/'test_eval'
     assert capture['captured_before_execution'] is True
