@@ -16,6 +16,8 @@ def main():
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location('observer_data_only', args.repo / 'scripts/ci_selfhosted_compound_audit.py')
     observer = importlib.util.module_from_spec(spec); spec.loader.exec_module(observer)
+    spec = importlib.util.spec_from_file_location('reader_data_only', args.repo / 'docs/evidence/selfhosted-compound-audit-1322-20261203/read-candidate.py')
+    reader = importlib.util.module_from_spec(spec); spec.loader.exec_module(reader)
     rows = []
     for artifact, darwin in [(15677112692, False), (15677797485, True)]:
         metadata = json.loads((args.private_root / f'{artifact}.json').read_text())
@@ -33,6 +35,7 @@ def main():
             assert len(receipt['steps']) == 17 and all(s['exit_code'] == 0 for s in receipt['steps'])
             one = z.read(prefix + 'bin/nanoc_stage1.nvm'); two = z.read(prefix + 'bin/nanoc_stage2.nvm')
             assert one == two and observer.sha(two) == receipt['artifacts']['nanoc_stage2.nvm']
+            assert reader.module_import_paths(two) == set(receipt['hosts'])
             binary = z.read(prefix + 'bin/nanoc_stage2')
             assert observer.sha(binary) == receipt['artifacts']['nanoc_stage2']
             observer.native_image(binary, darwin)

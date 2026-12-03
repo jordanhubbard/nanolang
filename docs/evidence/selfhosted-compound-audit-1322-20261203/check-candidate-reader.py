@@ -53,7 +53,7 @@ def main():
             assert output.exists() == (control == 'unchanged'), control
             if control == 'late-machine':
                 assert b"struct.unpack_from('<H', data, 18)[0] == 62" in result.stderr
-                assert b"image_reader.image(files[f'case-{number}/program'], False)" in result.stderr
+                assert b"image_reader.image(files[f'case-{number}/program'], darwin)" in result.stderr
             rows.append(dict(control=control, exit_code=result.returncode, output_published=output.exists(),
                 mutated_image='case-38/program' if control == 'late-machine' else None))
     args.out.write_text(json.dumps(dict(fixture_artifact=15683545122, role='raw', controls=rows,
