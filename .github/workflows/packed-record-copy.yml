@@ -1,7 +1,7 @@
 name: Packed record metadata-copy components (not release acceptance)
 on:
   push:
-    branches: [fix/5.1-sdk-memcpy-1332-20261203]
+    branches: [work/5.1-current-packed-copy-1298-20261203, fix/5.1-sdk-memcpy-1332-20261203]
     paths:
       - .github/workflows/packed-record-copy.yml
       - scripts/qualify_short_record_names.py
