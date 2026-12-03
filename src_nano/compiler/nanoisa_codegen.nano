@@ -7703,7 +7703,7 @@ fn nisa_emit_compound_list(parser: Parser, call: ASTCall, name: string) -> strin
     return (+ text (nisa_line_imm "CALL_EXTERN" (int_to_string index)))
 }
 shadow nisa_emit_compound_list {
-    let text: string = (nanoisa_emit_nasm "fn main()->int{let xs:List<int>=(list_int_with_capacity 0) assert (list_int_is_empty xs) return (list_int_capacity xs)}")
+    let text: string = (nanoisa_emit_nasm "fn main()->int{let xs:List<int> = (list_int_with_capacity 0) assert (list_int_is_empty xs) return (list_int_capacity xs)}")
     assert nisa_ok
     assert (str_contains text "vm_list_reserve_empty\" void array int")
     assert (str_contains text "vm_list_capacity\" int array")

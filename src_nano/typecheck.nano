@@ -3366,17 +3366,17 @@ fn check_compound_list_call(parser: Parser, call: ASTCall, name: string, symbols
 }
 shadow check_compound_list_call {
     for source in [
-        "fn main()->bool{let xs:List<int>=(list_int_with_capacity 0) return (list_int_is_empty xs)}",
-        "enum Mode{Off,On} fn main()->int{let xs:List<Mode>=(list_Mode_with_capacity 1) return (list_Mode_capacity xs)}"
+        "fn main()->bool{let xs:List<int> = (list_int_with_capacity 0) return (list_int_is_empty xs)}",
+        "enum Mode{Off,On} fn main()->int{let xs:List<Mode> = (list_Mode_with_capacity 1) return (list_Mode_capacity xs)}"
     ] {
         let parser: Parser = (resource_test_parser source)
         assert (not parser.has_error)
         assert (not (typecheck_phase parser "compound.nano").had_error)
     }
     for source in [
-        "fn main()->int{let xs:List<int>=(list_int_with_capacity true) return 0}",
+        "fn main()->int{let xs:List<int> = (list_int_with_capacity true) return 0}",
         "fn main()->int{return (list_int_capacity)}",
-        "fn main()->bool{let xs:List<bool>=(list_bool_new) return (list_int_is_empty xs)}"
+        "fn main()->bool{let xs:List<bool> = (list_bool_new) return (list_int_is_empty xs)}"
     ] {
         let parser: Parser = (resource_test_parser source)
         assert (not parser.has_error)
@@ -7011,7 +7011,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
 }
 
 shadow check_expr_node {
-    let enum_list: Parser = (resource_test_parser "enum Mode{Off,On} fn main()->int{let xs:List<Mode>=(list_Mode_new) (list_Mode_push xs Mode.On) let result:Mode=(list_Mode_get xs 0) return 0}")
+    let enum_list: Parser = (resource_test_parser "enum Mode{Off,On} fn main()->int{let xs:List<Mode> = (list_Mode_new) (list_Mode_push xs Mode.On) let result:Mode=(list_Mode_get xs 0) return 0}")
     assert (not enum_list.has_error)
     assert (not (typecheck_phase enum_list "enum-list.nano").had_error)
     # I check record identity on qualified calls before either backend sees them.
