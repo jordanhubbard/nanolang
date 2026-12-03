@@ -1,0 +1,41 @@
+{
+  "kind": "publication-admission-proposal",
+  "cwd": "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+  "head": "944633283df4c37329014ece5716930c9b269d80",
+  "started_at": "2026-12-03T21:03:42.725960+00:00",
+  "seconds": 89.74707012101135,
+  "pid": 2288423,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "8b557593555bc0137b4c0478d386c83a629a8db7b9c3846c7742978fc8df74c1",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/proposal.md": "67261131e69b6a2e36666e9a644dcd8bc10134f7348f0053db8230bf955d109f",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/approved-publication-projection.json": "38d4e09bda53358d404c9bdf475bb7513ef653f22a5fd2ae7a207ca285f0f9b0",
+    "scripts/qualify_short_record_names.py": "12c976ce78711c31e1a0f7f766f7cd90b6fa9247a930b0b5d4a3952973bba272",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31",
+    ".github/workflows/packed-record-copy.yml": "e81c0e226270c9340a8539430deb98796398d93122cfc58f0110faa3c02c119c",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc"
+  },
+  "source_before_sha256": {
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/proposal.md": "67261131e69b6a2e36666e9a644dcd8bc10134f7348f0053db8230bf955d109f",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/approved-publication-projection.json": "38d4e09bda53358d404c9bdf475bb7513ef653f22a5fd2ae7a207ca285f0f9b0",
+    "scripts/qualify_short_record_names.py": "12c976ce78711c31e1a0f7f766f7cd90b6fa9247a930b0b5d4a3952973bba272",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31",
+    ".github/workflows/packed-record-copy.yml": "e81c0e226270c9340a8539430deb98796398d93122cfc58f0110faa3c02c119c",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc"
+  },
+  "sources_unchanged": true
+}

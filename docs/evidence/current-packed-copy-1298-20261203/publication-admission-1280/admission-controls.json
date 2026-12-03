@@ -1,0 +1,1173 @@
+{
+  "checks": [
+    {
+      "case": "historical-c01",
+      "passed": true
+    },
+    {
+      "case": "reviewed-944",
+      "passed": true
+    },
+    {
+      "case": "reviewed-branch-list-workflow",
+      "passed": true
+    },
+    {
+      "case": "delete:.github/workflows/release-publication.yml",
+      "refused": true
+    },
+    {
+      "case": "blob:.github/workflows/release-publication.yml",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:.github/workflows/release-publication.yml",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:.github/workflows/release-publication.yml",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/README.md",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/README.md",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/README.md",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/README.md",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-invocation.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-invocation.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-invocation.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-invocation.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-prompt.txt",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-prompt.txt",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-prompt.txt",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-prompt.txt",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-review.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-review.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-review.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-review.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/approved-claude-invocation.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/approved-claude-invocation.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/approved-claude-invocation.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/approved-claude-invocation.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/approved-claude-prompt.txt",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/approved-claude-prompt.txt",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/approved-claude-prompt.txt",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/approved-claude-prompt.txt",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/approved-claude-review.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/approved-claude-review.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/approved-claude-review.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/approved-claude-review.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/approved-review-schema.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/approved-review-schema.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/approved-review-schema.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/approved-review-schema.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/approved-source-status.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/approved-source-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/approved-source-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/approved-source-status.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/check-run-schema-after-full.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/check-run-schema-after-full.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/check-run-schema-after-full.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/check-run-schema-after-full.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/check-run-schema-before.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/check-run-schema-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/check-run-schema-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/check-run-schema-before.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/check-run-schema-original-gates.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/check-run-schema-original-gates.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/check-run-schema-original-gates.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/check-run-schema-original-gates.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/clarification-claude-review.md",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/clarification-claude-review.md",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/clarification-claude-review.md",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/clarification-claude-review.md",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-artifacts.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-artifacts.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-artifacts.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-artifacts.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-result.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-result.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-result.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-result.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-tests.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-tests.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin.zip",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin.zip",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin.zip",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin.zip",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-jobs.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-jobs.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-jobs.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-jobs.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-result.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-result.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-result.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-result.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-tests.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-tests.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux.zip",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux.zip",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux.zip",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux.zip",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-run.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-run.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-run.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-run.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-status.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/corrected-hosted-status.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/existing-release-gates-restored.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/existing-release-gates-restored.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/existing-release-gates-restored.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/existing-release-gates-restored.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/existing-release-gates.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/existing-release-gates.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/existing-release-gates.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/existing-release-gates.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/final-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/final-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/final-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/final-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/follow-tags-before.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/follow-tags-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/follow-tags-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/follow-tags-before.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/full-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/full-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/full-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/full-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-artifacts-final.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-artifacts-final.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-artifacts-final.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-artifacts-final.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-darwin-result.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-darwin-result.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-darwin-result.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-darwin-result.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-darwin-tests.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-darwin-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-darwin-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-darwin-tests.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-darwin.zip",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-darwin.zip",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-darwin.zip",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-darwin.zip",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-jobs-final.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-jobs-final.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-jobs-final.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-jobs-final.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-linux-result.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-linux-result.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-linux-result.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-linux-result.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-linux-tests.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-linux-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-linux-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-linux-tests.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-linux.zip",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-linux.zip",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-linux.zip",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-linux.zip",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-run-final.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-run-final.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-run-final.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-run-final.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/hosted-status.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/hosted-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/hosted-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/hosted-status.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/implementation-status.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/implementation-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/implementation-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/implementation-status.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/initial-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/initial-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/initial-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/initial-shell-tests.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/integrated-release-gates.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/integrated-release-gates.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/integrated-release-gates.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/integrated-release-gates.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/integration-status.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/integration-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/integration-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/integration-status.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/live-check-runs-all.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/live-check-runs-all.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/live-check-runs-all.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/live-check-runs-all.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/live-check-runs-latest.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/live-check-runs-latest.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/live-check-runs-latest.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/live-check-runs-latest.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/live-check-suites.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/live-check-suites.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/live-check-suites.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/live-check-suites.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/live-main-branch.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/live-main-branch.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/live-main-branch.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/live-main-branch.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/live-main-protection.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/live-main-protection.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/live-main-protection.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/live-main-protection.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/live-main-rules.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/live-main-rules.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/live-main-rules.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/live-main-rules.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/live-statuses.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/live-statuses.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/live-statuses.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/live-statuses.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/local-tag-before.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/local-tag-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/local-tag-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/local-tag-before.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/proposal-claude-review.md",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/proposal-claude-review.md",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/proposal-claude-review.md",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/proposal-claude-review.md",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/proposal.md",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/proposal.md",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/proposal.md",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/proposal.md",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/prototype-publication.py.txt",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/prototype-publication.py.txt",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/prototype-publication.py.txt",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/prototype-publication.py.txt",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/prototype-publish-handoff.py.txt",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/prototype-publish-handoff.py.txt",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/prototype-publish-handoff.py.txt",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/prototype-publish-handoff.py.txt",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/prototype-shell.patch",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/prototype-shell.patch",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/prototype-shell.patch",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/prototype-shell.patch",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/prototype-status.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/prototype-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/prototype-status.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/prototype-status.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/receipt-controls-after.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/receipt-controls-after.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/receipt-controls-after.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/receipt-controls-after.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/source-guards.json",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/source-guards.json",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/source-guards.json",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/source-guards.json",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/stale-receipt-before.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/stale-receipt-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/stale-receipt-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/stale-receipt-before.log",
+      "refused": true
+    },
+    {
+      "case": "delete:docs/evidence/publication-handoff-1280-20261202/utf8-before.log",
+      "refused": true
+    },
+    {
+      "case": "blob:docs/evidence/publication-handoff-1280-20261202/utf8-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:docs/evidence/publication-handoff-1280-20261202/utf8-before.log",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:docs/evidence/publication-handoff-1280-20261202/utf8-before.log",
+      "refused": true
+    },
+    {
+      "case": "delete:scripts/release.sh",
+      "refused": true
+    },
+    {
+      "case": "blob:scripts/release.sh",
+      "refused": true
+    },
+    {
+      "case": "mode-100644:scripts/release.sh",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:scripts/release.sh",
+      "refused": true
+    },
+    {
+      "case": "delete:skills/releasing/SKILL.md",
+      "refused": true
+    },
+    {
+      "case": "blob:skills/releasing/SKILL.md",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:skills/releasing/SKILL.md",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:skills/releasing/SKILL.md",
+      "refused": true
+    },
+    {
+      "case": "delete:skills/releasing/lib/publication.py",
+      "refused": true
+    },
+    {
+      "case": "blob:skills/releasing/lib/publication.py",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:skills/releasing/lib/publication.py",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:skills/releasing/lib/publication.py",
+      "refused": true
+    },
+    {
+      "case": "delete:skills/releasing/publish_handoff.py",
+      "refused": true
+    },
+    {
+      "case": "blob:skills/releasing/publish_handoff.py",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:skills/releasing/publish_handoff.py",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:skills/releasing/publish_handoff.py",
+      "refused": true
+    },
+    {
+      "case": "delete:tests/test_release_publication.py",
+      "refused": true
+    },
+    {
+      "case": "blob:tests/test_release_publication.py",
+      "refused": true
+    },
+    {
+      "case": "mode-100755:tests/test_release_publication.py",
+      "refused": true
+    },
+    {
+      "case": "mode-120000:tests/test_release_publication.py",
+      "refused": true
+    },
+    {
+      "case": "extra:docs/evidence/publication-handoff-1280-20261202/extra.json",
+      "refused": true
+    },
+    {
+      "case": "extra:skills/releasing/extra.py",
+      "refused": true
+    },
+    {
+      "case": "extra:.github/workflows/release-publication-extra.yml",
+      "refused": true
+    },
+    {
+      "case": "partial:tests/test_release_publication.py",
+      "refused": true
+    },
+    {
+      "case": "partial:scripts/release.sh",
+      "refused": true
+    },
+    {
+      "case": "partial:docs/evidence/publication-handoff-1280-20261202/README.md",
+      "refused": true
+    },
+    {
+      "case": "unrelated-source",
+      "refused": true
+    },
+    {
+      "case": "non-packed",
+      "refused": true
+    },
+    {
+      "case": "introduced-member-in-old",
+      "refused": true
+    },
+    {
+      "case": "tampered-pin",
+      "refused": true
+    },
+    {
+      "case": "unreviewed-workflow",
+      "refused": true
+    },
+    {
+      "case": "renamed-evidence",
+      "refused": true
+    },
+    {
+      "case": "tampered-embedded-projection",
+      "refused": true
+    },
+    {
+      "case": "unreviewed-workflow-mode",
+      "refused": true
+    },
+    {
+      "case": "exclusive-copy",
+      "passed": true
+    },
+    {
+      "case": "copied-fixture-after-mutation",
+      "refused": true
+    },
+    {
+      "case": "existing-destination-file",
+      "refused": true
+    },
+    {
+      "case": "existing-dangling-symlink",
+      "refused": true
+    },
+    {
+      "case": "tracked-destination",
+      "refused": true
+    },
+    {
+      "case": "wrong-source-blob",
+      "refused": true
+    },
+    {
+      "case": "symlink-source",
+      "refused": true
+    }
+  ],
+  "total_checks": 288,
+  "original_module_ast_recovered_exactly": true,
+  "original_assertions_targets_budgets_and_guards_unchanged": true,
+  "projection_entries": 66,
+  "projection_sha256": "893f316add84eb76561d2ddd36dd0ab740f5192dfd07df7c469da1a0823dd978",
+  "source_copy_receipt": {
+    "fixture": "tests/test_release_publication.py",
+    "git_blob": "be36641174eae130f4ef8e32db3bdf6c518d6700",
+    "sha256": "118c8e72c0fd51aaf2351dfc11471c1a83ee913111da86339ec4594940e6501e",
+    "bytes": 35510,
+    "baseline_old_absent": true,
+    "baseline_tracked_absent": true,
+    "source_regular": true,
+    "destination_exclusively_created": true
+  },
+  "workflow_blobs_verified_with_git": true,
+  "native_execution": false
+}
