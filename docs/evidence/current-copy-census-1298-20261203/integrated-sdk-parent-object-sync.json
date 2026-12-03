@@ -1,0 +1,19 @@
+{
+  "commit": "b0dd8c7e50ddc0e4bcc1a91725716896ec914c41",
+  "object_bytes": 1226,
+  "object_sha1_verified_by_python_and_git": true,
+  "provider_verification": "valid",
+  "local_signature_verification_performed": false,
+  "remote_ref_api_verified": true,
+  "remote_tracking_ref": "refs/remotes/origin/work/5.1-current-packed-copy-1298-20261203",
+  "previous_tracking_oid": "059f856c35a85919f3d1c257b6d141170bdc4a08",
+  "updated_tracking_oid": "b0dd8c7e50ddc0e4bcc1a91725716896ec914c41",
+  "compare_and_swap_update": true,
+  "active_head_unchanged": "230e0a0533da4a52f200ff59b7dcbf10f3ed00d4",
+  "working_tree_unchanged": true,
+  "existing_tree_and_parents_verified": true,
+  "pack_rebuild": false,
+  "repository_settings_changed": false,
+  "native_execution": false,
+  "accepted_release": false
+}

@@ -1,0 +1,9 @@
+{
+  "previous_reader_sha256": "e2dc45a7cd3dadd78c3f7ce24d80ba4d18dbe3bd3c2d6d38f982dfc60060a20c",
+  "previous_reader_path": "docs/evidence/current-copy-census-1298-20261203/read-integrated-sdk-components.py",
+  "head": "230e0a0533da4a52f200ff59b7dcbf10f3ed00d4",
+  "run": 47070192371,
+  "only_head_and_run_constants_changed": true,
+  "all_frozen_assertions_and_final_guard_retained": true,
+  "native_execution": false
+}

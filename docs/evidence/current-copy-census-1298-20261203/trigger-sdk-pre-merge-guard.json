@@ -1,0 +1,66 @@
+{
+  "head": "230e0a0533da4a52f200ff59b7dcbf10f3ed00d4",
+  "base": "b0dd8c7e50ddc0e4bcc1a91725716896ec914c41",
+  "base_branch": "work/5.1-current-packed-copy-1298-20261203",
+  "mergeable": true,
+  "checks": [
+    {
+      "id": 144127421750,
+      "name": "GitGuardian Security Checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144127382540,
+      "name": "NanoCore proof gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144127382188,
+      "name": "NanoCore implementation bridge",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144127321676,
+      "name": "NanoCore implementation bridge",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144127321600,
+      "name": "My packed record copies (clang, normal)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144127321316,
+      "name": "My packed record copies (gcc, san)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144127321312,
+      "name": "My packed record copies (clang, san)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144127321027,
+      "name": "NanoCore proof gate",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144127320960,
+      "name": "My packed record copies (gcc, normal)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "complete_paged_check_observation": true,
+  "all_observed_checks_successful": true,
+  "required_component_names_present": true,
+  "accepted_main_or_release": false
+}
