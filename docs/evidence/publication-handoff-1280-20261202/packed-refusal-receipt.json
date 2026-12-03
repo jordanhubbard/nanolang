@@ -1,0 +1,48 @@
+{
+  "run": 47195606332,
+  "head": "944633283df4c37329014ece5716930c9b269d80",
+  "targeted_component_packets": [
+    {
+      "artifact": 15770467813,
+      "name": "packed-record-copy-gcc-normal-944633283df4c37329014ece5716930c9b269d80",
+      "zip_bytes": 355,
+      "sha256": "8606faf714986d9cea240066550ee7f4670a604e28b964a09a5c86ceba696453",
+      "members": [
+        "admission-initial.json"
+      ]
+    },
+    {
+      "artifact": 15770087019,
+      "name": "packed-record-copy-clang-san-944633283df4c37329014ece5716930c9b269d80",
+      "zip_bytes": 357,
+      "sha256": "441f6119baa790a695a4d01b2042a381faf0ff3a1b7ee3b081bf312ae96f3cc8",
+      "members": [
+        "admission-initial.json"
+      ]
+    },
+    {
+      "artifact": 15770011742,
+      "name": "packed-record-copy-gcc-san-944633283df4c37329014ece5716930c9b269d80",
+      "zip_bytes": 357,
+      "sha256": "1d5121c0562fdc29659aca3e46c6167ea666e53cd90fb1f8a5bd1565e59d2826",
+      "members": [
+        "admission-initial.json"
+      ]
+    },
+    {
+      "artifact": 15769612139,
+      "name": "packed-record-copy-clang-normal-944633283df4c37329014ece5716930c9b269d80",
+      "zip_bytes": 357,
+      "sha256": "d090e3915d87420beb75ca7c4964593e65c9af51331031a0a166b12228d7eb97",
+      "members": [
+        "admission-initial.json"
+      ]
+    }
+  ],
+  "targeted_component_archive_bytes": 1426,
+  "refusal": "My experiment source allowlist rejects the newly landed publication helper and evidence before packed-copy component commands.",
+  "raw_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/packed-post-publication-47195606332",
+  "component_runtime_accepted": false,
+  "release_accepted": false,
+  "all_original_assertions_and_deadlines_unchanged": true
+}

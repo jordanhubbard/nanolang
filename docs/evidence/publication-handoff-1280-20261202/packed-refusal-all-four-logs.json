@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/packed-post-publication-47195606332/gcc-normal-job.log",
+    "sha256": "288c495f6324844e0c073f90e623da7116a959c1ae03a43b672a5e2c27c6a43a",
+    "source_admission_refusal": true,
+    "retained": "packed-refusal-gcc-normal-job.log.gz",
+    "compressed_sha256": "7bf2e615ab5e6cc2ab11fb917c25291908810749849dc82ab1988d84922396a3"
+  },
+  {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/packed-post-publication-47195606332/144572727528-job.log",
+    "sha256": "f866a101e1f20ccb3998bfe83c7fcacd4d961d6ac075ba86dcb4d2e160ae360c",
+    "source_admission_refusal": true,
+    "retained": "packed-refusal-144572727528-job.log.gz",
+    "compressed_sha256": "438ccd8383237dcd747a83f05996f09ffa80dff84a14e85158b659ad310f670f"
+  },
+  {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/packed-post-publication-47195606332/144572728187-job.log",
+    "sha256": "5e1f17dae9c339acd2bd9a23add675fc4c7f51d3bdaf6b6e8e62eec7772c6969",
+    "source_admission_refusal": true,
+    "retained": "packed-refusal-144572728187-job.log.gz",
+    "compressed_sha256": "e6db623236c41cf953feccff6264a125d325a967bbe65cbf833e84983e9c36d3"
+  },
+  {
+    "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/packed-post-publication-47195606332/144572728309-job.log",
+    "sha256": "8a7b8d04589375715c71acd8bf19499a673712eb20aac088f0bc6fd4573e2836",
+    "source_admission_refusal": true,
+    "retained": "packed-refusal-144572728309-job.log.gz",
+    "compressed_sha256": "3bbcb96d559122036d6214c8fe965fbc333d8865a371c34a626f28c54da9b31a"
+  }
+]

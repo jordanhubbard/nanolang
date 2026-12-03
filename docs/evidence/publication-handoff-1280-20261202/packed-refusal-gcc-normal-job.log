@@ -1,0 +1,1072 @@
+﻿2026-12-03T20:24:34.4669662Z Current runner version: '2.338.2'
+2026-12-03T20:24:34.4704580Z ##[group]Runner Image Provisioner
+2026-12-03T20:24:34.4705885Z Hosted Compute Agent
+2026-12-03T20:24:34.4706981Z Version: 20261111.635
+2026-12-03T20:24:34.4708217Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T20:24:34.4709810Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T20:24:34.4711166Z Worker ID: {ae9391fb-5e84-455c-b6ad-fb505edef9da}
+2026-12-03T20:24:34.4712411Z Region: eastus
+2026-12-03T20:24:34.4713526Z Cloud: Azure
+2026-12-03T20:24:34.4714477Z ##[endgroup]
+2026-12-03T20:24:34.4716965Z ##[group]Operating System
+2026-12-03T20:24:34.4718061Z Ubuntu
+2026-12-03T20:24:34.4719215Z 26.04.1
+2026-12-03T20:24:34.4720246Z LTS
+2026-12-03T20:24:34.4721118Z ##[endgroup]
+2026-12-03T20:24:34.4722121Z ##[group]Runner Image
+2026-12-03T20:24:34.4723294Z Image: ubuntu-26.04
+2026-12-03T20:24:34.4724312Z Version: 20261122.9.1
+2026-12-03T20:24:34.4726490Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-03T20:24:34.4729442Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-03T20:24:34.4731158Z ##[endgroup]
+2026-12-03T20:24:34.4733117Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T20:24:34.4735833Z Contents: read
+2026-12-03T20:24:34.4736829Z Metadata: read
+2026-12-03T20:24:34.4737773Z ##[endgroup]
+2026-12-03T20:24:34.4740970Z Secret source: Actions
+2026-12-03T20:24:34.4742744Z Cache mode: write
+2026-12-03T20:24:34.4743970Z Prepare workflow directory
+2026-12-03T20:24:34.5237314Z Prepare all required actions
+2026-12-03T20:24:34.5343834Z Getting action download info
+2026-12-03T20:24:34.8411073Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-03T20:24:34.9331864Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-03T20:24:35.1403686Z Complete job name: My packed record copies (gcc, normal)
+2026-12-03T20:24:35.2284551Z ##[group]Run test 'github-hosted' = github-hosted
+2026-12-03T20:24:35.2285425Z [36;1mtest 'github-hosted' = github-hosted[0m
+2026-12-03T20:24:35.2322222Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:24:35.2323147Z ##[endgroup]
+2026-12-03T20:24:35.2655338Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-03T20:24:35.2656221Z with:
+2026-12-03T20:24:35.2656707Z   persist-credentials: false
+2026-12-03T20:24:35.2657311Z   sparse-checkout-cone-mode: false
+2026-12-03T20:24:35.2659013Z   sparse-checkout: /*
+!/docs/evidence/*
+/docs/evidence/capture-complete-hosted-20261122/
+/docs/evidence/gas246-identified-x86-20261121/
+/docs/evidence/gas246-regression-20261121/
+
+2026-12-03T20:24:35.2660596Z   repository: jordanhubbard/nanolang
+2026-12-03T20:24:35.2664726Z   token: ***
+2026-12-03T20:24:35.2665211Z   ssh-strict: true
+2026-12-03T20:24:35.2665706Z   ssh-user: git
+2026-12-03T20:24:35.2666182Z   clean: true
+2026-12-03T20:24:35.2666659Z   fetch-depth: 1
+2026-12-03T20:24:35.2667165Z   fetch-tags: false
+2026-12-03T20:24:35.2667657Z   show-progress: true
+2026-12-03T20:24:35.2668152Z   lfs: false
+2026-12-03T20:24:35.2668739Z   submodules: false
+2026-12-03T20:24:35.2669252Z   set-safe-directory: true
+2026-12-03T20:24:35.2669843Z   allow-unsafe-pr-checkout: false
+2026-12-03T20:24:35.2670443Z ##[endgroup]
+2026-12-03T20:24:35.5483333Z Syncing repository: jordanhubbard/nanolang
+2026-12-03T20:24:35.5485180Z ##[group]Getting Git version info
+2026-12-03T20:24:35.5485923Z Working directory is '/home/runner/work/nanolang/nanolang'
+2026-12-03T20:24:35.5486959Z [command]/usr/bin/git version
+2026-12-03T20:24:35.5489260Z git version 2.56.1
+2026-12-03T20:24:35.5511015Z ##[endgroup]
+2026-12-03T20:24:35.5524645Z Temporarily overriding HOME='/home/runner/work/_temp/658fbc36-a3f2-47e9-a530-7a768a1b57ee' before making global git config changes
+2026-12-03T20:24:35.5526553Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:24:35.5529092Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nanolang/nanolang
+2026-12-03T20:24:35.5608456Z Deleting the contents of '/home/runner/work/nanolang/nanolang'
+2026-12-03T20:24:35.5612325Z ##[group]Determining repository object format
+2026-12-03T20:24:35.5619691Z ##[endgroup]
+2026-12-03T20:24:35.5621222Z ##[group]Initializing the repository
+2026-12-03T20:24:35.5629434Z [command]/usr/bin/git init /home/runner/work/nanolang/nanolang
+2026-12-03T20:24:35.5734920Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T20:24:35.5736821Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T20:24:35.5738177Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T20:24:35.5739322Z hint: call:
+2026-12-03T20:24:35.5823702Z hint:
+2026-12-03T20:24:35.5824936Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T20:24:35.5826306Z hint:
+2026-12-03T20:24:35.5827329Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T20:24:35.5829344Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T20:24:35.5830741Z hint:
+2026-12-03T20:24:35.5831546Z hint: 	git branch -m <name>
+2026-12-03T20:24:35.5832448Z hint:
+2026-12-03T20:24:35.5833587Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T20:24:35.5835462Z Initialized empty Git repository in /home/runner/work/nanolang/nanolang/.git/
+2026-12-03T20:24:35.5838620Z [command]/usr/bin/git remote add origin https://github.com/jordanhubbard/nanolang
+2026-12-03T20:24:35.5841497Z ##[endgroup]
+2026-12-03T20:24:35.5842314Z ##[group]Disabling automatic garbage collection
+2026-12-03T20:24:35.5843059Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T20:24:35.5853996Z ##[endgroup]
+2026-12-03T20:24:35.5855394Z ##[group]Setting up auth
+2026-12-03T20:24:35.5856300Z Removing SSH command configuration
+2026-12-03T20:24:35.5861511Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:24:35.5893672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:24:35.6290007Z Removing HTTP extra header
+2026-12-03T20:24:35.6296061Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:24:35.6329153Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:24:35.6587499Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:24:35.6593597Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:24:35.6626209Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:24:35.6894633Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T20:24:35.6933019Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nanolang/nanolang/.git.path /home/runner/work/_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:35.6965767Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nanolang/nanolang/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:35.7004487Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:35.7039626Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:35.7068589Z ##[endgroup]
+2026-12-03T20:24:35.7069984Z ##[group]Fetching the repository
+2026-12-03T20:24:35.7078846Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +944633283df4c37329014ece5716930c9b269d80:refs/remotes/origin/work/5.1-current-packed-copy-1298-20261203
+2026-12-03T20:24:37.0571687Z From https://github.com/jordanhubbard/nanolang
+2026-12-03T20:24:37.0574840Z  * [new ref]         944633283df4c37329014ece5716930c9b269d80 -> origin/work/5.1-current-packed-copy-1298-20261203
+2026-12-03T20:24:37.0583450Z [command]/usr/bin/git branch --list --remote origin/work/5.1-current-packed-copy-1298-20261203
+2026-12-03T20:24:37.0609949Z   origin/work/5.1-current-packed-copy-1298-20261203
+2026-12-03T20:24:37.0618088Z [command]/usr/bin/git rev-parse refs/remotes/origin/work/5.1-current-packed-copy-1298-20261203
+2026-12-03T20:24:37.0640041Z 944633283df4c37329014ece5716930c9b269d80
+2026-12-03T20:24:37.0646636Z ##[endgroup]
+2026-12-03T20:24:37.0648949Z ##[group]Determining the checkout info
+2026-12-03T20:24:37.0651298Z ##[endgroup]
+2026-12-03T20:24:37.0653545Z ##[group]Setting up sparse checkout
+2026-12-03T20:24:37.0655156Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-03T20:24:37.0683710Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-03T20:24:37.0704357Z .git/info/sparse-checkout
+2026-12-03T20:24:37.0712343Z ##[endgroup]
+2026-12-03T20:24:37.0714374Z ##[group]Checking out the ref
+2026-12-03T20:24:37.0717833Z [command]/usr/bin/git checkout --progress --force -B work/5.1-current-packed-copy-1298-20261203 refs/remotes/origin/work/5.1-current-packed-copy-1298-20261203
+2026-12-03T20:24:38.5843647Z Updating index flags:  44% (299147/677843)
+2026-12-03T20:24:38.6051534Z Updating index flags:  45% (305030/677843)
+2026-12-03T20:24:38.6281830Z Updating index flags:  46% (311808/677843)
+2026-12-03T20:24:38.6509024Z Updating index flags:  47% (318587/677843)
+2026-12-03T20:24:38.6758687Z Updating index flags:  48% (325365/677843)
+2026-12-03T20:24:38.6967184Z Updating index flags:  49% (332144/677843)
+2026-12-03T20:24:38.7128579Z Updating index flags:  50% (338922/677843)
+2026-12-03T20:24:38.7287977Z Updating index flags:  51% (345700/677843)
+2026-12-03T20:24:38.7447231Z Updating index flags:  52% (352479/677843)
+2026-12-03T20:24:38.7609044Z Updating index flags:  53% (359257/677843)
+2026-12-03T20:24:38.7787189Z Updating index flags:  54% (366036/677843)
+2026-12-03T20:24:38.7962837Z Updating index flags:  55% (372814/677843)
+2026-12-03T20:24:38.8133220Z Updating index flags:  56% (379593/677843)
+2026-12-03T20:24:38.8301669Z Updating index flags:  57% (386371/677843)
+2026-12-03T20:24:38.8463179Z Updating index flags:  58% (393149/677843)
+2026-12-03T20:24:38.8618805Z Updating index flags:  59% (399928/677843)
+2026-12-03T20:24:38.8798919Z Updating index flags:  60% (406706/677843)
+2026-12-03T20:24:38.8972773Z Updating index flags:  61% (413485/677843)
+2026-12-03T20:24:38.9141027Z Updating index flags:  62% (420263/677843)
+2026-12-03T20:24:38.9303091Z Updating index flags:  63% (427042/677843)
+2026-12-03T20:24:38.9463664Z Updating index flags:  64% (433820/677843)
+2026-12-03T20:24:38.9624494Z Updating index flags:  65% (440598/677843)
+2026-12-03T20:24:38.9780515Z Updating index flags:  66% (447377/677843)
+2026-12-03T20:24:38.9935617Z Updating index flags:  67% (454155/677843)
+2026-12-03T20:24:39.0093952Z Updating index flags:  68% (460934/677843)
+2026-12-03T20:24:39.0253365Z Updating index flags:  69% (467712/677843)
+2026-12-03T20:24:39.0418900Z Updating index flags:  70% (474491/677843)
+2026-12-03T20:24:39.0589819Z Updating index flags:  71% (481269/677843)
+2026-12-03T20:24:39.0758752Z Updating index flags:  72% (488047/677843)
+2026-12-03T20:24:39.0959257Z Updating index flags:  73% (494826/677843)
+2026-12-03T20:24:39.1129991Z Updating index flags:  74% (501604/677843)
+2026-12-03T20:24:39.1286097Z Updating index flags:  75% (508383/677843)
+2026-12-03T20:24:39.1441599Z Updating index flags:  76% (515161/677843)
+2026-12-03T20:24:39.1598135Z Updating index flags:  77% (521940/677843)
+2026-12-03T20:24:39.1753356Z Updating index flags:  78% (528718/677843)
+2026-12-03T20:24:39.1909280Z Updating index flags:  79% (535496/677843)
+2026-12-03T20:24:39.2065650Z Updating index flags:  80% (542275/677843)
+2026-12-03T20:24:39.2229022Z Updating index flags:  81% (549053/677843)
+2026-12-03T20:24:39.2389487Z Updating index flags:  82% (555832/677843)
+2026-12-03T20:24:39.2547718Z Updating index flags:  83% (562610/677843)
+2026-12-03T20:24:39.2707599Z Updating index flags:  84% (569389/677843)
+2026-12-03T20:24:39.2866394Z Updating index flags:  85% (576167/677843)
+2026-12-03T20:24:39.3026275Z Updating index flags:  86% (582945/677843)
+2026-12-03T20:24:39.3180503Z Updating index flags:  87% (589724/677843)
+2026-12-03T20:24:39.3334161Z Updating index flags:  88% (596502/677843)
+2026-12-03T20:24:39.3498732Z Updating index flags:  89% (603281/677843)
+2026-12-03T20:24:39.3659487Z Updating index flags:  90% (610059/677843)
+2026-12-03T20:24:39.3824479Z Updating index flags:  91% (616838/677843)
+2026-12-03T20:24:39.3990832Z Updating index flags:  92% (623616/677843)
+2026-12-03T20:24:39.4150634Z Updating index flags:  93% (630394/677843)
+2026-12-03T20:24:39.4301757Z Updating index flags:  94% (637173/677843)
+2026-12-03T20:24:39.4451243Z Updating index flags:  95% (643951/677843)
+2026-12-03T20:24:39.4603922Z Updating index flags:  96% (650730/677843)
+2026-12-03T20:24:39.4765057Z Updating index flags:  97% (657508/677843)
+2026-12-03T20:24:39.4918757Z Updating index flags:  98% (664287/677843)
+2026-12-03T20:24:39.5062765Z Updating index flags:  99% (671065/677843)
+2026-12-03T20:24:39.5063497Z Updating index flags: 100% (677843/677843)
+2026-12-03T20:24:39.5064199Z Updating index flags: 100% (677843/677843), done.
+2026-12-03T20:24:44.6659281Z Updating files:   0% (1/6279)
+2026-12-03T20:24:44.6716324Z Updating files:   1% (63/6279)
+2026-12-03T20:24:44.6767326Z Updating files:   2% (126/6279)
+2026-12-03T20:24:44.6817038Z Updating files:   3% (189/6279)
+2026-12-03T20:24:44.6874517Z Updating files:   4% (252/6279)
+2026-12-03T20:24:44.6934322Z Updating files:   5% (314/6279)
+2026-12-03T20:24:44.6989189Z Updating files:   6% (377/6279)
+2026-12-03T20:24:44.7034436Z Updating files:   7% (440/6279)
+2026-12-03T20:24:44.7080694Z Updating files:   8% (503/6279)
+2026-12-03T20:24:44.7267416Z Updating files:   9% (566/6279)
+2026-12-03T20:24:44.7525333Z Updating files:  10% (628/6279)
+2026-12-03T20:24:44.7888970Z Updating files:  11% (691/6279)
+2026-12-03T20:24:44.8234351Z Updating files:  12% (754/6279)
+2026-12-03T20:24:44.8306385Z Updating files:  13% (817/6279)
+2026-12-03T20:24:44.8344154Z Updating files:  14% (880/6279)
+2026-12-03T20:24:44.8381092Z Updating files:  15% (942/6279)
+2026-12-03T20:24:44.8406543Z Updating files:  16% (1005/6279)
+2026-12-03T20:24:44.8428728Z Updating files:  17% (1068/6279)
+2026-12-03T20:24:44.8460479Z Updating files:  18% (1131/6279)
+2026-12-03T20:24:44.8487391Z Updating files:  19% (1194/6279)
+2026-12-03T20:24:44.8511155Z Updating files:  20% (1256/6279)
+2026-12-03T20:24:44.8532773Z Updating files:  21% (1319/6279)
+2026-12-03T20:24:44.8558738Z Updating files:  22% (1382/6279)
+2026-12-03T20:24:44.9029180Z Updating files:  23% (1445/6279)
+2026-12-03T20:24:44.9097787Z Updating files:  24% (1507/6279)
+2026-12-03T20:24:44.9142951Z Updating files:  25% (1570/6279)
+2026-12-03T20:24:44.9185996Z Updating files:  26% (1633/6279)
+2026-12-03T20:24:44.9213870Z Updating files:  27% (1696/6279)
+2026-12-03T20:24:44.9249046Z Updating files:  28% (1759/6279)
+2026-12-03T20:24:44.9282081Z Updating files:  29% (1821/6279)
+2026-12-03T20:24:44.9345736Z Updating files:  30% (1884/6279)
+2026-12-03T20:24:44.9381471Z Updating files:  31% (1947/6279)
+2026-12-03T20:24:44.9415019Z Updating files:  32% (2010/6279)
+2026-12-03T20:24:44.9446434Z Updating files:  33% (2073/6279)
+2026-12-03T20:24:44.9476418Z Updating files:  34% (2135/6279)
+2026-12-03T20:24:44.9505796Z Updating files:  35% (2198/6279)
+2026-12-03T20:24:44.9535353Z Updating files:  36% (2261/6279)
+2026-12-03T20:24:44.9569069Z Updating files:  37% (2324/6279)
+2026-12-03T20:24:44.9603762Z Updating files:  38% (2387/6279)
+2026-12-03T20:24:44.9646275Z Updating files:  39% (2449/6279)
+2026-12-03T20:24:44.9687413Z Updating files:  40% (2512/6279)
+2026-12-03T20:24:44.9732553Z Updating files:  41% (2575/6279)
+2026-12-03T20:24:44.9781995Z Updating files:  42% (2638/6279)
+2026-12-03T20:24:44.9830372Z Updating files:  43% (2700/6279)
+2026-12-03T20:24:44.9894390Z Updating files:  44% (2763/6279)
+2026-12-03T20:24:44.9944473Z Updating files:  45% (2826/6279)
+2026-12-03T20:24:44.9987114Z Updating files:  46% (2889/6279)
+2026-12-03T20:24:45.0049171Z Updating files:  47% (2952/6279)
+2026-12-03T20:24:45.0087767Z Updating files:  48% (3014/6279)
+2026-12-03T20:24:45.0129676Z Updating files:  49% (3077/6279)
+2026-12-03T20:24:45.0160571Z Updating files:  50% (3140/6279)
+2026-12-03T20:24:45.0207373Z Updating files:  51% (3203/6279)
+2026-12-03T20:24:45.0256197Z Updating files:  52% (3266/6279)
+2026-12-03T20:24:45.0296799Z Updating files:  53% (3328/6279)
+2026-12-03T20:24:45.0344656Z Updating files:  54% (3391/6279)
+2026-12-03T20:24:45.0369269Z Updating files:  55% (3454/6279)
+2026-12-03T20:24:45.0418005Z Updating files:  56% (3517/6279)
+2026-12-03T20:24:45.0511624Z Updating files:  57% (3580/6279)
+2026-12-03T20:24:45.0555672Z Updating files:  58% (3642/6279)
+2026-12-03T20:24:45.0622170Z Updating files:  59% (3705/6279)
+2026-12-03T20:24:45.0648503Z Updating files:  60% (3768/6279)
+2026-12-03T20:24:45.0690660Z Updating files:  61% (3831/6279)
+2026-12-03T20:24:45.0731415Z Updating files:  62% (3893/6279)
+2026-12-03T20:24:45.0765023Z Updating files:  63% (3956/6279)
+2026-12-03T20:24:45.0790903Z Updating files:  64% (4019/6279)
+2026-12-03T20:24:45.0819493Z Updating files:  65% (4082/6279)
+2026-12-03T20:24:45.0864541Z Updating files:  66% (4145/6279)
+2026-12-03T20:24:45.0918976Z Updating files:  67% (4207/6279)
+2026-12-03T20:24:45.0970889Z Updating files:  68% (4270/6279)
+2026-12-03T20:24:45.1015380Z Updating files:  69% (4333/6279)
+2026-12-03T20:24:45.1058845Z Updating files:  70% (4396/6279)
+2026-12-03T20:24:45.1095575Z Updating files:  71% (4459/6279)
+2026-12-03T20:24:45.1130004Z Updating files:  72% (4521/6279)
+2026-12-03T20:24:45.1165791Z Updating files:  73% (4584/6279)
+2026-12-03T20:24:45.1201602Z Updating files:  74% (4647/6279)
+2026-12-03T20:24:45.1238993Z Updating files:  75% (4710/6279)
+2026-12-03T20:24:45.1277501Z Updating files:  76% (4773/6279)
+2026-12-03T20:24:45.1322397Z Updating files:  77% (4835/6279)
+2026-12-03T20:24:45.1366594Z Updating files:  78% (4898/6279)
+2026-12-03T20:24:45.1406831Z Updating files:  79% (4961/6279)
+2026-12-03T20:24:45.1442321Z Updating files:  80% (5024/6279)
+2026-12-03T20:24:45.1482677Z Updating files:  81% (5086/6279)
+2026-12-03T20:24:45.1520895Z Updating files:  82% (5149/6279)
+2026-12-03T20:24:45.1563414Z Updating files:  83% (5212/6279)
+2026-12-03T20:24:45.1616177Z Updating files:  84% (5275/6279)
+2026-12-03T20:24:45.1657502Z Updating files:  85% (5338/6279)
+2026-12-03T20:24:45.1695522Z Updating files:  86% (5400/6279)
+2026-12-03T20:24:45.1736313Z Updating files:  87% (5463/6279)
+2026-12-03T20:24:45.1780295Z Updating files:  88% (5526/6279)
+2026-12-03T20:24:45.1818782Z Updating files:  89% (5589/6279)
+2026-12-03T20:24:45.1852821Z Updating files:  90% (5652/6279)
+2026-12-03T20:24:45.1891182Z Updating files:  91% (5714/6279)
+2026-12-03T20:24:45.1927727Z Updating files:  92% (5777/6279)
+2026-12-03T20:24:45.1976760Z Updating files:  93% (5840/6279)
+2026-12-03T20:24:45.2012256Z Updating files:  94% (5903/6279)
+2026-12-03T20:24:45.2044746Z Updating files:  95% (5966/6279)
+2026-12-03T20:24:45.2068502Z Updating files:  96% (6028/6279)
+2026-12-03T20:24:45.2128919Z Updating files:  97% (6091/6279)
+2026-12-03T20:24:45.2164923Z Updating files:  98% (6154/6279)
+2026-12-03T20:24:45.2216003Z Updating files:  99% (6217/6279)
+2026-12-03T20:24:45.2216447Z Updating files: 100% (6279/6279)
+2026-12-03T20:24:45.2216879Z Updating files: 100% (6279/6279), done.
+2026-12-03T20:24:45.8627492Z Switched to a new branch 'work/5.1-current-packed-copy-1298-20261203'
+2026-12-03T20:24:45.8633703Z branch 'work/5.1-current-packed-copy-1298-20261203' set up to track 'origin/work/5.1-current-packed-copy-1298-20261203'.
+2026-12-03T20:24:45.8776601Z ##[endgroup]
+2026-12-03T20:24:45.8830725Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T20:24:45.8858211Z 944633283df4c37329014ece5716930c9b269d80
+2026-12-03T20:24:45.8867898Z ##[group]Removing auth
+2026-12-03T20:24:45.8868740Z Removing SSH command configuration
+2026-12-03T20:24:45.8872356Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:24:45.8905854Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:24:46.0240349Z Removing HTTP extra header
+2026-12-03T20:24:46.0246275Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:24:46.0287894Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:24:46.1603562Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:24:46.1608156Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:24:46.1635937Z includeif.gitdir:/home/runner/work/nanolang/nanolang/.git.path
+2026-12-03T20:24:46.1636813Z includeif.gitdir:/home/runner/work/nanolang/nanolang/.git/worktrees/*.path
+2026-12-03T20:24:46.1637592Z includeif.gitdir:/github/workspace/.git.path
+2026-12-03T20:24:46.1638228Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T20:24:46.1645265Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nanolang/nanolang/.git.path
+2026-12-03T20:24:46.1669951Z /home/runner/work/_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:46.1679564Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nanolang/nanolang/.git.path /home/runner/work/_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:46.1713352Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nanolang/nanolang/.git/worktrees/*.path
+2026-12-03T20:24:46.1735408Z /home/runner/work/_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:46.1744509Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nanolang/nanolang/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:46.1786631Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-03T20:24:46.1809427Z /github/runner_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:46.1816379Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:46.1852108Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-03T20:24:46.1874794Z /github/runner_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:46.1882990Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config
+2026-12-03T20:24:46.1916527Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:24:46.3259817Z Removing credentials config '/home/runner/work/_temp/git-credentials-cedf95e4-86c2-4a7a-a09c-ba48a3fe3c76.config'
+2026-12-03T20:24:46.3269168Z ##[endgroup]
+2026-12-03T20:24:46.3487998Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-03T20:24:46.3488710Z with:
+2026-12-03T20:24:46.3488925Z   persist-credentials: false
+2026-12-03T20:24:46.3489203Z   ref: a41113f04b02f658f866770323f91ae24994de39
+2026-12-03T20:24:46.3489514Z   path: .test_output/short-names-baseline
+2026-12-03T20:24:46.3489813Z   sparse-checkout-cone-mode: false
+2026-12-03T20:24:46.3490097Z   sparse-checkout: /*
+!/docs/evidence/*
+
+2026-12-03T20:24:46.3490382Z   repository: jordanhubbard/nanolang
+2026-12-03T20:24:46.3492768Z   token: ***
+2026-12-03T20:24:46.3492974Z   ssh-strict: true
+2026-12-03T20:24:46.3493176Z   ssh-user: git
+2026-12-03T20:24:46.3493368Z   clean: true
+2026-12-03T20:24:46.3493560Z   fetch-depth: 1
+2026-12-03T20:24:46.3493763Z   fetch-tags: false
+2026-12-03T20:24:46.3493977Z   show-progress: true
+2026-12-03T20:24:46.3494188Z   lfs: false
+2026-12-03T20:24:46.3494376Z   submodules: false
+2026-12-03T20:24:46.3494591Z   set-safe-directory: true
+2026-12-03T20:24:46.3494876Z   allow-unsafe-pr-checkout: false
+2026-12-03T20:24:46.3495140Z ##[endgroup]
+2026-12-03T20:24:46.4310942Z Syncing repository: jordanhubbard/nanolang
+2026-12-03T20:24:46.4317777Z ##[group]Getting Git version info
+2026-12-03T20:24:46.4318792Z Working directory is '/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline'
+2026-12-03T20:24:46.4353896Z [command]/usr/bin/git version
+2026-12-03T20:24:46.4392254Z git version 2.56.1
+2026-12-03T20:24:46.4414857Z ##[endgroup]
+2026-12-03T20:24:46.4427764Z Temporarily overriding HOME='/home/runner/work/_temp/9f7492e4-e88c-4239-83e7-65dd58e15b3e' before making global git config changes
+2026-12-03T20:24:46.4429172Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:24:46.4432583Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nanolang/nanolang/.test_output/short-names-baseline
+2026-12-03T20:24:46.4464834Z ##[group]Determining repository object format
+2026-12-03T20:24:46.4467437Z ##[endgroup]
+2026-12-03T20:24:46.4468745Z ##[group]Initializing the repository
+2026-12-03T20:24:46.4472744Z [command]/usr/bin/git init /home/runner/work/nanolang/nanolang/.test_output/short-names-baseline
+2026-12-03T20:24:46.4512782Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T20:24:46.4513895Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T20:24:46.4514898Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T20:24:46.4515680Z hint: call:
+2026-12-03T20:24:46.4516108Z hint:
+2026-12-03T20:24:46.4516653Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T20:24:46.4517190Z hint:
+2026-12-03T20:24:46.4517679Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T20:24:46.4518202Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T20:24:46.4518928Z hint:
+2026-12-03T20:24:46.4519152Z hint: 	git branch -m <name>
+2026-12-03T20:24:46.4519392Z hint:
+2026-12-03T20:24:46.4519718Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T20:24:46.4520392Z Initialized empty Git repository in /home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git/
+2026-12-03T20:24:46.4525784Z [command]/usr/bin/git remote add origin https://github.com/jordanhubbard/nanolang
+2026-12-03T20:24:46.4557500Z ##[endgroup]
+2026-12-03T20:24:46.4557929Z ##[group]Disabling automatic garbage collection
+2026-12-03T20:24:46.4562337Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T20:24:46.4623565Z ##[endgroup]
+2026-12-03T20:24:46.4624397Z ##[group]Setting up auth
+2026-12-03T20:24:46.4624943Z Removing SSH command configuration
+2026-12-03T20:24:46.4631868Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:24:46.4663684Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:24:46.4932648Z Removing HTTP extra header
+2026-12-03T20:24:46.4937916Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:24:46.4973373Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:24:46.5231755Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:24:46.5237555Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:24:46.5270132Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:24:46.5536389Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T20:24:46.5573319Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git.path /home/runner/work/_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:46.5604391Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:46.5637938Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.test_output/short-names-baseline/.git.path /github/runner_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:46.5670430Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.test_output/short-names-baseline/.git/worktrees/*.path /github/runner_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:46.5696830Z ##[endgroup]
+2026-12-03T20:24:46.5697277Z ##[group]Fetching the repository
+2026-12-03T20:24:46.5705128Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin a41113f04b02f658f866770323f91ae24994de39
+2026-12-03T20:24:47.7262890Z From https://github.com/jordanhubbard/nanolang
+2026-12-03T20:24:47.7263746Z  * branch            a41113f04b02f658f866770323f91ae24994de39 -> FETCH_HEAD
+2026-12-03T20:24:47.7274412Z [command]/usr/bin/git rev-parse --verify --quiet a41113f04b02f658f866770323f91ae24994de39^{object}
+2026-12-03T20:24:47.7301607Z a41113f04b02f658f866770323f91ae24994de39
+2026-12-03T20:24:47.7306780Z ##[endgroup]
+2026-12-03T20:24:47.7307200Z ##[group]Determining the checkout info
+2026-12-03T20:24:47.7307920Z ##[endgroup]
+2026-12-03T20:24:47.7308667Z ##[group]Setting up sparse checkout
+2026-12-03T20:24:47.7312121Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-03T20:24:47.7344347Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-03T20:24:47.7367055Z .git/info/sparse-checkout
+2026-12-03T20:24:47.7374769Z ##[endgroup]
+2026-12-03T20:24:47.7375368Z ##[group]Checking out the ref
+2026-12-03T20:24:47.7378894Z [command]/usr/bin/git checkout --progress --force a41113f04b02f658f866770323f91ae24994de39
+2026-12-03T20:24:51.9053742Z Updating files:   0% (1/5446)
+2026-12-03T20:24:51.9111832Z Updating files:   1% (55/5446)
+2026-12-03T20:24:51.9154788Z Updating files:   2% (109/5446)
+2026-12-03T20:24:51.9200480Z Updating files:   3% (164/5446)
+2026-12-03T20:24:51.9252109Z Updating files:   4% (218/5446)
+2026-12-03T20:24:51.9296377Z Updating files:   5% (273/5446)
+2026-12-03T20:24:51.9356212Z Updating files:   6% (327/5446)
+2026-12-03T20:24:51.9402991Z Updating files:   7% (382/5446)
+2026-12-03T20:24:51.9442054Z Updating files:   8% (436/5446)
+2026-12-03T20:24:51.9488583Z Updating files:   9% (491/5446)
+2026-12-03T20:24:51.9553157Z Updating files:  10% (545/5446)
+2026-12-03T20:24:51.9748056Z Updating files:  11% (600/5446)
+2026-12-03T20:24:51.9907001Z Updating files:  12% (654/5446)
+2026-12-03T20:24:51.9939075Z Updating files:  13% (708/5446)
+2026-12-03T20:24:51.9985820Z Updating files:  14% (763/5446)
+2026-12-03T20:24:52.0022886Z Updating files:  15% (817/5446)
+2026-12-03T20:24:52.0047730Z Updating files:  16% (872/5446)
+2026-12-03T20:24:52.0079857Z Updating files:  17% (926/5446)
+2026-12-03T20:24:52.0112290Z Updating files:  18% (981/5446)
+2026-12-03T20:24:52.0167261Z Updating files:  19% (1035/5446)
+2026-12-03T20:24:52.0203303Z Updating files:  20% (1090/5446)
+2026-12-03T20:24:52.0235007Z Updating files:  21% (1144/5446)
+2026-12-03T20:24:52.0262048Z Updating files:  22% (1199/5446)
+2026-12-03T20:24:52.0290564Z Updating files:  23% (1253/5446)
+2026-12-03T20:24:52.0317736Z Updating files:  24% (1308/5446)
+2026-12-03T20:24:52.0344674Z Updating files:  25% (1362/5446)
+2026-12-03T20:24:52.0369923Z Updating files:  26% (1416/5446)
+2026-12-03T20:24:52.0397661Z Updating files:  27% (1471/5446)
+2026-12-03T20:24:52.0431791Z Updating files:  28% (1525/5446)
+2026-12-03T20:24:52.0461724Z Updating files:  29% (1580/5446)
+2026-12-03T20:24:52.0505031Z Updating files:  30% (1634/5446)
+2026-12-03T20:24:52.0541263Z Updating files:  31% (1689/5446)
+2026-12-03T20:24:52.0583815Z Updating files:  32% (1743/5446)
+2026-12-03T20:24:52.0631039Z Updating files:  33% (1798/5446)
+2026-12-03T20:24:52.0674351Z Updating files:  34% (1852/5446)
+2026-12-03T20:24:52.0726029Z Updating files:  35% (1907/5446)
+2026-12-03T20:24:52.0798493Z Updating files:  36% (1961/5446)
+2026-12-03T20:24:52.0827349Z Updating files:  37% (2016/5446)
+2026-12-03T20:24:52.0869739Z Updating files:  38% (2070/5446)
+2026-12-03T20:24:52.0931359Z Updating files:  39% (2124/5446)
+2026-12-03T20:24:52.0966057Z Updating files:  40% (2179/5446)
+2026-12-03T20:24:52.1005346Z Updating files:  41% (2233/5446)
+2026-12-03T20:24:52.1030446Z Updating files:  42% (2288/5446)
+2026-12-03T20:24:52.1057521Z Updating files:  43% (2342/5446)
+2026-12-03T20:24:52.1111067Z Updating files:  44% (2397/5446)
+2026-12-03T20:24:52.1156409Z Updating files:  45% (2451/5446)
+2026-12-03T20:24:52.1191777Z Updating files:  46% (2506/5446)
+2026-12-03T20:24:52.1239036Z Updating files:  47% (2560/5446)
+2026-12-03T20:24:52.1260882Z Updating files:  48% (2615/5446)
+2026-12-03T20:24:52.1289278Z Updating files:  49% (2669/5446)
+2026-12-03T20:24:52.1392592Z Updating files:  50% (2723/5446)
+2026-12-03T20:24:52.1441987Z Updating files:  51% (2778/5446)
+2026-12-03T20:24:52.1493901Z Updating files:  52% (2832/5446)
+2026-12-03T20:24:52.1546384Z Updating files:  53% (2887/5446)
+2026-12-03T20:24:52.1570378Z Updating files:  54% (2941/5446)
+2026-12-03T20:24:52.1605902Z Updating files:  55% (2996/5446)
+2026-12-03T20:24:52.1646809Z Updating files:  56% (3050/5446)
+2026-12-03T20:24:52.1681213Z Updating files:  57% (3105/5446)
+2026-12-03T20:24:52.1704517Z Updating files:  58% (3159/5446)
+2026-12-03T20:24:52.1727352Z Updating files:  59% (3214/5446)
+2026-12-03T20:24:52.1755887Z Updating files:  60% (3268/5446)
+2026-12-03T20:24:52.1798587Z Updating files:  61% (3323/5446)
+2026-12-03T20:24:52.1848482Z Updating files:  62% (3377/5446)
+2026-12-03T20:24:52.1894052Z Updating files:  63% (3431/5446)
+2026-12-03T20:24:52.1942548Z Updating files:  64% (3486/5446)
+2026-12-03T20:24:52.1979771Z Updating files:  65% (3540/5446)
+2026-12-03T20:24:52.2022566Z Updating files:  66% (3595/5446)
+2026-12-03T20:24:52.2055210Z Updating files:  67% (3649/5446)
+2026-12-03T20:24:52.2085655Z Updating files:  68% (3704/5446)
+2026-12-03T20:24:52.2118705Z Updating files:  69% (3758/5446)
+2026-12-03T20:24:52.2148667Z Updating files:  70% (3813/5446)
+2026-12-03T20:24:52.2182954Z Updating files:  71% (3867/5446)
+2026-12-03T20:24:52.2218731Z Updating files:  72% (3922/5446)
+2026-12-03T20:24:52.2260663Z Updating files:  73% (3976/5446)
+2026-12-03T20:24:52.2295318Z Updating files:  74% (4031/5446)
+2026-12-03T20:24:52.2337197Z Updating files:  75% (4085/5446)
+2026-12-03T20:24:52.2372891Z Updating files:  76% (4139/5446)
+2026-12-03T20:24:52.2404980Z Updating files:  77% (4194/5446)
+2026-12-03T20:24:52.2440725Z Updating files:  78% (4248/5446)
+2026-12-03T20:24:52.2476196Z Updating files:  79% (4303/5446)
+2026-12-03T20:24:52.2513969Z Updating files:  80% (4357/5446)
+2026-12-03T20:24:52.2555443Z Updating files:  81% (4412/5446)
+2026-12-03T20:24:52.2601343Z Updating files:  82% (4466/5446)
+2026-12-03T20:24:52.2635928Z Updating files:  83% (4521/5446)
+2026-12-03T20:24:52.2670016Z Updating files:  84% (4575/5446)
+2026-12-03T20:24:52.2704958Z Updating files:  85% (4630/5446)
+2026-12-03T20:24:52.2745757Z Updating files:  86% (4684/5446)
+2026-12-03T20:24:52.2781497Z Updating files:  87% (4739/5446)
+2026-12-03T20:24:52.2813362Z Updating files:  88% (4793/5446)
+2026-12-03T20:24:52.2843682Z Updating files:  89% (4847/5446)
+2026-12-03T20:24:52.2875835Z Updating files:  90% (4902/5446)
+2026-12-03T20:24:52.2908807Z Updating files:  91% (4956/5446)
+2026-12-03T20:24:52.2954082Z Updating files:  92% (5011/5446)
+2026-12-03T20:24:52.2987091Z Updating files:  93% (5065/5446)
+2026-12-03T20:24:52.3017182Z Updating files:  94% (5120/5446)
+2026-12-03T20:24:52.3040437Z Updating files:  95% (5174/5446)
+2026-12-03T20:24:52.3068867Z Updating files:  96% (5229/5446)
+2026-12-03T20:24:52.3132766Z Updating files:  97% (5283/5446)
+2026-12-03T20:24:52.3155627Z Updating files:  98% (5338/5446)
+2026-12-03T20:24:52.3168696Z Updating files:  98% (5376/5446)
+2026-12-03T20:24:52.3214577Z Updating files:  99% (5392/5446)
+2026-12-03T20:24:52.3215170Z Updating files: 100% (5446/5446)
+2026-12-03T20:24:52.3215752Z Updating files: 100% (5446/5446), done.
+2026-12-03T20:24:52.9628897Z Note: switching to 'a41113f04b02f658f866770323f91ae24994de39'.
+2026-12-03T20:24:52.9629408Z 
+2026-12-03T20:24:52.9629742Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T20:24:52.9630589Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T20:24:52.9631410Z state without impacting any branches by switching back to a branch.
+2026-12-03T20:24:52.9631891Z 
+2026-12-03T20:24:52.9632248Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T20:24:52.9633029Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T20:24:52.9633448Z 
+2026-12-03T20:24:52.9633633Z   git switch -c <new-branch-name>
+2026-12-03T20:24:52.9633937Z 
+2026-12-03T20:24:52.9634115Z Or undo this operation with:
+2026-12-03T20:24:52.9634398Z 
+2026-12-03T20:24:52.9634548Z   git switch -
+2026-12-03T20:24:52.9635019Z 
+2026-12-03T20:24:52.9635582Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T20:24:52.9636094Z 
+2026-12-03T20:24:52.9636647Z HEAD is now at a41113f Retain my independently verified current emitter CPU window and semantic reader refusals
+2026-12-03T20:24:52.9781029Z ##[endgroup]
+2026-12-03T20:24:52.9822744Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T20:24:52.9848757Z a41113f04b02f658f866770323f91ae24994de39
+2026-12-03T20:24:52.9858527Z ##[group]Removing auth
+2026-12-03T20:24:52.9858996Z Removing SSH command configuration
+2026-12-03T20:24:52.9862582Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:24:52.9893147Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:24:53.1203305Z Removing HTTP extra header
+2026-12-03T20:24:53.1208410Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:24:53.1246016Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:24:53.2569382Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:24:53.2573553Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:24:53.2603401Z includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git.path
+2026-12-03T20:24:53.2604651Z includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git/worktrees/*.path
+2026-12-03T20:24:53.2605367Z includeif.gitdir:/github/workspace/.test_output/short-names-baseline/.git.path
+2026-12-03T20:24:53.2606096Z includeif.gitdir:/github/workspace/.test_output/short-names-baseline/.git/worktrees/*.path
+2026-12-03T20:24:53.2613737Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git.path
+2026-12-03T20:24:53.2636342Z /home/runner/work/_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:53.2647401Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git.path /home/runner/work/_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:53.2681834Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git/worktrees/*.path
+2026-12-03T20:24:53.2705099Z /home/runner/work/_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:53.2716449Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-baseline/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:53.2754317Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.test_output/short-names-baseline/.git.path
+2026-12-03T20:24:53.2780504Z /github/runner_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:53.2789494Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.test_output/short-names-baseline/.git.path /github/runner_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:53.2822851Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.test_output/short-names-baseline/.git/worktrees/*.path
+2026-12-03T20:24:53.2845372Z /github/runner_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:53.2853058Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.test_output/short-names-baseline/.git/worktrees/*.path /github/runner_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config
+2026-12-03T20:24:53.2884525Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:24:53.4213064Z Removing credentials config '/home/runner/work/_temp/git-credentials-00cc9353-99c3-4a2e-b8e5-50fa3668965e.config'
+2026-12-03T20:24:53.4222293Z ##[endgroup]
+2026-12-03T20:24:53.4408820Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-03T20:24:53.4409242Z with:
+2026-12-03T20:24:53.4409470Z   persist-credentials: false
+2026-12-03T20:24:53.4409772Z   ref: 944633283df4c37329014ece5716930c9b269d80
+2026-12-03T20:24:53.4410094Z   path: .test_output/short-names-disabled
+2026-12-03T20:24:53.4410396Z   sparse-checkout-cone-mode: false
+2026-12-03T20:24:53.4410685Z   sparse-checkout: /*
+!/docs/evidence/*
+
+2026-12-03T20:24:53.4410981Z   repository: jordanhubbard/nanolang
+2026-12-03T20:24:53.4413342Z   token: ***
+2026-12-03T20:24:53.4413551Z   ssh-strict: true
+2026-12-03T20:24:53.4413756Z   ssh-user: git
+2026-12-03T20:24:53.4413957Z   clean: true
+2026-12-03T20:24:53.4414154Z   fetch-depth: 1
+2026-12-03T20:24:53.4414359Z   fetch-tags: false
+2026-12-03T20:24:53.4414574Z   show-progress: true
+2026-12-03T20:24:53.4414788Z   lfs: false
+2026-12-03T20:24:53.4414977Z   submodules: false
+2026-12-03T20:24:53.4415191Z   set-safe-directory: true
+2026-12-03T20:24:53.4415479Z   allow-unsafe-pr-checkout: false
+2026-12-03T20:24:53.4415747Z ##[endgroup]
+2026-12-03T20:24:53.5266313Z Syncing repository: jordanhubbard/nanolang
+2026-12-03T20:24:53.5272175Z ##[group]Getting Git version info
+2026-12-03T20:24:53.5273109Z Working directory is '/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled'
+2026-12-03T20:24:53.5307322Z [command]/usr/bin/git version
+2026-12-03T20:24:53.5346576Z git version 2.56.1
+2026-12-03T20:24:53.5369083Z ##[endgroup]
+2026-12-03T20:24:53.5382175Z Temporarily overriding HOME='/home/runner/work/_temp/bc4c91aa-c65a-4e9d-8522-3be5356a6f71' before making global git config changes
+2026-12-03T20:24:53.5383603Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:24:53.5387741Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nanolang/nanolang/.test_output/short-names-disabled
+2026-12-03T20:24:53.5422040Z ##[group]Determining repository object format
+2026-12-03T20:24:53.5425101Z ##[endgroup]
+2026-12-03T20:24:53.5425965Z ##[group]Initializing the repository
+2026-12-03T20:24:53.5431653Z [command]/usr/bin/git init /home/runner/work/nanolang/nanolang/.test_output/short-names-disabled
+2026-12-03T20:24:53.5480737Z Initialized empty Git repository in /home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git/
+2026-12-03T20:24:53.5481933Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T20:24:53.5482617Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T20:24:53.5483149Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T20:24:53.5483557Z hint: call:
+2026-12-03T20:24:53.5483758Z hint:
+2026-12-03T20:24:53.5484026Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T20:24:53.5484346Z hint:
+2026-12-03T20:24:53.5484661Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T20:24:53.5485438Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T20:24:53.5486117Z hint:
+2026-12-03T20:24:53.5486403Z hint: 	git branch -m <name>
+2026-12-03T20:24:53.5486651Z hint:
+2026-12-03T20:24:53.5486994Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T20:24:53.5490854Z [command]/usr/bin/git remote add origin https://github.com/jordanhubbard/nanolang
+2026-12-03T20:24:53.5522691Z ##[endgroup]
+2026-12-03T20:24:53.5523255Z ##[group]Disabling automatic garbage collection
+2026-12-03T20:24:53.5526458Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T20:24:53.5556525Z ##[endgroup]
+2026-12-03T20:24:53.5557053Z ##[group]Setting up auth
+2026-12-03T20:24:53.5557862Z Removing SSH command configuration
+2026-12-03T20:24:53.5563546Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:24:53.5594796Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:24:53.5858555Z Removing HTTP extra header
+2026-12-03T20:24:53.5863438Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:24:53.5895829Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:24:53.6169871Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:24:53.6176436Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:24:53.6211479Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:24:53.6483942Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T20:24:53.6521354Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git.path /home/runner/work/_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:53.6553001Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:53.6583747Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.test_output/short-names-disabled/.git.path /github/runner_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:53.6615264Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.test_output/short-names-disabled/.git/worktrees/*.path /github/runner_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:53.6642574Z ##[endgroup]
+2026-12-03T20:24:53.6642986Z ##[group]Fetching the repository
+2026-12-03T20:24:53.6651327Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 944633283df4c37329014ece5716930c9b269d80
+2026-12-03T20:24:54.3032260Z From https://github.com/jordanhubbard/nanolang
+2026-12-03T20:24:54.3032787Z  * branch            944633283df4c37329014ece5716930c9b269d80 -> FETCH_HEAD
+2026-12-03T20:24:54.3045139Z [command]/usr/bin/git rev-parse --verify --quiet 944633283df4c37329014ece5716930c9b269d80^{object}
+2026-12-03T20:24:54.3073807Z 944633283df4c37329014ece5716930c9b269d80
+2026-12-03T20:24:54.3078859Z ##[endgroup]
+2026-12-03T20:24:54.3079370Z ##[group]Determining the checkout info
+2026-12-03T20:24:54.3080267Z ##[endgroup]
+2026-12-03T20:24:54.3080881Z ##[group]Setting up sparse checkout
+2026-12-03T20:24:54.3084283Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-03T20:24:54.3115685Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-03T20:24:54.3137419Z .git/info/sparse-checkout
+2026-12-03T20:24:54.3144931Z ##[endgroup]
+2026-12-03T20:24:54.3145545Z ##[group]Checking out the ref
+2026-12-03T20:24:54.3149092Z [command]/usr/bin/git checkout --progress --force 944633283df4c37329014ece5716930c9b269d80
+2026-12-03T20:24:58.4018096Z Updating files:   0% (1/5453)
+2026-12-03T20:24:58.4071260Z Updating files:   1% (55/5453)
+2026-12-03T20:24:58.4109446Z Updating files:   2% (110/5453)
+2026-12-03T20:24:58.4156939Z Updating files:   3% (164/5453)
+2026-12-03T20:24:58.4204257Z Updating files:   4% (219/5453)
+2026-12-03T20:24:58.4249103Z Updating files:   5% (273/5453)
+2026-12-03T20:24:58.4304203Z Updating files:   6% (328/5453)
+2026-12-03T20:24:58.4351817Z Updating files:   7% (382/5453)
+2026-12-03T20:24:58.4386878Z Updating files:   8% (437/5453)
+2026-12-03T20:24:58.4429175Z Updating files:   9% (491/5453)
+2026-12-03T20:24:58.4470154Z Updating files:  10% (546/5453)
+2026-12-03T20:24:58.4653158Z Updating files:  11% (600/5453)
+2026-12-03T20:24:58.4794705Z Updating files:  12% (655/5453)
+2026-12-03T20:24:58.4826823Z Updating files:  13% (709/5453)
+2026-12-03T20:24:58.4871519Z Updating files:  14% (764/5453)
+2026-12-03T20:24:58.4908228Z Updating files:  15% (818/5453)
+2026-12-03T20:24:58.4932847Z Updating files:  16% (873/5453)
+2026-12-03T20:24:58.4963039Z Updating files:  17% (928/5453)
+2026-12-03T20:24:58.4995390Z Updating files:  18% (982/5453)
+2026-12-03T20:24:58.5046979Z Updating files:  19% (1037/5453)
+2026-12-03T20:24:58.5082040Z Updating files:  20% (1091/5453)
+2026-12-03T20:24:58.5112656Z Updating files:  21% (1146/5453)
+2026-12-03T20:24:58.5139519Z Updating files:  22% (1200/5453)
+2026-12-03T20:24:58.5167292Z Updating files:  23% (1255/5453)
+2026-12-03T20:24:58.5193850Z Updating files:  24% (1309/5453)
+2026-12-03T20:24:58.5220246Z Updating files:  25% (1364/5453)
+2026-12-03T20:24:58.5244833Z Updating files:  26% (1418/5453)
+2026-12-03T20:24:58.5272077Z Updating files:  27% (1473/5453)
+2026-12-03T20:24:58.5304681Z Updating files:  28% (1527/5453)
+2026-12-03T20:24:58.5333659Z Updating files:  29% (1582/5453)
+2026-12-03T20:24:58.5374520Z Updating files:  30% (1636/5453)
+2026-12-03T20:24:58.5409148Z Updating files:  31% (1691/5453)
+2026-12-03T20:24:58.5449496Z Updating files:  32% (1745/5453)
+2026-12-03T20:24:58.5494621Z Updating files:  33% (1800/5453)
+2026-12-03T20:24:58.5537406Z Updating files:  34% (1855/5453)
+2026-12-03T20:24:58.5585345Z Updating files:  35% (1909/5453)
+2026-12-03T20:24:58.5649863Z Updating files:  36% (1964/5453)
+2026-12-03T20:24:58.5676449Z Updating files:  37% (2018/5453)
+2026-12-03T20:24:58.5717036Z Updating files:  38% (2073/5453)
+2026-12-03T20:24:58.5775314Z Updating files:  39% (2127/5453)
+2026-12-03T20:24:58.5808585Z Updating files:  40% (2182/5453)
+2026-12-03T20:24:58.5846581Z Updating files:  41% (2236/5453)
+2026-12-03T20:24:58.5872415Z Updating files:  42% (2291/5453)
+2026-12-03T20:24:58.5898628Z Updating files:  43% (2345/5453)
+2026-12-03T20:24:58.5947822Z Updating files:  44% (2400/5453)
+2026-12-03T20:24:58.5991563Z Updating files:  45% (2454/5453)
+2026-12-03T20:24:58.6025577Z Updating files:  46% (2509/5453)
+2026-12-03T20:24:58.6071192Z Updating files:  47% (2563/5453)
+2026-12-03T20:24:58.6091704Z Updating files:  48% (2618/5453)
+2026-12-03T20:24:58.6120369Z Updating files:  49% (2672/5453)
+2026-12-03T20:24:58.6189996Z Updating files:  50% (2727/5453)
+2026-12-03T20:24:58.6252309Z Updating files:  51% (2782/5453)
+2026-12-03T20:24:58.6301868Z Updating files:  52% (2836/5453)
+2026-12-03T20:24:58.6349370Z Updating files:  53% (2891/5453)
+2026-12-03T20:24:58.6372358Z Updating files:  54% (2945/5453)
+2026-12-03T20:24:58.6405483Z Updating files:  55% (3000/5453)
+2026-12-03T20:24:58.6444656Z Updating files:  56% (3054/5453)
+2026-12-03T20:24:58.6477547Z Updating files:  57% (3109/5453)
+2026-12-03T20:24:58.6500586Z Updating files:  58% (3163/5453)
+2026-12-03T20:24:58.6522791Z Updating files:  59% (3218/5453)
+2026-12-03T20:24:58.6550010Z Updating files:  60% (3272/5453)
+2026-12-03T20:24:58.6591395Z Updating files:  61% (3327/5453)
+2026-12-03T20:24:58.6642814Z Updating files:  62% (3381/5453)
+2026-12-03T20:24:58.6681654Z Updating files:  63% (3436/5453)
+2026-12-03T20:24:58.6727643Z Updating files:  64% (3490/5453)
+2026-12-03T20:24:58.6760263Z Updating files:  65% (3545/5453)
+2026-12-03T20:24:58.6800588Z Updating files:  66% (3599/5453)
+2026-12-03T20:24:58.6832072Z Updating files:  67% (3654/5453)
+2026-12-03T20:24:58.6862264Z Updating files:  68% (3709/5453)
+2026-12-03T20:24:58.6894233Z Updating files:  69% (3763/5453)
+2026-12-03T20:24:58.6923428Z Updating files:  70% (3818/5453)
+2026-12-03T20:24:58.6956489Z Updating files:  71% (3872/5453)
+2026-12-03T20:24:58.6990808Z Updating files:  72% (3927/5453)
+2026-12-03T20:24:58.7030694Z Updating files:  73% (3981/5453)
+2026-12-03T20:24:58.7072835Z Updating files:  74% (4036/5453)
+2026-12-03T20:24:58.7113217Z Updating files:  75% (4090/5453)
+2026-12-03T20:24:58.7146931Z Updating files:  76% (4145/5453)
+2026-12-03T20:24:58.7178909Z Updating files:  77% (4199/5453)
+2026-12-03T20:24:58.7212603Z Updating files:  78% (4254/5453)
+2026-12-03T20:24:58.7247436Z Updating files:  79% (4308/5453)
+2026-12-03T20:24:58.7283479Z Updating files:  80% (4363/5453)
+2026-12-03T20:24:58.7323920Z Updating files:  81% (4417/5453)
+2026-12-03T20:24:58.7366604Z Updating files:  82% (4472/5453)
+2026-12-03T20:24:58.7401310Z Updating files:  83% (4526/5453)
+2026-12-03T20:24:58.7433789Z Updating files:  84% (4581/5453)
+2026-12-03T20:24:58.7467042Z Updating files:  85% (4636/5453)
+2026-12-03T20:24:58.7507529Z Updating files:  86% (4690/5453)
+2026-12-03T20:24:58.7541531Z Updating files:  87% (4745/5453)
+2026-12-03T20:24:58.7573200Z Updating files:  88% (4799/5453)
+2026-12-03T20:24:58.7602147Z Updating files:  89% (4854/5453)
+2026-12-03T20:24:58.7634985Z Updating files:  90% (4908/5453)
+2026-12-03T20:24:58.7666501Z Updating files:  91% (4963/5453)
+2026-12-03T20:24:58.7710701Z Updating files:  92% (5017/5453)
+2026-12-03T20:24:58.7742137Z Updating files:  93% (5072/5453)
+2026-12-03T20:24:58.7771717Z Updating files:  94% (5126/5453)
+2026-12-03T20:24:58.7794011Z Updating files:  95% (5181/5453)
+2026-12-03T20:24:58.7822806Z Updating files:  96% (5235/5453)
+2026-12-03T20:24:58.7878808Z Updating files:  97% (5290/5453)
+2026-12-03T20:24:58.7913502Z Updating files:  98% (5344/5453)
+2026-12-03T20:24:58.7956427Z Updating files:  99% (5399/5453)
+2026-12-03T20:24:58.7956929Z Updating files: 100% (5453/5453)
+2026-12-03T20:24:58.7957288Z Updating files: 100% (5453/5453), done.
+2026-12-03T20:24:59.4356563Z Note: switching to '944633283df4c37329014ece5716930c9b269d80'.
+2026-12-03T20:24:59.4357233Z 
+2026-12-03T20:24:59.4357768Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T20:24:59.4358784Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T20:24:59.4359647Z state without impacting any branches by switching back to a branch.
+2026-12-03T20:24:59.4360133Z 
+2026-12-03T20:24:59.4360507Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T20:24:59.4361349Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T20:24:59.4361840Z 
+2026-12-03T20:24:59.4362032Z   git switch -c <new-branch-name>
+2026-12-03T20:24:59.4362369Z 
+2026-12-03T20:24:59.4362548Z Or undo this operation with:
+2026-12-03T20:24:59.4362847Z 
+2026-12-03T20:24:59.4363001Z   git switch -
+2026-12-03T20:24:59.4363227Z 
+2026-12-03T20:24:59.4363627Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T20:24:59.4364147Z 
+2026-12-03T20:24:59.4364536Z HEAD is now at 9446332 Merge pull request #1335 from jordanhubbard/work/5.1-publication-handoff-1280-20261202
+2026-12-03T20:24:59.4489645Z ##[endgroup]
+2026-12-03T20:24:59.4534216Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T20:24:59.4561716Z 944633283df4c37329014ece5716930c9b269d80
+2026-12-03T20:24:59.4571464Z ##[group]Removing auth
+2026-12-03T20:24:59.4571936Z Removing SSH command configuration
+2026-12-03T20:24:59.4576263Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:24:59.4608129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:24:59.5918951Z Removing HTTP extra header
+2026-12-03T20:24:59.5924197Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:24:59.5962251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:24:59.7280741Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:24:59.7285573Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:24:59.7317122Z includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git.path
+2026-12-03T20:24:59.7318077Z includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git/worktrees/*.path
+2026-12-03T20:24:59.7319002Z includeif.gitdir:/github/workspace/.test_output/short-names-disabled/.git.path
+2026-12-03T20:24:59.7319643Z includeif.gitdir:/github/workspace/.test_output/short-names-disabled/.git/worktrees/*.path
+2026-12-03T20:24:59.7326844Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git.path
+2026-12-03T20:24:59.7351920Z /home/runner/work/_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:59.7363052Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git.path /home/runner/work/_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:59.7398452Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git/worktrees/*.path
+2026-12-03T20:24:59.7421617Z /home/runner/work/_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:59.7435478Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nanolang/nanolang/.test_output/short-names-disabled/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:59.7476349Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.test_output/short-names-disabled/.git.path
+2026-12-03T20:24:59.7502346Z /github/runner_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:59.7510472Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.test_output/short-names-disabled/.git.path /github/runner_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:59.7544722Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.test_output/short-names-disabled/.git/worktrees/*.path
+2026-12-03T20:24:59.7567799Z /github/runner_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:59.7576144Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.test_output/short-names-disabled/.git/worktrees/*.path /github/runner_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config
+2026-12-03T20:24:59.7607478Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:24:59.8928565Z Removing credentials config '/home/runner/work/_temp/git-credentials-009f319f-8980-4082-a15a-efbfdaedce04.config'
+2026-12-03T20:24:59.8938776Z ##[endgroup]
+2026-12-03T20:24:59.9061127Z ##[group]Run mkdir -p .test_output/packed-record-copy
+2026-12-03T20:24:59.9061578Z [36;1mmkdir -p .test_output/packed-record-copy[0m
+2026-12-03T20:24:59.9062266Z [36;1mpython3 scripts/qualify_original_map_pair.py --admission-only --admission-label initial --output .test_output/packed-record-copy[0m
+2026-12-03T20:24:59.9096003Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:24:59.9096282Z ##[endgroup]
+2026-12-03T20:24:59.9912098Z ##[group]Run ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+2026-12-03T20:24:59.9912834Z [36;1m./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev[0m
+2026-12-03T20:24:59.9945818Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:24:59.9946099Z ##[endgroup]
+2026-12-03T20:25:00.0043636Z apt install attempt 1/3 (timeout 420s): build-essential clang pkg-config libssl-dev libffi-dev
+2026-12-03T20:25:00.0099695Z sudo: preserving the entire environment is not supported, '-E' is ignored
+2026-12-03T20:25:04.3022350Z sudo: preserving the entire environment is not supported, '-E' is ignored
+2026-12-03T20:25:04.3197860Z Reading package lists...
+2026-12-03T20:25:04.4560698Z Building dependency tree...
+2026-12-03T20:25:04.4567507Z Reading state information...
+2026-12-03T20:25:04.4869324Z pkg-config is already the newest version (2.5.1-4).
+2026-12-03T20:25:04.4870138Z libffi-dev is already the newest version (3.5.2-4).
+2026-12-03T20:25:04.4870749Z libffi-dev set to manually installed.
+2026-12-03T20:25:04.5441772Z Solving dependencies...
+2026-12-03T20:25:04.6246955Z The following additional packages will be installed:
+2026-12-03T20:25:04.6248663Z   libssl3t64 openssl openssl-provider-legacy
+2026-12-03T20:25:04.6473332Z The following NEW packages will be installed:
+2026-12-03T20:25:04.6478934Z   build-essential clang
+2026-12-03T20:25:04.6485057Z The following packages will be upgraded:
+2026-12-03T20:25:04.6486994Z   libssl-dev libssl3t64 openssl openssl-provider-legacy
+2026-12-03T20:25:04.6682931Z 4 upgraded, 2 newly installed, 0 to remove and 78 not upgraded.
+2026-12-03T20:25:04.6683328Z Need to get 6612 kB of archives.
+2026-12-03T20:25:04.6683689Z After this operation, 45.1 kB of additional disk space will be used.
+2026-12-03T20:25:04.6684109Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-03T20:25:04.7703322Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl-dev amd64 3.5.5-1ubuntu3.8 [2945 kB]
+2026-12-03T20:25:04.8257251Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl-provider-legacy amd64 3.5.5-1ubuntu3.8 [40.4 kB]
+2026-12-03T20:25:04.8275971Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl3t64 amd64 3.5.5-1ubuntu3.8 [2374 kB]
+2026-12-03T20:25:04.8503441Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl amd64 3.5.5-1ubuntu3.8 [1243 kB]
+2026-12-03T20:25:04.8600409Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 build-essential amd64 12.12ubuntu2.26.04.2 [5172 B]
+2026-12-03T20:25:04.8618457Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 clang amd64 1:21.1.6-71 [3904 B]
+2026-12-03T20:25:05.1845993Z Fetched 6612 kB in 0s (32.1 MB/s)
+2026-12-03T20:25:06.1856426Z (Reading database ... 214389 files and directories currently installed.)
+2026-12-03T20:25:06.1897136Z Preparing to unpack .../libssl-dev_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-03T20:25:06.1937674Z Unpacking libssl-dev:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-03T20:25:06.3176200Z Preparing to unpack .../openssl-provider-legacy_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-03T20:25:06.3197423Z Unpacking openssl-provider-legacy (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-03T20:25:06.3614994Z Setting up openssl-provider-legacy (3.5.5-1ubuntu3.8) ...
+2026-12-03T20:25:06.4666338Z (Reading database ... 214389 files and directories currently installed.)
+2026-12-03T20:25:06.4703485Z Preparing to unpack .../libssl3t64_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-03T20:25:06.4805369Z Unpacking libssl3t64:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-03T20:25:06.5513376Z Setting up libssl3t64:amd64 (3.5.5-1ubuntu3.8) ...
+2026-12-03T20:25:06.6564422Z (Reading database ... 214389 files and directories currently installed.)
+2026-12-03T20:25:06.6603603Z Preparing to unpack .../openssl_3.5.5-1ubuntu3.8_amd64v3.deb ...
+2026-12-03T20:25:06.6630462Z Unpacking openssl (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+2026-12-03T20:25:06.7770889Z Selecting previously unselected package build-essential.
+2026-12-03T20:25:06.7907992Z Preparing to unpack .../build-essential_12.12ubuntu2.26.04.2_amd64v3.deb ...
+2026-12-03T20:25:06.7918602Z Unpacking build-essential (12.12ubuntu2.26.04.2) ...
+2026-12-03T20:25:06.8144363Z Selecting previously unselected package clang.
+2026-12-03T20:25:06.8279061Z Preparing to unpack .../clang_1%3a21.1.6-71_amd64v3.deb ...
+2026-12-03T20:25:06.8289673Z Unpacking clang (1:21.1.6-71) ...
+2026-12-03T20:25:06.8697105Z Setting up clang (1:21.1.6-71) ...
+2026-12-03T20:25:06.8891718Z Setting up libssl-dev:amd64 (3.5.5-1ubuntu3.8) ...
+2026-12-03T20:25:06.8912850Z Setting up build-essential (12.12ubuntu2.26.04.2) ...
+2026-12-03T20:25:06.8933099Z Setting up openssl (3.5.5-1ubuntu3.8) ...
+2026-12-03T20:25:06.8977762Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-03T20:25:06.9000475Z Not building database; man-db/auto-update is not 'true'.
+2026-12-03T20:25:06.9013389Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-03T20:25:07.3548986Z 
+2026-12-03T20:25:07.3549514Z Running kernel seems to be up-to-date.
+2026-12-03T20:25:07.3549917Z 
+2026-12-03T20:25:07.3550034Z Restarting services...
+2026-12-03T20:25:07.4236029Z  /etc/needrestart/restart.d/systemd-manager
+2026-12-03T20:25:08.2293743Z  /etc/needrestart/restart.d/systemd-user
+2026-12-03T20:25:08.2612387Z  systemctl restart packagekit.service php8.5-fpm.service ssh.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+2026-12-03T20:25:08.6115195Z 
+2026-12-03T20:25:08.6115743Z Service restarts being deferred:
+2026-12-03T20:25:08.6116361Z  systemctl restart hosted-compute-agent.service
+2026-12-03T20:25:08.6116987Z  systemctl restart networkd-dispatcher.service
+2026-12-03T20:25:08.6117559Z  systemctl restart systemd-logind.service
+2026-12-03T20:25:08.6118075Z  systemctl restart walinuxagent.service
+2026-12-03T20:25:08.6118932Z 
+2026-12-03T20:25:08.6119138Z No containers need to be restarted.
+2026-12-03T20:25:08.6119453Z 
+2026-12-03T20:25:08.6119640Z User sessions running outdated binaries:
+2026-12-03T20:25:08.6119972Z  runner @ user manager: (sd-pam)[1400]
+2026-12-03T20:25:08.6258962Z 
+2026-12-03T20:25:08.6259661Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-03T20:25:09.4774576Z apt install succeeded on attempt 1
+2026-12-03T20:25:09.4949541Z Prepare all required actions
+2026-12-03T20:25:09.4950167Z Getting action download info
+2026-12-03T20:25:09.7111329Z ##[group]Run ./.github/actions/setup-capture-assembler
+2026-12-03T20:25:09.7111676Z with:
+2026-12-03T20:25:09.7111870Z ##[endgroup]
+2026-12-03T20:25:09.7171086Z ##[start-action display=Name this native selection evidence;id=__self.identity]
+2026-12-03T20:25:09.7194871Z ##[group]Run python3 - <<'PYNAME'
+2026-12-03T20:25:09.7195183Z [36;1mpython3 - <<'PYNAME'[0m
+2026-12-03T20:25:09.7195442Z [36;1mimport json, os, uuid[0m
+2026-12-03T20:25:09.7195714Z [36;1mfrom pathlib import Path[0m
+2026-12-03T20:25:09.7196340Z [36;1mname = 'capture-assembler-' + os.environ['GITHUB_JOB'] + '-' + os.environ['RUNNER_OS'] + '-' + os.environ['RUNNER_ARCH'] + '-' + uuid.uuid4().hex[:12][0m
+2026-12-03T20:25:09.7197053Z [36;1moutput = Path('.test_output/capture-assembler-checks')[0m
+2026-12-03T20:25:09.7197454Z [36;1moutput.mkdir(parents=True, exist_ok=True)[0m
+2026-12-03T20:25:09.7198107Z [36;1m(output / 'identity.json').write_text(json.dumps({'artifact_name': name, 'event_sha': os.environ.get('GITHUB_SHA')}, indent=2) + '\n')[0m
+2026-12-03T20:25:09.7199046Z [36;1mwith open(os.environ['GITHUB_OUTPUT'], 'a') as stream:[0m
+2026-12-03T20:25:09.7199465Z [36;1m    stream.write('artifact_name=' + name + '\n')[0m
+2026-12-03T20:25:09.7199783Z [36;1mPYNAME[0m
+2026-12-03T20:25:09.7232608Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T20:25:09.7232967Z ##[endgroup]
+2026-12-03T20:25:09.7555636Z ##[end-action id=__self.identity;outcome=success;conclusion=success;duration_ms=38]
+2026-12-03T20:25:09.7560636Z ##[start-action display=Check native profile metadata and selection refusals;id=__self.__run]
+2026-12-03T20:25:09.7577681Z ##[group]Run set -o pipefail
+2026-12-03T20:25:09.7577975Z [36;1mset -o pipefail[0m
+2026-12-03T20:25:09.7579061Z [36;1mpython3 -m unittest -v tests.test_capture_assembler_profile tests.test_ci_select_capture_assembler 2>&1 | tee .test_output/capture-assembler-checks/controls.log[0m
+2026-12-03T20:25:09.7609177Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T20:25:09.7609524Z ##[endgroup]
+2026-12-03T20:25:10.2937523Z test_actual_native_archive_and_independent_drift_refusals (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_actual_native_archive_and_independent_drift_refusals) ... ok
+2026-12-03T20:25:10.2942503Z test_existing_native_inputs_are_never_overwritten (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_existing_native_inputs_are_never_overwritten) ... ok
+2026-12-03T20:25:10.2946664Z test_manifest_drift_refuses_before_returning_a_native_input (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_manifest_drift_refuses_before_returning_a_native_input) ... ok
+2026-12-03T20:25:10.2949394Z test_other_native_architecture_refuses_before_materialization (tests.test_capture_assembler_profile.CaptureAssemblerProfile.test_other_native_architecture_refuses_before_materialization) ... ok
+2026-12-03T20:25:10.2956814Z test_ambiguous_compiler_command_is_preserved_and_refused (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_ambiguous_compiler_command_is_preserved_and_refused) ... ok
+2026-12-03T20:25:10.3113233Z test_changed_producer_binding_never_materializes_or_exports (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_changed_producer_binding_never_materializes_or_exports) ... ok
+2026-12-03T20:25:10.3244061Z test_missing_supplied_profile_never_repeats_its_producer (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_missing_supplied_profile_never_repeats_its_producer) ... ok
+2026-12-03T20:25:10.3313304Z test_unknown_family_never_builds_or_exports_a_profile (tests.test_ci_select_capture_assembler.SelectCaptureAssembler.test_unknown_family_never_builds_or_exports_a_profile) ... ok
+2026-12-03T20:25:10.3314218Z 
+2026-12-03T20:25:10.3314403Z ----------------------------------------------------------------------
+2026-12-03T20:25:10.3315074Z Ran 8 tests in 0.461s
+2026-12-03T20:25:10.3315250Z 
+2026-12-03T20:25:10.3315350Z OK
+2026-12-03T20:25:10.3521355Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=595]
+2026-12-03T20:25:10.3523942Z ##[start-action display=Build the actual production admission probe and capture provider;id=__self.__run_2]
+2026-12-03T20:25:10.3543723Z ##[group]Run set -o pipefail
+2026-12-03T20:25:10.3544015Z [36;1mset -o pipefail[0m
+2026-12-03T20:25:10.3544681Z [36;1mmake -f Makefile.gnu -j2 "CC=${CC:-cc}" obj/test_module_generation_probe bin/nano_as_capture.so 2>&1 | tee .test_output/capture-assembler-checks/build.log[0m
+2026-12-03T20:25:10.3576645Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T20:25:10.3576996Z ##[endgroup]
+2026-12-03T20:25:10.4582252Z mkdir -p obj/build_bootstrap
+2026-12-03T20:25:10.4636981Z mkdir -p obj
+2026-12-03T20:25:10.4720782Z mkdir -p bin
+2026-12-03T20:25:10.4824496Z mkdir -p obj/runtime
+2026-12-03T20:25:10.4850710Z [schema] Generating compiler schema artifacts...
+2026-12-03T20:25:10.4904895Z [schema] Using Python version (bootstrap)...
+2026-12-03T20:25:10.4936091Z mkdir -p obj/eval
+2026-12-03T20:25:10.5141196Z cc  -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -fPIC -shared -o bin/nano_as_capture.so src/runtime/assembler_capture.c -lm -lcrypto -lffi -rdynamic -ldl
+2026-12-03T20:25:10.5374343Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/cJSON.c -o obj/cJSON.o
+2026-12-03T20:25:10.9320350Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/utf8.c -o obj/utf8.o
+2026-12-03T20:25:11.0453221Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/runtime/module_build_dir.c -o obj/runtime/module_build_dir.o
+2026-12-03T20:25:11.1286905Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -MMD -MP -c src/runtime/ffi_loader.c -o obj/runtime/ffi_loader.o
+2026-12-03T20:25:11.1343929Z make: 'bin/nano_as_capture.so' is up to date.
+2026-12-03T20:25:11.3522987Z cc -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -o obj/test_module_generation_probe tests/test_module_generation_probe.c obj/cJSON.o obj/utf8.o obj/runtime/module_build_dir.o obj/runtime/ffi_loader.o -lm -lcrypto -lffi -rdynamic -pthread -ldl
+2026-12-03T20:25:17.2098197Z ##[end-action id=__self.__run_2;outcome=success;conclusion=success;duration_ms=6857]
+2026-12-03T20:25:17.2107542Z ##[start-action display=Provision and verify the actual selected assembler;id=__self.select]
+2026-12-03T20:25:17.2126122Z ##[group]Run python3 scripts/ci_select_capture_assembler.py
+2026-12-03T20:25:17.2126557Z [36;1mpython3 scripts/ci_select_capture_assembler.py[0m
+2026-12-03T20:25:17.2157754Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T20:25:17.2158100Z env:
+2026-12-03T20:25:17.2158538Z   NANO_CI_FIXED_ASSEMBLER_DIRECTORY: 
+2026-12-03T20:25:17.2158937Z ##[endgroup]
+2026-12-03T20:25:17.6293158Z ##[end-action id=__self.select;outcome=success;conclusion=success;duration_ms=418]
+2026-12-03T20:25:17.6295771Z ##[start-action display=Retain native assembler source, outcomes and selection evidence;id=__self.__actions_upload-artifact]
+2026-12-03T20:25:17.6351294Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T20:25:17.6351619Z with:
+2026-12-03T20:25:17.6351919Z   name: capture-assembler-storage-Linux-X64-da32d20abc61
+2026-12-03T20:25:17.6352827Z   path: .test_output/capture-assembler-ci/
+.test_output/capture-assembler-checks/
+.test_output/source-capture-diagnostic/fixed-as246/
+obj/test_module_generation_probe
+bin/nano_as_capture.so
+
+2026-12-03T20:25:17.6353880Z   include-hidden-files: true
+2026-12-03T20:25:17.6354155Z   if-no-files-found: error
+2026-12-03T20:25:17.6354405Z   retention-days: 14
+2026-12-03T20:25:17.6354639Z   compression-level: 6
+2026-12-03T20:25:17.6354870Z   overwrite: false
+2026-12-03T20:25:17.6355083Z env:
+2026-12-03T20:25:17.6355541Z   COMPILER_PATH: /home/runner/work/_temp/nanolang-capture-selected-r1
+2026-12-03T20:25:17.6355939Z ##[endgroup]
+2026-12-03T20:25:17.8025035Z (node:3571) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T20:25:17.8025927Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T20:25:17.8126465Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T20:25:17.8129859Z The least common ancestor is /home/runner/work/nanolang/nanolang. This will be the root directory of the artifact
+2026-12-03T20:25:17.8130941Z With the provided path, there will be 20 files uploaded
+2026-12-03T20:25:17.8135086Z Artifact name is valid!
+2026-12-03T20:25:17.8135756Z Root directory input is valid!
+2026-12-03T20:25:18.0186490Z Beginning upload of artifact content to blob storage
+2026-12-03T20:25:18.4627498Z (node:3571) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T20:25:18.6265974Z Uploaded bytes 5675199
+2026-12-03T20:25:18.6446160Z Finished uploading artifact content to blob storage!
+2026-12-03T20:25:18.6447352Z SHA256 digest of uploaded artifact zip is 4e7bd8bfc22643c79bac4740f1f0a199cb152880b7ad264c2400f51f2f518278
+2026-12-03T20:25:18.6449615Z Finalizing artifact upload
+2026-12-03T20:25:18.9953161Z Artifact capture-assembler-storage-Linux-X64-da32d20abc61.zip successfully finalized. Artifact ID 15767909273
+2026-12-03T20:25:18.9954764Z Artifact capture-assembler-storage-Linux-X64-da32d20abc61 has been successfully uploaded! Final size is 5675199 bytes. Artifact ID is 15767909273
+2026-12-03T20:25:18.9960311Z Artifact download URL: https://github.com/jordanhubbard/nanolang/actions/runs/47195606332/artifacts/15767909273
+2026-12-03T20:25:19.0101417Z ##[end-action id=__self.__actions_upload-artifact;outcome=success;conclusion=success;duration_ms=1380]
+2026-12-03T20:25:19.0156999Z ##[group]Run python3 scripts/qualify_short_record_names.py --compiler 'gcc' --profile 'normal' --packed
+2026-12-03T20:25:19.0157773Z [36;1mpython3 scripts/qualify_short_record_names.py --compiler 'gcc' --profile 'normal' --packed[0m
+2026-12-03T20:25:19.0189334Z shell: /usr/bin/bash -e {0}
+2026-12-03T20:25:19.0189598Z env:
+2026-12-03T20:25:19.0189915Z   COMPILER_PATH: /home/runner/work/_temp/nanolang-capture-selected-r1
+2026-12-03T20:25:19.0190301Z ##[endgroup]
+2026-12-03T20:25:21.6329806Z Traceback (most recent call last):
+2026-12-03T20:25:21.6333214Z   File "/home/runner/work/nanolang/nanolang/scripts/qualify_short_record_names.py", line 246, in <module>
+2026-12-03T20:25:21.6334309Z     main()
+2026-12-03T20:25:21.6334698Z     ~~~~^^
+2026-12-03T20:25:21.6335551Z   File "/home/runner/work/nanolang/nanolang/scripts/qualify_short_record_names.py", line 85, in main
+2026-12-03T20:25:21.6337851Z     assert all(n in allowed or n.startswith(('docs/evidence/short-record-names-1298-20261202/', 'docs/evidence/packed-record-copy-1298-20261203/', 'docs/evidence/current-packed-copy-1298-20261203/'))
+2026-12-03T20:25:21.6339748Z            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-03T20:25:21.6340397Z                for n in changed), changed
+2026-12-03T20:25:21.6340761Z                ^^^^^^^^^^^^^^^^^
+2026-12-03T20:25:21.6382537Z AssertionError: ['.github/workflows/current-emitter-cpu.yml', '.github/workflows/current-packed-stage2.yml', '.github/workflows/packed-record-copy.yml', '.github/workflows/release-publication.yml', 'Makefile.gnu', 'docs/ROADMAP.md', 'docs/evidence/current-packed-copy-1298-20261203/143996258330-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144032137041-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144032137303-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144032137336-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144032137363-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144033095683-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144033096060-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144033096062-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144033096063-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144033096076-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144036453853-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144036454190-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144036454241-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144055234376-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144059037927-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144059038252-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144059038359-job.json', 'docs/evidence/current-packed-copy-1298-20261203/144059038682-job.json', 'docs/evidence/current-packed-copy-1298-20261203/15689081121.json', 'docs/evidence/current-packed-copy-1298-20261203/15689200439.json', 'docs/evidence/current-packed-copy-1298-20261203/15689495544.json', 'docs/evidence/current-packed-copy-1298-20261203/15689611097.json', 'docs/evidence/current-packed-copy-1298-20261203/15690405113.json', 'docs/evidence/current-packed-copy-1298-20261203/15690877120.json', 'docs/evidence/current-packed-copy-1298-20261203/15690925299.json', 'docs/evidence/current-packed-copy-1298-20261203/15691123835.json', 'docs/evidence/current-packed-copy-1298-20261203/15691368458.json', 'docs/evidence/current-packed-copy-1298-20261203/15691423364.json', 'docs/evidence/current-packed-copy-1298-20261203/15692545268.json', 'docs/evidence/current-packed-copy-1298-20261203/15692546234.json', 'docs/evidence/current-packed-copy-1298-20261203/15692660813.json', 'docs/evidence/current-packed-copy-1298-20261203/README.md', 'docs/evidence/current-packed-copy-1298-20261203/check-ownership-reader.py', 'docs/evidence/current-packed-copy-1298-20261203/check-preparation.py', 'docs/evidence/current-packed-copy-1298-20261203/check-reader.py', 'docs/evidence/current-packed-copy-1298-20261203/clang-normal.json', 'docs/evidence/current-packed-copy-1298-20261203/clang-san.json', 'docs/evidence/current-packed-copy-1298-20261203/components.json', 'docs/evidence/current-packed-copy-1298-20261203/cpu-provider-preparation.json', 'docs/evidence/current-packed-copy-1298-20261203/current-cpu-observation.json', 'docs/evidence/current-packed-copy-1298-20261203/current-stack-summary.json', 'docs/evidence/current-packed-copy-1298-20261203/gcc-normal.json', 'docs/evidence/current-packed-copy-1298-20261203/gcc-san.json', 'docs/evidence/current-packed-copy-1298-20261203/original-darwin-failure.json', 'docs/evidence/current-packed-copy-1298-20261203/original-linux-cache.json', 'docs/evidence/current-packed-copy-1298-20261203/original-linux-failure.json', 'docs/evidence/current-packed-copy-1298-20261203/ownership-artifacts.json', 'docs/evidence/current-packed-copy-1298-20261203/ownership-profiles.json', 'docs/evidence/current-packed-copy-1298-20261203/ownership-reader-controls.json', 'docs/evidence/current-packed-copy-1298-20261203/preparation-controls.json', 'docs/evidence/current-packed-copy-1298-20261203/prepared-stage2-workflow.yml', 'docs/evidence/current-packed-copy-1298-20261203/prior-966-darwin-cache.json', 'docs/evidence/current-packed-copy-1298-20261203/read-components.py', 'docs/evidence/current-packed-copy-1298-20261203/read-current-cpu.py', 'docs/evidence/current-packed-copy-1298-20261203/read-current-stacks.py', 'docs/evidence/current-packed-copy-1298-20261203/read-darwin-failure.py', 'docs/evidence/current-packed-copy-1298-20261203/read-linux-failure.py', 'docs/evidence/current-packed-copy-1298-20261203/read-original.py', 'docs/evidence/current-packed-copy-1298-20261203/read-ownership.py', 'docs/evidence/current-packed-copy-1298-20261203/reader-publication-controls.json', 'docs/evidence/current-packed-copy-1298-20261203/sdk-integration-1332/README.md', 'docs/evidence/current-packed-copy-1298-20261203/sdk-integration-1332/check-guard.py', 'docs/evidence/current-packed-copy-1298-20261203/sdk-integration-1332/guard-controls.json', 'docs/evidence/current-packed-copy-1298-20261203/sdk-integration-1332/source-boundary.json', 'docs/evidence/current-packed-copy-1298-20261203/sdk-macro-1332/README.md', 'docs/evidence/current-packed-copy-1298-20261203/sdk-macro-1332/source-boundary.json', 'docs/evidence/current-packed-copy-1298-20261203/sdk-trigger-1332/README.md', 'docs/evidence/current-packed-copy-1298-20261203/sdk-trigger-1332/check-trigger.py', 'docs/evidence/current-packed-copy-1298-20261203/sdk-trigger-1332/trigger-controls.json', 'docs/evidence/current-packed-copy-1298-20261203/source-boundary.json', 'docs/evidence/current-packed-copy-1298-20261203/stage2-darwin-native.json', 'docs/evidence/current-packed-copy-1298-20261203/stage2-darwin-raw.json', 'docs/evidence/current-packed-copy-1298-20261203/stage2-dispatch.json', 'docs/evidence/current-packed-copy-1298-20261203/stage2-linux-native.json', 'docs/evidence/current-packed-copy-1298-20261203/stage2-linux-raw.json', 'docs/evidence/current-packed-copy-1298-20261203/stage2-portable.json', 'docs/evidence/publication-handoff-1280-20261202/README.md', 'docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-invocation.json', 'docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-prompt.txt', 'docs/evidence/publication-handoff-1280-20261202/approved-claude-followup-review.json', 'docs/evidence/publication-handoff-1280-20261202/approved-claude-invocation.json', 'docs/evidence/publication-handoff-1280-20261202/approved-claude-prompt.txt', 'docs/evidence/publication-handoff-1280-20261202/approved-claude-review.json', 'docs/evidence/publication-handoff-1280-20261202/approved-review-schema.json', 'docs/evidence/publication-handoff-1280-20261202/approved-source-status.json', 'docs/evidence/publication-handoff-1280-20261202/check-run-schema-after-full.log', 'docs/evidence/publication-handoff-1280-20261202/check-run-schema-before.log', 'docs/evidence/publication-handoff-1280-20261202/check-run-schema-original-gates.log', 'docs/evidence/publication-handoff-1280-20261202/clarification-claude-review.md', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-artifacts.json', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-result.json', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin-tests.log', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-darwin.zip', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-jobs.json', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-result.json', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux-tests.log', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-linux.zip', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-run.json', 'docs/evidence/publication-handoff-1280-20261202/corrected-hosted-status.json', 'docs/evidence/publication-handoff-1280-20261202/existing-release-gates-restored.log', 'docs/evidence/publication-handoff-1280-20261202/existing-release-gates.log', 'docs/evidence/publication-handoff-1280-20261202/final-shell-tests.log', 'docs/evidence/publication-handoff-1280-20261202/follow-tags-before.log', 'docs/evidence/publication-handoff-1280-20261202/full-shell-tests.log', 'docs/evidence/publication-handoff-1280-20261202/hosted-artifacts-final.json', 'docs/evidence/publication-handoff-1280-20261202/hosted-darwin-result.json', 'docs/evidence/publication-handoff-1280-20261202/hosted-darwin-tests.log', 'docs/evidence/publication-handoff-1280-20261202/hosted-darwin.zip', 'docs/evidence/publication-handoff-1280-20261202/hosted-jobs-final.json', 'docs/evidence/publication-handoff-1280-20261202/hosted-linux-result.json', 'docs/evidence/publication-handoff-1280-20261202/hosted-linux-tests.log', 'docs/evidence/publication-handoff-1280-20261202/hosted-linux.zip', 'docs/evidence/publication-handoff-1280-20261202/hosted-run-final.json', 'docs/evidence/publication-handoff-1280-20261202/hosted-status.json', 'docs/evidence/publication-handoff-1280-20261202/implementation-status.json', 'docs/evidence/publication-handoff-1280-20261202/initial-shell-tests.log', 'docs/evidence/publication-handoff-1280-20261202/integrated-release-gates.log', 'docs/evidence/publication-handoff-1280-20261202/integration-status.json', 'docs/evidence/publication-handoff-1280-20261202/live-check-runs-all.json', 'docs/evidence/publication-handoff-1280-20261202/live-check-runs-latest.json', 'docs/evidence/publication-handoff-1280-20261202/live-check-suites.json', 'docs/evidence/publication-handoff-1280-20261202/live-main-branch.json', 'docs/evidence/publication-handoff-1280-20261202/live-main-protection.json', 'docs/evidence/publication-handoff-1280-20261202/live-main-rules.json', 'docs/evidence/publication-handoff-1280-20261202/live-statuses.json', 'docs/evidence/publication-handoff-1280-20261202/local-tag-before.log', 'docs/evidence/publication-handoff-1280-20261202/proposal-claude-review.md', 'docs/evidence/publication-handoff-1280-20261202/proposal.md', 'docs/evidence/publication-handoff-1280-20261202/prototype-publication.py.txt', 'docs/evidence/publication-handoff-1280-20261202/prototype-publish-handoff.py.txt', 'docs/evidence/publication-handoff-1280-20261202/prototype-shell.patch', 'docs/evidence/publication-handoff-1280-20261202/prototype-status.json', 'docs/evidence/publication-handoff-1280-20261202/receipt-controls-after.log', 'docs/evidence/publication-handoff-1280-20261202/source-guards.json', 'docs/evidence/publication-handoff-1280-20261202/stale-receipt-before.log', 'docs/evidence/publication-handoff-1280-20261202/utf8-before.log', 'scripts/ci_current_emitter_cpu.py', 'scripts/qualify_short_record_names.py', 'scripts/release.sh', 'skills/releasing/SKILL.md', 'skills/releasing/lib/publication.py', 'skills/releasing/publish_handoff.py', 'src/env.c', 'tests/test_packed_record_copy.c', 'tests/test_release_publication.py']
+2026-12-03T20:25:21.7330779Z ##[error]Process completed with exit code 1.
+2026-12-03T20:25:21.7396981Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T20:25:21.7397305Z with:
+2026-12-03T20:25:21.7397680Z   name: packed-record-copy-gcc-normal-944633283df4c37329014ece5716930c9b269d80
+2026-12-03T20:25:21.7398150Z   path: .test_output/packed-record-copy
+2026-12-03T20:25:21.7398684Z   if-no-files-found: error
+2026-12-03T20:25:21.7398945Z   retention-days: 14
+2026-12-03T20:25:21.7399188Z   compression-level: 6
+2026-12-03T20:25:21.7399431Z   overwrite: false
+2026-12-03T20:25:21.7399685Z   include-hidden-files: false
+2026-12-03T20:25:21.7399949Z env:
+2026-12-03T20:25:21.7400264Z   COMPILER_PATH: /home/runner/work/_temp/nanolang-capture-selected-r1
+2026-12-03T20:25:21.7400656Z ##[endgroup]
+2026-12-03T20:25:21.9073303Z (node:3591) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T20:25:21.9074676Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T20:25:21.9124312Z With the provided path, there will be 1 file uploaded
+2026-12-03T20:25:21.9129586Z Artifact name is valid!
+2026-12-03T20:25:21.9130245Z Root directory input is valid!
+2026-12-03T20:25:22.1421485Z Beginning upload of artifact content to blob storage
+2026-12-03T20:25:22.1610205Z (node:3591) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T20:25:22.2035473Z Uploaded bytes 355
+2026-12-03T20:25:22.2336797Z Finished uploading artifact content to blob storage!
+2026-12-03T20:25:22.2338023Z SHA256 digest of uploaded artifact zip is 8606faf714986d9cea240066550ee7f4670a604e28b964a09a5c86ceba696453
+2026-12-03T20:25:22.2340884Z Finalizing artifact upload
+2026-12-03T20:25:22.5870128Z Artifact packed-record-copy-gcc-normal-944633283df4c37329014ece5716930c9b269d80.zip successfully finalized. Artifact ID 15770467813
+2026-12-03T20:25:22.5871684Z Artifact packed-record-copy-gcc-normal-944633283df4c37329014ece5716930c9b269d80 has been successfully uploaded! Final size is 355 bytes. Artifact ID is 15770467813
+2026-12-03T20:25:22.5873784Z Artifact download URL: https://github.com/jordanhubbard/nanolang/actions/runs/47195606332/artifacts/15770467813
+2026-12-03T20:25:22.6074586Z Post job cleanup.
+2026-12-03T20:25:22.6928947Z [command]/usr/bin/git version
+2026-12-03T20:25:22.6967378Z git version 2.56.1
+2026-12-03T20:25:22.7008423Z Temporarily overriding HOME='/home/runner/work/_temp/2abe2d24-1525-43a6-93ea-d4c767bcbd77' before making global git config changes
+2026-12-03T20:25:22.7009913Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:25:22.7015118Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nanolang/nanolang/.test_output/short-names-disabled
+2026-12-03T20:25:22.7046148Z Removing SSH command configuration
+2026-12-03T20:25:22.7052221Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:25:22.7088896Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:25:22.8488436Z Removing HTTP extra header
+2026-12-03T20:25:22.8493893Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:25:22.8531734Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:25:22.9881933Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:25:22.9889815Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:25:22.9926321Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:25:23.1458083Z Post job cleanup.
+2026-12-03T20:25:23.2309010Z [command]/usr/bin/git version
+2026-12-03T20:25:23.2347574Z git version 2.56.1
+2026-12-03T20:25:23.2387934Z Temporarily overriding HOME='/home/runner/work/_temp/12e96573-df73-4c1a-af93-0a24dcf27e9b' before making global git config changes
+2026-12-03T20:25:23.2389570Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:25:23.2394789Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nanolang/nanolang/.test_output/short-names-baseline
+2026-12-03T20:25:23.2426132Z Removing SSH command configuration
+2026-12-03T20:25:23.2432208Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:25:23.2466669Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:25:23.3782712Z Removing HTTP extra header
+2026-12-03T20:25:23.3787773Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:25:23.3825616Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:25:23.5166702Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:25:23.5173853Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:25:23.5219826Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:25:23.6720823Z Post job cleanup.
+2026-12-03T20:25:23.7564055Z [command]/usr/bin/git version
+2026-12-03T20:25:23.7602391Z git version 2.56.1
+2026-12-03T20:25:23.7672670Z Temporarily overriding HOME='/home/runner/work/_temp/9d7cb4ba-ab6d-44f7-81c3-2f8f12a490b5' before making global git config changes
+2026-12-03T20:25:23.7674361Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T20:25:23.7677737Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nanolang/nanolang
+2026-12-03T20:25:23.7709892Z Removing SSH command configuration
+2026-12-03T20:25:23.7716166Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T20:25:23.7751174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T20:25:23.9137916Z Removing HTTP extra header
+2026-12-03T20:25:23.9145698Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T20:25:23.9187669Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T20:25:24.0533393Z Removing includeIf entries pointing to credentials config files
+2026-12-03T20:25:24.0541003Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T20:25:24.0577733Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T20:25:24.2059323Z Cleaning up orphan processes
+2026-12-03T20:25:24.2598121Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
