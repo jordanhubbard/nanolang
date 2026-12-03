@@ -1,0 +1,22 @@
+{
+  "kind": "publication",
+  "cwd": "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202",
+  "head": "433d962350b44e41625325f5cd668e141479829d",
+  "started_at": "2026-12-03T17:00:48.811812+00:00",
+  "seconds": 100.93461007298902,
+  "pid": 462256,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "c7b44691154f132e6abc8678515a6e6e792944fbc807a442123643d40cd99870",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this"
+}

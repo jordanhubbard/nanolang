@@ -1,0 +1,108 @@
+name: Publication shell controls (not release acceptance)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/release-publication.yml'
+      - '.github/merge-gates.json'
+      - 'scripts/release.sh'
+      - 'skills/releasing/**'
+      - 'tests/__init__.py'
+      - 'tests/test_release_publication.py'
+      - 'docs/RELEASE_DELIVERY_PLAN.json'
+      - 'docs/RELEASE_SCOPE_SUPPLEMENT.json'
+      - 'Makefile.gnu'
+  push:
+    branches: [main, develop, work/5.1-current-packed-copy-1298-20261203]
+    paths:
+      - '.github/workflows/release-publication.yml'
+      - '.github/merge-gates.json'
+      - 'scripts/release.sh'
+      - 'skills/releasing/**'
+      - 'tests/__init__.py'
+      - 'tests/test_release_publication.py'
+      - 'docs/RELEASE_DELIVERY_PLAN.json'
+      - 'docs/RELEASE_SCOPE_SUPPLEMENT.json'
+      - 'Makefile.gnu'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publication:
+    name: Publication controls (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, xcode-27]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - name: Run my complete shell controls with fake publication commands
+        env:
+          PUBLICATION_EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p .test_output/release-publication
+          export TMPDIR="$RUNNER_TEMP"
+          python3 - <<'PY' 2>&1 | tee .test_output/release-publication/tests.log
+          import hashlib, json, os, platform, shutil, subprocess, sys, time, unittest
+          from pathlib import Path
+
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if head != os.environ['PUBLICATION_EXPECTED_SHA']:
+              raise SystemExit('I require the exact requested draft head.')
+          if os.name != 'posix' or not all(shutil.which(x) for x in ['git', 'bash']):
+              raise SystemExit('I require the POSIX tools for every shell control.')
+          paths = ['.github/workflows/release-publication.yml', '.github/merge-gates.json',
+                   'scripts/release.sh', 'skills/releasing/lib/publication.py',
+                   'skills/releasing/publish_handoff.py', 'skills/releasing/lib/scope.py',
+                   'tests/test_release_publication.py', 'docs/RELEASE_DELIVERY_PLAN.json',
+                   'docs/RELEASE_SCOPE_SUPPLEMENT.json', 'Makefile.gnu']
+          def hashes():
+              return {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
+          before = hashes()
+          suite = unittest.defaultTestLoader.loadTestsFromName('tests.test_release_publication')
+          expected = suite.countTestCases()
+          started = time.monotonic()
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          after = hashes()
+          passed = (result.wasSuccessful() and not result.skipped and expected > 0
+                    and result.testsRun == expected and before == after)
+          report = {
+              'schema': 1, 'head': head, 'platform': platform.platform(), 'python': sys.version,
+              'tools': {tool: subprocess.check_output([tool, '--version'], text=True).splitlines()[0]
+                        for tool in ['git', 'bash']},
+              'expected_methods': expected, 'executed_methods': result.testsRun,
+              'failures': len(result.failures), 'errors': len(result.errors),
+              'skipped': result.skipped, 'seconds': time.monotonic() - started,
+              'source_sha256_before': before, 'source_sha256_after': after,
+              'passed': passed, 'publication_commands': 'fake; no real tag/push/release',
+              'release_acceptance': False,
+          }
+          Path('.test_output/release-publication/result.json').write_text(json.dumps(report, indent=2) + '\n')
+          raise SystemExit(0 if passed else 1)
+          PY
+      - name: Retain my complete publication-control results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-controls-${{ matrix.os }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .test_output/release-publication
+          if-no-files-found: error
+          retention-days: 14

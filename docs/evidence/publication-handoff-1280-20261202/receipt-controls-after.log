@@ -1,0 +1,7 @@
+test_invalid_handoff_cannot_leave_a_stale_published_receipt (tests.test_release_publication.PublicationShellTest.test_invalid_handoff_cannot_leave_a_stale_published_receipt) ... ok
+test_receipt_write_failure_preserves_remote_publication (tests.test_release_publication.PublicationShellTest.test_receipt_write_failure_preserves_remote_publication) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 13.203s
+
+OK

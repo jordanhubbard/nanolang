@@ -1,0 +1,22 @@
+{
+  "status": "unqualified design prototype",
+  "controller_installed": false,
+  "publishing_executed": false,
+  "tests_completed": false,
+  "source_review_completed": false,
+  "prototype_syntax": [
+    {
+      "source": "skills/releasing/lib/publication.py",
+      "retained_as": "prototype-publication.py.txt",
+      "syntax_parsed": true,
+      "runtime_qualified": false
+    },
+    {
+      "source": "skills/releasing/publish_handoff.py",
+      "retained_as": "prototype-publish-handoff.py.txt",
+      "syntax_parsed": true,
+      "runtime_qualified": false
+    }
+  ],
+  "priority_dependency": "Original Darwin native-emitter setup failed ordinary10 in run46828912086; I resume1298 before completing1280."
+}

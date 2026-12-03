@@ -1,0 +1,21 @@
+diff --git a/scripts/release.sh b/scripts/release.sh
+index ad85aa9838e..4739e7b1a9d 100755
+--- a/scripts/release.sh
++++ b/scripts/release.sh
+@@ -337,6 +337,16 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
+ 
+ # Main script
+ main() {
++    if [[ "${1:-}" == "--publish-handoff" || "${1:-}" == "--verify-handoff" ]]; then
++        if [[ "$#" -ne 2 || -z "$2" ]]; then
++            error "I require exactly one external handoff file."
++        fi
++        local publication_root publication_mode
++        publication_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
++        publication_mode=verify
++        if [[ "$1" == "--publish-handoff" ]]; then publication_mode=publish; fi
++        exec python3 -I -B "$publication_root/skills/releasing/publish_handoff.py" "$publication_mode" "$2"
++    fi
+     echo ""
+     echo "╔═══════════════════════════════════════╗"
+     echo "║   NanoLang Automated Release Script   ║"

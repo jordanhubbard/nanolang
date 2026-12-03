@@ -8985,3 +8985,10 @@ $(OBJ_DIR)/test_packed_record_copy: tests/test_packed_record_copy.c src/env.c sr
 test-packed-record-copy: $(OBJ_DIR)/test_packed_record_copy
 	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_packed_record_copy
 test-units: test-packed-record-copy
+
+# I exercise publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+
+test-release-gates: test-release-publication

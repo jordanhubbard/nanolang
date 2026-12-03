@@ -1,0 +1,18 @@
+test_invalid_handoff_cannot_leave_a_stale_published_receipt (tests.test_release_publication.PublicationShellTest.test_invalid_handoff_cannot_leave_a_stale_published_receipt) ... FAIL
+
+======================================================================
+FAIL: test_invalid_handoff_cannot_leave_a_stale_published_receipt (tests.test_release_publication.PublicationShellTest.test_invalid_handoff_cannot_leave_a_stale_published_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 609, in test_invalid_handoff_cannot_leave_a_stale_published_receipt
+    self.assertEqual(self.receipt()["state"], "refused")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'published' != 'refused'
+- published
++ refused
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.247s
+
+FAILED (failures=1)

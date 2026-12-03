@@ -1,0 +1,22 @@
+{
+  "baseline": "97aa3cfa1c3b55b363919e5581c55ed6263635a3",
+  "unchanged": {
+    "skills/releasing/lib/scope.py": {
+      "unchanged": true,
+      "sha256": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac"
+    },
+    "tests/test_release_gates.py": {
+      "unchanged": true,
+      "sha256": "759ae7cadfc6e4a7d51a8d95db91e52b3d2886184b0cd7ff1693e0aa548d7fa0"
+    },
+    "docs/RELEASE_DELIVERY_PLAN.json": {
+      "unchanged": true,
+      "sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+    },
+    ".github/merge-gates.json": {
+      "unchanged": true,
+      "sha256": "d63fad8615c44a33b068c2460b0ac38893fb390a6611a81d63222f6ddebd41aa"
+    }
+  },
+  "make_existing_bytes_preserved": true
+}
