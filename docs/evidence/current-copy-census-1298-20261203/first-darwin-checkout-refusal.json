@@ -1,0 +1,21 @@
+{
+  "run": 47052074250,
+  "job": 144066228226,
+  "observer": "c3e6d9c5436d26c9c52c3eb038da8ce524a989ad",
+  "log_bytes": 17501,
+  "log_sha256": "34cbd0b9e2f7a8bfbaca1dfe04d7c4dcf13160c1253d893336a6b5f426a1cb15",
+  "checkout_blob": "6fb2b1ff4fc83e925d4dd8b8144acc7c62fdce6c",
+  "checkout_path": ".claude/settings.json",
+  "provider_errors": [
+    "2026-12-03T06:51:32.8419410Z ##[error]error: RPC failed; curl 56 Recv failure: Operation timed out",
+    "2026-12-03T06:51:32.8447360Z ##[error]fatal: protocol error: bad pack header",
+    "2026-12-03T06:51:33.2277300Z ##[error]fatal: could not fetch 6fb2b1ff4fc83e925d4dd8b8144acc7c62fdce6c from promisor remote",
+    "2026-12-03T06:51:34.0670220Z ##[error]The process '/opt/homebrew/bin/git' failed with exit code 128",
+    "2026-12-03T06:51:34.3912340Z ##[error]No files were found with the provided path: .test_output/current-copy-census/. No artifacts will be uploaded."
+  ],
+  "counter_step_skipped": true,
+  "observer_retention_skipped": true,
+  "counter_or_product_execution": false,
+  "accepted_census": false,
+  "root_cause_established": false
+}

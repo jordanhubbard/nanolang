@@ -1,0 +1,32 @@
+{
+  "product": "2863d2d7fb528d34746915265e4438c984458c48",
+  "observer": "1ec29d407c76f8e1e8a8b8084fad95aa52a7a0cb",
+  "run": 47061599218,
+  "job": 144098185941,
+  "platform": "darwin",
+  "artifact": 15697004066,
+  "zip_bytes": 54088128,
+  "zip_sha256": "213fd376c4bf9ca2a44abfa336ae04de5dd0d6d898f22a91f8267cc4fb8df09b",
+  "members": 71,
+  "git_sources": 5448,
+  "selected_tools": 11,
+  "images": 10,
+  "commands": 6,
+  "census": {},
+  "retained_control_build_refusal": false,
+  "retained_sdk_macro_refusal": false,
+  "retained_leak_runtime_refusal": false,
+  "retained_positive_leak_refusal": true,
+  "positive_probe_image_features": {
+    "asan": true,
+    "ubsan": false
+  },
+  "accepted_counter_controls": false,
+  "accepted_census": false,
+  "accepted_original_emitter": false,
+  "accepted_speedup": false,
+  "accepted_physical_memory_or_faults": false,
+  "complete_executed_host_or_sdk_closure": false,
+  "accepted_release": false,
+  "native_execution": false
+}

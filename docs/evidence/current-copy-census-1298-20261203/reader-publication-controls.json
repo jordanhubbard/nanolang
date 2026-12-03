@@ -1,0 +1,33 @@
+{
+  "reader_sha256": "ce45b12818d2e5d3bde5aae439477c415202ad8a73edcc0137415e6646d70a17",
+  "checks": [
+    {
+      "case": "actual",
+      "accepted": true,
+      "output_published": true
+    },
+    {
+      "case": "wrong-run",
+      "accepted": false,
+      "output_published": false
+    },
+    {
+      "case": "wrong-head",
+      "accepted": false,
+      "output_published": false
+    },
+    {
+      "case": "wrong-digest",
+      "accepted": false,
+      "output_published": false
+    },
+    {
+      "case": "coherent-late-field-count",
+      "accepted": false,
+      "output_published": false
+    }
+  ],
+  "coherently_rehashed_late_semantic_refusal": true,
+  "reader_source_unchanged": true,
+  "native_execution": false
+}

@@ -1,0 +1,9 @@
+{
+  "product": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "generator_sha256": "7901f510bb703c791fe511d93dbe14f87602ec91374aa05daba1798bc6089f82",
+  "exact_original_recovery": true,
+  "always_lock_free_macro_required": 2,
+  "long_long_width_required": 8,
+  "native_execution": false,
+  "native_correction_accepted": false
+}

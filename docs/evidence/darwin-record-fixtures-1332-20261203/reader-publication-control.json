@@ -1,0 +1,9 @@
+{
+  "reader_sha256": "a0a86ad95f6ca37fd3860946ec9f171e8291d39d620088ca91d9a1091fd5af3a",
+  "actual_artifact": 15697854266,
+  "coherently_rehashed_missing_poison_refused": true,
+  "refused_at_actual_poison_assertion": true,
+  "output_published": false,
+  "reader_source_unchanged": true,
+  "native_execution": false
+}

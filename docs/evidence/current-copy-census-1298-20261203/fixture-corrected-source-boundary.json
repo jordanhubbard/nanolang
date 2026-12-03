@@ -1,0 +1,20 @@
+{
+  "runtime_parent": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "fixture_corrected_product": "2863d2d7fb528d34746915265e4438c984458c48",
+  "changed_paths": [
+    ".github/workflows/packed-record-copy.yml",
+    "docs/ROADMAP.md",
+    "docs/evidence/current-packed-copy-1298-20261203/sdk-macro-1332/README.md",
+    "docs/evidence/current-packed-copy-1298-20261203/sdk-macro-1332/source-boundary.json",
+    "tests/test_packed_record_copy.c"
+  ],
+  "all_runtime_C_NanoLang_module_stdlib_Make_inputs_unchanged": true,
+  "all_original_fixture_bytes_preserved": true,
+  "counter_generator_AST_unchanged_after_only_product_pin": true,
+  "GCC_Clang_component_run": 47055170662,
+  "original_budget_unchanged": {
+    "command": 300,
+    "shadow": 10
+  },
+  "native_fixture_qualification_complete": false
+}
