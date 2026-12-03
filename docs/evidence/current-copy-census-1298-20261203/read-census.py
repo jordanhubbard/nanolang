@@ -28,10 +28,11 @@ def main():
     refusal = p.add_mutually_exclusive_group()
     refusal.add_argument('--refused-atomic-bound', action='store_true')
     refusal.add_argument('--refused-sdk-macro', action='store_true')
+    refusal.add_argument('--refused-leak-runtime', action='store_true')
     args = p.parse_args()
     assert len(args.product) == 40 and all(c in '0123456789abcdef' for c in args.product)
     PRODUCT = args.product
-    refused = args.refused_atomic_bound or args.refused_sdk_macro
+    refused = args.refused_atomic_bound or args.refused_sdk_macro or args.refused_leak_runtime
     darwin = args.platform == 'darwin'
     os_name = 'xcode-27' if darwin else 'ubuntu-latest'
     git = lambda *argv, **kw: subprocess.check_output(['git', *argv], cwd=args.repo, **kw)
@@ -171,7 +172,8 @@ def main():
         assert b'variably modified' in files['control-build-normal.stderr'] and b'NLCopyAtomic' in files['control-build-normal.stderr']
         assert 'control-normal' not in files and 'control-run-normal.stdout' not in files
     else:
-        assert all(r['exit_code'] == 0 for r in commands if r['label'] != 'census')
+        allowed_failures = {'census', 'control-run-san'} if args.refused_leak_runtime else {'census'}
+        assert all(r['exit_code'] == 0 for r in commands if r['label'] not in allowed_failures)
         sanitizer = load('sanitizer-environment.json')
         assert sanitizer == dict(ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1', UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
         controller = {'__name__': 'frozen_census_events'}
@@ -183,7 +185,7 @@ def main():
         decode = controller['events']
         expected_sizes = {n: 1 for n in (0, 1, 16, 17, 32, 33, 64, 65, 128, 129, 1024, 16384)}
         expected_sizes[16385] = 2
-        for profile in ('normal', 'san'):
+        for profile in (('normal',) if args.refused_leak_runtime else ('normal', 'san')):
             build = by_name['control-build-' + profile]
             assert build['seconds'] == by_name['control-run-' + profile]['seconds'] == 60
             assert '-std=c99' in build['argv'] and '-Werror' in build['argv'] and '-DNDEBUG' not in build['argv']
@@ -212,7 +214,20 @@ def main():
                     assert all(r['tail'] == (r['bytes'] > 16384) for r in subset)
                 assert [r for r in group if r['event'] == 'copy-census-fields'] == [dict(event='copy-census-fields', raw=4, string=5, function=6, struct=7)]
             assert b'I retain exact histogram and field observations after normal and killed children.' in files['control-run-' + profile + '.stdout']
-        if darwin:
+        if args.refused_leak_runtime:
+            assert darwin and result['run_count'] == 0 and len(images) == 10
+            assert set(by_name) == {'original-tools', 'original-boundary-controls', 'generate-overlay',
+                'control-build-normal', 'control-run-normal', 'control-symbols-normal', 'control-build-san', 'control-run-san'}
+            command = by_name['control-run-san']
+            assert command['exit_code'] == -6 and command['seconds'] == 60
+            assert files['control-run-san.stdout'] == b''
+            expected_error = f"=={command['pid']}==AddressSanitizer: detect_leaks is not supported on this platform."
+            assert files['control-run-san.stderr'].decode().strip() == expected_error
+            assert image_reader['image'](files['control-san'], True) is True
+            assert all(flag in by_name['control-build-san']['argv'] for flag in
+                ('-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-fno-omit-frame-pointer'))
+            assert 'census.stderr' not in files
+        elif darwin:
             assert result['run_count'] == 1 and by_name['census']['seconds'] == 300
             invocation = load('invocation.json')
             assert invocation['environment']['NANO_SHADOW_TIMEOUT_SECONDS'] is None and invocation['environment']['NANO_SHADOW_TRACE'] is None
@@ -265,6 +280,7 @@ def main():
         members=len(files), git_sources=len(sources), selected_tools=len(tools), images=len(images),
         commands=len(commands), census=summaries, retained_control_build_refusal=args.refused_atomic_bound,
         retained_sdk_macro_refusal=args.refused_sdk_macro,
+        retained_leak_runtime_refusal=args.refused_leak_runtime,
         accepted_counter_controls=not refused,
         accepted_census=darwin and not refused, accepted_original_emitter=False,
         accepted_speedup=False, accepted_physical_memory_or_faults=False,
