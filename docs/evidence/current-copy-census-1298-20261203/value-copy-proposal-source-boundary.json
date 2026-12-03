@@ -1,0 +1,15 @@
+{
+  "source_revision": "c01f192b35ae33a84182469234cd248a7cbfcc11",
+  "source_path": "src/env.c",
+  "source_sha256": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+  "patch_sha256": "893a973ad6bf1c323a41085a48e9b89dcfa569c58d7f02429b5065b68a8290f6",
+  "candidate_text_sha256": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+  "git_apply_check": true,
+  "patch_applied": false,
+  "production_source_unchanged": true,
+  "review_pending": true,
+  "native_execution": false,
+  "accepted_optimization": false,
+  "accepted_speedup": false,
+  "accepted_release": false
+}

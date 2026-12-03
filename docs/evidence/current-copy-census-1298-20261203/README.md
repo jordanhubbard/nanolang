@@ -102,4 +102,10 @@ My [trigger-correction reader](read-trigger-sdk-components.py) changes only HEAD
 
 [My exact-head check guard](trigger-sdk-pre-merge-guard.json) verifies every page of successful checks and unchanged base/head before PR#1334 lands asc01f192b35ae33a84182469234cd248a7cbfcc11. [My landing and local synchronization receipt](trigger-sdk-parent-landing.json) verifies the remote ref,the identical checked tree,and both parents. The exact1,219-byte API-derived commit reproduces that Git object hash before writing. I compare-and-swap the remote-tracking ref and fast-forward my unoccupied local parent branch only after ancestry checks;active HEAD/worktree and settings stay unchanged. No pack rebuild occurs.
 
-The restored parent selector actually starts four-profile47071576699 atc01. Its actual results remain pending,independent of the accepted230e packets. Canonical main,original emitter10,Puck#1252,security#1076 and the approved release scope remain open.
+The restored parent selector actually starts four-profile47071576699 atc01. Its results are accepted separately below,independent of the accepted230e packets. Canonical main,original emitter10,Puck#1252,security#1076 and the approved release scope remain open.
+
+## My complete exact-parent paired acceptance
+
+[My exactc01 parent cohort](landed-sdk-portable-components.json) independently accepts47071576699 across all four GCC/Clang normal/strictSAN profiles:124,529,138 bytes/234 members,68,684 repeated source comparisons,36 commands,24 actual ELF64 images and12 env objects. All38 frozen assertions per profile remain,with twelve baseline/candidate/disabled roles retaining26 layout/boundary controls and134 original evaluator cases per role,including strict poison evidence. This is the actual run scheduled by the restored parent selector.
+
+The parent integration,workflow trigger correction and local parent synchronization are complete at this component boundary. Canonical main,original emitter10,complete release-platform gates,Puck#1252 and historical security#1076 remain open. My [private-value review patch](value-copy-proposal.patch) remains unapplied;only its textual application is checked,and production src/env.c stays unchanged.
