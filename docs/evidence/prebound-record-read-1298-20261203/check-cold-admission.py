@@ -6,18 +6,21 @@ r=Path.cwd();source=r/'scripts/ci_prebound_record_read.py';tree=ast.parse(source
 namespace={'os':__import__('os'),'guard':types.SimpleNamespace(sha=lambda b:hashlib.sha256(b).hexdigest(),save=lambda p,v:p.write_text(json.dumps(v)))}
 exec(compile(ast.Module(body=[node],type_ignores=[]),str(source),'exec'),namespace)
 check=namespace['prepare_cold_sources'];rows=[]
-for scenario in ['linux','darwin','eval-object','unknown-object','object-symlink','provider-symlink','unknown-binary','baseline-binary','disabled-object','stale-build','stale-cache','retained-destination','missing-probe','linux-observed-empty-directories','unknown-directory']:
+for scenario in ['linux','darwin','eval-object','unknown-object','object-symlink','provider-symlink','unknown-binary','baseline-binary','disabled-object','stale-build','stale-cache','retained-destination','missing-probe','linux-observed-empty-directories','unknown-directory','nonempty-schema-marker','missing-schema-marker','schema-marker-symlink']:
  with tempfile.TemporaryDirectory(prefix='prebound-cold-',dir=a.out.parent) as d:
   root=Path(d);out=root/'out';out.mkdir();roles={n:root/n for n in ['baseline','candidate','disabled']}
   for path in roles.values():path.mkdir()
   candidate=roles['candidate'];darwin=scenario=='darwin'
   if not darwin:
-   (candidate/'obj/runtime').mkdir(parents=True);(candidate/'bin').mkdir()
+   (candidate/'obj/runtime').mkdir(parents=True);(candidate/'obj/build_bootstrap').mkdir(exist_ok=True);(candidate/'obj/build_bootstrap/schema.stamp').write_bytes(b'');(candidate/'bin').mkdir()
    for name in ['cJSON.o','utf8.o','runtime/module_build_dir.o','runtime/ffi_loader.o','test_module_generation_probe','cJSON.d','test_module_generation_probe.d']:(candidate/'obj'/name).write_bytes(name.encode())
    (candidate/'bin/nano_as_capture.so').write_bytes(b'provider')
   if scenario=='linux-observed-empty-directories':
-   (candidate/'obj/eval').mkdir();(candidate/'obj/build_bootstrap').mkdir()
+   (candidate/'obj/eval').mkdir();(candidate/'obj/build_bootstrap').mkdir(exist_ok=True)
   if scenario=='unknown-directory':(candidate/'obj/unknown').mkdir()
+  if scenario=='nonempty-schema-marker':(candidate/'obj/build_bootstrap/schema.stamp').write_bytes(b'not empty')
+  if scenario=='missing-schema-marker':(candidate/'obj/build_bootstrap/schema.stamp').unlink()
+  if scenario=='schema-marker-symlink':(candidate/'obj/build_bootstrap/schema.stamp').unlink();(candidate/'obj/build_bootstrap/schema.stamp').symlink_to(candidate/'obj/utf8.o')
   if scenario=='eval-object':(candidate/'obj/eval.o').write_bytes(b'stale')
   if scenario=='unknown-object':(candidate/'obj/unknown').write_bytes(b'stale')
   if scenario=='object-symlink':(candidate/'obj/cJSON.o').unlink();(candidate/'obj/cJSON.o').symlink_to(candidate/'obj/utf8.o')
@@ -36,7 +39,7 @@ for scenario in ['linux','darwin','eval-object','unknown-object','object-symlink
   if not refused:
    assert all(not (path/'obj').exists() for path in roles.values())
    if not darwin:
-    assert len(result['candidate']['objects'])==7
+    assert len(result['candidate']['objects'])==8
     assert (out/'provisioned-obj/test_module_generation_probe').read_bytes()==b'test_module_generation_probe'
     assert (candidate/'bin/nano_as_capture.so').read_bytes()==b'provider'
   rows.append({'scenario':scenario,'refused':refused})

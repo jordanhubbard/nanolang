@@ -87,7 +87,7 @@ def prepare_cold_sources(roles, out, darwin):
     retained = {}
     inventory = {}
     objects = {'cJSON.o', 'utf8.o', 'runtime/module_build_dir.o',
-               'runtime/ffi_loader.o', 'test_module_generation_probe'}
+               'runtime/ffi_loader.o', 'test_module_generation_probe', 'build_bootstrap/schema.stamp'}
     allowed = objects | {name[:-2]+'.d' for name in objects if name.endswith('.o')} | {'test_module_generation_probe.d'}
     for role, source in roles.items():
         obj, binary = source/'obj', source/'bin'
@@ -101,6 +101,7 @@ def prepare_cold_sources(roles, out, darwin):
             assert all(path.is_file() or path.relative_to(obj).as_posix() in {'runtime', 'eval', 'build_bootstrap'} and path.is_dir() for path in entries)
             files = {path.relative_to(obj).as_posix(): path for path in entries if path.is_file()}
             assert objects <= files.keys() <= allowed, sorted(files)
+            assert files['build_bootstrap/schema.stamp'].read_bytes() == b''
             assert {path.name for path in binary.iterdir()} == {'nano_as_capture.so'}
             provider = binary/'nano_as_capture.so'
             assert provider.is_file() and not provider.is_symlink()

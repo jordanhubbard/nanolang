@@ -1169,6 +1169,7 @@ static Value eval_borrowed_value(Value value) {
 #define NANO_PREBOUND_RECORD_READ 1
 /* I reuse only a selected plain record receiver; my caller excludes array_push. */
 static Value eval_prebound_record_receiver(ASTNode *expr, Environment *env, Symbol *sym) {
+    (void)expr; /* I use this location only when tracing is compiled in. */
     g_owned_string_result = NULL;
     Environment *saved_owner = g_value_owner;
     if (g_value_owner) g_value_owner = env;
