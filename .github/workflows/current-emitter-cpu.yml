@@ -43,16 +43,18 @@ jobs:
           OBSERVER_SHA: ${{ github.sha }}
         run: |
           mkdir -p .test_output/current-emitter-cpu
-          gh api "repos/jordanhubbard/nanolang/contents/scripts/ci_current_emitter_cpu.py?ref=$OBSERVER_SHA" > .test_output/current-emitter-cpu/observer-api.json
           python3 - <<'PY'
-          import base64,hashlib,json
+          import base64,hashlib,json,os,subprocess
           from pathlib import Path
           root=Path('.test_output/current-emitter-cpu')
-          row=json.loads((root/'observer-api.json').read_text())
-          assert row['path']=='scripts/ci_current_emitter_cpu.py' and row['type']=='file'
-          raw=base64.b64decode(row['content']);assert len(raw)==row['size']
-          assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==row['sha']
-          (root/'observer.py').write_bytes(raw)
+          for name in ['ci_current_emitter_cpu.py','ci_selfhosted_compound_audit.py','ci_darwin_emitter_cpu.py']:
+              raw_api=subprocess.check_output(['gh','api','repos/jordanhubbard/nanolang/contents/scripts/'+name+'?ref='+os.environ['OBSERVER_SHA']])
+              (root/(name+'.api.json')).write_bytes(raw_api)
+              row=json.loads(raw_api)
+              assert row['path']=='scripts/'+name and row['type']=='file'
+              raw=base64.b64decode(row['content']);assert len(raw)==row['size']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==row['sha']
+              (root/('observer.py' if name=='ci_current_emitter_cpu.py' else name)).write_bytes(raw)
           PY
       - name: Observe my exact retained image once without changing original limits
         timeout-minutes: 20
