@@ -1,0 +1,106 @@
+"""I preserve accepted generic compounds and ordinary declared callables."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CompoundListDispatch(unittest.TestCase):
+    def check(self, source, *, reject=None):
+        parent = os.environ.get('NANO_COMPOUND_OUTPUT_ROOT')
+        if parent:
+            folder = Path(tempfile.mkdtemp(prefix=self._testMethodName + '-', dir=parent))
+        else:
+            temporary = tempfile.TemporaryDirectory(prefix='nano-compound-')
+            self.addCleanup(temporary.cleanup)
+            folder = Path(temporary.name)
+        path = folder / 'main.nano'
+        path.write_text(source)
+        output, report = folder / 'program', folder / 'shadows.json'
+        sentinel = b'I retain my previous compound-list product.\n'
+        output.write_bytes(sentinel)
+        env = dict(os.environ, NANO_SHADOW_TRACE='1')
+        self.assertNotIn('NANO_SHADOW_TIMEOUT_SECONDS', env)
+        result = subprocess.run([ROOT/'bin/nanoc_c', path, '-o', output,
+                                 '--llm-shadow-json', report], cwd=ROOT, env=env,
+                                capture_output=True, timeout=300)
+        (folder/'compiler.stdout').write_bytes(result.stdout)
+        (folder/'compiler.stderr').write_bytes(result.stderr)
+        if reject:
+            self.assertNotEqual(result.returncode, 0, result.stderr)
+            self.assertIn(reject.encode(), result.stderr)
+            self.assertEqual(output.read_bytes(), sentinel)
+            return
+        self.assertEqual(result.returncode, 0, result.stderr)
+        row = json.loads(report.read_text())
+        self.assertIs(row['completed'], True)
+        self.assertIs(row['success'], True)
+        self.assertGreater(row['test_count'], 0)
+        native = subprocess.run([output], cwd=ROOT, capture_output=True, timeout=10)
+        (folder/'native.stdout').write_bytes(native.stdout)
+        (folder/'native.stderr').write_bytes(native.stderr)
+        self.assertEqual(native.returncode, 0, native.stderr)
+
+    def test_record_reservation_and_empty_transitions(self):
+        for element in ['Point', 'Audit_Point', 'Point_with', 'Point_is']:
+            with self.subTest(element=element):
+                self.check('''struct ELEMENT { value:int }
+fn probe()->int {
+ let items:List<ELEMENT> = (list_ELEMENT_with_capacity 9)
+ assert (== (list_ELEMENT_capacity items) 9)
+ assert (list_ELEMENT_is_empty items)
+ (list_ELEMENT_push items ELEMENT { value:42 })
+ assert (not (list_ELEMENT_is_empty items))
+ let item:ELEMENT = (list_ELEMENT_get items 0)
+ let result:int = item.value
+ (list_ELEMENT_free items)
+ return result
+}
+shadow probe { assert (== (probe) 42) }
+fn main()->int { return (- (probe) 42) }
+shadow main { assert (== (main) 0) }
+'''.replace('ELEMENT', element))
+
+    def test_declared_compound_names_and_indirect_target(self):
+        self.check('''struct Point { value:int }
+fn list_Point_with_capacity(value:int)->int { return (+ value 1) }
+shadow list_Point_with_capacity { assert (== (list_Point_with_capacity 41) 42) }
+fn list_Point_is_empty(value:int)->bool { return (== value 42) }
+shadow list_Point_is_empty { assert (list_Point_is_empty 42) }
+fn main()->int {
+ let saved:fn(int)->int = list_Point_with_capacity
+ assert (== (saved 41) 42)
+ assert (list_Point_is_empty (list_Point_with_capacity 41))
+ return 0
+}
+shadow main { assert (== (main) 0) }
+''')
+
+    def test_compounds_refuse_wrong_arity_and_types(self):
+        for call, diagnostic in [
+            ('(list_Point_with_capacity)', 'E003'),
+            ('(list_Point_with_capacity 1 2)', 'E003'),
+            ('(list_Point_with_capacity true)', 'E001'),
+            ('(list_Point_is_empty)', 'E003'),
+            ('(list_Point_is_empty 42)', 'E001'),
+            ('(list_Point_is_empty (list_Other_new))', 'E001'),
+        ]:
+            with self.subTest(call=call):
+                self.check('struct Point { value:int }\nstruct Other { value:int }\n'
+                           'fn main()->int { '+call+' return 0 }\nshadow main { assert true }\n',
+                           reject=diagnostic)
+
+    def test_failing_declared_shadow_preserves_output(self):
+        self.check('''fn list_Point_with_capacity(value:int)->int { return value }
+shadow list_Point_with_capacity { assert (== (list_Point_with_capacity 41) 42) }
+fn main()->int { return 0 }
+shadow main { assert true }
+''', reject='Shadow tests failed')
+
+
+if __name__ == '__main__':
+    unittest.main()
