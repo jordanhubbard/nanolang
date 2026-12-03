@@ -1,6 +1,6 @@
 # My 5.1 compiler architecture and release order
 
-- [ ] Under #1280 I qualify my complete publication shell suite on hosted Linux and Darwin at the exact draft head. My existing general CI targets only main/develop PR bases, so I add a separate pure-control workflow with full module discovery, zero skips, source/tool/head custody and retained logs/results. I preserve my existing test-units dependency and all native/release gates; passing these simulated-publication controls does not adopt my controller or qualify a release candidate.
+- [x] Under #1280 I qualify my complete publication shell suite on hosted Linux and Darwin at the exact draft head. My existing general CI targets only main/develop PR bases, so I add a separate pure-control workflow with full module discovery, zero skips, source/tool/head custody and retained logs/results. I preserve my existing test-units dependency and all native/release gates; passing these simulated-publication controls does not adopt my controller or qualify a release candidate.
 
 - [x] Under #1280 I explicitly disable implicit follow-tags during my one-tag push, so a host push.followTags setting cannot add unrelated annotated tags to my final publication refspec. I retain a command-level regression and fake outward publication only.
 - [x] Under #1280 I inspect my existing local annotated tag header before any push. Peeling to the candidate alone can admit an alias with another internal tag name or a nested tag; I require a direct commit target and my exact release tag name, with a hermetic pre-push refusal control.

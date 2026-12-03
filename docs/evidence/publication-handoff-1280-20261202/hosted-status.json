@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "paired publication shell controls accepted",
+  "run": 47082995749,
+  "source_head": "63b1e5ac655ccb7b3679a89353eec0930c9677e1",
+  "platforms": [
+    {
+      "platform": "linux",
+      "job": 144171524164,
+      "artifact": 15707088743,
+      "archive_bytes": 2470,
+      "archive_sha256": "1a8f62ba6eab1464b34d652b5229664b8f76b8a91924f86246aa0cad5925aafd",
+      "source_head": "63b1e5ac655ccb7b3679a89353eec0930c9677e1",
+      "methods": 57,
+      "skipped": 0,
+      "seconds": 141.68402160399998,
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "tools": {
+        "git": "git version 2.56.1",
+        "bash": "GNU bash, version 5.3.9(1)-release (x86_64-pc-linux-gnu)"
+      },
+      "all_10_git_source_hashes_match": true
+    },
+    {
+      "platform": "darwin",
+      "job": 144171523810,
+      "artifact": 15707252205,
+      "archive_bytes": 2471,
+      "archive_sha256": "fc763213ec59cc01dde799c18d8e567c0c8053de3cb2a2a3e71217b45a0654be",
+      "source_head": "63b1e5ac655ccb7b3679a89353eec0930c9677e1",
+      "methods": 57,
+      "skipped": 0,
+      "seconds": 218.95379175,
+      "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "tools": {
+        "git": "git version 2.56.1",
+        "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)"
+      },
+      "all_10_git_source_hashes_match": true
+    }
+  ],
+  "total_methods": 114,
+  "complete_original_archive_bytes": 4941,
+  "real_publication_executed": false,
+  "actual_implementation_source_review_completed": false,
+  "real_final_candidate_qualified": false,
+  "release_acceptance": false,
+  "root_closed": false,
+  "source_sha256": {
+    ".github/workflows/release-publication.yml": "692260b797f01aca94aa556fc506f016a38bb40f51d9f147134466c81d7ddb65",
+    ".github/merge-gates.json": "d63fad8615c44a33b068c2460b0ac38893fb390a6611a81d63222f6ddebd41aa",
+    "scripts/release.sh": "1185fe7cec967dfc8e9c98590681bf66ad768e673dcd146dff3cbabe285fa22c",
+    "skills/releasing/lib/publication.py": "d9f34a92de404f2203edad24a90617735dc88b75b72836eaf77ad7198562760b",
+    "skills/releasing/publish_handoff.py": "eaa9c784a77ce9f543db3c345a2179ca5011f0e101fc1897cd3cc2a7d0aa895c",
+    "skills/releasing/lib/scope.py": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac",
+    "tests/test_release_publication.py": "6ffa0a960124526a77536c7b93cb88a384e97cf4dcec7fdc7264b43489c64064",
+    "docs/RELEASE_DELIVERY_PLAN.json": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+    "docs/RELEASE_SCOPE_SUPPLEMENT.json": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31"
+  }
+}
