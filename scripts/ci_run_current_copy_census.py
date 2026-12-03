@@ -14,9 +14,12 @@ import time
 import ci_current_copy_census as generator
 import ci_selfhosted_compound_audit as guard
 
-POSITIVE_LEAK_SOURCE = ('#include <stdlib.h>\nvoid *volatile leaked;\n'
-    'int main(void) { leaked = malloc(1337); if (!leaked) return 2; '
-    '((volatile char *)leaked)[0] = 1; leaked = 0; return 0; }\n')
+POSITIVE_LEAK_SOURCE = ('#include <stdlib.h>\n#include <pthread.h>\n'
+    'static void *abandon(void *arg) { (void)arg; void *p = malloc(1337); '
+    'if (!p) return (void *)1; ((volatile char *)p)[0] = 1; return NULL; }\n'
+    'int main(void) { pthread_t thread; void *status = (void *)1; '
+    'if (pthread_create(&thread, NULL, abandon, NULL) || pthread_join(thread, &status)) return 2; '
+    'return status ? 2 : 0; }\n')
 
 
 def events(raw):
@@ -109,6 +112,7 @@ def main():
                   passed=False, original_shadow_seconds=10, command_seconds=300,
                   run_count=0, accepted_original_emitter=False, accepted_release=False,
                   separate_counter_compiler=separate_counter_compiler,
+                  explicit_lsan_options=True,
                   complete_executed_host_or_sdk_closure=False)
     try:
         make = ['make', '-f', 'Makefile.gnu', '-j2', 'CC=' + os.environ.get('CC', 'cc')]
@@ -140,8 +144,9 @@ def main():
         guard.save(out / 'sources-overlay-before.json', patched)
         common = counter_cc + ['-std=c99', '-Wall', '-Wextra', '-Werror', '-D_GNU_SOURCE', '-Isrc', '-g']
         sanitizer = dict(os.environ, ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1',
+                         LSAN_OPTIONS='detect_leaks=1:exitcode=23',
                          UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
-        guard.save(out / 'sanitizer-environment.json', {n: sanitizer[n] for n in ('ASAN_OPTIONS', 'UBSAN_OPTIONS')})
+        guard.save(out / 'sanitizer-environment.json', {n: sanitizer[n] for n in ('ASAN_OPTIONS', 'LSAN_OPTIONS', 'UBSAN_OPTIONS')})
         if separate_counter_compiler:
             run('counter-compiler-version', counter_cc + ['--version'], 30)
             probe = out / 'positive-leak.c'

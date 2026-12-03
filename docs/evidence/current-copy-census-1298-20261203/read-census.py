@@ -29,10 +29,11 @@ def main():
     refusal.add_argument('--refused-atomic-bound', action='store_true')
     refusal.add_argument('--refused-sdk-macro', action='store_true')
     refusal.add_argument('--refused-leak-runtime', action='store_true')
+    refusal.add_argument('--refused-positive-leak', action='store_true')
     args = p.parse_args()
     assert len(args.product) == 40 and all(c in '0123456789abcdef' for c in args.product)
     PRODUCT = args.product
-    refused = args.refused_atomic_bound or args.refused_sdk_macro or args.refused_leak_runtime
+    refused = args.refused_atomic_bound or args.refused_sdk_macro or args.refused_leak_runtime or args.refused_positive_leak
     darwin = args.platform == 'darwin'
     os_name = 'xcode-27' if darwin else 'ubuntu-latest'
     git = lambda *argv, **kw: subprocess.check_output(['git', *argv], cwd=args.repo, **kw)
@@ -139,14 +140,27 @@ def main():
     else:
         assert result['sources_match']
     image_reader = {'__name__': 'frozen_image_reader'}
-    exec(compile(git('show', PRODUCT + ':docs/evidence/compound-list-portable-1322-20261202/readback.py'), 'frozen-image.py', 'exec'), image_reader)
+    image_source = git('show', PRODUCT + ':docs/evidence/compound-list-portable-1322-20261202/readback.py')
+    exec(compile(image_source, 'frozen-image.py', 'exec'), image_reader)
+    import ast
+    image_node = next(n for n in ast.parse(image_source).body if isinstance(n, ast.FunctionDef) and n.name == 'image')
+    feature_source = ast.get_source_segment(image_source.decode(), image_node)
+    assert feature_source.count('return asan and ubsan') == 1
+    feature_source = feature_source.replace('return asan and ubsan', 'return dict(asan=asan, ubsan=ubsan)')
+    feature_reader = {'struct': image_reader['struct']}
+    exec(compile(feature_source, 'frozen-image-features.py', 'exec'), feature_reader)
+    positive_features = None
     images = load('images-before.json')
     assert images == load('images-after.json')
     for name, digest in images.items():
         member = name.removeprefix(PREFIX) if name.startswith(PREFIX) else 'images/' + Path(name).name
         body = files[member]
         assert sha(body) == digest
-        assert image_reader['image'](body, darwin) == (name.endswith('/control-san') or name.endswith('/positive-leak'))
+        if name.endswith('/positive-leak'):
+            positive_features = feature_reader['image'](body, darwin)
+            assert positive_features['asan']
+        else:
+            assert image_reader['image'](body, darwin) == name.endswith('/control-san')
     commands = load('commands.json')
     assert len({r['label'] for r in commands}) == len(commands)
     assert all(not r['timeout'] for r in commands)
@@ -179,18 +193,26 @@ def main():
             allowed_failures.add('positive-leak-run')
         assert all(r['exit_code'] == 0 for r in commands if r['label'] not in allowed_failures)
         sanitizer = load('sanitizer-environment.json')
-        assert sanitizer == dict(ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1', UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+        expected_sanitizer = dict(ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1', UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+        if result.get('explicit_lsan_options', False):
+            expected_sanitizer['LSAN_OPTIONS'] = 'detect_leaks=1:exitcode=23'
+        assert sanitizer == expected_sanitizer
         if separate_counter:
             toolchain = load('counter-toolchain.json')
             assert toolchain['compiler_argv'] == [tools['counter-compiler']['path']]
             assert toolchain['resource_command'] == toolchain['compiler_argv'] + ['-print-resource-dir']
             assert toolchain['reported_runtime'] == str(Path(toolchain['resource_dir']) / 'lib/darwin/libclang_rt.asan_osx_dynamic.dylib')
             assert toolchain['resolved_runtime'] == tools['counter-asan-runtime']['path']
-            assert result['positive_leak_detected'] is True
             positive = by_name['positive-leak-run']
-            assert positive['exit_code'] in (1, 23, -6) and positive['seconds'] == 60
-            assert b'LeakSanitizer: detected memory leaks' in files['positive-leak-run.stderr']
-            assert b'Direct leak of 1337 byte(s)' in files['positive-leak-run.stderr']
+            assert positive['seconds'] == 60
+            if args.refused_positive_leak:
+                assert not result.get('positive_leak_detected', False)
+                assert positive['exit_code'] == 0 and files['positive-leak-run.stderr'] == b''
+            else:
+                assert result['positive_leak_detected'] is True
+                assert positive['exit_code'] in (1, 23, -6)
+                assert b'LeakSanitizer: detected memory leaks' in files['positive-leak-run.stderr']
+                assert b'Direct leak of 1337 byte(s)' in files['positive-leak-run.stderr']
             assert files['positive-leak-run.stdout'] == b''
             build = by_name['positive-leak-build']
             assert build['argv'][0] == tools['counter-compiler']['path']
@@ -209,7 +231,8 @@ def main():
         decode = controller['events']
         expected_sizes = {n: 1 for n in (0, 1, 16, 17, 32, 33, 64, 65, 128, 129, 1024, 16384)}
         expected_sizes[16385] = 2
-        for profile in (('normal',) if args.refused_leak_runtime else ('normal', 'san')):
+        profiles = () if args.refused_positive_leak else (('normal',) if args.refused_leak_runtime else ('normal', 'san'))
+        for profile in profiles:
             build = by_name['control-build-' + profile]
             if separate_counter:
                 assert build['argv'][0] == tools['counter-compiler']['path']
@@ -240,7 +263,12 @@ def main():
                     assert all(r['tail'] == (r['bytes'] > 16384) for r in subset)
                 assert [r for r in group if r['event'] == 'copy-census-fields'] == [dict(event='copy-census-fields', raw=4, string=5, function=6, struct=7)]
             assert b'I retain exact histogram and field observations after normal and killed children.' in files['control-run-' + profile + '.stdout']
-        if args.refused_leak_runtime:
+        if args.refused_positive_leak:
+            assert darwin and separate_counter and result['run_count'] == 0 and len(images) == 10
+            assert set(by_name) == {'original-tools', 'original-boundary-controls', 'generate-overlay',
+                'counter-compiler-version', 'positive-leak-build', 'positive-leak-run'}
+            assert 'census.stderr' not in files and 'control-run-normal.stdout' not in files
+        elif args.refused_leak_runtime:
             assert darwin and result['run_count'] == 0 and len(images) == 10
             assert set(by_name) == {'original-tools', 'original-boundary-controls', 'generate-overlay',
                 'control-build-normal', 'control-run-normal', 'control-symbols-normal', 'control-build-san', 'control-run-san'}
@@ -309,6 +337,8 @@ def main():
         commands=len(commands), census=summaries, retained_control_build_refusal=args.refused_atomic_bound,
         retained_sdk_macro_refusal=args.refused_sdk_macro,
         retained_leak_runtime_refusal=args.refused_leak_runtime,
+        retained_positive_leak_refusal=args.refused_positive_leak,
+        positive_probe_image_features=positive_features,
         accepted_counter_controls=not refused,
         accepted_census=darwin and not refused, accepted_original_emitter=False,
         accepted_speedup=False, accepted_physical_memory_or_faults=False,
