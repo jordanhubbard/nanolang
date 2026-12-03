@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+    "-I",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/read_array_darwin_failure.py",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-original-run-47205039571/15778475478.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-original-run-47205039571/darwin-bootstrap-metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-original-run-47205039571/darwin-bootstrap-job.json",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/array-operation-filter-1298-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/array-original-run-47205039571/darwin-bootstrap-refusal.json"
+  ],
+  "reader_sha256": "07ed81f7ef9ae55118b3044f8805cad0678bd5f1bd06ee0f297a84028895764f",
+  "exit_code": 0,
+  "seconds": 1.6212797164916992,
+  "native_product_execution": false
+}

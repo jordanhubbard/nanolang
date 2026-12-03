@@ -13,12 +13,18 @@
   "darwin_bootstrap_job": 144606751712,
   "darwin_bootstrap_job_status": "completed",
   "darwin_bootstrap_job_conclusion": "failure",
-  "darwin_failure_packet_accepted": false,
+  "darwin_failure_packet_accepted": true,
   "darwin_cache_job": 144606750926,
   "darwin_cache_status": "in_progress",
   "whole_platform_accepted": false,
   "measured_benefit_accepted": false,
   "adopted": false,
   "release_accepted": false,
-  "native_product_execution": false
+  "native_product_execution": false,
+  "darwin_failure_zip_bytes": 73684397,
+  "darwin_failure_zip_sha256": "f2837c342d613a6c31ee1ef7c684212f42c0f80104b03c629010011047c2352e",
+  "darwin_failure_archive_members": 1912,
+  "darwin_failure_reader_assertions": 28,
+  "darwin_emitter_methods": 0,
+  "original_shadow_deadline": 10
 }

@@ -1,0 +1,109 @@
+{
+  "run": 47205039571,
+  "head": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+  "job": 144606751712,
+  "artifact": 15778475478,
+  "archive_bytes": 73684397,
+  "archive_sha256": "f2837c342d613a6c31ee1ef7c684212f42c0f80104b03c629010011047c2352e",
+  "members": 1912,
+  "source_tree_verified": true,
+  "selected_tool_image_guards": {
+    "tools": {
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/as": "06770364632b454317238e79d670c094e27301c7322c3a488323bd42e4d0bcbc",
+      "/usr/bin/as": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc": "28ce03503938ac0a13ddd9126e44929807c48327119e820cfc8835fd1d97a6a0",
+      "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15": "6cc907e4a022fefc843bcd93954eaf5a2cbfc77a095640bfadeeed96154190c5",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld": "40bb100edb05d0f5c2758aa74cda23355e91cd625af61f03fe8e7ec4a8e3938e",
+      "/usr/bin/ld": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "/usr/bin/make": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2"
+    },
+    "images": {
+      "nanoc_c": "77e9fd8ff0ef4ac8ebd9140f8d87e97cdb1cfed022bf070909703d16449343c5",
+      "nano_virt": "457f81c2ce1b2229fbd0bde2e3adde3323d050e12aeffec139cf2121bc79dd63",
+      "nano_vm": "e8b5aec8ce244bf23a7271aa419291b583bf4123b723684749da4c7628ec40d8",
+      "nvm2c": "43bf7c701483d274ff025f167478a489256c9e0c22282ca33b82873e475593d3",
+      "nanoisa": "996ad6b15a003d8c6cc20f90250af329916cd5d37b1d4a614f0889b2f859ee1b",
+      "nano_aot_runtime.o": "9397e89fe5ebb5f965c1178d080273ae4f3a53a8ce2a00bfa7ef1b5f3c779d96"
+    }
+  },
+  "actual_macho_arm64_production_images": 6,
+  "bootstrap_steps": 17,
+  "bootstrap_raw_equal": true,
+  "raw_module_bytes": 1122596,
+  "host_libraries": 6,
+  "native_methods_passed": 36,
+  "emitter_methods_run": 0,
+  "original_shadow_deadline": 10,
+  "original_emitter_gate_passed": false,
+  "separate_diagnostic": {
+    "exit_code": 1,
+    "command_timeout": false,
+    "elapsed_seconds": 138.98896954200018,
+    "qualification": false,
+    "shadow_seconds": 10
+  },
+  "diagnostic_trace_sha256": "d3304c16dd6926c2b204272d39efaebad6cd433cbf208859c94a91db3e230bcf",
+  "diagnostic_phase_events": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 80454,
+      "clock_ok": true,
+      "monotonic_seconds": 2681,
+      "monotonic_nanoseconds": 482621000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 76322,
+      "child_pid": 80454,
+      "clock_ok": true,
+      "monotonic_seconds": 2691,
+      "monotonic_nanoseconds": 763497000,
+      "wait_result": 80454,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2681,
+      "parent_start_nanoseconds": 482096000
+    }
+  ],
+  "diagnostic_shadow_starts": 1040,
+  "diagnostic_shadows_completed": 1039,
+  "diagnostic_last_start": {
+    "event": "shadow-start",
+    "name": "nisa_expr_type",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 5514,
+    "elapsed_seconds": 0.0,
+    "failures": 0
+  },
+  "diagnostic_last_completion": {
+    "event": "shadow-complete",
+    "name": "nisa_push_container_type",
+    "source": "/Users/runner/work/nanolang/nanolang/src_nano/compiler/nanoisa_codegen.nano",
+    "line": 5232,
+    "elapsed_seconds": 0.008617,
+    "failures": 0
+  },
+  "limits": "I verify this failed packet and recorded bootstrap bytes/logs, not its complete declared source/tool/SDK closure or the untraced timeout phase.",
+  "release_accepted": false,
+  "native_execution": false,
+  "legacy_revision": "b487ea329a1022c6c902b77a2767b9dc607edbe5",
+  "legacy_path": "docs/evidence/short-record-names-1298-20261202/read-darwin-original-failure.py",
+  "legacy_sha256": "606642ff42f50fc28eec3fe29b146a4d3b6301f43b9ba47b72d077507f63f7e4",
+  "legacy_assertions_retained": 28,
+  "identity_substitutions": {
+    "1154eb21e70f6af78114aca5b7d5002bb1eac83d": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+    "46965850616": "47205039571",
+    "143766487969": "144606751712",
+    "15657746393": "15778475478"
+  }
+}
