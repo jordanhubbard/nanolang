@@ -186,6 +186,12 @@ def main():
         role='I audit the supported self-hosted driver as raw NanoISA on current NanoVM.',
         complete_sdk_or_host_os_closure=False, expected_cases=len(cases), cases=[])
     selected = {n: Path(shutil.which(n)).resolve() for n in ('cc', 'make', 'python3', 'as', 'ld')}
+    if args.candidate:
+        assembler = subprocess.check_output(['cc', '-print-prog-name=as'], text=True, timeout=30).strip()
+        selected['compiler-as'] = Path(shutil.which(assembler)).resolve()
+        selected['capture-helper'] = root / 'bin/nano_as_capture.so'
+        provisioning = root / '.test_output/capture-assembler-ci/result.json'
+        shutil.copyfile(provisioning, out / 'capture-provisioning.json')
     tools = {n: dict(path=str(p), sha256=sha(p.read_bytes())) for n, p in selected.items()}
     save(out / 'tools-before.json', tools)
     (out / 'selected-tools').mkdir()
@@ -197,6 +203,7 @@ def main():
         argv = list(map(str, argv))
         row = dict(label=label, argv=argv, timeout_seconds=seconds, terminal=False)
         commands.append(row); save(out / 'commands.json', commands)
+        print(json.dumps(dict(command=label, timeout_seconds=seconds)), flush=True)
         start = time.monotonic()
         with (out / (label + '.stdout')).open('wb') as stdout, (out / (label + '.stderr')).open('wb') as stderr:
             proc = subprocess.Popen(argv, cwd=root, env=env, stdout=stdout, stderr=stderr, start_new_session=True)

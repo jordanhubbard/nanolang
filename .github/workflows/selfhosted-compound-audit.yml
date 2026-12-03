@@ -1,10 +1,6 @@
 name: My unchanged self-hosted compound-list audit
 on:
-  push:
-    branches: [work/5.1-selfhosted-compound-audit-1322-20261203]
-    paths:
-      - '.github/workflows/selfhosted-compound-audit.yml'
-      - 'scripts/ci_selfhosted_compound_audit.py'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
