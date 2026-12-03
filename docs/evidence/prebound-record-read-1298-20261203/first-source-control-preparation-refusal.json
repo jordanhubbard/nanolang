@@ -1,0 +1,1 @@
+{"stage":"data-only source control preparation","reason":"The default Python lacks PyYAML; I use the installed system Python/PyYAML for YAML and shell syntax checking.","native_product_execution":false}

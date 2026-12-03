@@ -1,0 +1,41 @@
+{
+  "kind": "runtime-prebound-record-implementation",
+  "cwd": "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+  "head": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "started_at": "2026-12-03T22:35:31.755332+00:00",
+  "seconds": 157.47835723801109,
+  "pid": 2957637,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "829a2e4d97ee47ac7a470529af33c681b45bf138da834c11be4095300ec1ed6f",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "src/eval.c": "f3424218f9570575d42ad51e7d7f9c44b4ac26083b525e5fdf1d9f87a58ff6b3",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "Makefile.gnu": "b908854052882e6e946809249381cc1086b63975793701026745ae8dd08c88be",
+    "tests/test_prebound_record_read.c": "36ccbf2885285e872bbe525c797f6c43a1d800d8fd3c389e05ac67c8b11f74ae",
+    "docs/evidence/prebound-record-read-1298-20261203/proposal.md": "7ff80972a0065a370eb0b05ac0415b6f61f41cf7052c3d5cbc27064e459230b9"
+  },
+  "source_before_sha256": {
+    "src/eval.c": "f3424218f9570575d42ad51e7d7f9c44b4ac26083b525e5fdf1d9f87a58ff6b3",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "Makefile.gnu": "b908854052882e6e946809249381cc1086b63975793701026745ae8dd08c88be",
+    "tests/test_prebound_record_read.c": "36ccbf2885285e872bbe525c797f6c43a1d800d8fd3c389e05ac67c8b11f74ae",
+    "docs/evidence/prebound-record-read-1298-20261203/proposal.md": "7ff80972a0065a370eb0b05ac0415b6f61f41cf7052c3d5cbc27064e459230b9"
+  },
+  "sources_unchanged": true
+}

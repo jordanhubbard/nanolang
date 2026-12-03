@@ -1,0 +1,169 @@
+{
+  "provider_run": 47181098539,
+  "provider_product": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "archive_sha256": "8d2e84c4b476a9c0cdec245c408608f9aa566a9c84d67ee86a1193e5b4f2b9fb",
+  "sample_sha256": "517bcc0c4272cc8e7849a60c9c1e45f5a780b745f66885b2d6ff2446f228ab6d",
+  "exclusive_samples": 658,
+  "allocator_leaf_callers": [
+    {
+      "leaf": "_xzm_xzone_malloc_freelist_outlined",
+      "program_frame": "create_struct_owned_impl",
+      "samples": 11
+    },
+    {
+      "leaf": "_xzm_xzone_malloc_freelist_outlined",
+      "program_frame": "allocate_struct_carrier",
+      "samples": 9
+    },
+    {
+      "leaf": "_xzm_free_tc",
+      "program_frame": "eval_evaluated_call",
+      "samples": 8
+    },
+    {
+      "leaf": "_xzm_xzone_malloc_freelist_outlined",
+      "program_frame": "env_journal_record_storage",
+      "samples": 5
+    },
+    {
+      "leaf": "_xzm_malloc_tc",
+      "program_frame": "env_define_var_impl",
+      "samples": 4
+    },
+    {
+      "leaf": "_xzm_xzone_thread_cache_fill_and_malloc",
+      "program_frame": "gc_alloc",
+      "samples": 3
+    },
+    {
+      "leaf": "_xzm_malloc_tc",
+      "program_frame": "gc_alloc",
+      "samples": 3
+    },
+    {
+      "leaf": "malloc_type_malloc",
+      "program_frame": "env_define_var_impl",
+      "samples": 2
+    },
+    {
+      "leaf": "__xzm_xzone_free_to_freelist_chunk",
+      "program_frame": "eval_expression_impl",
+      "samples": 2
+    },
+    {
+      "leaf": "_xzm_malloc_tc",
+      "program_frame": "create_struct_owned_impl",
+      "samples": 2
+    },
+    {
+      "leaf": "_malloc_zone_malloc",
+      "program_frame": "gc_alloc",
+      "samples": 1
+    },
+    {
+      "leaf": "xzm_malloc_zone_try_free_default_tc",
+      "program_frame": "eval_evaluated_call",
+      "samples": 1
+    },
+    {
+      "leaf": "_xzm_xzone_thread_cache_fill_and_malloc",
+      "program_frame": "allocate_struct_carrier",
+      "samples": 1
+    },
+    {
+      "leaf": "_xzm_xzone_malloc_tiny",
+      "program_frame": "gc_alloc",
+      "samples": 1
+    },
+    {
+      "leaf": "_xzm_xzone_malloc_tiny",
+      "program_frame": "allocate_struct_carrier",
+      "samples": 1
+    },
+    {
+      "leaf": "_free",
+      "program_frame": "eval_scoped_block",
+      "samples": 1
+    },
+    {
+      "leaf": "_xzm_free_tc",
+      "program_frame": "gc_release",
+      "samples": 1
+    },
+    {
+      "leaf": "_free",
+      "program_frame": "eval_evaluated_call",
+      "samples": 1
+    },
+    {
+      "leaf": "_xzm_malloc_tc",
+      "program_frame": "eval_evaluated_call",
+      "samples": 1
+    },
+    {
+      "leaf": "_free",
+      "program_frame": "env_transfer_shadow_graph",
+      "samples": 1
+    },
+    {
+      "leaf": "DYLD-STUB$$free",
+      "program_frame": "ffi_call_extern_checked",
+      "samples": 1
+    },
+    {
+      "leaf": "_xzm_xzone_malloc_tiny",
+      "program_frame": "eval_expression_impl",
+      "samples": 1
+    },
+    {
+      "leaf": "xzm_malloc_zone_try_free_default_tc",
+      "program_frame": "eval_scoped_block",
+      "samples": 1
+    },
+    {
+      "leaf": "_xzm_malloc_tc",
+      "program_frame": "eval_expression_impl",
+      "samples": 1
+    },
+    {
+      "leaf": "free",
+      "program_frame": "eval_evaluated_call",
+      "samples": 1
+    }
+  ],
+  "allocator_program_return_sites": {
+    "create_struct_owned_impl  (in nanoc_c) + 364  [0x100995694]": 10,
+    "eval_evaluated_call  (in nanoc_c) + 22320  [0x1009abd60]": 8,
+    "allocate_struct_carrier  (in nanoc_c) + 84  [0x1009952a4]": 7,
+    "gc_alloc  (in nanoc_c) + 288  [0x100b2330c]": 6,
+    "env_journal_record_storage  (in nanoc_c) + 816  [0x10098d7ac]": 5,
+    "allocate_struct_carrier  (in nanoc_c) + 72  [0x100995298]": 4,
+    "env_define_var_impl  (in nanoc_c) + 408  [0x100993098]": 4,
+    "create_struct_owned_impl  (in nanoc_c) + 376  [0x1009956a0]": 2,
+    "env_define_var_impl  (in nanoc_c) + 460  [0x1009930cc]": 2,
+    "eval_evaluated_call  (in nanoc_c) + 22340  [0x1009abd74]": 2,
+    "gc_alloc  (in nanoc_c) + 332  [0x100b23338]": 2,
+    "eval_evaluated_call  (in nanoc_c) + 22400  [0x1009abdb0]": 1,
+    "eval_scoped_block  (in nanoc_c) + 452  [0x10099eccc]": 1,
+    "gc_release  (in nanoc_c) + 276  [0x100b23624]": 1,
+    "eval_expression_impl  (in nanoc_c) + 6020  [0x1009a04b4]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 8288  [0x1009a8690]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 636  [0x1009957a4]": 1,
+    "env_transfer_shadow_graph  (in nanoc_c) + 3620  [0x10098fc90]": 1,
+    "ffi_call_extern_checked  (in nanoc_c) + 1356  [0x1009c090c]": 1,
+    "eval_expression_impl  (in nanoc_c) + 4620  [0x10099ff3c]": 1,
+    "eval_scoped_block  (in nanoc_c) + 460  [0x10099ecd4]": 1,
+    "eval_expression_impl  (in nanoc_c) + 5000  [0x1009a00b8]": 1,
+    "eval_expression_impl  (in nanoc_c) + 13264  [0x1009a2100]": 1
+  },
+  "copy_program_return_sites": {
+    "create_struct_owned_impl  (in nanoc_c) + 720  [0x1009957f8]": 50,
+    "create_struct_owned_impl  (in nanoc_c) + 864  [0x100995888]": 9,
+    "env_define_var_impl  (in nanoc_c) + 408  [0x100993098]": 3,
+    "create_string  (in nanoc_c) + 72  [0x100993410]": 1,
+    "env_define_var_impl  (in nanoc_c) + 460  [0x1009930cc]": 1,
+    "safe_strncat  (in nanoc_c) + 124  [0x1009a6458]": 1
+  },
+  "limits": "I count sampled leaves, not calls or elapsed cost. Parent PCs are return sites. This data does not assign an allocation kind until matched to retained-image disassembly.",
+  "native_product_execution": false
+}

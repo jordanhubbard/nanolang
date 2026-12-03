@@ -1,0 +1,34 @@
+{
+  "inputs": [
+    {
+      "archive": "cpu-run-47181098539/15760994531.zip",
+      "archive_sha256": "8d2e84c4b476a9c0cdec245c408608f9aa566a9c84d67ee86a1193e5b4f2b9fb",
+      "member": "images/nanoc_c",
+      "image_sha256": "2088b1f807e4e6b303f687b43bc0f54f8b143ba496d2c4fdd8ffbea53850b6d3",
+      "darwin": true,
+      "function_bytes": 15828,
+      "function_sha256": "cfc77eb5e1876bd2453d5cc69dc71c7aba88564b008b96e3b9c6cc45ed8a59ac",
+      "controls": [
+        "missing-symbol-refused",
+        "wrong-machine-refused"
+      ]
+    },
+    {
+      "archive": "array-original-run-47205039571/15778055008.zip",
+      "archive_sha256": "ffe90c93ecd831dd33cc43b42302026eb53690611e968a34f069a078039381b5",
+      "member": "nanolang/nanolang/bin/nanoc_c",
+      "image_sha256": "465ffbfce760736d3aa559a6efebad8d96817eb71fe3b3c4ba47aa989a067ec6",
+      "darwin": false,
+      "function_bytes": 25711,
+      "function_sha256": "a867f346078b683c532028cfb159d30f7242cdeff8174c6d1124d74c911c80f1",
+      "controls": [
+        "missing-symbol-refused",
+        "wrong-machine-refused"
+      ]
+    }
+  ],
+  "actual_retained_images": 2,
+  "negative_controls": 4,
+  "native_product_execution": false,
+  "limits": "I exercise executable image section/symbol parsing. The hosted run must still retain and read its actual relocatable production objects."
+}
