@@ -70,6 +70,12 @@ static void contracts(void) {
         ".entry main\n.function main 0 0 0 int 1\nPUSH_I64 0\nRET\n.end\n", &error);
     assert(module);
     VmState vm; vm_init(&vm, module); vm.isolate_ffi = true;
+    VmHeapStats constants = vm.heap.stats;
+    assert(constants.num_objects > 0 && vm.module_constants.count > 0);
+    uint32_t *constant_references = calloc(vm.module_constants.count, sizeof *constant_references);
+    assert(constant_references);
+    for (uint32_t i = 0; i < vm.module_constants.count; ++i)
+        constant_references[i] = vm.module_constants.strings[i]->header.ref_count;
     VmArray *array = vm_array_new(&vm.heap, TAG_INT, 8);
     assert(array);
     NanoValue args[] = {val_array(array), val_int(9)}, result = val_void();
@@ -105,8 +111,14 @@ static void contracts(void) {
     assert(!vm_ffi_call_cop_batch(&vm, module, &call, 1, &result, &vm.heap, diagnostic, sizeof diagnostic));
     assert(array->capacity == 1 && vm.cop_pid < 0);
     vm_release(&vm.heap, args[0]);
+    assert(vm.heap.stats.num_objects == constants.num_objects);
+    assert(vm.heap.stats.allocated - vm.heap.stats.freed == constants.allocated - constants.freed);
+    for (uint32_t i = 0; i < vm.module_constants.count; ++i)
+        assert(vm.module_constants.strings[i]->header.ref_count == constant_references[i]);
+    free(constant_references);
+    vm_destroy(&vm);
     assert(!vm.heap.stats.num_objects && vm.heap.stats.allocated == vm.heap.stats.freed);
-    vm_destroy(&vm); nvm_module_free(module); vm_ffi_shutdown();
+    nvm_module_free(module); vm_ffi_shutdown();
 }
 int main(void) {
     storage(); contracts();
