@@ -1,0 +1,401 @@
+{
+  "role": "darwin-clang",
+  "artifact_id": 15672953080,
+  "run_id": 47008017386,
+  "job_id": 143918235840,
+  "product": "506137534212b789bb2a6a3048e590ddc5ca91b2",
+  "focused_methods": 12,
+  "positive_modules": 30,
+  "completed_cseed_reports": 28,
+  "completed_cseed_shadows": 44,
+  "expected_failed_shadow_reports": 1,
+  "recorded_commands": 187,
+  "expected_frontend_refusals": 7,
+  "preserved_sentinels": 15,
+  "sanitized_native_products": 30,
+  "images": [
+    {
+      "path": "test_callable_binding_is_selected_before_arguments-tbeau5s9/program",
+      "size": 8689040,
+      "sha256": "f6300a34a4ba3d8e60f2f6119d8bf10010da8b09235534ff7558ebc64d8f691e"
+    },
+    {
+      "path": "test_callable_binding_is_selected_before_arguments-vm-qvc0yb1h/native-program",
+      "size": 279792,
+      "sha256": "1fe0b44a957b262cefca2bcc01e9297817bf4b5c48dad3bc7bdf34e5a2824dc5"
+    },
+    {
+      "path": "test_capacity_expression_runs_once-7iynz1uv/program",
+      "size": 8688864,
+      "sha256": "49c5388c818a51c5bcda26b0299e88beba44fb88436732ec93b117e2114c99b1"
+    },
+    {
+      "path": "test_capacity_expression_runs_once-vm-sjwl3ans/native-program",
+      "size": 315744,
+      "sha256": "2b0b5e1210d8d760842800a15005f152f4714a6d49771840f1768369f40d3592"
+    },
+    {
+      "path": "test_declared_compound_names_and_indirect_target-qtl932r3/program",
+      "size": 8688944,
+      "sha256": "0dc85511d4e274b5cb174285a306b56ee8011951714fd9a696a7890f68d2dcfa"
+    },
+    {
+      "path": "test_enum_reserved_list-qhzcfdu8/program",
+      "size": 8688976,
+      "sha256": "218543dfb3976abea791950e27dcc238e537a4d276e715040777a89209dde548"
+    },
+    {
+      "path": "test_enum_reserved_list-vm-ex572ol3/native-program",
+      "size": 333088,
+      "sha256": "031e6f434c28efb0766cd4d1a5205dbc505e65444d3dcbeef1c75ad3a2cbd289"
+    },
+    {
+      "path": "test_original_boolean_list_fixture-5lv80ia8/program",
+      "size": 8688512,
+      "sha256": "ef3da68ffed92d0976359f5904f835e3681e9a8a42159579b93ae34c786d60f7"
+    },
+    {
+      "path": "test_original_boolean_list_fixture-vm-3r1ifbhr/native-program",
+      "size": 484432,
+      "sha256": "5b9d8ff6b6d93c3c56c3ee975ae46c9990d4db96afc098a15f152d222c3473ff"
+    },
+    {
+      "path": "test_primitive_default_capacity-9agmsl5f/program",
+      "size": 8688512,
+      "sha256": "0cf76c47b9e2537fd000d5bf0dcceea05632e3afb505b9c822a17b4e62bf3e38"
+    },
+    {
+      "path": "test_primitive_default_capacity-n3bvivuc/program",
+      "size": 8688512,
+      "sha256": "b2214b039a48499b86a926209e49a7aaecd64c5cb14b4caf6b396fdf13ca8dc7"
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-lmiljpek/native-program",
+      "size": 298672,
+      "sha256": "bc79f370089d006c09b583c8bb730771fe594189ee0e5eedb04402a276a0116f"
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-sqv_sziy/native-program",
+      "size": 298672,
+      "sha256": "ac7d116bed7a3118ea27d36363487afe65a0948761a4674c518a0c6bb6db8663"
+    },
+    {
+      "path": "test_primitive_default_capacity-vm-vzz2hbni/native-program",
+      "size": 281552,
+      "sha256": "f70fbb0b427f68a3209173459ba26e2338b5b87a4c450abf9f981b35975f8f25"
+    },
+    {
+      "path": "test_primitive_default_capacity-xj5w3o6b/program",
+      "size": 8688512,
+      "sha256": "f53be4137fd6f3c76b087af3b263e16131e057e2894e45dd81964a822434c7eb"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-0i8x9342/program",
+      "size": 8688512,
+      "sha256": "08eb7222665f2fe61d66d915b103fc1801dfef3da756082b0d1fe57c9ac9aca4"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-46719de5/program",
+      "size": 8688512,
+      "sha256": "1180d3763e97cef71298ab54d66fa6fba5eb7766775614bd9a595d66d7edf5ba"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-6x0g0wty/program",
+      "size": 8688544,
+      "sha256": "413735f5c0413a3bc21daa4e7d7f4ff25253265fa4a0ea2646dd0ef8faa24dde"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-ab6_6pmu/program",
+      "size": 8688512,
+      "sha256": "2bb46a85c029283e213b3830f586ad3a9f1d8048fb86884eb877a8131411fcae"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-b2idj1ea/program",
+      "size": 8688512,
+      "sha256": "7a6cacbd990a65bd79fb54b5e8078178a2b09fe5c8ef507454768194fcff6737"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-bhmkfk6x/program",
+      "size": 8688512,
+      "sha256": "0c636eb81aa522827d62d6222532569a56630e334f88050112b74af5f0c366db"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-caj9wimh/program",
+      "size": 8688544,
+      "sha256": "c4c6f72003b8e36db06ced85676769e33a69f7df4c565bc0d9c16c6a21cc5e67"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-fzhagoy8/program",
+      "size": 8688544,
+      "sha256": "a666c8abca8129a5ab7b999fb3f8de0b0567b80708d022cf55bf9240d996ee4b"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-hiosc5t5/program",
+      "size": 8688512,
+      "sha256": "3f8fef37b13c302e066952827f257f3860a5780fce341a1d5f1d1c90fb94d9e3"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-u6a2bbjj/program",
+      "size": 8688512,
+      "sha256": "7ca45cdbf4533e8024b2c52821d06a897c726e149363283c10229b0a33bac682"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-ut1war6i/program",
+      "size": 8688544,
+      "sha256": "758851a59670e2e678947481d85e943645bb27feaa25e83e74ce2b27c2fe4d92"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-03rxnhcb/native-program",
+      "size": 333056,
+      "sha256": "696c109c128972d70cb3dda4356ab21f61bcea64a732b3a63ac86427c5e0b1c1"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-0d2h0unb/native-program",
+      "size": 333056,
+      "sha256": "041fe26fa6c1c886542080d06740141b542a64bd99f04c982e5ec6f3244bd56c"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-2gaoe22h/native-program",
+      "size": 333056,
+      "sha256": "f74a793679f88b3dbecb53144796d36cb34fb22d294845b42bad6658b07ad1d6"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-44hawq5r/native-program",
+      "size": 332048,
+      "sha256": "1475fac3b794adbf966acba38b6b97550efe45cc66c3cde56f30711df1592b0b"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-8e_rhg47/native-program",
+      "size": 332048,
+      "sha256": "1f462da5be19bf9cf9351ca7d6d043c3de430f85661b2c5b7b5e98c481711456"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-8kfyra8o/native-program",
+      "size": 333056,
+      "sha256": "83841bed2f15e67f1999b2ce72951115164a0bef043686b130c38eecbac26a2b"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-bbtvewrh/native-program",
+      "size": 333056,
+      "sha256": "d883dd51a98649b82f867ba205f924b00411be70dd90924fe2836ed9bd19e5ba"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-n6v848qs/native-program",
+      "size": 332048,
+      "sha256": "0d72b763436fe035508c95d44ed05778ed53127dc54a5472efebdbc572d89bff"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-ooba1gxk/native-program",
+      "size": 332048,
+      "sha256": "8373c0b443441a2cebee72a7b345a5ce1147a64511a984c2b6916aa4fa6a2de1"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-ot5hczby/native-program",
+      "size": 333056,
+      "sha256": "9d792f56651e72e18c90f6304d84b5fee54ddea70784ec380dc9bc3fcf394d17"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-pivd_wwl/native-program",
+      "size": 333056,
+      "sha256": "f4f38dcce6ead98d72df7bffbd8c07cf754fdaecd00c5e29d335482966cd6559"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-vm-wnweid5s/native-program",
+      "size": 333056,
+      "sha256": "d13b8813220dc1a8316d076c07b06ac95feb897ba3feba829e52aadd77c69280"
+    },
+    {
+      "path": "test_primitive_reserved_capacity-y9n2ge33/program",
+      "size": 8688512,
+      "sha256": "e375211154e6fa393e739fe939872102e968c7b553378b78c9293d94c1e29ae1"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-15v0jnt3/program",
+      "size": 8688976,
+      "sha256": "d76bcd384ff0878c8f42bf041ac2f7d80c7f351c9fd0cca5ac4adfd018d10a9e"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-4_oo_e8s/program",
+      "size": 8688992,
+      "sha256": "ba084dc13881aad3ef558ecff37ada400c2ce43d948d14aeabe2e88894e4b35e"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-c660wd_q/program",
+      "size": 8688960,
+      "sha256": "c83edbcb66b9c98faae44f0a9d81bdfa555ac665922fe56e9e44b5495c7b7a93"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-bgdy0dpr/native-program",
+      "size": 315168,
+      "sha256": "43819e97dd3119c99315d0cfabebdec71c58af7ba242e6160229e1755e84828d"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-l25bp176/native-program",
+      "size": 315168,
+      "sha256": "b84a6b765df48fe015d465143aa737f1fbb2464e684bd7a3656d73ff07927a7f"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-q6vbh0g_/native-program",
+      "size": 315168,
+      "sha256": "f67a73fb9afc4b66c2256e12766875f3fc7097a2be84d09eb815ca9b26b33bb1"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-vm-vx_ah4oh/native-program",
+      "size": 315168,
+      "sha256": "8a550f4f58641929802d1bdddab2f158bcc728d76917a1993d88c6dd89214583"
+    },
+    {
+      "path": "test_record_reservation_and_empty_transitions-wtb2m2ak/program",
+      "size": 8688976,
+      "sha256": "0444626f873a79fa9bd731b3ecd2f27f74592bba704c6b405bf6137f9f8fe161"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-79gbz2_o/program",
+      "size": 8688560,
+      "sha256": "0c4193a0d354f8afc6a88dc05a98803a3b3dab1951941da8fa26f2bf379c1757"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-8kzwzh9y/program",
+      "size": 8688560,
+      "sha256": "b4da1855008d70c7747f2d59cb71500bc3093e00cbc3f661f5d6fcff4f497c96"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-pbvsu5w4/program",
+      "size": 8688848,
+      "sha256": "34f6c600e18d869a5d679266728dbc934ab841e4e723fc08bf152040ba2c08b4"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vm-5bj0g000/native-program",
+      "size": 298816,
+      "sha256": "540342d54d1a8cfea2f36d056f661555436e37264e129e4f038414fd15038c69"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vm-9vpajply/native-program",
+      "size": 332832,
+      "sha256": "28d2257ebe60a9ad70982f02b4c4fd12e34d45423f6ee10ecc8f016ca6464e76"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vm-vuvcza52/native-program",
+      "size": 332832,
+      "sha256": "bd73b536db638e0131ba71cc3e5e5bdf2303b3c7b11c909b1d7fb25d27c02739"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-vm-w2udgfz5/native-program",
+      "size": 298400,
+      "sha256": "8e8a2585713afe58f49657fc5359863d4894c4da2f7ef3ef29e1605b8a88362b"
+    },
+    {
+      "path": "test_reserved_constructor_without_observers-wotcwrvg/program",
+      "size": 8688592,
+      "sha256": "ee16a7bc9617de9c74273469f8716e6a7bbe4c53e3f7d05fa2410c2a6452cb62"
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-bjnu7c3n/native-program",
+      "size": 281616,
+      "sha256": "92babb3dcc62962fb9dfb2118158160d1b53c3b2018e9c2fccb7a8f9ffaaea0d"
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-c8zzt633/native-program",
+      "size": 299216,
+      "sha256": "fffd9237d6922f758a42b4239ca7a2df9c9b3f7027e3a651fc35493e5778e193"
+    },
+    {
+      "path": "test_vm_empty_transitions-vm-knc969ww/native-program",
+      "size": 299216,
+      "sha256": "6288bc2d477d7ec6485d244606d0711a34fae808604a957037ae8a0f2b5f71be"
+    }
+  ],
+  "custody": {
+    "git_sources": 5441,
+    "declared_artifacts": 970,
+    "copied_tools": 8,
+    "stable_normal_images": 5,
+    "sanitized_contract_images": 2,
+    "commands": [
+      {
+        "label": "compiler-version",
+        "argv": [
+          "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+          "--version"
+        ],
+        "limit_seconds": 30,
+        "terminal": true,
+        "pid": 4142,
+        "timeout": false,
+        "exit_code": 0,
+        "elapsed_seconds": 0.0387028330000021
+      },
+      {
+        "label": "build",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+          "bin/nanoc_c",
+          "nano_virt",
+          "nano_vm",
+          "nvm2c",
+          "nanoisa_dump"
+        ],
+        "limit_seconds": 600,
+        "terminal": true,
+        "pid": 4154,
+        "timeout": false,
+        "exit_code": 0,
+        "elapsed_seconds": 55.75294883299998
+      },
+      {
+        "label": "focused",
+        "argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "-v",
+          "tests.test_compound_list_dispatch"
+        ],
+        "limit_seconds": 1800,
+        "terminal": true,
+        "pid": 6358,
+        "timeout": false,
+        "exit_code": 0,
+        "elapsed_seconds": 92.28215195799999
+      },
+      {
+        "label": "contracts-and-neighbors",
+        "argv": [
+          "make",
+          "-f",
+          "Makefile.gnu",
+          "-j2",
+          "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+          "test-eval-legacy-record-lists",
+          "test-carrier-legacy-list-values",
+          "test-eval-legacy-list-free",
+          "test-carrier-legacy-list-free",
+          "test-carrier-scalar-list-values",
+          "test-eval-enum-list-values",
+          "test-cseed-enum-lists",
+          "test-vm-list-intrinsics",
+          "test-vm-heap-allocation-sanitizers"
+        ],
+        "limit_seconds": 1800,
+        "terminal": true,
+        "pid": 10500,
+        "timeout": false,
+        "exit_code": 0,
+        "elapsed_seconds": 33.78062524999996
+      }
+    ],
+    "full_sdk_or_host_library_closure": false
+  },
+  "size": 60990869,
+  "sha256": "d99a527757d30a3f2a1281ded8ac5ef727f118477a3e17a3d69ac103cd6165ea",
+  "members": 972,
+  "compiler": [
+    "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc"
+  ],
+  "release_gate_passed": false,
+  "scope": "I accept this C-backed component only; complete producer, platform, integration and release gates remain open."
+}
