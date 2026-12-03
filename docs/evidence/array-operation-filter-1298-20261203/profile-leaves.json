@@ -1,0 +1,25 @@
+{
+  "provider_run": 47181098539,
+  "provider_artifact": 15760994531,
+  "zip_sha256": "8d2e84c4b476a9c0cdec245c408608f9aa566a9c84d67ee86a1193e5b4f2b9fb",
+  "sample_sha256": "517bcc0c4272cc8e7849a60c9c1e45f5a780b745f66885b2d6ff2446f228ab6d",
+  "exclusive_samples": 658,
+  "strcmp_exclusive_samples": 96,
+  "strcmp_callers": {
+    "eval_record_field_value": 6,
+    "env_get_struct": 4,
+    "builtin_is_array_operation": 14,
+    "symbol_lookup": 37,
+    "eval_expression_impl": 8,
+    "eval_call": 10,
+    "env_get_function_at": 5,
+    "function_named": 7,
+    "env_get_enum": 3,
+    "function_import_binding": 1,
+    "eval_evaluated_call": 1
+  },
+  "selected_classifier_samples": 14,
+  "limits": "I count exclusive sampled leaves, not function invocations or wall time. This profile uses08e; the classifier source is identical at independent baselinec01. I infer no speedup.",
+  "08e38a2a83a6981ababd0f587c5d19676a07e0c6": "bc14b5350ef68ba2263a3942b5d37e18391beb673ac5012086ed573de15f02d8",
+  "c01f192b35ae33a84182469234cd248a7cbfcc11": "bc14b5350ef68ba2263a3942b5d37e18391beb673ac5012086ed573de15f02d8"
+}

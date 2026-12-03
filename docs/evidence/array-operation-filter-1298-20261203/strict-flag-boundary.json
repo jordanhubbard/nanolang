@@ -1,0 +1,12 @@
+{
+  "scripts/qualify_short_record_names.py": {
+    "sha256": "12c976ce78711c31e1a0f7f766f7cd90b6fa9247a930b0b5d4a3952973bba272",
+    "strict_flags_present": true,
+    "link_flags_present": true
+  },
+  "scripts/ci_darwin_record_fixtures.py": {
+    "sha256": "cc72cf52e456982fe7a258c0c2ac2128216888c48abf51313282745af9ee5c3d",
+    "strict_flags_present": true,
+    "link_flags_present": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "old_mapping_body_verbatim": true,
+  "old_predicate_body_verbatim_after_private_rename": true,
+  "old_mapping_sha256": "1c89b7fd616b8661e16145a34b29e436030f4764f35a8403b5444d1bdd425395",
+  "old_predicate_sha256": "6a215b116f1c182ea3617f3a56a6713d2132e86261c36c3cb50a21877271496d",
+  "changed_tracked_files": [
+    "Makefile.gnu",
+    "docs/ROADMAP.md",
+    "src/builtins_registry.c"
+  ],
+  "native_execution": false
+}

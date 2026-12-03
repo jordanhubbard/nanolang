@@ -1,0 +1,45 @@
+{
+  "kind": "runtime-array-filter-fixed",
+  "cwd": "/home/jkh/.worktrees/nanolang/array-operation-filter-1298-20261203",
+  "head": "c01f192b35ae33a84182469234cd248a7cbfcc11",
+  "started_at": "2026-12-03T20:33:18.671108+00:00",
+  "seconds": 155.1837479179958,
+  "pid": 2091588,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "5dadaf9986941804f90688e530eed818076a7b2c2316f3783a689e7570d4e56d",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "src/builtins_registry.c": "f24341226d10b33610399967adc0860384ba8e538b2faff5cc38a6051c25dfdd",
+    "src/builtins_registry.h": "a1a80c99c9d74739a0584d9dd9e7c8f9f5a02bf658da9302046778330833c520",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "tests/test_builtin_array_operation_filter.c": "b8355b483bfc8715c34690de53435a72b472ead44fef1959778025a24a9a3579",
+    "scripts/ci_array_operation_filter.py": "e64aef947bbf1caeaf7da76461a59c28b35caef442d63a4cce7aeed494068200",
+    "scripts/capture_private_value_shell.py": "54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7",
+    ".github/workflows/array-operation-filter.yml": "b5bc867f79f0954bc44ee2c249743c703c2a17f292a1a02a486c1ad920763a8e",
+    "Makefile.gnu": "b0031794dbe463ef322398c292eb0e486ccbf9ef2f10d387e7cd6f8df930e033"
+  },
+  "source_before_sha256": {
+    "src/builtins_registry.c": "f24341226d10b33610399967adc0860384ba8e538b2faff5cc38a6051c25dfdd",
+    "src/builtins_registry.h": "a1a80c99c9d74739a0584d9dd9e7c8f9f5a02bf658da9302046778330833c520",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "tests/test_builtin_array_operation_filter.c": "b8355b483bfc8715c34690de53435a72b472ead44fef1959778025a24a9a3579",
+    "scripts/ci_array_operation_filter.py": "e64aef947bbf1caeaf7da76461a59c28b35caef442d63a4cce7aeed494068200",
+    "scripts/capture_private_value_shell.py": "54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7",
+    ".github/workflows/array-operation-filter.yml": "b5bc867f79f0954bc44ee2c249743c703c2a17f292a1a02a486c1ad920763a8e",
+    "Makefile.gnu": "b0031794dbe463ef322398c292eb0e486ccbf9ef2f10d387e7cd6f8df930e033"
+  },
+  "sources_unchanged": true
+}

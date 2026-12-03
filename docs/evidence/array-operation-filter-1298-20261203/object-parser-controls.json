@@ -1,0 +1,22 @@
+[
+  {
+    "archive": "15764990528.zip",
+    "archive_sha256": "a352827771b0bca7af6513e76e35ef48d48f7f68dc94414e8fc8245de4c003e3",
+    "native_format": "ELF64-x86_64",
+    "symbol": "builtin_is_array_operation",
+    "bytes": 120,
+    "sha256": "4dcb736601c12bcd0a36365fc307d7cc595078e2972ed51430bffee3b038b763",
+    "missing_symbol_refused": true,
+    "native_execution": false
+  },
+  {
+    "archive": "15761473180.zip",
+    "archive_sha256": "05d2f7c7cfc613bf2714421f4ac2f23aed50a14dafaccdfea17e1d83caa72880",
+    "native_format": "MachO-arm64",
+    "symbol": "builtin_is_array_operation",
+    "bytes": 236,
+    "sha256": "b0c621138351637f9890de71c1fea1409ff2b627bd9c3f743aebb266e5be4147",
+    "missing_symbol_refused": true,
+    "native_execution": false
+  }
+]

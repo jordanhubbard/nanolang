@@ -1,0 +1,12 @@
+{
+  "original_source_unchanged": [
+    "src/env.c",
+    "src/nanolang.h",
+    "src/builtins_registry.h",
+    "src/module_builder.c"
+  ],
+  "original_make_prefix_unchanged": true,
+  "python_syntax_passed": true,
+  "yaml_parsed": false,
+  "native_execution": false
+}

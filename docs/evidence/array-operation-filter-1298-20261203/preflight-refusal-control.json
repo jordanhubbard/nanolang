@@ -1,0 +1,8 @@
+{
+  "expected_refusal": "KeyError('RUNNER_ENVIRONMENT')",
+  "terminal_receipt": true,
+  "full_manifest": true,
+  "native_product_execution": false,
+  "compiler_never_invoked": true,
+  "returncode": 1
+}

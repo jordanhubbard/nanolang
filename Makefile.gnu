@@ -8985,3 +8985,13 @@ $(OBJ_DIR)/test_packed_record_copy: tests/test_packed_record_copy.c src/env.c sr
 test-packed-record-copy: $(OBJ_DIR)/test_packed_record_copy
 	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_packed_record_copy
 test-units: test-packed-record-copy
+
+# I qualify exact array-operation names without changing original recipes.
+.PHONY: test-builtin-array-operation-filter
+$(OBJ_DIR)/test_builtin_array_filter_counter.o: tests/test_builtin_array_operation_filter.c src/builtins_registry.c src/builtins_registry.h | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -UNDEBUG -DNANO_ARRAY_FILTER_COUNTER_OBJECT -c $< -o $@
+$(OBJ_DIR)/test_builtin_array_operation_filter: tests/test_builtin_array_operation_filter.c $(OBJ_DIR)/builtins_registry.o $(OBJ_DIR)/test_builtin_array_filter_counter.o
+	$(CC) $(CFLAGS) -UNDEBUG -o $@ $^ $(LDFLAGS)
+test-builtin-array-operation-filter: $(OBJ_DIR)/test_builtin_array_operation_filter
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_builtin_array_operation_filter
+test-units: test-builtin-array-operation-filter

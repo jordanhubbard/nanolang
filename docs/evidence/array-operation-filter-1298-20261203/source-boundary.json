@@ -1,0 +1,24 @@
+{
+  "baseline": "c01f192b35ae33a84182469234cd248a7cbfcc11",
+  "source_sha256": {
+    "src/builtins_registry.c": "f24341226d10b33610399967adc0860384ba8e538b2faff5cc38a6051c25dfdd",
+    "src/builtins_registry.h": "a1a80c99c9d74739a0584d9dd9e7c8f9f5a02bf658da9302046778330833c520",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "tests/test_builtin_array_operation_filter.c": "b8355b483bfc8715c34690de53435a72b472ead44fef1959778025a24a9a3579",
+    "scripts/ci_array_operation_filter.py": "1eaeeba640ee8f8cd92d451ba2f9de2e48391db79f2662dd1f5de8435dab147b",
+    "scripts/capture_private_value_shell.py": "54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7",
+    ".github/workflows/array-operation-filter.yml": "b5bc867f79f0954bc44ee2c249743c703c2a17f292a1a02a486c1ad920763a8e",
+    "Makefile.gnu": "b0031794dbe463ef322398c292eb0e486ccbf9ef2f10d387e7cd6f8df930e033"
+  },
+  "actual_claude_final_verdict": "approve",
+  "approval_scope": "first hosted six-profile qualification only",
+  "original_env_header_module_builder_unchanged": true,
+  "all_original_tests_unchanged": true,
+  "all_original_make_recipes_unchanged": true,
+  "private_value_candidate_adopted": false,
+  "initial_byte_distribution_accepted": false,
+  "paired_speedup_accepted": false,
+  "original_platform_accepted": false,
+  "release_accepted": false
+}

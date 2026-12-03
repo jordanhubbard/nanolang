@@ -1,0 +1,90 @@
+name: My exact array-operation filter controls
+on:
+  push:
+    branches: [work/5.1-array-operation-filter-1298-20261203]
+    paths:
+      - src/builtins_registry.c
+      - tests/test_builtin_array_operation_filter.c
+      - scripts/ci_array_operation_filter.py
+      - scripts/capture_private_value_shell.py
+      - .github/workflows/array-operation-filter.yml
+      - Makefile.gnu
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  names:
+    name: My array names (${{ matrix.os }}, ${{ matrix.compiler }}, ${{ matrix.profile }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, compiler: gcc, profile: normal}
+          - {os: ubuntu-latest, compiler: gcc, profile: san}
+          - {os: ubuntu-latest, compiler: clang, profile: normal}
+          - {os: ubuntu-latest, compiler: clang, profile: san}
+          - {os: xcode-27, compiler: cc, profile: normal}
+          - {os: xcode-27, compiler: llvm, profile: san}
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: c01f192b35ae33a84182469234cd248a7cbfcc11
+          path: .test_output/array-filter-baseline
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          path: .test_output/array-filter-disabled
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - name: Install my Linux prerequisites
+        if: runner.os == 'Linux'
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Select my verified Linux capture assembler
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Install my Darwin prerequisites
+        if: runner.os == 'macOS'
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Install my demonstrated strict Darwin runtime
+        if: runner.os == 'macOS' && matrix.profile == 'san'
+        run: ./scripts/ci-brew-install.sh llvm
+      - name: Select my original Darwin compiler and SDK
+        if: runner.os == 'macOS'
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Qualify my exact names and original resolution paths
+        run: |
+          compiler='${{ matrix.compiler }}'
+          if [ "$compiler" = llvm ]; then
+            compiler="$(brew --prefix llvm)/bin/clang"
+          fi
+          python3 scripts/ci_array_operation_filter.py --compiler "$compiler" --profile '${{ matrix.profile }}'
+      - name: Retain my complete controls and any refusal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: array-name-filter-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.sha }}
+          path: .test_output/array-operation-filter/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
