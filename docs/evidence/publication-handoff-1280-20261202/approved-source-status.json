@@ -42,8 +42,9 @@
     "skills/releasing/lib/publication.py": "495157e19062f05d3394151b08d405463c34c77fc6464f09a3d7e15d68733a01",
     "tests/test_release_publication.py": "118c8e72c0fd51aaf2351dfc11471c1a83ee913111da86339ec4594940e6501e"
   },
-  "hosted_corrected_results_accepted": false,
+  "hosted_corrected_results_accepted": true,
   "real_release_candidate_qualified": false,
   "real_publication_executed": false,
-  "root_closed": false
+  "root_closed": false,
+  "hosted_corrected_receipt": "corrected-hosted-status.json"
 }
