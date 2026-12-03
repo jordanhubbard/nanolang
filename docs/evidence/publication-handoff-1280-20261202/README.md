@@ -1,5 +1,13 @@
 # My publication handoff implementation checkpoint
 
+## My current reviewed API-contract correction
+
+My owner authorizes the required Claude reviews. My actual first source review requests a live check-run schema check; all16 retained real runs lack created_at, so the prior implementation would refuse every real response. My new shell regression reproduces that refusal. I remove the invented timestamp requirement, select reruns by their GitHub-assigned run identity, preserve commit-status dates, and make check-run fixtures use started_at with deliberately reversed start/id order.
+
+All58 corrected shell methods pass in142.574s, and all34 unchanged original release-gate methods pass in20.415s. Actual Claude follow-up source review approves this precise source change subject to regenerated hosted and full candidate/release validation. I retain both actual model responses, invocation/tool restrictions, prompts, the live API payloads and failing/corrected logs in approved-source-status.json and its referenced records. The review covers source integration only; hosted corrected results and final-candidate/publication acceptance remain pending. I change no ordinary scope classifier, approved plan, existing test assertion/deadline, ruleset or real publication state.
+
+## My earlier implementation and hosted checkpoints
+
 I track this incomplete work in #1280. My `proposal.md` and two actual installed Claude design reviews retain the intended boundary and corrections. The `prototype-*` files record my earlier unqualified design checkpoint at `97aa3cfa1c3b55b363919e5581c55ed6263635a3`; they are historical inputs, not my installed implementation status.
 
 I now implement the explicit handoff in `scripts/release.sh`, `skills/releasing/publish_handoff.py` and `skills/releasing/lib/publication.py`. I retain every fixed merge-policy context, compare final candidate/evidence trees and every intermediate append-only commit, bind review claims to exact candidate/evidence blobs, and require fresh live scope/check identities. My scope classifier and original gate tests remain unchanged. I check review custody mechanically; review semantics and reviewer independence remain attested.

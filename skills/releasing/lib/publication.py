@@ -408,8 +408,8 @@ class Publisher:
             need(isinstance(row, dict) and type(row.get("id")) is int and row["id"] not in seen
                  and row.get("head_sha") == self.candidate and nonempty(row.get("name"))
                  and type(row.get("app", {}).get("id")) is int
-                 and type(row.get("check_suite", {}).get("id")) is int
-                 and nonempty(row.get("created_at")), "I require complete candidate check identities.")
+                 and type(row.get("check_suite", {}).get("id")) is int,
+                 "I require complete candidate check identities.")
             seen.add(row["id"])
             suite = row["check_suite"]["id"]
             need(suite not in suite_apps or suite_apps[suite] == row["app"]["id"],
@@ -417,8 +417,8 @@ class Publisher:
             suite_apps[suite] = row["app"]["id"]
             run_suites[suite] = run_suites.get(suite, 0) + 1
             key = (row["name"], row["app"]["id"])
-            if key not in latest or (row["created_at"], row["id"]) > (
-                    latest[key]["created_at"], latest[key]["id"]):
+            # I use GitHub's assigned run identity; check runs have no created_at.
+            if key not in latest or row["id"] > latest[key]["id"]:
                 latest[key] = row
         skipped = []
         for key, row in latest.items():

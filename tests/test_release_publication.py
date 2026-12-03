@@ -186,7 +186,7 @@ class PublicationShellTest(unittest.TestCase):
         for index, name in enumerate(sorted(ACTION_CHECKS | {"GitGuardian Security Checks"})):
             app = 46505 if name == "GitGuardian Security Checks" else 15368
             self.state["checks"].append(dict(id=1000 + index, name=name, head_sha=self.candidate,
-                app={"id": app}, check_suite={"id": app}, created_at="2026-12-03T00:00:00Z",
+                app={"id": app}, check_suite={"id": app}, started_at="2026-12-03T00:00:00Z",
                 status="completed", conclusion="success"))
         for app in (15368, 46505):
             self.state["suites"].append(dict(id=app, head_sha=self.candidate, app={"id": app},
@@ -303,6 +303,11 @@ class PublicationShellTest(unittest.TestCase):
         if needle:
             self.assertIn(needle, result.stderr)
         return result
+
+    def test_real_check_runs_do_not_require_creation_timestamps(self):
+        self.assertTrue(all("created_at" not in row for row in self.state["checks"]))
+        self.invoke("--verify-handoff", str(self.handoff_path))
+        self.assertEqual(self.state["actions"], [])
 
     def test_verify_has_no_publication_actions(self):
         self.invoke("--verify-handoff", str(self.handoff_path))
@@ -460,7 +465,7 @@ class PublicationShellTest(unittest.TestCase):
 
     def test_nonrequired_conditional_skip_and_dormant_app_are_reported(self):
         self.state["checks"].append(dict(id=9000, name="Conditional docs", head_sha=self.candidate,
-            app={"id": 15368}, check_suite={"id": 15368}, created_at="2026-12-03T00:00:00Z",
+            app={"id": 15368}, check_suite={"id": 15368}, started_at="2026-12-03T00:00:00Z",
             status="completed", conclusion="skipped"))
         self.state["suites"][0]["latest_check_runs_count"] += 1
         self.invoke("--verify-handoff", str(self.handoff_path))
@@ -592,7 +597,7 @@ class PublicationShellTest(unittest.TestCase):
                 for number, conclusion in ((8000, "failure" if accepted else "success"), (8001, last)):
                     self.state["checks"].append(dict(id=number, name="Rerun control",
                         head_sha=self.candidate, app={"id": 888}, check_suite={"id": 888},
-                        created_at=f"2026-12-03T00:00:0{number - 8000}Z",
+                        started_at=f"2026-12-03T00:00:0{8001 - number}Z",
                         status="completed", conclusion=conclusion))
                 self.state["suites"].append(dict(id=888, head_sha=self.candidate, app={"id": 888},
                     status="completed", conclusion=last, latest_check_runs_count=1))
@@ -613,7 +618,7 @@ class PublicationShellTest(unittest.TestCase):
         for index in range(101):
             self.state["checks"].append(dict(id=10000 + index, name=f"Additional check {index}",
                 head_sha=self.candidate, app={"id": 15368}, check_suite={"id": 15368},
-                created_at="2026-12-03T00:00:00Z", status="completed", conclusion="success"))
+                started_at="2026-12-03T00:00:00Z", status="completed", conclusion="success"))
         self.state["suites"][0]["latest_check_runs_count"] += 101
         self.invoke("--verify-handoff", str(self.handoff_path))
         self.assertTrue(any("page=2" in " ".join(r["argv"]) for r in self.state["calls"]))

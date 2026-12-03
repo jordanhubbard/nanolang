@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "source_review": "actual Claude source approval after confirmed API-schema correction",
+  "initial_review_verdict": "changes_requested",
+  "corrected_review_verdict": "approve",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "review_invocation": {
+    "kind": "publication-followup",
+    "cwd": "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202",
+    "head": "433d962350b44e41625325f5cd668e141479829d",
+    "started_at": "2026-12-03T17:10:31.071155+00:00",
+    "seconds": 29.07462532800855,
+    "pid": 549638,
+    "exit_code": 0,
+    "timed_out": false,
+    "prompt_sha256": "0cd3d10d834c11565aa043d256961186bde752af1a43e9cfe7cf48b4ae481dda",
+    "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+    "tools": [
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "restricted": true,
+    "mcp_servers": [],
+    "nested_agents_allowed": false,
+    "source_edits_allowed": false,
+    "user_authorization": "I approve this",
+    "reviewed_source_sha256": {
+      "skills/releasing/lib/publication.py": "495157e19062f05d3394151b08d405463c34c77fc6464f09a3d7e15d68733a01",
+      "tests/test_release_publication.py": "118c8e72c0fd51aaf2351dfc11471c1a83ee913111da86339ec4594940e6501e"
+    }
+  },
+  "local_full_methods": 58,
+  "local_full_seconds": 142.574,
+  "unchanged_original_gate_methods": 34,
+  "unchanged_original_gate_seconds": 20.415,
+  "observed_live_check_runs": 16,
+  "live_check_runs_with_created_at": 0,
+  "source_sha256": {
+    "skills/releasing/lib/publication.py": "495157e19062f05d3394151b08d405463c34c77fc6464f09a3d7e15d68733a01",
+    "tests/test_release_publication.py": "118c8e72c0fd51aaf2351dfc11471c1a83ee913111da86339ec4594940e6501e"
+  },
+  "hosted_corrected_results_accepted": false,
+  "real_release_candidate_qualified": false,
+  "real_publication_executed": false,
+  "root_closed": false
+}
