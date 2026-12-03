@@ -122,6 +122,21 @@ shadow main { assert (== (main) 0) }
                 self.check(source)
                 self.check_vm(source)
 
+    def test_primitive_default_capacity(self):
+        for element in ['bool', 'int']:
+            with self.subTest(element=element):
+                source = '''fn main()->int {
+ let items:List<ELEMENT> = (list_ELEMENT_new)
+ assert (== (list_ELEMENT_capacity items) 8)
+ assert (list_ELEMENT_is_empty items)
+ (list_ELEMENT_free items)
+ return 0
+}
+shadow main { assert (== (main) 0) }
+'''.replace('ELEMENT', element)
+                self.check(source)
+                self.check_vm(source)
+
     def test_primitive_reserved_capacity(self):
         for element, value, expected in [('bool', 'true', '(list_bool_get items 0)'),
                                          ('int', '42', '(== (list_int_get items 0) 42)')]:

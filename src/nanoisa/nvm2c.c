@@ -7714,7 +7714,7 @@ static void emit_nagg_sweep(Nvm2cBuf *b, int snapshots) {
 
 static void emit_narr_storage(Nvm2cBuf *b) {
     nvm2c_puts(b,
-        "struct narr_owner { int64_t *data; const void **environments; size_t cap, bytes; narr_t handle; struct narr_owner *next; };\n"
+        "struct narr_owner { int64_t *data; const void **environments; size_t cap, bytes; uint8_t list_reservation; narr_t handle; struct narr_owner *next; };\n"
         "static struct narr_owner *narr_owners;\n"
         "static inline struct narr_owner *narr_track(narr_t a, int own_handle) {\n"
         "    struct narr_owner *owner = calloc(1, sizeof *owner); if (!owner) NVM2C_ABORT();\n"
@@ -7787,7 +7787,7 @@ static void emit_narr_push(Nvm2cBuf *b) {
 static void emit_nsarr_storage(Nvm2cBuf *b) {
     nvm2c_puts(b,
         "#include <string.h>\n"
-        "struct nsarr_owner { const char **data; size_t cap, bytes; nsarr_t handle; struct nsarr_owner *next; };\n"
+        "struct nsarr_owner { const char **data; size_t cap, bytes; uint8_t list_reservation; nsarr_t handle; struct nsarr_owner *next; };\n"
         "static struct nsarr_owner *nsarr_owners;\n"
         "typedef struct nsarr_string { char *data; size_t bytes; struct nsarr_string *next; } nsarr_string;\n"
         "static nsarr_string *nsarr_strings;\n"
@@ -8616,7 +8616,7 @@ static void emit_nrarr_helpers(Nvm2cBuf *b, int need_new, int need_push, int nee
         b->has_record_array_allocations = 1;
         nvm2c_puts(b,
             "#include <string.h>\n"
-            "struct nrarr_owner { nrec_t *data; size_t cap, bytes; nrarr_t handle; struct nrarr_owner *next; };\n"
+            "struct nrarr_owner { nrec_t *data; size_t cap, bytes; uint8_t list_reservation; nrarr_t handle; struct nrarr_owner *next; };\n"
             "static struct nrarr_owner *nrarr_owners;\n"
             "static inline struct nrarr_owner *nrarr_track(nrarr_t a, int own_handle) {\n"
             "    struct nrarr_owner *owner = calloc(1, sizeof *owner);\n"

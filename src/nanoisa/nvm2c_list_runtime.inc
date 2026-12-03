@@ -20,12 +20,12 @@ static void emit_list_intrinsic_runtime(Nvm2cBuf *b) {
             conditions[i], name, name, name);
         if (!i) nvm2c_puts(b, "        if (owner->environments) NVM2C_ABORT();\n");
         nvm2c_puts(b,
-            "        if (capacity == owner->cap) return;\n"
+            "        if (capacity == owner->cap) { owner->list_reservation = 1; return; }\n"
             "        size_t bytes = capacity * sizeof *a->data, old = owner->cap * sizeof *a->data;\n"
             "        if (old > owner->bytes || bytes > SIZE_MAX - (owner->bytes - old)) NVM2C_ABORT();\n"
             "        void *replacement = capacity ? calloc(capacity, sizeof *a->data) : NULL;\n"
             "        if (capacity && !replacement) NVM2C_ABORT();\n"
-            "        free(owner->data); a->data = replacement; owner->data = replacement; owner->cap = capacity;\n"
+            "        free(owner->data); a->data = replacement; owner->data = replacement; owner->cap = capacity; owner->list_reservation = 1;\n"
             "        nagg_drop(old); owner->bytes -= old; nagg_add(bytes); owner->bytes += bytes;\n"
             "        return;\n    }\n");
     }
@@ -40,7 +40,7 @@ static void emit_list_intrinsic_runtime(Nvm2cBuf *b) {
             "    if (%s) {\n"
             "        %s_t a = (%s_t)array.text; struct %s_owner *owner = a->owner;\n"
             "        if (!owner || owner->data != a->data || owner->cap > INT64_MAX) NVM2C_ABORT();\n"
-            "        return (int64_t)owner->cap;\n    }\n", conditions[i], name, name, name);
+            "        return (int64_t)(owner->cap || owner->list_reservation ? owner->cap : 8);\n    }\n", conditions[i], name, name, name);
     }
     nvm2c_puts(b, "    NVM2C_ABORT();\n}\n");
 }
