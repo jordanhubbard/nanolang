@@ -1,0 +1,20 @@
+{
+  "id": 15760383459,
+  "node_id": "MDg6QXJ0aWZhY3QxNTc2MDM4MzQ1OQ==",
+  "name": "c-repair-original-ubuntu-latest-cache-08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "size_in_bytes": 75525046,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15760383459",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15760383459/zip",
+  "expired": false,
+  "digest": "sha256:d2f59e8b60b3c220cced882c51c85062ae5a4f6b9c3746df1227ef2d4b435704",
+  "created_at": "2026-12-03T18:41:23Z",
+  "updated_at": "2026-12-03T18:41:23Z",
+  "expires_at": "2027-01-02T18:41:16Z",
+  "workflow_run": {
+    "id": 47171708592,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-private-value-copy-1298-20261203",
+    "head_sha": "08e38a2a83a6981ababd0f587c5d19676a07e0c6"
+  }
+}
