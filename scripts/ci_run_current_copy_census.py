@@ -14,6 +14,10 @@ import time
 import ci_current_copy_census as generator
 import ci_selfhosted_compound_audit as guard
 
+POSITIVE_LEAK_SOURCE = ('#include <stdlib.h>\nvoid *volatile leaked;\n'
+    'int main(void) { leaked = malloc(1337); if (!leaked) return 2; '
+    '((volatile char *)leaked)[0] = 1; leaked = 0; return 0; }\n')
+
 
 def events(raw):
     decoder = json.JSONDecoder()
@@ -43,12 +47,26 @@ def main():
     guard.save(out / 'sources-original.json', sources)
     subprocess.run(['git', 'diff', '--exit-code', 'HEAD'], check=True)
     cc = shlex.split(os.environ.get('CC', 'cc'))
+    counter_cc = shlex.split(os.environ.get('NANO_COUNTER_CC', os.environ.get('CC', 'cc')))
+    assert len(counter_cc) == 1
     selected = {name: Path(shutil.which(name)).resolve() for name in ('cc', 'make', 'python3', 'as', 'ld', 'nm')}
     if darwin:
         config = json.loads((root / '.test_output/retirement/capture-toolchain.json').read_text())
         guard.save(out / 'capture-provisioning.json', config)
         selected.update({'compiler-' + name: Path(row['path']) for name, row in config['tools'].items()})
         selected['sdk-settings'] = Path(config['sdk_root']) / 'SDKSettings.json'
+    separate_counter_compiler = counter_cc != cc
+    if separate_counter_compiler:
+        assert darwin
+        selected['counter-compiler'] = Path(shutil.which(counter_cc[0])).resolve(strict=True)
+        counter_cc = [str(selected['counter-compiler'])]
+        resource = subprocess.check_output(counter_cc + ['-print-resource-dir'], text=True, timeout=30).strip()
+        runtime = Path(resource) / 'lib/darwin/libclang_rt.asan_osx_dynamic.dylib'
+        assert runtime.is_file()
+        selected['counter-asan-runtime'] = runtime.resolve(strict=True)
+        guard.save(out / 'counter-toolchain.json', dict(compiler_argv=counter_cc,
+            resource_command=counter_cc + ['-print-resource-dir'], resource_dir=resource,
+            reported_runtime=str(runtime), resolved_runtime=str(selected['counter-asan-runtime'])))
     tools = {n: dict(path=str(path), size=path.stat().st_size, sha256=guard.sha(path.read_bytes())) for n, path in selected.items()}
     (out / 'selected-tools').mkdir()
     for name, path in selected.items():
@@ -90,6 +108,7 @@ def main():
     result = dict(product=generator.PRODUCT, observer=args.observer, controls_only=args.controls_only,
                   passed=False, original_shadow_seconds=10, command_seconds=300,
                   run_count=0, accepted_original_emitter=False, accepted_release=False,
+                  separate_counter_compiler=separate_counter_compiler,
                   complete_executed_host_or_sdk_closure=False)
     try:
         make = ['make', '-f', 'Makefile.gnu', '-j2', 'CC=' + os.environ.get('CC', 'cc')]
@@ -119,10 +138,26 @@ def main():
             assert sources[name]['sha256'] == declaration['changes'][name]['original_sha256']
             assert patched[name] == declaration['changes'][name]['instrumented_sha256']
         guard.save(out / 'sources-overlay-before.json', patched)
-        common = cc + ['-std=c99', '-Wall', '-Wextra', '-Werror', '-D_GNU_SOURCE', '-Isrc', '-g']
+        common = counter_cc + ['-std=c99', '-Wall', '-Wextra', '-Werror', '-D_GNU_SOURCE', '-Isrc', '-g']
         sanitizer = dict(os.environ, ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1',
                          UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
         guard.save(out / 'sanitizer-environment.json', {n: sanitizer[n] for n in ('ASAN_OPTIONS', 'UBSAN_OPTIONS')})
+        if separate_counter_compiler:
+            run('counter-compiler-version', counter_cc + ['--version'], 30)
+            probe = out / 'positive-leak.c'
+            probe.write_text(POSITIVE_LEAK_SOURCE)
+            binary = out / 'positive-leak'
+            run('positive-leak-build', common + ['-O0', '-fsanitize=address,undefined',
+                '-fno-sanitize-recover=all', '-fno-omit-frame-pointer', probe, '-o', binary], 60)
+            guard.native_image(binary.read_bytes(), darwin)
+            images[str(binary.relative_to(root))] = guard.sha(binary.read_bytes())
+            outcome = run('positive-leak-run', [binary], 60, sanitizer, expect_success=False)
+            diagnostic = (out / 'positive-leak-run.stderr').read_bytes()
+            assert outcome['exit_code'] in (1, 23, -signal.SIGABRT)
+            assert b'LeakSanitizer: detected memory leaks' in diagnostic
+            assert b'Direct leak of 1337 byte(s)' in diagnostic
+            assert (out / 'positive-leak-run.stdout').read_bytes() == b''
+            result['positive_leak_detected'] = True
         for profile, flags in [('normal', ['-O3']), ('san', ['-O1', '-fsanitize=address,undefined',
                 '-fno-sanitize-recover=all', '-fno-omit-frame-pointer'])]:
             binary = out / ('control-' + profile)

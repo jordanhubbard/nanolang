@@ -42,7 +42,19 @@ jobs:
       - name: Install my Darwin prerequisites
         if: runner.os == 'macOS'
         timeout-minutes: 20
-        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi llvm
+      - name: Select my diagnostic counter compiler without changing production PATH
+        if: runner.os == 'macOS'
+        run: |
+          python3 - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          prefix=Path(subprocess.check_output(['brew','--prefix','llvm'],text=True).strip())
+          compiler=prefix/'bin/clang'
+          assert compiler.is_file()
+          with open(os.environ['GITHUB_ENV'],'a') as stream:
+              stream.write('NANO_COUNTER_CC='+str(compiler)+'\n')
+          PY
       - name: Select my qualified compiler and SDK
         if: runner.os == 'macOS'
         run: python3 scripts/ci_select_capture_clang.py

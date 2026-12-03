@@ -114,7 +114,9 @@ def main():
         assert load('sources-overlay-before.json') == load('sources-overlay-after.json') == expected
     tools = load('tools-before.json')
     assert tools == load('tools-after.json')
-    assert set(tools) == {'cc', 'make', 'python3', 'as', 'ld', 'nm'} | ({'compiler-clang', 'compiler-as', 'sdk-settings'} if darwin else set())
+    separate_counter = result.get('separate_counter_compiler', False)
+    assert not separate_counter or darwin
+    assert set(tools) == {'cc', 'make', 'python3', 'as', 'ld', 'nm'} | ({'compiler-clang', 'compiler-as', 'sdk-settings'} if darwin else set()) | ({'counter-compiler', 'counter-asan-runtime'} if separate_counter else set())
     for name, row in tools.items():
         body = files['selected-tools/' + name]
         assert row['size'] == len(body) and row['sha256'] == sha(body)
@@ -144,7 +146,7 @@ def main():
         member = name.removeprefix(PREFIX) if name.startswith(PREFIX) else 'images/' + Path(name).name
         body = files[member]
         assert sha(body) == digest
-        assert image_reader['image'](body, darwin) == name.endswith('/control-san')
+        assert image_reader['image'](body, darwin) == (name.endswith('/control-san') or name.endswith('/positive-leak'))
     commands = load('commands.json')
     assert len({r['label'] for r in commands}) == len(commands)
     assert all(not r['timeout'] for r in commands)
@@ -173,9 +175,31 @@ def main():
         assert 'control-normal' not in files and 'control-run-normal.stdout' not in files
     else:
         allowed_failures = {'census', 'control-run-san'} if args.refused_leak_runtime else {'census'}
+        if separate_counter:
+            allowed_failures.add('positive-leak-run')
         assert all(r['exit_code'] == 0 for r in commands if r['label'] not in allowed_failures)
         sanitizer = load('sanitizer-environment.json')
         assert sanitizer == dict(ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1', UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+        if separate_counter:
+            toolchain = load('counter-toolchain.json')
+            assert toolchain['compiler_argv'] == [tools['counter-compiler']['path']]
+            assert toolchain['resource_command'] == toolchain['compiler_argv'] + ['-print-resource-dir']
+            assert toolchain['reported_runtime'] == str(Path(toolchain['resource_dir']) / 'lib/darwin/libclang_rt.asan_osx_dynamic.dylib')
+            assert toolchain['resolved_runtime'] == tools['counter-asan-runtime']['path']
+            assert result['positive_leak_detected'] is True
+            positive = by_name['positive-leak-run']
+            assert positive['exit_code'] in (1, 23, -6) and positive['seconds'] == 60
+            assert b'LeakSanitizer: detected memory leaks' in files['positive-leak-run.stderr']
+            assert b'Direct leak of 1337 byte(s)' in files['positive-leak-run.stderr']
+            assert files['positive-leak-run.stdout'] == b''
+            build = by_name['positive-leak-build']
+            assert build['argv'][0] == tools['counter-compiler']['path']
+            assert all(flag in build['argv'] for flag in ('-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-fno-omit-frame-pointer'))
+            import ast
+            assignments = [n for n in ast.parse(files['observer.py']).body if isinstance(n, ast.Assign)
+                and any(isinstance(t, ast.Name) and t.id == 'POSITIVE_LEAK_SOURCE' for t in n.targets)]
+            assert len(assignments) == 1
+            assert files['positive-leak.c'] == ast.literal_eval(assignments[0].value).encode()
         controller = {'__name__': 'frozen_census_events'}
         # I reuse only the frozen decoder, without importing or executing its controller.
         import ast
@@ -187,6 +211,8 @@ def main():
         expected_sizes[16385] = 2
         for profile in (('normal',) if args.refused_leak_runtime else ('normal', 'san')):
             build = by_name['control-build-' + profile]
+            if separate_counter:
+                assert build['argv'][0] == tools['counter-compiler']['path']
             assert build['seconds'] == by_name['control-run-' + profile]['seconds'] == 60
             assert '-std=c99' in build['argv'] and '-Werror' in build['argv'] and '-DNDEBUG' not in build['argv']
             assert build['argv'][-3].endswith('/' + PREFIX + 'overlay/control.c') and build['argv'][-2] == '-o'
@@ -239,6 +265,8 @@ def main():
             for name in ('original-boundary-controls', 'instrumented-boundary-controls'):
                 assert by_name[name]['seconds'] == 600
                 assert by_name[name]['argv'][-3:] == ['test-env-record-storage', 'test-record-name-copy', 'test-packed-record-copy']
+            for name in ('original-tools', 'instrumented-tools', 'original-boundary-controls', 'instrumented-boundary-controls'):
+                assert [argument for argument in by_name[name]['argv'] if argument.startswith('CC=')] == ['CC=' + (invocation['environment']['CC'] or 'cc')]
             rows = decode(files['census.stderr'])
             assert rows == load('events.json')
             start, = [r for r in rows if r['event'] == 'cseed-shadow-phase' and r['phase'] == 'dispatch-start']
