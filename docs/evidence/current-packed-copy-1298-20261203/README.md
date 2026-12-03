@@ -37,3 +37,9 @@ I preserve original parser/interpreter/spread/resource-journal logs,shared clear
 [My ownership publication controls](ownership-reader-controls.json),run by [my data-only checker](check-ownership-reader.py),accept unchanged five-profile bytes and refuse wrong run/digest. A coherently rehashed GCC strictSAN packet substitutes one real normal image,appends sanitizer-name strings,and updates its declared sizes/hashes. Every inherited reader assertion passes,but my additional actual-symbol check refuses acceptance. No retained product executes locally.
 
 [My prepared original-gate reader](read-original.py) preserves the same frozen original platform assertions and deferred-publication adapter used for966,changing only product/run/four job identities. It accepts no current original job before its terminal results and complete ZIPs are available.
+
+## My current original Linux cache acceptance
+
+[My original Linux cache readback](original-linux-cache.json) accepts exactaf4/run47043201704/job144036454241 from complete75,520,306-byte artifact15690925299,SHA256c181988a16ec99bff91ccb1d4e096e28a3cfd65b395738319c39283d39338305. All55 frozen assertions remain. I verify284 reported methods with34 existing skips,three workers,six arrays,nine split lifetimes,twelve GC epochs,eight growth-boundary reports and48 normal/sanitized injected failures,with original source/tool/image guards and seven actual ELF64 production/runtime images. This accepts the normal cache/worker cohort and its selected sanitizer controls,not Puck's separate complete strict-loader contract.
+
+Both current original bootstraps and Darwin cache remain on their initial handles. I require their full outcomes,the original emitter10 deadline and genuine Stage2 readback before further adoption.
