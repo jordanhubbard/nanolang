@@ -31,6 +31,8 @@ jobs:
             /*
             !/docs/evidence/*
             /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-regression-20261121/
+            /docs/evidence/gas246-identified-x86-20261121/
       - name: Admit my original provisioning floor
         run: |
           python3 - <<'PY'
