@@ -45,6 +45,7 @@ class CompoundListDispatch(unittest.TestCase):
         (folder/'native.stdout').write_bytes(native.stdout)
         (folder/'native.stderr').write_bytes(native.stderr)
         self.assertEqual(native.returncode, 0, native.stderr)
+        return row
 
     def check_vm(self, source, *, reject=None):
         parent = os.environ.get('NANO_COMPOUND_OUTPUT_ROOT')
@@ -132,7 +133,7 @@ shadow main { assert (== (main) 0) }
                 self.check_vm(source)
 
     def test_primitive_default_capacity(self):
-        for element in ['bool', 'int']:
+        for element in ['bool', 'int', 'string']:
             with self.subTest(element=element):
                 source = '''fn main()->int {
  let items:List<ELEMENT> = (list_ELEMENT_new)
@@ -148,7 +149,8 @@ shadow main { assert (== (main) 0) }
 
     def test_primitive_reserved_capacity(self):
         for element, value, expected in [('bool', 'true', '(list_bool_get items 0)'),
-                                         ('int', '42', '(== (list_int_get items 0) 42)')]:
+                                         ('int', '42', '(== (list_int_get items 0) 42)'),
+                                         ('string', '"retained"', '(str_equals (list_string_get items 0) "retained")')]:
             for capacity in [0, 1, 9, 17]:
                 with self.subTest(element=element, capacity=capacity):
                     source = '''struct int_with { value:int }
@@ -170,6 +172,36 @@ shadow main { assert (== (main) 0) }
 '''.replace('ELEMENT', element).replace('VALUE', value).replace('EXPECTED', expected).replace('CAPACITY', str(capacity)).replace('AFTER_PUSH', str(capacity if capacity else 8))
                     self.check(source)
                     self.check_vm(source)
+
+    def test_original_boolean_list_fixture(self):
+        source = (ROOT/'tests/nl_types_bool_list.nano').read_text()
+        report = self.check(source)
+        self.assertEqual(report['test_count'], 6)
+        self.check_vm(source)
+
+    def test_callable_binding_is_selected_before_arguments(self):
+        source = '''struct Point { value:int }
+fn first(value:int)->int { return (+ value 1) }
+shadow first { assert (== (first 41) 42) }
+fn second(value:int)->int { return 7 }
+shadow second { assert (== (second 0) 7) }
+let mut list_Point_with_capacity:fn(int)->int = first
+fn retarget()->int { set list_Point_with_capacity second return 41 }
+shadow retarget {
+ assert (== (retarget) 41)
+ assert (== (list_Point_with_capacity 0) 7)
+}
+fn main()->int {
+ set list_Point_with_capacity first
+ let selected:int = (list_Point_with_capacity (retarget))
+ assert (== selected 42)
+ assert (== (list_Point_with_capacity 0) 7)
+ return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+        self.check(source)
+        self.check_vm(source)
 
     def test_capacity_expression_runs_once(self):
         source = '''let mut requests:int = 0

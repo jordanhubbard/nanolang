@@ -8971,3 +8971,9 @@ test-vm-list-intrinsics: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) 
 		$(filter-out $(OBJ_DIR)/nanovm/heap.o $(OBJ_DIR)/nanovm/heap_cycles.o $(OBJ_DIR)/nanovm/value.o $(OBJ_DIR)/nanovm/vm_ffi.o,$(NANOVM_OBJECTS)) \
 		$(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/nanovm/test_list_intrinsics
+
+.PHONY: test-compound-list-dispatch
+test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm nvm2c
+	NANO_COMPOUND_NATIVE=1 python3 -m unittest -v tests.test_compound_list_dispatch
+
+test-units: test-compound-list-dispatch test-vm-list-intrinsics

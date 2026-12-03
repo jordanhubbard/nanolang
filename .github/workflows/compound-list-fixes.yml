@@ -2,6 +2,20 @@ name: Compound-list correction components
 on:
   push:
     branches: [work/5.1-compound-list-fixes-1322-20261202]
+  pull_request:
+    paths:
+      - '.github/workflows/compound-list-fixes.yml'
+      - 'Makefile.gnu'
+      - 'src/eval.c'
+      - 'src/typechecker.c'
+      - 'src/generic_list_operation.h'
+      - 'src/list_intrinsic_contracts.h'
+      - 'src/transpiler.c'
+      - 'src/nanovirt/codegen.c'
+      - 'src/nanovm/**'
+      - 'src/nanoisa/nvm2c*'
+      - 'tests/test_compound_list_dispatch.py'
+      - 'tests/nanovm/test_list_intrinsics.c'
 permissions:
   contents: read
 jobs:
