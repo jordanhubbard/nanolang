@@ -63,3 +63,11 @@ Both original bootstrap provider archives now exist:Darwin15690877120 and Linux1
 [My complete Linux failed-packet readback](original-linux-failure.json) retains all28 frozen assertions with the existing ELF64 x86-64 predicate for artifact15692545268:141,274,700 bytes,SHA25629dce62e3deddc7caf9df0df55aaec1388166f9558d7aeb5fef3d3252e9b5b95. All17 bootstrap steps/raw equality and36 native tests pass;the same original10-second emitter setup stops with0/12 methods. The receipt retains the same declared-source/tool/SDK and untraced-phase limits as the Darwin failed packet.
 
 [My Stage2 dispatch record](stage2-dispatch.json) binds run47049939885 to observer4bd21f9c0c144d276ced915b092d58329605ca8d and exactaf4 product:Linux raw144059037927/native144059038359,Darwin raw144059038682/native144059038252. All four original routes are dispatched once. Dispatch is not acceptance;I require full independent packets and retain both original emitter failures.
+
+## My independently accepted current portable Stage2 cohort
+
+[My complete four-role receipt](stage2-portable.json) accepts currentaf4/observer4bd21f9c0c1/run47049939885. Complete consumer ZIPs total216,258,461 bytes/3,110 members and retain1,044 terminal commands. The unchanged independent reader verifies all5,448 Git inputs per role,actual source-bound hosts/tool inputs,17 original successful bootstrap steps,Stage1/Stage2 raw equality and the actual native Stage2 executable where selected. Raw module import paths match the six actual immutable hosts.
+
+Every role passes31 unchanged positives,seven E0010 operand refusals and the deliberate false declared-call shadow. All eight refused outputs retain their sentinels;47 selected shadows pass and the rejected module retains its two selected functions. Each role verifies31 VM modules and31 actual strict C11/nonrecovering ASan/UBSan native consumers. Darwin's actual leak probe accepts detect_leaks=1;both platforms retain it. These are124 modules and124 sanitized consumers across four roles,not124 distinct source programs.
+
+This establishes portable current compound-route and fixed-point components. It does not clear either original ten-second emitter failure,canonical integration,Puck#1252,security#1076 or release gates. Original source/consumer assertions and300/10,1800/30 budgets remain. I run no archived native product locally.
