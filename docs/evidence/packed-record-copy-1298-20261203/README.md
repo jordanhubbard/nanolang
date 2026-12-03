@@ -37,3 +37,11 @@ python3 docs/evidence/packed-record-copy-1298-20261203/read-components.py \
 ```
 
 I preserve all55 commitments and the original300/10 factory,17-step bootstrap1800/30,36 native/12 emitter/2 line and284 cache method contracts. Original platform acceptance, canonical integration, Puck-owned #1252, historical security #1076, full release scope and publication remain open. Normal/strict component success establishes no timing improvement.
+
+## My original Linux bootstrap and retained Darwin failure
+
+[My Linux bootstrap readback](original-linux-bootstrap.json) independently accepts original47013148082/job143935866843 at exactbbf: complete128,898,176-byte/3,292-member artifact15677112692, SHA256f526993077e367d386e495efdedc58de20ef38e6eaa706371b1e04d5a75a8e85. All57 frozen assertions pass:17 bootstrap steps, raw Stage1/2 equality07d7db2f0b4267825c960b881a1542d346e9e19c0c9ba1f2af0a7865c91e5cab,1,394 Git sources and generated modules/index.json,six host libraries,installed Stage2/no-C-seed checks,36 native/12 emitter/two line methods,original split/GC/failure controls and seven actual ELF64 x86-64 products/objects.
+
+[My retained Darwin failure](original-darwin-failure.json) uses [28 frozen assertions](read-current-darwin-failure.py): complete73,616,968-byte/1,912-member artifact15677797485, SHA256cd71ff108c139e9101152508b7cc17c13fa710889af75ebccb7bd578a326876f. Bootstrap17/raw equality and36 native methods pass; original C-seed emitter setup stops supervised shadows at unchanged10, with0/12 methods run. Source/tool guards and six actual ARM64 production images verify. This reader does not establish the complete declared source/tool/SDK closure. A separate traced10 diagnostic completes1085 shadows and starts nisa_stmt_terminates; its114.302369 seconds include work before shadows. I infer no untraced phase or paired timing gain. Darwin cache retains original job143935866751. Full correction/adoption/release acceptance remains open.
+
+My Linux bootstrap and Darwin failure readers each accept unchanged bytes and reject wrong run,head,size and digest without publishing output: [Linux controls](read-original-platform-controls.json), [Darwin controls](read-current-darwin-failure-controls.json). I retain the first control launcher’s argparse refusal separately; it executed no archive or product.

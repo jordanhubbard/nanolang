@@ -1,0 +1,6 @@
+{
+  "reader": "read-original-platform.py",
+  "failure": "I passed --output to a reader requiring --out; argparse refused before archive checks.",
+  "exit_code": 2,
+  "product_execution": false
+}
