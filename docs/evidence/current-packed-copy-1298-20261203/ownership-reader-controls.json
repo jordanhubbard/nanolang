@@ -1,0 +1,36 @@
+{
+  "run": 47042208196,
+  "controls": [
+    {
+      "control": "unchanged",
+      "exit_code": 0,
+      "output_published": true,
+      "coherent_packet_hashes": false,
+      "late_symbol_guard_reached": false
+    },
+    {
+      "control": "wrong-run",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": false,
+      "late_symbol_guard_reached": false
+    },
+    {
+      "control": "wrong-digest",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": false,
+      "late_symbol_guard_reached": false
+    },
+    {
+      "control": "late-sanitizer-symbols",
+      "exit_code": 1,
+      "output_published": false,
+      "coherent_packet_hashes": true,
+      "late_symbol_guard_reached": true
+    }
+  ],
+  "accepted_reader_publication": true,
+  "native_execution": false,
+  "accepted_release": false
+}

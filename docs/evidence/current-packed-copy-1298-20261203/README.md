@@ -23,3 +23,17 @@ This accepts current paired metadata-copy correctness. I infer no elapsed gain o
 [My prepared Stage2 workflow](prepared-stage2-workflow.yml) retains the existing four Linux/Darwin raw/native roles and original observer/ordinary/sanitizer contracts,changing only the candidate,provider handles and current branch/workflow path. It is a nonexecuted template. I install it at.github/workflows/current-packed-stage2.yml only after the exact producer archives are available;I do not spend an observation timeout waiting on unfinished bootstraps or restart a producer. The independent generic reader requires the complete actual provider ZIPs.
 
 I close superseded draft#1326 with a specific stale/evidence annotation after the current four complete component packets pass,while preserving its branch and historical receipts. Replacement#1330 remains draft;issue#1298 and every original gate remain open.
+
+## My current five-profile ownership acceptance
+
+[My ownership readback](ownership-profiles.json),produced by [my guarded wrapper](read-ownership.py),accepts currentaf4/run47042208196 across GCC/Clang normal/strictSAN and Darwin normal. The complete five ZIPs total243,259,649 bytes and retain60 actual native images. I reuse the unchanged five-profile controller from39856331d62 and every inherited assertion,then additionally check the complete regular src/src_nano/tests/Makefile input keyset and actual image sanitizer symbol tables. All provider job/profile identities are terminal success.
+
+I preserve original parser/interpreter/spread/resource-journal logs,shared clear orders,allocation refusals,fresh-return/carrier cases and original image hashes. I infer no complete tool/SDK closure or full platform/release acceptance. This cohort does not replace Puck#1252's strict loader-sanitizer contract. I execute no retained native binary locally.
+
+## My completed prior966 original cache record
+
+[My separate baseline Darwin cache readback](prior-966-darwin-cache.json) accepts complete38,169,592-byte artifact15690405113 from47031216066/job143996258330 with all53 frozen assertions. I verify284 reported cache methods/26 existing skips,three workers,six arrays,the original split/GC/failure controls and actual ARM64 images/source/tool guards. All four966 original jobs are now terminal:both caches pass;both bootstraps pass17/raw equality and36 native methods,then fail original emitter setup10 with0/12 methods run. This closes baseline observation only and grants no af4 acceptance.
+
+[My ownership publication controls](ownership-reader-controls.json),run by [my data-only checker](check-ownership-reader.py),accept unchanged five-profile bytes and refuse wrong run/digest. A coherently rehashed GCC strictSAN packet substitutes one real normal image,appends sanitizer-name strings,and updates its declared sizes/hashes. Every inherited reader assertion passes,but my additional actual-symbol check refuses acceptance. No retained product executes locally.
+
+[My prepared original-gate reader](read-original.py) preserves the same frozen original platform assertions and deferred-publication adapter used for966,changing only product/run/four job identities. It accepts no current original job before its terminal results and complete ZIPs are available.
