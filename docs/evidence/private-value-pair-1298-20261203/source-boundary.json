@@ -2,12 +2,13 @@
   "candidate": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
   "actual_claude_approved": true,
   "source_sha256": {
-    "scripts/ci_private_value_pair.py": "b05acedbce6c5040b870aaf2c4d7a7f3a84e9c4a5830dae7cc3f17fb666aca15",
+    "scripts/ci_private_value_pair.py": "292b49bbf177c042f6476588db149802c205b6862fa739ca34663a912a1965a6",
     ".github/workflows/private-value-pair.yml": "468cd127eaf98a9f7d0ae90de4e6c1eb998105141042f8b4c9a262fe1c5ee1b7",
     "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
   },
   "native_product_executed_locally": false,
   "measured_benefit_accepted": false,
   "adopted": false,
-  "release_accepted": false
+  "release_accepted": false,
+  "actual_claude_cache_boundary_approved": true
 }

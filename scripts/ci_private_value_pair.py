@@ -32,7 +32,7 @@ def measure(args, root, out, state):
         assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip() == PRODUCT
         guard.save(out/(role+'-checkout-status.json'), dict(status=subprocess.check_output(['git','status','--porcelain','--ignored'], cwd=source, text=True)))
         assert all(not (source/name).exists() for name in ['bin','obj','lib','build','.cache','.nanoc_cache'])
-        assert not list((source/'modules').rglob('.build'))
+        assert not (source/'obj/module_cache').exists()
         before[role] = guard.source_guard(source)
         for name in ['src/main.c', 'src/nanovirt/shadow_runner.c']:
             assert 'nl_shadow_timeout_seconds(10)' in (source/name).read_text()
@@ -78,8 +78,8 @@ def measure(args, root, out, state):
         task_home = out/('home-'+role)
         task_cache = out/('cache-'+role)
         task_home.mkdir(exist_ok=True); task_cache.mkdir(exist_ok=True)
-        env = dict(os.environ, TMPDIR=str(temporary), HOME=str(task_home), XDG_CACHE_HOME=str(task_cache), CFFIXED_USER_HOME=str(task_home))
-        guard.save(out/(role+'-environment.json'), {name:env.get(name) for name in ['TMPDIR','HOME','CFFIXED_USER_HOME','XDG_CACHE_HOME','PATH','SDKROOT','DEVELOPER_DIR',*forbidden]})
+        env = dict(os.environ, TMPDIR=str(temporary), HOME=str(task_home), XDG_CACHE_HOME=str(task_cache), CFFIXED_USER_HOME=str(task_home), NANO_BUILD_CACHE=str(source/'obj/module_cache'))
+        guard.save(out/(role+'-environment.json'), {name:env.get(name) for name in ['TMPDIR','HOME','CFFIXED_USER_HOME','XDG_CACHE_HOME','PATH','SDKROOT','DEVELOPER_DIR','NANO_BUILD_CACHE',*forbidden]})
         started = time.monotonic()
         row.update(tmpdir=str(temporary), stage='process', executed=True)
         save()

@@ -1,0 +1,17 @@
+{
+  "run": 47176027360,
+  "head": "2a3494453fcb4b0a3db3a31fe15ab758c2da4076",
+  "artifact": 15760752740,
+  "sha256": "59607101f768758789ced38e54290f65c61862eecf2ec7481ddff20f8d4b4dd6",
+  "bytes": 58715,
+  "members": 7,
+  "failure": {
+    "error": "AssertionError()",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/observer.py\", line 186, in main\n    measure(args, root, out, state)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/nanolang/nanolang/.test_output/private-value-pair/observer.py\", line 35, in measure\n    assert not list((source/'modules').rglob('.build'))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "label": null
+  },
+  "commands_executed": 0,
+  "raw_zip": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/pair-failed-run-47176027360/15760752740.zip",
+  "measured_benefit_accepted": false,
+  "release_accepted": false
+}

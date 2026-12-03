@@ -103,5 +103,10 @@
     }
   },
   "generated_roots_tracked": "",
-  "cache_boundary": "I observe NANO_BUILD_CACHE or module/.build; Make exports source-local obj/module_cache. HOME adds .nanolang/modules discovery. I isolate only child HOME/XDG/TMPDIR; I do not change my parent environment."
+  "cache_boundary": "I preserve three tracked historical module/.build/source_hashes.json inputs unchanged. I explicitly pass each source-local obj/module_cache as NANO_BUILD_CACHE to child processes, matching the original Makefile export inherited by its test factory. That root is absent before building. I isolate child-only HOME/CFFIXED_USER_HOME/XDG/TMPDIR and leave the parent environment unchanged.",
+  "tracked_module_cache_inputs": {
+    "modules/std/collections/.build/source_hashes.json": "f751b00ecf73663046a08268c6bcd9cdd1015b382c81fdef27689fff0852b8db",
+    "modules/std/json/.build/source_hashes.json": "194fe94c0d7052c74fdb4bcc83682a956a41610c27ea6dec4f1fd1bd5a073947",
+    "modules/std/peg/.build/source_hashes.json": "3a733d36d40768fb0f2e5fb50696840c06cd5939d886f9c77931141031542345"
+  }
 }
