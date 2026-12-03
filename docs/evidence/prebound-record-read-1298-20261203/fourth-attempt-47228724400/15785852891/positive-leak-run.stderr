@@ -1,0 +1,10 @@
+
+=================================================================
+==3645==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 1337 byte(s) in 1 object(s) allocated from:
+    #0 0x602076607638 in malloc (/home/runner/work/nanolang/nanolang/.test_output/prebound-record-read/positive-leak+0x10e638) (BuildId: 4929cbff38d3b32ef74328673e84fd16efc989c3)
+    #1 0x60207664d67d in abandon /home/runner/work/nanolang/nanolang/.test_output/prebound-record-read/positive-leak.c:3:54
+    #2 0x602076603fcf in asan_thread_start(void*) asan_interceptors.cpp.o
+
+SUMMARY: AddressSanitizer: 1337 byte(s) leaked in 1 allocation(s).

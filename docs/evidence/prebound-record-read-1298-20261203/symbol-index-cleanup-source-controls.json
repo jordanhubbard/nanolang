@@ -1,0 +1,27 @@
+{
+  "base": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "original_eval_recovered_exactly": true,
+  "original_make_prefix_preserved": true,
+  "original_symbol_index_fixture_recovered_after_only_pending_free": true,
+  "workflow_only_adds_symbol_index_path": true,
+  "env_header_puck_module_unchanged": true,
+  "python_ast_valid": true,
+  "workflow_profiles": 6,
+  "shell_blocks_parsed": 6,
+  "semantic_fixture_links_production_object": true,
+  "sha256": {
+    "tests/test_env_symbol_index.c": "44c01e08baa9d147f1378b5349591e8024dd9407beda636e5fd6297c1c0656da",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "Makefile.gnu": "dfdc7dd49c63e06b6181f16f029904c69592bf489e31b776b03d1562d544f4cd",
+    "tests/test_prebound_record_read.c": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab",
+    "tests/test_prebound_record_product.c": "e08e0f1efab9a5d05b9eaa6f80475c492f84f0073a2ec57985d2e7ea26f40563",
+    "scripts/ci_prebound_record_read.py": "13c55f4d1a204a6ae64917a2e8ebdbc07560d1717bdfa42aa3c5ae97aaf85a4a",
+    ".github/workflows/prebound-record-read.yml": "af7cd5fced24763c1377608a559796aef078ca2e9df82c995fd227fb5c3c0ebd"
+  },
+  "native_product_execution": false,
+  "original_shadow_seconds": 10,
+  "original_factory_seconds": 300
+}

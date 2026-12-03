@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "docs/evidence/prebound-record-read-1298-20261203/read-fourth-attempt.py",
+    "--packets",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-run-47228724400",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-fourth-forensics.json"
+  ],
+  "reader_sha256": "70e2a9230368c4e7349494c2d494b333312fa97508d27d18546a76a066510655",
+  "exit_code": 0,
+  "native_product_execution": false
+}

@@ -1,0 +1,582 @@
+[
+  {
+    "label": "compiler-version",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+      "--version"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.04891733300001988
+  },
+  {
+    "label": "baseline-fixture-build",
+    "argv": [
+      "/usr/bin/make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+      "-f",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-record-read/fixture.mk",
+      "obj/test_prebound_record_read",
+      "obj/test_prebound_record_read_counts",
+      "obj/test_prebound_record_read_trace",
+      "obj/test_prebound_record_read_trace_counts",
+      "obj/test_prebound_record_product"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 600,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 35.396327125
+  },
+  {
+    "label": "baseline-fixture-semantic",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_read"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.01164899999997715
+  },
+  {
+    "label": "baseline-symbols-semantic",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_read"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 1.3541462910000064
+  },
+  {
+    "label": "baseline-fixture-counts",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_read_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.019157124999992448
+  },
+  {
+    "label": "baseline-symbols-counts",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_read_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.03199312500001383
+  },
+  {
+    "label": "baseline-fixture-trace",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_read_trace"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.016449292000004334
+  },
+  {
+    "label": "baseline-symbols-trace",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_read_trace"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.020656124999987924
+  },
+  {
+    "label": "baseline-fixture-trace_counts",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_read_trace_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.012469541999990952
+  },
+  {
+    "label": "baseline-symbols-trace_counts",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_read_trace_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.019597792000013214
+  },
+  {
+    "label": "baseline-production-linked-semantic",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/test_prebound_record_product"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.00855741600000215
+  },
+  {
+    "label": "baseline-evaluator-assembly",
+    "argv": [
+      "/usr/bin/otool",
+      "-tvV",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/eval.o"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 1.3373331660000076
+  },
+  {
+    "label": "baseline-production-symbols",
+    "argv": [
+      "/usr/bin/nm",
+      "-u",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline/obj/eval.o"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-baseline",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.01860570900001335
+  },
+  {
+    "label": "candidate-fixture-build",
+    "argv": [
+      "/usr/bin/make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+      "obj/test_prebound_record_read",
+      "obj/test_prebound_record_read_counts",
+      "obj/test_prebound_record_read_trace",
+      "obj/test_prebound_record_read_trace_counts",
+      "obj/test_prebound_record_product"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 600,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 23.466179291000003
+  },
+  {
+    "label": "candidate-fixture-semantic",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_read"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.006991791999979569
+  },
+  {
+    "label": "candidate-symbols-semantic",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_read"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.03383429200002297
+  },
+  {
+    "label": "candidate-fixture-counts",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_read_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.007598624999985759
+  },
+  {
+    "label": "candidate-symbols-counts",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_read_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.020547416999988855
+  },
+  {
+    "label": "candidate-fixture-trace",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_read_trace"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.00921016700002042
+  },
+  {
+    "label": "candidate-symbols-trace",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_read_trace"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.019534415999999055
+  },
+  {
+    "label": "candidate-fixture-trace_counts",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_read_trace_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.009108042000008254
+  },
+  {
+    "label": "candidate-symbols-trace_counts",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_read_trace_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.017690791999996236
+  },
+  {
+    "label": "candidate-production-linked-semantic",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/obj/test_prebound_record_product"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.00794958400001633
+  },
+  {
+    "label": "candidate-evaluator-assembly",
+    "argv": [
+      "/usr/bin/otool",
+      "-tvV",
+      "/Users/runner/work/nanolang/nanolang/obj/eval.o"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.044070750000003045
+  },
+  {
+    "label": "candidate-production-symbols",
+    "argv": [
+      "/usr/bin/nm",
+      "-u",
+      "/Users/runner/work/nanolang/nanolang/obj/eval.o"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.011031041999984836
+  },
+  {
+    "label": "disabled-fixture-build",
+    "argv": [
+      "/usr/bin/make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+      "-f",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-record-read/disabled.mk",
+      "obj/test_prebound_record_read",
+      "obj/test_prebound_record_read_counts",
+      "obj/test_prebound_record_read_trace",
+      "obj/test_prebound_record_read_trace_counts",
+      "obj/test_prebound_record_product"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 600,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 22.690194959000024
+  },
+  {
+    "label": "disabled-fixture-semantic",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_read"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.0072657080000055885
+  },
+  {
+    "label": "disabled-symbols-semantic",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_read"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.01911979100000849
+  },
+  {
+    "label": "disabled-fixture-counts",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_read_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.009642249999984642
+  },
+  {
+    "label": "disabled-symbols-counts",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_read_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.02007404200000451
+  },
+  {
+    "label": "disabled-fixture-trace",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_read_trace"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.023133708999978353
+  },
+  {
+    "label": "disabled-symbols-trace",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_read_trace"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.017195791999995436
+  },
+  {
+    "label": "disabled-fixture-trace_counts",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_read_trace_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.00946987499997931
+  },
+  {
+    "label": "disabled-symbols-trace_counts",
+    "argv": [
+      "/usr/bin/nm",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_read_trace_counts"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.01731520900000305
+  },
+  {
+    "label": "disabled-production-linked-semantic",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/test_prebound_record_product"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 60,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.006512749999984635
+  },
+  {
+    "label": "disabled-evaluator-assembly",
+    "argv": [
+      "/usr/bin/otool",
+      "-tvV",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/eval.o"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.0402731249999988
+  },
+  {
+    "label": "disabled-production-symbols",
+    "argv": [
+      "/usr/bin/nm",
+      "-u",
+      "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled/obj/eval.o"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang/.test_output/prebound-disabled",
+    "timeout_seconds": 30,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 0.013673415999988947
+  },
+  {
+    "label": "original-resolution-and-evaluator",
+    "argv": [
+      "/usr/bin/make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+      "SHELL=/Users/runner/work/nanolang/nanolang/scripts/capture_private_value_shell.py",
+      "test-journal-resource-storage",
+      "test-env-borrowed-values",
+      "test-eval-record-binding-ownership",
+      "test-eval-value-journal",
+      "test-eval-hashmap-ownership",
+      "test-env-shared-values",
+      "test-eval-result-lifetime",
+      "test-eval-cross-environment-lifetime",
+      "test-eval-fresh-record-returns",
+      "test-eval-record-call-origins",
+      "test-eval-fresh-record-arguments",
+      "test-eval-callable-lifetimes",
+      "test-eval-callable-record-escape",
+      "test-eval-callable-expression-ownership",
+      "test-eval-assignment-tracing",
+      "test-env-string-binding-hint",
+      "test-checker-owned-contexts",
+      "test-eval",
+      "test-parser-spread-ownership",
+      "test-module-rejection-rollback",
+      "test-eval-carrier-collection-scratch",
+      "test-env-record-storage",
+      "test-record-name-copy",
+      "test-packed-record-copy",
+      "test-env-symbol-index",
+      "test-eval-builtin-resolution",
+      "bin/nanoc_c",
+      "nano_virt",
+      "nano_vm"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 600,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 63.31070866599998
+  },
+  {
+    "label": "original-alias-priority-source-native",
+    "argv": [
+      "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+      "-m",
+      "unittest",
+      "tests.test_array_builtin_aliases",
+      "tests.test_array_declaration_priority",
+      "-v"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 600,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 38.269589499999995
+  },
+  {
+    "label": "original-alias-priority-bytecode",
+    "argv": [
+      "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+      "-m",
+      "unittest",
+      "tests.test_array_builtin_aliases",
+      "tests.test_array_declaration_priority",
+      "-v"
+    ],
+    "cwd": "/Users/runner/work/nanolang/nanolang",
+    "timeout_seconds": 600,
+    "terminal": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_seconds": 1.3687042500000075
+  }
+]

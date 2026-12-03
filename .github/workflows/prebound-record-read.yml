@@ -6,6 +6,7 @@ on:
       - src/eval.c
       - tests/test_prebound_record_read.c
       - tests/test_prebound_record_product.c
+      - tests/test_env_symbol_index.c
       - scripts/ci_prebound_record_read.py
       - scripts/capture_private_value_shell.py
       - .github/workflows/prebound-record-read.yml

@@ -136,13 +136,20 @@ def qualify():
     assert old==baseline_make+b'\n'
     addon=out/'fixture.mk';addon.write_bytes(MARKER.encode()+new)
     disable=out/'disabled.mk';disable.write_text('override CFLAGS += -DNANO_DISABLE_PREBOUND_RECORD_READ\n')
-    allowed={'src/eval.c','tests/test_prebound_record_read.c','tests/test_prebound_record_product.c','scripts/ci_prebound_record_read.py','scripts/capture_private_value_shell.py','Makefile.gnu','docs/ROADMAP.md','.github/workflows/prebound-record-read.yml'}
+    allowed={'tests/test_env_symbol_index.c','src/eval.c','tests/test_prebound_record_read.c','tests/test_prebound_record_product.c','scripts/ci_prebound_record_read.py','scripts/capture_private_value_shell.py','Makefile.gnu','docs/ROADMAP.md','.github/workflows/prebound-record-read.yml'}
     def tree(source,revision):
         return {row.split(b'\t',1)[1].decode():row.split(b'\t',1)[0].decode() for row in git(source,'ls-tree','-rz',revision).split(b'\0') if row}
     old_tree,new_tree=tree(roles['baseline'],BASE),tree(root,head)
     changed={n for n in old_tree.keys()|new_tree.keys() if old_tree.get(n)!=new_tree.get(n)}
     assert all(n in allowed or n.startswith('docs/evidence/prebound-record-read-1298-20261203/') for n in changed),sorted(changed)
     save('source-boundary.json',dict(baseline=BASE,candidate=head,changed=sorted(changed),allowed=sorted(allowed)))
+    original_index_fixture=git(roles['baseline'],'show',BASE+':tests/test_env_symbol_index.c')
+    original_release=b'    env_release_array(&reclaim, array.as.array_val);\n    free(reclaim.freed);'
+    repaired_release=b'    env_release_array(&reclaim, array.as.array_val);\n    free(reclaim.pending);\n    free(reclaim.freed);'
+    assert original_index_fixture.count(original_release)==1
+    repaired_index_fixture=(root/'tests/test_env_symbol_index.c').read_bytes()
+    assert repaired_index_fixture==original_index_fixture.replace(original_release,repaired_release)
+    save('symbol-index-fixture-cleanup.json',dict(original_sha256=guard.sha(original_index_fixture),repaired_sha256=guard.sha(repaired_index_fixture),only_missing_pending_free_added=True,all_original_assertions_preserved=True,issue=1339))
     fixture_paths=['tests/test_prebound_record_read.c','tests/test_prebound_record_product.c']
     fixture_sources={}
     for name in fixture_paths:

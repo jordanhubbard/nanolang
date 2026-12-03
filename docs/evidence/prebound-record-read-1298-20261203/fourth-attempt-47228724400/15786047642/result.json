@@ -1,0 +1,40 @@
+{
+  "product": "37511bf203d5fafde4c3c85f7defccea054c0d4e",
+  "baseline": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "profile": "san",
+  "compiler": "/usr/bin/x86_64-linux-gnu-gcc-15",
+  "passed": false,
+  "qualification": false,
+  "release_accepted": false,
+  "measured_benefit_accepted": false,
+  "adopted": false,
+  "complete_spawned_tool_or_sdk_closure": false,
+  "positive_leak_detected": true,
+  "fixture_case_counts": {
+    "baseline": {
+      "semantic": 27,
+      "counts": 27,
+      "trace": 45,
+      "trace_counts": 45
+    },
+    "candidate": {
+      "semantic": 27,
+      "counts": 27,
+      "trace": 45,
+      "trace_counts": 45
+    },
+    "disabled": {
+      "semantic": 27,
+      "counts": 27,
+      "trace": 45,
+      "trace_counts": 45
+    }
+  },
+  "error": "AssertionError('original-resolution-and-evaluator')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 322, in qualify\n    run('original-resolution-and-evaluator',make('candidate')+['SHELL='+str(root/'scripts/capture_private_value_shell.py')]+['test-journal-resource-storage', 'test-env-borrowed-values', 'test-eval-record-binding-ownership', 'test-eval-value-journal', 'test-eval-hashmap-ownership', 'test-env-shared-values', 'test-eval-result-lifetime', 'test-eval-cross-environment-lifetime', 'test-eval-fresh-record-returns', 'test-eval-record-call-origins', 'test-eval-fresh-record-arguments', 'test-eval-callable-lifetimes', 'test-eval-callable-record-escape', 'test-eval-callable-expression-ownership', 'test-eval-assignment-tracing', 'test-env-string-binding-hint', 'test-checker-owned-contexts', 'test-eval', 'test-parser-spread-ownership', 'test-module-rejection-rollback', 'test-eval-carrier-collection-scratch', 'test-env-record-storage', 'test-record-name-copy', 'test-packed-record-copy', 'test-env-symbol-index', 'test-eval-builtin-resolution', 'bin/nanoc_c', 'nano_virt', 'nano_vm'],seconds=600)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 225, in run\n    if success:assert p.returncode==0,label\n                      ^^^^^^^^^^^^^^^\nAssertionError: original-resolution-and-evaluator\n",
+  "terminal": true,
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true,
+  "guard_errors": []
+}

@@ -3,11 +3,14 @@ import argparse,ast,hashlib,json,re,shlex,struct,subprocess,types,zipfile,stat
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for name in ['root','repo','out']:p.add_argument('--'+name,type=Path,required=True)
-a=p.parse_args();HEAD='3627caf3ac3bd78c6037182f2c32b1b3b5be7444';BASE='92311175f86b78a3c20f1a53af992f15e09556fb';RUN=47226755624
+a=p.parse_args();assert not a.out.exists() and not a.out.is_symlink(),'I require an unused report path.';HEAD='37511bf203d5fafde4c3c85f7defccea054c0d4e';BASE='92311175f86b78a3c20f1a53af992f15e09556fb';RUN=47228724400
 sha=lambda b:hashlib.sha256(b).hexdigest();load=lambda n:json.loads((a.root/n).read_text());git=lambda *v:subprocess.check_output(['git',*v],cwd=a.repo)
 run=load('run.json');jobs=load('jobs.json')['jobs'];metadata=[m for m in load('artifacts.json')['artifacts'] if m['name'].startswith('prebound-record-read-')]
 assert run['id']==RUN and run['head_sha']==HEAD and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'
 assert len(jobs)==6 and len(metadata)==6
+job_document=load('jobs.json');artifact_document=load('artifacts.json')
+assert job_document.get('total_count',len(jobs))==len(jobs) and artifact_document.get('total_count',len(artifact_document['artifacts']))==len(artifact_document['artifacts'])
+assert len({row['name'] for row in metadata})==6
 FIXTURES={'tests/test_prebound_record_read.c','tests/test_prebound_record_product.c'}
 EXPECTED_STDERR=b"Error: Cannot access field on non-struct value\nError: Undefined variable or function 'not_declared'\nError: Cannot access field on non-struct value\n"
 REUSED={'plain-number','null-owner','symbol-vector-growth','new-shadow-binding','receiver-flags','owned-string-field','copied-callable-field','record-field','nested-projection'}
@@ -24,7 +27,7 @@ for revision in [BASE,HEAD]:
  trees[revision]={entry.split(b'\t',1)[1].decode():entry.split(b'\t',1)[0].decode().split() for entry in entries if entry}
 expected_keys={rev:{name for name,row in tree.items() if row[1]=='blob' and not name.startswith('docs/evidence/')}|FIXTURES for rev,tree in trees.items()}
 changed=sorted(name for name in trees[BASE].keys()|trees[HEAD].keys() if trees[BASE].get(name)!=trees[HEAD].get(name))
-allowed={'src/eval.c','tests/test_prebound_record_read.c','tests/test_prebound_record_product.c','scripts/ci_prebound_record_read.py','scripts/capture_private_value_shell.py','Makefile.gnu','docs/ROADMAP.md','.github/workflows/prebound-record-read.yml'}
+allowed={'tests/test_env_symbol_index.c','src/eval.c','tests/test_prebound_record_read.c','tests/test_prebound_record_product.c','scripts/ci_prebound_record_read.py','scripts/capture_private_value_shell.py','Makefile.gnu','docs/ROADMAP.md','.github/workflows/prebound-record-read.yml'}
 assert all(name in allowed or name.startswith('docs/evidence/prebound-record-read-1298-20261203/') for name in changed)
 TARGETS=['test-journal-resource-storage','test-env-borrowed-values','test-eval-record-binding-ownership','test-eval-value-journal','test-eval-hashmap-ownership','test-env-shared-values','test-eval-result-lifetime','test-eval-cross-environment-lifetime','test-eval-fresh-record-returns','test-eval-record-call-origins','test-eval-fresh-record-arguments','test-eval-callable-lifetimes','test-eval-callable-record-escape','test-eval-callable-expression-ownership','test-eval-assignment-tracing','test-env-string-binding-hint','test-checker-owned-contexts','test-eval','test-parser-spread-ownership','test-module-rejection-rollback','test-eval-carrier-collection-scratch','test-env-record-storage','test-record-name-copy','test-packed-record-copy','test-env-symbol-index','test-eval-builtin-resolution','bin/nanoc_c','nano_virt','nano_vm']
 def normalized(raw):
@@ -56,6 +59,10 @@ for meta in metadata:
  boundary=data('source-boundary.json');assert boundary['baseline']==BASE and boundary['candidate']==HEAD and boundary['changed']==changed and boundary['allowed']==sorted(allowed)
  sources=data('sources-before.json');assert set(sources)=={'baseline','candidate','disabled'}
  assert files['fixture.mk']==MARKER+make_addon and files['disabled.mk']==b'override CFLAGS += -DNANO_DISABLE_PREBOUND_RECORD_READ\n'
+ repair=data('symbol-index-fixture-cleanup.json');old_index=git('show',BASE+':tests/test_env_symbol_index.c');new_index=git('show',HEAD+':tests/test_env_symbol_index.c')
+ old_release=b'    env_release_array(&reclaim, array.as.array_val);\n    free(reclaim.freed);';new_release=b'    env_release_array(&reclaim, array.as.array_val);\n    free(reclaim.pending);\n    free(reclaim.freed);'
+ assert old_index.count(old_release)==1 and new_index==old_index.replace(old_release,new_release)
+ assert repair==dict(original_sha256=sha(old_index),repaired_sha256=sha(new_index),only_missing_pending_free_added=True,all_original_assertions_preserved=True,issue=1339)
  commands=data('commands.json');original_command,=[c for c in commands if c['label']=='original-resolution-and-evaluator'];root=Path(original_command['cwd']);assert root.is_absolute() and root.name=='nanolang'
  out=root/'.test_output/prebound-record-read';roles={'baseline':root/'.test_output/prebound-baseline','candidate':root,'disabled':root/'.test_output/prebound-disabled'}
  tools=data('tools-before.json');required_tools={'make','python3','nm','as','ld','compiler','disassembler'}
@@ -67,8 +74,7 @@ for meta in metadata:
   assert row['argv']==[result['compiler'],'-print-prog-name='+name]
   if row['exit_code']==0 and row['resolved'] is not None:
    key='advertised-'+name;required_tools.add(key);assert Path(row['resolved']).is_absolute() and Path(tools[key]['path']).is_absolute()
-   if name in ['as','ld']:assert tools[key]['sha256']==tools[name]['sha256'] and tools[key]['size']==tools[name]['size']
-   else:assert tools[key]['path']==row['resolved']
+   assert tools[key]['path']==row['resolved'] or (name in ['as','ld'] and tools[key]['path']==tools[name]['path'] and tools[key]['sha256']==tools[name]['sha256'] and tools[key]['size']==tools[name]['size'])
  assert set(tools)==required_tools and {n.removeprefix('selected-tools/') for n in files if n.startswith('selected-tools/')}==required_tools
  assert tools['compiler']['path']==result['compiler']
  recipe=data('recipe-python.json');assert recipe==dict(link=str(out/'recipe-tools/python3'),target=tools['python3']['path'],sha256=tools['python3']['sha256'])
@@ -105,8 +111,9 @@ for meta in metadata:
  cold=data('cold-build-admission.json');assert cold['no_product_objects_reused']
  if os_name=='ubuntu-latest':
   provision=cold['retained_provisioning'];assert set(provision)=={'candidate'};rows=provision['candidate']['objects']
-  required={'cJSON.o','utf8.o','runtime/module_build_dir.o','runtime/ffi_loader.o','test_module_generation_probe'};allowed=required|{n[:-2]+'.d' for n in required if n.endswith('.o')}|{'test_module_generation_probe.d'}
+  required={'cJSON.o','utf8.o','runtime/module_build_dir.o','runtime/ffi_loader.o','test_module_generation_probe','build_bootstrap/schema.stamp'};allowed=required|{n[:-2]+'.d' for n in required if n.endswith('.o')}|{'test_module_generation_probe.d'}
   assert required<=rows.keys()<=allowed
+  assert files['provisioned-obj/build_bootstrap/schema.stamp']==b''
   inventory=data('cold-filesystem-before.json');assert set(inventory)=={'candidate'}
   entries=inventory['candidate'];assert {n for n,kind in entries.items() if kind=='file'}==set(rows)
   assert {n for n,kind in entries.items() if kind=='directory'}<={'runtime','eval','build_bootstrap'} and set(entries.values())<={'file','directory'}
@@ -136,11 +143,14 @@ for meta in metadata:
  if mode=='san':
   expected_commands['positive-leak-build']=([result['compiler'],'-std=c99','-O0','-g','-pthread','-fsanitize=address,undefined','-fno-sanitize-recover=all',str(out/'positive-leak.c'),'-o',str(out/'positive-leak')],root,60);expected_commands['positive-leak-run']=([str(out/'positive-leak')],root,60)
  assert {c['label'] for c in commands}==set(expected_commands)
+ runner_temps=set()
  for row in commands:
   argv,cwd,timeout=expected_commands[row['label']];assert row['argv']==argv and row['cwd']==str(cwd) and row['timeout_seconds']==timeout
   admission=data(row['label']+'-admission/admission.json');assert len(admission['disks'])==3 and admission['disks'][0]['path']==str(cwd) and admission['disks'][-1]['path']=='/tmp'
+  assert admission['disks'][1]['path'] and Path(admission['disks'][1]['path']).is_absolute();runner_temps.add(admission['disks'][1]['path'])
   assert all(disk['free']>=20*1024**3 and disk['free']/disk['total']>=.10 for disk in admission['disks']) and admission['memory']['MemAvailable']/admission['memory']['MemTotal']>.10
- expected_members={'source-boundary.json','fixture-overlays.json','sources-before.json','sources-after.json','fixture.mk','disabled.mk','cold-build-admission.json','advertised-driver-tools.json','tools-before.json','tools-after.json','recipe-python.json','environment.json','commands.json','images-before.json','images-after.json','production-object-controls.json','fixture-results.json','validated-eval-capture.json','result.json','controller-terminal.json','artifacts.json','eval-capture/capture.json','eval-capture/test_eval'}
+ assert len(runner_temps)==1
+ expected_members={'symbol-index-fixture-cleanup.json','source-boundary.json','fixture-overlays.json','sources-before.json','sources-after.json','fixture.mk','disabled.mk','cold-build-admission.json','advertised-driver-tools.json','tools-before.json','tools-after.json','recipe-python.json','environment.json','commands.json','images-before.json','images-after.json','production-object-controls.json','fixture-results.json','validated-eval-capture.json','result.json','controller-terminal.json','artifacts.json','eval-capture/capture.json','eval-capture/test_eval'}
  expected_members|={'selected-tools/'+name for name in tools}|set(image_paths.values())|{role+'-evaluator.bytes' for role in roles}
  for label in expected_commands:expected_members|={label+'.stdout',label+'.stderr',label+'-admission/admission.json'}
  if os_name=='ubuntu-latest':expected_members|={'cold-filesystem-before.json'}|{'provisioned-obj/'+name for name in cold['retained_provisioning']['candidate']['objects']}
@@ -232,5 +242,6 @@ for packet in packets:
    expected=cache[(HEAD if name in FIXTURES or role!='baseline' else BASE,name)]
    assert row==({k:v for k,v in expected.items() if k!='git_blob'} if name in FIXTURES else expected);comparisons+=1
  reports.append(dict(profile=packet['profile'],artifact=packet['meta']['id'],job=packet['job'],zip_bytes=packet['meta']['size_in_bytes'],zip_sha256=packet['meta']['digest'].removeprefix('sha256:'),members=len(files),direct_case_counts_per_role=FLAVORS,production_linked_cases=3,original_eval_methods=134,original_alias_methods_per_route=11,reader_checks_passed=True,original_full_platform_accepted=False))
-report=dict(run=RUN,head=HEAD,baseline=BASE,packets=reports,complete_zip_bytes=sum(r['zip_bytes'] for r in reports),git_source_comparisons=comparisons,full_six_profile_reader_checks_passed=len(reports)==6,partial_receipts=False,native_parser_check_kind="pinned-Git data replay; not an independently implemented native parser",complete_spawned_tool_or_sdk_closure=False,source_diff_content_scope="exact Git file identities and allowed names; Make prefix/append invariant also checked; runtime semantics require separate tests",successful_direct_fixture_invocations=len(reports)*12,production_linked_fixture_invocations=len(reports)*3,paired_speedup_accepted=False,adopted=False,release_accepted=False,native_product_execution=False)
-a.out.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k!='packets'}))
+report=dict(run=RUN,head=HEAD,baseline=BASE,packets=reports,complete_zip_bytes=sum(r['zip_bytes'] for r in reports),git_source_comparisons=comparisons,full_six_profile_reader_checks_passed=len(reports)==6,partial_receipts=False,runner_path_check_scope="internal consistency of recorded paths, not external runner-layout attestation",job_to_artifact_binding="same run/head/attempt and unique profile name; artifact API supplies no job id",native_parser_check_kind="pinned-Git data replay; not an independently implemented native parser",complete_spawned_tool_or_sdk_closure=False,source_diff_content_scope="exact Git file identities and allowed names; Make prefix/append invariant also checked; runtime semantics require separate tests",successful_direct_fixture_invocations=len(reports)*12,production_linked_fixture_invocations=len(reports)*3,paired_speedup_accepted=False,adopted=False,release_accepted=False,native_product_execution=False)
+with a.out.open('x') as output:output.write(json.dumps(report,indent=2)+'\n')
+print(json.dumps({k:v for k,v in report.items() if k!='packets'}))

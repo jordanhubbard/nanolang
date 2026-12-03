@@ -1,0 +1,16 @@
+ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 128 byte(s) in 1 object(s) allocated from:
+    #0 0x7d6fd5928e9f in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:81
+    #1 0x57436c7681b7 in index_realloc tests/test_env_symbol_index.c:17
+    #2 0x57436c76c918 in env_queue_array tests/../src/env.c:894
+    #3 0x57436c78c3ec in env_release_array tests/../src/env.c:902
+    #4 0x57436c7a995f in check_record_carriers tests/test_env_symbol_index.c:271
+    #5 0x57436c7a995f in main tests/test_env_symbol_index.c:426
+    #6 0x7d6fd442a8c0  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a8c0) (BuildId: 86304dcc94791043688c314c38955023b3ccc64a)
+    #7 0x7d6fd442a9d7 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a9d7) (BuildId: 86304dcc94791043688c314c38955023b3ccc64a)
+    #8 0x57436c767f04 in _start (/home/runner/work/nanolang/nanolang/obj/test_env_symbol_index+0x518f04) (BuildId: 0fb27ed6ad0ce86361d6fa42c83eb33e4e2b7254)
+
+SUMMARY: AddressSanitizer: 128 byte(s) leaked in 1 allocation(s).
+make: *** [Makefile.gnu:2245: test-env-symbol-index] Aborted
+make: *** Waiting for unfinished jobs....

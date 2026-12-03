@@ -1,0 +1,53 @@
+{
+  "retained_provisioning": {
+    "candidate": {
+      "objects": {
+        "cJSON.o": {
+          "size": 204984,
+          "sha256": "ea8f5e7f9909a4794bc6c401f11161601fbe2c96a97ce01eac8f50163be94021"
+        },
+        "test_module_generation_probe": {
+          "size": 1164288,
+          "sha256": "7149eb20b1780845e2428e85d4fdf7abac888be5ec1e26c03b60624b7fe0a618"
+        },
+        "utf8.o": {
+          "size": 19360,
+          "sha256": "4a781b056c5f663f508a8bd53d4e5362d79037471a5e0aca1721f870e0218dfc"
+        },
+        "utf8.d": {
+          "size": 46,
+          "sha256": "49cf37489a7db0853ed5aa7c61395c5461f766474d809140f0734242ab4ddb02"
+        },
+        "cJSON.d": {
+          "size": 50,
+          "sha256": "c38b50b6016ebdd81cff96430270ba9f15734037d05c62793355eee2a0aa8e86"
+        },
+        "build_bootstrap/schema.stamp": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "runtime/module_build_dir.o": {
+          "size": 20960,
+          "sha256": "afd72f079c9d2f04aa8b0a0da1a55a424eba55092652d8c47f128f3babef4c60"
+        },
+        "runtime/module_build_dir.d": {
+          "size": 129,
+          "sha256": "42325eed62fa535f19873891b9cb282483c3fbc7022a9b3aa75f0fc0d0643da9"
+        },
+        "runtime/ffi_loader.o": {
+          "size": 66920,
+          "sha256": "c694e6cb430a3eb77a0ee4c38f82027608a12aab576176e90fd142a05e303d96"
+        },
+        "runtime/ffi_loader.d": {
+          "size": 168,
+          "sha256": "d833139f2e29bc0aa2bbad001ef063a87f009c04427fe8b55c3ebc902076b74b"
+        }
+      },
+      "provider": {
+        "size": 51936,
+        "sha256": "cd0910f4850c863c5b9742eb7b248fd5ca405a3783f2ee03a471be4b00094de7"
+      }
+    }
+  },
+  "no_product_objects_reused": true
+}

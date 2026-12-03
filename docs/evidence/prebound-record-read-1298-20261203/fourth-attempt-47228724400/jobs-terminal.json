@@ -1,0 +1,941 @@
+{
+  "total_count": 6,
+  "jobs": [
+    {
+      "id": 144689800293,
+      "run_id": 47228724400,
+      "workflow_name": "My prebound record receiver controls",
+      "head_branch": "work/5.1-prebound-record-read-1298-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47228724400",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhsC8kZQ",
+      "head_sha": "37511bf203d5fafde4c3c85f7defccea054c0d4e",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144689800293",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47228724400/job/144689800293",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:35:25Z",
+      "started_at": "2026-12-03T23:35:27Z",
+      "completed_at": "2026-12-03T23:41:05Z",
+      "name": "My record receivers (ubuntu-latest, gcc, normal)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:35:27Z",
+          "completed_at": "2026-12-03T23:35:28Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:28Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:40Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:35:40Z",
+          "completed_at": "2026-12-03T23:35:47Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:35:47Z",
+          "completed_at": "2026-12-03T23:35:53Z"
+        },
+        {
+          "name": "Install my Linux prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:35:53Z",
+          "completed_at": "2026-12-03T23:36:10Z"
+        },
+        {
+          "name": "Select my verified Linux capture assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:36:10Z",
+          "completed_at": "2026-12-03T23:36:21Z"
+        },
+        {
+          "name": "Install my Darwin prerequisites",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-03T23:36:21Z",
+          "completed_at": "2026-12-03T23:36:21Z"
+        },
+        {
+          "name": "Install my demonstrated strict Darwin runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-03T23:36:21Z",
+          "completed_at": "2026-12-03T23:36:21Z"
+        },
+        {
+          "name": "Select my original Darwin compiler and SDK",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-03T23:36:21Z",
+          "completed_at": "2026-12-03T23:36:21Z"
+        },
+        {
+          "name": "Qualify my actual receiver reads and original cohorts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T23:36:21Z",
+          "completed_at": "2026-12-03T23:40:51Z"
+        },
+        {
+          "name": "Retain my complete controls and any refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T23:40:51Z",
+          "completed_at": "2026-12-03T23:41:03Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T23:41:03Z",
+          "completed_at": "2026-12-03T23:41:03Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T23:41:03Z",
+          "completed_at": "2026-12-03T23:41:04Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T23:41:04Z",
+          "completed_at": "2026-12-03T23:41:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T23:41:04Z",
+          "completed_at": "2026-12-03T23:41:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144689800293",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000243509,
+      "runner_name": "GitHub Actions 1000243509",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144689800669,
+      "run_id": 47228724400,
+      "workflow_name": "My prebound record receiver controls",
+      "head_branch": "work/5.1-prebound-record-read-1298-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47228724400",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhsC8l3Q",
+      "head_sha": "37511bf203d5fafde4c3c85f7defccea054c0d4e",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144689800669",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47228724400/job/144689800669",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T23:35:25Z",
+      "started_at": "2026-12-03T23:35:34Z",
+      "completed_at": "2026-12-03T23:40:36Z",
+      "name": "My record receivers (xcode-27, llvm, san)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:35:35Z",
+          "completed_at": "2026-12-03T23:35:37Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:35:37Z",
+          "completed_at": "2026-12-03T23:35:37Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:35:37Z",
+          "completed_at": "2026-12-03T23:35:55Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:35:55Z",
+          "completed_at": "2026-12-03T23:36:04Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:36:04Z",
+          "completed_at": "2026-12-03T23:36:15Z"
+        },
+        {
+          "name": "Install my Linux prerequisites",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-03T23:36:15Z",
+          "completed_at": "2026-12-03T23:36:15Z"
+        },
+        {
+          "name": "Select my verified Linux capture assembler",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-03T23:36:15Z",
+          "completed_at": "2026-12-03T23:36:15Z"
+        },
+        {
+          "name": "Install my Darwin prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T23:36:15Z",
+          "completed_at": "2026-12-03T23:36:23Z"
+        },
+        {
+          "name": "Install my demonstrated strict Darwin runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T23:36:23Z",
+          "completed_at": "2026-12-03T23:36:58Z"
+        },
+        {
+          "name": "Select my original Darwin compiler and SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T23:36:58Z",
+          "completed_at": "2026-12-03T23:37:03Z"
+        },
+        {
+          "name": "Qualify my actual receiver reads and original cohorts",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 11,
+          "started_at": "2026-12-03T23:37:03Z",
+          "completed_at": "2026-12-03T23:40:09Z"
+        },
+        {
+          "name": "Retain my complete controls and any refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T23:40:09Z",
+          "completed_at": "2026-12-03T23:40:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T23:40:23Z",
+          "completed_at": "2026-12-03T23:40:25Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T23:40:25Z",
+          "completed_at": "2026-12-03T23:40:27Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T23:40:27Z",
+          "completed_at": "2026-12-03T23:40:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T23:40:29Z",
+          "completed_at": "2026-12-03T23:40:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144689800669",
+      "labels": [
+        "xcode-27"
+      ],
+      "runner_id": 1000243514,
+      "runner_name": "GitHub Actions 1000243514",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144689800679,
+      "run_id": 47228724400,
+      "workflow_name": "My prebound record receiver controls",
+      "head_branch": "work/5.1-prebound-record-read-1298-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47228724400",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhsC8l5w",
+      "head_sha": "37511bf203d5fafde4c3c85f7defccea054c0d4e",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144689800679",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47228724400/job/144689800679",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T23:35:25Z",
+      "started_at": "2026-12-03T23:35:27Z",
+      "completed_at": "2026-12-03T23:39:48Z",
+      "name": "My record receivers (ubuntu-latest, clang, san)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:28Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:29Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:35:29Z",
+          "completed_at": "2026-12-03T23:35:40Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:35:40Z",
+          "completed_at": "2026-12-03T23:35:46Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:35:46Z",
+          "completed_at": "2026-12-03T23:35:53Z"
+        },
+        {
+          "name": "Install my Linux prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:35:53Z",
+          "completed_at": "2026-12-03T23:36:02Z"
+        },
+        {
+          "name": "Select my verified Linux capture assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:36:02Z",
+          "completed_at": "2026-12-03T23:36:12Z"
+        },
+        {
+          "name": "Install my Darwin prerequisites",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-03T23:36:12Z",
+          "completed_at": "2026-12-03T23:36:12Z"
+        },
+        {
+          "name": "Install my demonstrated strict Darwin runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-03T23:36:12Z",
+          "completed_at": "2026-12-03T23:36:12Z"
+        },
+        {
+          "name": "Select my original Darwin compiler and SDK",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-03T23:36:12Z",
+          "completed_at": "2026-12-03T23:36:12Z"
+        },
+        {
+          "name": "Qualify my actual receiver reads and original cohorts",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 11,
+          "started_at": "2026-12-03T23:36:12Z",
+          "completed_at": "2026-12-03T23:39:34Z"
+        },
+        {
+          "name": "Retain my complete controls and any refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T23:39:34Z",
+          "completed_at": "2026-12-03T23:39:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T23:39:44Z",
+          "completed_at": "2026-12-03T23:39:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T23:39:44Z",
+          "completed_at": "2026-12-03T23:39:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T23:39:45Z",
+          "completed_at": "2026-12-03T23:39:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T23:39:45Z",
+          "completed_at": "2026-12-03T23:39:45Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144689800679",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000243511,
+      "runner_name": "GitHub Actions 1000243511",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144689800702,
+      "run_id": 47228724400,
+      "workflow_name": "My prebound record receiver controls",
+      "head_branch": "work/5.1-prebound-record-read-1298-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47228724400",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhsC8l_g",
+      "head_sha": "37511bf203d5fafde4c3c85f7defccea054c0d4e",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144689800702",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47228724400/job/144689800702",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:35:25Z",
+      "started_at": "2026-12-03T23:35:28Z",
+      "completed_at": "2026-12-03T23:40:21Z",
+      "name": "My record receivers (xcode-27, cc, normal)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:29Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:35:29Z",
+          "completed_at": "2026-12-03T23:35:30Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:35:30Z",
+          "completed_at": "2026-12-03T23:35:50Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:35:50Z",
+          "completed_at": "2026-12-03T23:36:02Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:36:02Z",
+          "completed_at": "2026-12-03T23:36:08Z"
+        },
+        {
+          "name": "Install my Linux prerequisites",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-03T23:36:08Z",
+          "completed_at": "2026-12-03T23:36:08Z"
+        },
+        {
+          "name": "Select my verified Linux capture assembler",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-03T23:36:08Z",
+          "completed_at": "2026-12-03T23:36:08Z"
+        },
+        {
+          "name": "Install my Darwin prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T23:36:08Z",
+          "completed_at": "2026-12-03T23:36:17Z"
+        },
+        {
+          "name": "Install my demonstrated strict Darwin runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-03T23:36:17Z",
+          "completed_at": "2026-12-03T23:36:17Z"
+        },
+        {
+          "name": "Select my original Darwin compiler and SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T23:36:17Z",
+          "completed_at": "2026-12-03T23:36:20Z"
+        },
+        {
+          "name": "Qualify my actual receiver reads and original cohorts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T23:36:20Z",
+          "completed_at": "2026-12-03T23:40:02Z"
+        },
+        {
+          "name": "Retain my complete controls and any refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T23:40:02Z",
+          "completed_at": "2026-12-03T23:40:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T23:40:11Z",
+          "completed_at": "2026-12-03T23:40:13Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T23:40:13Z",
+          "completed_at": "2026-12-03T23:40:14Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T23:40:14Z",
+          "completed_at": "2026-12-03T23:40:15Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T23:40:15Z",
+          "completed_at": "2026-12-03T23:40:18Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144689800702",
+      "labels": [
+        "xcode-27"
+      ],
+      "runner_id": 1000243513,
+      "runner_name": "GitHub Actions 1000243513",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144689800756,
+      "run_id": 47228724400,
+      "workflow_name": "My prebound record receiver controls",
+      "head_branch": "work/5.1-prebound-record-read-1298-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47228724400",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhsC8mNA",
+      "head_sha": "37511bf203d5fafde4c3c85f7defccea054c0d4e",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144689800756",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47228724400/job/144689800756",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:35:25Z",
+      "started_at": "2026-12-03T23:35:27Z",
+      "completed_at": "2026-12-03T23:39:47Z",
+      "name": "My record receivers (ubuntu-latest, clang, normal)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:28Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:29Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:35:29Z",
+          "completed_at": "2026-12-03T23:35:40Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:35:40Z",
+          "completed_at": "2026-12-03T23:35:46Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:35:46Z",
+          "completed_at": "2026-12-03T23:35:53Z"
+        },
+        {
+          "name": "Install my Linux prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:35:53Z",
+          "completed_at": "2026-12-03T23:36:07Z"
+        },
+        {
+          "name": "Select my verified Linux capture assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:36:07Z",
+          "completed_at": "2026-12-03T23:36:19Z"
+        },
+        {
+          "name": "Install my Darwin prerequisites",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-03T23:36:19Z",
+          "completed_at": "2026-12-03T23:36:19Z"
+        },
+        {
+          "name": "Install my demonstrated strict Darwin runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-03T23:36:19Z",
+          "completed_at": "2026-12-03T23:36:19Z"
+        },
+        {
+          "name": "Select my original Darwin compiler and SDK",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-03T23:36:19Z",
+          "completed_at": "2026-12-03T23:36:19Z"
+        },
+        {
+          "name": "Qualify my actual receiver reads and original cohorts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T23:36:19Z",
+          "completed_at": "2026-12-03T23:39:36Z"
+        },
+        {
+          "name": "Retain my complete controls and any refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T23:39:36Z",
+          "completed_at": "2026-12-03T23:39:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T23:39:44Z",
+          "completed_at": "2026-12-03T23:39:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T23:39:44Z",
+          "completed_at": "2026-12-03T23:39:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T23:39:45Z",
+          "completed_at": "2026-12-03T23:39:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T23:39:46Z",
+          "completed_at": "2026-12-03T23:39:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144689800756",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000243510,
+      "runner_name": "GitHub Actions 1000243510",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144689800923,
+      "run_id": 47228724400,
+      "workflow_name": "My prebound record receiver controls",
+      "head_branch": "work/5.1-prebound-record-read-1298-20261203",
+      "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47228724400",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOP5bOts8AAAAhsC8m2w",
+      "head_sha": "37511bf203d5fafde4c3c85f7defccea054c0d4e",
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144689800923",
+      "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47228724400/job/144689800923",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T23:35:25Z",
+      "started_at": "2026-12-03T23:35:27Z",
+      "completed_at": "2026-12-03T23:39:03Z",
+      "name": "My record receivers (ubuntu-latest, gcc, san)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:35:27Z",
+          "completed_at": "2026-12-03T23:35:28Z"
+        },
+        {
+          "name": "Require my hosted worker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:28Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:35:28Z",
+          "completed_at": "2026-12-03T23:35:39Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:35:39Z",
+          "completed_at": "2026-12-03T23:35:45Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:35:45Z",
+          "completed_at": "2026-12-03T23:35:52Z"
+        },
+        {
+          "name": "Install my Linux prerequisites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:35:52Z",
+          "completed_at": "2026-12-03T23:36:02Z"
+        },
+        {
+          "name": "Select my verified Linux capture assembler",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:36:02Z",
+          "completed_at": "2026-12-03T23:36:10Z"
+        },
+        {
+          "name": "Install my Darwin prerequisites",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-03T23:36:10Z",
+          "completed_at": "2026-12-03T23:36:10Z"
+        },
+        {
+          "name": "Install my demonstrated strict Darwin runtime",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-03T23:36:10Z",
+          "completed_at": "2026-12-03T23:36:10Z"
+        },
+        {
+          "name": "Select my original Darwin compiler and SDK",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-03T23:36:10Z",
+          "completed_at": "2026-12-03T23:36:10Z"
+        },
+        {
+          "name": "Qualify my actual receiver reads and original cohorts",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 11,
+          "started_at": "2026-12-03T23:36:10Z",
+          "completed_at": "2026-12-03T23:38:49Z"
+        },
+        {
+          "name": "Retain my complete controls and any refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T23:38:49Z",
+          "completed_at": "2026-12-03T23:39:00Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-03T23:39:00Z",
+          "completed_at": "2026-12-03T23:39:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-03T23:39:01Z",
+          "completed_at": "2026-12-03T23:39:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-03T23:39:01Z",
+          "completed_at": "2026-12-03T23:39:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T23:39:02Z",
+          "completed_at": "2026-12-03T23:39:02Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144689800923",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000243512,
+      "runner_name": "GitHub Actions 1000243512",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

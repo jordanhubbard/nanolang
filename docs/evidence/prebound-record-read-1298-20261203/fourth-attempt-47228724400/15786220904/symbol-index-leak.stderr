@@ -1,0 +1,14 @@
+ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 128 byte(s) in 1 object(s) allocated from:
+    #0 0x0001062e55f0 in realloc+0x78 (libclang_rt.asan_osx_dynamic.dylib:arm64+0x555f0)
+    #1 0x000104607700 in index_realloc test_env_symbol_index.c:17
+    #2 0x000104607700 in env_queue_array env.c:894
+    #3 0x0001045db6b4 in env_release_array env.c:902
+    #4 0x0001045ff62c in check_record_carriers test_env_symbol_index.c:271
+    #5 0x0001045ff62c in main test_env_symbol_index.c:426
+    #6 0x000190fb3e7c in start+0x1a1c (dyld:arm64e+0x31e7c)
+
+SUMMARY: AddressSanitizer: 128 byte(s) leaked in 1 allocation(s).
+make: *** [test-env-symbol-index] Error 23
+make: *** Waiting for unfinished jobs....
