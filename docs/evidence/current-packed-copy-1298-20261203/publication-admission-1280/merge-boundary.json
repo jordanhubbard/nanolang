@@ -9,6 +9,8 @@
   "tested_tree": "70d74a1917ea16d6894506eaae42d9b50b1d8901",
   "pr": 1337,
   "postmerge_component_run": 47213045411,
-  "postmerge_accepted": false,
-  "release_accepted": false
+  "postmerge_accepted": true,
+  "release_accepted": false,
+  "postmerge_complete_zip_bytes": 124539120,
+  "postmerge_receipt": "merged-independent-readback.json"
 }

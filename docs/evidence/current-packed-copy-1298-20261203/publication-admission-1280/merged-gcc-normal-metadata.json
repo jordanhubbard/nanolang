@@ -1,0 +1,20 @@
+{
+  "id": 15777768596,
+  "node_id": "MDg6QXJ0aWZhY3QxNTc3Nzc2ODU5Ng==",
+  "name": "packed-record-copy-gcc-normal-dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "size_in_bytes": 26140129,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15777768596",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15777768596/zip",
+  "expired": false,
+  "digest": "sha256:ad0f87b99ac7b3c99e5ac614b4c94e8befc819feb16474c24c54136843d73f24",
+  "created_at": "2026-12-03T22:07:16Z",
+  "updated_at": "2026-12-03T22:07:16Z",
+  "expires_at": "2026-12-17T22:07:13Z",
+  "workflow_run": {
+    "id": 47213045411,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-current-packed-copy-1298-20261203",
+    "head_sha": "dc25038ca2c07f38bc514f1ea78998b95d7f409b"
+  }
+}
