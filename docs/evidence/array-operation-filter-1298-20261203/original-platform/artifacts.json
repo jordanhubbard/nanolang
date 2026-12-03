@@ -1,6 +1,26 @@
 {
-  "total_count": 5,
+  "total_count": 6,
   "artifacts": [
+    {
+      "id": 15783405791,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4MzQwNTc5MQ==",
+      "name": "c-repair-original-xcode-27-cache-42237bb7d07f61c79949d6271f1eaaf72418d000",
+      "size_in_bytes": 38176890,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15783405791",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15783405791/zip",
+      "expired": false,
+      "digest": "sha256:055ac205ad5275fd36f006960b9359ab2ce9f03c4ec2b600e3b6c5223d4efd14",
+      "created_at": "2026-12-03T23:07:23Z",
+      "updated_at": "2026-12-03T23:07:23Z",
+      "expires_at": "2027-01-02T23:07:19Z",
+      "workflow_run": {
+        "id": 47205039571,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-array-operation-filter-1298-20261203",
+        "head_sha": "42237bb7d07f61c79949d6271f1eaaf72418d000"
+      }
+    },
     {
       "id": 15778475478,
       "node_id": "MDg6QXJ0aWZhY3QxNTc3ODQ3NTQ3OA==",

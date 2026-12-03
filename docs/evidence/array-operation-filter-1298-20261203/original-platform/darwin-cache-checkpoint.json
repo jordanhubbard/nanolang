@@ -1,0 +1,15 @@
+{
+  "run": 47205039571,
+  "head": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+  "all_jobs_terminal": true,
+  "linux_cache_accepted": true,
+  "linux_bootstrap_accepted": true,
+  "darwin_cache_accepted": true,
+  "darwin_bootstrap_accepted": false,
+  "darwin_bootstrap_original_emitter_methods_run": 0,
+  "darwin_bootstrap_original_emitter_methods_required": 12,
+  "complete_verified_bytes": 316367087,
+  "accepted_release": false,
+  "runtime_adopted": false,
+  "unchanged_product_rerun": false
+}

@@ -12,11 +12,11 @@
       "head_sha": "42237bb7d07f61c79949d6271f1eaaf72418d000",
       "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144606750926",
       "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47205039571/job/144606750926",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "created_at": "2026-12-03T21:17:30Z",
       "started_at": "2026-12-03T21:17:33Z",
-      "completed_at": null,
+      "completed_at": "2026-12-03T23:07:35Z",
       "name": "C repair original gates (xcode-27, cache)",
       "steps": [
         {
@@ -133,75 +133,83 @@
         },
         {
           "name": "Execute the complete original cache and worker gates",
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 15,
           "started_at": "2026-12-03T21:23:17Z",
-          "completed_at": null
+          "completed_at": "2026-12-03T23:07:18Z"
         },
         {
           "name": "Execute the original bootstrap with its default limits",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "skipped",
           "number": 16,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-03T23:07:18Z",
+          "completed_at": "2026-12-03T23:07:18Z"
         },
         {
           "name": "Execute the original native compiler and emitter suites",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "skipped",
           "number": 17,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-03T23:07:18Z",
+          "completed_at": "2026-12-03T23:07:18Z"
         },
         {
           "name": "Check compiler line boundaries and native length work",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "skipped",
           "number": 18,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-03T23:07:18Z",
+          "completed_at": "2026-12-03T23:07:18Z"
         },
         {
           "name": "Localize a refused emitter setup at unchanged limits",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "skipped",
           "number": 19,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-03T23:07:18Z",
+          "completed_at": "2026-12-03T23:07:18Z"
         },
         {
           "name": "Verify source and selected tool guards",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 20,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-03T23:07:18Z",
+          "completed_at": "2026-12-03T23:07:19Z"
         },
         {
           "name": "Print retained bootstrap failure logs",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "skipped",
           "number": 21,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-03T23:07:19Z",
+          "completed_at": "2026-12-03T23:07:19Z"
         },
         {
           "name": "Retain terminal logs, products and actual host closures",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 22,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-03T23:07:19Z",
+          "completed_at": "2026-12-03T23:07:23Z"
         },
         {
           "name": "Post Check out Darwin product and original test inputs",
-          "status": "pending",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "number": 44,
-          "started_at": null,
-          "completed_at": null
+          "started_at": "2026-12-03T23:07:23Z",
+          "completed_at": "2026-12-03T23:07:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45,
+          "started_at": "2026-12-03T23:07:24Z",
+          "completed_at": "2026-12-03T23:07:32Z"
         }
       ],
       "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144606750926",
