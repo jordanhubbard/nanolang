@@ -14,10 +14,10 @@ import zipfile
 import ci_selfhosted_compound_audit as guard
 import ci_darwin_emitter_cpu as cpu
 
-PRODUCT = '966cbd14d56e1cc74498427a3415103976a1a93c'
-RUN, JOB, ARTIFACT = 47031216066, 143996258270, 15684938159
-ZIP_BYTES = 73677208
-ZIP_SHA = 'ac298b6208e2543d5b4656eec47a03cd86bf89d71c638f8b30e27064e6a64d69'
+PRODUCT = 'af4c62e10e2559c49494c393586d046fce39ca8d'
+RUN, JOB, ARTIFACT = 47043201704, 144036453853, 15690877120
+ZIP_BYTES = 73683092
+ZIP_SHA = '59cbdb4c057afb59f321fcb3e9477c14c268d36189890e6afc96c1494d3c8683'
 IMAGES = {'nanoc_c', 'nano_virt', 'nano_vm', 'nvm2c', 'nanoisa', 'nano_aot_runtime.o'}
 
 

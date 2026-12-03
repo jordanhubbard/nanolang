@@ -1,0 +1,16 @@
+{
+  "fixture_source": "2863d2d7fb528d34746915265e4438c984458c48",
+  "parent": "059f856c35a85919f3d1c257b6d141170bdc4a08",
+  "changed_non_documentation_paths": [
+    ".github/workflows/current-emitter-cpu.yml",
+    ".github/workflows/current-packed-stage2.yml",
+    "scripts/ci_current_emitter_cpu.py",
+    "scripts/qualify_short_record_names.py"
+  ],
+  "all_other_git_blobs_identical": true,
+  "runtime_and_test_and_make_blobs_identical": true,
+  "native_execution": false,
+  "accepted_exact_head": false,
+  "accepted_release": false,
+  "non_docs_index_manifest_sha256": "c195d0abc8dd9ec8921c5ca8f7ada5c84cceb47233e19a8a4ef8f0ebb0572120"
+}

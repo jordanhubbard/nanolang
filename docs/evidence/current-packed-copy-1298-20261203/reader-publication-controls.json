@@ -1,0 +1,43 @@
+{
+  "artifact": 15689495544,
+  "controls": [
+    {
+      "control": "unchanged",
+      "exit_code": 0,
+      "output_published": true,
+      "workspace_mutated": false,
+      "final_helper_guard_reached": false
+    },
+    {
+      "control": "wrong-run",
+      "exit_code": 1,
+      "output_published": false,
+      "workspace_mutated": false,
+      "final_helper_guard_reached": false
+    },
+    {
+      "control": "wrong-head",
+      "exit_code": 1,
+      "output_published": false,
+      "workspace_mutated": false,
+      "final_helper_guard_reached": false
+    },
+    {
+      "control": "wrong-digest",
+      "exit_code": 1,
+      "output_published": false,
+      "workspace_mutated": false,
+      "final_helper_guard_reached": false
+    },
+    {
+      "control": "late-helper-drift",
+      "exit_code": 1,
+      "output_published": false,
+      "workspace_mutated": false,
+      "final_helper_guard_reached": true
+    }
+  ],
+  "accepted_reader_publication": true,
+  "native_execution": false,
+  "accepted_release": false
+}
