@@ -4058,8 +4058,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                 
                                 /* I validate newly admitted compound calls before lowering them. */
                                 bool constructor = !strcmp(operation, "with_capacity");
-                                bool empty = !strcmp(operation, "is_empty");
-                                if ((constructor || empty) && expr->as.call.arg_count != 1) {
+                                bool receiver = !strcmp(operation, "is_empty") || !strcmp(operation, "capacity");
+                                if ((constructor || receiver) && expr->as.call.arg_count != 1) {
                                     emit_context_error("E003 ARITY MISMATCH", expr->line, expr->column, 1,
                                         "I require one argument for this compound list operation.",
                                         "Pass a capacity integer or a matching list receiver.");
@@ -4068,9 +4068,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env) {
                                 }
                                 for (int i = 0; i < expr->as.call.arg_count; i++) {
                                     Type actual = check_expression(expr->as.call.args[i], env);
-                                    const char *element = empty ? get_nominal_list_element_name(expr->as.call.args[i], env) : NULL;
+                                    const char *element = receiver ? get_nominal_list_element_name(expr->as.call.args[i], env) : NULL;
                                     if ((constructor && actual != TYPE_INT) ||
-                                        (empty && (actual != TYPE_LIST_GENERIC || !element || strcmp(element, type_name)))) {
+                                        (receiver && (actual != TYPE_LIST_GENERIC || !element || strcmp(element, type_name)))) {
                                         emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
                                             "I require the declared compound list operand type.",
                                             "Pass an integer capacity or a list of this declared element type.");

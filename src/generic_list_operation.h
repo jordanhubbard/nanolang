@@ -14,7 +14,7 @@ static inline const char *nano_list_operation_suffix(Environment *env, const cha
     if (!last || last <= name + 5) return NULL;
     char *element = strndup(name + 5, (size_t)(last - name - 5));
     if (!element) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
-    bool known = env_get_struct(env, element) || env_get_enum(env, element);
+    bool known = env && (env_get_struct(env, element) || env_get_enum(env, element));
     free(element);
     /* An element ending in _is does not turn is_empty into an empty operation. */
     if (known && strcmp(last, "_empty")) return last;

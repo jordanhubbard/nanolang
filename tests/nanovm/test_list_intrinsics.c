@@ -50,8 +50,14 @@ static void storage(void) {
             assert(array->packed == previous && array->capacity == 8 && array->length == 1);
             assert(heap.stats.allocated == stats.allocated && heap.stats.freed == stats.freed);
         }
+        bool boxed = !array->unboxed;
         vm_release(&heap, owner); vm_release(&heap, owner);
+        if (boxed) assert(array->header.ref_count == 0 && array->header.buffered);
     }
+    /* I retain the existing deferred release of boxed suspect roots. */
+    assert(heap.stats.num_objects == 2 && heap.cycle_count == 2);
+    assert(heap.stats.allocated - heap.stats.freed == 2 * sizeof(VmArray));
+    assert(vm_gc_collect_cycles(&heap) == 2);
     assert(!heap.stats.num_objects && heap.stats.allocated == heap.stats.freed);
     vm_heap_destroy(&heap);
 }

@@ -144,6 +144,26 @@ shadow main { assert (== (main) 0) }
                     self.check(source)
                     self.check_vm(source)
 
+    def test_enum_reserved_list(self):
+        source = '''enum Mode { Zero, Gap=17, Low=-3 }
+fn probe()->int {
+ let items:List<Mode> = (list_Mode_with_capacity 0)
+ assert (list_Mode_is_empty items)
+ assert (== (list_Mode_capacity items) 0)
+ (list_Mode_push items Mode.Low)
+ assert (== (list_Mode_capacity items) 8)
+ let result:Mode = (list_Mode_get items 0)
+ assert (not (list_Mode_is_empty items))
+ (list_Mode_free items)
+ return result
+}
+shadow probe { assert (== (probe) -3) }
+fn main()->int { return (+ (probe) 3) }
+shadow main { assert (== (main) 0) }
+'''
+        self.check(source)
+        self.check_vm(source)
+
     def test_declared_compound_names_and_indirect_target(self):
         self.check('''struct Point { value:int }
 fn list_Point_with_capacity(value:int)->int { return (+ value 1) }
@@ -170,6 +190,7 @@ shadow main { assert (== (main) 0) }
             ('(list_Point_with_capacity true)', 'E001'),
             ('(list_Point_is_empty)', 'E003'),
             ('(list_Point_is_empty 42)', 'E001'),
+            ('(list_Point_capacity 42)', 'E001'),
             ('(list_Point_is_empty (list_Other_new))', 'E001'),
         ]:
             with self.subTest(call=call):
