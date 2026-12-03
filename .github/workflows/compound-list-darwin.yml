@@ -1,0 +1,74 @@
+name: Pinned Darwin compound-list component
+on:
+  push:
+    branches: [work/5.1-compound-list-darwin-1322-20261202]
+permissions:
+  contents: read
+jobs:
+  component:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require my admitted hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: b956e74be777a2cbd1b8d788343a88c62b8b6ea6
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Admit my original storage floor before provisioning
+        run: |
+          mkdir -p .test_output/compound-list-darwin
+          python3 - <<'PY'
+          import json,os,shutil,tempfile
+          from pathlib import Path
+          rows=[]
+          for path in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
+              disk=shutil.disk_usage(path)
+              rows.append(dict(path=path,free=disk.free,total=disk.total))
+          Path('.test_output/compound-list-darwin/provisioning-storage.json').write_text(json.dumps(rows,indent=2)+'\n')
+          assert all(r['free']>=20*1024**3 and r['free']/r['total']>=.10 for r in rows)
+          PY
+      - name: Install my existing Darwin prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Select my qualified Apple compiler and SDK
+        run: |
+          python3 scripts/ci_select_capture_clang.py
+          echo "CC=$PWD/.test_output/retirement/selected-tools/cc" >> "$GITHUB_ENV"
+      - name: Read my exact observer source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OBSERVER_REVISION: ${{ github.sha }}
+        run: |
+          gh api "repos/jordanhubbard/nanolang/contents/scripts/ci_compound_list_darwin.py?ref=$OBSERVER_REVISION" > .test_output/compound-list-darwin/observer-api.json
+          python3 - <<'PY'
+          import base64,hashlib,json
+          from pathlib import Path
+          root=Path('.test_output/compound-list-darwin')
+          row=json.loads((root/'observer-api.json').read_text())
+          data=base64.b64decode(row['content'])
+          assert row['path']=='scripts/ci_compound_list_darwin.py' and row['type']=='file'
+          assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()==row['sha']
+          (root/'observer.py').write_bytes(data)
+          PY
+      - name: Qualify my unchanged list component once
+        timeout-minutes: 85
+        env:
+          OBSERVER_REVISION: ${{ github.sha }}
+        run: python3 .test_output/compound-list-darwin/observer.py
+      - name: Retain my exact outcomes and guarded products
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compound-list-darwin-${{ github.sha }}
+          path: .test_output/compound-list-darwin
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
