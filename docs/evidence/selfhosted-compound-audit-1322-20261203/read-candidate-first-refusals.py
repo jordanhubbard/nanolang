@@ -18,13 +18,18 @@ def main():
     parser.add_argument('--private-root', type=Path, required=True)
     parser.add_argument('--repo', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--attempt', choices=('capture', 'seed-shadow'), default='capture')
+    parser.add_argument('--attempt', choices=('capture', 'seed-shadow', 'returned-compound'), default='capture')
     args = parser.parse_args()
-    seed = args.attempt == 'seed-shadow'
+    seed = args.attempt != 'capture'
+    returned = args.attempt == 'returned-compound'
     head = '06a8db3b6dde158a18d7fb94ad3d88144e2d67cc' if seed else HEAD
     run = 47027048437 if seed else 47025782932
     packets = ([(15682176015, 143982414617, 'raw'), (15682262047, 143982414393, 'native')] if seed else
                [(15682165014, 143978219059, 'raw'), (15681286699, 143978218788, 'native')])
+    if returned:
+        head = '51a02a79a8bd7246ddb8c7466c489b1a98882315'
+        run = 47028215598
+        packets = [(15682283839, 143986321554, 'raw'), (15682941648, 143986321803, 'native')]
     reports = []
     for artifact, job, role in packets:
         base = args.private_root
@@ -75,6 +80,8 @@ def main():
             assert b'Runtime error: Assertion failed' in diagnostic
             assert b'I will not publish output after failed shadow execution' in diagnostic
             assert b'I stopped shadow execution after' not in diagnostic
+            if returned:
+                assert b'I refused my compound shadow emission: undefined function list_int_capacity' in diagnostic
             provisioning = load('capture-provisioning.json')
             assert provisioning['settings_unchanged'] and 'error' not in provisioning
         else:
@@ -97,6 +104,7 @@ def main():
             diagnostic=('I fail my nisa_emit_compound_list shadow assertion.' if seed else
                         'I cannot capture compiler_support compiler/assembler inputs.'),
             compiler_shadows_executed=seed, complete_host_closure_established=False,
+            observed_lowering_error=('undefined function list_int_capacity' if returned else None),
             accepted_outcome_evidence=True, accepted_product=False))
     args.out.write_text(json.dumps(reports, indent=2) + '\n')
     print(json.dumps(reports))

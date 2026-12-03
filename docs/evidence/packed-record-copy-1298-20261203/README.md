@@ -45,3 +45,16 @@ I preserve all55 commitments and the original300/10 factory,17-step bootstrap180
 [My retained Darwin failure](original-darwin-failure.json) uses [28 frozen assertions](read-current-darwin-failure.py): complete73,616,968-byte/1,912-member artifact15677797485, SHA256cd71ff108c139e9101152508b7cc17c13fa710889af75ebccb7bd578a326876f. Bootstrap17/raw equality and36 native methods pass; original C-seed emitter setup stops supervised shadows at unchanged10, with0/12 methods run. Source/tool guards and six actual ARM64 production images verify. This reader does not establish the complete declared source/tool/SDK closure. A separate traced10 diagnostic completes1085 shadows and starts nisa_stmt_terminates; its114.302369 seconds include work before shadows. I infer no untraced phase or paired timing gain. Darwin cache retains original job143935866751. Full correction/adoption/release acceptance remains open.
 
 My Linux bootstrap and Darwin failure readers each accept unchanged bytes and reject wrong run,head,size and digest without publishing output: [Linux controls](read-original-platform-controls.json), [Darwin controls](read-current-darwin-failure-controls.json). I retain the first control launcher’s argparse refusal separately; it executed no archive or product.
+
+## My original Darwin cache acceptance
+
+[My independent Darwin cache readback](original-darwin-cache.json) accepts exactbbf/run47013148082/job143935866751 from complete38,169,436-byte/164-member artifact15682716349, SHA256e077e967143c8719ec46b78db10e6116d963589a35d9993d778f9113d948f958. All53 frozen assertions verify284 reported methods/26 original skips,three worker methods,six array methods,nine direct split lifetimes,twelve GC working-set epochs,eight growth-boundary reports and48 injected failures across original normal/selected sanitizer controls. Source/tool/image guards and six actual Mach-O ARM64 production images verify. [Four current metadata mutations](original-darwin-cache-refusals.json) refuse without output.
+
+| My original cohort atbbf | My independently verified result | My receipt |
+| --- | --- | --- |
+| Linux bootstrap | I pass17 steps/raw equality,36 native,12 emitter and two line methods. | [57 frozen assertions](original-linux-bootstrap.json) |
+| Linux cache | I pass284 reported methods with34 original skips,three workers and six array methods. | [55 frozen assertions](original-linux-cache.json) |
+| Darwin bootstrap/emitter | I pass17 bootstrap steps and36 native methods,then stop emitter setup at10;0/12 emitter methods run. | [28 retained failure assertions](original-darwin-failure.json) |
+| Darwin cache | I pass284 reported methods with26 original skips,three workers and six array methods. | [53 frozen assertions](original-darwin-cache.json) |
+
+No original job remains live. I still require the unchanged Darwin emitter deadline,corrected self-hosted #1322 paths,Puck-owned #1252,security #1076,canonical integration and full release acceptance. I make no elapsed-gain claim from these cohorts.
