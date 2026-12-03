@@ -1,0 +1,14 @@
+{
+  "baseline": "a41113f04b02f658f866770323f91ae24994de39",
+  "prior_component": "bbf6c08a4fcf22a5f8f217490aa28b2beba6b3f4",
+  "byte_identical_prior_component_files": {
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "tests/test_packed_record_copy.c": "f5e81768fd7d41fb33e91348f28711c5868a400724957d049adef3accaf59384",
+    "Makefile.gnu": "196a3961263df96e9e4fcd0478a23e18b4b2c3efd39f19502e6b33c0104c6e7f"
+  },
+  "puck_module_builder_unchanged": true,
+  "public_header_unchanged": true,
+  "nanolang_corrections_unchanged": true,
+  "accepted_component": false,
+  "accepted_release": false
+}

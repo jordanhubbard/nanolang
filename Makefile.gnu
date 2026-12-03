@@ -8977,3 +8977,11 @@ test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm nvm2c
 	NANO_COMPOUND_NATIVE=1 python3 -m unittest -v tests.test_compound_list_dispatch
 
 test-units: test-compound-list-dispatch test-vm-list-intrinsics
+
+# I validate private packed clones while retaining every public name-copy test.
+.PHONY: test-packed-record-copy
+$(OBJ_DIR)/test_packed_record_copy: tests/test_packed_record_copy.c src/env.c src/eval/value_journal.inc src/eval/record_storage.inc $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $@ tests/test_packed_record_copy.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(LDFLAGS)
+test-packed-record-copy: $(OBJ_DIR)/test_packed_record_copy
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_packed_record_copy
+test-units: test-packed-record-copy
