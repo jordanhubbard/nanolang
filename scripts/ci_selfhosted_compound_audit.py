@@ -215,7 +215,7 @@ def main():
         producer_kind='retained-stage2' if args.retained_stage2 else 'fresh-seed' if args.candidate else 'retained-stage2-baseline',
         role='I audit the supported self-hosted driver as raw NanoISA on current NanoVM.',
         complete_sdk_or_host_os_closure=False, expected_cases=len(cases), cases=[],
-        consumer_leak_detection=not darwin, consumer_sanitizers=['address', 'undefined'])
+        consumer_leak_detection=True, consumer_sanitizers=['address', 'undefined'])
     selected = {n: Path(shutil.which(n)).resolve() for n in ('cc', 'make', 'python3', 'as', 'ld')}
     if darwin:
         provisioning = root / '.test_output/retirement/capture-toolchain.json'
@@ -238,6 +238,7 @@ def main():
         shutil.copyfile(path, out / 'selected-tools' / name)
     images = {}
     hosts = {}
+    leak_detection = True
     def run(label, argv, seconds, env=None):
         argv = list(map(str, argv))
         row = dict(label=label, argv=argv, timeout_seconds=seconds, terminal=False)
@@ -277,6 +278,24 @@ def main():
             native_image(data, darwin)
             images[name] = sha(data); shutil.copyfile(root / 'bin' / name, out / 'images' / name)
         save(out / 'images-before.json', images)
+        if darwin:
+            probe_source = out / 'leak-runtime-probe.c'
+            probe_source.write_text('int main(void) { return 0; }\n')
+            assert run('leak-runtime-build', ['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic-errors',
+                '-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-fno-omit-frame-pointer',
+                probe_source, '-o', out / 'leak-runtime-probe'], 300)
+            environment = dict(os.environ, ASAN_OPTIONS='detect_leaks=1:halt_on_error=1:abort_on_error=1',
+                UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+            supported = run('leak-runtime-check', [out / 'leak-runtime-probe'], 10, environment)
+            diagnostic = (out / 'leak-runtime-check.stderr').read_bytes()
+            if not supported:
+                assert not commands[-1].get('timed_out') and commands[-1]['exit_code'] in (1, -signal.SIGABRT)
+                assert b'detect_leaks is not supported on this platform' in diagnostic
+                leak_detection = False
+                result['unsupported_leak_runtime_diagnostic'] = diagnostic.decode(errors='replace')
+            else:
+                assert diagnostic == b'' and (out / 'leak-runtime-check.stdout').read_bytes() == b''
+            result['consumer_leak_detection'] = leak_detection
         if args.candidate and not args.retained_stage2:
             result['role'] = ('I audit a fresh C-produced self-hosted seed driver as ' +
                 ('a translated native compiler.' if args.native_driver else 'raw NanoISA on current NanoVM.'))
@@ -393,7 +412,7 @@ def main():
                 shlex.quote(str(directory / 'shadows.nvm')) + '\nfi\nexec ' + shlex.quote(str(root / 'bin/nano_vm')) + ' "$@"\n')
             wrapper.chmod(0o700)
             environment = dict(os.environ, NANO_VM=str(wrapper),
-                ASAN_OPTIONS=('detect_leaks=0' if darwin else 'detect_leaks=1') + ':halt_on_error=1:abort_on_error=1',
+                ASAN_OPTIONS=('detect_leaks=1' if leak_detection else 'detect_leaks=0') + ':halt_on_error=1:abort_on_error=1',
                 UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
             driver = [out / 'compiler'] if args.native_driver else [root / 'bin/nano_vm', out / 'compiler.nvm', '--']
             passed = run(f'case-{index}-compile', [*driver, source, '--emit-nvm', '-o', module], 300, environment)
