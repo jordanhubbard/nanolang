@@ -12,9 +12,12 @@
 static const void *watched_names;
 static size_t watched_size, packed_copy_calls;
 static void *checked_metadata_copy(void *, const void *, size_t);
+#pragma push_macro("memcpy")
+#undef memcpy
 #define memcpy checked_metadata_copy
 #include "../src/env.c"
 #undef memcpy
+#pragma pop_macro("memcpy")
 static void *checked_metadata_copy(void *to, const void *from, size_t size) {
     if (from == watched_names && size == watched_size) ++packed_copy_calls;
     return memcpy(to, from, size);
