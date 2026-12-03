@@ -33,10 +33,11 @@ jobs:
         run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
       - name: Build my corrected C seed once
         timeout-minutes: 15
-        run: make -f Makefile.gnu -j2 bin/nanoc_c nano_virt nano_vm
+        run: make -f Makefile.gnu -j2 bin/nanoc_c nano_virt nano_vm nvm2c
       - name: Check my compounds and unchanged neighboring ownership
         timeout-minutes: 50
         env:
+          NANO_COMPOUND_NATIVE: '1'
           NANO_COMPOUND_OUTPUT_ROOT: ${{ github.workspace }}/.test_output/compound-list-fixes
         run: |
           mkdir -p "$NANO_COMPOUND_OUTPUT_ROOT"

@@ -1,6 +1,7 @@
 """I preserve accepted generic compounds and ordinary declared callables."""
 import json
 import os
+import shlex
 from pathlib import Path
 import subprocess
 import tempfile
@@ -62,11 +63,23 @@ class CompoundListDispatch(unittest.TestCase):
             [ROOT/'bin/nano_vm', '--verify-only', module],
             [ROOT/'bin/nano_vm', module],
         ]
+        if os.environ.get('NANO_COMPOUND_NATIVE') == '1':
+            native_c, native = folder/'program.c', folder/'native-program'
+            commands += [
+                [ROOT/'bin/nvm2c', module, '-o', native_c],
+                shlex.split(os.environ.get('CC', 'cc')) + [
+                    '-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic-errors',
+                    '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
+                    '-fno-omit-frame-pointer', native_c, '-lm', '-o', native],
+                [native],
+            ]
         for index, command in enumerate(commands):
             result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True,
-                                    timeout=300 if index == 0 else 10)
+                                    timeout=300 if index in (0, 3, 4) else 10)
             (folder/f'command-{index}.stdout').write_bytes(result.stdout)
             (folder/f'command-{index}.stderr').write_bytes(result.stderr)
+            (folder/f'command-{index}.json').write_text(json.dumps(dict(
+                argv=list(map(str, command)), exit_code=result.returncode), indent=2)+'\n')
             self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_vm_empty_transitions(self):

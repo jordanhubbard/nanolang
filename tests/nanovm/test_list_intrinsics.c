@@ -68,6 +68,8 @@ static void contracts(void) {
     assert(array);
     NanoValue args[] = {val_array(array), val_int(9)}, result = val_void();
     char diagnostic[256] = "";
+    assert(!vm_list_intrinsic(module, 0, vm_list_import(module, 0), args, 1,
+                              &result, &vm.heap, diagnostic, sizeof diagnostic));
     assert(vm_ffi_call_vm(&vm, module, 0, args, 2, &result, diagnostic, sizeof diagnostic));
     assert(result.tag == TAG_VOID && array->capacity == 9 && vm.cop_pid < 0);
     assert(vm_ffi_call(module, 1, args, 1, &result, &vm.heap, diagnostic, sizeof diagnostic));
