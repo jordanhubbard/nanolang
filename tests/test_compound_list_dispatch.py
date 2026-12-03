@@ -46,7 +46,7 @@ class CompoundListDispatch(unittest.TestCase):
         (folder/'native.stderr').write_bytes(native.stderr)
         self.assertEqual(native.returncode, 0, native.stderr)
 
-    def check_vm(self, source):
+    def check_vm(self, source, *, reject=None):
         parent = os.environ.get('NANO_COMPOUND_OUTPUT_ROOT')
         if parent:
             folder = Path(tempfile.mkdtemp(prefix=self._testMethodName + '-vm-', dir=parent))
@@ -56,6 +56,8 @@ class CompoundListDispatch(unittest.TestCase):
             folder = Path(temporary.name)
         path, module = folder/'main.nano', folder/'program.nvm'
         path.write_text(source)
+        sentinel = b'I retain my previous compound-list module.\n'
+        module.write_bytes(sentinel)
         env = dict(os.environ)
         self.assertNotIn('NANO_SHADOW_TIMEOUT_SECONDS', env)
         commands = [
@@ -80,7 +82,14 @@ class CompoundListDispatch(unittest.TestCase):
             (folder/f'command-{index}.stderr').write_bytes(result.stderr)
             (folder/f'command-{index}.json').write_text(json.dumps(dict(
                 argv=list(map(str, command)), exit_code=result.returncode), indent=2)+'\n')
+            if index == 0 and reject:
+                self.assertNotEqual(result.returncode, 0, result.stderr)
+                self.assertIn(reject.encode(), result.stderr)
+                self.assertEqual(module.read_bytes(), sentinel)
+                return
             self.assertEqual(result.returncode, 0, result.stderr)
+            if index == 0:
+                self.assertNotEqual(module.read_bytes(), sentinel)
 
     def test_vm_empty_transitions(self):
         for element, definition, value in [
@@ -142,7 +151,10 @@ shadow main { assert (== (main) 0) }
                                          ('int', '42', '(== (list_int_get items 0) 42)')]:
             for capacity in [0, 1, 9, 17]:
                 with self.subTest(element=element, capacity=capacity):
-                    source = '''fn main()->int {
+                    source = '''struct int_with { value:int }
+struct bool_with { value:int }
+struct string_with { value:int }
+fn main()->int {
  let capacity:int = CAPACITY
  let items:List<ELEMENT> = (list_ELEMENT_with_capacity capacity)
  assert (== (list_ELEMENT_capacity items) capacity)
@@ -158,6 +170,27 @@ shadow main { assert (== (main) 0) }
 '''.replace('ELEMENT', element).replace('VALUE', value).replace('EXPECTED', expected).replace('CAPACITY', str(capacity)).replace('AFTER_PUSH', str(capacity if capacity else 8))
                     self.check(source)
                     self.check_vm(source)
+
+    def test_capacity_expression_runs_once(self):
+        source = '''let mut requests:int = 0
+fn requested()->int { set requests (+ requests 1) return 9 }
+shadow requested {
+ let before:int = requests
+ assert (== (requested) 9)
+ assert (== requests (+ before 1))
+}
+fn main()->int {
+ set requests 0
+ let items:List<int> = (list_int_with_capacity (requested))
+ assert (== requests 1)
+ assert (== (list_int_capacity items) 9)
+ (list_int_free items)
+ return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+        self.check(source)
+        self.check_vm(source)
 
     def test_enum_reserved_list(self):
         source = '''enum Mode { Zero, Gap=17, Low=-3 }
@@ -209,9 +242,10 @@ shadow main { assert (== (main) 0) }
             ('(list_Point_is_empty (list_Other_new))', 'E001'),
         ]:
             with self.subTest(call=call):
-                self.check('struct Point { value:int }\nstruct Other { value:int }\n'
-                           'fn main()->int { '+call+' return 0 }\nshadow main { assert true }\n',
-                           reject=diagnostic)
+                source = ('struct Point { value:int }\nstruct Other { value:int }\n'
+                          'fn main()->int { '+call+' return 0 }\nshadow main { assert true }\n')
+                self.check(source, reject=diagnostic)
+                self.check_vm(source, reject=diagnostic)
 
     def test_failing_declared_shadow_preserves_output(self):
         self.check('''fn list_Point_with_capacity(value:int)->int { return value }

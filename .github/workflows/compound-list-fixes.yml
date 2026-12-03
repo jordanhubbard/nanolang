@@ -33,7 +33,7 @@ jobs:
         run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
       - name: Build my corrected C seed once
         timeout-minutes: 15
-        run: make -f Makefile.gnu -j2 bin/nanoc_c nano_virt nano_vm nvm2c
+        run: make -f Makefile.gnu -j2 bin/nanoc_c nano_virt nano_vm nvm2c nanoisa_dump
       - name: Check my compounds and unchanged neighboring ownership
         timeout-minutes: 50
         env:
@@ -44,6 +44,7 @@ jobs:
           python3 -m unittest -v tests.test_compound_list_dispatch 2>&1 | tee "$NANO_COMPOUND_OUTPUT_ROOT/methods.log"
           test "${PIPESTATUS[0]}" = 0
           make -f Makefile.gnu -j2 test-eval-legacy-record-lists test-carrier-legacy-list-values test-eval-legacy-list-free test-carrier-legacy-list-free test-carrier-scalar-list-values test-eval-enum-list-values test-cseed-enum-lists test-vm-list-intrinsics test-vm-heap-allocation-sanitizers
+          python3 -m unittest -v tests.test_native_aggregate_retention tests.test_native_closure_arrays
           bin/nanoc_c tests/nl_types_bool_list.nano -o .test_output/compound-list-fixes/original-bool
           .test_output/compound-list-fixes/original-bool
       - name: Retain my component evidence

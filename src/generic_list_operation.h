@@ -15,6 +15,9 @@ static inline const char *nano_list_operation_suffix(Environment *env, const cha
     if (!last || last <= name + 5) return NULL;
     if (last > name + 8 && !strcmp(last - 3, "_is_empty")) return last - 3;
     if (last <= name + 10 || strcmp(last - 5, "_with_capacity")) return last;
+    /* My registered primitive constructors keep their reserved identities. */
+    if (!strcmp(name, "list_int_with_capacity") || !strcmp(name, "list_bool_with_capacity") ||
+        !strcmp(name, "list_string_with_capacity")) return last - 5;
     char *element = strndup(name + 5, (size_t)(last - name - 5));
     if (!element) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
     bool known = env && (env_get_struct(env, element) || env_get_enum(env, element));
