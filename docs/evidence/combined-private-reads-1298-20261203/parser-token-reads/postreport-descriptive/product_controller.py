@@ -134,7 +134,8 @@ def collect(pump,state,label,helper,image,root,env,deadline):
 
 def finish_owned(pump,parent,packet):
     """I attempt every cleanup and publish failure state even after drain failure."""
-    interrupted=[]
+    interrupted=[];cleanup_deadlines={}
+    packet['cleanup_deadlines_ns']=cleanup_deadlines
     def record(stage,error,label=None):
         key=stage+'_errors';packet[stage+'_error_count']=packet.get(stage+'_error_count',0)+1
         if len(packet.setdefault(key,[]))<16:packet[key].append(dict(label=label,error=repr(error)))
@@ -157,18 +158,35 @@ def finish_owned(pump,parent,packet):
         except BaseException as error:
             record('cleanup',error,label);return False
     def cleanup(label):
+        deadline=cleanup_deadlines.get(label)
         try:
             if done(label):return
-            pump.cleanup_owned(label,'I finish refused observer ownership.',now()+5*NS)
-        except BaseException as error:
-            record('cleanup',error,label)
-            # I attempt direct owned-group cleanup even when a wait or clock
-            # failed. I never signal a cached reaped/reusable PID.
-            try:
-                row=pump.children[label]
-                if not row['cleanup_decided']:pump.kill_owned(label,'I recover failed observer cleanup.',process_group=True)
-                if row['cleanup_decided']:pump.abandon_capture(label,'I retain failed observer cleanup.')
-            except BaseException as fallback:record('cleanup',fallback,label)
+            if deadline is None:
+                deadline=now()+5*NS;cleanup_deadlines[label]=deadline
+            if not pump.children[label]['cleanup_decided']:
+                pump.cleanup_owned(label,'I finish refused observer ownership.',deadline)
+            if done(label):return
+        except BaseException as error:record('cleanup',error,label)
+        # I keep the same cleanup deadline after the first failure. A reserved
+        # leader can be dead without the kernel having delivered its wait status.
+        # Group cleanup permits reap; it never makes this capture qualifying.
+        try:
+            row=pump.children[label]
+            if deadline is None:
+                deadline=cleanup_clock()+5*NS;cleanup_deadlines[label]=deadline
+            if not row['cleanup_decided']:pump.kill_owned(label,'I recover failed observer cleanup.',process_group=True)
+            if row['cleanup_decided']:
+                with pump.failure_drain():
+                    while not done(label):
+                        left=deadline-cleanup_clock()
+                        if left<=0:break
+                        try:pump.tick(min(.002,left/NS))
+                        except BaseException as error:
+                            record('cleanup',error,label)
+                            pause(min(.002,max(0,(deadline-cleanup_clock())/NS)))
+                if not done(label):pump.abandon_capture(label,'I retain failed observer cleanup.')
+        except BaseException as fallback:record('cleanup',fallback,label)
+
     try:
         # A stopped sampler must not remain attached while I wait for the
         # original parent. No new helper is launched during this teardown.
@@ -275,15 +293,15 @@ def capture_product(*,root,output,expected_image,query_executable,environment):
     observer.mkdir(mode=0o700);product.mkdir(mode=0o700);(product/'tmp').mkdir(mode=0o700)
     cache.mkdir(parents=True,exist_ok=True)
     report=files.ReportFile(observer/'sample.txt',reports.MAX_REPORT);report.require_absent()
-    manifest_path=observer/'capture-manifest.json';forensic_path=observer/'capture-forensics.json'
-    phase.require(not os.path.lexists(manifest_path) and not os.path.lexists(forensic_path),'I refuse existing capture manifests')
+    manifest_path=observer/'capture-manifest.json';forensic_path=observer/'capture-forensics.json';packet_path=observer/'product-packet.json'
+    phase.require(not os.path.lexists(manifest_path) and not os.path.lexists(forensic_path) and not os.path.lexists(packet_path),'I refuse existing capture manifests or packets')
     env=dict(environment,NANO_SHADOW_PHASE_TRACE='1',NANO_BUILD_CACHE=str(cache),TMPDIR=str(product/'tmp'))
     helper_env={name:environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','SYSTEMROOT','LANG','LC_ALL') if name in environment}
     # I retain only a digest of the complete inherited environment, never secret
     # values. The future main separately admits tool/SDK/helper dependencies.
     env_sha=hashlib.sha256(json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
     packet=dict(kind='single_original_product_capture_data_only',classification='observation_refused',
-        manifest_path=str(manifest_path),forensic_path=str(forensic_path),command_seconds=300,shadow_seconds=10,
+        manifest_path=str(manifest_path),forensic_path=str(forensic_path),packet_path=str(packet_path),packet_authority='caller_and_clean_publication_readback_required',command_seconds=300,shadow_seconds=10,
         attempt_count=0,sample_attempt_count=0,sample_report_path=str(report.path),disk_guard=disk,
         preflight=dict(report_design_checked=True,exit_design_checked=True,status_design_checked=True,
             image_metadata_checked=True,empty_cache_checked=True,query_tool=query_identity,sample_tool=sample_identity),
@@ -370,10 +388,30 @@ def capture_product(*,root,output,expected_image,query_executable,environment):
     if parent is not None:
         packet.update(parent_returncode=parent['returncode'],parent_reap_observation_ns=parent['terminal_ns'],
             parent_forced_cleanup=parent['forced_cleanup'])
+    if not pump._owner_closed:
+        primary=ownership.UnclosedOwnership(pump,primary)
+        packet['owner_remains_unclosed']=True;packet['full_entry_point_must_not_continue']=True
+    if primary is not None:packet['classification']='observation_refused'
+    storage={}
+    try:
+        ownership.publication.publish(packet,packet_path,storage,limit=64*1024*1024)
+        ownership.publication.readback(packet,packet_path,storage,limit=64*1024*1024)
+    except BaseException as error:
+        packet['classification']='observation_refused';packet['packet_publication_error']=repr(error)
+        packet['packet_file_authoritative']=False
+        if primary is None or (not isinstance(error,Exception) and isinstance(primary,Exception)):primary=error
+        if primary is not error:primary.packet_publication_secondary_error=repr(error)
+    # My owner has restored default signals once closed. A new process-ending
+    # signal can interrupt publication. The standalone main must refuse a
+    # missing/partial packet; it cannot infer completion from the manifest.
     if primary is not None:
-        packet['classification']='observation_refused'
+        primary.product_packet_storage=copy.deepcopy(storage)
+        primary.product_capture_manifest=pump.final_manifest
         if not isinstance(primary,Exception):
             primary.product_capture_packet=copy.deepcopy(packet)
+            if isinstance(primary,ownership.UnclosedOwnership):raise primary from primary.primary
             raise primary
-        raise ProductCaptureRefusal(packet) from primary
+        refused=ProductCaptureRefusal(packet);refused.product_packet_storage=copy.deepcopy(storage)
+        refused.product_capture_manifest=pump.final_manifest
+        raise refused from primary
     return packet

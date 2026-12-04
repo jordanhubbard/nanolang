@@ -1,0 +1,551 @@
+{
+  "kind": "phase_window_source_data_controls",
+  "passed": 136,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "positive complete chain and schedule",
+      "passed": true
+    },
+    {
+      "name": "every-byte split writes preserve raw bytes",
+      "passed": true
+    },
+    {
+      "name": "valid reordered event key recognized",
+      "passed": true
+    },
+    {
+      "name": "valid leading whitespace recognized",
+      "passed": true
+    },
+    {
+      "name": "different JSON event ignored",
+      "passed": true
+    },
+    {
+      "name": "embedded exact prefix refuses",
+      "passed": true
+    },
+    {
+      "name": "malformed column-zero exact prefix refuses",
+      "passed": true
+    },
+    {
+      "name": "malformed whitespace prefix refuses",
+      "passed": true
+    },
+    {
+      "name": "malformed reordered event refuses",
+      "passed": true
+    },
+    {
+      "name": "incomplete phase EOF refuses",
+      "passed": true
+    },
+    {
+      "name": "incomplete ordinary EOF refuses conservatively",
+      "passed": true
+    },
+    {
+      "name": "duplicate phase JSON keys refuse",
+      "passed": true
+    },
+    {
+      "name": "ordinary duplicate JSON keys ignored",
+      "passed": true
+    },
+    {
+      "name": "malformed numeric/UTF8 phase b'NaN'",
+      "passed": true
+    },
+    {
+      "name": "malformed numeric/UTF8 phase b'Infinity'",
+      "passed": true
+    },
+    {
+      "name": "malformed numeric/UTF8 phase b'-Infinity'",
+      "passed": true
+    },
+    {
+      "name": "malformed numeric/UTF8 phase b'\"\\xff\"'",
+      "passed": true
+    },
+    {
+      "name": "deep JSON phase b''",
+      "passed": true
+    },
+    {
+      "name": "malformed numeric/UTF8 phase b'  NaN'",
+      "passed": true
+    },
+    {
+      "name": "malformed numeric/UTF8 phase b'  Infinity'",
+      "passed": true
+    },
+    {
+      "name": "malformed numeric/UTF8 phase b'  -Infinity'",
+      "passed": true
+    },
+    {
+      "name": "malformed numeric/UTF8 phase b'  \"\\xff\"'",
+      "passed": true
+    },
+    {
+      "name": "deep JSON phase b'  '",
+      "passed": true
+    },
+    {
+      "name": "phase on stdout refuses",
+      "passed": true
+    },
+    {
+      "name": "CRLF phase recognized",
+      "passed": true
+    },
+    {
+      "name": "NUL-glued phase refuses",
+      "passed": true
+    },
+    {
+      "name": "oversized line refuses",
+      "passed": true
+    },
+    {
+      "name": "nonbytes refuses bytearray",
+      "passed": true
+    },
+    {
+      "name": "nonbytes refuses memoryview",
+      "passed": true
+    },
+    {
+      "name": "feed after EOF refuses",
+      "passed": true
+    },
+    {
+      "name": "double finish refuses",
+      "passed": true
+    },
+    {
+      "name": "missing dispatch-start",
+      "passed": true
+    },
+    {
+      "name": "missing report-start",
+      "passed": true
+    },
+    {
+      "name": "missing report-returned",
+      "passed": true
+    },
+    {
+      "name": "duplicate phase refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown phase refuses",
+      "passed": true
+    },
+    {
+      "name": "foreign child pid refuses",
+      "passed": true
+    },
+    {
+      "name": "foreign parent pid refuses",
+      "passed": true
+    },
+    {
+      "name": "early supervisor refuses",
+      "passed": true
+    },
+    {
+      "name": "failed product clock refuses",
+      "passed": true
+    },
+    {
+      "name": "reversed child clocks refuse",
+      "passed": true
+    },
+    {
+      "name": "nanosecond overflow refuses",
+      "passed": true
+    },
+    {
+      "name": "report routine failure refuses",
+      "passed": true
+    },
+    {
+      "name": "changed shadow limit refuses",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses child_pid",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses wait_result",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses deadline_seconds",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses wait_status",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses signal",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses exit_code",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses parent_start_seconds",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses parent_start_nanoseconds",
+      "passed": true
+    },
+    {
+      "name": "int-as-bool refuses reaped",
+      "passed": true
+    },
+    {
+      "name": "int-as-bool refuses parent_timeout",
+      "passed": true
+    },
+    {
+      "name": "int-as-bool refuses clock_failure",
+      "passed": true
+    },
+    {
+      "name": "int-as-bool refuses completed",
+      "passed": true
+    },
+    {
+      "name": "int-as-bool refuses parent_start_clock_ok",
+      "passed": true
+    },
+    {
+      "name": "invalid supervision reaped",
+      "passed": true
+    },
+    {
+      "name": "invalid supervision clock_failure",
+      "passed": true
+    },
+    {
+      "name": "invalid supervision parent_start_clock_ok",
+      "passed": true
+    },
+    {
+      "name": "invalid supervision child_pid",
+      "passed": true
+    },
+    {
+      "name": "invalid supervision wait_result",
+      "passed": true
+    },
+    {
+      "name": "invalid supervision deadline_seconds",
+      "passed": true
+    },
+    {
+      "name": "inconsistent signal signal14",
+      "passed": true
+    },
+    {
+      "name": "inconsistent signal exit_code0",
+      "passed": true
+    },
+    {
+      "name": "noncanonical signal 265",
+      "passed": true
+    },
+    {
+      "name": "noncanonical signal 32",
+      "passed": true
+    },
+    {
+      "name": "stopped wait status refuses",
+      "passed": true
+    },
+    {
+      "name": "unexplained signal refuses",
+      "passed": true
+    },
+    {
+      "name": "kill without parent timeout refuses",
+      "passed": true
+    },
+    {
+      "name": "SIGALRM without parent timeout allowed as data",
+      "passed": true
+    },
+    {
+      "name": "SIGALRM with parent timeout allowed as data",
+      "passed": true
+    },
+    {
+      "name": "normal exit missing dispatch refuses",
+      "passed": true
+    },
+    {
+      "name": "completed missing dispatch refuses",
+      "passed": true
+    },
+    {
+      "name": "all 65536 wait encodings checked against independent OS decoder",
+      "passed": true
+    },
+    {
+      "name": "core-bit SIGKILL decoded",
+      "passed": true
+    },
+    {
+      "name": "Darwin signal 31 decoded",
+      "passed": true
+    },
+    {
+      "name": "signal 32 refused",
+      "passed": true
+    },
+    {
+      "name": "old 8.43-second report refuses before attach",
+      "passed": true
+    },
+    {
+      "name": "reaction over 100ms refuses before attach",
+      "passed": true
+    },
+    {
+      "name": "live admission boundary allowed",
+      "passed": true
+    },
+    {
+      "name": "live report boundary plus 1ns refuses",
+      "passed": true
+    },
+    {
+      "name": "whole window at live cutoff refuses independently",
+      "passed": true
+    },
+    {
+      "name": "foreign window clock refuses",
+      "passed": true
+    },
+    {
+      "name": "sample over 1800ms refuses",
+      "passed": true
+    },
+    {
+      "name": "post query over 100ms refuses",
+      "passed": true
+    },
+    {
+      "name": "final parent cutoff independent of live cutoff",
+      "passed": true
+    },
+    {
+      "name": "parent start before child dispatch allowed",
+      "passed": true
+    },
+    {
+      "name": "parent start after child dispatch allowed",
+      "passed": true
+    },
+    {
+      "name": "window crosses late-consumed dispatch return",
+      "passed": true
+    },
+    {
+      "name": "window before later dispatch allowed as data",
+      "passed": true
+    },
+    {
+      "name": "SIGSEGV after dispatch refuses",
+      "passed": true
+    },
+    {
+      "name": "glued late dispatch with SIGALRM refuses at parser",
+      "passed": true
+    },
+    {
+      "name": "complete normal exit allowed as scheduling data only",
+      "passed": true
+    },
+    {
+      "name": "normal success with completed false refuses",
+      "passed": true
+    },
+    {
+      "name": "normal failure with success markers refuses",
+      "passed": true
+    },
+    {
+      "name": "completion true after dispatch false refuses",
+      "passed": true
+    },
+    {
+      "name": "consistent failed normal invocation remains descriptive data only",
+      "passed": true
+    },
+    {
+      "name": "late final drain refuses",
+      "passed": true
+    },
+    {
+      "name": "missing stdout_eof",
+      "passed": true
+    },
+    {
+      "name": "missing stderr_eof",
+      "passed": true
+    },
+    {
+      "name": "missing drain coverage refuses",
+      "passed": true
+    },
+    {
+      "name": "blocking drain gap refuses",
+      "passed": true
+    },
+    {
+      "name": "sample exact budget allowed",
+      "passed": true
+    },
+    {
+      "name": "post exact budget allowed",
+      "passed": true
+    },
+    {
+      "name": "parent cutoff minus 1ns allowed",
+      "passed": true
+    },
+    {
+      "name": "parent cutoff equality refuses",
+      "passed": true
+    },
+    {
+      "name": "dispatch equality refuses",
+      "passed": true
+    },
+    {
+      "name": "dispatch 1ns later allowed",
+      "passed": true
+    },
+    {
+      "name": "empty bracket refuses pre_start_ns",
+      "passed": true
+    },
+    {
+      "name": "empty bracket refuses sample_start_ns",
+      "passed": true
+    },
+    {
+      "name": "empty bracket refuses post_start_ns",
+      "passed": true
+    },
+    {
+      "name": "drain gap exactly 10ms allowed",
+      "passed": true
+    },
+    {
+      "name": "drain gap 10ms plus 1ns refuses",
+      "passed": true
+    },
+    {
+      "name": "coverage stops before EOF refuses",
+      "passed": true
+    },
+    {
+      "name": "partial component exact output cannot accept native report",
+      "passed": true
+    },
+    {
+      "name": "valid claim schema observation_refused",
+      "passed": true
+    },
+    {
+      "name": "false-only claim observation_refusedaccepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false-only claim observation_refusedaccepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false-only claim observation_refusedaccepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false-only claim observation_refusedaccepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false-only claim observation_refusedoriginal_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false-only claim observation_refusedadopted",
+      "passed": true
+    },
+    {
+      "name": "false-only claim observation_refusedrelease_accepted",
+      "passed": true
+    },
+    {
+      "name": "valid claim schema descriptive_stack_valid",
+      "passed": true
+    },
+    {
+      "name": "false-only claim descriptive_stack_validaccepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false-only claim descriptive_stack_validaccepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false-only claim descriptive_stack_validaccepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false-only claim descriptive_stack_validaccepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false-only claim descriptive_stack_validoriginal_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false-only claim descriptive_stack_validadopted",
+      "passed": true
+    },
+    {
+      "name": "false-only claim descriptive_stack_validrelease_accepted",
+      "passed": true
+    },
+    {
+      "name": "extra claim key refuses",
+      "passed": true
+    },
+    {
+      "name": "refusal never descriptive-valid",
+      "passed": true
+    },
+    {
+      "name": "writer source has exactly fixed false-only claim keys",
+      "passed": true
+    },
+    {
+      "name": "fixture field names extracted from actual C format literals",
+      "passed": true
+    }
+  ]
+}

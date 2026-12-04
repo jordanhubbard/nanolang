@@ -1,0 +1,93 @@
+{
+  "kind": "observer_file_data_controls",
+  "count": 21,
+  "controls": [
+    {
+      "name": "missing report before spawn",
+      "passed": true
+    },
+    {
+      "name": "stale report refuses before spawn",
+      "passed": true
+    },
+    {
+      "name": "retained descriptor reads exact bytes",
+      "passed": true
+    },
+    {
+      "name": "same finalized file verifies",
+      "passed": true
+    },
+    {
+      "name": "descriptor closes idempotently",
+      "passed": true
+    },
+    {
+      "name": "symlink refuses bounded nonblocking open",
+      "passed": true
+    },
+    {
+      "name": "hardlink refuses bounded nonblocking open",
+      "passed": true
+    },
+    {
+      "name": "FIFO refuses bounded nonblocking open",
+      "passed": true
+    },
+    {
+      "name": "directory refuses bounded nonblocking open",
+      "passed": true
+    },
+    {
+      "name": "empty refuses bounded nonblocking open",
+      "passed": true
+    },
+    {
+      "name": "oversize refuses bounded nonblocking open",
+      "passed": true
+    },
+    {
+      "name": "missing refuses bounded nonblocking open",
+      "passed": true
+    },
+    {
+      "name": "replace refuses after owner finalization",
+      "passed": true
+    },
+    {
+      "name": "modify refuses after owner finalization",
+      "passed": true
+    },
+    {
+      "name": "symlink-after-read refuses after owner finalization",
+      "passed": true
+    },
+    {
+      "name": "unlink-after-read refuses after owner finalization",
+      "passed": true
+    },
+    {
+      "name": "hardlink-after-read refuses after owner finalization",
+      "passed": true
+    },
+    {
+      "name": "held descriptor metadata refuses mutation before read",
+      "passed": true
+    },
+    {
+      "name": "cleanup preserves primary exception identity",
+      "passed": true
+    },
+    {
+      "name": "cleanup attaches secondary close evidence",
+      "passed": true
+    },
+    {
+      "name": "close failure without primary propagates",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "artifact_readback_checked": false,
+  "release_accepted": false
+}

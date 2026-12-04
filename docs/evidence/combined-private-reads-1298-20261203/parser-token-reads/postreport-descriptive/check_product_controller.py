@@ -56,6 +56,7 @@ def run_case(scenario='positive',environment=None):
             def wire(row):return json.dumps({k:v for k,v in row.items() if k!='_stream'},separators=(',',':')).encode()+b'\n'
             class Process(w.legacy.SimulatedPopen):
                 def __init__(self,argv,**options):
+                    if scenario=='parent-popen-failure' and Path(argv[0]).name=='nanoc_c':raise OSError('modeled pre-store Popen failure')
                     super().__init__(argv,**options);self.argv=list(argv)
                     if Path(argv[0]).name=='nanoc_c':
                         state['parent']=self;state['dispatch']=clock.value+90*d.NS
@@ -73,15 +74,24 @@ def run_case(scenario='positive',environment=None):
                         if scenario=='changed-generation' and state['query_count']==2:
                             packet['child']['usage']['start_absolute']+=1
                         self.write('stdout',json.dumps(packet,separators=(',',':')).encode()+b'\n')
-                        if scenario in ('query-stderr','teardown-clock'):self.write('stderr',b'helper diagnostic\n')
+                        if scenario in ('query-stderr','teardown-clock','notice-before-eof-refusal','persistent-drain-failure'):self.write('stderr',b'helper diagnostic\n')
                         self.finish()
                     elif Path(argv[0]).name=='sample':
                         state['sampler']=self;state['sample_start']=clock.value;state['sample_count']+=1
                         state['report_path']=Path(argv[-1])
                         if scenario=='stored-sampler-cancel':m.pump._receive(d.ownership.signal.SIGINT,None)
                     else:raise RuntimeError('I refuse an unmodeled executable: '+str(argv[0]))
+                def kill(self):
+                    if scenario in ('delayed-cleanup','unclosed-owner','unclosed-owner-refusal') and self is state['sampler']:
+                        self.killed=True;state['kill_pending']=3 if scenario=='delayed-cleanup' else None
+                    else:super().kill()
             original_tick=m.pump.tick;selector=m.pump.selector.select
             def tick(timeout=.002):
+                if scenario=='persistent-drain-failure' and state['cleanup_active'] and not m.pump.done(d.LABEL):
+                    clock.value+=d.NS;raise OSError('modeled persistent drain failure')
+                if state.get('kill_pending'):
+                    state['kill_pending']-=1
+                    if not state['kill_pending']:state['sampler'].finish(-9)
                 if state['parent'] is not None:
                     remaining=state['dispatch']-clock.value
                     step=min(d.NS,remaining-5_000_000) if remaining>10_000_000 else 2_000_000
@@ -98,9 +108,9 @@ def run_case(scenario='positive',environment=None):
                             parent.write('stderr',wire(marker(name,moment,value)));state['emitted'].add(name)
                     sampler=state['sampler']
                     if sampler is not None and sampler.exit_status is None:
-                        if scenario in ('interrupt-sample','cleanup-failure') and not state['interrupted']:
+                        if scenario in ('interrupt-sample','cleanup-failure','delayed-cleanup','unclosed-owner') and not state['interrupted']:
                             state['interrupted']=True;m.pump._receive(d.ownership.signal.SIGINT,None)
-                        if scenario!='sample-timeout' and clock.value>=state['sample_start']+d.NS:
+                        if scenario not in ('sample-timeout','unclosed-owner','unclosed-owner-refusal') and clock.value>=state['sample_start']+d.NS:
                             state['report_path'].write_bytes(reports.report(pid=child,parent=parent.pid,
                                 header_path=str(image_path),image_path=str(image_path)))
                             if scenario=='missing-report':state['report_path'].unlink()
@@ -131,7 +141,11 @@ def run_case(scenario='positive',environment=None):
                             path=m.pump.directory/'post-query.stdout'
                             if path.exists():path.write_bytes(b'X'+path.read_bytes()[1:])
                     if 'exit' not in state['emitted'] and clock.value>=dispatch+10*d.NS+10_000_000:
-                        parent.finish(1);w.emit(m,m.pump.children[d.LABEL]);state['emitted'].add('exit')
+                        if scenario=='notice-before-eof-refusal':parent.exit_status=1
+                        else:parent.finish(1)
+                        w.emit(m,m.pump.children[d.LABEL]);state['emitted'].add('exit')
+                    if scenario=='notice-before-eof-refusal' and 'exit' in state['emitted'] and clock.value>=dispatch+10*d.NS+110_000_000:
+                        if parent.writers:parent.finish(1)
                 return original_tick(timeout)
             def make_owner(directory):
                 m.pump.directory.rename(directory);m.pump.directory=Path(directory)
@@ -139,14 +153,22 @@ def run_case(scenario='positive',environment=None):
                 return m.pump
             original_after=d.image_after;original_read=d.read_report;original_close=m.pump.close
             original_finish=d.finish_owned;original_now=d.capture.now_ns;original_cleanup=m.pump.cleanup_owned
-            original_spawn=m.pump.spawn
+            original_spawn=m.pump.spawn;original_publish_packet=d.ownership.publication.publish
+            def publish_packet(value,path,storage,**kwargs):
+                if Path(path).name=='product-packet.json' and scenario=='packet-real-post-link-failure':
+                    with patch.object(d.ownership.publication.Path,'unlink',side_effect=OSError('modeled real post-link unlink failure')):
+                        return original_publish_packet(value,path,storage,**kwargs)
+                if Path(path).name=='product-packet.json' and scenario in ('packet-publication-failure','packet-failure-after-cancel','packet-publication-cancel'):
+                    error=KeyboardInterrupt('modeled final packet cancellation') if scenario=='packet-publication-cancel' else OSError('modeled final packet write failure')
+                    storage.update(path=str(path),published=False,error=repr(error));raise error
+                return original_publish_packet(value,path,storage,**kwargs)
             def spawn(label,*args,**kwargs):
                 if scenario=='pending-sampler-cancel' and label=='sample':m.pump._receive(d.ownership.signal.SIGINT,None)
                 return original_spawn(label,*args,**kwargs)
             def publish(*args,**kwargs):raise OSError('modeled forensic publication failure')
             def image_after(*args,**kwargs):
                 result=original_after(*args,**kwargs)
-                if scenario=='late-image-interrupt':m.pump._receive(d.ownership.signal.SIGINT,None)
+                if scenario in ('late-image-interrupt','packet-failure-after-cancel'):m.pump._receive(d.ownership.signal.SIGINT,None)
                 return result
             def read_report(*args,**kwargs):
                 if scenario in ('late-report-interrupt','interrupt-over-refusal'):
@@ -167,17 +189,18 @@ def run_case(scenario='positive',environment=None):
                     state['clock_failed']=True;raise RuntimeError('modeled teardown clock failure')
                 return original_now()
             def cleanup(label,*args,**kwargs):
-                if scenario=='cleanup-failure' and label=='sample' and not state['cleanup_failed']:
+                state.setdefault('cleanup_calls',{}).setdefault(label,[]).append(dict(start_ns=clock.value,deadline_ns=args[-1]))
+                if scenario in ('cleanup-failure','delayed-cleanup') and label=='sample' and not state['cleanup_failed']:
                     state['cleanup_failed']=True;raise RuntimeError('modeled cleanup failure')
                 return original_cleanup(label,*args,**kwargs)
-            packet=None;error=None
+            packet=None;error=None;packet_disk=None;owner_unclosed_at_raise=False;fatal_primary=None;fatal_manifest=None;fatal_disk_manifest=None;fatal_handlers=None
             try:
                 with ExitStack() as hooks,patch.object(d.capture.subprocess,'Popen',Process),patch.object(d,'make_owner',make_owner),\
                      patch.object(m.pump,'tick',tick),patch.object(m.pump.selector,'select',lambda timeout:selector(0)),\
                      patch.object(d,'pause',lambda seconds:None),patch.object(d,'SAMPLE_TOOL',sample),patch.object(d.status,'TOOL',str(sample)),\
-                     patch.object(d,'cleanup_clock',clock):
+                     patch.object(d,'cleanup_clock',clock.now):
                     for obj,name,value in ((d,'image_after',image_after),(d,'read_report',read_report),(m.pump,'close',close),
-                        (d,'finish_owned',finish),(d.capture,'now_ns',now),(m.pump,'cleanup_owned',cleanup),(m.pump,'spawn',spawn)):
+                        (d,'finish_owned',finish),(d.capture,'now_ns',now),(m.pump,'cleanup_owned',cleanup),(m.pump,'spawn',spawn),(d.ownership.publication,'publish',publish_packet)):
                         hooks.enter_context(patch.object(obj,name,value))
                     if scenario=='stale-binding':hooks.enter_context(patch.object(d.exit_binding,'verify',side_effect=RuntimeError('modeled binding drift')))
                     if scenario=='forensic-publish-failure':hooks.enter_context(patch.object(m.pump,'publish_forensics',publish))
@@ -188,9 +211,26 @@ def run_case(scenario='positive',environment=None):
                     except BaseException as caught:
                         error=caught;packet=getattr(caught,'packet',None) or getattr(caught,'product_capture_packet',None)
             finally:m.finalized=m.pump._owner_closed
-            return dict(packet=packet,error=error,state=state,
+            packet_path=Path(m.root)/'observer/product-packet.json'
+            if packet_path.exists():packet_disk=json.loads(packet_path.read_bytes())
+            shutdown_end_ns=clock.value
+            if isinstance(error,d.ownership.UnclosedOwnership):
+                fatal_manifest=error.manifest
+                fatal_disk_manifest=json.loads(Path(packet['forensic_path']).read_bytes())
+                fatal_handlers=list(m.pump._installed)
+                equal(error.owner is m.pump,True);owner_unclosed_at_raise=not m.pump._owner_closed;fatal_primary=error.primary
+                # I recover the deliberately unreapable MODEL only after all
+                # fatal-result evidence is saved. No kernel PID is involved.
+                for row in m.pump.children.values():
+                    if row['process'].exit_status is None:row['process'].finish(-9)
+                with m.pump.failure_drain():m.pump.tick(0)
+                m.pump.close(allow_incomplete=True);m.finalized=True
+            return dict(packet=packet,error=error,state=state,packet_disk=packet_disk,shutdown_end_ns=shutdown_end_ns,fatal_manifest=fatal_manifest,fatal_disk_manifest=fatal_disk_manifest,fatal_handlers=fatal_handlers,packet_storage=getattr(error,'product_packet_storage',None),
+                packet_links=packet_path.stat().st_nlink if packet_path.exists() else None,
+                packet_temp_leftovers=[str(path) for path in packet_path.parent.glob('.owned-capture-*')],owner_unclosed_at_raise=owner_unclosed_at_raise,fatal_primary=fatal_primary,
                 children={name:dict(returncode=row['returncode'],forced_actions=row['forced_actions'],
-                    stderr_bytes=row['channels']['stderr']['total_bytes'],
+                    stderr_bytes=row['channels']['stderr']['total_bytes'],spawn_start_ns=row['spawn_start_ns'],terminal_ns=row['terminal_ns'],
+                    notice_ns=None if row['exit_notice'] is None else row['exit_notice'].notice_ns,
                     channel_counts={channel:dict(total_bytes=entry['total_bytes'],retained_bytes=entry['retained_bytes'],limit_exceeded=entry['limit_exceeded'])
                         for channel,entry in row['channels'].items()}) for name,row in m.pump.children.items()},
                 closed=m.pump._owner_closed)
@@ -202,6 +242,7 @@ def main():
         result=run_case();packet=result['packet']
         if result['error'] is not None:raise result['error']
         equal(packet['classification'],'product_capture_data_valid');equal(packet['attempt_count'],1)
+        equal(result['packet_disk'],packet)
         equal(packet['parent_returncode'],1);equal(packet['parent_forced_cleanup'],False)
         equal(result['state']['sample_count'],1);equal(result['state']['query_count'],2)
         equal(packet['argv'][-2],'-o');equal(packet['argv'][0].rsplit('/',1)[-1],'nanoc_c')
@@ -301,6 +342,89 @@ def main():
                 equal(packet['forensic_publication_failed'],True)
                 equal(packet['publication_error_count'],1);equal(packet['finalization_error_count'],1)
         check('bounded product/refusal custody: '+scenario,new_refusal)
+    def delayed_cleanup():
+        result=run_case('delayed-cleanup');packet=result['packet']
+        equal(isinstance(result['error'],d.ownership.ControllerInterrupted),True)
+        equal(result['closed'],True);equal(result['state']['kill_pending'],0)
+        equal(len(result['children']['sample']['forced_actions']),1)
+        equal(result['children']['sample']['returncode'],-9)
+        equal(packet['owner_remains_unclosed'],False);equal(result['packet_disk'],packet)
+        equal(packet['cleanup_deadlines_ns']['sample'],result['state']['cleanup_calls']['sample'][0]['deadline_ns'])
+        equal(len(result['state']['cleanup_calls']['sample']),1)
+        equal(result['shutdown_end_ns']<=packet['cleanup_deadlines_ns']['sample']+10_000_000,True)
+    check('fallback waits for delayed killed sampler under one deadline',delayed_cleanup)
+    def fatal_unclosed():
+        result=run_case('unclosed-owner');packet=result['packet']
+        equal(isinstance(result['error'],d.ownership.UnclosedOwnership),True)
+        equal(isinstance(result['fatal_primary'],d.ownership.ControllerInterrupted),True)
+        equal(result['owner_unclosed_at_raise'],True)
+        equal(packet['owner_remains_unclosed'],True);equal(packet['full_entry_point_must_not_continue'],True)
+        equal(packet['classification'],'observation_refused');equal(result['packet_disk'],packet)
+        equal(len(result['children']['sample']['forced_actions']),1)
+        equal(packet['cleanup_deadlines_ns']['sample'],result['state']['cleanup_calls']['sample'][0]['deadline_ns'])
+        equal(len(result['state']['cleanup_calls']['sample']),1)
+        equal(result['shutdown_end_ns']<=packet['cleanup_deadlines_ns']['sample']+10_000_000,True)
+        equal(result['fatal_manifest'],result['fatal_disk_manifest']);equal(len(result['fatal_handlers']),3)
+    check('unclosed ownership is fatal and retains actual owner/cancellation',fatal_unclosed)
+    for scenario in ('sample-timeout','late-report','late-image-interrupt','pending-parent-cancel','sample-stderr'):
+        def persisted(scenario=scenario):
+            result=run_case(scenario);equal(result['packet_disk'],result['packet'])
+            equal(result['packet_disk']['classification'],'observation_refused')
+        check('refused packet persists before raising: '+scenario,persisted)
+    def clean_notice_drain():
+        result=run_case('notice-before-eof-refusal');parent=result['children']['compiler']
+        equal(isinstance(result['error'],d.ProductCaptureRefusal),True)
+        equal(parent['forced_actions'],[]);equal(parent['returncode'],1)
+        equal(parent['terminal_ns']>parent['notice_ns'],True);equal(result['packet_disk'],result['packet'])
+    check('ordinary refusal allows clean notice-to-later-EOF natural reap',clean_notice_drain)
+    def persistent_drain():
+        result=run_case('persistent-drain-failure');packet=result['packet'];parent=result['children']['compiler']
+        equal(isinstance(result['error'],d.ProductCaptureRefusal),True);equal(result['closed'],True)
+        equal(packet['drain_error_count']>0,True);equal(len(packet['drain_errors'])<=16,True)
+        equal(parent['forced_actions'][0]['group'],True)
+        equal(parent['forced_actions'][0]['monotonic_ns']>=parent['spawn_start_ns']+300*d.NS,True)
+        equal(result['packet_disk'],packet)
+    check('persistent drain failure stays bounded and forces only after original deadline',persistent_drain)
+    def popen_failure():
+        result=run_case('parent-popen-failure');packet=result['packet']
+        equal(isinstance(result['error'],d.ProductCaptureRefusal),True);equal(result['closed'],True)
+        equal(result['state']['parent'],None);equal(packet['attempt_count'],1)
+        equal(result['children']['compiler']['returncode'],None);equal(result['children']['compiler']['forced_actions'],[])
+        equal(result['packet_disk'],packet)
+    check('pre-store Popen failure retains consumed authorization and refused packet',popen_failure)
+    for scenario in ('packet-publication-failure','packet-failure-after-cancel','packet-publication-cancel'):
+        def packet_failure(scenario=scenario):
+            result=run_case(scenario);error=result['error'];packet=result['packet']
+            expected=d.ProductCaptureRefusal if scenario=='packet-publication-failure' else (KeyboardInterrupt if scenario=='packet-publication-cancel' else d.ownership.ControllerInterrupted)
+            equal(isinstance(error,expected),True);equal(result['closed'],True)
+            equal(result['packet_disk'],None);equal(packet['classification'],'observation_refused')
+            equal(error.product_packet_storage['published'],False)
+            equal(error.product_capture_manifest['controller_owner']['finalization_complete'],True)
+            equal('packet_publication_error' in packet,True)
+        check('packet publication failure retains primary and owner custody: '+scenario,packet_failure)
+    def real_post_link_failure():
+        result=run_case('packet-real-post-link-failure');error=result['error'];packet=result['packet']
+        equal(isinstance(error,d.ProductCaptureRefusal),True);equal(result['closed'],True)
+        equal(packet['classification'],'observation_refused');equal(packet['packet_file_authoritative'],False)
+        equal(result['packet_disk']['classification'],'product_capture_data_valid')
+        equal(result['packet_disk']['packet_authority'],'caller_and_clean_publication_readback_required')
+        equal(result['packet_links'],2);equal(len(result['packet_temp_leftovers']),1)
+        equal(result['packet_storage']['temporary_removed'],False)
+        try:d.ownership.publication.readback(packet,packet['packet_path'],result['packet_storage'])
+        except (RuntimeError,OSError):pass
+        else:raise RuntimeError('I accepted non-authoritative packet bytes.')
+    check('real writer post-link failure leaves non-authoritative data and refused caller outcome',real_post_link_failure)
+    def ordinary_fatal_primary():
+        result=run_case('unclosed-owner-refusal');packet=result['packet']
+        equal(isinstance(result['error'],d.ownership.UnclosedOwnership),True)
+        equal(isinstance(result['fatal_primary'],Exception),True)
+        equal(result['owner_unclosed_at_raise'],True)
+        equal(result['fatal_manifest'],result['fatal_disk_manifest']);equal(len(result['fatal_handlers']),3)
+        equal(packet['cleanup_deadlines_ns']['sample'],result['state']['cleanup_calls']['sample'][0]['deadline_ns'])
+        equal(len(result['state']['cleanup_calls']['sample']),1)
+        equal(result['shutdown_end_ns']<=packet['cleanup_deadlines_ns']['sample']+10_000_000,True)
+        equal(packet['classification'],'observation_refused');equal(result['packet_disk'],packet)
+    check('ordinary primary cannot disguise fatal unclosed ownership',ordinary_fatal_primary)
     print(json.dumps(dict(kind='original_product_controller_real_pipe_model_controls',passed=len(results),
         native_execution=False,model_only=True,identity_and_report_readers_stubbed=False,descriptive_raw_report_valid=False,
         controls=results),indent=2))

@@ -1,0 +1,17 @@
+Review my #1298 cleanup/packet delta after approved component checkpoint435f739b49e178f206c73f7817bcbbcc8167c31a. Read PERSONA.md and listed files. Read/Glob/Grep only: no shell, execution, edits, MCP, network, delegation or nested agents. This is PARTIAL-COMPONENT source/data review only, no native execution/whole-main approval. Source snapshots before this delta are in shutdown-before-source/*.py.txt.
+Changes: finish_owned keeps ONE5s cleanup deadline per label across repeated/fallback calls, waits for delayed group kill/reap instead of immediate abandonment, then retains actual fatal UnclosedOwnership(BaseException) carrying a strong owner reference and primary failure if still unclosed. It never silently returns that state as an ordinary ProductCaptureRefusal. The future standalone main must have a fatal terminal shutdown contract; it is absent and cannot start another phase on that exception. Original natural parent300/10 after observer refusal is preserved; cancellation does not retime or resume the target. All forced captures remain refused.
+Shared publication.py factors the prior exact owner non-overwrite/fsync/hardlink writer; it adds explicit short-write/length checks and retains primary exceptions over temporary-unlink failure. Product and refused partial packets are published before return/raise; publication failure refuses and carries storage/manifest data without masking cancellation. The controller explicitly documents that default signals resume once owner.close restores handlers; a new signal can abort publication, and the future artifact reader MUST refuse missing packets. No claim of atomic completion across arbitrary process-ending signals or isolation is made.
+Expanded controls use real pipes/files with MODELED Popen/queues/signals only: delayed killed sampler, intentionally unclosed model with fatal owner held then recovered only after assertions, clean notice-before-later-EOF during ordinary refusal, persistent tick failures through original300, pre-store Popen failure, normal/refused packet file equality and write/cancellation failures. The previous cleanup_clock test seam accidentally patched a non-callable Clock object; this delta uses clock.now so fallback clock is actually exercised. Original assertions/deadlines are preserved. No product/helper/sampler executes locally. No workflow is installed or runs.
+Check for component correctness blockers, exception/owner retention, same-deadline behavior, publication semantics and model-test gaps. Keep full main/source/tool/SDK/provider/native fixture/same-job/readback gates separate. All cost/interior/CPU/original/adoption/release flags stay false. Listed files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+product_controller.py
+controller_owner.py
+publication.py
+check_publication.py
+check_product_controller.py
+check_teardown_deadline.py
+check_publication_cancel.py
+check_forensic_finalization.py
+observer_file.py
+controller_io.py
+process_pump.py
+current-postreport-product-controller-final-1298-review.json

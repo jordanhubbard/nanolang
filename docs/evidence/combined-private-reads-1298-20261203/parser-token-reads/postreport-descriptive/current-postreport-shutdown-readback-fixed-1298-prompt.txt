@@ -1,0 +1,21 @@
+Re-review my one blocking publication finding from current-postreport-shutdown-1298-review.json, plus the new source-admission preparation component. Read PERSONA.md and listed files. Read/Glob/Grep only; no shell, execution, edit, MCP, network, nested agents or delegation. This is partial source/data retention only, no native execution or whole-main approval.
+I choose Option B exactly: post-link unlink failure STILL RAISES, records published/nlink/temp path/removal/error, and marks the raised packet's on-disk file NON-AUTHORITATIVE. The on-disk packet itself ALWAYS says packet_authority=caller_and_clean_publication_readback_required. The new mandatory publication.readback compares actual caller bytes/hash, storage cleanliness, current nlink/regular dev/inode/size identity, absent temporary path and absence of .owned-capture-* leftovers. capture_product performs it before returning or raising a persisted ordinary refusal. A failed readback is a refused packet, with packet_file_authoritative=False and storage/manifest attached. A future ZIP reader MUST independently bind actual successful whole-main outcome plus retained caller/receipt, never trust a packet file alone. No directory fsync/crash-atomicity claim.
+The real writer is now exercised for post-link unlink failure in BOTH check_publication and check_product_controller, without a prewrite stub. Tests assert storage publishedTrue/errorNone/temp_removedFalse/nlink2, exact original disk bytes (may still be data_valid), raised classification refused, explicit non-authority and failed readback; after leftover removal a DIFFERENT caller outcome still refuses. Normal successful/refused packets read back exactly. Other new guards/tests preserve strong owner and primary; test delayed-cleanup and unclosed paths now assert one original cleanup deadline/call and return<=deadline+one10ms tick. Fatal cases include cancellation AND ordinary-exception primary, actual forensic file equality and installed handlers; they model no kernel PID and recover fake owners only after assertions. UnclosedOwnership is chained from its primary. Original parent300/10, helper/sample budgets and10ms coverage unchanged.
+New native_admission.py is a NON-EXECUTED positive-path preparation for future main: no CLI/restore/build/product. It requires debug mode, actual Darwin ARM64/fixed root, actual hosted env identity (explicitly custody data NOT attestation), actual productHEAD9d, frozen ProviderBinding definitions, frozen source_guard reused verbatim,1394source count and exact Git tree. unchanged rechecks job/env/HEAD/tree/source; read_provider uses original frozen provider with independent tree and checks before/after. Tests cover canonical identity/invalid inputs and EARLY HOST/ROOT REFUSAL ONLY, launch no Git/helper/product, and explicitly do NOT qualify native positive admission. Tool/SDK, restoration, native controls, same-job collector continuity, fatal standalone hard-exit contract, CLI/workflow/artifact reader remain absent and unapproved. No native build/run occurs; source/data models only. Do not accept absent integrations based on these components.
+Review for actual blockers in these deltas; distinguish future-main/native gates from partial-component correctness. All interior/CPU/cost/original/adoption/release flags remain false. Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-shutdown-1298-review.json
+native_admission.py
+check_native_admission.py
+provider_binding.py
+product_controller.py
+controller_owner.py
+publication.py
+check_publication.py
+check_product_controller.py
+check_teardown_deadline.py
+check_publication_cancel.py
+check_forensic_finalization.py
+observer_file.py
+controller_io.py
+process_pump.py
+current-postreport-product-controller-final-1298-review.json

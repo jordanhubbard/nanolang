@@ -21,12 +21,20 @@ import threading
 spec=importlib.util.spec_from_file_location("standalone_controller_io",Path(__file__).with_name("controller_io.py"))
 io=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(io)
+publication=io._load('owned_capture_publication','publication.py')
 
 
 class ControllerInterrupted(BaseException):
     def __init__(self, signum, label=None, manifest=None):
         super().__init__("I retain owned capture after controller interruption: "+str(signum))
         self.signum,self.label,self.manifest=signum,label,manifest
+
+
+class UnclosedOwnership(BaseException):
+    def __init__(self,owner,primary):
+        super().__init__('I retain unresolved owned processes; my standalone entry point must terminate this phase.')
+        self.owner,self.primary=owner,primary
+        self.manifest=owner.final_manifest
 
 
 class OwnedPump(io.capture.Pump):
@@ -340,32 +348,8 @@ class OwnedPump(io.capture.Pump):
         return copy.deepcopy(manifest)
 
     def _publish(self,path):
-        # I serialize before touching the destination and never overwrite it.
-        # The independent storage record binds these exact payload bytes; I do
-        # not put a self-referential checksum inside the JSON being checksummed.
-        temporary=None;primary=None
-        self._manifest_storage=dict(path=str(path),published=False,error=None)
-        try:
-            payload=(json.dumps(self._manifest,indent=2)+'\n').encode()
-            self._manifest_storage.update(bytes=len(payload),sha256=hashlib.sha256(payload).hexdigest())
-            with tempfile.NamedTemporaryFile(prefix='.owned-capture-',dir=Path(path).parent,delete=False) as stream:
-                temporary=Path(stream.name)
-                stream.write(payload);stream.flush();os.fsync(stream.fileno())
-                status=os.fstat(stream.fileno())
-                self._manifest_storage.update(device=status.st_dev,inode=status.st_ino)
-            os.link(temporary,path)
-            self._manifest_storage['published']=True
-        except BaseException as error:
-            primary=error
-            self._manifest_storage['error']=repr(error)
-            raise
-        finally:
-            if temporary is not None:
-                try:temporary.unlink()
-                except BaseException as error:
-                    self._manifest_storage['temporary_cleanup_error']=repr(error)
-                    if primary is None:raise
-                    primary.controller_temporary_cleanup_error=repr(error)
+        self._manifest_storage={}
+        publication.publish(self._manifest,path,self._manifest_storage)
 
     def close(self,*,allow_incomplete=False,manifest_path=None):
         self._open()

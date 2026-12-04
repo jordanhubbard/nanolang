@@ -14,7 +14,7 @@ def run_case(offset):
     now=[300*d.NS+offset];start=0
     class Owner:
         def __init__(self):
-            self.children={d.LABEL:dict(spawn_start_ns=start,spawn_returned_ns=100*d.NS,exit_notice=None)}
+            self.children={d.LABEL:dict(spawn_start_ns=start,spawn_returned_ns=100*d.NS,exit_notice=None,cleanup_decided=False)}
             self.terminal=False;self._owner_closed=False;self.ticks=0;self.cleanup_moments=[]
         def done(self,label):return self.terminal
         def failure_drain(self):return nullcontext()

@@ -1,0 +1,238 @@
+{
+  "kind": "original_product_controller_real_pipe_model_controls",
+  "passed": 57,
+  "native_execution": false,
+  "model_only": true,
+  "identity_and_report_readers_stubbed": false,
+  "descriptive_raw_report_valid": false,
+  "controls": [
+    {
+      "name": "single direct original command binds real readers and finalized modeled capture",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: late-report",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: query-stderr",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: changed-generation",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: sample-timeout",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: image-tamper",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: query-file-tamper",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: unterminated-stdout",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: unterminated-stderr",
+      "passed": true
+    },
+    {
+      "name": "deferred cancellation preserves its type while owned sample and parent finish",
+      "passed": true
+    },
+    {
+      "name": "original shadow override refuses before launching the command",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: late-image-interrupt",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: late-report-interrupt",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: late-close-interrupt",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: interrupt-over-refusal",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: cleanup-failure",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: sample-stderr",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: sample-nonzero",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: stale-report",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: symlink-report",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: hardlink-report",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: report-tamper-finalization",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: teardown-clock",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: nonempty-cache",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: missing-tool",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: nonexecutable-tool",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: symlink-obj",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: file-obj",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: stale-binding",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: bad-report-argv",
+      "passed": true
+    },
+    {
+      "name": "all inherited shadow prefixes refuse before product",
+      "passed": true
+    },
+    {
+      "name": "spawn-time cancellation retains exact ownership: pending-parent-cancel",
+      "passed": true
+    },
+    {
+      "name": "spawn-time cancellation retains exact ownership: pending-sampler-cancel",
+      "passed": true
+    },
+    {
+      "name": "spawn-time cancellation retains exact ownership: stored-sampler-cancel",
+      "passed": true
+    },
+    {
+      "name": "bounded product/refusal custody: missing-report",
+      "passed": true
+    },
+    {
+      "name": "bounded product/refusal custody: empty-report",
+      "passed": true
+    },
+    {
+      "name": "bounded product/refusal custody: oversize-report",
+      "passed": true
+    },
+    {
+      "name": "bounded product/refusal custody: forensic-publish-failure",
+      "passed": true
+    },
+    {
+      "name": "bounded product/refusal custody: sample-stdout-overflow",
+      "passed": true
+    },
+    {
+      "name": "bounded product/refusal custody: sample-stderr-overflow",
+      "passed": true
+    },
+    {
+      "name": "bounded product/refusal custody: compiler-stdout-overflow",
+      "passed": true
+    },
+    {
+      "name": "bounded product/refusal custody: compiler-stderr-overflow",
+      "passed": true
+    },
+    {
+      "name": "fallback waits for delayed killed sampler under one deadline",
+      "passed": true
+    },
+    {
+      "name": "unclosed ownership is fatal and retains actual owner/cancellation",
+      "passed": true
+    },
+    {
+      "name": "refused packet persists before raising: sample-timeout",
+      "passed": true
+    },
+    {
+      "name": "refused packet persists before raising: late-report",
+      "passed": true
+    },
+    {
+      "name": "refused packet persists before raising: late-image-interrupt",
+      "passed": true
+    },
+    {
+      "name": "refused packet persists before raising: pending-parent-cancel",
+      "passed": true
+    },
+    {
+      "name": "refused packet persists before raising: sample-stderr",
+      "passed": true
+    },
+    {
+      "name": "ordinary refusal allows clean notice-to-later-EOF natural reap",
+      "passed": true
+    },
+    {
+      "name": "persistent drain failure stays bounded and forces only after original deadline",
+      "passed": true
+    },
+    {
+      "name": "pre-store Popen failure retains consumed authorization and refused packet",
+      "passed": true
+    },
+    {
+      "name": "packet publication failure retains primary and owner custody: packet-publication-failure",
+      "passed": true
+    },
+    {
+      "name": "packet publication failure retains primary and owner custody: packet-failure-after-cancel",
+      "passed": true
+    },
+    {
+      "name": "packet publication failure retains primary and owner custody: packet-publication-cancel",
+      "passed": true
+    },
+    {
+      "name": "real writer post-link failure leaves non-authoritative data and refused caller outcome",
+      "passed": true
+    },
+    {
+      "name": "ordinary primary cannot disguise fatal unclosed ownership",
+      "passed": true
+    }
+  ]
+}
