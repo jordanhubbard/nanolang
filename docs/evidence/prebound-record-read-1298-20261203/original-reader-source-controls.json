@@ -1,0 +1,11 @@
+{
+  "reader_sha256": "c4b404e52ea2206639ca55994e8696251d415aefea47d64939a0920e0af82ce8",
+  "all_wrapper_assertions_preserved": true,
+  "frozen_reader_revision": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "frozen_reader_sha256": "daa881d001b02298ffe04b10cccd0e086937c43eb90ffa8a5bb057a2a7dd3fc8",
+  "frozen_reader_unchanged": true,
+  "identity_only_repin": true,
+  "exclusive_output_publication": true,
+  "native_product_execution": false,
+  "original_platform_accepted": false
+}
