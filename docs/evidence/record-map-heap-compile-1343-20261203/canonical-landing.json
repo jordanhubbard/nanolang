@@ -1,0 +1,17 @@
+{
+  "merge": "6895ea724da0b28c238dbf7a079cd91bb1863644",
+  "parents": [
+    "85f69c3040699cbb9a5f40e8732d897fe819f9e2",
+    "192a1aa1e2a335419151fe16b8a587986cc736ea"
+  ],
+  "qualified_source": "675bce594d77ca485ab47c5f7c30b751bb4c919b",
+  "qualified_receipt_tip": "192a1aa1e2a335419151fe16b8a587986cc736ea",
+  "merge_tree_equals_reviewed_tip_tree": true,
+  "qualified_source_tests_scripts_schema_make_workflows_unchanged": true,
+  "puck_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "final_tip_checks_success_or_skipped": true,
+  "canonical_branch": "work/5.1-current-packed-copy-1298-20261203",
+  "main_landed": false,
+  "release_accepted": false,
+  "all55_preserved": true
+}
