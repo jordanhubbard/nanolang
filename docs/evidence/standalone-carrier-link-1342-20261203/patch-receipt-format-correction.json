@@ -1,0 +1,7 @@
+{
+  "reason": "I encode raw patch context as JSON to preserve its exact bytes while satisfying whitespace checks.",
+  "product_source_changed": false,
+  "prior_check_reported_whitespace": true,
+  "prior_shell_continued_after_failed_check": true,
+  "correction": "I stop on command failures and require a clean whitespace check before qualification dispatch."
+}
