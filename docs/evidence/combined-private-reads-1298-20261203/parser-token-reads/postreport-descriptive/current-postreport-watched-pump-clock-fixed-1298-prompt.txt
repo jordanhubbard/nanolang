@@ -1,0 +1,35 @@
+Review only the final changes after the approved partial integration in current-postreport-watched-pump-fixed-1298-review.json.
+Use Read/Glob/Grep only. No shell, execution, edits, MCP, nested agents, delegation or network.
+This is a narrow source/data retention review, NOT whole-observer review and NOT native execution approval.
+Read docs/PERSONA.md and the prior review. Compare current process_pump.py and check_watched_pump.py to the exact
+source in watched-pump-before-clock-retention-fix.json. The changes address the review's clock-masking and slice-control advisories:
+_refuse_exit appends its irreversible marker BEFORE its fallible timestamp, records clock_error, then re-raises.
+The tick wrapper attempts every active watched row, tolerates logging failures whose refusal is already stored,
+and re-raises the ORIGINAL tick exception. Invalid timeout arguments deliberately refuse active capture.
+New controls inject a simultaneous selector/clock failure across two watched owners, data/EOF callback KeyboardInterrupt,
+a positive nonzero coverage slice, policies before/inside that slice, and a first-sliced-notice predecessor refusal.
+No historical clock, predecessor or origin is rewritten. Actual local source/data replays remain separate from this review.
+The only controller_owner.py change since that approved review is a docstring explaining cleanup-only refused watched
+rows: their eventual code is post-cleanup data, not proof of an unchanged natural product outcome. The full controller
+must still respect original product deadlines and bind the SAME finalized OwnedPump manifest before observation acceptance.
+Check these final changes for concrete blockers, exception/cancellation preservation and essential missing controls.
+Do not re-review unchanged optional concerns or demand native qualification at this source-only checkpoint.
+The complete provider/source/tool/image/SDK controller, native controls and whole-observer review remain required before
+workflow installation/hosted execution. No native/identity/observation/original-gate/adoption/release acceptance is granted.
+Relevant files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-watched-pump-fixed-1298-review.json
+watched-pump-before-clock-retention-fix.json
+current-postreport-watched-pump-1298-review.json
+watched-selector-before-fix.json
+process_pump.py
+controller_owner.py
+check_watched_pump.py
+check_process_pump.py
+check_controller_owner.py
+check_owner_fixture_integration.py
+exit_notice.py
+exit_window.py
+phase_window.py
+exit-origin-amendment.md
+exit-origin-design-binding.json
+current-postreport-exit-components-fixed-1298-review.json

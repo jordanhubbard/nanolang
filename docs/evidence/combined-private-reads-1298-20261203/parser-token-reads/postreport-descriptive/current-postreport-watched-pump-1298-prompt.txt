@@ -1,0 +1,36 @@
+Review my newly integrated watched Pump and actual standalone owner for issue #1298.
+Use only Read/Glob/Grep. No shell, execution, edits, MCP, nested agents, delegation or network tools.
+This is source/data integration review only. It is not whole-observer review and grants no native execution/workflow approval.
+Read docs/PERSONA.md and listed sources, checking the approved exit-origin amendment and prior component review.
+process_pump.py now opts the original parent into a native ExitNotice via observe_exit=True.
+Check immediate stored ownership before native registration or drain, retained failure ownership, strict real EOF and
+post-finalizer clocks, no ordinary reap before a valid notice and both successful finalizers, complete final custody,
+explicit cleanup permanently refusing observation while preserving historical origin or unavailable if none existed.
+Check live independent notice+2s and original300s bounds: both actual completed timestamps and pending waits must be
+checked before ordinary reap. A slow finalizer exposed a bug in the first integration draft; current _exit_budget
+explicitly validates actual EOF/processing timestamps before calling the pending-wait helper and before reap.
+Check selector timeout <=2ms and notice poll0; complete recorded iteration brackets/cadence through final EOF.
+Coverage is armed from actual dispatch, with earlier raw records preserved and late-consumed dispatch retrochecked;
+pre-dispatch compiler setup remains under the unchanged300s absolute bound, not a new10s setup deadline.
+Check build_exit_window derives parent/clocks/registration/pipes/reap/iterations from captured ownership, matches
+coverage to validated phase rows and calls the exact v2 checker. The child_pid input still requires the independent
+native query/identity context in the future full controller; no identity acceptance is granted here.
+Check actual controller_owner forensics/finalization and modeled owner cancellation/cleanup paths, plus compatibility
+with all original non-watched Pump/owner/fixture controls. Tests use real pipes with simulated Popen, queues and signals.
+No native product/helper runs locally. Native fixture/held-writer/CLOEXEC/OS-clock/signal controls and the complete
+provider/source/image/tool/SDK/native controller remain unfinished and mandatory before hosted execution.
+Identify concrete source/data blockers and missing essential controls in THIS integration, distinguishing future
+full-controller/native obligations from this partial checkpoint. Return the requested structured verdict.
+Read these files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+process_pump.py
+controller_owner.py
+check_watched_pump.py
+check_process_pump.py
+check_controller_owner.py
+check_owner_fixture_integration.py
+exit_notice.py
+exit_window.py
+phase_window.py
+exit-origin-amendment.md
+exit-origin-design-binding.json
+current-postreport-exit-components-fixed-1298-review.json

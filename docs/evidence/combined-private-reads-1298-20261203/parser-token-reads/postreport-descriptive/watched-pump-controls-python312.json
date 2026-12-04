@@ -1,0 +1,244 @@
+{
+  "kind": "watched_pump_real_pipe_modeled_queue_controls",
+  "passed": 59,
+  "native_execution": false,
+  "descriptive_raw_report_valid": false,
+  "controls": [
+    {
+      "name": "Popen and notice owners stored before registration or drain",
+      "passed": true
+    },
+    {
+      "name": "EOF before notice stays earlier and never reaps prematurely",
+      "passed": true
+    },
+    {
+      "name": "held writer reaches independent two-second live refusal",
+      "passed": true
+    },
+    {
+      "name": "held writer cannot turn reap or cleanup into drain origin",
+      "passed": true
+    },
+    {
+      "name": "notice and one finalized pipe still cannot reap",
+      "passed": true
+    },
+    {
+      "name": "watched non-group cleanup refuses before signaling",
+      "passed": true
+    },
+    {
+      "name": "watched parent requires group cleanup rather than an unreapable PID-only path",
+      "passed": true
+    },
+    {
+      "name": "cleanup does not consume a queued event to invent an origin",
+      "passed": true
+    },
+    {
+      "name": "registration race retains ownership and requires explicit cleanup",
+      "passed": true
+    },
+    {
+      "name": "invalid finalizer refuses watched tick",
+      "passed": true
+    },
+    {
+      "name": "finalizer failure prevents both complete capture and ordinary reap",
+      "passed": true
+    },
+    {
+      "name": "long finalizer refuses live capture",
+      "passed": true
+    },
+    {
+      "name": "actual finalizer completion cannot extend notice budget",
+      "passed": true
+    },
+    {
+      "name": "no-notice absolute live refusal",
+      "passed": true
+    },
+    {
+      "name": "no-notice wait is still capped at original300seconds",
+      "passed": true
+    },
+    {
+      "name": "actual late reap refuses",
+      "passed": true
+    },
+    {
+      "name": "post-poll reap clock cannot escape the original300second bound",
+      "passed": true
+    },
+    {
+      "name": "selector error remains refusal after later clean EOF and notice",
+      "passed": true
+    },
+    {
+      "name": "failed refusal clocks preserve the original exception and every watched owner",
+      "passed": true
+    },
+    {
+      "name": "data callback cancellation retains refusal without reap",
+      "passed": true
+    },
+    {
+      "name": "EOF callback cancellation retains refusal without reap",
+      "passed": true
+    },
+    {
+      "name": "foreign refuses watched tick",
+      "passed": true
+    },
+    {
+      "name": "Pump wiring retains foreign notice failure without reap",
+      "passed": true
+    },
+    {
+      "name": "error refuses watched tick",
+      "passed": true
+    },
+    {
+      "name": "Pump wiring retains error notice failure without reap",
+      "passed": true
+    },
+    {
+      "name": "duplicate refuses watched tick",
+      "passed": true
+    },
+    {
+      "name": "Pump wiring retains duplicate notice failure without reap",
+      "passed": true
+    },
+    {
+      "name": "failed-poll refuses watched tick",
+      "passed": true
+    },
+    {
+      "name": "Pump wiring retains failed-poll notice failure without reap",
+      "passed": true
+    },
+    {
+      "name": "Pump wiring retains interrupted-poll notice failure without reap",
+      "passed": true
+    },
+    {
+      "name": "armed cadence gap refuses",
+      "passed": true
+    },
+    {
+      "name": "actual armed iteration gaps remain in refusal evidence",
+      "passed": true
+    },
+    {
+      "name": "original compiler setup does not acquire a ten-second or cadence deadline",
+      "passed": true
+    },
+    {
+      "name": "late-consumed dispatch retains earlier gap refusal",
+      "passed": true
+    },
+    {
+      "name": "late dispatch admission checks retained earlier coverage",
+      "passed": true
+    },
+    {
+      "name": "builder rejects forged owned clock field",
+      "passed": true
+    },
+    {
+      "name": "builder refuses forced cleanup",
+      "passed": true
+    },
+    {
+      "name": "builder refuses incomplete owner",
+      "passed": true
+    },
+    {
+      "name": "builder refuses nonwatched owner",
+      "passed": true
+    },
+    {
+      "name": "builder refuses unarmed coverage",
+      "passed": true
+    },
+    {
+      "name": "builder refuses foreign dispatch",
+      "passed": true
+    },
+    {
+      "name": "builder refuses missing wait policies",
+      "passed": true
+    },
+    {
+      "name": "builder refuses unsafe selector_timeout_seconds",
+      "passed": true
+    },
+    {
+      "name": "builder refuses unsafe notice_poll_timeout_seconds",
+      "passed": true
+    },
+    {
+      "name": "builder derives exact v2 window from actual modeled ownership and pipe clocks",
+      "passed": true
+    },
+    {
+      "name": "builder rejects forged owned clock field",
+      "passed": true
+    },
+    {
+      "name": "builder refuses forced cleanup",
+      "passed": true
+    },
+    {
+      "name": "builder refuses incomplete owner",
+      "passed": true
+    },
+    {
+      "name": "builder refuses nonwatched owner",
+      "passed": true
+    },
+    {
+      "name": "builder refuses unarmed coverage",
+      "passed": true
+    },
+    {
+      "name": "builder refuses foreign dispatch",
+      "passed": true
+    },
+    {
+      "name": "builder refuses missing wait policies",
+      "passed": true
+    },
+    {
+      "name": "builder refuses unsafe selector_timeout_seconds",
+      "passed": true
+    },
+    {
+      "name": "builder refuses unsafe notice_poll_timeout_seconds",
+      "passed": true
+    },
+    {
+      "name": "builder validates a nonzero coverage slice and only its selected policy bounds",
+      "passed": true
+    },
+    {
+      "name": "first sliced notice keeps its real outside predecessor and refuses",
+      "passed": true
+    },
+    {
+      "name": "first-sliced notice ambiguity refuses without rewriting history",
+      "passed": true
+    },
+    {
+      "name": "real standalone owner retains watched final custody",
+      "passed": true
+    },
+    {
+      "name": "real standalone owner keeps registration through deferred cancellation and cleanup",
+      "passed": true
+    }
+  ]
+}

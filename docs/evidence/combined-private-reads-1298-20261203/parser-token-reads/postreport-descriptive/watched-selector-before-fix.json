@@ -1,0 +1,7 @@
+{
+  "kind": "watched_selector_failure_reproduction",
+  "native_execution": false,
+  "selector_failure_observed": true,
+  "capture_complete": true,
+  "exit_refusals": []
+}

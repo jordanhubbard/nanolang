@@ -160,6 +160,8 @@ class OwnedPump(io.capture.Pump):
 
         The top-level controller chooses when cleanup is permitted. It must let
         the product's original parent/deadlines run after an observation refusal.
+        A refused watched row is cleanup-only: its eventual returncode is
+        post-cleanup data, not proof of an unmodified natural product outcome.
         I do not turn failed cleanup or missing terminal evidence into success.
         """
         self._open()
@@ -211,6 +213,7 @@ class OwnedPump(io.capture.Pump):
                 'spawn_returned_ns','terminal_ns','returncode','setup_error','channels','forced_actions',
                 'callback_errors','io_errors')}
             record['files']={}
+            record['exit_observation']=self.exit_evidence(row)
             for channel in row['outputs']:
                 path=self.directory/(label+'.'+channel)
                 file=dict(path=str(path),errors=[],whole_file_hash_not_claimed=True)
