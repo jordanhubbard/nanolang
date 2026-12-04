@@ -1,0 +1,4 @@
+{
+  "passed": false,
+  "error": "RuntimeError('I refuse incomplete or phase-crossing stack windows.')"
+}

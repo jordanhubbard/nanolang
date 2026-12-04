@@ -1,0 +1,39 @@
+{
+  "kind": "parser-token-stage2-reader-1322",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "3d5c9561e9c9e0f0b95c29e4c60819a07442719c",
+  "started_at": "2026-12-04T08:10:55.308786+00:00",
+  "seconds": 23.561332424986176,
+  "pid": 3138716,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "1425924147fb04820195f7286ac0b3a2ec3edebe99ced2134d9b892370d0531b",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-stage2-packet.py": "f54c864048ae47abaaeaf87d905d2bad1631a701b430847ccd5c54a67232c48c",
+    "docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-stage2-reader.py": "e1944814efc12da8b027724178073220f5eeb2951ac5ea85af83c0cffd7bca7b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/stage2-reader-preparation.json": "8f42c5629eebdc141b2f9c14479605e30e97decf6fcd49e41e65cce31d8263ff",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/stage2-launch-admission.json": "1f1d0e842ce4cb36f369f0604c25c5241a31aedf458b2427b4e1bbc0525f65dc",
+    "docs/evidence/compound-list-portable-1322-20261202/readback.py": "4e34250f5ec9a9383241b430e38b1e081c08e691bcad0723c190726d43c7f9d0"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-stage2-packet.py": "f54c864048ae47abaaeaf87d905d2bad1631a701b430847ccd5c54a67232c48c",
+    "docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-stage2-reader.py": "e1944814efc12da8b027724178073220f5eeb2951ac5ea85af83c0cffd7bca7b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/stage2-reader-preparation.json": "8f42c5629eebdc141b2f9c14479605e30e97decf6fcd49e41e65cce31d8263ff",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/stage2-launch-admission.json": "1f1d0e842ce4cb36f369f0604c25c5241a31aedf458b2427b4e1bbc0525f65dc",
+    "docs/evidence/compound-list-portable-1322-20261202/readback.py": "4e34250f5ec9a9383241b430e38b1e081c08e691bcad0723c190726d43c7f9d0"
+  },
+  "sources_unchanged": true
+}

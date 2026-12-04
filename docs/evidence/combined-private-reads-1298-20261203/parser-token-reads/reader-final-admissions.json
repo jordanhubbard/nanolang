@@ -1,0 +1,22 @@
+{
+  "cpu_refusal_reader": {
+    "source_review": "parser-token-cpu-refusal-reader-1298",
+    "sha256": "b4eacd92ccbae0397835b32024dc9cffe8e37715db12545076c6644985645267",
+    "refusal_replay_passed": true,
+    "negative_controls": 17,
+    "accepted_cpu_observation": false
+  },
+  "stage2_reader": {
+    "source_review": "parser-token-stage2-reader-1322",
+    "sha256": "f54c864048ae47abaaeaf87d905d2bad1631a701b430847ccd5c54a67232c48c",
+    "four_full_readbacks_passed": true,
+    "negative_controls": 14,
+    "frozen_assertions_per_packet": 141
+  },
+  "preparation_pending_flags_retained_as_historical": true,
+  "post_report_proposal_design_review_pending": true,
+  "post_report_observer_implemented": false,
+  "original_platform_accepted": false,
+  "adopted": false,
+  "release_accepted": false
+}

@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-12-04T07:56:47.131854+00:00",
+  "run_terminal": true,
+  "archives": [
+    {
+      "id": 15820990496,
+      "size": 83286504,
+      "sha256": "aefdea05457fd52fdbf75b484e722b4255abe17cab5ef7842761982b422b012d"
+    }
+  ],
+  "acceptance": false
+}

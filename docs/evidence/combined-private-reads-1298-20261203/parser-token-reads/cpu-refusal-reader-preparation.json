@@ -1,0 +1,43 @@
+{
+  "reader_sha256": "b4eacd92ccbae0397835b32024dc9cffe8e37715db12545076c6644985645267",
+  "frozen_reader_sha256": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+  "frozen_assertion_count": 81,
+  "replacements": {
+    "08e38a2a83a6981ababd0f587c5d19676a07e0c6": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+    "e6ec2c54e954291724d3b3641576690896760f48": "e70196c438edda49d3aa3c2ec22b63a438c5c75b",
+    "47181098539": "47292514764",
+    "144520263650": "144904060765",
+    "05d2f7c7cfc613bf2714421f4ac2f23aed50a14dafaccdfea17e1d83caa72880": "493e7b7d01a5b6c85155cf87f98a810ca317c56956853ec1e9ae53d25d7e7564",
+    "private-value-cpu-": "parser-token-cpu-",
+    "ci_private_value_cpu.py": "ci_parser_token_cpu.py",
+    "73685057": "73707837",
+    "15761473180": "15820490186",
+    "47171708592": "47286700403",
+    "144486543324": "144884986932",
+    "--refused-identity": "--refused-window",
+    "refused_identity": "refused_window",
+    "I refuse failed CPU identity reads before child exit.": "I refuse incomplete or phase-crossing stack windows."
+  },
+  "replacement_counts": {
+    "08e38a2a83a6981ababd0f587c5d19676a07e0c6": 1,
+    "e6ec2c54e954291724d3b3641576690896760f48": 1,
+    "47181098539": 1,
+    "144520263650": 1,
+    "05d2f7c7cfc613bf2714421f4ac2f23aed50a14dafaccdfea17e1d83caa72880": 1,
+    "private-value-cpu-": 1,
+    "ci_private_value_cpu.py": 2,
+    "73685057": 1,
+    "15761473180": 1,
+    "47171708592": 1,
+    "144486543324": 1,
+    "--refused-identity": 1,
+    "refused_identity": 5,
+    "I refuse failed CPU identity reads before child exit.": 2
+  },
+  "refusal_classification_only": true,
+  "changed_expected_refusal_text_at_two_exact_sites": true,
+  "legacy_refusal_flag_renamed_for_window": true,
+  "all_identity_source_provider_tool_image_sdk_and_supervision_guards_preserved": true,
+  "source_review_pending": true,
+  "accepted_cpu_observation": false
+}

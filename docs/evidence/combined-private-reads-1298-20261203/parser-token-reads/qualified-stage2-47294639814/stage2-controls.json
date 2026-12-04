@@ -1,0 +1,165 @@
+{
+  "all_14_specific_controls_pass": true,
+  "controls": [
+    {
+      "case": "extra-abbrev-output",
+      "reader_exit": 1,
+      "expected_guard": "assert len(sys.argv)==",
+      "expected_frame": 8,
+      "actual_frames": [
+        8
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "abbrev-platform",
+      "reader_exit": 1,
+      "expected_guard": "assert len(sys.argv)==",
+      "expected_frame": 8,
+      "actual_frames": [
+        8
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "equals",
+      "reader_exit": 1,
+      "expected_guard": "assert len(sys.argv)==",
+      "expected_frame": 8,
+      "actual_frames": [
+        8
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "duplicate",
+      "reader_exit": 1,
+      "expected_guard": "assert len(sys.argv)==",
+      "expected_frame": 8,
+      "actual_frames": [
+        8
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "unknown",
+      "reader_exit": 1,
+      "expected_guard": "assert len(sys.argv)==",
+      "expected_frame": 8,
+      "actual_frames": [
+        8
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "existing",
+      "reader_exit": 1,
+      "expected_guard": "assert not os.path.lexists",
+      "expected_frame": 11,
+      "actual_frames": [
+        11
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "dangling",
+      "reader_exit": 1,
+      "expected_guard": "assert not os.path.lexists",
+      "expected_frame": 11,
+      "actual_frames": [
+        11
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "late-existing",
+      "exclusive_publication_refused_overwrite": true,
+      "passed": true
+    },
+    {
+      "case": "late-dangling",
+      "exclusive_publication_refused_overwrite": true,
+      "passed": true
+    },
+    {
+      "case": "single-publication",
+      "exclusive_publication_refused_overwrite": true,
+      "passed": true
+    },
+    {
+      "case": "provider-job",
+      "reader_exit": 1,
+      "expected_guard": "provider['id'] == args.provider_job",
+      "expected_frame": 194,
+      "actual_frames": [
+        322,
+        194
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true,
+      "derived_archive": {
+        "bytes": 185892880,
+        "sha256": "sha256:5f86c284cdde874f1423a6db4f3e347741aca2428d8860dc50c7005a0bd88b78"
+      }
+    },
+    {
+      "case": "stage1-byte",
+      "reader_exit": 1,
+      "expected_guard": "files['compiler.nvm'] == files['compiler-stage1.nvm']",
+      "expected_frame": 207,
+      "actual_frames": [
+        322,
+        207
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true,
+      "derived_archive": {
+        "bytes": 185892891,
+        "sha256": "sha256:f0fd6caeca9801f74e20aa2c768d886b0c293efdb273bc75f52002b5f5b32059"
+      }
+    },
+    {
+      "case": "source-digest",
+      "reader_exit": 1,
+      "expected_guard": "archive.read(markers[0]) == files['original-bootstrap.json']",
+      "expected_frame": 214,
+      "actual_frames": [
+        322,
+        214
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true,
+      "derived_archive": {
+        "bytes": 185892891,
+        "sha256": "sha256:daba2ee39aa44a4ff21302e286bdc7a60f7649b4a970b4b383f4a37c3fff3d9c"
+      }
+    },
+    {
+      "case": "late-machine",
+      "reader_exit": 1,
+      "expected_guard": "struct.unpack_from('<I', data, 4)[0] == 0x0100000c",
+      "expected_frame": 37,
+      "actual_frames": [
+        37
+      ],
+      "report_absent_or_original_preserved": true,
+      "passed": true,
+      "derived_archive": {
+        "bytes": 185892891,
+        "sha256": "sha256:a0192aa31c531ecb9d6052db358b846a81399b6cb80609311705194e93084cbe"
+      }
+    }
+  ],
+  "scratch": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-stage2-run-47294639814/parser-stage2-controls-39yuaab8",
+  "reader_sha256": "f54c864048ae47abaaeaf87d905d2bad1631a701b430847ccd5c54a67232c48c",
+  "harness_sha256": "8dda5691cae1d11cab50f43bd398c61bc7bd25977b5b37cfb5163aa6ee1a5e65",
+  "native_execution": false,
+  "full_platform_accepted": false
+}
