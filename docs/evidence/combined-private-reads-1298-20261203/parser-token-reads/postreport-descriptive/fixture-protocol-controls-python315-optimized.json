@@ -1,0 +1,371 @@
+{
+  "kind": "owned_fixture_protocol_data_controls",
+  "passed": 91,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "live complete ordered protocol",
+      "passed": true
+    },
+    {
+      "name": "live every byte fragmented",
+      "passed": true
+    },
+    {
+      "name": "alarm complete ordered protocol",
+      "passed": true
+    },
+    {
+      "name": "alarm every byte fragmented",
+      "passed": true
+    },
+    {
+      "name": "nonfatal complete ordered protocol",
+      "passed": true
+    },
+    {
+      "name": "nonfatal every byte fragmented",
+      "passed": true
+    },
+    {
+      "name": "x exit note is nested inside command bracket",
+      "passed": true
+    },
+    {
+      "name": "returned transcript cannot mutate decoder state",
+      "passed": true
+    },
+    {
+      "name": "foreign ready parent201",
+      "passed": true
+    },
+    {
+      "name": "foreign ready controller101",
+      "passed": true
+    },
+    {
+      "name": "foreign ready child200",
+      "passed": true
+    },
+    {
+      "name": "foreign ready childTrue",
+      "passed": true
+    },
+    {
+      "name": "changed ready kind",
+      "passed": true
+    },
+    {
+      "name": "integer nonfatal flag",
+      "passed": true
+    },
+    {
+      "name": "duplicate ready",
+      "passed": true
+    },
+    {
+      "name": "unsolicited command acknowledgment",
+      "passed": true
+    },
+    {
+      "name": "foreign acknowledgment command",
+      "passed": true
+    },
+    {
+      "name": "bad g acknowledgment valid",
+      "passed": true
+    },
+    {
+      "name": "bad g acknowledgment reaped",
+      "passed": true
+    },
+    {
+      "name": "bad g acknowledgment wait_status",
+      "passed": true
+    },
+    {
+      "name": "bad g acknowledgment wait_status",
+      "passed": true
+    },
+    {
+      "name": "bad g acknowledgment after_ns",
+      "passed": true
+    },
+    {
+      "name": "ack before actual owner write",
+      "passed": true
+    },
+    {
+      "name": "receive before write return",
+      "passed": true
+    },
+    {
+      "name": "repeated owner write",
+      "passed": true
+    },
+    {
+      "name": "two outstanding commands",
+      "passed": true
+    },
+    {
+      "name": "timer before handshake",
+      "passed": true
+    },
+    {
+      "name": "nonfatal command in live fixture",
+      "passed": true
+    },
+    {
+      "name": "duplicate nonfatal acknowledgment request",
+      "passed": true
+    },
+    {
+      "name": "bad exit note event_pid",
+      "passed": true
+    },
+    {
+      "name": "bad exit note child",
+      "passed": true
+    },
+    {
+      "name": "bad exit note event_filter",
+      "passed": true
+    },
+    {
+      "name": "bad exit note flags",
+      "passed": true
+    },
+    {
+      "name": "bad exit note fflags",
+      "passed": true
+    },
+    {
+      "name": "bad exit note count",
+      "passed": true
+    },
+    {
+      "name": "bad exit note last_no_event_ns",
+      "passed": true
+    },
+    {
+      "name": "duplicate exit note",
+      "passed": true
+    },
+    {
+      "name": "exit acknowledgment without native note",
+      "passed": true
+    },
+    {
+      "name": "nested note outside command interval",
+      "passed": true
+    },
+    {
+      "name": "unexplained exit in live fixture",
+      "passed": true
+    },
+    {
+      "name": "bad reap status",
+      "passed": true
+    },
+    {
+      "name": "alarm requires SIGALRM wait status",
+      "passed": true
+    },
+    {
+      "name": "unclean finish valid",
+      "passed": true
+    },
+    {
+      "name": "unclean finish forced_cleanup",
+      "passed": true
+    },
+    {
+      "name": "unclean finish reaped",
+      "passed": true
+    },
+    {
+      "name": "unclean finish wait_status",
+      "passed": true
+    },
+    {
+      "name": "finish without owner quit",
+      "passed": true
+    },
+    {
+      "name": "live command after reap",
+      "passed": true
+    },
+    {
+      "name": "e cannot explain death in live without armed default alarm",
+      "passed": true
+    },
+    {
+      "name": "e cannot explain death in nonfatal without armed default alarm",
+      "passed": true
+    },
+    {
+      "name": "e cannot explain death in alarm without armed default alarm",
+      "passed": true
+    },
+    {
+      "name": "armed alarm note nested inside e is accepted",
+      "passed": true
+    },
+    {
+      "name": "armed alarm note after owner e write but before native e is accepted",
+      "passed": true
+    },
+    {
+      "name": "partially overlapping alarm e bracket refuses",
+      "passed": true
+    },
+    {
+      "name": "default alarm cannot exit before its conservative100ms bound",
+      "passed": true
+    },
+    {
+      "name": "exit note under outstanding g refuses",
+      "passed": true
+    },
+    {
+      "name": "exit note under outstanding h refuses",
+      "passed": true
+    },
+    {
+      "name": "exit note under outstanding z refuses",
+      "passed": true
+    },
+    {
+      "name": "exit note under outstanding a refuses",
+      "passed": true
+    },
+    {
+      "name": "exit note under outstanding r refuses",
+      "passed": true
+    },
+    {
+      "name": "coalesced exit note and command acknowledgment preserve nesting",
+      "passed": true
+    },
+    {
+      "name": "per-line offsets and hashes cover exactly all raw stdout",
+      "passed": true
+    },
+    {
+      "name": "partial protocol flags keep exit stderr and termination unchecked",
+      "passed": true
+    },
+    {
+      "name": "JSON whitespace and escape spelling deliberately accepted with raw custody",
+      "passed": true
+    },
+    {
+      "name": "complete rows without finished refuse at EOF",
+      "passed": true
+    },
+    {
+      "name": "bytes after finished refuse even without LF",
+      "passed": true
+    },
+    {
+      "name": "trailing partial line coalesced after finish refuses",
+      "passed": true
+    },
+    {
+      "name": "write after quit refuses",
+      "passed": true
+    },
+    {
+      "name": "bad owner write bracket 140:139",
+      "passed": true
+    },
+    {
+      "name": "bad write failure stays sticky 140",
+      "passed": true
+    },
+    {
+      "name": "bad owner write bracket 129:140",
+      "passed": true
+    },
+    {
+      "name": "bad write failure stays sticky 129",
+      "passed": true
+    },
+    {
+      "name": "partial delivered stdout prevents a new owner write",
+      "passed": true
+    },
+    {
+      "name": "feed before independent spawn refuses",
+      "passed": true
+    },
+    {
+      "name": "BaseException refusal stays sticky",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 0",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 1",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 2",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 3",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 4",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 5",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 6",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 7",
+      "passed": true
+    },
+    {
+      "name": "raw refusal 8",
+      "passed": true
+    },
+    {
+      "name": "unterminated stdout EOF refuses",
+      "passed": true
+    },
+    {
+      "name": "failure stays sticky",
+      "passed": true
+    },
+    {
+      "name": "data after EOF refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate EOF refuses",
+      "passed": true
+    },
+    {
+      "name": "reversed receive refuses",
+      "passed": true
+    },
+    {
+      "name": "total stdout bound refuses",
+      "passed": true
+    },
+    {
+      "name": "event row bound refuses",
+      "passed": true
+    }
+  ]
+}

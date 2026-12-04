@@ -1,0 +1,94 @@
+{
+  "kind": "controller_fixture_real_pipe_model_controls",
+  "passed": 21,
+  "real_pipe_IO": true,
+  "Popen_owners_and_fixture_native_events_simulated": true,
+  "native_execution": false,
+  "PID_signaling": false,
+  "controls": [
+    {
+      "name": "ready derives parent from independent simulated Popen",
+      "passed": true
+    },
+    {
+      "name": "write backpressure continues pumping before one successful write",
+      "passed": true
+    },
+    {
+      "name": "handshake acknowledgment binds actual write",
+      "passed": true
+    },
+    {
+      "name": "integrated protocol reaches full EOF and actual simulated exit0",
+      "passed": true
+    },
+    {
+      "name": "model receives exactly one successful byte per command",
+      "passed": true
+    },
+    {
+      "name": "integrated transcript remains data only",
+      "passed": true
+    },
+    {
+      "name": "session refuses use after clean quit",
+      "passed": true
+    },
+    {
+      "name": "invalid quit refuses before actual pipe write",
+      "passed": true
+    },
+    {
+      "name": "invalid quit sends no byte",
+      "passed": true
+    },
+    {
+      "name": "short command write refuses",
+      "passed": true
+    },
+    {
+      "name": "failed command makes session sticky",
+      "passed": true
+    },
+    {
+      "name": "unexpected fixture stderr refuses",
+      "passed": true
+    },
+    {
+      "name": "protocol callback failure prevents command success",
+      "passed": true
+    },
+    {
+      "name": "protocol refusal remains captured",
+      "passed": true
+    },
+    {
+      "name": "expired ready refuses even if data is available",
+      "passed": true
+    },
+    {
+      "name": "query collector retains bytes without treating them as identity",
+      "passed": true
+    },
+    {
+      "name": "query collector independently binds helper PID and exit2",
+      "passed": true
+    },
+    {
+      "name": "query collection bracket is complete and positive",
+      "passed": true
+    },
+    {
+      "name": "expired query cannot spawn",
+      "passed": true
+    },
+    {
+      "name": "expired query leaves no new owner",
+      "passed": true
+    },
+    {
+      "name": "all modeled threads finish without errors",
+      "passed": true
+    }
+  ]
+}

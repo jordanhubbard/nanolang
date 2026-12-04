@@ -1,0 +1,56 @@
+{
+  "kind": "partial_owned_protocol_controller_adapter_checkpoint",
+  "product_source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "prior_pushed_checkpoint": "e055540fb080120bd452111d65f33adaf32f59df",
+  "source_review_verdict": "approve_partial_retention_only",
+  "sources_match_actual_review": true,
+  "protocol_controls": {
+    "python315": 91,
+    "python312": 91,
+    "optimized315": 91
+  },
+  "adapter_controls": {
+    "python315": 21,
+    "python312": 21,
+    "optimized315": 21
+  },
+  "review_executed_controls": false,
+  "native_fixture_and_Popen_events_simulated": true,
+  "real_python_pipe_IO": true,
+  "native_processes_launched": false,
+  "PID_signaling": false,
+  "complete_top_level_controller": false,
+  "whole_observer_execution_approved": false,
+  "workflow_installed": false,
+  "descriptive_raw_report_valid": false,
+  "original_gate_acceptance": false,
+  "speedup_accepted": false,
+  "adopted": false,
+  "release_accepted": false,
+  "sha256": {
+    "fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "check_fixture_protocol.py": "7d23feb2e74815ca68d49a282b4b4a52bc34d62430aededb574ccfda5d542912",
+    "controller_io.py": "1b1400e40812f0a361ccf8278b507e66313205f8c2fa39ebc62c8ee5c69fb56d",
+    "check_controller_io.py": "2656d70ee0e14dffef99448b042d116fe53842911583cf38963bc4aa463e3ae9",
+    "fixture-protocol-controls-python315.json": "4f76fb3e64cc80cecd16242afc51591146136a071ee9af0ef0ef3d81c501d809",
+    "fixture-protocol-controls-python312.json": "4f76fb3e64cc80cecd16242afc51591146136a071ee9af0ef0ef3d81c501d809",
+    "fixture-protocol-controls-python315-optimized.json": "4f76fb3e64cc80cecd16242afc51591146136a071ee9af0ef0ef3d81c501d809",
+    "controller-io-controls-python315.json": "0f2e8ae4fa8fbda304abfb08261c3ad5694b8d95def510d686c29474af199127",
+    "controller-io-controls-python312.json": "0f2e8ae4fa8fbda304abfb08261c3ad5694b8d95def510d686c29474af199127",
+    "controller-io-controls-python315-optimized.json": "0f2e8ae4fa8fbda304abfb08261c3ad5694b8d95def510d686c29474af199127",
+    "fixture-protocol-before-review-fixes.json": "0df3739527bb8414a4ecba7b8fbc29b092f7fd5cc98739db0663d7529d95bb63",
+    "fixture-protocol-initial64-controls.json": "c56b1d602d400325219f43c86294d7c2bbd3be22070f2e928e9d3cd1516eaf0b",
+    "current-postreport-fixture-protocol-1298-invocation.json": "c07a3fc8543ac7f79ad2e53a9ab82f283cd072f69c81c7dc9cf421fb20502f45",
+    "current-postreport-fixture-protocol-1298-review.json": "09abaef3e096043f169871ef2b227441feedad30fd1991e91146c164d9d092fc",
+    "native-controller-integration.md": "d8ac90b3a892b2de99f9eda1c699fc8f96992db49c75e55a60bedee05099d7ac"
+  },
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_fixture_protocol.py": "7d23feb2e74815ca68d49a282b4b4a52bc34d62430aededb574ccfda5d542912",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py": "1b1400e40812f0a361ccf8278b507e66313205f8c2fa39ebc62c8ee5c69fb56d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_controller_io.py": "2656d70ee0e14dffef99448b042d116fe53842911583cf38963bc4aa463e3ae9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned_fixture.c": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "3ae2fbba6904077b0eb9d22701b74a35876b553d637f72e80a6b534fc23b4b78"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "current-postreport-fixture-protocol-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "e055540fb080120bd452111d65f33adaf32f59df",
+  "started_at": "2026-12-04T13:30:58.328588+00:00",
+  "seconds": 187.13726727000903,
+  "pid": 1001368,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "48fa9edfd801c1ca503025cb061faa6236684b11a14d2e8a6f563322394ae0af",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_protocol.py": "05b0d0a9d4905f2b822b0a0cf0b5591a59a596b4d190b09db39ad2e3bb727a03",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_fixture_protocol.py": "e51bd801b4587bf4ac40ce012b4c0366aac417548b9bba14890be0a2abf4b2d6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned_fixture.c": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_protocol.py": "05b0d0a9d4905f2b822b0a0cf0b5591a59a596b4d190b09db39ad2e3bb727a03",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_fixture_protocol.py": "e51bd801b4587bf4ac40ce012b4c0366aac417548b9bba14890be0a2abf4b2d6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned_fixture.c": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46"
+  },
+  "sources_unchanged": true
+}
