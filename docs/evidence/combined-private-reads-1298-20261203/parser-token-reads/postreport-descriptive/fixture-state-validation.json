@@ -79,6 +79,7 @@
     "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_fixture_states.py": "17e50472ce3dda6aea16bbb69fbd78b77b7648d00490dba4ca699e0fceea0c02"
   },
   "post_review_advisory_modified_files": [
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned-fixture-protocol.md",
     "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py",
     "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_fixture_states.py"
   ],
@@ -88,5 +89,16 @@
   "controller_implemented": false,
   "workflow_installed": false,
   "accepted_native_observation": false,
-  "known_unresolved_design_constraint": "Apple sample executable path redaction; literal path requirement not relaxed"
+  "known_unresolved_design_constraint": "Apple sample executable path redaction; literal path requirement not relaxed",
+  "current_guarded_source_hashes": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design.md": "cd0c2c097c25a1d349c753257781febb05622cc1103fc2ff64b2df0b86d5c0db",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py": "dc1ca45a458942d72bc473d96602c248f0fb47343eab705bb71e7c59649e6ef1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/query_identity.c": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned_fixture.c": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned-fixture-protocol.md": "937aff77458a64e7c48d1e38d5c09fdd8af8ccda3083ee0e44c1fbe5bb681c31",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_fixture_states.py": "be18703710a61b4c720c62537447b84fd5109586aa227cf89115ad42e079e768"
+  }
 }
