@@ -1,0 +1,96 @@
+{
+  "product": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "qualification_head": "e3d953d010535191c3901e432ca7b13258490002",
+  "run": 47288653456,
+  "all_six_profiles_passed": true,
+  "full_packet_reader_passed": true,
+  "all_46_specific_corruption_controls_passed": true,
+  "original_corruption_controls": 40,
+  "added_parser_corruption_controls": 6,
+  "reader_sha256": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+  "harness_sha256": "2d00d8f1e779683ab177e04e4cce9b5ec03682497a3331f35633e58b67fc41f7",
+  "original_reader_nonidentity_assertions_preserved": 186,
+  "original_controller_assertions_preserved": 125,
+  "complete_archive_bytes": 1446727553,
+  "core_archive_bytes": 1424026780,
+  "capture_archive_bytes": 22700773,
+  "core_members": 3139,
+  "capture_members": 80,
+  "git_source_comparisons": 114747,
+  "parser_admission_verified_in_packets": 6,
+  "comparison_roles": 21,
+  "fixture_invocations": 294,
+  "original_eval_methods_per_profile": 134,
+  "original_alias_methods_per_route_per_profile": 11,
+  "archives": [
+    {
+      "id": 15819830052,
+      "name": "capture-assembler-names-Linux-X64-fca988240fa3",
+      "bytes": 5675193,
+      "sha256": "291669fcb3b2847a7bf872d3df3208c80c0a9bf4e724989e91bc52cab0c22fc6"
+    },
+    {
+      "id": 15819740879,
+      "name": "combined-private-reads-ubuntu-latest-clang-normal-e3d953d010535191c3901e432ca7b13258490002",
+      "bytes": 141898925,
+      "sha256": "ca862054afbf84e715a810e244e2f25ea57de02b3931004d57b0215ed464b092"
+    },
+    {
+      "id": 15819507779,
+      "name": "combined-private-reads-xcode-27-llvm-san-e3d953d010535191c3901e432ca7b13258490002",
+      "bytes": 168128810,
+      "sha256": "257ef9aa1e9cccfe1bf7243c8a51474558003307b6d89929f64a9659c86cd7eb"
+    },
+    {
+      "id": 15819352967,
+      "name": "combined-private-reads-ubuntu-latest-clang-san-e3d953d010535191c3901e432ca7b13258490002",
+      "bytes": 289965292,
+      "sha256": "dd12df51585fd48802c72ff1a30a56dec0bc182a25ab5b8baf4b8f9fbfeb7b89"
+    },
+    {
+      "id": 15819343250,
+      "name": "combined-private-reads-ubuntu-latest-gcc-san-e3d953d010535191c3901e432ca7b13258490002",
+      "bytes": 365202792,
+      "sha256": "5041a8a1cf0690acf57cb80ce093fdeee38eb4447093709e80a0178e7727fcaf"
+    },
+    {
+      "id": 15819295644,
+      "name": "capture-assembler-names-Linux-X64-d7c89842d5ce",
+      "bytes": 5675194,
+      "sha256": "eadfe5593607b43d3de04bc14ab76e99c0af3e06d202f3f4cfce247b161b24fc"
+    },
+    {
+      "id": 15819060671,
+      "name": "capture-assembler-names-Linux-X64-debec52b95d4",
+      "bytes": 5675192,
+      "sha256": "d5dfa14d1c171f6e728b135a4b6fe9d4154d37ae437ca5fb841eef194b6b4eae"
+    },
+    {
+      "id": 15818882643,
+      "name": "combined-private-reads-ubuntu-latest-gcc-normal-e3d953d010535191c3901e432ca7b13258490002",
+      "bytes": 370031633,
+      "sha256": "7cdea0ff45c9618cdd9a662af89104f74951987268aaa7abcbf7a4a888e7b688"
+    },
+    {
+      "id": 15818796374,
+      "name": "capture-assembler-names-Linux-X64-a65cac27bdd0",
+      "bytes": 5675194,
+      "sha256": "2753eaaa57864091cbb535c21e9c8507f3bda6d0df49394e09edede44db2e3b6"
+    },
+    {
+      "id": 15818781921,
+      "name": "combined-private-reads-xcode-27-cc-normal-e3d953d010535191c3901e432ca7b13258490002",
+      "bytes": 88799328,
+      "sha256": "ce01b027cde913aaeddf13416a8d30b3d172438e61bc989d0045d6f9c3b1412f"
+    }
+  ],
+  "official_archive_sizes_and_digests_rechecked_after_controls": true,
+  "native_parser_scope": "pinned-Git data replay; not an independently implemented native parser",
+  "assertion_refusal_scope": "I use the exact failing reader frame as primary evidence; message text corroborates it. My missing-admission control requires both module/lambda frames and the exact missing key.",
+  "command_route_environment_scope": "My pinned reviewed controller sets the two distinct route environments; commands.json does not separately retain child environment values.",
+  "original_full_platform_accepted": false,
+  "paired_speedup_accepted": false,
+  "adopted": false,
+  "release_accepted": false,
+  "native_execution_on_development_host": false
+}
