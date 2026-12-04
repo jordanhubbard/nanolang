@@ -562,3 +562,111 @@ def live_fixture_control(context,output):
     return dict(kind='native_live_fixture_source_result',data=data,prepared_context=after,
                 remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,
                 **{name:False for name in product.phase.FALSE_CLAIMS})
+
+
+def default_alarm_policy(ready):
+    """I admit only my known default-handler fixture policy, never arbitrary handlers."""
+    product.identity.require(type(ready) is dict and ready.get('event')=='owned-ready' and
+        ready.get('kind') in ('live','alarm') and ready.get('nonfatal_fixture') is False,
+        'I refuse a non-default alarm fixture policy')
+    return dict(default_alarm_fixture_policy=True,arbitrary_signal_handlers_inspected=False)
+
+
+def identity_fixture_control(context,output,*,kind):
+    """I assemble wrong-actual-parent or nonfatal-handler controls, without sampling.
+
+    I collect native packets unchanged and require positive live references and
+    exact negative reasons. Only future same-job native execution can qualify
+    these controls. I expose no entry point and grant no product admission.
+    """
+    require(type(kind) is str and kind in ('wrong-parent','nonfatal'),'an unknown identity control')
+    before=prepared_unchanged(context)
+    output=Path(output);output.mkdir(mode=0o700,exist_ok=False)
+    helper=Path(context['helpers']['query_identity']['path'])
+    executable=Path(context['helpers']['owned_fixture']['path'])
+    image=files.snapshot(executable,MAX_FILE,executable=True)[0]
+    disk,image_identity=product.image_before(executable,image)
+    environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
+                 if name in context['toolchain'].environment}
+    pump=owner.OwnedPump(output/'capture');fixtures=[];primary=None;data={};references={}
+    cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
+    try:
+        labels=('parent-a','parent-b') if kind=='wrong-parent' else ('nonfatal',)
+        for label in labels:
+            fixture=io.OwnedFixture(pump,label,executable,kind='live' if kind=='wrong-parent' else 'nonfatal',
+                cwd=context['source'].root,env=environment,observe_exit=True)
+            fixtures.append(fixture)
+            ready=fixture.ready(capture.now_ns()+2*NS)
+            start=fixture.command('g',capture.now_ns()+2*NS)
+            raw,query_context=fixture.query(label+'-pre',helper,capture.now_ns()+product.phase.REACTION_NS)
+            live=product.identity.validate_query(product.identity.parse_query(raw),**query_context)
+            references[label]=dict(ready=ready,start_command=start,pre_context=query_context,pre_live=live)
+        require(len({pid for f in fixtures for pid in (f.row['pid'],f.stream.ready['child'])})==2*len(fixtures),
+            'overlapping identity-control fixture generations')
+        if kind=='wrong-parent':
+            a,b=fixtures
+            policies=[default_alarm_policy(f.stream.ready) for f in fixtures]
+            raw,mixed_context=io.collect_query(pump,'wrong-parent-query',helper,parent_pid=a.row['pid'],
+                child_pid=b.stream.ready['child'],executable=executable,cwd=context['source'].root,
+                env=environment,deadline_ns=capture.now_ns()+product.phase.REACTION_NS,watched=list(labels))
+            packet=product.identity.parse_query(raw)
+            refusal=expected_refusal(lambda:product.identity.validate_query(packet,**mixed_context),'wrong child first BSD parent chain')
+            # I prove that this is the other owned live child, rather than a
+            # short read, changed image, recycled PID or unrelated helper failure.
+            before_ns,after_ns,whole_start,whole_end,path,parent,parent_bracket=product.identity._query_parent(packet,**mixed_context)
+            child,child_bracket=product.identity.process_read(packet['child'],b.stream.ready['child'],b.row['pid'],path,'foreign child')
+            require(parent==references[a.label]['pre_live']['generations']['parent'] and
+                child==references[b.label]['pre_live']['generations']['child'],'changed mixed-query generations')
+            require(before_ns<=whole_start<=parent_bracket[0]<parent_bracket[1]<=child_bracket[0]<child_bracket[1]<=whole_end<=after_ns,
+                'out-of-bracket wrong-parent reads')
+            data.update(mixed_context=mixed_context,refusal=refusal,actual_child_parent=b.row['pid'],
+                queried_parent=a.row['pid'],policies=policies,raw_query_rewritten=False)
+        else:
+            fixture=fixtures[0]
+            arm=fixture.command('z',capture.now_ns()+2*NS)
+            acknowledgment=fixture.command('a',capture.now_ns()+2*NS)
+            heartbeat=fixture.command('h',capture.now_ns()+2*NS)
+            require(fixture.stream.started and fixture.stream.armed and fixture.stream.acked and fixture.stream.note is None,
+                'an unacknowledged or exited nonfatal handler control')
+            refusal=expected_refusal(lambda:default_alarm_policy(fixture.stream.ready),'non-default alarm fixture policy')
+            data.update(arm=arm,handler_acknowledgment=acknowledgment,heartbeat=heartbeat,refusal=refusal,
+                policy_incompatible=True,arbitrary_signal_handlers_inspected=False)
+        # I prove the genuine ownership/generation again after the negative
+        # operation and before asking each original fixture parent to reap.
+        for fixture in fixtures:
+            raw,query_context=fixture.query(fixture.label+'-post',helper,capture.now_ns()+product.phase.REACTION_NS)
+            live=product.identity.validate_query(product.identity.parse_query(raw),**query_context,
+                expected_generations=references[fixture.label]['pre_live']['generations'])
+            references[fixture.label].update(post_context=query_context,post_live=live)
+        for fixture in fixtures:
+            commands={command:fixture.command(command,capture.now_ns()+2*NS) for command in ('x','r','q')}
+            references[fixture.label]['finish_commands']=commands
+    except BaseException as error:primary=error
+    try:
+        manifest=product.finish_owned(pump,None,cleanup)
+        if primary is None:
+            require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
+                'identity-control finalization errors')
+            require(all(row['capture_complete'] and row['returncode']==0 and not row['forced_actions'] and not row['callback_errors']
+                for row in manifest['processes']),'an incomplete or forced identity-control capture')
+            io.check_owner_manifest(pump,manifest,require_published=True)
+            publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)
+            custody={}
+            for fixture in fixtures:
+                guard=copy.deepcopy(disk)
+                product.image_after(executable,guard,fixture.row,image_identity)
+                custody[fixture.label]=dict(protocol=fixture.bind_capture(manifest),disk_guard=guard,
+                    independent_parent_exit=pump.exit_evidence(fixture.row))
+            data.update(references=references,fixture_custody=custody,owner_manifest_storage=pump.final_manifest_storage)
+    except BaseException as error:
+        if primary is None or not isinstance(error,Exception):primary=error
+    if not pump._owner_closed:primary=owner.UnclosedOwnership(pump,primary)
+    elif pump._pending_signal is not None:primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
+    if primary is not None:
+        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
+        raise primary
+    after=prepared_unchanged(context)
+    require(before==after,'changed prepared context across the native identity control')
+    return dict(kind='native_identity_fixture_source_result',control=kind,data=data,prepared_context=after,
+        remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,
+        **{name:False for name in product.phase.FALSE_CLAIMS})

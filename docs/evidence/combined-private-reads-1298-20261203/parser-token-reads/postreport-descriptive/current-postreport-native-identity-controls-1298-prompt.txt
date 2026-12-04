@@ -1,0 +1,24 @@
+Review my new PARTIAL source/data wrong-actual-parent and nonfatal-handler control implementation for #1298. Read docs/PERSONA.md in full first, native_controller.py additions default_alarm_policy/identity_fixture_control and check_native_identity_controls.py in full, and reached dependencies as needed. Read/Glob/Grep ONLY; no shell, execution, edits, MCP, network, delegation or nested agents. This is component source review, NOT whole-main or native execution approval.
+
+My approved design-with-exit-origin.md requires wrong actual parent and a known nonfatal SIGALRM fixture marked policy-incompatible before product admission. This delta creates two genuinely separately Popen-owned fixture parents for wrong-parent, validates own-child pre queries, issues the unchanged raw native query for parent A / child B, requires exact wrong-parent validator refusal, checks full actual child reads under B and same generations and query brackets, then own-child same-generation post queries. The nonfatal body runs g / pre / z / a / h / live-post, requires acknowledged handler and exact policy refusal; I claim no inspection of arbitrary handlers. Both bodies x/r/q each fixture, finalize via actual owner, bind raw/protocol/manifests, verify image/context and retain failures/cancellation/fatal owner state. No sampler or product launched by these two controls. The original live sampler control stays unchanged.
+
+The test uses real pipes, real identity/protocol/owner/publication readers, modeled Popen/PID signals/native packets and independent modeled per-parent queues. Prepared context is stubbed. It executes the actual new body, including short mixed read (must refuse for intended unrelated-reason guard), bad second BSD ppid, handler acknowledgment error, stopped post-child, changed generation, cancellation at stored Popen boundary, and manifest-readback failure. Counts derive from named executed assertions. No local native C preprocessing/compilation or native helper/product/sampler runs.
+
+Look for ownership leaks, raw-query/positive-reference gaps, wrong refusal reasons, helper return/timing/alias issues, accidental native calls in tests, cleanup exception priority, overclaims, same-context/hash continuity and policy guard correctness. Flag concrete blockers with required correction; advisories remain whole-main gates. Existing native matrix/default-alarm-mid-sample/forced-sampler/held-writer/kernel controls, pre-import reviewed manifest/import closure, resources/config/tool/SDK qualification, fatal main, independent artifact reader/CLI/workflow and whole-main review remain open. Original300/10,100/1800/100,2s/10ms and all false descriptive/cost/adoption/release flags remain. Runtime is not execution-approved.
+
+Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+native_controller.py
+check_native_identity_controls.py
+identity.py
+controller_io.py
+fixture_protocol.py
+fixture_checks.py
+controller_owner.py
+process_pump.py
+exit_notice.py
+product_controller.py
+publication.py
+owned_fixture.c
+query_identity.c
+design-with-exit-origin.md
+native-preparation-checkpoint.json

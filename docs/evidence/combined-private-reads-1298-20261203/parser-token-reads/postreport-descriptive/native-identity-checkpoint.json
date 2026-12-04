@@ -1,0 +1,81 @@
+{
+  "kind": "native_identity_controls_partial_source_checkpoint",
+  "previous_checkpoint": "60d086eccc6f21d4aed8f7afe727baf9b12cbe8b",
+  "product_source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "review": "current-postreport-native-identity-controls-1298-review.json",
+  "review_sha256": "34fac760cfd3a0264308efe31eeef0b8597ea99de45d70f2fa590decfd235304",
+  "invocation": "current-postreport-native-identity-controls-1298-invocation.json",
+  "invocation_sha256": "a32c3a0711e677aed190a836e9c23da5729112da28da0d7270025fd92e735fb0",
+  "verdict": "approve",
+  "blocking_findings": 0,
+  "review_scope": "Component source review only, by static Read/Grep. I read docs/PERSONA.md in full, default_alarm_policy and identity_fixture_control in native_controller.py, and check_native_identity_controls.py in full. For reached dependencies I read identity.py, controller_io.py, fixture_protocol.py, the process_pump.py and controller_owner.py parts these paths touch, and product_controller.py (image_before/after, finish_owned). I also read owned_fixture.c and query_identity.c, plus ThreadFreeProcess and check_identity.process. I did not execute or edit anything. This is not whole-main or native execution approval, and I did not review design-with-exit-origin.md or native-preparation-checkpoint.json. I found no concrete blocker in this delta. Read against the dependencies above, the argument shapes, refusal strings, command sequences, label rules, cleanup ordering and exception priority are consistent. The mixed query's helper return code is also enforced: _query_parent only allows 0, and the success-path manifest gate requires every process to exit 0.",
+  "advisories": [
+    {
+      "severity": "advisory",
+      "file": "native_controller.py (identity_fixture_control)",
+      "problem": "I do not see arm_exit_coverage anywhere in this control, unlike live_fixture_control, which arms it after 'g'. The fixtures are spawned with observe_exit=True, and the rows are published as 'independent_parent_exit' via pump.exit_evidence(). With coverage unarmed, exit_coverage_start_ns is None and exit_coverage_index is None, and the 10 ms dispatch-gap check at process_pump.py:443 does not run. The test only checks exit_origin_kind, so it cannot see this. The data could be read as qualifying exit coverage when it is only a registration and notice record.",
+      "requested_change": "Either arm coverage after each 'g' for parity with the live control, or label the data as registration/notice-only with coverage_armed=False, and make the independent artifact reader reject it as window evidence."
+    },
+    {
+      "severity": "advisory",
+      "file": "native_controller.py (identity_fixture_control, wrong-parent branch)",
+      "problem": "raw_query_rewritten=False is a constant and proves nothing. The mixed raw packet's bytes/sha256 (row['query_packet']), the independently derived foreign-child generation and the parent/child brackets are checked but not returned in data. Only the owner's file custody and the later artifact reader can bind them. The positive reference is also checked only against the in-memory pre_live tuples.",
+      "requested_change": "Return the mixed query's query_packet digest and the derived parent/child generations and brackets. Drop the constant, or derive it from comparing the owner's retained stdout sha256 for 'wrong-parent-query' with query_packet.sha256."
+    },
+    {
+      "severity": "advisory",
+      "file": "native_controller.py (identity_fixture_control, nonfatal branch; default_alarm_policy)",
+      "problem": "default_alarm_policy rejects through one combined predicate with one message. For the nonfatal fixture, a malformed ready row would produce the same expected refusal text as a genuine nonfatal_fixture=True row. FixtureStream already schema-checks ready, which mitigates this. The policy is also not yet wired into any product admission, and it relies on the fixture's self-reported ready row (kind/nonfatal_fixture). You disclaim inspecting arbitrary handlers, which is accurate.",
+      "requested_change": "Assert ready['kind']=='nonfatal' and ready['nonfatal_fixture'] is True before expecting the policy refusal. Add negative unit cases for default_alarm_policy: missing key, wrong event, wrong kind, non-dict. Keep default_alarm_policy not-yet-wired as a whole-main gate."
+    },
+    {
+      "severity": "advisory",
+      "file": "native_controller.py (identity_fixture_control, tail)",
+      "problem": "The final prepared_unchanged(context) and the before==after require sit after the owner is closed and outside the primary/cleanup handling. A failure there raises without native_control_cleanup or native_control_manifest attached. live_fixture_control has the same shape.",
+      "requested_change": "Wrap the final gate so any refusal gets the cleanup/manifest attachments (or handle it in the future main). Treat this as a whole-main gate."
+    },
+    {
+      "severity": "advisory",
+      "file": "native_controller.py (identity_fixture_control, wrong-parent branch)",
+      "problem": "The control calls the private product.identity._query_parent. That ties the control to an internal signature and the refusal ordering inside identity.py.",
+      "requested_change": "Expose a public identity helper for foreign-child decoding, or pin this use with the unit test."
+    },
+    {
+      "severity": "advisory",
+      "file": "check_native_identity_controls.py",
+      "problem": "Several guards the controller claims are never exercised: changed or out-of-bracket mixed-query generations (the 'changed mixed-query generations' and 'out-of-bracket wrong-parent reads' requires), a wrong-parent post-query generation change, a mixed helper rc=2, and an unrelated first-BSD failure other than the short read. 'No sampling command launched' is weak, since Process already raises on any unmodeled argv. The 'ack' failure is injected as an exception from the write seam, not as an invalid owned-command acknowledgment from the fixture protocol, so it does not exercise the protocol's refusal path. The test also patches the process-wide subprocess.Popen attribute through n.capture.subprocess. That is contained by the with-block, but it is not strictly local.",
+      "requested_change": "Add cases for mixed-query generation drift and a wrong-parent post-query generation change. Add an invalid-acknowledgment case (valid=false or a foreign command) for the nonfatal 'a'. Assert the exact set of launched argv[0] names instead of the sampler negative. Keep the Popen patch scoped as it is."
+    }
+  ],
+  "remaining_native_gates": [
+    "Existing native matrix, default-alarm-mid-sample, forced-sampler, held-writer and kernel controls",
+    "Pre-import reviewed manifest/import closure",
+    "Resources, config, tool and SDK qualification",
+    "Fatal main entry point",
+    "Independent artifact reader, CLI and workflow",
+    "Whole-main review",
+    "Actual same-job native execution of these two identity controls (wrong actual parent, nonfatal handler), which this source/pipe-model review cannot qualify",
+    "Wiring default_alarm_policy into product admission",
+    "Original 300 s / 10,100 / 1800 / 100, 2 s / 10 ms bounds and all false descriptive/cost/adoption/release flags unchanged; runtime is not execution-approved"
+  ],
+  "replay": "native-identity-replay.json",
+  "replay_sha256": "276826c238937c3d23c66cd97ed0cda8e1a8cef126f2b7116fbe74d2318cbda7",
+  "runs_count": 60,
+  "checks_count": 3576,
+  "reviewed_and_replayed_source_hashes_verified": true,
+  "retained_output_hashes_verified": true,
+  "exit_evidence_scope": "registration and notice only; coverage is not armed by these two controls",
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "whole_main_reviewed": false,
+  "workflow_installed": false,
+  "native_execution_approved": false,
+  "descriptive_raw_report_valid": false,
+  "accepted_interior_postreport": false,
+  "accepted_cleanup_cost": false,
+  "accepted_cpu_attribution": false,
+  "accepted_speedup": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}
