@@ -1,0 +1,27 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "source_review": "approve",
+  "all_reviewed_hashes_match": true,
+  "exact_workflow_sha256": "bd5c6e6d7c172ff94638c8a23f1922202c16024c2a79e8bc730be8af70acaa68",
+  "generator_cli_apply_to_isolated_two_file_stage": true,
+  "argv": [
+    "python3",
+    "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203/scripts/ci_combined_copy_census.py",
+    "--root",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-census-apply-jt077f0_",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-census-apply-jt077f0_/overlay",
+    "--apply"
+  ],
+  "apply_output_matches_both_recorded_hashes": true,
+  "actual_runtime_files_unchanged": true,
+  "old_control_and_counter_bodies_byte_identical": true,
+  "observed_raw_field_slots_are_not_memcpy_counts": true,
+  "independent_total_field_slot_invariant_not_measured": true,
+  "one_hosted_diagnostic_allowed": true,
+  "default_shadow_seconds": 10,
+  "command_seconds": 300,
+  "local_native_execution": false,
+  "accepted_original_emitter": false,
+  "accepted_speedup": false
+}

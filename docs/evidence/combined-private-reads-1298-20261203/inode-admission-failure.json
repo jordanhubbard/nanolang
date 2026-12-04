@@ -1,0 +1,25 @@
+{
+  "event": "I cannot create my Stage2 reader-control script: No space left on device",
+  "data_readers_four_roles_already_passed": true,
+  "mounted_volume": "/home/jkh/.local/share/fleet-migration/puck-volume",
+  "free_bytes_df": "135G",
+  "inodes_total": 16777216,
+  "inodes_used": 16777216,
+  "inodes_free": 0,
+  "root_filesystem_free_df": "1.4T",
+  "full_original_packets_preserved": true,
+  "local_native_execution": false,
+  "full_scope_blocked": false,
+  "small_recovery_state": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204",
+  "observed_later_free_inodes": [
+    5595,
+    10748
+  ],
+  "current_free_inodes": 4773,
+  "external_activity_not_attributed": true,
+  "archiving_or_deletion_for_recovery_performed": false,
+  "original_controls_directory_preserved": true,
+  "bounded_admission_requires_free_inodes_over_1000": true,
+  "ten_cli_output_and_four_packet_controls_completed": true,
+  "global_capacity_fix_claimed": false
+}

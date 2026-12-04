@@ -1,0 +1,37 @@
+{
+  "kind": "combined-private-stage2-reader-fixed-1322",
+  "cwd": "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+  "head": "235a306ec18b3c073bed20a640bb07d7a992a52d",
+  "started_at": "2026-12-04T06:08:57.840316+00:00",
+  "seconds": 57.09555796999484,
+  "pid": 2181753,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "91c45770872bb82f71180634056b0e584230f95f257841463ecad1fff022b308",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-stage2-reader.py": "e1944814efc12da8b027724178073220f5eeb2951ac5ea85af83c0cffd7bca7b",
+    "docs/evidence/combined-private-reads-1298-20261203/stage2-reader-preparation.json": "e63cbe97b4ac1918ae912fc494a0fc5dcbf6d49d16a0bb4ce12aec001cd001ca",
+    "docs/evidence/compound-list-portable-1322-20261202/readback.py": "4e34250f5ec9a9383241b430e38b1e081c08e691bcad0723c190726d43c7f9d0",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-stage2-reader.py": "e1944814efc12da8b027724178073220f5eeb2951ac5ea85af83c0cffd7bca7b",
+    "docs/evidence/combined-private-reads-1298-20261203/stage2-reader-preparation.json": "e63cbe97b4ac1918ae912fc494a0fc5dcbf6d49d16a0bb4ce12aec001cd001ca",
+    "docs/evidence/compound-list-portable-1322-20261202/readback.py": "4e34250f5ec9a9383241b430e38b1e081c08e691bcad0723c190726d43c7f9d0",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "sources_unchanged": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": 15814440071,
+  "node_id": "MDg6QXJ0aWZhY3QxNTgxNDQ0MDA3MQ==",
+  "name": "selfhosted-compound-stage2-xcode-27-raw-6da08eace402a19ebac72a3ea5d5fe3260b1d6a4-e7aa2fef54f3bbf05ef42425ff07150dd19eb9ba",
+  "size_in_bytes": 55111867,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15814440071",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15814440071/zip",
+  "expired": false,
+  "digest": "sha256:1308781e5fa396f933224cd24804161df7ed06857bbdab84f5414369f09198cf",
+  "created_at": "2026-12-04T06:00:20Z",
+  "updated_at": "2026-12-04T06:00:20Z",
+  "expires_at": "2026-12-18T06:00:15Z",
+  "workflow_run": {
+    "id": 47277728055,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-combined-private-reads-1298-20261203",
+    "head_sha": "e7aa2fef54f3bbf05ef42425ff07150dd19eb9ba"
+  }
+}

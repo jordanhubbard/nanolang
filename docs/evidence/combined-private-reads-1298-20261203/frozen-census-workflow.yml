@@ -1,0 +1,94 @@
+name: My exact receiver record-copy census
+on:
+  push:
+    branches: [work/5.1-prebound-copy-census-1298-20261203]
+    paths:
+      - '.github/workflows/prebound-copy-census.yml'
+      - 'scripts/ci_prebound_copy_census.py'
+      - 'scripts/ci_run_prebound_copy_census.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Corrected Linux controls47052876108 are independently accepted.
+        # First Darwin job144066228226 failed checkout before any observer execution.
+        os: [xcode-27]
+    name: My source-bound copy census (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 4712ae8e2e70f7f2b877f33cc417695f2e342f97
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Admit my original storage floor
+        run: |
+          python3 - <<'PY'
+          import os,shutil,tempfile
+          for path in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
+              usage=shutil.disk_usage(path)
+              assert usage.free>=20*1024**3 and usage.free/usage.total>=.10
+          PY
+      - name: Install my Darwin prerequisites
+        if: runner.os == 'macOS'
+        timeout-minutes: 20
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi llvm
+      - name: Select my diagnostic counter compiler without changing production PATH
+        if: runner.os == 'macOS'
+        run: |
+          python3 - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          prefix=Path(subprocess.check_output(['brew','--prefix','llvm'],text=True).strip())
+          compiler=prefix/'bin/clang'
+          assert compiler.is_file()
+          with open(os.environ['GITHUB_ENV'],'a') as stream:
+              stream.write('NANO_COUNTER_CC='+str(compiler)+'\n')
+          PY
+      - name: Select my qualified compiler and SDK
+        if: runner.os == 'macOS'
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Retain my exact observation controller
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OBSERVER_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p .test_output/current-copy-census
+          python3 - <<'PY'
+          import base64,hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path('.test_output/current-copy-census')
+          for name in ['ci_run_prebound_copy_census.py','ci_prebound_copy_census.py','ci_selfhosted_compound_audit.py']:
+              raw_api=subprocess.check_output(['gh','api','repos/jordanhubbard/nanolang/contents/scripts/'+name+'?ref='+os.environ['OBSERVER_SHA']])
+              (root/(name+'.api.json')).write_bytes(raw_api)
+              row=json.loads(raw_api)
+              assert row['path']=='scripts/'+name and row['type']=='file'
+              raw=base64.b64decode(row['content']);assert len(raw)==row['size']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==row['sha']
+              (root/('observer.py' if name=='ci_run_prebound_copy_census.py' else name)).write_bytes(raw)
+          PY
+      - name: Count completed copies once without changing original limits
+        timeout-minutes: 55
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: python3 -u .test_output/current-copy-census/observer.py --observer '${{ github.sha }}' ${{ runner.os == 'Linux' && '--controls-only' || '' }}
+      - name: Retain my actual observation and any refusal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prebound-copy-census-${{ matrix.os }}-4712ae8e2e70f7f2b877f33cc417695f2e342f97-${{ github.sha }}
+          path: .test_output/current-copy-census/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

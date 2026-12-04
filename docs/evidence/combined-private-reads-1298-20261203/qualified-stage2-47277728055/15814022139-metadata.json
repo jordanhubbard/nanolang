@@ -1,0 +1,20 @@
+{
+  "id": 15814022139,
+  "node_id": "MDg6QXJ0aWZhY3QxNTgxNDAyMjEzOQ==",
+  "name": "capture-assembler-selfhosted-Linux-X64-4fe8e033df8d",
+  "size_in_bytes": 5675197,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15814022139",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15814022139/zip",
+  "expired": false,
+  "digest": "sha256:73478500fc4a50575a2855197c03001d40110caab0800615dc64ad3b68312ae6",
+  "created_at": "2026-12-04T05:58:50Z",
+  "updated_at": "2026-12-04T05:58:50Z",
+  "expires_at": "2026-12-18T05:58:48Z",
+  "workflow_run": {
+    "id": 47277728055,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-combined-private-reads-1298-20261203",
+    "head_sha": "e7aa2fef54f3bbf05ef42425ff07150dd19eb9ba"
+  }
+}

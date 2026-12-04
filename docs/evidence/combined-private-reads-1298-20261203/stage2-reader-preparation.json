@@ -1,0 +1,20 @@
+{
+  "frozen_revision": "95e13b7962f7daf619a637ac060d21f222baa65c",
+  "frozen_path": "docs/evidence/selfhosted-compound-audit-1322-20261203/read-candidate.py",
+  "frozen_sha256": "e1944814efc12da8b027724178073220f5eeb2951ac5ea85af83c0cffd7bca7b",
+  "frozen_assertions": 141,
+  "entire_frozen_source_unchanged": true,
+  "helper_path": "docs/evidence/compound-list-portable-1322-20261202/readback.py",
+  "helper_sha256": "4e34250f5ec9a9383241b430e38b1e081c08e691bcad0723c190726d43c7f9d0",
+  "wrapper_sha256": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6",
+  "only_additive_identity_and_existing_report_guards": true,
+  "initial_preparation_refusal": "Python AST rejects overlapping placeholder substitution before any packet reader executes;I use a single unique pins marker.",
+  "local_native_execution": false,
+  "exact_original_provider_zip_size_sha256_bound_before_frozen_reader": true,
+  "all141_frozen_assertion_asts_identical": true,
+  "single_final_report_call_redirected_to_exclusive_publication": true,
+  "exact_full_cli_option_set_required": true,
+  "dangling_output_symlink_refused": true,
+  "first_review": "approve for controlled invocation with advisories;I close its reusable CLI/output gaps before acceptance",
+  "corrected_source_review_required": true
+}

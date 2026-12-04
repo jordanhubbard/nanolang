@@ -1,0 +1,20 @@
+{
+  "id": 15814257053,
+  "node_id": "MDg6QXJ0aWZhY3QxNTgxNDI1NzA1Mw==",
+  "name": "selfhosted-compound-stage2-ubuntu-latest-native-6da08eace402a19ebac72a3ea5d5fe3260b1d6a4-e7aa2fef54f3bbf05ef42425ff07150dd19eb9ba",
+  "size_in_bytes": 53895694,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15814257053",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15814257053/zip",
+  "expired": false,
+  "digest": "sha256:72d8bcb7793dfbe4b239dc140963f56015ccd6366e779d17148a0d5e982d612c",
+  "created_at": "2026-12-04T06:00:38Z",
+  "updated_at": "2026-12-04T06:00:38Z",
+  "expires_at": "2026-12-18T06:00:32Z",
+  "workflow_run": {
+    "id": 47277728055,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-combined-private-reads-1298-20261203",
+    "head_sha": "e7aa2fef54f3bbf05ef42425ff07150dd19eb9ba"
+  }
+}
