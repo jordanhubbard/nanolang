@@ -1,0 +1,45 @@
+{
+  "kind": "guide-checkout-1316",
+  "cwd": "/home/jkh/.worktrees/nanolang/guide-checkout-1316-20261203",
+  "head": "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "started_at": "2026-12-04T00:57:10.493425+00:00",
+  "seconds": 56.54825161199551,
+  "pid": 4008987,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "95357787bcca050e039ab654ca022bfcf5d6ddc8388d2d7c173a309ca8d12ba1",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    ".github/workflows/userguide_pages.yml": "a282c440e6a029b019e7882440057add6b761faaf2eb1229f15e79cb2dace656",
+    ".github/actions/setup-capture-assembler/action.yml": "c7160eabe9bb352fcce815d4922c7ed84de60e4bcdc45003227c136792f022ce",
+    "scripts/ci_capture_assembler_profile.py": "a4ec1eadf4a2754a64080a90e9dcd699b5c36559cec0c6d5ee182107230e7202",
+    "tests/retained_capture_evidence.py": "b87518ed0f11df88be0ca933d2255b0cbe22702db3c3db2abd9120b519a04925",
+    "scripts/ci_userguide_capture_diagnostics.py": "e6d19a85a759e4a2ae438150bd18f313ca333893c6b95e6b85ac1dfc388c8fa0",
+    "docs/evidence/guide-checkout-1316-20261203/proposal.md": "d885d4342d6817adc415fffb8973f8abd391a6c6fd0b5ca77437698e74aa9dc5",
+    "docs/evidence/guide-checkout-1316-20261203/check-input-closure.py": "f40e48a5297257cbd8e494888dab7293040d4479cc717040daa98b4326b8ea22",
+    "docs/evidence/guide-checkout-1316-20261203/input-closure-controls.json": "873e408c69e78ee5ee7e8bd273ede30e8740ff919237265b365f3ba9a9f7d9b6",
+    "docs/evidence/guide-checkout-1316-20261203/workflow-before.yml": "e507ac856eeb43900cfea7b56c8a51095c218b37ac949eaa0ef605a330727d6f"
+  },
+  "source_before_sha256": {
+    ".github/workflows/userguide_pages.yml": "a282c440e6a029b019e7882440057add6b761faaf2eb1229f15e79cb2dace656",
+    ".github/actions/setup-capture-assembler/action.yml": "c7160eabe9bb352fcce815d4922c7ed84de60e4bcdc45003227c136792f022ce",
+    "scripts/ci_capture_assembler_profile.py": "a4ec1eadf4a2754a64080a90e9dcd699b5c36559cec0c6d5ee182107230e7202",
+    "tests/retained_capture_evidence.py": "b87518ed0f11df88be0ca933d2255b0cbe22702db3c3db2abd9120b519a04925",
+    "scripts/ci_userguide_capture_diagnostics.py": "e6d19a85a759e4a2ae438150bd18f313ca333893c6b95e6b85ac1dfc388c8fa0",
+    "docs/evidence/guide-checkout-1316-20261203/proposal.md": "d885d4342d6817adc415fffb8973f8abd391a6c6fd0b5ca77437698e74aa9dc5",
+    "docs/evidence/guide-checkout-1316-20261203/check-input-closure.py": "f40e48a5297257cbd8e494888dab7293040d4479cc717040daa98b4326b8ea22",
+    "docs/evidence/guide-checkout-1316-20261203/input-closure-controls.json": "873e408c69e78ee5ee7e8bd273ede30e8740ff919237265b365f3ba9a9f7d9b6",
+    "docs/evidence/guide-checkout-1316-20261203/workflow-before.yml": "e507ac856eeb43900cfea7b56c8a51095c218b37ac949eaa0ef605a330727d6f"
+  },
+  "sources_unchanged": true
+}

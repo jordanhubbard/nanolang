@@ -1,0 +1,9 @@
+# My guide checkout and evidence
+
+I retain #1316's original31GB/671715-file evidence footprint and552-second checkout as history. My original guide pipeline later succeeded. That outcome neither qualifies a sparse checkout nor registers a release-scope exception. I complete the tracked maintenance instead of changing my scope classifier or approved55 commitments.
+
+I start from integrationdc25038. I change only the checkout's sparse patterns to retain all non-evidence files plus the exact capture-complete-hosted-20261122, gas246-identified-x86-20261121 and gas246-regression-20261121 directories. My other qualification workflows already use these patterns. I verify every retained capture-manifest artifact is included and preserves its declared compressed hash and size; I inventory all selected tracked inputs without materializing excluded evidence.
+
+I preserve all original steps, commands, cache keys, deadlines, environment, workflow events, permissions and deployment conditions. I add one always-run artifact upload for my existing diagnostic reports, validation log and generated HTML. The original failure upload remains byte-identical. This additional receipt is needed because successful runs otherwise discard toolchain.json and PR HTML; it changes no test or publication behavior.
+
+I require actual independent Claude review of this concrete workflow and data-only YAML/shell/input-closure checks before one PR-head guide run. PR execution preserves the existing no-deployment condition. I retain complete build logs and both the original capture archive and new qualification archive, then verify snippet and HTML steps and recorded source/tool identities before landing. No native product test runs locally while the heavy worker is reserved. Full product platforms, Puck's module builder and the release gate remain separate.
