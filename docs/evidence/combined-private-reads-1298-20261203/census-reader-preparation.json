@@ -1,0 +1,46 @@
+{
+  "identity_base_reverses_entire_receiver_wrapper": true,
+  "changes": [
+    [
+      "receiver",
+      "combined"
+    ],
+    [
+      "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+      "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4"
+    ],
+    [
+      "ci_run_prebound_copy_census.py",
+      "ci_run_combined_copy_census.py"
+    ],
+    [
+      "ci_prebound_copy_census.py",
+      "ci_combined_copy_census.py"
+    ],
+    [
+      "prebound-copy-census-",
+      "combined-copy-census-"
+    ],
+    [
+      "854ea46be2c6e2e10de2de39110d9d7e555f15f2",
+      "b8cecb66be79dad89d25afa03fb301941776a5cd"
+    ],
+    [
+      "47258682614",
+      "47280495612"
+    ],
+    [
+      "144792409925",
+      "144864636361"
+    ]
+  ],
+  "wrapper_sha256": "f33b3aeb4597970408077ae151573ac3ba2caa086c186d2b5e84c9027b86335d",
+  "frozen_reader_sha256": "ce45b12818d2e5d3bde5aae439477c415202ad8a73edcc0137415e6646d70a17",
+  "frozen_assertions": 140,
+  "exact_full_options_required": true,
+  "dangling_output_symlink_refused": true,
+  "exclusive_final_publisher_reused_from_pinned_stage2_wrapper": true,
+  "all140_frozen_assertion_asts_preserved": true,
+  "publisher_sha256": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6",
+  "packet_acceptance_pending": true
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "combined-census-reader-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+  "head": "b8cecb66be79dad89d25afa03fb301941776a5cd",
+  "started_at": "2026-12-04T06:26:03.108643+00:00",
+  "seconds": 33.236463945999276,
+  "pid": 2299874,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "e8c7084bcb4fd77c83a1eb143330f5014a89098155cae9ca7b94dde7db823ae1",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-combined-census.py": "f33b3aeb4597970408077ae151573ac3ba2caa086c186d2b5e84c9027b86335d",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-current-census-reader.py": "ce45b12818d2e5d3bde5aae439477c415202ad8a73edcc0137415e6646d70a17",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-receiver-census-reader-wrapper.py": "9c78ffb554eaa17ff6bd67deb034bfa39f56519bc64eaa6dfe4a258c20941e8b",
+    "docs/evidence/combined-private-reads-1298-20261203/census-reader-preparation.json": "cc820e153b108110754bb5ddc7cae5ab324196ff6d441fa6569219031198ee1a",
+    "docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-combined-census.py": "f33b3aeb4597970408077ae151573ac3ba2caa086c186d2b5e84c9027b86335d",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-current-census-reader.py": "ce45b12818d2e5d3bde5aae439477c415202ad8a73edcc0137415e6646d70a17",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-receiver-census-reader-wrapper.py": "9c78ffb554eaa17ff6bd67deb034bfa39f56519bc64eaa6dfe4a258c20941e8b",
+    "docs/evidence/combined-private-reads-1298-20261203/census-reader-preparation.json": "cc820e153b108110754bb5ddc7cae5ab324196ff6d441fa6569219031198ee1a",
+    "docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6"
+  },
+  "sources_unchanged": true
+}
