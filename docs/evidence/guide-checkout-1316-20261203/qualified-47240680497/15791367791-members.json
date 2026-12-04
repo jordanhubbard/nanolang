@@ -1,0 +1,346 @@
+{
+  ".test_output/userguide-ci/toolchain.json": {
+    "bytes": 5516,
+    "sha256": "9605101d77a6aa2a63983603e20c963756f99ba337475b035caa5c690958264d"
+  },
+  ".test_output/userguide-ci/validation.log": {
+    "bytes": 42039,
+    "sha256": "bfc443b90a4b5f28dc520e9cf29a83b313b5639a17623a5903d31f5c91bac967"
+  },
+  "build/userguide/html/ar/assets/style.css": {
+    "bytes": 5372,
+    "sha256": "0db86077093b21c7de1d6c1cffeb613b2877a6ae50d0e7fbeeadbe8a346831e3"
+  },
+  "build/userguide/html/ar/generated/builtins.html": {
+    "bytes": 79544,
+    "sha256": "05978dcc684825992ab7197906df1d44a097ae97acb2f8767988df271f859179"
+  },
+  "build/userguide/html/ar/generated/cli.html": {
+    "bytes": 8704,
+    "sha256": "35a50894d6f43443d7b2873707bf3f2dfe55e4585ac4cc227467f559ccab8cc6"
+  },
+  "build/userguide/html/ar/generated/examples.html": {
+    "bytes": 83532,
+    "sha256": "81bc24f139d0fe741f800e36f7562b563ff2cdbe3b027c32942a217855bed3c4"
+  },
+  "build/userguide/html/ar/generated/modules.html": {
+    "bytes": 242926,
+    "sha256": "f2fe5d62844cca040467b9ccfae260eaa3ee73fdb0b45bf9412d88587c1ccb49"
+  },
+  "build/userguide/html/ar/guide/01_getting_started.html": {
+    "bytes": 5845,
+    "sha256": "b8759f679932f0e76225c1d87131df658c018b35f8d6e9a0fbddba261be69b88"
+  },
+  "build/userguide/html/ar/guide/02_language.html": {
+    "bytes": 7726,
+    "sha256": "c211f9d8b375d956fb92c6acd55a2e193c39b0965810b256da7aa572201fe5ec"
+  },
+  "build/userguide/html/ar/guide/03_data_and_errors.html": {
+    "bytes": 6750,
+    "sha256": "8dab0715f4d9b156fe065116de55bd3c723853d9ef98726093245617f7f24035"
+  },
+  "build/userguide/html/ar/guide/04_modules_and_ffi.html": {
+    "bytes": 6992,
+    "sha256": "b42ef2110313184c5ec36a54887e42399912515574d5932a47b2898dcbb73989"
+  },
+  "build/userguide/html/ar/guide/05_testing_and_trust.html": {
+    "bytes": 6506,
+    "sha256": "59ccfc4a7c1c82bde0fc148ae78641b270e02c19dde64ef0533e4925b20912b1"
+  },
+  "build/userguide/html/ar/guide/06_tools_and_backends.html": {
+    "bytes": 8367,
+    "sha256": "031d3c561f62486b796394c31877df668746220d92fd1414b009e25de5bb431b"
+  },
+  "build/userguide/html/ar/guide/07_performance_profiling.html": {
+    "bytes": 10769,
+    "sha256": "1057ba31a4c4803f7f5d0ac742aef06d382b5ade3d3cdf9495dcd45e5ee0ea2e"
+  },
+  "build/userguide/html/ar/index.html": {
+    "bytes": 6282,
+    "sha256": "e97bcac581fea22cd3c974e666c645a4931d4fbf922b360ac84d5a2e962c2b4b"
+  },
+  "build/userguide/html/ar/guide/08_secure_runtime.html": {
+    "bytes": 11624,
+    "sha256": "1175c5300ea7a8d39692c2b3229779a46408d06c596990789ceb5e67f0e4ae1d"
+  },
+  "build/userguide/html/assets/style.css": {
+    "bytes": 5372,
+    "sha256": "0db86077093b21c7de1d6c1cffeb613b2877a6ae50d0e7fbeeadbe8a346831e3"
+  },
+  "build/userguide/html/es/assets/style.css": {
+    "bytes": 5372,
+    "sha256": "0db86077093b21c7de1d6c1cffeb613b2877a6ae50d0e7fbeeadbe8a346831e3"
+  },
+  "build/userguide/html/es/generated/builtins.html": {
+    "bytes": 79453,
+    "sha256": "e1c7854f5c9f9db520123dac200c8ba4d51a3687e6a5be0c1c7baa6e9cad99a0"
+  },
+  "build/userguide/html/es/generated/examples.html": {
+    "bytes": 83441,
+    "sha256": "3fcb8fcff2bbf75e59e1aacdc1ff7e63e94542b0ede4d29927e60f7085878129"
+  },
+  "build/userguide/html/es/generated/cli.html": {
+    "bytes": 8613,
+    "sha256": "168aae789df1d8d3b68b3562c82e515c483cfdc2342e501638e9679dbcf9e903"
+  },
+  "build/userguide/html/es/generated/modules.html": {
+    "bytes": 242835,
+    "sha256": "dff5556a2bed6bfa454ecaa146f2e40905ce00d5ee3c3f4b8d07c9f04928f405"
+  },
+  "build/userguide/html/es/guide/01_getting_started.html": {
+    "bytes": 5482,
+    "sha256": "75d56c3dcedbc049037346293589d92811e8648d9cfd02622d1f96dd9bdd00a2"
+  },
+  "build/userguide/html/es/guide/02_language.html": {
+    "bytes": 7002,
+    "sha256": "4d0f8be44023a19e1430a013f8a641aedf3114923a195722bedfabc03ead5d1a"
+  },
+  "build/userguide/html/es/guide/03_data_and_errors.html": {
+    "bytes": 6026,
+    "sha256": "7568759c4d12a735ae393dc4f58af4575cd51aa1d921784d17bd735a291945bb"
+  },
+  "build/userguide/html/es/guide/04_modules_and_ffi.html": {
+    "bytes": 6372,
+    "sha256": "584c79bb9c8d89fbb14bb5f8766af34033039e8eca22df463b1315bbf408b60b"
+  },
+  "build/userguide/html/es/guide/05_testing_and_trust.html": {
+    "bytes": 6027,
+    "sha256": "bebbf6b12687df3d82263d9f67ba39bd7444d312545bf391cbe4b28694058519"
+  },
+  "build/userguide/html/es/guide/06_tools_and_backends.html": {
+    "bytes": 7664,
+    "sha256": "8e29490019cc895aff6df6fb89b32acf5a739add2152c7d00212e9ad090acdbb"
+  },
+  "build/userguide/html/es/guide/08_secure_runtime.html": {
+    "bytes": 11533,
+    "sha256": "ebc6f7e519d74e248293b5314d171a1544049d3f57c704eebbce4bc60f945863"
+  },
+  "build/userguide/html/es/index.html": {
+    "bytes": 5699,
+    "sha256": "97dddb1f4e14f102cece213ce57f0fe01601e68ff074cb59c040a62f388a6803"
+  },
+  "build/userguide/html/es/guide/07_performance_profiling.html": {
+    "bytes": 9778,
+    "sha256": "c35459e4185b9750f21953d28072585cd4aef8a3cd1eb11f169de4ab514374ba"
+  },
+  "build/userguide/html/fr/assets/style.css": {
+    "bytes": 5372,
+    "sha256": "0db86077093b21c7de1d6c1cffeb613b2877a6ae50d0e7fbeeadbe8a346831e3"
+  },
+  "build/userguide/html/fr/generated/builtins.html": {
+    "bytes": 79458,
+    "sha256": "656424b3659a4abdbd2157f3eaee4aefdee694ace33ed7a41affe8c48d9de338"
+  },
+  "build/userguide/html/fr/generated/cli.html": {
+    "bytes": 8618,
+    "sha256": "3be1c6e3a228f6c50314711fc39173e7ee52e860a7df0492b598bb779bb7a21a"
+  },
+  "build/userguide/html/fr/generated/examples.html": {
+    "bytes": 83446,
+    "sha256": "ef955ba1ff8f0deb92466f21702d6211951fa185134e19cca73bf210652fe5ab"
+  },
+  "build/userguide/html/fr/generated/modules.html": {
+    "bytes": 242840,
+    "sha256": "36a13656b4e245e176f5faaeefc5e5420b07a08f2a93c355d1b99824662537f3"
+  },
+  "build/userguide/html/fr/guide/01_getting_started.html": {
+    "bytes": 5537,
+    "sha256": "5ee81fc7ec5c9347a99ff1879c62b7c0ef40815c348b1a93df3ab67f576a21fc"
+  },
+  "build/userguide/html/fr/guide/02_language.html": {
+    "bytes": 7176,
+    "sha256": "eb986e0544549ee1abc7e51b3fc601e9041ac400f9accd09f61cb3911e2e7f51"
+  },
+  "build/userguide/html/fr/guide/03_data_and_errors.html": {
+    "bytes": 6153,
+    "sha256": "0109c2f99dd9f56b53cb0ece8264aa786b51709f185523600fe4381e1cfbf9d8"
+  },
+  "build/userguide/html/fr/guide/04_modules_and_ffi.html": {
+    "bytes": 6475,
+    "sha256": "dc362145f329440ff7869f1fbfa98cb6fab8360f2ea19328ebbb06ac2689cafd"
+  },
+  "build/userguide/html/fr/guide/05_testing_and_trust.html": {
+    "bytes": 6160,
+    "sha256": "ad83980a82adf34fecdebfb151ce61942b1e1f99038ce47a7f0f4f5642470fc1"
+  },
+  "build/userguide/html/fr/guide/06_tools_and_backends.html": {
+    "bytes": 7775,
+    "sha256": "5e1d1f9120fb46ba0b2202ffe5b5fb6b11d8b29e4b82f71e379f81fc13ac5e19"
+  },
+  "build/userguide/html/fr/guide/07_performance_profiling.html": {
+    "bytes": 10069,
+    "sha256": "1cfd48029c8c8fd571e4c19f523fe69715fe80f9a86447bd608440e3ecdcaa4f"
+  },
+  "build/userguide/html/fr/guide/08_secure_runtime.html": {
+    "bytes": 11538,
+    "sha256": "f59d89e18beea788080b9fcd0f4c0eed0523c00ace3d313e82497fa5f6646fcb"
+  },
+  "build/userguide/html/fr/index.html": {
+    "bytes": 5849,
+    "sha256": "1b33fa46c5639c09746c4dd65cb716dfe634ca728e812a9632f705766b0b373b"
+  },
+  "build/userguide/html/generated/builtins.html": {
+    "bytes": 79272,
+    "sha256": "48a774c1056fab5ce09ddbdff8a7af4579a7958f741d7ec4a4d9a9c37ca6d747"
+  },
+  "build/userguide/html/generated/cli.html": {
+    "bytes": 8432,
+    "sha256": "ca69ac85ceeee7177e54df27676e69ff0aebae92ebb6013fa11764a12f87c83d"
+  },
+  "build/userguide/html/generated/modules.html": {
+    "bytes": 242654,
+    "sha256": "1eabb38fdd65eb3a89356695aaec2fbded5c036abefde98658f507b8bc0f3e45"
+  },
+  "build/userguide/html/generated/examples.html": {
+    "bytes": 83260,
+    "sha256": "94f8cdd1fe4d9ea5ef3de2397352abaf4f1780d13b789d2776499cc0b81cfb96"
+  },
+  "build/userguide/html/guide/01_getting_started.html": {
+    "bytes": 5188,
+    "sha256": "5451775f0757be4d66ffb0f55a33eb3baa10edbfc0eccab352f80d4d1bacf1c0"
+  },
+  "build/userguide/html/guide/02_language.html": {
+    "bytes": 7724,
+    "sha256": "cd9f42939ac277c5d13efd38b8a677cf21faa826f1e9f45365e8f7dc22b0c666"
+  },
+  "build/userguide/html/guide/03_data_and_errors.html": {
+    "bytes": 5944,
+    "sha256": "d042abe71665329e5afb7bd4018e59c70667b7abcd89271dbadc89d4f2888f60"
+  },
+  "build/userguide/html/guide/04_modules_and_ffi.html": {
+    "bytes": 9550,
+    "sha256": "32d514c1aa3887f78743b080e34b1ada5ae35e9baf1c628c09db1f7516295acd"
+  },
+  "build/userguide/html/guide/05_testing_and_trust.html": {
+    "bytes": 5981,
+    "sha256": "afdca18229a0d766e3cf97a35fa576069d4abe7d0a45b4e6d4ed8170c552bbe8"
+  },
+  "build/userguide/html/guide/06_tools_and_backends.html": {
+    "bytes": 7705,
+    "sha256": "832ec53b6088afbb2e0e63556430c73974b1f082eea2ef065eef8025ae1608d7"
+  },
+  "build/userguide/html/guide/07_performance_profiling.html": {
+    "bytes": 9258,
+    "sha256": "dc81c062e8332124e0efa17774a28faf9048d6d3bf3028aa0de27083a007e517"
+  },
+  "build/userguide/html/guide/08_secure_runtime.html": {
+    "bytes": 11352,
+    "sha256": "bf6446b2b1561f4bba372601ad13d2da19d8aee0bf7c439b3fcc064a23899790"
+  },
+  "build/userguide/html/hi/assets/style.css": {
+    "bytes": 5372,
+    "sha256": "0db86077093b21c7de1d6c1cffeb613b2877a6ae50d0e7fbeeadbe8a346831e3"
+  },
+  "build/userguide/html/hi/generated/builtins.html": {
+    "bytes": 79664,
+    "sha256": "3aefa2fe66b812947b18eb4b34b822fd9d3e97b5c5cc5c31fad30e3e71e215eb"
+  },
+  "build/userguide/html/hi/generated/cli.html": {
+    "bytes": 8824,
+    "sha256": "7e8d3e70c6870e8ff0939ac1bb242feb77ef51716a702dc684c10a0a63944837"
+  },
+  "build/userguide/html/hi/generated/examples.html": {
+    "bytes": 83652,
+    "sha256": "93cd807aeac129c033468900b6225408437a68233fb78fa80167e87b7896b2fd"
+  },
+  "build/userguide/html/hi/generated/modules.html": {
+    "bytes": 243046,
+    "sha256": "b06d81ab32247f3b822edb45e54c2bfa94b8582c995fbca7325f71a98dbe5c74"
+  },
+  "build/userguide/html/hi/guide/01_getting_started.html": {
+    "bytes": 7182,
+    "sha256": "ca59367333df3fd05d79080657509e9f625604679cf58ab259eea0deaf400b7b"
+  },
+  "build/userguide/html/hi/guide/02_language.html": {
+    "bytes": 9213,
+    "sha256": "10662d26cf449fa4403703380c566cf22d32c678aa2991751cafd5021925211b"
+  },
+  "build/userguide/html/hi/guide/03_data_and_errors.html": {
+    "bytes": 8216,
+    "sha256": "c6ebf890da41ad5c204f97a24570ce577ed0c1529f51429f1e4ab8800786ab0d"
+  },
+  "build/userguide/html/hi/guide/04_modules_and_ffi.html": {
+    "bytes": 8422,
+    "sha256": "bfdcd0a2f77ffef1bfd0f7fda8a81829a0a6944fa7a3f8519e04990468ab3918"
+  },
+  "build/userguide/html/hi/guide/05_testing_and_trust.html": {
+    "bytes": 8380,
+    "sha256": "9c449617919b08a50f082f408bdaf337da823c9efcba228402c8ac665ebeae3c"
+  },
+  "build/userguide/html/hi/guide/06_tools_and_backends.html": {
+    "bytes": 10149,
+    "sha256": "257eb012c8178f5a726cffdce36371085bb9bd456f1ba1754bf1aacb48d97497"
+  },
+  "build/userguide/html/hi/guide/07_performance_profiling.html": {
+    "bytes": 13914,
+    "sha256": "d67036daa09d763b281489038429ae5ef0837edda2a9d641a9669b324acf592b"
+  },
+  "build/userguide/html/hi/guide/08_secure_runtime.html": {
+    "bytes": 11744,
+    "sha256": "8d65cfa272fa9a8fc6d7b7a257a3ca6215f2e2deea282910ee506a38d567b270"
+  },
+  "build/userguide/html/hi/index.html": {
+    "bytes": 8206,
+    "sha256": "df6bb9fcf45c63efc11cf705b217acde0a5187e550b34dcd4957c1f2add4faed"
+  },
+  "build/userguide/html/index.html": {
+    "bytes": 5553,
+    "sha256": "567327a909303f33a46fc40235661ad00e07ee07010c7fdde4844f15f5d32b63"
+  },
+  "build/userguide/html/zh/assets/style.css": {
+    "bytes": 5372,
+    "sha256": "0db86077093b21c7de1d6c1cffeb613b2877a6ae50d0e7fbeeadbe8a346831e3"
+  },
+  "build/userguide/html/zh/generated/builtins.html": {
+    "bytes": 79416,
+    "sha256": "db90749b0011ae032812c8c9e7f19fedb348fd527c511f6687e8642e04e1eb78"
+  },
+  "build/userguide/html/zh/generated/cli.html": {
+    "bytes": 8576,
+    "sha256": "65ab5bd11568a8c8340647d691595693249799932bdd8c589959a6c03dc58060"
+  },
+  "build/userguide/html/zh/generated/examples.html": {
+    "bytes": 83404,
+    "sha256": "8638b6017a008d4a8a66275136d24c5c8af4793c33416684c534742731b7e7a3"
+  },
+  "build/userguide/html/zh/generated/modules.html": {
+    "bytes": 242798,
+    "sha256": "59258dbd9a067a028da024dd9b14916e5e3ee067c97835765b888310eb12c36f"
+  },
+  "build/userguide/html/zh/guide/01_getting_started.html": {
+    "bytes": 5200,
+    "sha256": "13598f2e37b0325201fef96fdfaa101e6d59e9069624c40683f446664a292223"
+  },
+  "build/userguide/html/zh/guide/02_language.html": {
+    "bytes": 6521,
+    "sha256": "a53348e0bb70235580d330322e4fe9e0f1d307cf5f4b0deaf059610eed6c0534"
+  },
+  "build/userguide/html/zh/guide/03_data_and_errors.html": {
+    "bytes": 5636,
+    "sha256": "4aacac26fc6f4063e9237341ea5306535f462b5447eee1d94bfd9a4e26d77a77"
+  },
+  "build/userguide/html/zh/guide/04_modules_and_ffi.html": {
+    "bytes": 5847,
+    "sha256": "d5ca9188bac2dd3e5cfe100583880733d0b283acf3237e4bc165c8dbfa8012cd"
+  },
+  "build/userguide/html/zh/guide/05_testing_and_trust.html": {
+    "bytes": 5546,
+    "sha256": "1543db316487896110759a24bd78edc78e11f7355bf3d6e446cd487772e9ebe0"
+  },
+  "build/userguide/html/zh/guide/06_tools_and_backends.html": {
+    "bytes": 7247,
+    "sha256": "45880dc0d3610ea3b41e2826d5735eb3ce03328edf1897cec9b03bd4174f0a86"
+  },
+  "build/userguide/html/zh/guide/07_performance_profiling.html": {
+    "bytes": 9206,
+    "sha256": "a1f3d50c9ee42bb119344c3c60c243fe23536aec4674cfdc834a1a9799b5c39f"
+  },
+  "build/userguide/html/zh/guide/08_secure_runtime.html": {
+    "bytes": 11496,
+    "sha256": "5ddfb8635db16d9e3417164569641f13fc39d4f418eca285855393e2de95431c"
+  },
+  "build/userguide/html/zh/index.html": {
+    "bytes": 5310,
+    "sha256": "4ba6c200accdc82c369bbbdacb496fdd6fdd19e4e94a8ebcf1af117dbe052581"
+  }
+}

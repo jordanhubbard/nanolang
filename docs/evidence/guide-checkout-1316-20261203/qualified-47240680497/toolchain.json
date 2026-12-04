@@ -1,0 +1,131 @@
+{
+  "configured_compiler": "cc",
+  "selection_origin": "default",
+  "queries": [
+    {
+      "label": "revision",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "executable": "/usr/bin/git",
+      "executable_sha256": "8fb7c4c2a0e5ec847626098c2a375ff01d6a9e5f81352e3ae56f30b41ec850cd",
+      "returncode": 0,
+      "stdout": "8631b7b6e73ed56d8abdb4aaf1c702d0b9788d98\n",
+      "stderr": ""
+    },
+    {
+      "label": "system",
+      "argv": [
+        "uname",
+        "-a"
+      ],
+      "executable": "/usr/bin/uname",
+      "executable_sha256": "27a7d8f6a005702618e92c88f20b829d38247ad3369e0c35b1ff219d15194bd1",
+      "returncode": 0,
+      "stdout": "Linux ip-10-0-133-210 7.0.0-1018-aws #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026 x86_64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "label": "compiler-version",
+      "argv": [
+        "cc",
+        "--version"
+      ],
+      "executable": "/usr/bin/cc",
+      "executable_sha256": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136",
+      "returncode": 0,
+      "stdout": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "label": "compiler-selects-as",
+      "argv": [
+        "cc",
+        "-print-prog-name=as"
+      ],
+      "executable": "/usr/bin/cc",
+      "executable_sha256": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136",
+      "returncode": 0,
+      "stdout": "/home/runner/work/_temp/nanolang-capture-selected-r1/as\n",
+      "stderr": ""
+    },
+    {
+      "label": "compiler-as-version",
+      "argv": [
+        "/home/runner/work/_temp/nanolang-capture-selected-r1/as",
+        "--version"
+      ],
+      "executable": "/home/runner/work/_temp/nanolang-capture-selected-r1/as",
+      "executable_sha256": "7e9edb4b7fc0c7ce97fbcdd4ecb63e3eb1c1663e2452cd32ce0249110b253bf5",
+      "returncode": 0,
+      "stdout": "GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-pc-linux-gnu'.\n",
+      "stderr": ""
+    },
+    {
+      "label": "path-as-version",
+      "argv": [
+        "as",
+        "--version"
+      ],
+      "executable": "/usr/bin/as",
+      "executable_sha256": "47d12c68eeb3eaec0d3f64a1621ac78aac45cca34fe25acf05687535111277e3",
+      "returncode": 0,
+      "stdout": "GNU assembler (GNU Binutils for Ubuntu) 2.46\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n",
+      "stderr": ""
+    },
+    {
+      "label": "compiler-selects-ld",
+      "argv": [
+        "cc",
+        "-print-prog-name=ld"
+      ],
+      "executable": "/usr/bin/cc",
+      "executable_sha256": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136",
+      "returncode": 0,
+      "stdout": "/usr/bin/x86_64-linux-gnu-ld\n",
+      "stderr": ""
+    },
+    {
+      "label": "compiler-ld-version",
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld",
+        "--version"
+      ],
+      "executable": "/usr/bin/x86_64-linux-gnu-ld",
+      "executable_sha256": "a3c0f23d411b268e79022a1601a070a9e4734f51f9fdc87e481d767705faff37",
+      "returncode": 0,
+      "stdout": "GNU ld (GNU Binutils for Ubuntu) 2.46\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+      "stderr": ""
+    },
+    {
+      "label": "path-ld-version",
+      "argv": [
+        "ld",
+        "--version"
+      ],
+      "executable": "/usr/bin/ld",
+      "executable_sha256": "a3c0f23d411b268e79022a1601a070a9e4734f51f9fdc87e481d767705faff37",
+      "returncode": 0,
+      "stdout": "GNU ld (GNU Binutils for Ubuntu) 2.46\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+      "stderr": ""
+    },
+    {
+      "label": "make-version",
+      "argv": [
+        "make",
+        "--version"
+      ],
+      "executable": "/usr/bin/make",
+      "executable_sha256": "59588d6a017dc48b12d525ddfd14dea52f214d81e89645de3d782eb3c684b698",
+      "returncode": 0,
+      "stdout": "GNU Make 4.4.1\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+      "stderr": ""
+    }
+  ],
+  "limits": [
+    "I record metadata probes, not successful product admission or a complete native invocation.",
+    "I preserve query errors and change no compiler, assembler, capture or shadow allowance."
+  ]
+}
