@@ -1,0 +1,35 @@
+{
+  "frozen_sha256": "292b49bbf177c042f6476588db149802c205b6862fa739ca34663a912a1965a6",
+  "applied_sha256": "11bc01b8ac787b3216eb665015e6b075f0b15d921e2600fc1f0f16a024f18f74",
+  "original_assertions": 17,
+  "applied_assertions": 17,
+  "exact_original_restored": true,
+  "only_addition_before_original_order": "        state['failing_label'] = 'production-gates'\n        save()\n        verify_combined_gate_objects(sources, out, image)\n        state['failing_label'] = None\n        save()\n",
+  "selector_changes": [
+    [
+      "I measure my actual C-seed factory with and without private Value copying.",
+      "I measure my actual C-seed factory with all three combined gates enabled or disabled."
+    ],
+    [
+      "PRODUCT = '08e38a2a83a6981ababd0f587c5d19676a07e0c6'",
+      "PRODUCT = '6da08eace402a19ebac72a3ea5d5fe3260b1d6a4'"
+    ],
+    [
+      "'.test_output/private-pair-disabled'",
+      "'.test_output/combined-pair-disabled'"
+    ],
+    [
+      "'.test_output/private-value-pair'",
+      "'.test_output/combined-private-pair'"
+    ],
+    [
+      "disabled.write_text('override CFLAGS += -DNANO_DISABLE_PRIVATE_VALUE_COPY\\n')",
+      "disabled.write_text('override CFLAGS += -DNANO_DISABLE_PRIVATE_VALUE_COPY -DNANO_DISABLE_ARRAY_OPERATION_FILTER -DNANO_DISABLE_PREBOUND_RECORD_READ\\n')"
+    ]
+  ],
+  "original_factory_seconds": 300,
+  "original_shadow_seconds": 10,
+  "factory_samples_per_role": 3,
+  "native_execution_by_preparation": false,
+  "measured_benefit_accepted": false
+}

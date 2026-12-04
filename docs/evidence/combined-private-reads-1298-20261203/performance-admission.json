@@ -1,0 +1,30 @@
+{
+  "actual_review": "approve",
+  "review_sha256": "0867151533f140532b419c02dfabd62813cd13249e0960a391e2f945ab04ed89",
+  "reviewed_source_sha256": {
+    "scripts/ci_combined_private_pair.py": "1a041746fadd1d6d260e1ef5381d691e7decb9b6899c7be1ed03a44f4230c9ca",
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "scripts/ci_select_capture_clang.py": "5715114a039807f595ce9fb8d0af57a8d19203ec12df07e81522cbeac6c86d41",
+    "Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "docs/evidence/combined-private-reads-1298-20261203/performance-proposal.md": "8bc8b555a01f0164539f38065967418f67998f3a68edf7f91fbb205d549f48fa",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-private-value-pair-360f83.py": "292b49bbf177c042f6476588db149802c205b6862fa739ca34663a912a1965a6",
+    "docs/evidence/combined-private-reads-1298-20261203/performance-protocol-controls.json": "19bb73b6b661d06d38e4e2339d49663afb79f84d38203f58ba53ddfb33519352",
+    "docs/evidence/combined-private-reads-1298-20261203/performance-workflow.prepared.yml": "d2c7247f242fd7bceac9db97f956412840662050913956d92867c1d90435fcd0",
+    "docs/evidence/combined-private-reads-1298-20261203/performance-workflow-controls.json": "26de8bea1c9d77d83bdc289e7653e7fadee1c21e73d0c3992d08040ec2c39e86"
+  },
+  "frozen_protocol_sha256": "292b49bbf177c042f6476588db149802c205b6862fa739ca34663a912a1965a6",
+  "original_assertions": 17,
+  "selected_assertions": 17,
+  "exact_original_recovered": true,
+  "original_factory_seconds": 300,
+  "original_shadow_seconds": 10,
+  "comparison": "all3enabled versus same-source all3disabled",
+  "candidate": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "workflow_installed": false,
+  "dispatched": false,
+  "benchmark_samples": 0,
+  "measured_benefit_accepted": false,
+  "requires_considering_original_platform_result_first": 47270684471,
+  "adopted": false
+}

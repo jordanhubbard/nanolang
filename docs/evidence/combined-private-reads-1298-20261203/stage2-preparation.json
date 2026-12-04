@@ -1,0 +1,50 @@
+{
+  "template": ".github/workflows/current-packed-stage2.yml",
+  "template_sha256": "c8f8b8a837e3ab7321087c2da116d92cb9e79bed9d3dc938560d3a974d3b28b9",
+  "prepared_sha256": "60e40724d3dd1d470d9ee6db66e40be21e84e56e08121d4813ec1a613cc309f3",
+  "replacement_counts": [
+    {
+      "old": "name: My genuine Stage2 compound-list qualification",
+      "new": "name: My combined genuine Stage2 compound-list qualification",
+      "count": 1
+    },
+    {
+      "old": "work/5.1-current-packed-copy-1298-20261203",
+      "new": "work/5.1-combined-private-reads-1298-20261203",
+      "count": 1
+    },
+    {
+      "old": ".github/workflows/current-packed-stage2.yml",
+      "new": ".github/workflows/combined-private-stage2.yml",
+      "count": 1
+    },
+    {
+      "old": "af4c62e10e2559c49494c393586d046fce39ca8d",
+      "new": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "count": 3
+    },
+    {
+      "old": "47043201704",
+      "new": "47270684471",
+      "count": 1
+    },
+    {
+      "old": "144036453853",
+      "new": "144832280349",
+      "count": 1
+    },
+    {
+      "old": "144036454190",
+      "new": "144832279869",
+      "count": 1
+    }
+  ],
+  "original_template_recovered_exactly": true,
+  "observer_script_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "installed": false,
+  "provider_run": 47270684471,
+  "candidate": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "requires_both_terminal_bootstrap_providers_and_artifacts_before_install": true,
+  "original_assertions_cases_deadlines_unchanged": true,
+  "full_1322_accepted": false
+}
