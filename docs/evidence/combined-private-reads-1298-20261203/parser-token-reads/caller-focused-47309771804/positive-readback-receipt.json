@@ -1,0 +1,19 @@
+{
+  "observed_at": "2026-12-04T10:38:42.420045+00:00",
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "observer": "766c9c6534ece8baae4f1a6ea03940c74be142eb",
+  "run": 47309771804,
+  "all_six_jobs_passed": true,
+  "positive_full_packet_reader_passed": true,
+  "all_198_retargeted_prior_assertions_preserved": true,
+  "one_added_manifest_path_assertion": true,
+  "reader_sha256": "47aaa6fa2b9105973fb178b93fa694c92fb9cd97411e23123e21f52c9a5f9547",
+  "core_archive_bytes": 1424031822,
+  "all_archives_bytes": 1446732591,
+  "git_source_comparisons": 114747,
+  "corruption_controls_complete": false,
+  "corruption_harness_is_live": true,
+  "accepted_C_campaign": false,
+  "adopted": false,
+  "release_accepted": false
+}
