@@ -1,0 +1,290 @@
+{
+  "kind": "standalone_owner_source_pipe_controls",
+  "passed": 70,
+  "Popen_owners_simulated": true,
+  "cancellation_handlers_invoked_directly_not_by_OS_signal": true,
+  "all_PID_signal_seams_mocked": true,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "normal owner captures then restores signal dispositions",
+      "passed": true
+    },
+    {
+      "name": "normal owner remains unqualified native data",
+      "passed": true
+    },
+    {
+      "name": "normal owner file manifest matches actual returned data",
+      "passed": true
+    },
+    {
+      "name": "published JSON is bound to its exact storage hash",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses spawn",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses tick",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses wait",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses signal",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses abandon",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses close",
+      "passed": true
+    },
+    {
+      "name": "final manifest is defensively copied",
+      "passed": true
+    },
+    {
+      "name": "simulated cancellation waits until Popen ownership is stored",
+      "passed": true
+    },
+    {
+      "name": "interrupted launched owner retains both registered pipes",
+      "passed": true
+    },
+    {
+      "name": "interruption does not implicitly signal or reap",
+      "passed": true
+    },
+    {
+      "name": "interrupted owner refuses another launch",
+      "passed": true
+    },
+    {
+      "name": "interrupted owner refuses ordinary tick",
+      "passed": true
+    },
+    {
+      "name": "finalization refuses a still-live owner",
+      "passed": true
+    },
+    {
+      "name": "failed drain deadline does not kill",
+      "passed": true
+    },
+    {
+      "name": "failed drain retains zero forced actions",
+      "passed": true
+    },
+    {
+      "name": "explicit mocked group cleanup completes",
+      "passed": true
+    },
+    {
+      "name": "forced interrupted capture remains explicit",
+      "passed": true
+    },
+    {
+      "name": "all signal calls used the simulated group seam",
+      "passed": true
+    },
+    {
+      "name": "natural drain after interruption sends no signal",
+      "passed": true
+    },
+    {
+      "name": "normal finalization propagates interruption after capture",
+      "passed": true
+    },
+    {
+      "name": "interrupted final manifest survives raised exception",
+      "passed": true
+    },
+    {
+      "name": "interrupted finalization restores original handlers",
+      "passed": true
+    },
+    {
+      "name": "cleanup scope cannot launch children",
+      "passed": true
+    },
+    {
+      "name": "incomplete close retains manifest then raises",
+      "passed": true
+    },
+    {
+      "name": "failed close still exposes its final manifest",
+      "passed": true
+    },
+    {
+      "name": "foreign cancellation-handler changes stop capture",
+      "passed": true
+    },
+    {
+      "name": "foreign handler change prevents clean close",
+      "passed": true
+    },
+    {
+      "name": "foreign handler change is retained",
+      "passed": true
+    },
+    {
+      "name": "ignored incoming termination refuses construction",
+      "passed": true
+    },
+    {
+      "name": "foreign Python handler refuses construction",
+      "passed": true
+    },
+    {
+      "name": "invalid Pump setup restores handlers",
+      "passed": true
+    },
+    {
+      "name": "failed constructor restores all cancellation handlers",
+      "passed": true
+    },
+    {
+      "name": "threaded launch refuses before any Popen",
+      "passed": true
+    },
+    {
+      "name": "thread policy leaves no owner record",
+      "passed": true
+    },
+    {
+      "name": "close hash failure preserves forensics",
+      "passed": true
+    },
+    {
+      "name": "hash failure retains ownership and raw-file prefix",
+      "passed": true
+    },
+    {
+      "name": "hash close failure restores cancellation handlers",
+      "passed": true
+    },
+    {
+      "name": "close stat failure preserves forensics",
+      "passed": true
+    },
+    {
+      "name": "stat failure retains ownership and raw-file prefix",
+      "passed": true
+    },
+    {
+      "name": "forensic per-file stat error is explicit",
+      "passed": true
+    },
+    {
+      "name": "stat close failure restores cancellation handlers",
+      "passed": true
+    },
+    {
+      "name": "failed cleanup cannot finalize live ownership",
+      "passed": true
+    },
+    {
+      "name": "unfinished cleanup has forensic state without losing owner",
+      "passed": true
+    },
+    {
+      "name": "live forensic publication never grants capture acceptance",
+      "passed": true
+    },
+    {
+      "name": "failed cleanup history survives eventual terminal capture",
+      "passed": true
+    },
+    {
+      "name": "existing manifest publication refuses overwrite",
+      "passed": true
+    },
+    {
+      "name": "existing manifest bytes are preserved",
+      "passed": true
+    },
+    {
+      "name": "failed publication retains exact intended data and hash",
+      "passed": true
+    },
+    {
+      "name": "failed publication leaves no partial temporary file",
+      "passed": true
+    },
+    {
+      "name": "serialization fails before destination creation",
+      "passed": true
+    },
+    {
+      "name": "serialization failure creates no output file",
+      "passed": true
+    },
+    {
+      "name": "serialization failure retains in-memory final manifest",
+      "passed": true
+    },
+    {
+      "name": "unrelated ignored signal refuses constructor",
+      "passed": true
+    },
+    {
+      "name": "unrelated blocked signal refuses constructor",
+      "passed": true
+    },
+    {
+      "name": "changed SIGCHLD refuses spawn",
+      "passed": true
+    },
+    {
+      "name": "changed SIGCHLD refuses tick",
+      "passed": true
+    },
+    {
+      "name": "non-main-thread operation refuses",
+      "passed": true
+    },
+    {
+      "name": "bool drain deadline refuses",
+      "passed": true
+    },
+    {
+      "name": "bool cleanup deadline refuses",
+      "passed": true
+    },
+    {
+      "name": "non-bool incomplete policy refuses",
+      "passed": true
+    },
+    {
+      "name": "constructor failure retains deferred signal evidence",
+      "passed": true
+    },
+    {
+      "name": "repeated cancellation preserves first signal and saturates count",
+      "passed": true
+    },
+    {
+      "name": "signal during cleanup propagates after final capture",
+      "passed": true
+    },
+    {
+      "name": "handler restoration failure refuses clean capture",
+      "passed": true
+    },
+    {
+      "name": "handler restoration error remains in final manifest",
+      "passed": true
+    },
+    {
+      "name": "handler never raises its clock failure into launch",
+      "passed": true
+    }
+  ]
+}

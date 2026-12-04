@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-12-04T14:32:17.867351+00:00",
+  "volume": "/home/jkh/.local/share/fleet-migration/puck-volume",
+  "mounted": true,
+  "free_inodes": 3027,
+  "collector_floor_unchanged": 1000,
+  "above_original_inode_floor": true,
+  "external_capacity_change_cause_not_established": true,
+  "filesystem_resized_by_this_session": false,
+  "native_execution": false,
+  "global_capacity_repair_claimed": false
+}

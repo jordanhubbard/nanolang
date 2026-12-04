@@ -1,0 +1,79 @@
+{
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "run": 47308684183,
+  "job": 144958147517,
+  "artifact": 15830416017,
+  "root": "/Users/runner/work/nanolang/nanolang",
+  "zip_bytes": 73993603,
+  "zip_sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+  "controller_source_sha256": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+  "guard_source_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "provider_function_ast_sha256": "5eb41efc2501c41378ce09cd986d2ff57a9beab8836f15c34c23a2bf4f7eb57b",
+  "provider_function_source_sha256": "87787d06b737bec5d52b62fa5ce27b4708c56f1e6e2ce7b637855788b1e391b5",
+  "ast_fingerprint_python_version": "3.15.2",
+  "frozen_provider_data_checks_pass": true,
+  "image_header_checks_frozen_not_full_executable_validation": true,
+  "native_restore_and_tool_SDK_guards_not_checked": true,
+  "native_execution_not_checked": true,
+  "descriptive_raw_report_valid": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false,
+  "provider_archive_unchanged_after_controls": true,
+  "Git_source_rows": 1394,
+  "bootstrap_source_rows": 1395,
+  "generated_index_bytes": 63328,
+  "generated_index_sha256": "8c4632b348792b1cf589b8b98fa963fc4ff52e781f91fc692a8907022ccf3145",
+  "images": {
+    "nanoc_c": {
+      "bytes": 12894648,
+      "sha256": "8c5ed9432b9a9378a236e5e6319f4983e8d2931a5c7be7c052e429bd597ff5c5"
+    },
+    "nano_virt": {
+      "bytes": 12861304,
+      "sha256": "2e1b4e355db22f530e117b0d4b4886826049c387f6ce90094aeaba0bb2a37e1e"
+    },
+    "nano_vm": {
+      "bytes": 12492312,
+      "sha256": "57d725d3de87f330eb8e33198c0c6a5d405eb2220645a27ef2cfa004b1ec0bb7"
+    },
+    "nvm2c": {
+      "bytes": 1737672,
+      "sha256": "b3b6a52a8d7517ee12f1cb05a05f3f86a27d55098df1c99b03e87dec98613008"
+    },
+    "nanoisa": {
+      "bytes": 1300408,
+      "sha256": "ac588697da178bab3ee8fd93dbd6a921e76fccada886647275d73520fecd74d9"
+    },
+    "nano_aot_runtime.o": {
+      "bytes": 8447640,
+      "sha256": "124df7f6147c9e798159cbc7432b40c0becf194628912f0c56cf5b08ee8dfed0"
+    }
+  },
+  "hosts": {
+    "obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f/.nano-gen-DSEMqA/libnanoisa.dylib": {
+      "bytes": 973120,
+      "sha256": "ce89ea4394f69058b7607290407221bff193884892e48d99c3928616dff652fc"
+    },
+    "obj/module_cache/v2-5bd17f08f966499131391000880b97edf2e6f4947fa4b6628ea2264ff8174936/.nano-gen-RY7bL5/libfile_product.dylib": {
+      "bytes": 1289976,
+      "sha256": "aa438b534c710eebd33b41807892947eb46815a437d713ec0cec9c202a4480f7"
+    },
+    "obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281/.nano-gen-e2FlJ0/libstd.dylib": {
+      "bytes": 72944,
+      "sha256": "2beae45719d0234388e96e840819e17e608795e10bff4d1f8e17f797e2fcabb1"
+    },
+    "obj/module_cache/v2-65ca85d8510a2c13efe6a716496e77b77c5f191b2d356183d19ef0d7ba66461d/.nano-gen-ufq2XK/libfile_source_catalog.dylib": {
+      "bytes": 72880,
+      "sha256": "8f72920215c70c003d23eabea409a11124d9f41d7400d73b98368768e6b77eb1"
+    },
+    "obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788/.nano-gen-25MLpy/libcompiler_support.dylib": {
+      "bytes": 270712,
+      "sha256": "2c7162b13a0a6474d73515de8abb1ec5ac31a078fdfad3a2c930710bff9345d3"
+    },
+    "obj/module_cache/v2-dc95d46b243587a75dc6fe3403406dc92b203d19c75c570a69559869a5ed5bb3/.nano-gen-1ZAWsH/libfile_source_inputs.dylib": {
+      "bytes": 167224,
+      "sha256": "8037ae6e9bc0a045efd6d5cee0f50b26ce137156b11b57c46c958bfe50995c5d"
+    }
+  }
+}

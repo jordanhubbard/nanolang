@@ -1,0 +1,162 @@
+{
+  "kind": "standalone_owner_source_pipe_controls",
+  "passed": 38,
+  "Popen_owners_simulated": true,
+  "cancellation_handlers_invoked_directly_not_by_OS_signal": true,
+  "all_PID_signal_seams_mocked": true,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "normal owner captures then restores signal dispositions",
+      "passed": true
+    },
+    {
+      "name": "normal owner remains unqualified native data",
+      "passed": true
+    },
+    {
+      "name": "normal owner file manifest matches actual returned data",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses spawn",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses tick",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses wait",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses signal",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses abandon",
+      "passed": true
+    },
+    {
+      "name": "closed owner refuses close",
+      "passed": true
+    },
+    {
+      "name": "final manifest is defensively copied",
+      "passed": true
+    },
+    {
+      "name": "simulated cancellation waits until Popen ownership is stored",
+      "passed": true
+    },
+    {
+      "name": "interrupted launched owner retains both registered pipes",
+      "passed": true
+    },
+    {
+      "name": "interruption does not implicitly signal or reap",
+      "passed": true
+    },
+    {
+      "name": "interrupted owner refuses another launch",
+      "passed": true
+    },
+    {
+      "name": "interrupted owner refuses ordinary tick",
+      "passed": true
+    },
+    {
+      "name": "finalization refuses a still-live owner",
+      "passed": true
+    },
+    {
+      "name": "failed drain deadline does not kill",
+      "passed": true
+    },
+    {
+      "name": "failed drain retains zero forced actions",
+      "passed": true
+    },
+    {
+      "name": "explicit mocked group cleanup completes",
+      "passed": true
+    },
+    {
+      "name": "forced interrupted capture remains explicit",
+      "passed": true
+    },
+    {
+      "name": "all signal calls used the simulated group seam",
+      "passed": true
+    },
+    {
+      "name": "natural drain after interruption sends no signal",
+      "passed": true
+    },
+    {
+      "name": "normal finalization propagates interruption after capture",
+      "passed": true
+    },
+    {
+      "name": "interrupted final manifest survives raised exception",
+      "passed": true
+    },
+    {
+      "name": "interrupted finalization restores original handlers",
+      "passed": true
+    },
+    {
+      "name": "cleanup scope cannot launch children",
+      "passed": true
+    },
+    {
+      "name": "incomplete close retains manifest then raises",
+      "passed": true
+    },
+    {
+      "name": "failed close still exposes its final manifest",
+      "passed": true
+    },
+    {
+      "name": "foreign cancellation-handler changes stop capture",
+      "passed": true
+    },
+    {
+      "name": "foreign handler change prevents clean close",
+      "passed": true
+    },
+    {
+      "name": "foreign handler change is retained",
+      "passed": true
+    },
+    {
+      "name": "ignored incoming termination refuses construction",
+      "passed": true
+    },
+    {
+      "name": "foreign Python handler refuses construction",
+      "passed": true
+    },
+    {
+      "name": "invalid Pump setup restores handlers",
+      "passed": true
+    },
+    {
+      "name": "failed constructor restores all cancellation handlers",
+      "passed": true
+    },
+    {
+      "name": "threaded launch refuses before any Popen",
+      "passed": true
+    },
+    {
+      "name": "thread policy leaves no owner record",
+      "passed": true
+    },
+    {
+      "name": "handler never raises its clock failure into launch",
+      "passed": true
+    }
+  ]
+}

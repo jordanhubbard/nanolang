@@ -1,0 +1,12 @@
+{
+  "kind": "provider_binding_controls",
+  "passed": 1,
+  "optimized_refusal": true,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "optimized provider admission refuses before loading",
+      "passed": true
+    }
+  ]
+}

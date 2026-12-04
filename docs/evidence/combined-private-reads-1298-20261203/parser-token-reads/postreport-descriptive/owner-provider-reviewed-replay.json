@@ -1,0 +1,200 @@
+{
+  "kind": "owner_provider_reviewed_source_data_replay",
+  "observed_at": "2026-12-04T14:37:53.716879+00:00",
+  "sources_before_sha256": {
+    "controller_owner.py": "ed0233339d42ea202db4860f25e700b5c5e7fbf759a3748eb396689539a4890b",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "controller_io.py": "a45017f91de0fbfbbdfeff67378bf28d7256f1b22f0f703047cc72868514e810",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "check_provider_binding.py": "e99e341bbafef362408cfe3db1638d20d2c64f4eb8461d6ced24073a7ffae8ad",
+    "process_pump.py": "3ae2fbba6904077b0eb9d22701b74a35876b553d637f72e80a6b534fc23b4b78",
+    "fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "identity.py": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7"
+  },
+  "sources_after_sha256": {
+    "controller_owner.py": "ed0233339d42ea202db4860f25e700b5c5e7fbf759a3748eb396689539a4890b",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "controller_io.py": "a45017f91de0fbfbbdfeff67378bf28d7256f1b22f0f703047cc72868514e810",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "check_provider_binding.py": "e99e341bbafef362408cfe3db1638d20d2c64f4eb8461d6ced24073a7ffae8ad",
+    "process_pump.py": "3ae2fbba6904077b0eb9d22701b74a35876b553d637f72e80a6b534fc23b4b78",
+    "fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "identity.py": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7"
+  },
+  "sources_unchanged": true,
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_controller_owner.py"
+      ],
+      "exit_code": 0,
+      "controls": 70,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_controller_owner-python315.json",
+      "output_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_controller_io.py"
+      ],
+      "exit_code": 0,
+      "controls": 59,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_controller_io-python315.json",
+      "output_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py"
+      ],
+      "exit_code": 0,
+      "controls": 30,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_owner_fixture_integration-python315.json",
+      "output_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_provider_binding.py",
+        "--provider-directory",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183",
+        "--retained-readback-out",
+        "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/provider-checkpoint-replay-python315.json"
+      ],
+      "exit_code": 0,
+      "controls": 20,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_provider_binding-python315.json",
+      "output_sha256": "a4f5aafe157e8204af067f105804363dee0f994a34bd1e4af918ce7a12dd212e",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3.12",
+        "-B",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_controller_owner.py"
+      ],
+      "exit_code": 0,
+      "controls": 70,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_controller_owner-python312.json",
+      "output_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3.12",
+        "-B",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_controller_io.py"
+      ],
+      "exit_code": 0,
+      "controls": 59,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_controller_io-python312.json",
+      "output_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3.12",
+        "-B",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py"
+      ],
+      "exit_code": 0,
+      "controls": 30,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_owner_fixture_integration-python312.json",
+      "output_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3.12",
+        "-B",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_provider_binding.py",
+        "--provider-directory",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183",
+        "--retained-readback-out",
+        "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/provider-checkpoint-replay-python312.json"
+      ],
+      "exit_code": 0,
+      "controls": 20,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_provider_binding-python312.json",
+      "output_sha256": "a4f5aafe157e8204af067f105804363dee0f994a34bd1e4af918ce7a12dd212e",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_controller_owner.py"
+      ],
+      "exit_code": 0,
+      "controls": 70,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_controller_owner-python315-optimized.json",
+      "output_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_controller_io.py"
+      ],
+      "exit_code": 0,
+      "controls": 59,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_controller_io-python315-optimized.json",
+      "output_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py"
+      ],
+      "exit_code": 0,
+      "controls": 30,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_owner_fixture_integration-python315-optimized.json",
+      "output_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_provider_binding.py"
+      ],
+      "exit_code": 0,
+      "controls": 1,
+      "output": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/checkpoint-replay-check_provider_binding-python315-optimized.json",
+      "output_sha256": "d7036ba10fc6eead08d8168e538b0fb03e6cbd3ea28b028e52fcc933c4cca64d",
+      "stderr_bytes": 0
+    }
+  ],
+  "native_product_or_helper_execution": false
+}

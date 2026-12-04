@@ -1,0 +1,87 @@
+{
+  "kind": "provider_binding_controls",
+  "passed": 20,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "exact frozen guard source is retargeted to current product",
+      "passed": true
+    },
+    {
+      "name": "changed controller source refuses",
+      "passed": true
+    },
+    {
+      "name": "changed guard source refuses",
+      "passed": true
+    },
+    {
+      "name": "non-byte controller source refuses",
+      "passed": true
+    },
+    {
+      "name": "admitted provider function AST is verbatim",
+      "passed": true
+    },
+    {
+      "name": "portable frozen function source fingerprint is exact",
+      "passed": true
+    },
+    {
+      "name": "old CPU execution imports and entry points are absent",
+      "passed": true
+    },
+    {
+      "name": "six current provider bindings are exact",
+      "passed": true
+    },
+    {
+      "name": "missing independent tree refuses before file access",
+      "passed": true
+    },
+    {
+      "name": "retained original provider verifies1394Git sources and generated index",
+      "passed": true
+    },
+    {
+      "name": "retained provider verifies six images and six hosts",
+      "passed": true
+    },
+    {
+      "name": "provider-data result retains failed original outcome and no native acceptance",
+      "passed": true
+    },
+    {
+      "name": "changed artifact-id refuses",
+      "passed": true
+    },
+    {
+      "name": "changed expired refuses",
+      "passed": true
+    },
+    {
+      "name": "changed archive-size refuses",
+      "passed": true
+    },
+    {
+      "name": "changed digest refuses",
+      "passed": true
+    },
+    {
+      "name": "success relabeling of failed provider refuses",
+      "passed": true
+    },
+    {
+      "name": "changed expected Git source hash refuses",
+      "passed": true
+    },
+    {
+      "name": "changed independent Git tree refuses",
+      "passed": true
+    },
+    {
+      "name": "short provider bytes refuse",
+      "passed": true
+    }
+  ]
+}

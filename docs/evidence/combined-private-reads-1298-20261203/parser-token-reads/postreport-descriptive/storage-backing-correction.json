@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-12-04T14:41:57.523249+00:00",
+  "worktree": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "worktree_device": 66306,
+  "worktree_available_inodes": 199134313,
+  "object_write_directory": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/git-object-writes-20261130",
+  "object_write_device": 1813,
+  "object_write_available_inodes": 3027,
+  "previous_assumption_corrected": "Only Git object writes, not this worktree, require the shared-volume inode capacity.",
+  "historical_snapshots_restored_and_hashed": [
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/pump-reviewed-checker-snapshot.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/pump-initial-control-outputs.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/pump-before-blocking-fixes.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-report-before-advisories.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture-protocol-before-review-fixes.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture-protocol-initial64-controls.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/pump-reviewed-65-control-output.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/closed-oldcpu-control-scratch/closed-refusal-reader-controls.json"
+  ],
+  "sparse_recovery_exclusions_removed": true,
+  "source_content_changed": false
+}

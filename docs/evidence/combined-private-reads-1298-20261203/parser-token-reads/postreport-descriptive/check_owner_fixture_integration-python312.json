@@ -1,0 +1,131 @@
+{
+  "kind": "threadfree_owner_fixture_query_integration_controls",
+  "passed": 30,
+  "real_pipe_IO": true,
+  "extra_Python_threads": false,
+  "all_Popen_processes_and_PID_signal_seams_simulated": true,
+  "cancellation_handlers_invoked_directly": true,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "query and target modeled PIDs are all distinct",
+      "passed": true
+    },
+    {
+      "name": "actual OwnedPump final manifest binds fixture protocol",
+      "passed": true
+    },
+    {
+      "name": "owner binds query read digest to final file custody",
+      "passed": true
+    },
+    {
+      "name": "forged owner manifest refuses before custody credit",
+      "passed": true
+    },
+    {
+      "name": "thread-free integration launches no Python worker threads",
+      "passed": true
+    },
+    {
+      "name": "query-file alteration after collection prevents clean owner finalization",
+      "passed": true
+    },
+    {
+      "name": "changed query bytes remain explicit in final failure data",
+      "passed": true
+    },
+    {
+      "name": "honest interrupted owner manifest cannot bind fixture custody",
+      "passed": true
+    },
+    {
+      "name": "fixture-spawn interruption preserves constructor ownership",
+      "passed": true
+    },
+    {
+      "name": "fixture-spawn has no uninitialized callbacks",
+      "passed": true
+    },
+    {
+      "name": "fixture-spawn interrupted owner remains explicit and unqualified",
+      "passed": true
+    },
+    {
+      "name": "fixture-spawn explicit cleanup leaves all simulated processes reaped",
+      "passed": true
+    },
+    {
+      "name": "stream-setup interruption preserves constructor ownership",
+      "passed": true
+    },
+    {
+      "name": "stream-setup has no uninitialized callbacks",
+      "passed": true
+    },
+    {
+      "name": "stream-setup interrupted owner remains explicit and unqualified",
+      "passed": true
+    },
+    {
+      "name": "stream-setup explicit cleanup leaves all simulated processes reaped",
+      "passed": true
+    },
+    {
+      "name": "ready propagates interruption after an actual drain",
+      "passed": true
+    },
+    {
+      "name": "ready-tick interrupted owner remains explicit and unqualified",
+      "passed": true
+    },
+    {
+      "name": "ready-tick explicit cleanup leaves all simulated processes reaped",
+      "passed": true
+    },
+    {
+      "name": "command propagates interruption after actual write",
+      "passed": true
+    },
+    {
+      "name": "command-write interrupted owner remains explicit and unqualified",
+      "passed": true
+    },
+    {
+      "name": "command-write explicit cleanup leaves all simulated processes reaped",
+      "passed": true
+    },
+    {
+      "name": "query launch or drain interruption retains helper and fixture",
+      "passed": true
+    },
+    {
+      "name": "query interruption keeps both owner rows",
+      "passed": true
+    },
+    {
+      "name": "query-spawn interrupted owner remains explicit and unqualified",
+      "passed": true
+    },
+    {
+      "name": "query-spawn explicit cleanup leaves all simulated processes reaped",
+      "passed": true
+    },
+    {
+      "name": "query launch or drain interruption retains helper and fixture",
+      "passed": true
+    },
+    {
+      "name": "query interruption keeps both owner rows",
+      "passed": true
+    },
+    {
+      "name": "query-tick interrupted owner remains explicit and unqualified",
+      "passed": true
+    },
+    {
+      "name": "query-tick explicit cleanup leaves all simulated processes reaped",
+      "passed": true
+    }
+  ]
+}

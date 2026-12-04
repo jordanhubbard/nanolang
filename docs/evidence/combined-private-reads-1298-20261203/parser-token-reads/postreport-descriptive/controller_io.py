@@ -4,6 +4,7 @@ I contain no entry point, compiler invocation, workflow or product launch. My
 whole observer must review and qualify these operations before native use.
 """
 import copy
+import hashlib
 import importlib.util
 import os
 from pathlib import Path
@@ -66,24 +67,92 @@ class OwnedFixture:
         require(type(kind) is str and kind in ("live", "alarm", "nonfatal"),
                 "I refuse an unknown owned fixture kind")
         self.pump, self.label, self.result = pump, label, None
+        self.executable, self.cwd, self.env = executable, Path(cwd), dict(env)
         self.failed = self.closed = False
-        # I create the stream after Popen gives the independent parent PID.
-        # Pump does not drain during spawn, so callbacks cannot run early.
-        self.row = pump.spawn(label, [str(executable), kind], cwd=cwd, env=env,
-            stdin_pipe=True,
-            callbacks={"stdout": lambda chunk: self.stream.feed(chunk, received_ns=capture.now_ns())},
-            end_callbacks={"stdout": self._eof})
-        self.stream = protocol.FixtureStream(parent_pid=self.row["pid"],controller_pid=os.getpid(),
-            kind=kind,spawn_start_ns=self.row["spawn_start_ns"])
-        # I write single bytes directly, without a buffered stdin writer.
-        os.set_blocking(self.row["process"].stdin.fileno(), False)
+        # I install callbacks only after their state exists. An owner can raise
+        # an interruption after storing Popen but before returning from spawn;
+        # its cleanup must still drain raw pipes without uninitialized callbacks.
+        self.row = pump.spawn(label,[str(executable),kind],cwd=cwd,env=env,stdin_pipe=True)
+        try:
+            self.stream = protocol.FixtureStream(parent_pid=self.row["pid"],controller_pid=os.getpid(),
+                kind=kind,spawn_start_ns=self.row["spawn_start_ns"])
+            os.set_blocking(self.row["process"].stdin.fileno(), False)
+            self.row['callbacks']['stdout']=lambda chunk:self.stream.feed(chunk,received_ns=capture.now_ns())
+            self.row['end_callbacks']['stdout']=self._eof
+        except BaseException as error:
+            self.row['setup_error']='I failed owned-fixture post-launch setup: '+repr(error)
+            self.failed=True
+            raise
 
     def _eof(self):
         self.result = self.stream.finish(received_ns=capture.now_ns())
 
     def _guard(self):
-        require(not self.failed and not self.closed, "I refuse a failed or closed owned session")
-        healthy(self.pump, self.label, empty_stderr=True)
+        try:
+            require(not self.failed and not self.closed, "I refuse a failed or closed owned session")
+            healthy(self.pump, self.label, empty_stderr=True)
+        except BaseException:
+            self.failed = True
+            raise
+
+    def query(self, label, query_executable, deadline_ns):
+        """I derive ownership from this session; consumers still validate raw state."""
+        self._guard()
+        try:
+            require(self.stream.ready is not None and self.row["argv"] ==
+                    [str(self.executable), self.stream.kind],
+                    "I refuse missing fixture readiness or changed launch context")
+            return collect_query(self.pump,label,query_executable,
+                parent_pid=self.row["pid"],child_pid=self.stream.ready["child"],
+                executable=self.executable,cwd=self.cwd,env=self.env,
+                deadline_ns=deadline_ns,watched=[self.label])
+        except BaseException:
+            self.failed = True
+            raise
+
+    def bind_capture(self, manifest):
+        """I bind completed protocol bytes to Pump's final retained-file custody.
+
+        The manifest must be the shared owner's actual Pump.close result, not
+        a caller assertion. Full artifact readback must independently replay it.
+        """
+        require(self.closed and not self.failed and self.result is not None,
+                "I refuse custody for an incomplete or failed fixture session")
+        require(type(manifest) is dict and manifest.get("kind")=="owned_process_capture_only" and
+                manifest.get("acceptance") is False and type(manifest.get("processes")) is list,
+                "I refuse a foreign capture manifest")
+        owner_checked=hasattr(type(self.pump),'final_manifest')
+        if owner_checked:
+            require(manifest==self.pump.final_manifest,"I refuse a forged owner capture manifest")
+            owner=manifest.get('controller_owner',{})
+            storage=self.pump.final_manifest_storage
+            require(owner.get('interrupted') is False and owner.get('signal_clock_failure') is False and
+                    owner.get('finalization_complete') is True and
+                    owner.get('handler_restoration_errors')==[] and
+                    (storage is None or (storage.get('error') is None and storage.get('temporary_cleanup_error') is None)),
+                    "I refuse interrupted or failed owner custody")
+        matches=[row for row in manifest["processes"] if type(row) is dict and row.get("label")==self.label]
+        require(len(matches)==1, "I refuse an ambiguous fixture capture manifest")
+        row=matches[0]
+        require(row.get("pid")==self.row["pid"] and row.get("argv")==self.row["argv"] and
+                type(row.get("returncode")) is int and row["returncode"]==0 and
+                row.get("setup_error") is None and row.get("capture_complete") is True and
+                row.get("io_errors")==[] and row.get("callback_errors")==[] and row.get("forced_actions")==[],
+                "I refuse incomplete or foreign fixture capture custody")
+        for channel in ("stdout","stderr"):
+            state=row.get("channels",{}).get(channel,{})
+            file=row.get("files",{}).get(channel,{})
+            require(state.get("end")=="eof" and state.get("retention_valid") is True and
+                    file.get('path')==str(self.pump.directory/(self.label+'.'+channel)) and
+                    type(file.get("bytes")) is int and file["bytes"]==state.get("total_bytes")==state.get("retained_bytes"),
+                    "I refuse inconsistent fixture stream custody")
+        require(row["files"]["stderr"]["bytes"]==0 and
+                row["files"]["stdout"]["bytes"]==self.result["stdout_bytes"] and
+                row["files"]["stdout"].get("sha256")==self.result["stdout_sha256"],
+                "I refuse protocol bytes differing from retained stdout custody")
+        return dict(copy.deepcopy(self.result), stdout_custody_checked=True,
+                    owner_manifest_checked=owner_checked,
+                    full_artifact_readback_not_checked=True)
 
     def ready(self, deadline_ns):
         self._guard()
@@ -133,10 +202,9 @@ class OwnedFixture:
                 protocol.checks.clean_finish(self.stream.finished,self.row["returncode"],
                                             14 if self.stream.kind=="alarm" else 0)
                 self.closed = True
-                result = copy.deepcopy(self.result)
-                result.update(fixture_returncode_checked=True, stderr_checked=True,
+                self.result.update(fixture_returncode_checked=True, stderr_checked=True,
                               both_capture_EOF_and_termination_checked=True)
-                return result
+                return copy.deepcopy(self.result)
             wait_for(self.pump,lambda:self.stream.outstanding is None,deadline_ns,watched=[self.label])
             records = [row["row"] for row in self.stream.rows[start_row:] if
                        row["row"].get("event")=="owned-command" and row["row"].get("command")==command]
@@ -152,6 +220,8 @@ def collect_query(pump, label, query_executable, *, parent_pid, child_pid, execu
     """I collect raw native-query bytes and independent context without judging state.
 
     Live and negative-state consumers must validate these bytes themselves.
+    Any stderr refuses. Owner finalization binds the recorded raw packet digest
+    to its file custody; a plain Pump collector alone supplies no such binding.
     In particular, helper exit2 can describe an owned zombie or absent child.
     I never transfer successful helper execution into successful identity.
     """
@@ -169,9 +239,12 @@ def collect_query(pump, label, query_executable, *, parent_pid, child_pid, execu
     require(pump.capture_complete(label) and row["returncode"] in (0,2),
             "I refuse incomplete or failed native query collection")
     path=pump.directory/(label+'.stdout')
-    require(path.stat().st_size <= identity.MAX_QUERY_BYTES,
-            "I refuse an oversized native identity packet")
-    raw=path.read_bytes()
+    with path.open('rb') as stream:
+        raw=stream.read(identity.MAX_QUERY_BYTES+1)
+    require(len(raw) <= identity.MAX_QUERY_BYTES, "I refuse an oversized native identity packet")
+    require(len(raw)==row['channels']['stdout']['retained_bytes']==row['channels']['stdout']['total_bytes'],
+            "I refuse truncated raw query retention")
+    row['query_packet']=dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
     outer_end = capture.now_ns()
     require(outer_end <= deadline_ns, "I refuse a late native query result")
     context=dict(controller_pid=os.getpid(),parent_pid=parent_pid,child_pid=child_pid,
