@@ -1,0 +1,359 @@
+{
+  "kind": "sample_report_source_data_controls",
+  "passed": 88,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "privacy forms remain basename-only data",
+      "passed": true
+    },
+    {
+      "name": "journal path endpoint represented by its node id",
+      "passed": true
+    },
+    {
+      "name": "full positive node parent chain",
+      "passed": true
+    },
+    {
+      "name": "opaque summaries are returned without interpreting them",
+      "passed": true
+    },
+    {
+      "name": "literal header and image path forms",
+      "passed": true
+    },
+    {
+      "name": "literal path outside Users allowed without privacy inference",
+      "passed": true
+    },
+    {
+      "name": "privacy outside Users refuses",
+      "passed": true
+    },
+    {
+      "name": "header privacy minimum depth refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown privacy spelling refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong fixed native basename refuses",
+      "passed": true
+    },
+    {
+      "name": "separate fixed fixture wrapper",
+      "passed": true
+    },
+    {
+      "name": "product cannot use fixture wrapper name",
+      "passed": true
+    },
+    {
+      "name": "parser refuses prebuilt native success dict",
+      "passed": true
+    },
+    {
+      "name": "parser takes no independent PID keyword",
+      "passed": true
+    },
+    {
+      "name": "parser takes no independent basename keyword",
+      "passed": true
+    },
+    {
+      "name": "controller realpath_before_hex required",
+      "passed": true
+    },
+    {
+      "name": "controller realpath_after_hex required",
+      "passed": true
+    },
+    {
+      "name": "disk sha256_before required",
+      "passed": true
+    },
+    {
+      "name": "disk sha256_after required",
+      "passed": true
+    },
+    {
+      "name": "disk timing realpath_before_ns",
+      "passed": true
+    },
+    {
+      "name": "disk timing realpath_after_ns",
+      "passed": true
+    },
+    {
+      "name": "disk timing sha256_before_ns",
+      "passed": true
+    },
+    {
+      "name": "disk timing sha256_after_ns",
+      "passed": true
+    },
+    {
+      "name": "disk timing original_terminal_ns",
+      "passed": true
+    },
+    {
+      "name": "foreign disk clock refuses",
+      "passed": true
+    },
+    {
+      "name": "boolean disk time refuses",
+      "passed": true
+    },
+    {
+      "name": "post native generation cannot be omitted",
+      "passed": true
+    },
+    {
+      "name": "sample bracket must be contained by real query brackets",
+      "passed": true
+    },
+    {
+      "name": "report refusal (pid 301)",
+      "passed": true
+    },
+    {
+      "name": "report refusal Process:         nanoc_c [301]",
+      "passed": true
+    },
+    {
+      "name": "report refusal nanoc_c [201]",
+      "passed": true
+    },
+    {
+      "name": "report refusal Code Type:       X86-64",
+      "passed": true
+    },
+    {
+      "name": "report refusal Target Type:     corpse",
+      "passed": true
+    },
+    {
+      "name": "report refusal Report Version: 8",
+      "passed": true
+    },
+    {
+      "name": "report refusal Analysis Tool:  /other/sample",
+      "passed": true
+    },
+    {
+      "name": "report refusal Load Address:    0x102814000",
+      "passed": true
+    },
+    {
+      "name": "report refusal 01020304-0506-0708-090A-0B0C0D0E0F11",
+      "passed": true
+    },
+    {
+      "name": "report refusal com.apple.main-thread.extra",
+      "passed": true
+    },
+    {
+      "name": "report refusal prefix.com.apple.main-thread",
+      "passed": true
+    },
+    {
+      "name": "report refusal Thread_42",
+      "passed": true
+    },
+    {
+      "name": "report refusal       +    1 env_journal_clear",
+      "passed": true
+    },
+    {
+      "name": "report refusal       +       1 env_journal_clear",
+      "passed": true
+    },
+    {
+      "name": "report refusal       +   3 env_journal_clear",
+      "passed": true
+    },
+    {
+      "name": "report refusal       + 2 env_reclaim_static_arrays",
+      "passed": true
+    },
+    {
+      "name": "report refusal + 48  [0x102820000]",
+      "passed": true
+    },
+    {
+      "name": "report refusal env_journal_clear  (in libSystem.B.dylib)",
+      "passed": true
+    },
+    {
+      "name": "report refusal UNKNOWN      +   1 env_journal_clear",
+      "passed": true
+    },
+    {
+      "name": "report refusal Total number in stack BAD",
+      "passed": true
+    },
+    {
+      "name": "report refusal Binary Images MISSING:",
+      "passed": true
+    },
+    {
+      "name": "same header/image start but unaligned refuses",
+      "passed": true
+    },
+    {
+      "name": "PC inside TEXT but beyond reported image refuses",
+      "passed": true
+    },
+    {
+      "name": "PC inside reported image but beyond TEXT refuses",
+      "passed": true
+    },
+    {
+      "name": "program PC falling in another image refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate UUID under another name refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate image start is rejected by earlier overlap guard",
+      "passed": true
+    },
+    {
+      "name": "reversed image interval refuses",
+      "passed": true
+    },
+    {
+      "name": "original launch at pre-query start refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate program image refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate thread id refuses",
+      "passed": true
+    },
+    {
+      "name": "two labeled mains refuse",
+      "passed": true
+    },
+    {
+      "name": "duplicate header refuses",
+      "passed": true
+    },
+    {
+      "name": "PC list complete qualifies symbol",
+      "passed": true
+    },
+    {
+      "name": "elided program row and descendants never qualify",
+      "passed": true
+    },
+    {
+      "name": "elided sibling does not suppress unrelated qualified branch",
+      "passed": true
+    },
+    {
+      "name": "PC/offset list mismatch b'+ 32,...  [0x102810020]'",
+      "passed": true
+    },
+    {
+      "name": "PC/offset list mismatch b'+ 32  [0x102810020,...]'",
+      "passed": true
+    },
+    {
+      "name": "PC/offset list mismatch b'+ 32,36  [0x102810020]'",
+      "passed": true
+    },
+    {
+      "name": "PC/offset list mismatch b'+ 32,..  [0x102810020,...]'",
+      "passed": true
+    },
+    {
+      "name": "invalid UTF8 refuses",
+      "passed": true
+    },
+    {
+      "name": "NUL refuses",
+      "passed": true
+    },
+    {
+      "name": "incomplete final line refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown image trailer refuses",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\t'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\r'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\x0b'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\x0c'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\x1c'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\x1d'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\x1e'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\x7f'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\x85'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\u2028'",
+      "passed": true
+    },
+    {
+      "name": "non-LF line/control character '\\u2029'",
+      "passed": true
+    },
+    {
+      "name": "CRLF report refuses explicitly",
+      "passed": true
+    },
+    {
+      "name": "arbitrary prefix bars are not drawing columns",
+      "passed": true
+    },
+    {
+      "name": "missing image PC refuses",
+      "passed": true
+    },
+    {
+      "name": "fat MachO refuses before report assertions",
+      "passed": true
+    },
+    {
+      "name": "fixed public API, raw-pair validation and false observation flag source",
+      "passed": true
+    }
+  ]
+}

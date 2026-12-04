@@ -1,0 +1,20 @@
+{
+  "kind": "independent_raw_frame_scan",
+  "report_sha256": "bde7a1599d1cfdc6feec239597756f6f2bd8322b394f6ea583013e90792c5004",
+  "frame_rows": 32450,
+  "complete_multi_pc_rows": 4,
+  "elided_row_indices": [
+    3232
+  ],
+  "program_descendants_of_elided_rows": 0,
+  "raw_pc_list_examples": [
+    "0x10283e2fc,0x10283e300,...",
+    "0x102830870,0x1028309f8",
+    "0x10283e300,0x10283e33c",
+    "0x102837114,0x10283712c",
+    "0x102846da4,0x102846fbc"
+  ],
+  "imports_sample_report": false,
+  "descriptive_raw_report_valid": false,
+  "native_execution": false
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "current-postreport-pump-fixed-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "3c7c81e8201b3c66e65440557f0c733bcd1d6ad4",
+  "started_at": "2026-12-04T13:20:13.492648+00:00",
+  "seconds": 64.41484959598165,
+  "pid": 956381,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "d2cfe875a8ae901596adb6aeb0db06a04853f34bc49496d59bf4bc24c1120077",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "3ae2fbba6904077b0eb9d22701b74a35876b553d637f72e80a6b534fc23b4b78",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py": "fffda3c8e61c4c1253b1b762afad4f39da655238c7a9dc289905c0e08dc018bf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_report.py": "6484af99801a226f9584d2a91b178329b13fccfdce932ad8b5ba5afe918a9e85",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-identity-amendment.md": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "3ae2fbba6904077b0eb9d22701b74a35876b553d637f72e80a6b534fc23b4b78",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py": "fffda3c8e61c4c1253b1b762afad4f39da655238c7a9dc289905c0e08dc018bf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_report.py": "6484af99801a226f9584d2a91b178329b13fccfdce932ad8b5ba5afe918a9e85",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-identity-amendment.md": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622"
+  },
+  "sources_unchanged": true
+}

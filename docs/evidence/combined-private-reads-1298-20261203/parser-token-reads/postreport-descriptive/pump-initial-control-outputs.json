@@ -1,0 +1,305 @@
+{
+  "pump-controls-python315.json": {
+    "kind": "owned_pump_pipe_controls",
+    "passed": 23,
+    "real_pipe_IO_exercised": true,
+    "Popen_owners_simulated": true,
+    "native_product_execution": false,
+    "controls": [
+      {
+        "name": "both real pipes drained in one fair iteration",
+        "passed": true
+      },
+      {
+        "name": "callback gets exact raw bytes",
+        "passed": true
+      },
+      {
+        "name": "stdout inheritance stays default for original command",
+        "passed": true
+      },
+      {
+        "name": "live simulated owner is not done",
+        "passed": true
+      },
+      {
+        "name": "bounded wait expires without forced termination",
+        "passed": true
+      },
+      {
+        "name": "timeout does not implicitly signal",
+        "passed": true
+      },
+      {
+        "name": "close refuses live owner",
+        "passed": true
+      },
+      {
+        "name": "EOF alone is not a terminal process",
+        "passed": true
+      },
+      {
+        "name": "terminal plus both EOF completes owner",
+        "passed": true
+      },
+      {
+        "name": "finalizer runs once at actual EOF",
+        "passed": true
+      },
+      {
+        "name": "retained stream bytes match complete input",
+        "passed": true
+      },
+      {
+        "name": "reaped owner cannot be signaled",
+        "passed": true
+      },
+      {
+        "name": "no forced action recorded after already reaped owner",
+        "passed": true
+      },
+      {
+        "name": "unsafe label refuses",
+        "passed": true
+      },
+      {
+        "name": "duplicate label refuses",
+        "passed": true
+      },
+      {
+        "name": "shell string refuses",
+        "passed": true
+      },
+      {
+        "name": "long poll refuses",
+        "passed": true
+      },
+      {
+        "name": "NaN poll refuses",
+        "passed": true
+      },
+      {
+        "name": "parser failure retained and callback disabled",
+        "passed": true
+      },
+      {
+        "name": "pipes keep draining after parser refusal",
+        "passed": true
+      },
+      {
+        "name": "forced action stays explicit",
+        "passed": true
+      },
+      {
+        "name": "tick stamps monotonic and explicit",
+        "passed": true
+      },
+      {
+        "name": "owned stdin is closed at completion",
+        "passed": true
+      }
+    ]
+  },
+  "pump-controls-python312.json": {
+    "kind": "owned_pump_pipe_controls",
+    "passed": 23,
+    "real_pipe_IO_exercised": true,
+    "Popen_owners_simulated": true,
+    "native_product_execution": false,
+    "controls": [
+      {
+        "name": "both real pipes drained in one fair iteration",
+        "passed": true
+      },
+      {
+        "name": "callback gets exact raw bytes",
+        "passed": true
+      },
+      {
+        "name": "stdout inheritance stays default for original command",
+        "passed": true
+      },
+      {
+        "name": "live simulated owner is not done",
+        "passed": true
+      },
+      {
+        "name": "bounded wait expires without forced termination",
+        "passed": true
+      },
+      {
+        "name": "timeout does not implicitly signal",
+        "passed": true
+      },
+      {
+        "name": "close refuses live owner",
+        "passed": true
+      },
+      {
+        "name": "EOF alone is not a terminal process",
+        "passed": true
+      },
+      {
+        "name": "terminal plus both EOF completes owner",
+        "passed": true
+      },
+      {
+        "name": "finalizer runs once at actual EOF",
+        "passed": true
+      },
+      {
+        "name": "retained stream bytes match complete input",
+        "passed": true
+      },
+      {
+        "name": "reaped owner cannot be signaled",
+        "passed": true
+      },
+      {
+        "name": "no forced action recorded after already reaped owner",
+        "passed": true
+      },
+      {
+        "name": "unsafe label refuses",
+        "passed": true
+      },
+      {
+        "name": "duplicate label refuses",
+        "passed": true
+      },
+      {
+        "name": "shell string refuses",
+        "passed": true
+      },
+      {
+        "name": "long poll refuses",
+        "passed": true
+      },
+      {
+        "name": "NaN poll refuses",
+        "passed": true
+      },
+      {
+        "name": "parser failure retained and callback disabled",
+        "passed": true
+      },
+      {
+        "name": "pipes keep draining after parser refusal",
+        "passed": true
+      },
+      {
+        "name": "forced action stays explicit",
+        "passed": true
+      },
+      {
+        "name": "tick stamps monotonic and explicit",
+        "passed": true
+      },
+      {
+        "name": "owned stdin is closed at completion",
+        "passed": true
+      }
+    ]
+  },
+  "pump-controls-python315-optimized.json": {
+    "kind": "owned_pump_pipe_controls",
+    "passed": 23,
+    "real_pipe_IO_exercised": true,
+    "Popen_owners_simulated": true,
+    "native_product_execution": false,
+    "controls": [
+      {
+        "name": "both real pipes drained in one fair iteration",
+        "passed": true
+      },
+      {
+        "name": "callback gets exact raw bytes",
+        "passed": true
+      },
+      {
+        "name": "stdout inheritance stays default for original command",
+        "passed": true
+      },
+      {
+        "name": "live simulated owner is not done",
+        "passed": true
+      },
+      {
+        "name": "bounded wait expires without forced termination",
+        "passed": true
+      },
+      {
+        "name": "timeout does not implicitly signal",
+        "passed": true
+      },
+      {
+        "name": "close refuses live owner",
+        "passed": true
+      },
+      {
+        "name": "EOF alone is not a terminal process",
+        "passed": true
+      },
+      {
+        "name": "terminal plus both EOF completes owner",
+        "passed": true
+      },
+      {
+        "name": "finalizer runs once at actual EOF",
+        "passed": true
+      },
+      {
+        "name": "retained stream bytes match complete input",
+        "passed": true
+      },
+      {
+        "name": "reaped owner cannot be signaled",
+        "passed": true
+      },
+      {
+        "name": "no forced action recorded after already reaped owner",
+        "passed": true
+      },
+      {
+        "name": "unsafe label refuses",
+        "passed": true
+      },
+      {
+        "name": "duplicate label refuses",
+        "passed": true
+      },
+      {
+        "name": "shell string refuses",
+        "passed": true
+      },
+      {
+        "name": "long poll refuses",
+        "passed": true
+      },
+      {
+        "name": "NaN poll refuses",
+        "passed": true
+      },
+      {
+        "name": "parser failure retained and callback disabled",
+        "passed": true
+      },
+      {
+        "name": "pipes keep draining after parser refusal",
+        "passed": true
+      },
+      {
+        "name": "forced action stays explicit",
+        "passed": true
+      },
+      {
+        "name": "tick stamps monotonic and explicit",
+        "passed": true
+      },
+      {
+        "name": "owned stdin is closed at completion",
+        "passed": true
+      }
+    ]
+  }
+}

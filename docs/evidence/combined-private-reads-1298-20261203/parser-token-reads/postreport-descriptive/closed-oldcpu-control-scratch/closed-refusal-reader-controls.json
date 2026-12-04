@@ -1,0 +1,234 @@
+{
+  "controls": [
+    {
+      "case": "omitted-mode",
+      "reader_exit": 1,
+      "expected_reader_line": 8,
+      "actual_frames": [
+        8
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "duplicate-mode",
+      "reader_exit": 1,
+      "expected_reader_line": 8,
+      "actual_frames": [
+        8
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "observer-override",
+      "reader_exit": 1,
+      "expected_reader_line": 10,
+      "actual_frames": [
+        10
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "run-override",
+      "reader_exit": 1,
+      "expected_reader_line": 10,
+      "actual_frames": [
+        10
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "job-override",
+      "reader_exit": 1,
+      "expected_reader_line": 10,
+      "actual_frames": [
+        10
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "equals-option",
+      "reader_exit": 1,
+      "expected_reader_line": 10,
+      "actual_frames": [
+        10
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "abbreviated-option",
+      "reader_exit": 1,
+      "expected_reader_line": 10,
+      "actual_frames": [
+        10
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "existing-output",
+      "reader_exit": 1,
+      "expected_reader_line": 13,
+      "actual_frames": [
+        13
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "dangling-output",
+      "reader_exit": 1,
+      "expected_reader_line": 13,
+      "actual_frames": [
+        13
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "optimized-python",
+      "reader_exit": 1,
+      "expected_reader_line": 5,
+      "actual_frames": [
+        5
+      ],
+      "expected_exception": "RuntimeError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "archive-byte",
+      "reader_exit": 1,
+      "expected_reader_line": 37,
+      "actual_frames": [
+        205,
+        37
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true,
+      "derived_archives": [
+        {
+          "bytes": 83286504,
+          "sha256": "d39b9412ae504a3251d1d24071f9fa8bbc61e398e6708d1655127e2636c53d66"
+        }
+      ]
+    },
+    {
+      "case": "wrong-meta",
+      "reader_exit": 1,
+      "expected_reader_line": 33,
+      "actual_frames": [
+        205,
+        33
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "wrong-job",
+      "reader_exit": 1,
+      "expected_reader_line": 33,
+      "actual_frames": [
+        205,
+        33
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true
+    },
+    {
+      "case": "provider-byte",
+      "reader_exit": 1,
+      "expected_reader_line": 82,
+      "actual_frames": [
+        205,
+        82
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true,
+      "derived_archives": [
+        {
+          "bytes": 73707837,
+          "sha256": "010103a729e612cac8306aa76762f07ebb1d2bdce3c06fb72d3d5cd474d40c18"
+        }
+      ]
+    },
+    {
+      "case": "provider-job-success",
+      "reader_exit": 1,
+      "expected_reader_line": 87,
+      "actual_frames": [
+        205,
+        87
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true,
+      "derived_archives": [
+        {
+          "bytes": 317144591,
+          "sha256": "128d17776fdcccf234f2fbdedccdf9d972289626fdb01a4db9285cc7649365c1"
+        }
+      ]
+    },
+    {
+      "case": "wrong-refusal-class",
+      "reader_exit": 1,
+      "expected_reader_line": 177,
+      "actual_frames": [
+        205,
+        177
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true,
+      "derived_archives": [
+        {
+          "bytes": 317144592,
+          "sha256": "e542a4c7f2ed2b366928400e3da1312a665e24cc58b9e424704f0e02838a2992"
+        }
+      ]
+    },
+    {
+      "case": "must-reproduce-window-refusal",
+      "reader_exit": 1,
+      "expected_reader_line": 184,
+      "actual_frames": [
+        205,
+        184
+      ],
+      "expected_exception": "AssertionError",
+      "report_absent_or_existing_output_preserved": true,
+      "passed": true,
+      "derived_archives": [
+        {
+          "bytes": 317144591,
+          "sha256": "5cf40a6d0ec2acd60b335e4305a10eb158c5904f94c0347a0a837a5d08988029"
+        }
+      ]
+    }
+  ],
+  "all_specific_refusals_pass": true,
+  "reader_sha256": "b4eacd92ccbae0397835b32024dc9cffe8e37715db12545076c6644985645267",
+  "harness_sha256": "a3a0d5571df4b5789a8084e176f75b2dfe10a38a9bf8b51c40947fb29ebe5d7c",
+  "scratch": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-cpu-run-47292514764/refusal-controls-5lvte9el",
+  "native_execution": false,
+  "accepted_cpu_observation": false
+}

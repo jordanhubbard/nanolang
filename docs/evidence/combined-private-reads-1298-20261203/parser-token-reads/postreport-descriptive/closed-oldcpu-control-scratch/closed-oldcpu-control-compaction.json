@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-04T13:25:20.068936+00:00",
+  "free_inodes_before": 261,
+  "free_inodes_after": 348,
+  "only_one_exact_closed_owned_control_tree": true,
+  "original_provider_archives_removed": false,
+  "source_or_worktree_removed": false,
+  "native_execution": false,
+  "ci_rerun": false,
+  "global_capacity_fix_claimed": false,
+  "archives": [
+    {
+      "source_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-cpu-run-47292514764/refusal-controls-5lvte9el",
+      "report_sha256": "8b818cd4017b5c99d9a682644429827c32971a174205422635105e614edfb144",
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204-oldcpu/refusal-controls-5lvte9el.tar.gz",
+      "archive_sha256": "c77576251ab5d9a488513a70567c63dd1046caaa38beefe7d823ca53b8d0884c",
+      "archive_bytes": 7413,
+      "manifest": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204-oldcpu/refusal-controls-5lvte9el.manifest.json",
+      "manifest_sha256": "1a2a23e442b3cbaac7a30bcd851f8657da8a1836f6856b99a7597c1a35e4b3c1",
+      "entries_preserved": 89,
+      "regular_bytes_preserved": 81840,
+      "all_bytes_modes_owners_nanosecond_times_links_verified": true,
+      "closed_original_scratch_entries_reclaimed": true,
+      "symlink_targets_followed_or_removed": false
+    }
+  ]
+}
