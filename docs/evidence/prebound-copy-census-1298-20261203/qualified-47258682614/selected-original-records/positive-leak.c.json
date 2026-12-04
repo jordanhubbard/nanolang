@@ -1,0 +1,6 @@
+{
+  "encoding": "utf-8",
+  "bytes": 359,
+  "sha256": "bcb3bb6d29d4e26dc9b851cbd63f1e9e8d2824ab9ecdb0a876aabcd9ad468398",
+  "text": "#include <stdlib.h>\n#include <pthread.h>\nstatic void *abandon(void *arg) { (void)arg; void *p = malloc(1337); if (!p) return (void *)1; ((volatile char *)p)[0] = 1; return NULL; }\nint main(void) { pthread_t thread; void *status = (void *)1; if (pthread_create(&thread, NULL, abandon, NULL) || pthread_join(thread, &status)) return 2; return status ? 2 : 0; }\n"
+}

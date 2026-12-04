@@ -1,0 +1,39 @@
+{
+  "kind": "prebound-census-reader-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/prebound-copy-census-1298-20261203",
+  "head": "854ea46be2c6e2e10de2de39110d9d7e555f15f2",
+  "started_at": "2026-12-04T03:26:42.951147+00:00",
+  "seconds": 38.87457919199369,
+  "pid": 1041706,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "1e2bcaf268f4fa4f89a8aeafcb9077e73f61171663aee4f6e9cd7458daa74a0f",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/prebound-copy-census-1298-20261203/read-census.py": "9c78ffb554eaa17ff6bd67deb034bfa39f56519bc64eaa6dfe4a258c20941e8b",
+    "docs/evidence/prebound-copy-census-1298-20261203/frozen-census-reader.py": "ce45b12818d2e5d3bde5aae439477c415202ad8a73edcc0137415e6646d70a17",
+    "docs/evidence/prebound-copy-census-1298-20261203/reader-source-controls.json": "b4359b1eb129dd0dbc33b85ca8a01de7efc4f75d90f924a67a8072598af68109",
+    "scripts/ci_prebound_copy_census.py": "c7f27412ac87972bbb4fb7c578334526fee6393d15325847a9e2b9172802b97f",
+    "scripts/ci_run_prebound_copy_census.py": "e131305b99ba877d03e0e3822828af439352c5d58e52465d8f75b57135a5ad69",
+    ".github/workflows/prebound-copy-census.yml": "7a70b80a7cf7b9004803a39b401c3e3bad8aa225f0f4ae91c147a411a9fcebce"
+  },
+  "source_before_sha256": {
+    "docs/evidence/prebound-copy-census-1298-20261203/read-census.py": "9c78ffb554eaa17ff6bd67deb034bfa39f56519bc64eaa6dfe4a258c20941e8b",
+    "docs/evidence/prebound-copy-census-1298-20261203/frozen-census-reader.py": "ce45b12818d2e5d3bde5aae439477c415202ad8a73edcc0137415e6646d70a17",
+    "docs/evidence/prebound-copy-census-1298-20261203/reader-source-controls.json": "b4359b1eb129dd0dbc33b85ca8a01de7efc4f75d90f924a67a8072598af68109",
+    "scripts/ci_prebound_copy_census.py": "c7f27412ac87972bbb4fb7c578334526fee6393d15325847a9e2b9172802b97f",
+    "scripts/ci_run_prebound_copy_census.py": "e131305b99ba877d03e0e3822828af439352c5d58e52465d8f75b57135a5ad69",
+    ".github/workflows/prebound-copy-census.yml": "7a70b80a7cf7b9004803a39b401c3e3bad8aa225f0f4ae91c147a411a9fcebce"
+  },
+  "sources_unchanged": true
+}

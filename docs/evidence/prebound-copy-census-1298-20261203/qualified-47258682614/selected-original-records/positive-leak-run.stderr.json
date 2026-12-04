@@ -1,0 +1,6 @@
+{
+  "encoding": "utf-8",
+  "bytes": 659,
+  "sha256": "bc6174e71336f3aa83a5a046e6d412f2ccd00386b2f592ced78e5b32572acf4b",
+  "text": "\n=================================================================\n==5692==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 1337 byte(s) in 1 object(s) allocated from:\n    #0 0x000104a3d40c in malloc+0x70 (libclang_rt.asan_osx_dynamic.dylib:arm64+0x5540c)\n    #1 0x00010448c868 in abandon positive-leak.c:3\n    #2 0x000104a39cfc in asan_thread_start(void*)+0x48 (libclang_rt.asan_osx_dynamic.dylib:arm64+0x51cfc)\n    #3 0x00019d54dcfc in _pthread_start+0x84 (libsystem_pthread.dylib:arm64e+0x6cfc)\n    #4 0x00019d548ce8 in thread_start+0x4 (libsystem_pthread.dylib:arm64e+0x1ce8)\n\nSUMMARY: AddressSanitizer: 1337 byte(s) leaked in 1 allocation(s).\n"
+}

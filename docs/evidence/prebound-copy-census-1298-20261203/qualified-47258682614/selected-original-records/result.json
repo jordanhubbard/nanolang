@@ -1,0 +1,20 @@
+{
+  "product": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "observer": "854ea46be2c6e2e10de2de39110d9d7e555f15f2",
+  "controls_only": false,
+  "passed": true,
+  "original_shadow_seconds": 10,
+  "command_seconds": 300,
+  "run_count": 1,
+  "accepted_original_emitter": false,
+  "accepted_release": false,
+  "separate_counter_compiler": true,
+  "explicit_lsan_options": true,
+  "complete_executed_host_or_sdk_closure": false,
+  "positive_leak_detected": true,
+  "command_exit_code": 1,
+  "terminal": true,
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true
+}

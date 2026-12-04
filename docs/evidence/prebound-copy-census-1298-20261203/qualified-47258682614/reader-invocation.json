@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "/home/jkh/.worktrees/nanolang/prebound-copy-census-1298-20261203/docs/evidence/prebound-copy-census-1298-20261203/read-census.py",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-census-run-47258682614/15804224278.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-census-run-47258682614/metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-census-run-47258682614/job.json",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/prebound-copy-census-1298-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-census-run-47258682614/readback.json",
+    "--observer",
+    "854ea46be2c6e2e10de2de39110d9d7e555f15f2",
+    "--run",
+    "47258682614",
+    "--job-id",
+    "144792409925",
+    "--platform",
+    "darwin",
+    "--product",
+    "4712ae8e2e70f7f2b877f33cc417695f2e342f97"
+  ],
+  "reader_sha256": "9c78ffb554eaa17ff6bd67deb034bfa39f56519bc64eaa6dfe4a258c20941e8b",
+  "exit_code": 0,
+  "seconds": 2.378510534996167,
+  "forensic_refusal_mode": false,
+  "native_execution": false
+}

@@ -1,0 +1,23 @@
+{
+  ".test_output/current-copy-census/normal-images/nanoc_c": "ec87b4294b9bb0df6d0e6ee8bb3241e86a88c48d615ce7b00a764e4154f115d9",
+  ".test_output/current-copy-census/normal-images/nano_virt": "efc7ae9378fd6e07601aaa4b17b58317eededaabd711f88dc8f9d01db3825e36",
+  ".test_output/current-copy-census/normal-images/nano_vm": "6f0120c880987353bd36066dbecfa94b10460350f500f370dc9933bc106135b3",
+  ".test_output/current-copy-census/normal-images/nvm2c": "5c5c2fd48cc5a2e9978bc88997ed9b21f3791d969c2302d1f35a32857942146c",
+  ".test_output/current-copy-census/normal-images/nanoisa": "bfee2ff4430588b46c988403b928a985c4487cfa16cf730599377c468e36f428",
+  ".test_output/current-copy-census/normal-images/nano_aot_runtime.o": "0a26fe563ba52d2b5e3eec03245502f0f27331fa93cafe85b0d0793ea67cba33",
+  ".test_output/current-copy-census/normal-images/test_env_record_storage": "88ad57d1339de7910e0b8a9019e2a5d06c10026dab9bd69bc3f946eeedd85503",
+  ".test_output/current-copy-census/normal-images/test_record_name_copy": "5357a2219e1d1ab3a8851d2301d899deae4bdd1e3a5bc75406c3f7162ae4e323",
+  ".test_output/current-copy-census/normal-images/test_packed_record_copy": "20759746fb5350e0e51c279d53f632076a9faf13bd34ef5fe6e9de9577e60a6e",
+  ".test_output/current-copy-census/positive-leak": "c81557aa39c0821c39b8c5ebe1a73530c0f0fb9a9e782906404415d20d6cb650",
+  ".test_output/current-copy-census/control-normal": "0b719d8b090d66f3840400e55eb4a8f9850748b56833ce966340a8012f1fb63e",
+  ".test_output/current-copy-census/control-san": "a13fe450b0d4e997df3f08a8b77f0ecc2e7ed422083a81f6801679b4dc1222d9",
+  "bin/nanoc_c": "504a6c931067b038af6a0f791199e4b40c7d90e3cc51d4f37685df1d6896293d",
+  "bin/nano_virt": "5251c17b4a3cfcd3f24b838e6fbaa6b4d71fb8484f3ddd2dbf3e2606bd10ba5d",
+  "bin/nano_vm": "fbd81a79be73c4e803fd5fe478467d2526b80f3507891d5e4855b363fbfca46d",
+  "bin/nvm2c": "5c5c2fd48cc5a2e9978bc88997ed9b21f3791d969c2302d1f35a32857942146c",
+  "bin/nanoisa": "bfee2ff4430588b46c988403b928a985c4487cfa16cf730599377c468e36f428",
+  "bin/nano_aot_runtime.o": "0a26fe563ba52d2b5e3eec03245502f0f27331fa93cafe85b0d0793ea67cba33",
+  "obj/test_env_record_storage": "146c4b40fdbbd5951f9543bd51e42134c3afe463a04e9140a13a4f923992b255",
+  "obj/test_record_name_copy": "2c378e9acf373390032b247033660869a42f29e7e574a4a1df0b9c6e395c8894",
+  "obj/test_packed_record_copy": "7c0cf3e232c5c6b508dfc96f8b53da0f13d899f8756b6fd3a31d6fe3164196f4"
+}

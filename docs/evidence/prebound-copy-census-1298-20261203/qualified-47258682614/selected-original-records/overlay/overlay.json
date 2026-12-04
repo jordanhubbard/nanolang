@@ -1,0 +1,15 @@
+{
+  "product": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "changes": {
+    "src/env.c": {
+      "original_sha256": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+      "instrumented_sha256": "82ac94007a221321c1b47c87afecd52cacf6af769e31b41c62552f4a7986cdee"
+    },
+    "src/main.c": {
+      "original_sha256": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+      "instrumented_sha256": "861919f3e45c997a98900087ffd82f332047265fe34c400e4ee8f12c34f4bca8"
+    }
+  },
+  "allocation_or_copy_policy_changed": false,
+  "release_accepted": false
+}

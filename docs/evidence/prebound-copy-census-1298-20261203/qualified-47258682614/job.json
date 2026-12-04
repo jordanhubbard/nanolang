@@ -1,0 +1,124 @@
+{
+  "id": 144792409925,
+  "run_id": 47258682614,
+  "workflow_name": "My exact receiver record-copy census",
+  "head_branch": "work/5.1-prebound-copy-census-1298-20261203",
+  "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47258682614",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOP5bOts8AAAAhtkzXRQ",
+  "head_sha": "854ea46be2c6e2e10de2de39110d9d7e555f15f2",
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144792409925",
+  "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47258682614/job/144792409925",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-04T03:22:26Z",
+  "started_at": "2026-12-04T03:22:29Z",
+  "completed_at": "2026-12-04T03:28:14Z",
+  "name": "My source-bound copy census (xcode-27)",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-04T03:22:30Z",
+      "completed_at": "2026-12-04T03:22:31Z"
+    },
+    {
+      "name": "Require my hosted worker",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-04T03:22:31Z",
+      "completed_at": "2026-12-04T03:22:31Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-04T03:22:31Z",
+      "completed_at": "2026-12-04T03:22:46Z"
+    },
+    {
+      "name": "Admit my original storage floor",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-04T03:22:46Z",
+      "completed_at": "2026-12-04T03:22:47Z"
+    },
+    {
+      "name": "Install my Darwin prerequisites",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-04T03:22:47Z",
+      "completed_at": "2026-12-04T03:23:50Z"
+    },
+    {
+      "name": "Select my diagnostic counter compiler without changing production PATH",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-04T03:23:50Z",
+      "completed_at": "2026-12-04T03:23:50Z"
+    },
+    {
+      "name": "Select my qualified compiler and SDK",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-04T03:23:50Z",
+      "completed_at": "2026-12-04T03:23:54Z"
+    },
+    {
+      "name": "Retain my exact observation controller",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-04T03:23:54Z",
+      "completed_at": "2026-12-04T03:23:56Z"
+    },
+    {
+      "name": "Count completed copies once without changing original limits",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T03:23:56Z",
+      "completed_at": "2026-12-04T03:27:56Z"
+    },
+    {
+      "name": "Retain my actual observation and any refusal",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-04T03:27:56Z",
+      "completed_at": "2026-12-04T03:28:04Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-04T03:28:04Z",
+      "completed_at": "2026-12-04T03:28:07Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-04T03:28:07Z",
+      "completed_at": "2026-12-04T03:28:13Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144792409925",
+  "labels": [
+    "xcode-27"
+  ],
+  "runner_id": 1000243997,
+  "runner_name": "GitHub Actions 1000243997",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

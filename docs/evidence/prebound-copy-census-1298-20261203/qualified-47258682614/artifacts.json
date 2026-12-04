@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15804224278,
+      "node_id": "MDg6QXJ0aWZhY3QxNTgwNDIyNDI3OA==",
+      "name": "prebound-copy-census-xcode-27-4712ae8e2e70f7f2b877f33cc417695f2e342f97-854ea46be2c6e2e10de2de39110d9d7e555f15f2",
+      "size_in_bytes": 63880823,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15804224278",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15804224278/zip",
+      "expired": false,
+      "digest": "sha256:a72af64f5555bbcb82bc04e4eb2777025cc7a25d26b0b4af880cfb3eb4ffea3d",
+      "created_at": "2026-12-04T03:28:04Z",
+      "updated_at": "2026-12-04T03:28:04Z",
+      "expires_at": "2026-12-18T03:27:57Z",
+      "workflow_run": {
+        "id": 47258682614,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "work/5.1-prebound-copy-census-1298-20261203",
+        "head_sha": "854ea46be2c6e2e10de2de39110d9d7e555f15f2"
+      }
+    }
+  ]
+}

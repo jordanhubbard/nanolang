@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/prebound-copy-census-1298-20261203/docs/evidence/prebound-copy-census-1298-20261203/read-census.py", line 22, in <module>
+    exec(compile(text,SOURCE,'exec'),{'__name__':'__main__'})
+  File "docs/evidence/current-copy-census-1298-20261203/read-census.py", line 351, in <module>
+  File "docs/evidence/current-copy-census-1298-20261203/read-census.py", line 48, in main
+AssertionError

@@ -1,0 +1,256 @@
+[
+  {
+    "label": "original-tools",
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=cc",
+      "bin/nanoc_c",
+      "nano_virt",
+      "nano_vm",
+      "nvm2c",
+      "nanoisa_dump",
+      "bin/nanoisa",
+      "nvm2c-runtime"
+    ],
+    "pid": 3167,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 600,
+    "elapsed_seconds": 53.132542167000025
+  },
+  {
+    "label": "original-boundary-controls",
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=cc",
+      "test-env-record-storage",
+      "test-record-name-copy",
+      "test-packed-record-copy"
+    ],
+    "pid": 5349,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 600,
+    "elapsed_seconds": 6.369858290999986
+  },
+  {
+    "label": "generate-overlay",
+    "argv": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/ci_prebound_copy_census.py",
+      "--root",
+      "/Users/runner/work/nanolang/nanolang",
+      "--out",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/overlay",
+      "--apply"
+    ],
+    "pid": 5596,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 30,
+    "elapsed_seconds": 0.16217279099998905
+  },
+  {
+    "label": "counter-compiler-version",
+    "argv": [
+      "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+      "--version"
+    ],
+    "pid": 5665,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 30,
+    "elapsed_seconds": 0.11690883300002497
+  },
+  {
+    "label": "positive-leak-build",
+    "argv": [
+      "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-D_GNU_SOURCE",
+      "-Isrc",
+      "-g",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-fno-omit-frame-pointer",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/positive-leak.c",
+      "-o",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/positive-leak"
+    ],
+    "pid": 5668,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 60,
+    "elapsed_seconds": 2.171369416999994
+  },
+  {
+    "label": "positive-leak-run",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/positive-leak"
+    ],
+    "pid": 5692,
+    "exit_code": 23,
+    "timeout": false,
+    "seconds": 60,
+    "elapsed_seconds": 1.1689375420000374
+  },
+  {
+    "label": "control-build-normal",
+    "argv": [
+      "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-D_GNU_SOURCE",
+      "-Isrc",
+      "-g",
+      "-O3",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/overlay/control.c",
+      "-o",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/control-normal"
+    ],
+    "pid": 5699,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 60,
+    "elapsed_seconds": 0.7229130000000055
+  },
+  {
+    "label": "control-run-normal",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/control-normal"
+    ],
+    "pid": 5707,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 60,
+    "elapsed_seconds": 0.010506708000036724
+  },
+  {
+    "label": "control-symbols-normal",
+    "argv": [
+      "nm",
+      "-a",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/control-normal"
+    ],
+    "pid": 5712,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 30,
+    "elapsed_seconds": 0.03713012499997603
+  },
+  {
+    "label": "control-build-san",
+    "argv": [
+      "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-D_GNU_SOURCE",
+      "-Isrc",
+      "-g",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-fno-omit-frame-pointer",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/overlay/control.c",
+      "-o",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/control-san"
+    ],
+    "pid": 5715,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 60,
+    "elapsed_seconds": 0.5469952499999522
+  },
+  {
+    "label": "control-run-san",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/control-san"
+    ],
+    "pid": 5745,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 60,
+    "elapsed_seconds": 0.6935765420000166
+  },
+  {
+    "label": "control-symbols-san",
+    "argv": [
+      "nm",
+      "-a",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/control-san"
+    ],
+    "pid": 5775,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 30,
+    "elapsed_seconds": 0.017210459000011724
+  },
+  {
+    "label": "instrumented-tools",
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=cc",
+      "bin/nanoc_c",
+      "nano_virt",
+      "nano_vm",
+      "nvm2c",
+      "nanoisa_dump",
+      "bin/nanoisa",
+      "nvm2c-runtime"
+    ],
+    "pid": 5778,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 600,
+    "elapsed_seconds": 3.0000920840000163
+  },
+  {
+    "label": "instrumented-boundary-controls",
+    "argv": [
+      "make",
+      "-f",
+      "Makefile.gnu",
+      "-j2",
+      "CC=cc",
+      "test-env-record-storage",
+      "test-record-name-copy",
+      "test-packed-record-copy"
+    ],
+    "pid": 5876,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 600,
+    "elapsed_seconds": 6.097046333000037
+  },
+  {
+    "label": "census",
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/bin/nanoc_c",
+      "/Users/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+      "-o",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-copy-census/emitter"
+    ],
+    "pid": 6178,
+    "exit_code": 1,
+    "timeout": false,
+    "seconds": 300,
+    "elapsed_seconds": 154.02556049999998
+  }
+]

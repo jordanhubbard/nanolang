@@ -1,0 +1,14 @@
+{
+  "product": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "observer": "854ea46be2c6e2e10de2de39110d9d7e555f15f2",
+  "field_observations": 51988967,
+  "raw_field_fraction": 0.9772629642747085,
+  "raw_value_bytes_per_observation": 32,
+  "raw_logical_assignment_bytes": 1625820544,
+  "packed_span_1007_copies": 547450,
+  "packed_span_1007_bytes": 551282150,
+  "packed_span_1007_byte_fraction": 0.9625717614328414,
+  "same_execution_as_cpu_sample": false,
+  "physical_memory_or_faults_inferred": false,
+  "elapsed_cost_or_speedup_inferred": false
+}
