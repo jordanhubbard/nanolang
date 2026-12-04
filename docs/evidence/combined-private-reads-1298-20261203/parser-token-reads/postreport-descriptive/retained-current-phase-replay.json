@@ -1,0 +1,63 @@
+{
+  "kind": "retained_current_phase_parse_only",
+  "stderr_sha256": "0bed586fd58d27bf89d599dcec8d99edd04d348f027d2667850f49b462f93c7e",
+  "bytes": 430036,
+  "phases": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 75054,
+      "clock_ok": true,
+      "monotonic_seconds": 2383,
+      "monotonic_nanoseconds": 28899000,
+      "value": 10,
+      "_stream": "stderr"
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 75054,
+      "clock_ok": true,
+      "monotonic_seconds": 2390,
+      "monotonic_nanoseconds": 826846000,
+      "value": 1150,
+      "_stream": "stderr"
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 75054,
+      "clock_ok": true,
+      "monotonic_seconds": 2390,
+      "monotonic_nanoseconds": 826849000,
+      "value": 1,
+      "_stream": "stderr"
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 71573,
+      "child_pid": 75054,
+      "clock_ok": true,
+      "monotonic_seconds": 2393,
+      "monotonic_nanoseconds": 449098000,
+      "wait_result": 75054,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2383,
+      "parent_start_nanoseconds": 27852000,
+      "_stream": "stderr"
+    }
+  ],
+  "phase_chain_valid": true,
+  "window_not_collected": true,
+  "descriptive_raw_report_valid": false,
+  "native_product_execution": false
+}

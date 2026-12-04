@@ -1,0 +1,37 @@
+{
+  "kind": "current-postreport-phase-data-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "6fb3423ae474d697ec10e93316434776dc50593c",
+  "started_at": "2026-12-04T11:27:25.644576+00:00",
+  "seconds": 111.16587446801714,
+  "pid": 363370,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "f4808d440ae6e94951b69e6fc046098f9f24fc242172eed6d6734d8bcb745172",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design.md": "b31290eec444aebe4dc4b0c40f3a8b942469feb57e7e1bcc54eaeae003fbb0e3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py": "83fd1c95c8eb13a247bc898181940825b57d7c09ec8af3cc2139830c78b783bc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py": "2420da63ddd06e12f3f76d13814d16f2550e115c1d0b171cc4aec3296593b614",
+    "src/runtime/shadow_observation.h": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design.md": "b31290eec444aebe4dc4b0c40f3a8b942469feb57e7e1bcc54eaeae003fbb0e3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py": "83fd1c95c8eb13a247bc898181940825b57d7c09ec8af3cc2139830c78b783bc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py": "2420da63ddd06e12f3f76d13814d16f2550e115c1d0b171cc4aec3296593b614",
+    "src/runtime/shadow_observation.h": "2d8636c7f91e397c041478559b85660c48651e2ccd43a8aa6f9bb742ae67335c",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760"
+  },
+  "sources_unchanged": true
+}

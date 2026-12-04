@@ -1,0 +1,52 @@
+{
+  "kind": "partial_phase_window_validation",
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "reviewed_phase_module_sha256": "dc1ca45a458942d72bc473d96602c248f0fb47343eab705bb71e7c59649e6ef1",
+  "current_checker_sha256": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041",
+  "checker_and_design_advisories_addressed_after_review": true,
+  "runs": [
+    {
+      "output": "controls-python315.json",
+      "sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+        "-IB",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py"
+      ],
+      "runtime": "{\"version\": \"3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]\", \"executable\": \"/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15\"}"
+    },
+    {
+      "output": "controls-python312.json",
+      "sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "command": [
+        "/usr/bin/python3",
+        "-IB",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py"
+      ],
+      "runtime": "{\"version\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\", \"executable\": \"/usr/bin/python3\"}"
+    },
+    {
+      "output": "controls-python315-optimized.json",
+      "sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+        "-IBO",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py"
+      ],
+      "runtime": "{\"version\": \"3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]\", \"executable\": \"/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15\"}"
+    }
+  ],
+  "query_source_api_order_only": [
+    "proc_pidinfo",
+    "proc_pid_rusage",
+    "proc_pidpath",
+    "proc_pidinfo"
+  ],
+  "query_compiled": false,
+  "query_executed": false,
+  "query_source_reviewed": false,
+  "native_product_execution": false,
+  "whole_observer_implemented": false,
+  "native_observation_accepted": false,
+  "all_55_commitments_retained": true
+}
