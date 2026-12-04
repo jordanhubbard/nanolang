@@ -1,0 +1,37 @@
+{
+  "kind": "runtime-prebound-record-proposal",
+  "cwd": "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+  "head": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "started_at": "2026-12-03T22:25:31.680317+00:00",
+  "seconds": 51.85813670800417,
+  "pid": 2869403,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "e7e8203da13728796e0350f7b3f36bd27ed596d90d6ba200aa7643502a894828",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "src/eval.c": "b492fcd3ba10273ca04bd83db19d343c7a7284bda0418f3c2dd10e5e87724538",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "docs/evidence/prebound-record-read-1298-20261203/proposal.md": "7ff80972a0065a370eb0b05ac0415b6f61f41cf7052c3d5cbc27064e459230b9"
+  },
+  "source_before_sha256": {
+    "src/eval.c": "b492fcd3ba10273ca04bd83db19d343c7a7284bda0418f3c2dd10e5e87724538",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "docs/evidence/prebound-record-read-1298-20261203/proposal.md": "7ff80972a0065a370eb0b05ac0415b6f61f41cf7052c3d5cbc27064e459230b9"
+  },
+  "sources_unchanged": true
+}

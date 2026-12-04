@@ -1,0 +1,16 @@
+{
+  "merge": "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "tested": "549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+  "parents": [
+    "944633283df4c37329014ece5716930c9b269d80",
+    "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+  ],
+  "tree": "70d74a1917ea16d6894506eaae42d9b50b1d8901",
+  "tested_tree": "70d74a1917ea16d6894506eaae42d9b50b1d8901",
+  "pr": 1337,
+  "postmerge_component_run": 47213045411,
+  "postmerge_accepted": true,
+  "release_accepted": false,
+  "postmerge_complete_zip_bytes": 124539120,
+  "postmerge_receipt": "merged-independent-readback.json"
+}

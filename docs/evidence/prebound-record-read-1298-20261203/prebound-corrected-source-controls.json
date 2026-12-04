@@ -1,0 +1,24 @@
+{
+  "base": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "original_eval_recovered_exactly": true,
+  "original_make_prefix_preserved": true,
+  "env_header_puck_module_unchanged": true,
+  "python_ast_valid": true,
+  "workflow_profiles": 6,
+  "shell_blocks_parsed": 6,
+  "semantic_fixture_links_production_object": true,
+  "sha256": {
+    "src/eval.c": "f3424218f9570575d42ad51e7d7f9c44b4ac26083b525e5fdf1d9f87a58ff6b3",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "Makefile.gnu": "850ff373e6b8ffa2c1949336291a7b641a6e4f9b5b498c911494d228c628e518",
+    "tests/test_prebound_record_read.c": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab",
+    "tests/test_prebound_record_product.c": "e08e0f1efab9a5d05b9eaa6f80475c492f84f0073a2ec57985d2e7ea26f40563",
+    "scripts/ci_prebound_record_read.py": "f87703630b117e5f5595bc1890157644f04929c8224810b4578741ed1197077a",
+    ".github/workflows/prebound-record-read.yml": "d01a8225706cefdbb2b87e345bc25b65ba718b44959077dffe4ab80c38bee3f8"
+  },
+  "native_product_execution": false,
+  "original_shadow_seconds": 10,
+  "original_factory_seconds": 300
+}

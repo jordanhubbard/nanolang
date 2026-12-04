@@ -1,0 +1,19 @@
+{
+  "product": "eb7bb6645a1b469ff1f85ac7f7012c9ef93a7d09",
+  "baseline": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "profile": "normal",
+  "compiler": "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+  "passed": false,
+  "qualification": false,
+  "release_accepted": false,
+  "measured_benefit_accepted": false,
+  "adopted": false,
+  "complete_spawned_tool_or_sdk_closure": false,
+  "error": "AssertionError('baseline-production-linked-semantic')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 251, in qualify\n    run(role+'-production-linked-semantic',[product],source,60)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 188, in run\n    if success:assert p.returncode==0,label\n                      ^^^^^^^^^^^^^^^\nAssertionError: baseline-production-linked-semantic\n",
+  "terminal": true,
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true,
+  "guard_errors": []
+}

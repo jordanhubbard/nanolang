@@ -1,0 +1,7 @@
+{
+  "reader_sha256": "7cf6b91ea0009bd34c596516d6692950a95e83f55b1a0b96d768952a0db9c369",
+  "error": "AssertionError: baseline direct fixture stderr is not empty",
+  "reason": "I deliberately exercise a wrong receiver and an undefined checked function. Both Darwin profiles retain the same three expected diagnostics in all four modes.",
+  "correction": "I require the exact three source-supported diagnostics rather than empty stderr.",
+  "native_product_execution": false
+}

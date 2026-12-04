@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python3",
+    "docs/evidence/prebound-record-read-1298-20261203/read-first-refusals.py",
+    "--packets",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-run-47222851886",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-first-refusals.json"
+  ],
+  "reader_sha256": "e956cf4319286f324f7d7f5c4272a0c15042a4aeb6aa099b5f1a34352317a983",
+  "exit_code": 0,
+  "assertion_sites": 39,
+  "native_product_execution": false
+}

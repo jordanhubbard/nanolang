@@ -1,0 +1,3 @@
+# My implementation boundary
+
+My actual Claude proposal review approves implementation only. I duplicate the complete original trace block, including both TRACING_ENABLED arms, in a private helper and leave AST_IDENTIFIER unchanged. I use both carrier gates in the original plain-wrapper order, exclude array_push, preserve explicit owned-string reset/final check and value-owner save/switch/restore, and retain the shared receiver return/type checks and field tail. The disable macro removes the helper and restores original receiver evaluation. I run no native product locally. Native evidence remains pending.

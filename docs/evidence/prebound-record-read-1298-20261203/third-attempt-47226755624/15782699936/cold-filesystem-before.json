@@ -1,0 +1,17 @@
+{
+  "candidate": {
+    "cJSON.o": "file",
+    "test_module_generation_probe": "file",
+    "build_bootstrap": "directory",
+    "eval": "directory",
+    "runtime": "directory",
+    "utf8.o": "file",
+    "utf8.d": "file",
+    "cJSON.d": "file",
+    "build_bootstrap/schema.stamp": "file",
+    "runtime/module_build_dir.o": "file",
+    "runtime/module_build_dir.d": "file",
+    "runtime/ffi_loader.o": "file",
+    "runtime/ffi_loader.d": "file"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "original_source_guard_excludes_only_docs_evidence": true,
+  "all_four_generated_outputs_rechecked_against_git": true,
+  "darwin_packets": {
+    "15784282762": {
+      "baseline": {
+        "src_nano/generated/compiler_schema.nano": {
+          "git_blob": "83fb6cb9cd3eae90e5ea212f10a7269d8345cb37",
+          "sha256": "1b043a43cf22f18b8df6433a1b3c84b36bdde2231f860b8d0e3e882d2058f2ea",
+          "size": 3224
+        },
+        "src_nano/generated/compiler_ast.nano": {
+          "git_blob": "4ca5663605d2c596c40f577e8a497d53f8e5d1c3",
+          "sha256": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+          "size": 9935
+        },
+        "src/generated/compiler_schema.h": {
+          "git_blob": "72d61575c614908e77ac3e08767f70359b34dde0",
+          "sha256": "227c08e9c01310d94a2c83bca53d39bd2380eddb05f8fcffda70de86cd5458bc",
+          "size": 26009
+        },
+        "src/nanoisa/generated_schema.h": {
+          "git_blob": "3d57af1c7a0ce3079c3f19924a01b114cfacf994",
+          "sha256": "d2bbdf06733619d95fcb2a51ec4126f3dda6027fc5b4f985f6a609dae8d87cf8",
+          "size": 27037
+        }
+      },
+      "candidate": {
+        "src_nano/generated/compiler_schema.nano": {
+          "git_blob": "83fb6cb9cd3eae90e5ea212f10a7269d8345cb37",
+          "sha256": "1b043a43cf22f18b8df6433a1b3c84b36bdde2231f860b8d0e3e882d2058f2ea",
+          "size": 3224
+        },
+        "src_nano/generated/compiler_ast.nano": {
+          "git_blob": "4ca5663605d2c596c40f577e8a497d53f8e5d1c3",
+          "sha256": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+          "size": 9935
+        },
+        "src/generated/compiler_schema.h": {
+          "git_blob": "72d61575c614908e77ac3e08767f70359b34dde0",
+          "sha256": "227c08e9c01310d94a2c83bca53d39bd2380eddb05f8fcffda70de86cd5458bc",
+          "size": 26009
+        },
+        "src/nanoisa/generated_schema.h": {
+          "git_blob": "3d57af1c7a0ce3079c3f19924a01b114cfacf994",
+          "sha256": "d2bbdf06733619d95fcb2a51ec4126f3dda6027fc5b4f985f6a609dae8d87cf8",
+          "size": 27037
+        }
+      },
+      "disabled": {
+        "src_nano/generated/compiler_schema.nano": {
+          "git_blob": "83fb6cb9cd3eae90e5ea212f10a7269d8345cb37",
+          "sha256": "1b043a43cf22f18b8df6433a1b3c84b36bdde2231f860b8d0e3e882d2058f2ea",
+          "size": 3224
+        },
+        "src_nano/generated/compiler_ast.nano": {
+          "git_blob": "4ca5663605d2c596c40f577e8a497d53f8e5d1c3",
+          "sha256": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+          "size": 9935
+        },
+        "src/generated/compiler_schema.h": {
+          "git_blob": "72d61575c614908e77ac3e08767f70359b34dde0",
+          "sha256": "227c08e9c01310d94a2c83bca53d39bd2380eddb05f8fcffda70de86cd5458bc",
+          "size": 26009
+        },
+        "src/nanoisa/generated_schema.h": {
+          "git_blob": "3d57af1c7a0ce3079c3f19924a01b114cfacf994",
+          "sha256": "d2bbdf06733619d95fcb2a51ec4126f3dda6027fc5b4f985f6a609dae8d87cf8",
+          "size": 27037
+        }
+      }
+    },
+    "15783877863": {
+      "baseline": {
+        "src_nano/generated/compiler_schema.nano": {
+          "git_blob": "83fb6cb9cd3eae90e5ea212f10a7269d8345cb37",
+          "sha256": "1b043a43cf22f18b8df6433a1b3c84b36bdde2231f860b8d0e3e882d2058f2ea",
+          "size": 3224
+        },
+        "src_nano/generated/compiler_ast.nano": {
+          "git_blob": "4ca5663605d2c596c40f577e8a497d53f8e5d1c3",
+          "sha256": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+          "size": 9935
+        },
+        "src/generated/compiler_schema.h": {
+          "git_blob": "72d61575c614908e77ac3e08767f70359b34dde0",
+          "sha256": "227c08e9c01310d94a2c83bca53d39bd2380eddb05f8fcffda70de86cd5458bc",
+          "size": 26009
+        },
+        "src/nanoisa/generated_schema.h": {
+          "git_blob": "3d57af1c7a0ce3079c3f19924a01b114cfacf994",
+          "sha256": "d2bbdf06733619d95fcb2a51ec4126f3dda6027fc5b4f985f6a609dae8d87cf8",
+          "size": 27037
+        }
+      },
+      "candidate": {
+        "src_nano/generated/compiler_schema.nano": {
+          "git_blob": "83fb6cb9cd3eae90e5ea212f10a7269d8345cb37",
+          "sha256": "1b043a43cf22f18b8df6433a1b3c84b36bdde2231f860b8d0e3e882d2058f2ea",
+          "size": 3224
+        },
+        "src_nano/generated/compiler_ast.nano": {
+          "git_blob": "4ca5663605d2c596c40f577e8a497d53f8e5d1c3",
+          "sha256": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+          "size": 9935
+        },
+        "src/generated/compiler_schema.h": {
+          "git_blob": "72d61575c614908e77ac3e08767f70359b34dde0",
+          "sha256": "227c08e9c01310d94a2c83bca53d39bd2380eddb05f8fcffda70de86cd5458bc",
+          "size": 26009
+        },
+        "src/nanoisa/generated_schema.h": {
+          "git_blob": "3d57af1c7a0ce3079c3f19924a01b114cfacf994",
+          "sha256": "d2bbdf06733619d95fcb2a51ec4126f3dda6027fc5b4f985f6a609dae8d87cf8",
+          "size": 27037
+        }
+      },
+      "disabled": {
+        "src_nano/generated/compiler_schema.nano": {
+          "git_blob": "83fb6cb9cd3eae90e5ea212f10a7269d8345cb37",
+          "sha256": "1b043a43cf22f18b8df6433a1b3c84b36bdde2231f860b8d0e3e882d2058f2ea",
+          "size": 3224
+        },
+        "src_nano/generated/compiler_ast.nano": {
+          "git_blob": "4ca5663605d2c596c40f577e8a497d53f8e5d1c3",
+          "sha256": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+          "size": 9935
+        },
+        "src/generated/compiler_schema.h": {
+          "git_blob": "72d61575c614908e77ac3e08767f70359b34dde0",
+          "sha256": "227c08e9c01310d94a2c83bca53d39bd2380eddb05f8fcffda70de86cd5458bc",
+          "size": 26009
+        },
+        "src/nanoisa/generated_schema.h": {
+          "git_blob": "3d57af1c7a0ce3079c3f19924a01b114cfacf994",
+          "sha256": "d2bbdf06733619d95fcb2a51ec4126f3dda6027fc5b4f985f6a609dae8d87cf8",
+          "size": 27037
+        }
+      }
+    }
+  },
+  "no_complete_sdk_or_spawned_tool_closure_claim": true
+}

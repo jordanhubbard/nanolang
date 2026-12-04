@@ -1,0 +1,6 @@
+src/eval.c:1171:53: error: unused parameter 'expr' [-Werror,-Wunused-parameter]
+ 1171 | static Value eval_prebound_record_receiver(ASTNode *expr, Environment *env, Symbol *sym) {
+      |                                                     ^
+1 error generated.
+make: *** [obj/eval.o] Error 1
+make: *** Waiting for unfinished jobs....

@@ -1,0 +1,42 @@
+{
+  "integration_head": "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "parents": [
+    "944633283df4c37329014ece5716930c9b269d80",
+    "549681b9e606c70891bc3dec24a5fe5f95c1d34b"
+  ],
+  "checked_source_tree_unchanged": true,
+  "run": 47213061492,
+  "event": "pull_request",
+  "platforms": [
+    {
+      "platform": "xcode-27",
+      "job": 144635242423,
+      "artifact": 15777536761,
+      "zip_bytes": 2503,
+      "zip_sha256": "1d5877a4c7bf1e69afd12612b4b424415c242b0ea992aed4fbf085cc074d41ee",
+      "methods": 58,
+      "skipped": 0,
+      "seconds": 297.768730375,
+      "all_ten_sources_match": true
+    },
+    {
+      "platform": "ubuntu-latest",
+      "job": 144635241925,
+      "artifact": 15777336968,
+      "zip_bytes": 2495,
+      "zip_sha256": "3d8f72eff293679a3eef74649783722e0d37ce322d9668324142643ae7672f20",
+      "methods": 58,
+      "skipped": 0,
+      "seconds": 140.209982479,
+      "all_ten_sources_match": true
+    }
+  ],
+  "paired_methods": 116,
+  "complete_zip_bytes": 4998,
+  "helper_landed": true,
+  "real_final_candidate_qualified": false,
+  "real_publication_executed": false,
+  "release_accepted": false,
+  "root_closed": false,
+  "native_product_execution": false
+}

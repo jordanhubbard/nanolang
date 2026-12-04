@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+    "-I",
+    "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/publication-admission-run-47213045411/15779825880.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/publication-admission-run-47213045411/clang-san-metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/publication-admission-run-47213045411/clang-san-job.json",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/publication-admission-run-47213045411/clang-san-readback.json",
+    "--head",
+    "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+    "--run",
+    "47213045411",
+    "--compiler",
+    "clang",
+    "--profile",
+    "san"
+  ],
+  "reader_sha256": "462e0271660a6daa8ad03fe6e717b8de9b06ebf498cfec131827459c087d2029",
+  "exit_code": 0,
+  "seconds": 3.595187187194824,
+  "native_product_execution": false
+}

@@ -1,0 +1,71 @@
+{
+  "controls": [
+    {
+      "command_line_override": false,
+      "production": [
+        "echo COMMON -O3 -Iffi -MMD -MP -ffp-contract=off -fno-fast-math",
+        "echo -O3 -Iffi -MMD -MP -ffp-contract=off -fno-fast-math -c src/eval.c -o obj/eval.o"
+      ],
+      "fixtures": {
+        "test_prebound_record_read": [
+          "echo COMMON -O3 -Iffi",
+          "echo -O3 -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -o test_prebound_record_read common.o  "
+        ],
+        "test_prebound_record_read_counts": [
+          "echo COMMON -O3 -Iffi",
+          "echo -O3 -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -DNANO_PREBOUND_DIAGNOSTIC -o test_prebound_record_read_counts common.o  "
+        ],
+        "test_prebound_record_read_trace": [
+          "echo COMMON -O3 -Iffi",
+          "echo -O3 -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -DNANO_INTERPRETER -o test_prebound_record_read_trace common.o  "
+        ],
+        "test_prebound_record_read_trace_counts": [
+          "echo COMMON -O3 -Iffi",
+          "echo -O3 -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -DNANO_INTERPRETER -DNANO_PREBOUND_DIAGNOSTIC -o test_prebound_record_read_trace_counts common.o  "
+        ],
+        "test_prebound_record_product": [
+          "echo COMMON -O3 -Iffi",
+          "echo -O3 -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -o test_prebound_record_product common.o   "
+        ]
+      },
+      "matching_translation_flags": true,
+      "fixture_prerequisite_flags_unchanged": true
+    },
+    {
+      "command_line_override": true,
+      "production": [
+        "echo COMMON -O1 -fsanitize=address,undefined -Iffi -MMD -MP -ffp-contract=off -fno-fast-math",
+        "echo -O1 -fsanitize=address,undefined -Iffi -MMD -MP -ffp-contract=off -fno-fast-math -c src/eval.c -o obj/eval.o"
+      ],
+      "fixtures": {
+        "test_prebound_record_read": [
+          "echo COMMON -O1 -fsanitize=address,undefined -Iffi",
+          "echo -O1 -fsanitize=address,undefined -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -o test_prebound_record_read common.o  "
+        ],
+        "test_prebound_record_read_counts": [
+          "echo COMMON -O1 -fsanitize=address,undefined -Iffi",
+          "echo -O1 -fsanitize=address,undefined -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -DNANO_PREBOUND_DIAGNOSTIC -o test_prebound_record_read_counts common.o  "
+        ],
+        "test_prebound_record_read_trace": [
+          "echo COMMON -O1 -fsanitize=address,undefined -Iffi",
+          "echo -O1 -fsanitize=address,undefined -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -DNANO_INTERPRETER -o test_prebound_record_read_trace common.o  "
+        ],
+        "test_prebound_record_read_trace_counts": [
+          "echo COMMON -O1 -fsanitize=address,undefined -Iffi",
+          "echo -O1 -fsanitize=address,undefined -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -DNANO_INTERPRETER -DNANO_PREBOUND_DIAGNOSTIC -o test_prebound_record_read_trace_counts common.o  "
+        ],
+        "test_prebound_record_product": [
+          "echo COMMON -O1 -fsanitize=address,undefined -Iffi",
+          "echo -O1 -fsanitize=address,undefined -Iffi -ffp-contract=off -fno-fast-math -UNDEBUG -o test_prebound_record_product common.o   "
+        ]
+      },
+      "matching_translation_flags": true,
+      "fixture_prerequisite_flags_unchanged": true
+    }
+  ],
+  "fixture_flag_comparisons": 10,
+  "makefile_sha256": "dfdc7dd49c63e06b6181f16f029904c69592bf489e31b776b03d1562d544f4cd",
+  "gnu_make_381_boundary": "I use a plain variable and recipe expansion only; no private or target-specific CFLAGS assignment appears in the added block. I do not claim local Make3.81 execution.",
+  "native_product_execution": false,
+  "product_make_invoked": false
+}

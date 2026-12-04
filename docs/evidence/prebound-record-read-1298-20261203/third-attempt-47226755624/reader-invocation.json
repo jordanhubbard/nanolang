@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "docs/evidence/prebound-record-read-1298-20261203/read-third-refusals.py",
+    "--packets",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-run-47226755624",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-third-refusals.json"
+  ],
+  "reader_sha256": "ffc957d672fa1452b01078d326675b77e066b96d20c4d40e218e41bfef6f849e",
+  "exit_code": 0,
+  "native_product_execution": false
+}

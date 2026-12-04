@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python3",
+    "docs/evidence/prebound-record-read-1298-20261203/read-second-refusals.py",
+    "--packets",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-run-47224934234",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-second-refusals.json"
+  ],
+  "reader_sha256": "e68352ef76b86732d65a7517583b867a4c5694b0fa7f87145f22259624689599",
+  "exit_code": 0,
+  "assertion_sites": 43,
+  "native_product_execution": false
+}

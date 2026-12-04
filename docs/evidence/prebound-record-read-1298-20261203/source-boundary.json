@@ -1,0 +1,14 @@
+{
+  "base": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "integration": "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "profile_product": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+  "profile_run": 47181098539,
+  "profile_artifact": 15760994531,
+  "eval_source_sha256": "b492fcd3ba10273ca04bd83db19d343c7a7284bda0418f3c2dd10e5e87724538",
+  "retained_image_sha256": "2088b1f807e4e6b303f687b43bc0f54f8b143ba496d2c4fdd8ffbea53850b6d3",
+  "disassembler": "/usr/local/bin/llvm-objdump",
+  "disassembler_sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f",
+  "runtime_source_changed": false,
+  "native_product_execution": false,
+  "release_accepted": false
+}

@@ -1,0 +1,38 @@
+{
+  "artifacts.json": {
+    "bytes": 1042,
+    "sha256": "c2a50d696c9af09cb21dcd115c3db00ea7cd6fff9eb0b541f15d2f73d81ed08b"
+  },
+  "cold-filesystem-before.json": {
+    "bytes": 447,
+    "sha256": "9672302d76cbb64fd024d518e97f9fb8119482cd802c5900d849422b81eadd45"
+  },
+  "controller-terminal.json": {
+    "bytes": 1150,
+    "sha256": "f55fe1a9f55ef2cf24f39c28d81962850625f0177b8680b3edb54ae9720d5937"
+  },
+  "disabled.mk": {
+    "bytes": 55,
+    "sha256": "acc6224880fe13e40967313d82e1be7d3e83154c986deca1416146809e913df7"
+  },
+  "fixture-overlays.json": {
+    "bytes": 400,
+    "sha256": "5979f6e846f9cf4759faacdcf43ed74b4f2e3d2619fb393a3422b8c5e9bf38dd"
+  },
+  "fixture.mk": {
+    "bytes": 3156,
+    "sha256": "fca976e2262d5273f86438f8bc5c7ba820e6b15395f1f0d7e7c9c01dba960f49"
+  },
+  "result.json": {
+    "bytes": 1182,
+    "sha256": "75c320124bcfe049cbf4b07efa57634c08073fb24ac1d4a1351de3ca5d72010e"
+  },
+  "source-boundary.json": {
+    "bytes": 12887,
+    "sha256": "b7ad30e205cfaec52eaa656a354dac242e2b6068fc8adbeb4faedce0fe617d6d"
+  },
+  "sources-before.json": {
+    "bytes": 3544236,
+    "sha256": "085e37a6bcd504d63d2b9bb958e4531ef41881ed49d999226e4211ca01900207"
+  }
+}

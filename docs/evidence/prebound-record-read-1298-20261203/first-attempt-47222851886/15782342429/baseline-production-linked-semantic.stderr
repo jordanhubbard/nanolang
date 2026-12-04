@@ -1,0 +1,2 @@
+I require an exclusive borrowed owner for field mutation
+Assertion failed: (type_check(program, env)), function main, file test_prebound_record_product.c, line 58.

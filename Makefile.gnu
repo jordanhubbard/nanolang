@@ -8992,3 +8992,26 @@ test-release-publication:
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
 
 test-release-gates: test-release-publication
+
+# I compare actual receiver reads with counters absent and in separate observers.
+PREBOUND_FIXTURE_FLAGS = -ffp-contract=off -fno-fast-math
+PREBOUND_READ_LINK = $(filter-out $(OBJ_DIR)/eval.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS)
+PREBOUND_READ_TRACE_LINK = $(filter-out $(OBJ_DIR)/tracing.o,$(PREBOUND_READ_LINK)) $(OBJ_DIR)/tracing_enabled_test.o
+.PHONY: test-prebound-record-read
+$(OBJ_DIR)/test_prebound_record_read: tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -o $@ $< $(PREBOUND_READ_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_read_counts: tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_PREBOUND_DIAGNOSTIC -o $@ $< $(PREBOUND_READ_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_read_trace: tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/tracing_enabled_test.o
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_INTERPRETER -o $@ $< $(PREBOUND_READ_TRACE_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_read_trace_counts: tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/tracing_enabled_test.o
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_INTERPRETER -DNANO_PREBOUND_DIAGNOSTIC -o $@ $< $(PREBOUND_READ_TRACE_LINK) $(LDFLAGS)
+test-prebound-record-read: $(OBJ_DIR)/test_prebound_record_read $(OBJ_DIR)/test_prebound_record_read_counts $(OBJ_DIR)/test_prebound_record_read_trace $(OBJ_DIR)/test_prebound_record_read_trace_counts $(OBJ_DIR)/test_prebound_record_product
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_read
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_read_counts
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_read_trace
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_read_trace_counts
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_product
+
+$(OBJ_DIR)/test_prebound_record_product: tests/test_prebound_record_product.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)

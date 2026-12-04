@@ -1,0 +1,29 @@
+# My prebound record receiver read
+
+I propose reusing one already selected runtime binding during record field access. I change no runtime source before actual Claude design review. My base is92311175f86, whose runtime matches integrationdc25038ca2c. This is independent of unadopted private-Value08e and classifier422; I incorporate neither candidate. All55 commitments, all three1322 paths, original ownership and300/default10 requirements remain. Puck retains1252 and src/module_builder.c.
+
+## My measured boundary
+
+My accepted body packet47181098539 at08e retains658 exclusive samples. Its eval.c bytes are identical to this base. In that exact image, AST_FIELD_ACCESS calls eval_binding and then, for an identifier receiver, calls eval_expression on the same receiver. AST_IDENTIFIER resolves the binding again. My source and retained-image disassembly establish the duplicate lookup; the perturbed sample does not predict a speedup or identify the untraced deadline phase. I keep the original filter candidate's Darwin deadline failure.
+
+I also map the allocator samples before choosing this change. Ten create_struct_owned_impl allocator leaves return after the public names allocation, two after the public Value allocation, and one after its private header allocation. I do not use that profile to justify a private-header allocator repair. The two dominant copy return sites remain packed metadata copying and private Value copying; their costs remain distinct.
+
+## My proposed selection
+
+I use the binding already computed by AST_FIELD_ACCESS only when its existing live_record predicate holds: an AST_IDENTIFIER receiver, a selected binding with def_line==0, and current VAL_STRUCT. I additionally require both !g_carrier_environment and !env_carrier_scopes_enabled(env). I exclude the spelling array_push, whose identifier branch has separate declaration-priority behavior. Every other receiver and every carrier-enabled read executes the entire existing eval_expression path. I retain qualified-import/enum selection, checked global/function decisions, receiver evaluation order and propagated flags.
+
+Between the first lookup and the selected read, I run only these side-effect-free gates. I add no persistent cache or saved binding metadata. No user expression, allocation, collection, callback or environment mutation runs between lookup and use. I reuse the Symbol pointer only inside that synchronous branch; it does not survive the expression.
+
+My selected read reproduces the original plain-expression wrapper: clear g_owned_string_result; save g_value_owner; switch a non-null owner to env; execute the exact existing identifier trace_var_read block once with the original receiver name/line/column and tracing scope; return eval_borrowed_value(binding->value); restore the owner. The selected value is a record, so the original wrapper's final owned-string check leaves the same null state. This guard excludes carrier entry/auto-collection, so I skip no carrier operation. I retain the entire original AST_IDENTIFIER and expression wrappers, including array_push priority; a small private helper may duplicate the trace block to keep those paths untouched. Review whether that duplication is preferable to a shared helper before implementation.
+
+This is lookup reuse, not a new borrowing or sharing rule. Identifier reads already return the same record representation through eval_borrowed_value. Projection strings keep their existing copy/track behavior. Ordinary record parameter, assignment, return, export, journal, destructor and public allocation rules do not change. I change no public header or ABI. A private disable macro restores the complete original field-receiver evaluation for controlled comparison.
+
+## My required evidence
+
+Before implementation I require actual source review of the complete selection, AST_IDENTIFIER, eval_binding, expression wrapper, trace and carrier contracts. If the guards do not preserve an existing operation or lifetime, I refuse the proposal.
+
+I then require an additive direct fixture through the actual evaluator, with selected runtime records, located and checked globals, declared array_push priority, imported/enum spellings, non-identifier receivers, wrong receivers, returned control flags, nested projections and STRING/callable/record field lifetimes. I preserve every existing assertion. Exact lookup counters must establish one selected acquisition instead of two; they are diagnostic instrumentation, not production-object evidence. Production objects and a separate semantic fixture must establish the enabled and disabled paths under normal/strict ASan/UBSan/leak profiles. I retain source/tool/image/capture and compile-flag custody, actual sanitizer symbols and positive leak controls.
+
+I require tracing-enabled controls to retain exactly one variable-read event with the original receiver location and scope, with no other event difference beyond inherently variable clocks/IDs. I preserve raw traces. I also require carrier-enabled controls to take the original path and retain enter/collection/leave and value-owner/owned-string state. Full134 evaluator methods, symbol-index allocation-failure and declaration/alias/ownership/record/export regressions run unchanged on Linux GCC/Clang and actual Darwin normal/strict profiles. Existing public tests, headers, Make recipes and original deadlines remain.
+
+Before adoption I require complete original Linux/Darwin bootstrap/cache,36 native and12 emitter methods at original300/default10; complete paired same-worker factory outcomes and measured benefit remain required. I predeclare any changed experimental outcome contract before execution and preserve all failures. Passing a lookup counter or focused fixture supplies no performance, platform or release acceptance.

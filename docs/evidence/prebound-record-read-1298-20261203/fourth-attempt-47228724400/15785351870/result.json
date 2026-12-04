@@ -1,0 +1,37 @@
+{
+  "product": "37511bf203d5fafde4c3c85f7defccea054c0d4e",
+  "baseline": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "profile": "normal",
+  "compiler": "/usr/lib/llvm-21/bin/clang",
+  "passed": true,
+  "qualification": false,
+  "release_accepted": false,
+  "measured_benefit_accepted": false,
+  "adopted": false,
+  "complete_spawned_tool_or_sdk_closure": false,
+  "fixture_case_counts": {
+    "baseline": {
+      "semantic": 27,
+      "counts": 27,
+      "trace": 45,
+      "trace_counts": 45
+    },
+    "candidate": {
+      "semantic": 27,
+      "counts": 27,
+      "trace": 45,
+      "trace_counts": 45
+    },
+    "disabled": {
+      "semantic": 27,
+      "counts": 27,
+      "trace": 45,
+      "trace_counts": 45
+    }
+  },
+  "terminal": true,
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true,
+  "guard_errors": []
+}

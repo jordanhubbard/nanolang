@@ -1,0 +1,31 @@
+{
+  "kind": "publication-admission-reader",
+  "cwd": "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+  "head": "549681b9e606c70891bc3dec24a5fe5f95c1d34b",
+  "started_at": "2026-12-03T21:48:58.094201+00:00",
+  "seconds": 76.45047510998847,
+  "pid": 2608303,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "7fb510036555aa6b08e15527e4a77224b446e5336c120dafa55760a8a0b5bfa0",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/qualify_short_record_names.py": "d6d24a4599d99cd4e06de11205837a7cf475834aa35dfb44900f7a359c703d28",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py": "462e0271660a6daa8ad03fe6e717b8de9b06ebf498cfec131827459c087d2029"
+  },
+  "source_before_sha256": {
+    "scripts/qualify_short_record_names.py": "d6d24a4599d99cd4e06de11205837a7cf475834aa35dfb44900f7a359c703d28",
+    "docs/evidence/current-packed-copy-1298-20261203/publication-admission-1280/read-published-components.py": "462e0271660a6daa8ad03fe6e717b8de9b06ebf498cfec131827459c087d2029"
+  },
+  "sources_unchanged": true
+}

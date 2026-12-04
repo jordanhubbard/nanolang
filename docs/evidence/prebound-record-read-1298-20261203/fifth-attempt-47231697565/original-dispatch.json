@@ -1,0 +1,14 @@
+{
+  "run": 47238331254,
+  "head": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "workflow": "c-repair-original-gates.yml",
+  "profiles": [
+    "ubuntu-latest/bootstrap",
+    "ubuntu-latest/cache",
+    "xcode-27/bootstrap",
+    "xcode-27/cache"
+  ],
+  "workflow_changed": false,
+  "original_limits_preserved": true,
+  "accepted": false
+}

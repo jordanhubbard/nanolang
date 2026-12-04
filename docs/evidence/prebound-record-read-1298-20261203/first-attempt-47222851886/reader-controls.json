@@ -1,0 +1,34 @@
+{
+  "controls": [
+    {
+      "case": "run-head",
+      "exit_code": 1,
+      "refused": true,
+      "output_absent": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-first-refusals.py\", line 8, in <module>\n    assert run['id']==RUN and run['head_sha']==HEAD and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='failure'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "case": "job-attempt",
+      "exit_code": 1,
+      "refused": true,
+      "output_absent": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-first-refusals.py\", line 9, in <module>\n    assert len(jobs)==6 and all(j['head_sha']==HEAD and j['run_id']==RUN and j['run_attempt']==1 and j['status']=='completed' and j['conclusion']=='failure' for j in jobs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "case": "archive-size",
+      "exit_code": 1,
+      "refused": true,
+      "output_absent": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-first-refusals.py\", line 24, in <module>\n    archive=a.packets/(str(meta['id'])+'.zip');raw=archive.read_bytes();assert len(raw)==meta['size_in_bytes'] and 'sha256:'+sha(raw)==meta['digest']\n                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "case": "member-digest",
+      "exit_code": 1,
+      "refused": true,
+      "output_absent": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-first-refusals.py\", line 28, in <module>\n    for n in names:body=z.read(n);assert stored[n]=={'bytes':len(body),'sha256':sha(body)}\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ],
+  "reader_sha256": "e956cf4319286f324f7d7f5c4272a0c15042a4aeb6aa099b5f1a34352317a983",
+  "native_product_execution": false
+}

@@ -1,0 +1,19 @@
+{
+  "product": "3627caf3ac3bd78c6037182f2c32b1b3b5be7444",
+  "baseline": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "profile": "normal",
+  "compiler": "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools/cc",
+  "passed": false,
+  "qualification": false,
+  "release_accepted": false,
+  "measured_benefit_accepted": false,
+  "adopted": false,
+  "complete_spawned_tool_or_sdk_closure": false,
+  "error": "AssertionError('candidate-fixture-build')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 258, in qualify\n    run(role+'-fixture-build',make(role)+['obj/test_prebound_record_read'+suffixes[f] for f in flavors]+['obj/test_prebound_record_product'],source)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 224, in run\n    if success:assert p.returncode==0,label\n                      ^^^^^^^^^^^^^^^\nAssertionError: candidate-fixture-build\n",
+  "terminal": true,
+  "sources_match": true,
+  "tools_match": true,
+  "images_match": true,
+  "guard_errors": []
+}

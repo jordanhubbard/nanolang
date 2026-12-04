@@ -1,0 +1,16 @@
+ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 128 byte(s) in 1 object(s) allocated from:
+    #0 0x5be3ab692090 in realloc (/home/runner/work/nanolang/nanolang/obj/test_env_symbol_index+0x2c4090) (BuildId: 8ad8b0f1d0bbb248555991d910d6060c4239438b)
+    #1 0x5be3ab717f55 in index_realloc /home/runner/work/nanolang/nanolang/tests/test_env_symbol_index.c:17:12
+    #2 0x5be3ab717f55 in env_queue_array /home/runner/work/nanolang/nanolang/tests/../src/env.c:894:25
+    #3 0x5be3ab6e4d63 in env_release_array /home/runner/work/nanolang/nanolang/tests/../src/env.c:902:5
+    #4 0x5be3ab70ece2 in check_record_carriers /home/runner/work/nanolang/nanolang/tests/test_env_symbol_index.c:271:5
+    #5 0x5be3ab70ece2 in main /home/runner/work/nanolang/nanolang/tests/test_env_symbol_index.c:426:5
+    #6 0x75d077a2a8c0  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a8c0) (BuildId: 86304dcc94791043688c314c38955023b3ccc64a)
+    #7 0x75d077a2a9d7 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a9d7) (BuildId: 86304dcc94791043688c314c38955023b3ccc64a)
+    #8 0x5be3ab5af9b4 in _start (/home/runner/work/nanolang/nanolang/obj/test_env_symbol_index+0x1e19b4) (BuildId: 8ad8b0f1d0bbb248555991d910d6060c4239438b)
+
+SUMMARY: AddressSanitizer: 128 byte(s) leaked in 1 allocation(s).
+make: *** [Makefile.gnu:2245: test-env-symbol-index] Aborted
+make: *** Waiting for unfinished jobs....

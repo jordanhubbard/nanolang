@@ -1,0 +1,10 @@
+{
+  "reader_sha256": "d77a8d119ef412b94d0d4b3a4866145f38ef93c69782bb73d8e020ed02f084df",
+  "exit_code": 1,
+  "expected_guard": "READER_GUARD_2bb7f605fa8e",
+  "reason": "I initially omitted the three Darwin debug companion files emitted for the positive leak probe.",
+  "correction": "I require exactly the observed Info.plist, DWARF positive-leak and aarch64 relocation YAML companions for Darwin SAN. I preserve exact whole-member equality and all manifest/source/tool checks.",
+  "product_job_rerun": false,
+  "qualification_accepted": false,
+  "native_product_execution": false
+}

@@ -1,0 +1,9 @@
+{
+  "terminal": true,
+  "passed": false,
+  "qualification": false,
+  "release_accepted": false,
+  "error": "AssertionError(['build_bootstrap/schema.stamp', 'cJSON.d', 'cJSON.o', 'runtime/ffi_loader.d', 'runtime/ffi_loader.o', 'runtime/module_build_dir.d', 'runtime/module_build_dir.o', 'test_module_generation_probe', 'utf8.d', 'utf8.o'])",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 372, in main\n    qualify()\n    ~~~~~~~^^\n  File \"/home/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 170, in qualify\n    provisioning=prepare_cold_sources(roles,out,darwin)\n  File \"/home/runner/work/nanolang/nanolang/scripts/ci_prebound_record_read.py\", line 103, in prepare_cold_sources\n    assert objects <= files.keys() <= allowed, sorted(files)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ['build_bootstrap/schema.stamp', 'cJSON.d', 'cJSON.o', 'runtime/ffi_loader.d', 'runtime/ffi_loader.o', 'runtime/module_build_dir.d', 'runtime/module_build_dir.o', 'test_module_generation_probe', 'utf8.d', 'utf8.o']\n",
+  "phase": "preflight-refusal"
+}

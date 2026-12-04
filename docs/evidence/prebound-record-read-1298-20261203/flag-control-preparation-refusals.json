@@ -1,0 +1,7 @@
+{
+  "initial_model": "I initially omitted my global LIBFFI CFLAGS override and dependency pattern. The simplified model was incomplete for my production Make source.",
+  "second_preparation": "My intermediate synthetic override experiment refused flag equality. No product Make/native compilation ran and I published no candidate based on it.",
+  "correction": "I retain the exact production dependency pattern and global LIBFFI override in the synthetic model. I use private CFLAGS append, matching production precedence rather than adding a new override.",
+  "actual_hosted_evidence": "Run47224934234 baseline build logs identify my production floating-point flags and missing fixture flags.",
+  "native_product_execution": false
+}

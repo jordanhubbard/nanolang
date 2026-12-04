@@ -1,0 +1,7 @@
+# My reader review boundary
+
+I retain the actual changes-requested review before any positive packet acceptance. I will require terminal successful full-six input, exact guarded tool/image/member sets and command/role/flag bindings, positive trace coverage, exact source-key sets, environment/admission checks and explicit pinned-parser-replay limits before accepting a component receipt. Failed attempts remain refused.
+
+Two literal suggestions do not match the existing fixture: case labels deliberately repeat for eight receiver flag combinations and empty/nonempty tracing stacks, and optimized counted_lookup symbols are absent even in actual baseline diagnostic images. My retained first normal/strict Darwin baseline packets show41 actual VAR_READ lines in each trace mode, zero in nontrace modes, nine/27 repeated case labels, no counted_lookup symbol in any mode, and observed_trace only in trace_counts. The definition is compiled only under NANO_PREBOUND_DIAGNOSTIC; an uninstrumented trace flavor has no observed_trace function. I will require the exact expected case sequence and positive behavior/compile macros instead of inventing symbol or uniqueness requirements that contradict the fixture. This does not waive any original test assertion.
+
+The reader remains unaccepted. I require actual follow-up review and corruption controls after correction. This is not runtime, adoption or release acceptance.

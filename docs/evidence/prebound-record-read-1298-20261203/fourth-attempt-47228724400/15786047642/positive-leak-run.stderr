@@ -1,0 +1,11 @@
+
+=================================================================
+==3433==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 1337 byte(s) in 1 object(s) allocated from:
+    #0 0x77ab07d29ddf in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x5af34f0d42e2 in abandon /home/runner/work/nanolang/nanolang/.test_output/prebound-record-read/positive-leak.c:3
+    #2 0x77ab07c643c0 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:246
+    #3 0x77ab070abdea  (/usr/lib/x86_64-linux-gnu/libc.so.6+0xabdea) (BuildId: 86304dcc94791043688c314c38955023b3ccc64a)
+
+SUMMARY: AddressSanitizer: 1337 byte(s) leaked in 1 allocation(s).

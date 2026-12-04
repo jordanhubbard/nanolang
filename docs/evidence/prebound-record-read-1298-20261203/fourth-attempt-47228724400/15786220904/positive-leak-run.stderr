@@ -1,0 +1,12 @@
+
+=================================================================
+==3768==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 1337 byte(s) in 1 object(s) allocated from:
+    #0 0x00010528540c in malloc+0x70 (libclang_rt.asan_osx_dynamic.dylib:arm64+0x5540c)
+    #1 0x000104bd4868 in abandon positive-leak.c:3
+    #2 0x000105281cfc in asan_thread_start(void*)+0x48 (libclang_rt.asan_osx_dynamic.dylib:arm64+0x51cfc)
+    #3 0x000191389cfc in _pthread_start+0x84 (libsystem_pthread.dylib:arm64e+0x6cfc)
+    #4 0x000191384ce8 in thread_start+0x4 (libsystem_pthread.dylib:arm64e+0x1ce8)
+
+SUMMARY: AddressSanitizer: 1337 byte(s) leaked in 1 allocation(s).

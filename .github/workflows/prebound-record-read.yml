@@ -1,0 +1,92 @@
+name: My prebound record receiver controls
+on:
+  push:
+    branches: [work/5.1-prebound-record-read-1298-20261203]
+    paths:
+      - src/eval.c
+      - tests/test_prebound_record_read.c
+      - tests/test_prebound_record_product.c
+      - tests/test_env_symbol_index.c
+      - scripts/ci_prebound_record_read.py
+      - scripts/capture_private_value_shell.py
+      - .github/workflows/prebound-record-read.yml
+      - Makefile.gnu
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  names:
+    name: My record receivers (${{ matrix.os }}, ${{ matrix.compiler }}, ${{ matrix.profile }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, compiler: gcc, profile: normal}
+          - {os: ubuntu-latest, compiler: gcc, profile: san}
+          - {os: ubuntu-latest, compiler: clang, profile: normal}
+          - {os: ubuntu-latest, compiler: clang, profile: san}
+          - {os: xcode-27, compiler: cc, profile: normal}
+          - {os: xcode-27, compiler: llvm, profile: san}
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 92311175f86b78a3c20f1a53af992f15e09556fb
+          path: .test_output/prebound-baseline
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          path: .test_output/prebound-disabled
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+      - name: Install my Linux prerequisites
+        if: runner.os == 'Linux'
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Select my verified Linux capture assembler
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Install my Darwin prerequisites
+        if: runner.os == 'macOS'
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Install my demonstrated strict Darwin runtime
+        if: runner.os == 'macOS' && matrix.profile == 'san'
+        run: ./scripts/ci-brew-install.sh llvm
+      - name: Select my original Darwin compiler and SDK
+        if: runner.os == 'macOS'
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Qualify my actual receiver reads and original cohorts
+        run: |
+          compiler='${{ matrix.compiler }}'
+          if [ "$compiler" = llvm ]; then
+            compiler="$(brew --prefix llvm)/bin/clang"
+          fi
+          python3 scripts/ci_prebound_record_read.py --compiler "$compiler" --profile '${{ matrix.profile }}'
+      - name: Retain my complete controls and any refusal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prebound-record-read-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.sha }}
+          path: .test_output/prebound-record-read/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

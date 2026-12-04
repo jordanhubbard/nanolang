@@ -1,0 +1,6 @@
+{
+  "reason": "I started overlapping private collectors. Exclusive partial-file creation refused the overlap while preserving the first download.",
+  "product_job_rerun": false,
+  "all_complete_zip_api_digests_crc_and_member_manifests_verify": true,
+  "native_product_execution": false
+}

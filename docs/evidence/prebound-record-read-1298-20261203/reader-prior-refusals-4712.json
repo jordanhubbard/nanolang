@@ -1,0 +1,38 @@
+{
+  "controls": [
+    {
+      "prior_run": 47222851886,
+      "exit_code": 1,
+      "output_absent": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-focused-packets.py\", line 9, in <module>\n    assert run['id']==RUN and run['head_sha']==HEAD and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "prior_run": 47224934234,
+      "exit_code": 1,
+      "output_absent": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-focused-packets.py\", line 9, in <module>\n    assert run['id']==RUN and run['head_sha']==HEAD and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "prior_run": 47226755624,
+      "exit_code": 1,
+      "output_absent": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-focused-packets.py\", line 9, in <module>\n    assert run['id']==RUN and run['head_sha']==HEAD and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "prior_run": 47228724400,
+      "exit_code": 1,
+      "output_absent": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-focused-packets.py\", line 9, in <module>\n    assert run['id']==RUN and run['head_sha']==HEAD and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "case": "pre-existing-report",
+      "exit_code": 1,
+      "old_bytes_unchanged": true,
+      "no_new_report_written": true,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-focused-packets.py\", line 6, in <module>\n    a=p.parse_args();assert not a.out.exists() and not a.out.is_symlink(),'I require an unused report path.';HEAD='4712ae8e2e70f7f2b877f33cc417695f2e342f97';BASE='92311175f86b78a3c20f1a53af992f15e09556fb';RUN=47231697565\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: I require an unused report path.\n"
+    }
+  ],
+  "reader_sha256": "152801fa1c36edb4a9c45dd568b57ab903a1b12db2dbb8d79b785a9776c87974",
+  "native_product_execution": false,
+  "positive_reader_control": false
+}

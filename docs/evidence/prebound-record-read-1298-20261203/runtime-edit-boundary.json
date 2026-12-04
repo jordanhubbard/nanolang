@@ -1,0 +1,41 @@
+{
+  "original_eval_sha256": "b492fcd3ba10273ca04bd83db19d343c7a7284bda0418f3c2dd10e5e87724538",
+  "candidate_eval_sha256": "f3424218f9570575d42ad51e7d7f9c44b4ac26083b525e5fdf1d9f87a58ff6b3",
+  "original_recovered_by_removing_helper_and_restoring_receiver_statement": true,
+  "original_identifier_and_wrappers_unchanged": true,
+  "native_execution": false,
+  "source_review_for_native_run_pending": false,
+  "release_accepted": false,
+  "original_trace_block_preserved_with_only_helper_indentation_changed": true,
+  "additive_make_prefix_preserved": true,
+  "fixture_sha256": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab",
+  "make_sha256": "b908854052882e6e946809249381cc1086b63975793701026745ae8dd08c88be",
+  "first_implementation_review_retained": true,
+  "export_buffer_identity_assertions_added": true,
+  "carrier_arm_observed_in_diagnostic": true,
+  "hosted_controller_draft": true,
+  "current_candidate_sha256": {
+    "src/eval.c": "f3424218f9570575d42ad51e7d7f9c44b4ac26083b525e5fdf1d9f87a58ff6b3",
+    "Makefile.gnu": "850ff373e6b8ffa2c1949336291a7b641a6e4f9b5b498c911494d228c628e518",
+    "tests/test_prebound_record_read.c": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab",
+    "tests/test_prebound_record_product.c": "c5555ab6553da1965916834981fb06bcf1cc6f8dec57550cef999f6cd621017a",
+    "scripts/ci_prebound_record_read.py": "150c4bc56bce05c8a5421967c1e6da9b5ee00a0c977670d1bf41c4acfaef08b2",
+    ".github/workflows/prebound-record-read.yml": "d01a8225706cefdbb2b87e345bc25b65ba718b44959077dffe4ab80c38bee3f8"
+  },
+  "hosted_run_launched": false,
+  "actual_claude_single_hosted_run_approved": true,
+  "reviewed_source_sha256": {
+    "src/eval.c": "f3424218f9570575d42ad51e7d7f9c44b4ac26083b525e5fdf1d9f87a58ff6b3",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "Makefile.gnu": "850ff373e6b8ffa2c1949336291a7b641a6e4f9b5b498c911494d228c628e518",
+    "tests/test_prebound_record_read.c": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab",
+    "tests/test_prebound_record_product.c": "c5555ab6553da1965916834981fb06bcf1cc6f8dec57550cef999f6cd621017a",
+    "scripts/ci_prebound_record_read.py": "150c4bc56bce05c8a5421967c1e6da9b5ee00a0c977670d1bf41c4acfaef08b2",
+    "scripts/capture_private_value_shell.py": "54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7",
+    ".github/workflows/prebound-record-read.yml": "d01a8225706cefdbb2b87e345bc25b65ba718b44959077dffe4ab80c38bee3f8",
+    "docs/evidence/prebound-record-read-1298-20261203/proposal.md": "7ff80972a0065a370eb0b05ac0415b6f61f41cf7052c3d5cbc27064e459230b9",
+    "docs/evidence/prebound-record-read-1298-20261203/source-contract-recheck.md": "43b6d6232c4ee06500f44949daa8e4b22f9c77e04992c5170f494a650f4e5034"
+  }
+}
