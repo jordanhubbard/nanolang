@@ -1,0 +1,21 @@
+{
+  "source_review": "approve",
+  "all_reviewed_hashes_match": true,
+  "source_parent": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "post_edit_parser_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "only_product_source_change": [
+    "src_nano/parser.nano"
+  ],
+  "original_shadow_bodies_and_relative_order_retained": true,
+  "old_shadows": 276,
+  "new_helper_shadows": 3,
+  "shadow_policy_shell_gate": "pass",
+  "generated_ast_runtime_ffi_tests_make_and_puck_builder_unchanged": true,
+  "one_fresh_hosted_qualification_authorized": true,
+  "separate_exact_nano_blob_observer_review_required": true,
+  "original_full_workflow_byte_identical_to_parent": true,
+  "local_native_execution": false,
+  "native_results_pending": true,
+  "adopted": false,
+  "accepted_release": false
+}

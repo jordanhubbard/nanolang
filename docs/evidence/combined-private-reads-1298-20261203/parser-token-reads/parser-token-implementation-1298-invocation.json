@@ -1,0 +1,47 @@
+{
+  "kind": "parser-token-implementation-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "started_at": "2026-12-04T06:57:53.892205+00:00",
+  "seconds": 39.09259126501274,
+  "pid": 2534250,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "eccb96f8acc441db487ba48eca90945cee53703fdf1acf1b9f434ef3ddeb7fcc",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "src_nano/parser.nano": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "src_nano/generated/compiler_ast.nano": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "docs/CANONICAL_STYLE.md": "ddac92b285285f8a4adfb9cb26e20c6861f414f360716886fda35b2e54be91cd",
+    "skills/reading-nanolang/SKILL.md": "00a963be93dccf4c78373f366864b3e0bb26039d705df378d6b5676b225dc4e4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/proposal.md": "2c6dfe90e28c43396bb3202eeed6a19d071ba6278cbbab16cc0ed53daa875e5f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/implementation-conditions.md": "fbcd973a6cde81f69f3b242f89f0f23ea34afe0f63b0f4cb8fa34c7255956734",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/source-observation.json": "0a7dfeda2844ec1e1a078ce707153e9969177d80a44ecaa590e207a54bbb949f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/implementation-proof.json": "94e71c2b6a17f47a4d547f9c0c77fb13fa60718d5e0e2305bdc0213423b0f28c"
+  },
+  "source_before_sha256": {
+    "src_nano/parser.nano": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "src_nano/generated/compiler_ast.nano": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+    "docs/CANONICAL_STYLE.md": "ddac92b285285f8a4adfb9cb26e20c6861f414f360716886fda35b2e54be91cd",
+    "skills/reading-nanolang/SKILL.md": "00a963be93dccf4c78373f366864b3e0bb26039d705df378d6b5676b225dc4e4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/proposal.md": "2c6dfe90e28c43396bb3202eeed6a19d071ba6278cbbab16cc0ed53daa875e5f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/implementation-conditions.md": "fbcd973a6cde81f69f3b242f89f0f23ea34afe0f63b0f4cb8fa34c7255956734",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/source-observation.json": "0a7dfeda2844ec1e1a078ce707153e9969177d80a44ecaa590e207a54bbb949f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/implementation-proof.json": "94e71c2b6a17f47a4d547f9c0c77fb13fa60718d5e0e2305bdc0213423b0f28c"
+  },
+  "sources_unchanged": true
+}

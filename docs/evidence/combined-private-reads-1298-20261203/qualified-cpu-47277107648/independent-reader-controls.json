@@ -1,0 +1,55 @@
+{
+  "all_five_specific_refusals_pass": true,
+  "positive_packet_previously_passed": true,
+  "pristine_archives_unchanged": true,
+  "archives_sha256": {
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-cpu-run-47277107648/15813948650.zip": "15ae9f1ce91ce7a5f29f41fb19470953b7af6b3a7894336a25e82981509051f4",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-original-run-47270684471/15812373275.zip": "c4f30c07fc3bc93658d0d14c5bb5441529e602137e8b9dc89cd07f620427fc09"
+  },
+  "controls": [
+    {
+      "case": "wrong-head",
+      "returncode": 1,
+      "intended_guard": [
+        33
+      ],
+      "report_created": false,
+      "stderr_sha256": "d8333afca780c7b094baa13814ba7f92845bf5d270cc2e0d3aaa4bc8148f408c"
+    },
+    {
+      "case": "wrong-run",
+      "returncode": 1,
+      "intended_guard": [
+        32
+      ],
+      "report_created": false,
+      "stderr_sha256": "830a19af4c23cbe13ad2f4c64f18022609df6480668d0bc34533faf8de87dddf"
+    },
+    {
+      "case": "wrong-namespace",
+      "returncode": 1,
+      "intended_guard": [
+        34
+      ],
+      "report_created": false,
+      "stderr_sha256": "bf975a7166653ddd35fdc423641fd389ecc0d1eabf1f2b163961f3f3e69c1fa1"
+    },
+    {
+      "case": "wrong-api-digest",
+      "returncode": 1,
+      "intended_guard": [
+        37
+      ],
+      "report_created": false,
+      "stderr_sha256": "dd60931b9f61c5ac8c9e3d467ff579a2042f718a478e2a1f2911e4bdfdad6ec0"
+    },
+    {
+      "case": "existing-report",
+      "returncode": 1,
+      "intended_guard": "existing report before Git read",
+      "report_created": false,
+      "stderr_sha256": "2267e0328f730abd1695698280759b5d5874799fa978f4adf16c8e2d612bdc5a"
+    }
+  ],
+  "native_execution": false
+}

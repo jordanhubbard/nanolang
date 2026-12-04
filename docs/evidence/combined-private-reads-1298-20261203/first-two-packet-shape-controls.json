@@ -1,0 +1,144 @@
+{
+  "data_only": true,
+  "native_execution": false,
+  "packets": [
+    {
+      "artifact": 15809707006,
+      "archive_size": 88793078,
+      "archive_sha256": "364c50d37ba8dcf53106f4c5f7421ff32b8f0d1bb0d0a08c71b64b0feb407cab",
+      "trace_checks": [
+        {
+          "role": "baseline",
+          "flavor": "semantic",
+          "trace_headers": 0
+        },
+        {
+          "role": "baseline",
+          "flavor": "counts",
+          "trace_headers": 0
+        },
+        {
+          "role": "baseline",
+          "flavor": "trace",
+          "trace_headers": 32
+        },
+        {
+          "role": "baseline",
+          "flavor": "trace_counts",
+          "trace_headers": 32
+        },
+        {
+          "role": "candidate",
+          "flavor": "semantic",
+          "trace_headers": 0
+        },
+        {
+          "role": "candidate",
+          "flavor": "counts",
+          "trace_headers": 0
+        },
+        {
+          "role": "candidate",
+          "flavor": "trace",
+          "trace_headers": 32
+        },
+        {
+          "role": "candidate",
+          "flavor": "trace_counts",
+          "trace_headers": 32
+        },
+        {
+          "role": "disabled",
+          "flavor": "semantic",
+          "trace_headers": 0
+        },
+        {
+          "role": "disabled",
+          "flavor": "counts",
+          "trace_headers": 0
+        },
+        {
+          "role": "disabled",
+          "flavor": "trace",
+          "trace_headers": 32
+        },
+        {
+          "role": "disabled",
+          "flavor": "trace_counts",
+          "trace_headers": 32
+        }
+      ],
+      "all_fifteen_new_binary_stderr_empty": true
+    },
+    {
+      "artifact": 15808623127,
+      "archive_size": 141892622,
+      "archive_sha256": "afd228c4bd9215e47218662040862b776e9cc0f358f03081d375ae9e42e4f196",
+      "trace_checks": [
+        {
+          "role": "baseline",
+          "flavor": "semantic",
+          "trace_headers": 0
+        },
+        {
+          "role": "baseline",
+          "flavor": "counts",
+          "trace_headers": 0
+        },
+        {
+          "role": "baseline",
+          "flavor": "trace",
+          "trace_headers": 32
+        },
+        {
+          "role": "baseline",
+          "flavor": "trace_counts",
+          "trace_headers": 32
+        },
+        {
+          "role": "candidate",
+          "flavor": "semantic",
+          "trace_headers": 0
+        },
+        {
+          "role": "candidate",
+          "flavor": "counts",
+          "trace_headers": 0
+        },
+        {
+          "role": "candidate",
+          "flavor": "trace",
+          "trace_headers": 32
+        },
+        {
+          "role": "candidate",
+          "flavor": "trace_counts",
+          "trace_headers": 32
+        },
+        {
+          "role": "disabled",
+          "flavor": "semantic",
+          "trace_headers": 0
+        },
+        {
+          "role": "disabled",
+          "flavor": "counts",
+          "trace_headers": 0
+        },
+        {
+          "role": "disabled",
+          "flavor": "trace",
+          "trace_headers": 32
+        },
+        {
+          "role": "disabled",
+          "flavor": "trace_counts",
+          "trace_headers": 32
+        }
+      ],
+      "all_fifteen_new_binary_stderr_empty": true
+    }
+  ],
+  "full_six_profile_accepted": false,
+  "full_reader_not_yet_run": true
+}

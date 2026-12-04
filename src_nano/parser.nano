@@ -266,14 +266,193 @@ shadow parser_allocate_id {
     assert (== id2 0)  /* Note: need to increment in real implementation */
 }
 
-/* Check if parser is at end of token stream */
-fn parser_is_at_end(p: Parser) -> bool {
-    if (>= p.position p.token_count) {
+# I keep token queries separate from my full parser state.
+fn parser_token_read_at_end(tokens: List<LexerToken>, position: int, token_count: int) -> bool {
+    if (>= position token_count) {
         return true
     } else {
-        let tok: LexerToken = (list_LexerToken_get p.tokens p.position)
+        let tok: LexerToken = (list_LexerToken_get tokens position)
         return (== tok.token_type LexerTokenType.TOKEN_EOF)
     }
+}
+
+shadow parser_token_read_at_end {
+    let empty_tokens: List<LexerToken> = (list_LexerToken_new)
+    assert (parser_token_read_at_end empty_tokens 0 0)
+    let tokens: List<LexerToken> = (list_LexerToken_new)
+    (list_LexerToken_push tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_IDENTIFIER,
+        value: "é", line: 3, column: 7, value_bytes: 19
+    })
+    (list_LexerToken_push tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_EOF,
+        value: "not canonical", line: 99, column: 88, value_bytes: 77
+    })
+    assert (not (parser_token_read_at_end tokens 0 2))
+    assert (parser_token_read_at_end tokens 0 0)
+    assert (parser_token_read_at_end tokens 1 1)
+    assert (parser_token_read_at_end tokens 3 2)
+    assert (parser_token_read_at_end tokens 1 2)
+    let p: Parser = (parser_new tokens 2 "at-end.nano")
+    assert (not (parser_token_read_at_end p.tokens p.position p.token_count))
+    assert (not (parser_token_read_at_end tokens 0 2))
+    (list_LexerToken_push tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_IDENTIFIER,
+        value: "after", line: 4, column: 2, value_bytes: 5
+    })
+    assert (== (list_LexerToken_length p.tokens) 3)
+    let appended: LexerToken = (list_LexerToken_get p.tokens 2)
+    assert (== appended.value "after")
+    assert (== p.position 0)
+    assert (== p.token_count 2)
+}
+
+fn parser_token_read_current(tokens: List<LexerToken>, position: int, token_count: int) -> LexerToken {
+    if (< position token_count) {
+        let tok: LexerToken = (list_LexerToken_get tokens position)
+        if (!= tok.token_type LexerTokenType.TOKEN_EOF) { return tok }
+    }
+    return LexerToken {
+        token_type: 0,
+        value: "",
+        line: 0,
+        column: 0,
+        value_bytes: 0
+    }
+}
+
+shadow parser_token_read_current {
+    let empty_tokens: List<LexerToken> = (list_LexerToken_new)
+    let empty: LexerToken = (parser_token_read_current empty_tokens 0 0)
+    assert (== empty.token_type 0)
+    assert (== empty.value "")
+    assert (== empty.line 0)
+    assert (== empty.column 0)
+    assert (== empty.value_bytes 0)
+    let tokens: List<LexerToken> = (list_LexerToken_new)
+    (list_LexerToken_push tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_IDENTIFIER,
+        value: "é", line: 3, column: 7, value_bytes: 19
+    })
+    (list_LexerToken_push tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_EOF,
+        value: "not canonical", line: 99, column: 88, value_bytes: 77
+    })
+    let current: LexerToken = (parser_token_read_current tokens 0 2)
+    assert (== current.token_type LexerTokenType.TOKEN_IDENTIFIER)
+    assert (== current.value "é")
+    assert (== current.line 3)
+    assert (== current.column 7)
+    assert (== current.value_bytes 19)
+    let limited: LexerToken = (parser_token_read_current tokens 0 0)
+    assert (== limited.token_type 0)
+    assert (== limited.value "")
+    assert (== limited.line 0)
+    assert (== limited.column 0)
+    assert (== limited.value_bytes 0)
+    let equal: LexerToken = (parser_token_read_current tokens 2 2)
+    assert (== equal.token_type 0)
+    assert (== equal.value "")
+    assert (== equal.line 0)
+    assert (== equal.column 0)
+    assert (== equal.value_bytes 0)
+    let above: LexerToken = (parser_token_read_current tokens 3 2)
+    assert (== above.token_type 0)
+    assert (== above.value "")
+    assert (== above.line 0)
+    assert (== above.column 0)
+    assert (== above.value_bytes 0)
+    let explicit: LexerToken = (parser_token_read_current tokens 1 2)
+    assert (== explicit.token_type 0)
+    assert (== explicit.value "")
+    assert (== explicit.line 0)
+    assert (== explicit.column 0)
+    assert (== explicit.value_bytes 0)
+    let p: Parser = (parser_new tokens 2 "current.nano")
+    let first: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
+    let second: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
+    (list_LexerToken_push p.tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_IDENTIFIER,
+        value: "after", line: 4, column: 2, value_bytes: 5
+    })
+    assert (== (list_LexerToken_length tokens) 3)
+    assert (== first.value "é")
+    assert (== first.value_bytes 19)
+    assert (== second.value "é")
+    assert (== second.value_bytes 19)
+    let retained: LexerToken = (list_LexerToken_get tokens 0)
+    let appended: LexerToken = (list_LexerToken_get tokens 2)
+    assert (== retained.value "é")
+    assert (== retained.value_bytes 19)
+    assert (== appended.value "after")
+    assert (== p.position 0)
+    assert (== p.token_count 2)
+}
+
+fn parser_token_read_match(tokens: List<LexerToken>, position: int, token_count: int, token_type: int) -> bool {
+    if (parser_token_read_at_end tokens position token_count) {
+        return false
+    } else {
+        let tok: LexerToken = (parser_token_read_current tokens position token_count)
+        return (== tok.token_type token_type)
+    }
+}
+
+shadow parser_token_read_match {
+    let empty_tokens: List<LexerToken> = (list_LexerToken_new)
+    assert (not (parser_token_read_match empty_tokens 0 0 0))
+    let tokens: List<LexerToken> = (list_LexerToken_new)
+    (list_LexerToken_push tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_IDENTIFIER,
+        value: "é", line: 3, column: 7, value_bytes: 19
+    })
+    (list_LexerToken_push tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_EOF,
+        value: "not canonical", line: 99, column: 88, value_bytes: 77
+    })
+    assert (parser_token_read_match tokens 0 2 LexerTokenType.TOKEN_IDENTIFIER)
+    assert (not (parser_token_read_match tokens 0 2 0))
+    assert (not (parser_token_read_match tokens 0 0 LexerTokenType.TOKEN_IDENTIFIER))
+    assert (not (parser_token_read_match tokens 2 2 LexerTokenType.TOKEN_IDENTIFIER))
+    assert (not (parser_token_read_match tokens 3 2 LexerTokenType.TOKEN_IDENTIFIER))
+    assert (not (parser_token_read_match tokens 1 2 0))
+    let p: Parser = (parser_new tokens 2 "match.nano")
+    assert (parser_token_read_match p.tokens p.position p.token_count LexerTokenType.TOKEN_IDENTIFIER)
+    assert (parser_token_read_match p.tokens p.position p.token_count LexerTokenType.TOKEN_IDENTIFIER)
+    let advanced: Parser = (parser_advance p)
+    assert (== advanced.position 1)
+    assert (== advanced.token_count 2)
+    assert (== advanced.file_name "match.nano")
+    let stayed: Parser = (parser_advance advanced)
+    assert (== stayed.position 1)
+    assert (== stayed.token_count 2)
+    let expected: Parser = (parser_expect p LexerTokenType.TOKEN_IDENTIFIER)
+    assert (== expected.position 1)
+    assert (not expected.has_error)
+    let refused: Parser = (parser_expect p 0)
+    assert (== refused.position 0)
+    assert refused.has_error
+    let eof_parser: Parser = (parser_with_position p 1)
+    let eof_refused: Parser = (parser_expect eof_parser 0)
+    assert (== eof_refused.position 1)
+    assert eof_refused.has_error
+    assert (== p.position 0)
+    assert (not p.has_error)
+    (list_LexerToken_push tokens LexerToken {
+        token_type: LexerTokenType.TOKEN_IDENTIFIER,
+        value: "after", line: 4, column: 2, value_bytes: 5
+    })
+    assert (== (list_LexerToken_length p.tokens) 3)
+    let appended: LexerToken = (list_LexerToken_get p.tokens 2)
+    let retained: LexerToken = (list_LexerToken_get tokens 0)
+    assert (== appended.value "after")
+    assert (== retained.value "é")
+    assert (== retained.value_bytes 19)
+}
+
+/* Check if parser is at end of token stream */
+fn parser_is_at_end(p: Parser) -> bool {
+    return (parser_token_read_at_end p.tokens p.position p.token_count)
 }
 
 shadow parser_is_at_end {
@@ -380,7 +559,7 @@ shadow parser_with_position {
 
 /* Advance parser to next token - returns new parser with advanced position */
 fn parser_advance(p: Parser) -> Parser {
-    if (not (parser_is_at_end p)) {
+    if (not (parser_token_read_at_end p.tokens p.position p.token_count)) {
         return (parser_with_position p (+ p.position 1))
     } else {
         return p  /* Already at end */
@@ -407,17 +586,7 @@ shadow parser_position {
 
 /* Get current token from token stream */
 pub fn parser_current(p: Parser) -> LexerToken {
-    if (< p.position p.token_count) {
-        let tok: LexerToken = (list_LexerToken_get p.tokens p.position)
-        if (!= tok.token_type LexerTokenType.TOKEN_EOF) { return tok }
-    }
-    return LexerToken {
-        token_type: 0,
-        value: "",
-        line: 0,
-        column: 0,
-        value_bytes: 0
-    }
+    return (parser_token_read_current p.tokens p.position p.token_count)
 }
 
 shadow parser_current {
@@ -461,12 +630,7 @@ shadow parser_current {
 
 /* Check if current token matches a specific type */
 fn parser_match(p: Parser, token_type: int) -> bool {
-    if (parser_is_at_end p) {
-        return false
-    } else {
-        let tok: LexerToken = (parser_current p)
-        return (== tok.token_type token_type)
-    }
+    return (parser_token_read_match p.tokens p.position p.token_count token_type)
 }
 
 shadow parser_match {
@@ -477,7 +641,7 @@ shadow parser_match {
 
 /* Expect a specific token type - advance if matched, set error if not */
 fn parser_expect(p: Parser, token_type: int) -> Parser {
-    if (parser_match p token_type) {
+    if (parser_token_read_match p.tokens p.position p.token_count token_type) {
         return (parser_advance p)
     } else {
         return (parser_with_error p true)

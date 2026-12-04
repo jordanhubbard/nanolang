@@ -1,0 +1,27 @@
+{
+  "source_parent": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "before_sha256": "bc764ad8e215b23d39112e2499a532d1e9f280c67bd05fb71c1cceac9e8b0d1e",
+  "after_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "only_source_path": "src_nano/parser.nano",
+  "old_source_recovered_exactly": true,
+  "changed_existing_functions": [
+    "fn parser_is_at_end(p: Parser) -> bool {",
+    "fn parser_advance(p: Parser) -> Parser {",
+    "pub fn parser_current(p: Parser) -> LexerToken {",
+    "fn parser_match(p: Parser, token_type: int) -> bool {",
+    "fn parser_expect(p: Parser, token_type: int) -> Parser {"
+  ],
+  "old_shadow_bodies_and_relative_order_unchanged": true,
+  "old_shadow_count": 276,
+  "added_shadows": [
+    "parser_token_read_at_end",
+    "parser_token_read_current",
+    "parser_token_read_match"
+  ],
+  "match_literal_at_end_then_current_composition": true,
+  "expect_keeps_third_lookup_via_advance": true,
+  "generated_ast_unchanged": true,
+  "runtime_and_tests_unchanged": true,
+  "native_execution": false,
+  "source_review_pending": true
+}

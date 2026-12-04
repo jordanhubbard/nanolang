@@ -1,0 +1,60 @@
+{
+  "four_specific_coherent_packet_refusals_pass": true,
+  "original_archive_unchanged": true,
+  "original_archive_sha256": "1308781e5fa396f933224cd24804161df7ed06857bbdab84f5414369f09198cf",
+  "controls": [
+    {
+      "case": "provider-job",
+      "changed_member": "predecessor-job.json",
+      "changed_member_sha256": "aa71954860a74dc856f04998452a88a31ec9c8255c28e726ce839e1b6e0a6263",
+      "derived_zip_bytes": 58726461,
+      "derived_zip_sha256": "sha256:b66aa5bbd28206d4c62763712b75c5829459ea13140a9a59ff91584921cf4df0",
+      "artifact_index_and_provider_digest_coherent": true,
+      "refused_at_expected_assertion": "provider['id'] == args.provider_job",
+      "exit_code": 1,
+      "report_created": false,
+      "stderr_sha256": "3d9452dc8af9a87909bac1d0286ad290ce33c2a6d883867dcaebfce90d36c9a1",
+      "derived_malformed_zip_deleted_after_verification": true
+    },
+    {
+      "case": "stage1-byte",
+      "changed_member": "compiler-stage1.nvm",
+      "changed_member_sha256": "4b10fef65254e9d6ef88fb47c6a2592a8dd2c27a9d4c94cf52e3800f51509337",
+      "derived_zip_bytes": 58726556,
+      "derived_zip_sha256": "sha256:88124456d0e045cf5ecac9e1f843f5cd975d5d41a2c969bec33f3ee4a7eb2208",
+      "artifact_index_and_provider_digest_coherent": true,
+      "refused_at_expected_assertion": "files['compiler.nvm'] == files['compiler-stage1.nvm']",
+      "exit_code": 1,
+      "report_created": false,
+      "stderr_sha256": "e30e24cd296f6a3ff351205eb7ff063c2b59a681157518ec80ecfae654f4f950",
+      "derived_malformed_zip_deleted_after_verification": true
+    },
+    {
+      "case": "source-digest",
+      "changed_member": "original-bootstrap.json",
+      "changed_member_sha256": "0e5b5f1648a00d4e764485cdf4ef04d2ded9377905d6ecc0bbce67ba287d4108",
+      "derived_zip_bytes": 58726189,
+      "derived_zip_sha256": "sha256:b1d854f45b243b04f2894f228c1f170a9324202fd66fe309ccc84fe649d645cd",
+      "artifact_index_and_provider_digest_coherent": true,
+      "refused_at_expected_assertion": "archive.read(markers[0]) == files['original-bootstrap.json']",
+      "exit_code": 1,
+      "report_created": false,
+      "stderr_sha256": "7b499ca981ddfc60f2ce9ec229c57263955d9d743a0ecd027e280ef674ece303",
+      "derived_malformed_zip_deleted_after_verification": true
+    },
+    {
+      "case": "late-machine",
+      "changed_member": "case-38/program",
+      "changed_member_sha256": "03410783e988bf500f40311fba7b4b23397a1705faf38d566a15368a55658ea5",
+      "derived_zip_bytes": 58726556,
+      "derived_zip_sha256": "sha256:7e364bf07cc0321ece24656be1ab2f5d2a5f2f6d786be4f277d672e66adcf58f",
+      "artifact_index_and_provider_digest_coherent": true,
+      "refused_at_expected_assertion": "struct.unpack_from('<I', data, 4)[0] == 0x0100000c",
+      "exit_code": 1,
+      "report_created": false,
+      "stderr_sha256": "a20d8e0077895133572d7f0f62ce393cb1f1f8260b4c0b9794e55e299d4455b3",
+      "derived_malformed_zip_deleted_after_verification": true
+    }
+  ],
+  "native_execution": false
+}

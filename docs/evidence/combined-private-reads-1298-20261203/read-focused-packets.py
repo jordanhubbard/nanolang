@@ -5,13 +5,18 @@ p=argparse.ArgumentParser(description=__doc__)
 for name in ['root','repo','out']:p.add_argument('--'+name,type=Path,required=True)
 p.add_argument('--expected-head',required=True);p.add_argument('--expected-run',type=int,required=True)
 a=p.parse_args();assert re.fullmatch('[0-9a-f]{40}',a.expected_head) and a.expected_run>0
+assert a.out.parent.is_dir()
 assert not a.out.exists() and not a.out.is_symlink(),('I refuse READER_GUARD_ba3ea2ec14a5.', 'I require an unused report path.');HEAD=a.expected_head;BASE='95e13b7962f7daf619a637ac060d21f222baa65c';RUN=a.expected_run
+assert HEAD=='6da08eace402a19ebac72a3ea5d5fe3260b1d6a4' and RUN==47266314863, 'I refuse COMBINED_EXPECTED_IDENTITY.'
 sha=lambda b:hashlib.sha256(b).hexdigest();load=lambda n:json.loads((a.root/n).read_text());git=lambda *v:subprocess.check_output(['git',*v],cwd=a.repo)
 run=load('run.json');jobs=load('jobs.json')['jobs'];metadata=[m for m in load('artifacts.json')['artifacts'] if m['name'].startswith('combined-private-reads-')]
 assert run['id']==RUN and run['head_sha']==HEAD and run['run_attempt']==1 and run['status']=='completed' and run['conclusion']=='success', 'I refuse READER_GUARD_f436d6c5414f.'
+assert run['path']=='.github/workflows/combined-private-reads.yml' and run['repository']['full_name']=='jordanhubbard/nanolang' and run['head_repository']['full_name']=='jordanhubbard/nanolang' and run['event']=='push', 'I refuse COMBINED_WORKFLOW_BINDING.'
 assert len(jobs)==6 and len(metadata)==6, 'I refuse READER_GUARD_d2e05ad5ef96.'
 job_document=load('jobs.json');artifact_document=load('artifacts.json')
 assert job_document['total_count']==len(jobs) and artifact_document['total_count']==len(artifact_document['artifacts']), 'I refuse READER_GUARD_9f3fe4604e3b.'
+assert len({row['id'] for row in artifact_document['artifacts']})==len(artifact_document['artifacts'])
+assert len({row['name'] for row in artifact_document['artifacts']})==len(artifact_document['artifacts'])
 assert len({row['name'] for row in metadata})==6, 'I refuse READER_GUARD_976e016afb2a.'
 assert len({j['id'] for j in jobs})==6, 'I refuse READER_GUARD_5092c454ed59.'
 EXPECTED_PROFILES={('ubuntu-latest',c,m) for c in ['gcc','clang'] for m in ['normal','san']}|{('xcode-27','cc','normal'),('xcode-27','llvm','san')}
@@ -27,6 +32,11 @@ assert sha(golden_raw)=='8b3a8bd5ebb9c7c3c3121563df205585aea7e5c55c22010840e5790
 golden=json.loads(golden_raw);assert sha(git('show',HEAD+':tests/test_prebound_record_read.c'))==golden['source_fixture_sha256'], 'I refuse READER_GUARD_9ebf4bff9952.';golden=golden['baseline_direct_fixtures']
 STRICT='-Wall -Wextra -Werror -std=c99 -g -O1 -fPIC -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer'
 MARKER=b'# I qualify my combined private record experiment without changing existing recipes.'
+PINNED_INPUTS={'scripts/ci_combined_private_reads.py':'3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a','scripts/ci_selfhosted_compound_audit.py':'889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b','.github/workflows/combined-private-reads.yml':'c3e5386323a88f1b974bdfb20c8d5236e1fdc755ac192e49f6eb3e47f51253ea','Makefile.gnu':'2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5'}
+for name,digest in PINNED_INPUTS.items():assert sha(git('show',HEAD+':'+name))==digest, 'I refuse COMBINED_PINNED_INPUT.'
+controller_tree=ast.parse(git('show',HEAD+':scripts/ci_combined_private_reads.py').decode())
+leak_assign,=[node for node in controller_tree.body if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='LEAK_SOURCE' for t in node.targets)]
+LEAK_SOURCE=ast.literal_eval(leak_assign.value).encode();assert b'malloc(1337)' in LEAK_SOURCE and b'pthread_join' in LEAK_SOURCE
 make_raw=git('show',HEAD+':Makefile.gnu');base_make=git('show',BASE+':Makefile.gnu');make_old,make_addon=make_raw.split(MARKER);assert make_old==base_make+b'\n', 'I refuse READER_GUARD_dc012f4de64d.'
 trees={}
 for revision in [BASE,HEAD]:
@@ -50,6 +60,21 @@ def normalized(raw):
    line=re.sub(r'^\[TRACE\] \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2} VAR_READ ','[TRACE] CLOCK VAR_READ ',line)
   lines.append(line)
  return '\n'.join(lines)
+# My verified capture-assembler action can also upload one control capsule per Linux profile.
+# I admit its exact observed namespace, never a seventh qualification packet.
+extras=[row for row in artifact_document['artifacts'] if row not in metadata]
+assert len(extras)<=4 and all(re.fullmatch('capture-assembler-names-Linux-X64-[0-9a-f]{12}',row['name']) for row in extras), 'I refuse COMBINED_EXTRA_ARTIFACT_NAMESPACE.'
+extra_archives=[]
+for meta in extras:
+ assert meta['workflow_run']['id']==RUN and meta['workflow_run']['head_sha']==HEAD and not meta['expired']
+ path=a.root/(str(meta['id'])+'.zip');raw=path.read_bytes()
+ assert len(raw)==meta['size_in_bytes'] and 'sha256:'+sha(raw)==meta['digest']
+ with zipfile.ZipFile(path) as archive:
+  assert archive.testzip() is None and len(archive.namelist())==len(set(archive.namelist()))
+  assert all(not Path(n).is_absolute() and '..' not in Path(n).parts and '\\' not in n for n in archive.namelist())
+  assert all(not info.is_dir() and stat.S_IFMT(info.external_attr>>16) in [0,stat.S_IFREG] for info in archive.infolist())
+  members={name:dict(size=len(archive.read(name)),sha256=sha(archive.read(name))) for name in archive.namelist()}
+ extra_archives.append(dict(id=meta['id'],name=meta['name'],zip_bytes=len(raw),sha256=sha(raw),members=members))
 packets=[];source_keys=set();seen=set()
 for meta in metadata:
  assert meta['workflow_run']['id']==RUN and meta['workflow_run']['head_sha']==HEAD and not meta['expired'], 'I refuse READER_GUARD_9266212d5c18.'
@@ -197,6 +222,7 @@ for meta in metadata:
   row,=[c for c in commands if c['label']==label];assert row['timeout_seconds']==seconds and row['terminal'] and not row['timed_out'], 'I refuse READER_GUARD_f9100510c20e.';return row
  if mode=='san':
   assert result['positive_leak_detected'], 'I refuse READER_GUARD_5833f2df0880.';assert command('positive-leak-run',60)['exit_code'] in [1,23,-6], 'I refuse READER_GUARD_16d3aede6a6b.'
+  assert files['positive-leak.c']==LEAK_SOURCE, 'I refuse COMBINED_LEAK_SOURCE.'
   assert b'LeakSanitizer: detected memory leaks' in files['positive-leak-run.stderr'] and b'Direct leak of 1337 byte(s)' in files['positive-leak-run.stderr'], 'I refuse READER_GUARD_1c7d38a9d30b.'
  parsed={};controls=data('production-object-controls.json');assert controls['candidate_differs_from_disabled'] and controls['production_object_sanitizer_symbols_checked'] and controls['unrelocated_function_bytes_only'] and controls['baseline_byte_equality_required'] is False, 'I refuse READER_GUARD_a48097ea0ab3.'
  assert files['candidate-evaluator.bytes']!=files['disabled-evaluator.bytes'], 'I refuse READER_GUARD_56f30eb977c9.'
@@ -260,6 +286,7 @@ for meta in metadata:
  names=re.findall(r'^\s+TEST\((\w+)\);',git('show',HEAD+':tests/test_eval.c').decode(),re.M);assert len(names)==134 and all('  Testing '+name+'...' in output for name in names), 'I refuse READER_GUARD_9301db7f8fe8.'
  capture=data('eval-capture/capture.json');validated=data('validated-eval-capture.json');assert capture==validated['capture'] and capture['schema']==1 and capture['captured_before_execution'] and capture['shell_argv'][-1]=='./tests/test_eval', 'I refuse READER_GUARD_94dc7b011440.'
  assert validated['shell_sha256']==sha(git('show',HEAD+':scripts/capture_private_value_shell.py'))=='54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7', 'I refuse READER_GUARD_5aa6410f5136.'
+ assert capture['retained']==str(out/'eval-capture/test_eval')
  assert capture['sha256']==sha(files['eval-capture/test_eval'])==sha(files['images/candidate/actual-test-eval']) and capture['bytes']==len(files['eval-capture/test_eval']) and capture['source']==original['cwd']+'/tests/test_eval', 'I refuse READER_GUARD_45c270a42956.'
  for route in ['source-native','bytecode']:
   c=command('original-alias-priority-'+route,600);assert c['argv'][-5:]==['-m','unittest','tests.test_array_builtin_aliases','tests.test_array_declaration_priority','-v'], 'I refuse READER_GUARD_9fcbbf25dc61.'
@@ -295,6 +322,7 @@ for meta in metadata:
    assert error==b'Error: Cannot access field on non-struct value\n'*(16 if flavor.startswith('trace') else 8)
    rows=[json.loads(line) for line in output.decode().splitlines() if line.startswith('{')];cases=[r for r in rows if 'case' in r];counts=[r for r in rows if 'lookup_case' in r]
    assert len(cases)==(32 if flavor.startswith('trace') else 16)
+   assert sum(line.startswith('[TRACE] ') for line in output.decode().splitlines())==(32 if flavor.startswith('trace') else 0), 'I refuse COMBINED_SUPPLEMENT_TRACE.'
    assert output.decode().splitlines()[-1]=='I preserve my VOID, declared-name and checked-global carrier boundaries.'
    expected_names=['local-void','local-nonstruct','checked-global-void','checked-global-nonstruct','global-void','global-nonstruct','checked-global-void','checked-global-nonstruct','array-push-no-declaration','array-push-matching-module','array-push-other-module','array-push-extern','checked-no-carrier','checked-outer-carrier','checked-session-carrier','checked-both-carriers']
    assert [r['case'] for r in cases]==expected_names*(2 if flavor.startswith('trace') else 1)
@@ -307,17 +335,17 @@ for meta in metadata:
    if flavor in ['semantic','trace']:assert b'counted_lookup' not in symbols and b'observed_trace' not in symbols
    supplemental[role]['receiver-'+flavor]=dict(cases=cases,counts=counts,normalized_stdout=normalized(output),stderr_sha256=sha(error))
   for unit in ['env','builtins_registry','eval']:
-   assert sha(files[role+'-'+unit+'.code'])==code_controls['code_sha256'][role][unit]
+   assert sha(files[role+'-'+unit+'.code'])==code_controls['code_sha256'][role][unit], 'I refuse COMBINED_CODE_DIGEST.'
    symbols=files[role+'-'+unit+'-symbols.stdout'];assert (b'__asan_' in symbols)==(mode=='san') and (b'__ubsan_' in symbols)==(mode=='san')
    assert b'counted_lookup' not in symbols and b'observed_trace' not in symbols
  for name in supplemental['candidate']:
   assert len({supplemental[r][name]['normalized_stdout'] for r in roles})==1
   assert len({supplemental[r][name]['stderr_sha256'] for r in roles})==1
  assert data('supplemental-results.json')==supplemental
- for unit in ['env','builtins_registry','eval']:assert files['candidate-'+unit+'.code']!=files['disabled-'+unit+'.code']
+ for unit in ['env','builtins_registry','eval']:assert files['candidate-'+unit+'.code']!=files['disabled-'+unit+'.code'], 'I refuse COMBINED_ALL_GATE.'
  if 'private_only' in roles:
   for role,selected_unit in [('private_only','env'),('filter_only','builtins_registry'),('receiver_only','eval')]:
-   for unit in ['env','builtins_registry','eval']:assert files[role+'-'+unit+'.code']==files[('candidate' if unit==selected_unit else 'disabled')+'-'+unit+'.code']
+   for unit in ['env','builtins_registry','eval']:assert files[role+'-'+unit+'.code']==files[('candidate' if unit==selected_unit else 'disabled')+'-'+unit+'.code'], 'I refuse COMBINED_SINGLE_GATE.'
  packets.append(dict(meta=meta,profile=profile,files=files,job=job['id'],source_rows=sources))
 # I compare declared source bytes with exact Git objects, never executing retained images.
 keys=sorted(source_keys);assert keys, 'I refuse READER_GUARD_48a53f0774c8.';raw=subprocess.check_output(['git','cat-file','--batch'],cwd=a.repo,input=''.join(rev+':'+name+'\n' for rev,name in keys).encode())
@@ -337,12 +365,12 @@ for packet in packets:
  for role in packet['source_rows']:assert namespace['function_bytes'](files['images/'+role+'/eval.o'],darwin)==files[role+'-evaluator.bytes'], 'I refuse READER_GUARD_660622dcc89f.'
  for role in packet['source_rows']:
   for unit in ['env','builtins_registry','eval']:
-   assert namespace['executable_code'](files['images/'+role+'/'+unit+'.o'],darwin)==files[role+'-'+unit+'.code']
+   assert namespace['executable_code'](files['images/'+role+'/'+unit+'.o'],darwin)==files[role+'-'+unit+'.code'], 'I refuse COMBINED_CODE_REPLAY.'
  for role,rows in packet['source_rows'].items():
   for name,row in rows.items():
    expected=cache[(HEAD if name in FIXTURES or role!='baseline' else BASE,name)]
    assert row==({k:v for k,v in expected.items() if k!='git_blob'} if name in FIXTURES else expected), 'I refuse READER_GUARD_368620bc40c4.';comparisons+=1
  reports.append(dict(profile=packet['profile'],artifact=packet['meta']['id'],job=packet['job'],zip_bytes=packet['meta']['size_in_bytes'],zip_sha256=packet['meta']['digest'].removeprefix('sha256:'),members=len(files),direct_case_counts_per_role=FLAVORS,comparison_roles=len(packet['source_rows']),production_linked_receiver_invocations=len(packet['source_rows']),original_eval_methods=134,original_alias_methods_per_route=11,reader_checks_passed=True,original_full_platform_accepted=False))
-report=dict(run=RUN,head=HEAD,baseline=BASE,packets=reports,complete_zip_bytes=sum(r['zip_bytes'] for r in reports),git_source_comparisons=comparisons,full_six_profile_reader_checks_passed=len(reports)==6,partial_receipts=False,runner_path_check_scope="internal consistency of recorded paths, not external runner-layout attestation",job_to_artifact_binding="same run/head/attempt and unique profile name; artifact API supplies no job id",advertised_query_scope="A failed/unresolved query has no advertised member; as/ld aliases can match guarded PATH tool bytes without remote symlink attestation",native_parser_check_kind="pinned-Git data replay; not an independently implemented native parser",complete_spawned_tool_or_sdk_closure=False,source_diff_content_scope="exact Git file identities and allowed names; Make prefix/append invariant also checked; runtime semantics require separate tests",successful_original_receiver_invocations=sum(len(p['source_rows'])*4 for p in packets),production_linked_receiver_invocations=sum(len(p['source_rows']) for p in packets),successful_supplemental_invocations=sum(len(p['source_rows'])*9 for p in packets),paired_speedup_accepted=False,adopted=False,release_accepted=False,native_product_execution=False)
+report=dict(run=RUN,head=HEAD,baseline=BASE,pinned_reader_inputs=PINNED_INPUTS,extra_capture_archives=extra_archives,extra_capture_archive_bytes=sum(row['zip_bytes'] for row in extra_archives),route_environment_binding='My pinned reviewed controller sets the two distinct route environments; commands.json does not separately retain child environment values.',packets=reports,complete_zip_bytes=sum(r['zip_bytes'] for r in reports),git_source_comparisons=comparisons,full_six_profile_reader_checks_passed=len(reports)==6,partial_receipts=False,runner_path_check_scope="internal consistency of recorded paths, not external runner-layout attestation",job_to_artifact_binding="same run/head/attempt and unique profile name; artifact API supplies no job id",advertised_query_scope="A failed/unresolved query has no advertised member; as/ld aliases can match guarded PATH tool bytes without remote symlink attestation",native_parser_check_kind="pinned-Git data replay; not an independently implemented native parser",complete_spawned_tool_or_sdk_closure=False,source_diff_content_scope="exact Git file identities and allowed names; Make prefix/append invariant also checked; runtime semantics require separate tests",successful_original_receiver_invocations=sum(len(p['source_rows'])*4 for p in packets),production_linked_receiver_invocations=sum(len(p['source_rows']) for p in packets),successful_supplemental_invocations=sum(len(p['source_rows'])*9 for p in packets),paired_speedup_accepted=False,adopted=False,release_accepted=False,native_product_execution=False)
 with a.out.open('x') as output:output.write(json.dumps(report,indent=2)+'\n')
 print(json.dumps({k:v for k,v in report.items() if k!='packets'}))

@@ -1,0 +1,19 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "observer": "6dc3532691a26c2277db92b64146c5bf92b6548a",
+  "run": 47277107648,
+  "job": 144853424226,
+  "artifact": 15813948650,
+  "bytes": 83260563,
+  "sha256": "15ae9f1ce91ce7a5f29f41fb19470953b7af6b3a7894336a25e82981509051f4",
+  "members": 83,
+  "all_member_hashes_retained": true,
+  "reader_frozen_assertions": 81,
+  "reader_review": "approve",
+  "all_five_specific_refusals": true,
+  "source_review_hashes_verified": true,
+  "full_packet_accepted_as_diagnostic_only": true,
+  "accepted_original_emitter": false,
+  "accepted_paired_speedup": false,
+  "accepted_release": false
+}

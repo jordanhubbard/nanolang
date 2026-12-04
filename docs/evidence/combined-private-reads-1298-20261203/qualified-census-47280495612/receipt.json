@@ -1,0 +1,98 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "observer": "b8cecb66be79dad89d25afa03fb301941776a5cd",
+  "run": 47280495612,
+  "job": 144864636361,
+  "artifact": 15816205778,
+  "zip_bytes": 63882994,
+  "zip_sha256": "d89e3393ac26a815f46d33df2231d745d9ccaac1e8365636f7726edf0d2901ba",
+  "members": 122,
+  "git_sources": 5465,
+  "selected_tools": 11,
+  "images": 21,
+  "commands": 15,
+  "frozen_reader_assertions": 140,
+  "ten_specific_reader_refusals": true,
+  "reviewed_generator_controller_reader_hashes_unchanged": true,
+  "original_counter_and_control_bytes_preserved": true,
+  "raw_bulk_observations_counted_once_by_source_inspection": true,
+  "raw_count_means_nonmanaged_field_slots_not_memcpy_operations": true,
+  "independent_total_field_slots_not_measured": true,
+  "all_original_overlay_bytes_recovered": true,
+  "original300_default10_unchanged": true,
+  "counts": {
+    "supervisor": {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 12158,
+      "child_pid": 15166,
+      "clock_ok": true,
+      "monotonic_seconds": 573,
+      "monotonic_nanoseconds": 996721000,
+      "wait_result": 15166,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 563,
+      "parent_start_nanoseconds": 480675000
+    },
+    "command_exit_code": 1,
+    "packed-characters": {
+      "observations": 1009771,
+      "exact_bytes": 637654770,
+      "larger_span_observations": 0
+    },
+    "ordinary-characters": {
+      "observations": 467223,
+      "exact_bytes": 177996410,
+      "larger_span_observations": 0
+    },
+    "private-requested": {
+      "observations": 1009771,
+      "exact_bytes": 2673816330,
+      "larger_span_observations": 0
+    },
+    "fields": {
+      "event": "copy-census-fields",
+      "raw": 56433667,
+      "string": 1249117,
+      "function": 0,
+      "struct": 42805
+    }
+  },
+  "top_packed_bins": [
+    {
+      "event": "copy-census-size",
+      "kind": "packed-characters",
+      "bytes": 1007,
+      "tail": false,
+      "count": 609571
+    },
+    {
+      "event": "copy-census-size",
+      "kind": "packed-characters",
+      "bytes": 52,
+      "tail": false,
+      "count": 309247
+    },
+    {
+      "event": "copy-census-size",
+      "kind": "packed-characters",
+      "bytes": 53,
+      "tail": false,
+      "count": 21243
+    }
+  ],
+  "accepted_bounded_census": true,
+  "accepted_original_emitter": false,
+  "accepted_speedup": false,
+  "accepted_physical_memory_or_faults": false,
+  "accepted_release": false,
+  "all_original55_preserved": true
+}

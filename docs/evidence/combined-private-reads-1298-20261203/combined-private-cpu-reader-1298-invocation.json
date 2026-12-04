@@ -1,0 +1,39 @@
+{
+  "kind": "combined-private-cpu-reader-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+  "head": "e7aa2fef54f3bbf05ef42425ff07150dd19eb9ba",
+  "started_at": "2026-12-04T05:58:37.550771+00:00",
+  "seconds": 35.814432818006026,
+  "pid": 2071522,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "457ae4536b9fa90165eb8bf051ba3f73a7b03d1cbc270423a3cdc59a525d5284",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-cpu-body-packet.py": "681a7df24474ba4e75affa248815626952a2bcc95d3738c72996b4bac616e9ec",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-cpu-body-reader.py": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-receiver-cpu-reader-wrapper.py": "577ba920bb0a5b4942d4ef41fda7ca944b6f8187b6af346b16ccced740f2eec0",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-reader-preparation.json": "9242180500f3ac93a96b3fe4017c1ce0eb6544dc90c705ebffb877afceb150b8",
+    "docs/evidence/combined-private-reads-1298-20261203/analyze-cpu-dispatch.py": "67379ad6446b34c087bb7c2fd9b358d8325ea0f0c0d976fde06d6420cb92aaea",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-attribution-preparation.json": "9e4a9d3d7c180a43eec6ea190aa182700471f5e1f429a27c241ec9b62ae683c2"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-cpu-body-packet.py": "681a7df24474ba4e75affa248815626952a2bcc95d3738c72996b4bac616e9ec",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-cpu-body-reader.py": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-receiver-cpu-reader-wrapper.py": "577ba920bb0a5b4942d4ef41fda7ca944b6f8187b6af346b16ccced740f2eec0",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-reader-preparation.json": "9242180500f3ac93a96b3fe4017c1ce0eb6544dc90c705ebffb877afceb150b8",
+    "docs/evidence/combined-private-reads-1298-20261203/analyze-cpu-dispatch.py": "67379ad6446b34c087bb7c2fd9b358d8325ea0f0c0d976fde06d6420cb92aaea",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-attribution-preparation.json": "9e4a9d3d7c180a43eec6ea190aa182700471f5e1f429a27c241ec9b62ae683c2"
+  },
+  "sources_unchanged": true
+}

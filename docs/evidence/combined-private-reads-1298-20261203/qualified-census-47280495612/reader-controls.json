@@ -1,0 +1,132 @@
+{
+  "ten_specific_controls_pass": true,
+  "controls": [
+    {
+      "case": "control-counter",
+      "exit_code": 1,
+      "intended_guard": {
+        "frozen_line": 264,
+        "expression_fragment": "raw=4, string=5"
+      },
+      "report_created": false,
+      "changed_member": "control-run-san.stderr",
+      "artifact_index_and_zip_digest_rehashed": true,
+      "stderr_sha256": "fedea50d2c4fec6d7de8c3497b13241285a22a975ab8d057c0b127a1a8208a87",
+      "derived_zip_bytes": 67817417,
+      "derived_zip_digest": "sha256:7b5547400283c06f608c66a198ed885fdb8472aacc66a7e0d7a22fac1d69dcb3",
+      "changed_member_sha256": "51190d13d57187c037d25a984d8b8a73ed58732808f8c1962a310673515de36c",
+      "derived_malformed_zip_deleted_after_verification": true
+    },
+    {
+      "case": "instrumented-source",
+      "exit_code": 1,
+      "intended_guard": {
+        "frozen_line": 106,
+        "expression_fragment": "'.instrumented'] == text.encode()"
+      },
+      "report_created": false,
+      "changed_member": "overlay/env.c.instrumented",
+      "artifact_index_and_zip_digest_rehashed": true,
+      "stderr_sha256": "5b09149ebe45bb515077c8c287ab19a62896375be13fbe6b2d3ff1f9ee3a28c3",
+      "derived_zip_bytes": 67817438,
+      "derived_zip_digest": "sha256:9598dba24542f1d828bde08adf5e29d39f72f05a846aebd2236315129fa8aee8",
+      "changed_member_sha256": "af3d9a83f3293f1cda180a8c3c937db5ed7168de5f1bf73a97ab7c24206fe858",
+      "derived_malformed_zip_deleted_after_verification": true
+    },
+    {
+      "case": "positive-leak",
+      "exit_code": 1,
+      "intended_guard": {
+        "frozen_line": 215,
+        "expression_fragment": "Direct leak of 1337 byte(s)"
+      },
+      "report_created": false,
+      "changed_member": "positive-leak-run.stderr",
+      "artifact_index_and_zip_digest_rehashed": true,
+      "stderr_sha256": "609aae91da59e43ff68a2dde113dfddd822fc49e9594d683e61c9e62943c4d4d",
+      "derived_zip_bytes": 67817415,
+      "derived_zip_digest": "sha256:6bcd6db2bb50fdcaee02f6b7fafe4b54b0c21cb6626e7fc2cb9f137c0a695cd5",
+      "changed_member_sha256": "978668ac8fe93a982dd147aa92dabaed845654057359c3285f7402ed23102dd6",
+      "derived_malformed_zip_deleted_after_verification": true
+    },
+    {
+      "case": "event-stream",
+      "exit_code": 1,
+      "intended_guard": {
+        "frozen_line": 299,
+        "expression_fragment": "rows == load('events.json')"
+      },
+      "report_created": false,
+      "changed_member": "events.json",
+      "artifact_index_and_zip_digest_rehashed": true,
+      "stderr_sha256": "cbdf3cd4b2a7d047bcc1dbb1113d4f2a9a15ce319e27660e27626a67782b241b",
+      "derived_zip_bytes": 67817333,
+      "derived_zip_digest": "sha256:aa0c857b1c6df9cf8eaecfbf32e0c092dd1f81e7d5e3132d3830b09dfc5e6709",
+      "changed_member_sha256": "f612dde9eb7e979d2fae60bed7f1ec878c8d79c4a204b0f46617d8165d8590b1",
+      "derived_malformed_zip_deleted_after_verification": true
+    },
+    {
+      "case": "wrong-head",
+      "exit_code": 1,
+      "intended_guard": {
+        "frozen_line": 43,
+        "expression_fragment": "meta['workflow_run']['head_sha']"
+      },
+      "report_created": false,
+      "changed_member": null,
+      "artifact_index_and_zip_digest_rehashed": false,
+      "stderr_sha256": "f69fdaf07de2cd014965be55088a83bfc689682a9a65165300141b4c87b88f8a"
+    },
+    {
+      "case": "wrong-run",
+      "exit_code": 1,
+      "intended_guard": "I require my exact combined census identity: --run",
+      "report_created": false,
+      "changed_member": null,
+      "artifact_index_and_zip_digest_rehashed": false,
+      "stderr_sha256": "423d1e86f6bd450802b2b811ed8091e4a1e46fa86ea321b9a1420bec1352fd2e"
+    },
+    {
+      "case": "abbreviated-platform",
+      "exit_code": 1,
+      "intended_guard": "I require each exact full option once.",
+      "report_created": false,
+      "changed_member": null,
+      "artifact_index_and_zip_digest_rehashed": false,
+      "stderr_sha256": "2b9b06294c6624d649097f7cbc0e5ac78f83ddb5bb089a42b602c34d5ba9f1f3"
+    },
+    {
+      "case": "existing-report",
+      "exit_code": 1,
+      "intended_guard": "I refuse an existing report.",
+      "report_created": false,
+      "changed_member": null,
+      "artifact_index_and_zip_digest_rehashed": false,
+      "stderr_sha256": "3099eb113c795ab9f55bcc37f13b14bf438afd64bf83f06563a3da9ec3eb76cf"
+    },
+    {
+      "case": "dangling-symlink",
+      "exit_code": 1,
+      "intended_guard": "I refuse an existing report.",
+      "report_created": false,
+      "changed_member": null,
+      "artifact_index_and_zip_digest_rehashed": false,
+      "stderr_sha256": "3099eb113c795ab9f55bcc37f13b14bf438afd64bf83f06563a3da9ec3eb76cf"
+    },
+    {
+      "case": "api-digest",
+      "exit_code": 1,
+      "intended_guard": {
+        "frozen_line": 48,
+        "expression_fragment": "len(packed) == meta['size_in_bytes']"
+      },
+      "report_created": false,
+      "changed_member": null,
+      "artifact_index_and_zip_digest_rehashed": false,
+      "stderr_sha256": "96ac4f73820d8c9c3fe4faccc8094a1cca1cec5e6cba72b84bb06c4a0d5a1563"
+    }
+  ],
+  "original_archive_unchanged": true,
+  "original_archive_sha256": "d89e3393ac26a815f46d33df2231d745d9ccaac1e8365636f7726edf0d2901ba",
+  "native_execution": false
+}

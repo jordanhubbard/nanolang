@@ -1,0 +1,53 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "generator_reverse_exact": true,
+  "runner_reverse_exact": true,
+  "workflow_reverse_exact": true,
+  "original_counter_and_control_bodies_preserved": true,
+  "added_bulk_raw_observation_only": true,
+  "all_original_runtime_bytes_recovered_by_generator": true,
+  "changes": [
+    [
+      "My exact receiver record-copy census",
+      "My exact combined record-copy census"
+    ],
+    [
+      "work/5.1-prebound-copy-census-1298-20261203",
+      "work/5.1-combined-private-reads-1298-20261203"
+    ],
+    [
+      "prebound-copy-census",
+      "combined-copy-census"
+    ],
+    [
+      "ci_prebound_copy_census.py",
+      "ci_combined_copy_census.py"
+    ],
+    [
+      "ci_run_prebound_copy_census.py",
+      "ci_run_combined_copy_census.py"
+    ],
+    [
+      "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+      "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4"
+    ]
+  ],
+  "generator_sha256": "6cb573a6f1eff1d1567fc6bfac7bbc98eb04670b27b75a9ac87edff7b62f7ca8",
+  "runner_sha256": "f7ca1cf76e89d80a40550848d4783215d81afed37278c7b3788e9e7e8474ee43",
+  "workflow_sha256": "bd5c6e6d7c172ff94638c8a23f1922202c16024c2a79e8bc730be8af70acaa68",
+  "runtime_observer_source": [
+    {
+      "name": "src/env.c",
+      "original_sha256": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+      "instrumented_sha256": "603eb7c6347917ab2f72d71a4004488152ea6b8db05759bb53be1436534e14a5"
+    },
+    {
+      "name": "src/main.c",
+      "original_sha256": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+      "instrumented_sha256": "861919f3e45c997a98900087ffd82f332047265fe34c400e4ee8f12c34f4bca8"
+    }
+  ],
+  "diagnostic_only": true,
+  "installed": false,
+  "native_execution": false
+}

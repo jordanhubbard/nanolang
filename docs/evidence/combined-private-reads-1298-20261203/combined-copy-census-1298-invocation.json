@@ -1,0 +1,47 @@
+{
+  "kind": "combined-copy-census-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+  "head": "235a306ec18b3c073bed20a640bb07d7a992a52d",
+  "started_at": "2026-12-04T06:17:31.641251+00:00",
+  "seconds": 42.909598643978825,
+  "pid": 2234985,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "2b6a937abf0a54dd7c42921edc5c2ea03182af2b063e95827eb667b5a92c691c",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/ci_combined_copy_census.py": "6cb573a6f1eff1d1567fc6bfac7bbc98eb04670b27b75a9ac87edff7b62f7ca8",
+    "scripts/ci_run_combined_copy_census.py": "f7ca1cf76e89d80a40550848d4783215d81afed37278c7b3788e9e7e8474ee43",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "docs/evidence/combined-private-reads-1298-20261203/census-proposal.md": "24f715d656e5c8edec8bb1f609f90acc2b55f5de4c5e1a94c342271b3c0f43a9",
+    "docs/evidence/combined-private-reads-1298-20261203/census-preparation.json": "a4184ac403257a90c949a9bee4fbec318a03f3a017945422d149ebf582449225",
+    "docs/evidence/combined-private-reads-1298-20261203/census-workflow.prepared.yml": "bd5c6e6d7c172ff94638c8a23f1922202c16024c2a79e8bc730be8af70acaa68",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-census-generator.py": "c7f27412ac87972bbb4fb7c578334526fee6393d15325847a9e2b9172802b97f",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-census-controller.py": "e131305b99ba877d03e0e3822828af439352c5d58e52465d8f75b57135a5ad69",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-census-workflow.yml": "7a70b80a7cf7b9004803a39b401c3e3bad8aa225f0f4ae91c147a411a9fcebce"
+  },
+  "source_before_sha256": {
+    "scripts/ci_combined_copy_census.py": "6cb573a6f1eff1d1567fc6bfac7bbc98eb04670b27b75a9ac87edff7b62f7ca8",
+    "scripts/ci_run_combined_copy_census.py": "f7ca1cf76e89d80a40550848d4783215d81afed37278c7b3788e9e7e8474ee43",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "docs/evidence/combined-private-reads-1298-20261203/census-proposal.md": "24f715d656e5c8edec8bb1f609f90acc2b55f5de4c5e1a94c342271b3c0f43a9",
+    "docs/evidence/combined-private-reads-1298-20261203/census-preparation.json": "a4184ac403257a90c949a9bee4fbec318a03f3a017945422d149ebf582449225",
+    "docs/evidence/combined-private-reads-1298-20261203/census-workflow.prepared.yml": "bd5c6e6d7c172ff94638c8a23f1922202c16024c2a79e8bc730be8af70acaa68",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-census-generator.py": "c7f27412ac87972bbb4fb7c578334526fee6393d15325847a9e2b9172802b97f",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-census-controller.py": "e131305b99ba877d03e0e3822828af439352c5d58e52465d8f75b57135a5ad69",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-census-workflow.yml": "7a70b80a7cf7b9004803a39b401c3e3bad8aa225f0f4ae91c147a411a9fcebce"
+  },
+  "sources_unchanged": true
+}
