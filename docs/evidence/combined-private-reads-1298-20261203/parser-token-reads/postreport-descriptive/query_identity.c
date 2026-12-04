@@ -15,6 +15,14 @@
 #include <time.h>
 #include <unistd.h>
 
+/* I refuse to compile this ARM64-only observer against a different ABI. */
+#if !defined(__APPLE__) || !defined(__aarch64__)
+#error I require Darwin ARM64 for this observer
+#endif
+typedef char nl_identity_bsd_size[(sizeof(struct proc_bsdinfo) == 136) ? 1 : -1];
+typedef char nl_identity_path_size[(PROC_PIDPATHINFO_MAXSIZE == 4096) ? 1 : -1];
+typedef char nl_identity_state_values[(SRUN == 2 && SSLEEP == 3 && SZOMB == 5 && SSTOP == 4) ? 1 : -1];
+
 /* I collect raw identity reads only. I never signal, suspend or reap a PID.
  * My exit status describes API/clock collection, never target liveness or
  * descriptive-stack acceptance. My consumer must validate every field. */
@@ -70,7 +78,7 @@ static bool query(pid_t pid) {
     printf("\"},\"second_bsd\":");
     bsd_json(&second, second_result, second_error);
     printf("}");
-    return before_ok && after_ok && before <= after &&
+    return before_ok && after_ok && before < after &&
            first_result == (int)sizeof first && second_result == (int)sizeof second &&
            !usage_result && path_result > 0 && length < sizeof path;
 }
@@ -105,5 +113,5 @@ int main(int argc, char **argv) {
     printf(",\"after_ok\":%s,\"after_ns\":%" PRIu64 "}\n",
            after_ok ? "true" : "false", after);
     bool output_ok = fflush(stdout) == 0 && !ferror(stdout);
-    return before_ok && after_ok && before <= after && parent_ok && child_ok && output_ok ? 0 : 2;
+    return before_ok && after_ok && before < after && parent_ok && child_ok && output_ok ? 0 : 2;
 }

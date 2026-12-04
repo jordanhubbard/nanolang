@@ -1,0 +1,74 @@
+{
+  "run": 47308684183,
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 144958146761,
+      "name": "C repair original gates (xcode-27, cache)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144958147318,
+      "name": "C repair original gates (ubuntu-latest, cache)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144958147395,
+      "name": "C repair original gates (ubuntu-latest, bootstrap)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144958147517,
+      "name": "C repair original gates (xcode-27, bootstrap)",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "archives": [
+    {
+      "id": 15837473073,
+      "size": 38205812,
+      "sha256": "66d7fd30b9afcb7ccf8d98501bd1820ecbd157c2710ecadee72ace1b198d021d",
+      "members": 164
+    },
+    {
+      "id": 15830765676,
+      "size": 129371099,
+      "sha256": "f2d02d5bfd9332e51ef46d75ea229717d5468952489586c0b1340641549aa6ba",
+      "members": 3292
+    },
+    {
+      "id": 15830416017,
+      "size": 73993603,
+      "sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+      "members": 1912
+    },
+    {
+      "id": 15829626373,
+      "size": 75555057,
+      "sha256": "39412da01e0f85d1f4d2cbcfedbb116a8f945124509fc011dbc6437c9d6ad6b3",
+      "members": 179
+    },
+    {
+      "id": 15828038406,
+      "size": 5675201,
+      "sha256": "885428b95097e737a21dfa4c33627eaa0bf5dab76b09eb5968e812609c130e95",
+      "members": 20
+    },
+    {
+      "id": 15827223262,
+      "size": 5675201,
+      "sha256": "b1f0d4f57c95559263141800907d467bd858fd7220fc7973e34bf0e9a1077620",
+      "members": 20
+    }
+  ],
+  "bytes": 328475973,
+  "members": 5587,
+  "after_platform_reader_hashes_unchanged": true,
+  "full_platform_accepted": false,
+  "release_accepted": false
+}

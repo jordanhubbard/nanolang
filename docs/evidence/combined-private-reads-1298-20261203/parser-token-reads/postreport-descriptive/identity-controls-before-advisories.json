@@ -1,0 +1,287 @@
+{
+  "kind": "identity_source_data_controls",
+  "passed": 70,
+  "native_product_execution": false,
+  "controls": [
+    {
+      "name": "valid raw query data only",
+      "passed": true
+    },
+    {
+      "name": "opaque Mach token never compared to monotonic ns",
+      "passed": true
+    },
+    {
+      "name": "live state may transition",
+      "passed": true
+    },
+    {
+      "name": "exact helper document parses",
+      "passed": true
+    },
+    {
+      "name": "missing newline refuses",
+      "passed": true
+    },
+    {
+      "name": "extra document refuses",
+      "passed": true
+    },
+    {
+      "name": "oversized document refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid UTF8 refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate key refuses",
+      "passed": true
+    },
+    {
+      "name": "nonfinite JSON refuses",
+      "passed": true
+    },
+    {
+      "name": "failed native helper refuses",
+      "passed": true
+    },
+    {
+      "name": "foreign helper owner refuses",
+      "passed": true
+    },
+    {
+      "name": "foreign helper pid refuses",
+      "passed": true
+    },
+    {
+      "name": "foreign helper kind refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong native state constants refuse",
+      "passed": true
+    },
+    {
+      "name": "bool state constant refuses",
+      "passed": true
+    },
+    {
+      "name": "refuse child.first_bsd.result135",
+      "passed": true
+    },
+    {
+      "name": "refuse child.second_bsd.result0",
+      "passed": true
+    },
+    {
+      "name": "refuse child.first_bsd.expected_size1",
+      "passed": true
+    },
+    {
+      "name": "refuse child.first_bsd.pid301",
+      "passed": true
+    },
+    {
+      "name": "refuse child.first_bsd.ppid201",
+      "passed": true
+    },
+    {
+      "name": "refuse parent.second_bsd.ppid101",
+      "passed": true
+    },
+    {
+      "name": "refuse child.first_bsd.status5",
+      "passed": true
+    },
+    {
+      "name": "refuse child.second_bsd.status4",
+      "passed": true
+    },
+    {
+      "name": "refuse child.first_bsd.status6",
+      "passed": true
+    },
+    {
+      "name": "refuse child.second_bsd.start_microseconds124",
+      "passed": true
+    },
+    {
+      "name": "refuse child.second_bsd.start_seconds12646",
+      "passed": true
+    },
+    {
+      "name": "refuse child.first_bsd.start_microseconds1000000",
+      "passed": true
+    },
+    {
+      "name": "refuse child.first_bsd.start_seconds0",
+      "passed": true
+    },
+    {
+      "name": "refuse child.usage.result-1",
+      "passed": true
+    },
+    {
+      "name": "refuse child.usage.start_absolute0",
+      "passed": true
+    },
+    {
+      "name": "refuse child.usage.start_absolute18446744073709551616",
+      "passed": true
+    },
+    {
+      "name": "refuse child.usage.exit_absolute1",
+      "passed": true
+    },
+    {
+      "name": "refuse child.path.result0",
+      "passed": true
+    },
+    {
+      "name": "refuse child.path.result30",
+      "passed": true
+    },
+    {
+      "name": "refuse child.path.capacity4095",
+      "passed": true
+    },
+    {
+      "name": "refuse child.path.nul_terminatedFalse",
+      "passed": true
+    },
+    {
+      "name": "refuse child.path.bytes_hexnothex",
+      "passed": true
+    },
+    {
+      "name": "refuse child.path.bytes_hex2F707269766174652F72657461696E65642F62696E2F6E616E6F635F63",
+      "passed": true
+    },
+    {
+      "name": "refuse child.path.bytes_hex2f77726f6e672f70617468",
+      "passed": true
+    },
+    {
+      "name": "refuse child.before_okFalse",
+      "passed": true
+    },
+    {
+      "name": "refuse child.clockMACH_ABSOLUTE_TIME",
+      "passed": true
+    },
+    {
+      "name": "refuse child.after_ns1020",
+      "passed": true
+    },
+    {
+      "name": "refuse child.before_ns1019",
+      "passed": true
+    },
+    {
+      "name": "refuse after_ns1029",
+      "passed": true
+    },
+    {
+      "name": "refuse before_ns1011",
+      "passed": true
+    },
+    {
+      "name": "coherent short reads cannot redefine ABI",
+      "passed": true
+    },
+    {
+      "name": "coherent wrong executable path refuses",
+      "passed": true
+    },
+    {
+      "name": "changed expected generation parent0",
+      "passed": true
+    },
+    {
+      "name": "changed expected generation parent1",
+      "passed": true
+    },
+    {
+      "name": "changed expected generation parent2",
+      "passed": true
+    },
+    {
+      "name": "changed expected generation parent3",
+      "passed": true
+    },
+    {
+      "name": "changed expected generation child0",
+      "passed": true
+    },
+    {
+      "name": "changed expected generation child1",
+      "passed": true
+    },
+    {
+      "name": "changed expected generation child2",
+      "passed": true
+    },
+    {
+      "name": "changed expected generation child3",
+      "passed": true
+    },
+    {
+      "name": "same generations across helper processes allowed",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses helper_pid",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses helper_ppid",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses before_ns",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses child.pid",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses child.first_bsd.pid",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses child.first_bsd.start_seconds",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses child.usage.start_absolute",
+      "passed": true
+    },
+    {
+      "name": "bool-as-int refuses child.path.result",
+      "passed": true
+    },
+    {
+      "name": "nonabsolute context path refuses",
+      "passed": true
+    },
+    {
+      "name": "ambiguous parent/child refuses",
+      "passed": true
+    },
+    {
+      "name": "boolean helper exit refuses",
+      "passed": true
+    },
+    {
+      "name": "collection starts before outer bracket refuses",
+      "passed": true
+    },
+    {
+      "name": "native query source schema, four-API order, ABI pins and no mutation APIs",
+      "passed": true
+    }
+  ]
+}

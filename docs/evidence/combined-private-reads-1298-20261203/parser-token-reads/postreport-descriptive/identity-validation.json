@@ -1,0 +1,60 @@
+{
+  "kind": "partial_identity_source_data_validation",
+  "source_review_approved_for_retention_only": true,
+  "reviewed_sources": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design.md": "1d736d0571c926f42a9f2e74adb16f9ade409dc58e13141bac8e36da3a73fc07",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py": "dc1ca45a458942d72bc473d96602c248f0fb47343eab705bb71e7c59649e6ef1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py": "d3a5a2056fce83235e61abab4e4cc6c0f77f21985e548b090e850ef66fbd58f4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/query_identity.c": "6a3eebde1dc1d6f13a52083672a74126172539d2c857602cf445c5b2a349752c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned_fixture.c": "88dadf709ab84975ad243d43e26b5182b1ea13ff4d4471807ff943f070d53e45",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned-fixture-protocol.md": "78cdcf1867a5bdfb06d9db46eb5b5aae5b9dae28c8587408ba627c47dddca941"
+  },
+  "runs": [
+    {
+      "output": "identity-controls-python315.json",
+      "sha256": "625fc1446f6497b65585934e48b1669c2d36e1495b551cf76388e511801498c5",
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+        "-IB",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py"
+      ],
+      "runtime": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+    },
+    {
+      "output": "identity-controls-python312.json",
+      "sha256": "625fc1446f6497b65585934e48b1669c2d36e1495b551cf76388e511801498c5",
+      "command": [
+        "/usr/bin/python3",
+        "-IB",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py"
+      ],
+      "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    {
+      "output": "identity-controls-python315-optimized.json",
+      "sha256": "625fc1446f6497b65585934e48b1669c2d36e1495b551cf76388e511801498c5",
+      "command": [
+        "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+        "-IBO",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_identity.py"
+      ],
+      "runtime": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+    }
+  ],
+  "actual_first_count": 70,
+  "current_count": 83,
+  "first_review_prompt_questioned_count_74_not_used_as_evidence": true,
+  "native_compilation": false,
+  "native_execution": false,
+  "native_lifecycle_controls_implemented": false,
+  "whole_observer_implemented": false,
+  "accepted_native_observation": false,
+  "known_fixture_review_findings_open": [
+    "alarm scheduling",
+    "exit-note lower bound",
+    "negative-state decoder",
+    "nonfatal acknowledgment order",
+    "bounded post-kill reap"
+  ]
+}

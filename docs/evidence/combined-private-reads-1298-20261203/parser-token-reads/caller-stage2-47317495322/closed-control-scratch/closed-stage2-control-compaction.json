@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-04T11:49:32.263006+00:00",
+  "free_inodes_before": 934,
+  "free_inodes_after": 983,
+  "only_one_exact_closed_owned_control_tree": true,
+  "original_provider_archives_removed": false,
+  "source_or_worktree_removed": false,
+  "native_execution": false,
+  "ci_rerun": false,
+  "global_capacity_fix_claimed": false,
+  "archives": [
+    {
+      "source_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-stage2-run-47317495322/parser-stage2-controls-pixi5pif",
+      "report_sha256": "eefe2a352c7f7a63f18452510e9cb1467296334bc26219751edfa854dbbef791",
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204-stage2/parser-stage2-controls-pixi5pif.tar.gz",
+      "archive_sha256": "c7342021a08ba755ae0ca65b31320196286f36bb990968cc6f57881d252eba27",
+      "archive_bytes": 4141,
+      "manifest": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204-stage2/parser-stage2-controls-pixi5pif.manifest.json",
+      "manifest_sha256": "d94e17cbc9c4caa92808d1783750fcdcb7e865239bc30a6954b390c4e2ba356c",
+      "entries_preserved": 53,
+      "regular_bytes_preserved": 17275,
+      "all_bytes_modes_owners_nanosecond_times_links_verified": true,
+      "closed_original_scratch_entries_reclaimed": true,
+      "symlink_targets_followed_or_removed": false
+    }
+  ]
+}
