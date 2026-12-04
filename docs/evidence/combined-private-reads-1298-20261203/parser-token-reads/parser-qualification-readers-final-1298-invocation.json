@@ -1,0 +1,43 @@
+{
+  "kind": "parser-qualification-readers-final-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "15733748dabc5ca70a0a9202723d1dfc7d9fd399",
+  "started_at": "2026-12-04T07:43:56.839013+00:00",
+  "seconds": 86.47240675901412,
+  "pid": 2884896,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "5bd26f96df462e65abd48919988ba7f31ed90e5d823db2978b1477f62d9d25e3",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-original-platform.py": "39a8e8cd0022b48d1c5e56745d633cbc5368c0c32b2327d275a14bd0f0e86822",
+    "docs/evidence/combined-private-reads-1298-20261203/read-original-platform.py": "1e109e7083d14122223e67931a37456d50e45690ca685fa26690860ddc79eb98",
+    "docs/evidence/combined-private-reads-1298-20261203/check-parser-packet-corruptions.py": "2d00d8f1e779683ab177e04e4cce9b5ec03682497a3331f35633e58b67fc41f7",
+    "docs/evidence/combined-private-reads-1298-20261203/check-packet-corruptions.py": "7033c168f0618d211b17805f4b38bae6d42b893b831888abaf25d14407bdc95c",
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-focused-packets.py": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/stage2-workflow.prepared.yml": "9c5f2caf688c1ad7cfa21ebae4efdca2aaabc8c8c484341522efd1dea928150d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/stage2-preparation.json": "d0b52a79784a460d2adb226c15892dce3dcf0e373a4f9bff8b52f496f8a85e7b",
+    ".github/workflows/current-packed-stage2.yml": "c8f8b8a837e3ab7321087c2da116d92cb9e79bed9d3dc938560d3a974d3b28b9"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-original-platform.py": "39a8e8cd0022b48d1c5e56745d633cbc5368c0c32b2327d275a14bd0f0e86822",
+    "docs/evidence/combined-private-reads-1298-20261203/read-original-platform.py": "1e109e7083d14122223e67931a37456d50e45690ca685fa26690860ddc79eb98",
+    "docs/evidence/combined-private-reads-1298-20261203/check-parser-packet-corruptions.py": "2d00d8f1e779683ab177e04e4cce9b5ec03682497a3331f35633e58b67fc41f7",
+    "docs/evidence/combined-private-reads-1298-20261203/check-packet-corruptions.py": "7033c168f0618d211b17805f4b38bae6d42b893b831888abaf25d14407bdc95c",
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-focused-packets.py": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/stage2-workflow.prepared.yml": "9c5f2caf688c1ad7cfa21ebae4efdca2aaabc8c8c484341522efd1dea928150d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/stage2-preparation.json": "d0b52a79784a460d2adb226c15892dce3dcf0e373a4f9bff8b52f496f8a85e7b",
+    ".github/workflows/current-packed-stage2.yml": "c8f8b8a837e3ab7321087c2da116d92cb9e79bed9d3dc938560d3a974d3b28b9"
+  },
+  "sources_unchanged": true
+}

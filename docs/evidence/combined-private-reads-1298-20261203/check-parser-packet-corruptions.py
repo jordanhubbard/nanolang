@@ -49,7 +49,7 @@ def rewrite(path,files,duplicate=None,symlink=False):
             info.external_attr=(stat.S_IFLNK|0o777)<<16;z.writestr(info,b'target')
 def meta_for(document,artifact):
     return next(m for m in document['artifacts.json']['artifacts'] if m['id']==artifact)
-def check(label,expected,mutate=None,kind=None,git_spec=None,core_meta=None,expected_exception="AssertionError"):
+def check(label,expected,mutate=None,kind=None,git_spec=None,core_meta=None,expected_exception="AssertionError",lambda_tail=False,missing_member=None):
     folder=scratch/label;folder.mkdir();document=copy.deepcopy(base)
     changed=None;details={};files=None
     if kind:
@@ -99,8 +99,11 @@ else:os.execv(real,[real,*sys.argv[1:]])
     (folder/'reader.stdout').write_text(proc.stdout);(folder/'reader.stderr').write_text(proc.stderr)
     frames=[int(n) for n in re.findall(r'File "'+re.escape(str(reader))+r'", line (\d+)',proc.stderr)]
     wanted=number(expected)
-    marker=expected if expected.startswith(('READER_GUARD_','COMBINED_')) else None
-    row=dict(case=label,expected_reader_line=wanted,actual_reader_frames=frames,reader_exit=proc.returncode,report_absent=not report.exists(),seconds=time.monotonic()-start,details=details,reader_sha256=sha(reader.read_bytes()),passed=proc.returncode!=0 and not report.exists() and bool(frames) and frames[-1]==wanted and (marker is None or marker in proc.stderr) and proc.stderr.rstrip().splitlines()[-1].startswith(expected_exception+':'))
+    marker=expected if expected_exception=='AssertionError' and expected.startswith(('READER_GUARD_','COMBINED_','PARSER_')) else None
+    expected_tail=[wanted]+([number('data=lambda n:json.loads(files[n])')] if lambda_tail else [])
+    exception_tail=proc.stderr.rstrip().splitlines()[-1] if proc.stderr.rstrip() else ''
+    exact_key=missing_member is None or exception_tail=='KeyError: '+repr(missing_member)
+    row=dict(case=label,expected_reader_line=wanted,expected_reader_frame_tail=expected_tail,actual_reader_frames=frames,reader_exit=proc.returncode,report_absent=not report.exists(),seconds=time.monotonic()-start,details=details,reader_sha256=sha(reader.read_bytes()),passed=proc.returncode!=0 and not report.exists() and bool(frames) and frames[-len(expected_tail):]==expected_tail and exact_key and (marker is None or marker in proc.stderr) and (exception_tail==expected_exception or exception_tail.startswith(expected_exception+':')))
     if changed:row.update(mutated_archive_sha256=sha(changed.read_bytes()),mutated_archive_bytes=changed.stat().st_size)
     rows.append(row);(scratch/'controls.json').write_text(json.dumps(rows,indent=2)+'\n')
     print(json.dumps(row),flush=True)
@@ -118,8 +121,8 @@ check('parser-wrapper-bytes','PARSER_WRAPPER_BYTES',lambda f:f.__setitem__('pars
 check('parser-admission-parent','PARSER_SOURCE_ADMISSION',edit_json('parser-admission.json',lambda d:d.__setitem__('parent','0'*40)),kind='core')
 check('parser-admission-path','PARSER_SOURCE_ADMISSION',edit_json('parser-admission.json',lambda d:d.__setitem__('only_extra_product_path','src/env.c')),kind='core')
 check('parser-admission-source-changes','PARSER_SOURCE_ADMISSION',edit_json('parser-admission.json',lambda d:d['source_changes'].append('src/module_builder.c')),kind='core')
-check('parser-wrapper-missing','PARSER_WRAPPER_BYTES',lambda f:f.pop('parser-admission-wrapper.py'),kind='core',expected_exception='KeyError')
-check('parser-admission-missing','PARSER_SOURCE_ADMISSION',lambda f:f.pop('parser-admission.json'),kind='core',expected_exception='KeyError')
+check('parser-wrapper-missing','PARSER_WRAPPER_BYTES',lambda f:f.pop('parser-admission-wrapper.py'),kind='core',expected_exception='KeyError',missing_member='parser-admission-wrapper.py')
+check('parser-admission-missing','PARSER_SOURCE_ADMISSION',lambda f:f.pop('parser-admission.json'),kind='core',expected_exception='KeyError',lambda_tail=True,missing_member='parser-admission.json')
 check('seventh-qualification',"assert len(jobs)==6 and len(metadata)==6",lambda d:d['artifacts.json']['artifacts'].append(dict(target,id=999000001,name='combined-private-reads-extra-'+HEAD)))
 check('extra-job',"assert len(jobs)==6 and len(metadata)==6",lambda d:d['jobs.json']['jobs'].append(dict(d['jobs.json']['jobs'][0],id=999000002,name='extra-job')))
 check('duplicate-artifact-id',"assert len({row['id'] for row in artifact_document['artifacts']})",lambda d:meta_for(d,extra['id']).__setitem__('id',target['id']))

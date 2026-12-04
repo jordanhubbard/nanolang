@@ -1,0 +1,51 @@
+{
+  "observed_at": "2026-12-04T07:44:58.537885+00:00",
+  "host": "sparky",
+  "issue": 1076,
+  "configuration_observations": [
+    {
+      "path": "/home/jkh/.claude.json",
+      "server_names": [
+        "codegraph",
+        "hgx"
+      ]
+    },
+    {
+      "path": "/home/jkh/.codex/config.toml",
+      "server_names": [
+        "codegraph",
+        "hgx",
+        "openaiDeveloperDocs",
+        "oss-portal"
+      ]
+    },
+    {
+      "path": "/home/jkh/Src/nanolang/.mcp.json",
+      "server_names": [
+        "responsible-vibe-mcp"
+      ]
+    },
+    {
+      "path": "/home/jkh/Src/nanolang/.codex/config.toml",
+      "server_names": [
+        "responsible-vibe-mcp"
+      ]
+    }
+  ],
+  "exposed_gitguardian_or_ggshield_tool_names": [],
+  "plugin_discovery": {
+    "query": "GitGuardian",
+    "returned_plugins": [],
+    "active_workspace_connections": [],
+    "next_cursor": null
+  },
+  "scope": "I read only server names and discovery metadata; I do not expose credential values or test authentication.",
+  "authenticated_gitguardian_request_attempted": false,
+  "authentication_rejection_observed": false,
+  "full_failed_check_report_obtained": false,
+  "failed_check": 128450637568,
+  "reported_findings": 234,
+  "github_annotation_limit_observed": 80,
+  "security_gate_accepted": false,
+  "existing_locator_question_remains_pending": true
+}

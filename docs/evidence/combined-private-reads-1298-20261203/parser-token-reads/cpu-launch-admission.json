@@ -1,0 +1,19 @@
+{
+  "source_review": "parser-token-cpu-1298",
+  "source_review_verdict": "approve",
+  "provider_failure_readback": "original-47286700403/darwin-bootstrap-failure-readback.json",
+  "provider_guard_source_sha256": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+  "provider_supplement_reader_sha256": "0c78cad95790556ff84a351026a341d8ac9e8149864a77929f2ebd0834932cdf",
+  "all_1912_member_hashes_and_crc_verified": true,
+  "prepared_controller_sha256": "28aff7560ea3b8bb6853af678368069cee88ffa676dd9828e6c1c31e1641c366",
+  "prepared_workflow_sha256": "4de16abb13ed5834ebdfca2074f0f160d67f655b59d83b3d1211407fb025ac8b",
+  "installed_byte_identically": true,
+  "original_outer_seconds": 300,
+  "original_shadow_seconds": 10,
+  "one_observation_authorized_by_existing_diagnostic_scope": true,
+  "dispatched": false,
+  "diagnostic_only": true,
+  "original_emitter_accepted": false,
+  "paired_speedup_accepted": false,
+  "adopted": false
+}

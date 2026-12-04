@@ -1,0 +1,43 @@
+{
+  "kind": "parser-token-cpu-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "15733748dabc5ca70a0a9202723d1dfc7d9fd399",
+  "started_at": "2026-12-04T07:47:14.000954+00:00",
+  "seconds": 19.32011817098828,
+  "pid": 2905033,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "4ca87c60ff9d58d7befd589312cdeabf1cdbd013399e96c726fe1747371ba0e2",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-controller.prepared.py": "28aff7560ea3b8bb6853af678368069cee88ffa676dd9828e6c1c31e1641c366",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-workflow.prepared.yml": "4de16abb13ed5834ebdfca2074f0f160d67f655b59d83b3d1211407fb025ac8b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-controller-before-parser.py.txt": "e13f02f2b7604d9dee9dc2f4e6d8d86d5650e0f514956f639d415b3528318eb9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-workflow-before-parser.yml": "5133025ad34c3f4d8a3a0c6369ce076c6be68827dc733fca6d8e1c1c4c9f3982",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-preparation.json": "c86fddb8202b286e4f4b031ab6c0147c0e1b1cdfd863c32a513b45bde776b0aa",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-controller.prepared.py": "28aff7560ea3b8bb6853af678368069cee88ffa676dd9828e6c1c31e1641c366",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-workflow.prepared.yml": "4de16abb13ed5834ebdfca2074f0f160d67f655b59d83b3d1211407fb025ac8b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-controller-before-parser.py.txt": "e13f02f2b7604d9dee9dc2f4e6d8d86d5650e0f514956f639d415b3528318eb9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-workflow-before-parser.yml": "5133025ad34c3f4d8a3a0c6369ce076c6be68827dc733fca6d8e1c1c4c9f3982",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-preparation.json": "c86fddb8202b286e4f4b031ab6c0147c0e1b1cdfd863c32a513b45bde776b0aa",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "sources_unchanged": true
+}

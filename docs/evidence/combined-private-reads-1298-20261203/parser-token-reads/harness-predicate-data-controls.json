@@ -1,0 +1,58 @@
+{
+  "harness_sha256": "2d00d8f1e779683ab177e04e4cce9b5ec03682497a3331f35633e58b67fc41f7",
+  "reader_sha256": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+  "exact_harness_predicate_ast_executed": true,
+  "controls": [
+    {
+      "case": "bare-assertion",
+      "expected_acceptance_of_refusal": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "messaged-parser-assertion",
+      "expected_acceptance_of_refusal": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "wrong-exception",
+      "expected_acceptance_of_refusal": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "case": "missing-admission-exact",
+      "expected_acceptance_of_refusal": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "missing-other-key",
+      "expected_acceptance_of_refusal": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "case": "missing-module-frame",
+      "expected_acceptance_of_refusal": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "case": "missing-wrapper-exact",
+      "expected_acceptance_of_refusal": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "wrong-parser-message",
+      "expected_acceptance_of_refusal": false,
+      "actual": false,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "full_46_packet_controls_not_yet_run": true,
+  "native_execution": false
+}

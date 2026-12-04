@@ -1,0 +1,73 @@
+{
+  "template_revision": "6dc3532691a26c2277db92b64146c5bf92b6548a",
+  "controller_template_sha256": "e13f02f2b7604d9dee9dc2f4e6d8d86d5650e0f514956f639d415b3528318eb9",
+  "prepared_controller_sha256": "28aff7560ea3b8bb6853af678368069cee88ffa676dd9828e6c1c31e1641c366",
+  "workflow_template_sha256": "5133025ad34c3f4d8a3a0c6369ce076c6be68827dc733fca6d8e1c1c4c9f3982",
+  "prepared_workflow_sha256": "4de16abb13ed5834ebdfca2074f0f160d67f655b59d83b3d1211407fb025ac8b",
+  "controller_identity_replacements": [
+    [
+      "exact failed combined seed",
+      "exact failed parser token-read seed"
+    ],
+    [
+      "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "0f6dd5c800aae08255eb2723ff558d79ebb0ed82"
+    ],
+    [
+      "47270684471",
+      "47286700403"
+    ],
+    [
+      "144832280349",
+      "144884986932"
+    ],
+    [
+      "15812373275",
+      "15820490186"
+    ],
+    [
+      "73698936",
+      "73707837"
+    ],
+    [
+      "c4f30c07fc3bc93658d0d14c5bb5441529e602137e8b9dc89cd07f620427fc09",
+      "493e7b7d01a5b6c85155cf87f98a810ca317c56956853ec1e9ae53d25d7e7564"
+    ]
+  ],
+  "workflow_identity_replacements": [
+    [
+      "My failed combined seed CPU observation",
+      "My failed parser token-read seed CPU observation"
+    ],
+    [
+      "work/5.1-combined-private-reads-1298-20261203",
+      "work/5.1-parser-token-read-1298-20261204"
+    ],
+    [
+      "combined-private-cpu.yml",
+      "parser-token-cpu.yml"
+    ],
+    [
+      "ci_combined_private_cpu.py",
+      "ci_parser_token_cpu.py"
+    ],
+    [
+      "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "0f6dd5c800aae08255eb2723ff558d79ebb0ed82"
+    ],
+    [
+      "combined-private-cpu-",
+      "parser-token-cpu-"
+    ]
+  ],
+  "templates_recovered_exactly": true,
+  "all_original_commands_assertions_and_limits_unchanged": true,
+  "provider_artifact": 15820490186,
+  "provider_job": 144884986932,
+  "requires_terminal_failure_and_exact_archive_source_tool_step_verification": true,
+  "source_review_pending": true,
+  "installed": false,
+  "dispatched": false,
+  "diagnostic_only": true,
+  "original_emitter_accepted": false
+}

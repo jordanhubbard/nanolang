@@ -1,0 +1,34 @@
+{
+  "before_sha256": "1e109e7083d14122223e67931a37456d50e45690ca685fa26690860ddc79eb98",
+  "after_sha256": "39a8e8cd0022b48d1c5e56745d633cbc5368c0c32b2327d275a14bd0f0e86822",
+  "identity_only_substitutions": [
+    [
+      "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "0f6dd5c800aae08255eb2723ff558d79ebb0ed82"
+    ],
+    [
+      "47270684471",
+      "47286700403"
+    ],
+    [
+      "144832280180",
+      "144884987014"
+    ],
+    [
+      "144832279869",
+      "144884986560"
+    ],
+    [
+      "144832280144",
+      "144884986956"
+    ],
+    [
+      "144832280349",
+      "144884986932"
+    ]
+  ],
+  "original_source_recovered_exactly": true,
+  "all_assertions_unchanged": true,
+  "executed": false,
+  "platform_accepted": false
+}
