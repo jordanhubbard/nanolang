@@ -1,0 +1,34 @@
+{
+  "kind": "forced_control_preimplementation_source_pins",
+  "source_commit": "d85b90fa6913ddf741f6435dcc3d62db3e708557",
+  "files": [
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/death_sampler.py",
+      "snapshot": "death-sampler.before-forced.py.txt",
+      "sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+      "bytes": 8797
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py",
+      "snapshot": "observer-file.before-forced.py.txt",
+      "sha256": "b4ce636bf7d93785b3f9a3d1fcdabb3760da8e453172572cce10a4bb18f31e38",
+      "bytes": 5630
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py",
+      "unchanged_sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+      "bytes": 24866
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py",
+      "unchanged_sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+      "bytes": 9685
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py",
+      "unchanged_sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+      "bytes": 12980
+    }
+  ],
+  "native_execution": false
+}

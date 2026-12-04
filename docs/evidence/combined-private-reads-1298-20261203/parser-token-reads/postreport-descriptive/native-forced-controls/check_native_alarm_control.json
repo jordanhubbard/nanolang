@@ -1,0 +1,868 @@
+{
+  "kind": "native_alarm_control_body_pipe_models",
+  "count": 214,
+  "controls": [
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes None",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "new alarm binder executes",
+      "passed": true
+    },
+    {
+      "name": "default alarm death lies inside attempted-command bracket",
+      "passed": true
+    },
+    {
+      "name": "exact SIGALRM owner wait status",
+      "passed": true
+    },
+    {
+      "name": "post-query proves full zombie",
+      "passed": true
+    },
+    {
+      "name": "post-reap query proves absence",
+      "passed": true
+    },
+    {
+      "name": "strict status retains its exact result",
+      "passed": true
+    },
+    {
+      "name": "distinct negative status schema",
+      "passed": true
+    },
+    {
+      "name": "strict validator rejects negative record kind",
+      "passed": true
+    },
+    {
+      "name": "negative kind is never positive status",
+      "passed": true
+    },
+    {
+      "name": "report mode remains separate",
+      "passed": true
+    },
+    {
+      "name": "negative report custody reverified",
+      "passed": true
+    },
+    {
+      "name": "raw query bodies match final retained custody",
+      "passed": true
+    },
+    {
+      "name": "negative sampler metadata and retained bytes bind finalized owner",
+      "passed": true
+    },
+    {
+      "name": "both negative sampler pipe hashes bind finalized owner",
+      "passed": true
+    },
+    {
+      "name": "all four native queries occur",
+      "passed": true
+    },
+    {
+      "name": "fixture protocol binds published actual owner",
+      "passed": true
+    },
+    {
+      "name": "root-parent coverage is armed",
+      "passed": true
+    },
+    {
+      "name": "every natural row is unforced",
+      "passed": true
+    },
+    {
+      "name": "exact executable inventory",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before and after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes None",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "new alarm binder executes",
+      "passed": true
+    },
+    {
+      "name": "default alarm death lies inside attempted-command bracket",
+      "passed": true
+    },
+    {
+      "name": "exact SIGALRM owner wait status",
+      "passed": true
+    },
+    {
+      "name": "post-query proves full zombie",
+      "passed": true
+    },
+    {
+      "name": "post-reap query proves absence",
+      "passed": true
+    },
+    {
+      "name": "strict status retains its exact result",
+      "passed": true
+    },
+    {
+      "name": "distinct negative status schema",
+      "passed": true
+    },
+    {
+      "name": "strict validator rejects negative record kind",
+      "passed": true
+    },
+    {
+      "name": "negative kind is never positive status",
+      "passed": true
+    },
+    {
+      "name": "report mode remains separate",
+      "passed": true
+    },
+    {
+      "name": "negative report custody reverified",
+      "passed": true
+    },
+    {
+      "name": "raw query bodies match final retained custody",
+      "passed": true
+    },
+    {
+      "name": "negative sampler metadata and retained bytes bind finalized owner",
+      "passed": true
+    },
+    {
+      "name": "both negative sampler pipe hashes bind finalized owner",
+      "passed": true
+    },
+    {
+      "name": "all four native queries occur",
+      "passed": true
+    },
+    {
+      "name": "fixture protocol binds published actual owner",
+      "passed": true
+    },
+    {
+      "name": "root-parent coverage is armed",
+      "passed": true
+    },
+    {
+      "name": "every natural row is unforced",
+      "passed": true
+    },
+    {
+      "name": "exact executable inventory",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before and after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes mid-generation",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure mid-generation",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes early-sample",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure early-sample",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes wait-status",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure wait-status",
+      "passed": true
+    },
+    {
+      "name": "protocol cause retained wait-status",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes post-stopped",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure post-stopped",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes post-absent",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure post-absent",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes early-note",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure early-note",
+      "passed": true
+    },
+    {
+      "name": "protocol cause retained early-note",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes late-note",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure late-note",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes late-sample",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure late-sample",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes final-context",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure final-context",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes status-file",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure status-file",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes stale-report",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure stale-report",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes late-report",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure late-report",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes signalled",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure signalled",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes overflow",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure overflow",
+      "passed": true
+    },
+    {
+      "name": "exact overflow total and retained prefix",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes cancel",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure cancel",
+      "passed": true
+    },
+    {
+      "name": "alarm cancellation has exact owner type",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes sample-spawn",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure sample-spawn",
+      "passed": true
+    },
+    {
+      "name": "sampler setup retains original cause",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes replaced-report",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "intended alarm failure replaced-report",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "alarm failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "alarm failure grants no result",
+      "passed": true
+    }
+  ],
+  "real_pipe_IO": true,
+  "all_Popen_native_packets_signals_queues_timers_modeled": true,
+  "prepared_context_stubbed": true,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}

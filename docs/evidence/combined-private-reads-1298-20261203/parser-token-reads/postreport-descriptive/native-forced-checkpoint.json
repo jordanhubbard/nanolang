@@ -1,0 +1,130 @@
+{
+  "kind": "native_forced_sampler_partial_source_checkpoint",
+  "previous_checkpoint": "d85b90fa6913ddf741f6435dcc3d62db3e708557",
+  "product_source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "reviews": [
+    {
+      "kind": "current-postreport-forced-sampler-design-close-fixed-1298",
+      "review": "current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+      "review_sha256": "12ab2c066ee0e53549a5d2559a336c19506190e740a0847058079712f6afe4a2",
+      "invocation": "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+      "invocation_sha256": "0c43f6cd2d29a9c9413d21e6e701547bbe77fd7c9fc8792ec492d6ac6f9b7955",
+      "verdict": "approve",
+      "scope": "Design-only review of the closing-policy correction in forced-sampler-contract.md (lines 136-152 and the 59-62 ordering text). I read docs/PERSONA.md, my second review and the revised contract. I checked the mechanics against controller_owner.py (OwnedPump.close, lines 354-405), controller_io.py (check_owner_manifest, lines 33-67) and product_controller.py (finish_owned, lines 135-235). I used Read/Glob/Grep only. I ran no code and give no implementation, native, whole-main or other approval.",
+      "advisories": [
+        {
+          "severity": "advisory",
+          "file": "forced-sampler-contract.md (lines 136-138) and product_controller.py:135-235",
+          "problem": "The existing finish_owned takes product-specific inputs: LABEL, a parent record with spawn_start_ns and exit_notice, and a packet with manifest_path and forensic_path. Its allow_incomplete=True close at line 221 is the right call. Its finally block runs cleanup(label) on every child, but cleanup returns at once for a done child, so it does not conflict with the 'never cleanup_owned' rule on the expected path. The contract says 'existing finish_owned' without saying how the forced control supplies those inputs.",
+          "requested_change": "No contract change is blocking. At implementation, adapt the inputs without adding a second close path. Test that on the expected path cleanup_owned, kill_owned and abandon_capture are not called from finish_owned, and that pump.close is called exactly once."
+        },
+        {
+          "severity": "advisory",
+          "file": "forced-sampler-contract.md (lines 147-152)",
+          "problem": "check_owner_manifest(require_published=True) already covers interrupted false, signal_clock_failure false, finalization_complete true, empty restoration errors, storage published without error, and the published-bytes and file-identity reread. It does not cover _owner_closed, a pending signal after a non-interrupted manifest, or the per-row capture_complete and callback_errors checks. The contract lists those separately, so it is complete. controller_owner.py:403 shows the default close would raise CaptureIncompleteError on the forced row, which matches the 'default close must raise' test.",
+          "requested_change": "No change. Make sure the tests cover each explicit check independently of check_owner_manifest, so that removing one explicit check fails a test."
+        }
+      ],
+      "remaining_gates": [
+        "Native qualification of the forced-sampler control on the real host (this review qualifies none)",
+        "Full control matrix: live sample/report/exact status, owned zombie/absence, wrong parent/path/generation, nonfatal policy, default-alarm death, forced sampler, held writer, kernel/clock/CLOEXEC/cancellation controls",
+        "Fatal main on unresolved ownership",
+        "Reviewed bytes before import and complete import-closure digest, including forced_sampler.py, its binding JSON and any sampler_custody.py",
+        "Independent artifact reader, CLI and WF review",
+        "Whole-observer implementation review before workflow install or hosted use",
+        "Source/data tests through the real owner, protocol, retained-file readers and pipe transport, including the shared-body refactor inverse check",
+        "Source/tool/SDK/resource qualification and realpath entry",
+        "All descriptive, interior, cost, speedup, adoption and release flags false; attach_or_suspension_established and kill_causation_established fixed false; all 55 commitments and the three #1322 paths remain in 5.1"
+      ]
+    },
+    {
+      "kind": "current-postreport-forced-sampler-implementation-1298",
+      "review": "current-postreport-forced-sampler-implementation-1298-review.json",
+      "review_sha256": "3e24e70a1d5fd55e10eb83d709ea09fc38549ee54dfae74721c6f9c7206573e4",
+      "invocation": "current-postreport-forced-sampler-implementation-1298-invocation.json",
+      "invocation_sha256": "a083b27191c304c947bcb6239cd1c36b0157a16af55d3973b81e168c87b02c16",
+      "verdict": "approve",
+      "scope": "Read/Glob/Grep-only review of the PARTIAL #1298 forced-sampler implementation against forced-sampler-contract.md and its review chain. I read PERSONA.md, the contract, the binding JSON, both design reviews, and the close-fixed invocation's contract hash entries (sha 130657e8\u2026 matches the binding). I read forced_sampler.py, sampler_custody.py, death_sampler.py and its pre-forced snapshot, observer_file.py, native_controller.forced_fixture_control, check_native_forced_control.py, check_forced_data.py and forced-pre-source-pins.json. I traced each against process_pump (tick, kill_owned, done, close), controller_owner (close, UnclosedOwnership), controller_io (healthy, wait_for, query, command, collect_query, check_owner_manifest), product_controller (start_sample, finish_owned), sample_status and fixture_protocol. I ran nothing, so I did not observe any test pass; claims about the tests come from reading them. I found no blocking defect in ownership, timing, loop, kill, datatype, schema, raw-binding, report, fatal-priority or default-closing mechanics. I grant no native, whole-main or execution approval.",
+      "advisories": [
+        {
+          "severity": "advisory",
+          "file": "check_forced_data.py (report and finalized-output coverage); observer_file.py ForcedReportFile",
+          "problem": "The contract names these refusals but I found no test for them. (1) A report that already exists before launch (start_sample's report.require_absent() is the only guard). (2) A forced report that is oversized, hard-linked or nonregular; only the symlink case is tested. (3) ENOENT in os.open after a true lexists check. (4) An extra file inside capture/; extra-file only plants one at the output root. (5) A second status line arriving before the 250 ms deadline while the startup bytes are still the exact first line; only 'unknown\\n' is tested.",
+          "requested_change": "Add source/data tests for each. Each should fail if the corresponding guard is removed: pre-existing report before spawn, oversized/nlink>1/nonregular forced report, ENOENT race refusing instead of becoming absence, an extra capture/ entry, and an extra expected-status line before the deadline."
+        },
+        {
+          "severity": "advisory",
+          "file": "check_forced_data.py (owner_changes cases for forced_sampler.bind_finalized)",
+          "problem": "The contract and the close-fixed review ask that each explicit gate fail a test independently of check_owner_manifest. The isolated suite does not cover several bind_finalized checks: an ambiguous or duplicate 'sample' entry, a wrong process label set or count, a bool-for-int type mismatch on pid/returncode/terminal_ns, nonempty exit_refusals in exit_observation, and callback_errors on a non-sampler row.",
+          "requested_change": "Add isolated cases for these so that removing any one check fails a test."
+        },
+        {
+          "severity": "advisory",
+          "file": "check_forced_data.py:43-49 (shared-body inverse) and death_sampler.py",
+          "problem": "The inverse test proves only that bind_finalized round-trips. The rest of death_sampler.py (verify_binding, _raw_record, record_from_row) is not byte-checked against the pinned pre-forced snapshot, so a later drift in those functions would not be caught. The contract requires leaving the death behavior unchanged.",
+          "requested_change": "Extend the check to a whole-file inverse: current minus the two added loader lines and with the stream_custody call replaced by the original block must equal death-sampler.before-forced.py.txt."
+        },
+        {
+          "severity": "advisory",
+          "file": "native_controller.py:888-894 (forced_fixture_control) and product_controller.finish_owned",
+          "problem": "Missing sampler EOF is classified as fatal ForcedSamplerUnresolved only when the fixed 500 ms cleanup deadline is reached in the post-kill loop. If a different exception fires first while a pipe is still open (for example a tick coverage refusal or a fixture healthy failure), finish_owned later abandons the sampler capture after its own 5 s failure-cleanup window and closes the owner. The control then raises an ordinary refusal, even though a possible escaped writer was never resolved. This is existing failure-cleanup behavior and it is forensic-only, so it is not a blocker for this partial. It does matter for the fatal-main gate.",
+          "requested_change": "Keep the fatal-main review gate open. The future main should treat a sampler manifest row with a capture_abandoned channel end, or a still-undone sampler at primary-error time, as unresolved ownership. Consider recording that condition on the primary exception."
+        },
+        {
+          "severity": "advisory",
+          "file": "native_controller.py:802,818 and forced_sampler.bind_finalized",
+          "problem": "The record and finalized binder check argv only through expected_stderr (six fixed strings) and never bind argv[5] to the controller's actual report.path. start_sample builds argv from report.path, so this holds by construction, but the finalized binder does not prove it.",
+          "requested_change": "Add an explicit check in the native success block, or in bind_finalized, that sample argv[5] equals str(report.path)."
+        },
+        {
+          "severity": "advisory",
+          "file": "forced_sampler.py:21-23, sampler_custody.py:11-19",
+          "problem": "forced_sampler loads private copies of sample_status.py and fixture_checks.py, so its StatusRefusal and Refusal classes are not the ones native_controller or product use. The shared stream custody also reports forced failures as 'changed finalized negative sampler \u2026'. Both are cosmetic today, because the control catches BaseException and tests match on messages. The same applies to death_sampler.",
+          "requested_change": "Do not let the future main or reader rely on isinstance against a single module instance. Keep the shared-file import-closure digest covering all of these copies, and optionally make the custody messages neutral."
+        }
+      ],
+      "remaining_gates": [
+        "Actual native qualification of the forced sampler on the real host (tests here use modeled Popen, queries, signals and queues)",
+        "Same-job live sample/report/exact status control",
+        "Owned zombie/absence, wrong parent/path/generation and nonfatal-policy controls",
+        "Default-alarm death control",
+        "Held-writer control",
+        "Kernel/clock/CLOEXEC/cancellation controls",
+        "Fatal main that hard-exits on unresolved ownership (including the abandoned-EOF classification noted above) and starts no later phase",
+        "Reviewed bytes before import and the complete import-closure digest, including forced_sampler.py, sampler_custody.py and the forced binding and review bytes",
+        "Independent artifact reader",
+        "CLI and WF review",
+        "Whole-observer implementation review before workflow install or hosted use",
+        "Source/tool/SDK/resource qualification and realpath entry",
+        "Actual execution of the new source/data tests and the shared-body inverse by an independent runner, since I executed none",
+        "All 55 commitments and the three #1322 paths stay in 5.1; no deadline widening, retry, fallback or native approval; all descriptive, interior, cost, speedup, adoption and release flags stay false, with attach_or_suspension_established and kill_causation_established fixed false"
+      ]
+    }
+  ],
+  "replay": "native-forced-replay.json",
+  "replay_sha256": "a3faefe4b2ea6d6996e29708ab9534158ff472ba55f114a28035a5aa9c9e344b",
+  "runs_count": 78,
+  "checks_count": 6387,
+  "mode_outputs_identical_per_suite": true,
+  "current_reviewed_and_replayed_source_hashes_verified": true,
+  "retained_output_hashes_verified": true,
+  "source_verification": "forced-pre-source-verification.json",
+  "source_verification_sha256": "666f82bc0cf06ec853765a4d3e85e7c381763533a9d6ce1d0e3b5e21db3c9ce5",
+  "whole_file_death_source_inverse_verified": true,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "whole_main_implemented": false,
+  "whole_main_reviewed": false,
+  "workflow_installed": false,
+  "native_execution_approved": false,
+  "attach_or_suspension_established": false,
+  "kill_causation_established": false,
+  "descriptive_raw_report_valid": false,
+  "accepted_interior_postreport": false,
+  "accepted_cleanup_cost": false,
+  "accepted_cpu_attribution": false,
+  "accepted_speedup": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

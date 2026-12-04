@@ -1,0 +1,21 @@
+Review ONLY my proposed forced-sampler-contract.md design for #1298 before runtime edits. Read docs/PERSONA.md, contract in full and listed approved design/reached source as needed. Read/Glob/Grep ONLY; no shell/execution/edits/MCP/network/delegation/nested agents. This is design only, no implementation/native/whole-main approval.
+
+The existing approved design requires deliberately killing only the Popen-owned sampler then proving the cooperative target is not SSTOP/suspended/orphaned; target/fixture signalling fails control. I specify the distinction precisely: identical shared1s/10mscommand, 8192caps/EOF/finalizer/PID reservation, control-only fixed250ms deadline and fixed+500ms cleanup, exactknownstartup firstline (no attach claim), live pre+mid samegeneration, exactlyone completedreservedgroupSIGKILL sampler only, returncode-9/realEOF/finalizers, live samegeneration postwithin100ms+fresh heartbeatwithin100ms, ordinary fixture x/r/q exit0 and no other forced action. Strict product/positive/death collectors and budgets remain unchanged, no fallback/retry. Newexact forced_control_sampler_v1 recordsrawstatusandforcedmetadata, strictvalidator mustrefuse after soundrawvalidation; finalpublishedowner+retainedfiles independentlyrebound. Dedicatedforcedreport handles absent or0..MAXREPORTpartialregularfile; positive/deathreport behavior unchanged. Optionalshared streamcustody body refactor mustpreserve prior deathgates and tests/inverse.
+
+Look for mechanical gaps, ambiguity, ownership/kill/reap hazards, targetprogress/parentproof timing, overclaiming/header-vs-attach distinction, strictvalidator/builder compatibility, fixedschema/custody/report/clock/budget issues. This is source design and allnativequalification/fullmatrix/fatalmain/importdigest/reader/CLI/WF/whole-observer review gates remain. All descriptive/cost/adoption/release flags false; all55commitments/3#1322paths stay5.1. No code has yet changed; disallow any weakening of prior guarantees. Relevant files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+forced-sampler-contract.md
+design-with-exit-origin.md
+sample-status-contract.md
+sample-status-clarifications.md
+alarm-control-contract.md
+sample_status.py
+product_controller.py
+native_controller.py
+controller_owner.py
+process_pump.py
+controller_io.py
+observer_file.py
+fixture_checks.py
+fixture_protocol.py
+owned_fixture.c
+death_sampler.py

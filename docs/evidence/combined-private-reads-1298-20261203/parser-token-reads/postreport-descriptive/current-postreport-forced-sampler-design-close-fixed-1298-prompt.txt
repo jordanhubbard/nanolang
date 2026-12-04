@@ -1,0 +1,25 @@
+Review ONLY the final closing-policy correction to forced-sampler-contract.md after your second design review. Read docs/PERSONA.md, previous review and revised contract. Read/Glob/Grep ONLY, no shell/execution/edits/MCP/network/delegation/nested agents. Design-only, no runtime edits or implementation/native/whole-main approval.
+
+Your second review closed all six original blockers and advisories but required exact forced-owner closing mechanics. The corrected paragraph now requires exactly one expected owner.close(allow_incomplete=True,manifest_path=...) through existing finish_owned, then actual publication readback. forced_sampler.bind_finalized explicitly receives actualowner/manifest/canonicalIO, calls check_owner_manifest(require_published=True), checks closed/no pending/interruptedFalse/restorationerrorsEmpty/finalizationComplete/cleanpublishedstorage, allnonSampler capture_completeTrue, allcallbackerrorsEmpty, samplecapture_completeFalsealone. DefaultcloseFalsemustraise; testsmustrefuse actualallowIncompleteclose withpending/restorationerror/dirtynonSampler. No cleanup/fallbackexemption. I also explicitly document/test too-lateheader->mid-query100ms refusal, no retry/extension. Allotherpreviouslycorrectedterms unchanged, falsekillcausation/attachclaimsremain. Review this mechanical correction and any new blocker. Source files listed are unchanged for designcontext. Remainingnative/fullmatrix/fatalmain/importdigest/reader/CLI/WF/whole-observer review gates unchanged.
+
+Relevant files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-forced-sampler-design-fixed-1298-review.json
+forced-sampler-contract.before-close-fix.md
+current-postreport-forced-sampler-design-1298-review.json
+forced-sampler-contract.before-design-fixes.md
+forced-sampler-contract.md
+design-with-exit-origin.md
+sample-status-contract.md
+sample-status-clarifications.md
+alarm-control-contract.md
+sample_status.py
+product_controller.py
+native_controller.py
+controller_owner.py
+process_pump.py
+controller_io.py
+observer_file.py
+fixture_checks.py
+fixture_protocol.py
+owned_fixture.c
+death_sampler.py

@@ -1,0 +1,23 @@
+Re-review ONLY the revised forced-sampler-contract.md against your actual first rejected design review. Read docs/PERSONA.md and revised contract in full. Read/Glob/Grep ONLY; no shell, execution, edits, network, MCP, delegation or nested agents. No runtime source has changed; this is design-only, not implementation/native/whole-main approval.
+
+I explicitly close the six blockers: controller-only refusal stamp after final pre-kill drain/check (no row exit_refusals); exact forced StatusRefusal text; finalempty stdout and exactpre-boundstderr prefix plus timestamped startup hash/count receipt; kill returnTrue/no priorEOF/Popenunreaped/EOF+finalizer>=action/ownedreap-9; dedicatedpre/postkill loops with2msticks and10msfixturecoverage, samplerhealthyonlypreforce, no cleanup_owned onexpectedpath; newforcedlifecyclebinder with exact3livequeries and g,h,x,r,q, postouterstart/end+100ms and freshh write/native/controller-receipt bounds. I add fixedfalse attach/suspension and physicalkillcausation flags; these observations do not prove attach or death attribution againstexternalactors. Forced-only report supports0size safely, existing reportmethods unchanged, finaldirectory allowlist. Newmodule/binding/importclosure names and manifest-vs-cachedrow/exit_observation checks are explicit. MissingEOFafterkill is a strong UnclosedOwnership/subclass fatal condition retainedeveniflaterfailurecleanupabandonsthecapture/closesowner; noescapeddescendantabsenceclaim. Allpositive/death contracts andoriginaldeadlinesunchanged. No retry/fallback.
+
+Check the corrected text mechanically against source and prior findings. Identify concrete blockers; keep native/fatalmain/importdigest/reader/CLI/WF/fullmatrix qualification gates. Allacceptance/cost/adoption/releaseflagsfalse/all55commitments/3#1322paths stay5.1. Relevant files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-forced-sampler-design-1298-review.json
+forced-sampler-contract.before-design-fixes.md
+forced-sampler-contract.md
+design-with-exit-origin.md
+sample-status-contract.md
+sample-status-clarifications.md
+alarm-control-contract.md
+sample_status.py
+product_controller.py
+native_controller.py
+controller_owner.py
+process_pump.py
+controller_io.py
+observer_file.py
+fixture_checks.py
+fixture_protocol.py
+owned_fixture.c
+death_sampler.py

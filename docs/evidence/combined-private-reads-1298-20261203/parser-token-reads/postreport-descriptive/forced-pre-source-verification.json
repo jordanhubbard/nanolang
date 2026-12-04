@@ -1,0 +1,58 @@
+{
+  "kind": "actual_read_only_forced_control_source_verification",
+  "checked_at": "2026-12-04T20:22:37.046538+00:00",
+  "original_observer_commit": "d85b90fa6913ddf741f6435dcc3d62db3e708557",
+  "pins_sha256": "3f04a59dcab830412c1f1c4ebfc64d5f736e493359f9aa42facd119bdc8028f0",
+  "files": [
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/death_sampler.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/death-sampler.before-forced.py.txt",
+      "git_blob": "e8d8b0f5a350e74ef3080a12ad0e5cf17ce195bc",
+      "sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+      "bytes": 8797,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer-file.before-forced.py.txt",
+      "git_blob": "055568fb8e170e5e86f1863077b9c1a1d24cd5f3",
+      "sha256": "b4ce636bf7d93785b3f9a3d1fcdabb3760da8e453172572cce10a4bb18f31e38",
+      "bytes": 5630,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py",
+      "git_blob": "7b19b2386553022e601bb59f8063be20e5dc42ea",
+      "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+      "bytes": 24866,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py",
+      "git_blob": "e0dc1d8e73127c7219cd622e9d3cafbc9f49e550",
+      "sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+      "bytes": 9685,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py",
+      "git_blob": "40f47376dc86a84478e4cf0e208a80cbdda81e50",
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+      "bytes": 12980,
+      "exact_equality": true
+    }
+  ],
+  "binding_sha256": "e48476233e8b5b79125e6c10f5c05ab511b273a279474c7bd4b4e5d53f55ae35",
+  "binding_constant_matches_actual_bytes": true,
+  "puck_source_pin_unchanged": true,
+  "native_execution": false,
+  "whole_file_death_inverse_verified": true,
+  "current_death_sha256": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df",
+  "reconstructed_original_death_sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+  "shared_stream_source_sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+  "observer_local_bytecode_cache_present": false,
+  "audit_python_pycache_prefix": null
+}

@@ -29,6 +29,7 @@ def load(name,file):
 product=load('native_preparation_product','product_controller.py')
 admission=load('native_preparation_admission','native_admission.py')
 death_sampler=load('native_death_sampler','death_sampler.py')
+forced_sampler=load('native_forced_sampler','forced_sampler.py')
 owner=product.ownership
 io=owner.io
 capture=io.capture
@@ -37,7 +38,7 @@ publication=owner.publication
 require=admission.require
 NS=1_000_000_000
 MAX_FILE=1024*1024*1024
-RUNTIME_FILES=('death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
+RUNTIME_FILES=('forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
  'controller_owner.py','controller_io.py','process_pump.py','exit_notice.py','exit_window.py','phase_window.py',
  'identity.py','fixture_protocol.py','fixture_checks.py','sample_report.py','macho_image.py','sample_status.py',
  'observer_file.py','publication.py','verify-exit-origin-binding.py','query_identity.c','owned_fixture.c')
@@ -51,8 +52,9 @@ def observer_paths():
         'exit-origin-amendment.md','exit-origin-design-projection.json','exit-origin-design-binding.proposed.json',
         'design-with-exit-origin.proposed.md','exit-origin-design-binding.json','design-with-exit-origin.md',
         'sample-status-contract-binding.json','sample-status-contract.md','sample-status-clarifications.md',
-        'alarm-control-contract-binding.json','alarm-control-contract.md'}
-    for name in ('sample-identity-design-binding.json','exit-origin-design-binding.json','sample-status-contract-binding.json','alarm-control-contract-binding.json'):
+        'alarm-control-contract-binding.json','alarm-control-contract.md',
+        'forced-sampler-contract-binding.json','forced-sampler-contract.md'}
+    for name in ('sample-identity-design-binding.json','exit-origin-design-binding.json','sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json'):
         value=json.loads((BASE/name).read_bytes(),object_pairs_hook=product.phase.unique_object)
         for key in ('approved_review','approved_invocation'):
             if key in value:
@@ -60,7 +62,7 @@ def observer_paths():
                 require(type(file) is str and re.fullmatch(r'[A-Za-z0-9_.-]+',file) is not None,'an indirect contract custody filename')
                 require(sha((BASE/file).read_bytes())==value[key+'_sha256'],'changed approved contract custody')
                 names.add(file)
-        if name in ('sample-status-contract-binding.json','alarm-control-contract-binding.json'):names.update(value['files'])
+        if name in ('sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json'):names.update(value['files'])
     for name in names:
         require(re.fullmatch(r'[A-Za-z0-9_.-]+',name) is not None,'a nonlocal observer input')
     return [BASE/name for name in sorted(names)]
@@ -775,3 +777,121 @@ def alarm_fixture_control(context,output):
     return dict(kind='native_alarm_fixture_source_result',contract=contract,data=data,prepared_context=after,
         remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,
         **{name:False for name in product.phase.FALSE_CLAIMS})
+
+
+class ForcedSamplerUnresolved(owner.UnclosedOwnership):
+    """I retain fatal missing sampler EOF even if later cleanup abandons capture."""
+
+
+def forced_fixture_control(context,output):
+    """I remove one owned sampler and bind subsequent target identity/progress.
+
+    I establish neither attach/suspension nor physical kill causation. I expose
+    no entry point and qualify no native or product attempt from this source.
+    """
+    output=Path(output)
+    require(output.is_absolute() and output.parent==output.parent.resolve(strict=True),
+        'an indirect forced-control output parent')
+    require(not os.path.lexists(output),'a reused forced-control output')
+    contract=forced_sampler.verify_binding();before=prepared_unchanged(context)
+    output.mkdir(mode=0o700)
+    helper=Path(context['helpers']['query_identity']['path']);executable=Path(context['helpers']['owned_fixture']['path'])
+    image=files.snapshot(executable,MAX_FILE,executable=True)[0];disk,image_identity=product.image_before(executable,image)
+    environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
+                 if name in context['toolchain'].environment}
+    report=files.ForcedReportFile(output/'sample.txt',product.reports.MAX_REPORT)
+    pump=owner.OwnedPump(output/'capture');primary=None;fixture=None;sample=None;data={};after=None
+    cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
+    def retain(error):
+        nonlocal primary
+        if isinstance(primary,owner.UnclosedOwnership):
+            errors=getattr(primary,'secondary_control_errors',[])
+            if len(errors)<16:errors.append(repr(error))
+            primary.secondary_control_errors=errors
+        elif primary is None or not isinstance(error,Exception):primary=error
+    try:
+        fixture=io.OwnedFixture(pump,'fixture',executable,kind='live',cwd=context['source'].root,env=environment,observe_exit=True)
+        ready=fixture.ready(capture.now_ns()+2*NS);policy=default_alarm_policy(ready)
+        fixture.command('g',capture.now_ns()+2*NS);pump.arm_exit_coverage('fixture',capture.now_ns())
+        pre,pc=fixture.query('forced-pre',helper,capture.now_ns()+product.phase.REACTION_NS)
+        pre_packet=product.identity.parse_query(pre);pre_live=product.identity.validate_query(pre_packet,**pc)
+        sample,start,_=product.start_sample(pump,label='sample',target_pid=ready['child'],report=report,
+            root=context['source'].root,environment=environment,deadline_ns=capture.now_ns()+product.phase.SAMPLE_NS,
+            watched=['fixture'],allow_stderr=[])
+        deadline=start+forced_sampler.CONTROL_NS;cleanup_deadline=deadline+forced_sampler.CLEANUP_NS
+        first=product.status.expected_stderr(sample['argv']).splitlines(keepends=True)[0]
+        def prekill_health():
+            io.healthy(pump,'fixture',empty_stderr=True);io.healthy(pump,'sample',empty_stderr=False)
+            require(not pump.done('sample'),'an early terminal forced-control sampler')
+            require(bytes(sample['buffers']['stdout'])==b'' and first.startswith(bytes(sample['buffers']['stderr'])),
+                'unknown forced sampler startup prefix')
+        startup_deadline=min(deadline,sample['spawn_returned_ns']+product.phase.REACTION_NS)
+        while len(sample['buffers']['stderr'])<len(first):
+            prekill_health();left=startup_deadline-capture.now_ns()
+            require(left>0,'a late forced sampler startup line')
+            pump.tick(min(.002,left/NS))
+        prekill_health();startup=forced_sampler.startup_from_row(sample,observed_ns=capture.now_ns())
+        mid,mc=fixture.query('forced-mid',helper,startup_deadline)
+        mid_packet=product.identity.parse_query(mid)
+        product.identity.validate_query(mid_packet,**mc,expected_generations=pre_live['generations'])
+        while True:
+            prekill_health();forced_sampler.startup_from_row(sample,observed_ns=capture.now_ns())
+            left=deadline-capture.now_ns()
+            if left<=0:break
+            pump.tick(min(.002,left/NS))
+        pump.tick(0);prekill_health();forced_sampler.startup_from_row(sample,observed_ns=capture.now_ns())
+        refusal=capture.now_ns();require(refusal>=deadline,'an early forced sampler refusal stamp')
+        require(pump.kill_owned('sample',forced_sampler.REASON,process_group=True) is True,'a missing forced sampler kill action')
+        while not pump.done('sample'):
+            io.healthy(pump,'fixture',empty_stderr=True)
+            left=cleanup_deadline-capture.now_ns()
+            if left<=0:
+                raise ForcedSamplerUnresolved(pump,TimeoutError('I lack sampler EOF/reap after its fixed owned-group cleanup deadline.'))
+            pump.tick(min(.002,left/NS))
+        forced=forced_sampler.record_from_row(sample,sample_start_ns=start,startup=startup,refusal_ns=refusal)
+        report_mode=report.after_negative_sampler()
+        post,poc=fixture.query('forced-post',helper,sample['terminal_ns']+product.phase.POST_NS)
+        post_packet=product.identity.parse_query(post)
+        product.identity.validate_query(post_packet,**poc,expected_generations=pre_live['generations'])
+        fixture.command('h',poc['outer_end_ns']+product.phase.POST_NS)
+        for command in ('x','r','q'):fixture.command(command,capture.now_ns()+2*NS)
+        lifecycle=forced_sampler.bind_lifecycle(pre_packet=pre_packet,pre_context=pc,mid_packet=mid_packet,mid_context=mc,
+            post_packet=post_packet,post_context=poc,ready=ready,rows=fixture.stream.rows,writes=fixture.stream.writes,
+            finished=fixture.stream.finished,fixture_returncode=fixture.row['returncode'],sampler=forced,
+            spawn_returned_ns=sample['spawn_returned_ns'],fixture_terminal_ns=fixture.row['terminal_ns'])
+        product.image_after(executable,disk,fixture.row,image_identity);report.read_negative_after_fixture()
+        data.update(ready=ready,policy=policy,pre_context=pc,mid_context=mc,post_context=poc,lifecycle=lifecycle,
+            forced_sampler=forced,report_mode=report_mode,disk_guard=disk,observation_refused_before_cleanup=True)
+    except BaseException as error:retain(error)
+    try:
+        manifest=product.finish_owned(pump,None,cleanup)
+        if primary is None:
+            require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
+                'forced-control finalization errors')
+            publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)
+            data['sampler_custody']=forced_sampler.bind_finalized(data['forced_sampler'],pump,manifest,owner_io=io)
+            require(forced_sampler.record_from_row(sample,sample_start_ns=start,startup=startup,refusal_ns=refusal)==data['forced_sampler'],
+                'changed forced sampler record after finalization')
+            report.verify_negative_after_finalization();data['fixture_custody']=fixture.bind_capture(manifest)
+            data['independent_parent_exit']=pump.exit_evidence(fixture.row)
+            require(set(os.listdir(output))==({'capture','manifest.json','sample.txt'} if report_mode=='present' else {'capture','manifest.json'}),
+                'unexpected forced-control output entries')
+            expected={row['label']+'.'+channel for row in manifest['processes'] for channel in ('stdout','stderr')}
+            require(set(os.listdir(pump.directory))==expected,'unexpected forced-control capture entries')
+            after=prepared_unchanged(context);require(before==after,'changed prepared context across forced sampler control')
+    except BaseException as error:retain(error)
+    finally:
+        try:report.close()
+        except BaseException as error:retain(error)
+        try:data['report_custody']=report.negative_evidence()
+        except BaseException as error:retain(error)
+    if not pump._owner_closed and not isinstance(primary,owner.UnclosedOwnership):primary=owner.UnclosedOwnership(pump,primary)
+    elif pump._pending_signal is not None and not isinstance(primary,owner.UnclosedOwnership):
+        primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
+    if primary is not None:
+        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
+        if isinstance(primary,owner.UnclosedOwnership):primary.manifest=pump.final_manifest
+        raise primary
+    return dict(kind='native_forced_fixture_source_result',contract=contract,data=data,prepared_context=after,
+        remaining_matrix_not_qualified=True,attach_or_suspension_established=False,kill_causation_established=False,
+        descriptive_raw_report_valid=False,**{name:False for name in product.phase.FALSE_CLAIMS})

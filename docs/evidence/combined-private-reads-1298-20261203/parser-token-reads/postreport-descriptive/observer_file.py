@@ -127,3 +127,30 @@ class NegativeReportFile(ReportFile):
     def negative_evidence(self):
         return dict(mode=self.negative_state,absence_rechecked_after_finalization=self.absence_rechecked_after_finalization,
             report=self.evidence(),descriptive_raw_report_valid=False)
+
+
+class ForcedReportFile(NegativeReportFile):
+    """I retain even an empty forced report as forensic bytes, never a stack."""
+    def _open_forced(self):
+        descriptor=os.open(self.path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+        try:
+            value=os.fstat(descriptor)
+            require(stat.S_ISREG(value.st_mode) and value.st_nlink==1 and 0<=value.st_size<=self.limit,
+                'I refuse an invalid forced report file')
+            return descriptor,identity(value)
+        except BaseException:
+            close_descriptor(descriptor);raise
+
+    def open_after_sampler(self):
+        require(self.descriptor is None,'I refuse a repeated forced report open')
+        self.descriptor,self.metadata=self._open_forced()
+
+    def verify_after_finalization(self):
+        require(self.digest is not None,'I require my initial forced report snapshot')
+        descriptor,metadata=self._open_forced()
+        try:
+            require(metadata==self.metadata,'I refuse replaced forced report identity')
+            raw=read_descriptor(descriptor,self.metadata,self.limit)
+            require(hashlib.sha256(raw).hexdigest()==self.digest,'I refuse changed forced report bytes')
+        finally:close_descriptor(descriptor)
+        self.verified_after_finalization=True

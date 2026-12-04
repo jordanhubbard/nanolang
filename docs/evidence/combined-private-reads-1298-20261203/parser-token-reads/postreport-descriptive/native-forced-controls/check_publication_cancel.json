@@ -1,0 +1,12 @@
+{
+  "kind": "publication_primary_cancellation_data_control",
+  "count": 1,
+  "controls": [
+    {
+      "name": "primary publication cancellation survives temporary-unlink failure",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "release_accepted": false
+}

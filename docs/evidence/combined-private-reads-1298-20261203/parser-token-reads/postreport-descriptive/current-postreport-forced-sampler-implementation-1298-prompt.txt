@@ -1,0 +1,32 @@
+Review the new PARTIAL #1298 forced-sampler IMPLEMENTATION against the approved final forced-sampler-contract.md and its actual design review chain. Read docs/PERSONA.md and relevant contract/review/newcode/tests in full. Read/Glob/Grep ONLY; NO shell/execution/edits/MCP/network/delegation/nested agents. No native/whole-main/execution approval is sought.
+
+forced_sampler.py binds exact approved contract/review/invocation and prior review-chain bytes. It builds distinct exact forced_control_sampler_v1 only after validactualreservedownedrow/cleanupflags/exactonecompletedgroupkill/returncode-9/action->EOF/finalizer->reap/fixed250ms+500ms bounds/rawcaps; finalstdoutempty andstderrprefixofstrictwholeexpected>=firstline, timestampedstartuphashcounts. Strict unchanged record_from_row must refuse with EXACT forcedreason. No rowexit_refusals on expectedpath. bind_lifecycle verifies pre/mid/post live samegeneration andtopology, mid100msspawnreturn/post100msreap and2sfullbound, onefreshh withwrite/native/controllerreceipt100mspostend and exact g,h,x,r,q writes. q's receipt is the protocol's owned-finished, so ordinary command receipts are g,h,x,r plus that finish; existingprotocol is unchanged. It validates nested childexitnote/reap0/cleanfinish.
+
+native_controller.forced_fixture_control rejects indirect/reusedoutputbeforeowner, usescanonicalOwnedPump/livefixture, armed10msparentcoverage and exactsharedsampler launch. Dedicatedprekill loops2msticks/noexpectedtimeoutexception/prefixhealthy until250ms; finalpredrain+openchannel/noEOF/unreaped/prefixcheck thencontrollerrefusalstamp, exactlyonekill_owned mustreturnTrue. Postkill loop watchesfixture only, checks500msfixedcleanupbudget; missingEOF raises ForcedSamplerUnresolved(UnclosedOwnership), retainsowner/originalcause/finalmanifest eveniflaterfailurecleanupabandons/closesowner orpendingcancel. Then100mspostquery+freshheartbeat, x/r/q, fullrow/raw/protocol/reportcustody andcontextchecks; expectedfinish_owned passesparentNone withmanifest/forensicpaths, allchildrenalreadydone so no cleanup calls andexactoneallow_incompleteTrueclose. bind_finalized callsactualcanonicalownerIOcheck(require_publishedTrue), explicitclosed/noPending/ownerflags/restoration/publishedcleanstorage/onlysamplecapturefalse/allotherrowsnatural0clean/allcallbacksempty, bindsmetadata/exit_observation/knownfiveprocesslabels andrereadsretainedstreams. Noattach/suspension/physicalkillcausationclaim; alloriginalclaimflagsfalse.
+
+sampler_custody.py extracts the EXACT original retainedstreamforloop from death_sampler.bind_finalized; originalmetadata/cleangates remain; require/status/sha are explicitexistingcaller dependencies so original exceptionclasses arepreserved. First unchangedalarmdata test caughtmissingSHAdependency, correctedbeforeadvancing. Exactwhole-functioninverse/commonbody and priorGitpinnedsource tests qualifyrefactor. No edits to product_controller.py/sample_status.py/fixture_checks.py oroldtests. ForcedReportFile append-only subclassesexistingnegativefilemode andoverridesonlyforced0sizeopen/reverify; allpositive/deathclasses unchanged. It handles absent/present0..MAXReport safely andfinaloutput/captureallowlistsrefuseextras.
+
+Fullbodytests executeactualnewcontrol/readers/owner/realpipes withmodeledPopen/queries/signals/queues, preparedcontextstubbed. Positiveabsent/empty/partialforensicreports; exactsinglekill-9 andonlysampleforced; finish_owned no cleanup calls/oneclose; 3query/raw/protocol/finalizedfilecustody. Failures include killFalse/headerunknown/late/missing/earlynatural/stopped/orphan/recycledtarget/heartbeat/killstatus/latebytes/EOFbeforekill/coveragegap, missingEOFfatalwithandwithoutpendingcancel, deferredcancel, pendingatcloseandaftermanifest, actualrestorationerrordeclared, dirtyquery/tamperedstatus/defaultcloseFalse(stillmustraise), late/replacedreport/extrafile. Puredata tests malformedrawbeforestrict/strictreasonexact/positivekindreject/lifecycleguards/realemptyreport/contractcorruption; isolatedexplicitmetadata-gate tests deliberately stubcanonicalownercheck using a copiedmodelowner so duplicateexplicitgates are independentlychecked. Fullbodyusesactualcanonicalownercheck. No native local Cpreprocess/build/product/helper/sample runs.
+
+Find substantive blockers inactualownership/timing/loop/kill/datatypes/schema/rawbindings/report/fatalpriority/defaultclosingmechanics/tests. Keepnative/samejob/fullmatrix/heldwriter/kernel/fatalmain/importdigest/independentreader/CLI/WF/whole-observerimplementationreview gates. All55commitments/3#1322paths stay5.1, nodeadlinewidening/retry/fallback ornativeapproval. Relevant files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+forced-sampler-contract.md
+forced-sampler-contract-binding.json
+current-postreport-forced-sampler-design-close-fixed-1298-review.json
+current-postreport-forced-sampler-design-fixed-1298-review.json
+forced_sampler.py
+sampler_custody.py
+death_sampler.py
+native_controller.py
+observer_file.py
+product_controller.py
+sample_status.py
+controller_io.py
+controller_owner.py
+process_pump.py
+fixture_checks.py
+fixture_protocol.py
+check_native_forced_control.py
+check_forced_data.py
+forced-pre-source-pins.json
+death-sampler.before-forced.py.txt
+observer-file.before-forced.py.txt

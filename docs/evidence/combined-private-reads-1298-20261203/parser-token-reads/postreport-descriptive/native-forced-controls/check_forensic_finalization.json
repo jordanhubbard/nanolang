@@ -1,0 +1,72 @@
+{
+  "kind": "failed_finalization_source_data_controls",
+  "count": 16,
+  "controls": [
+    {
+      "name": "missing reap timestamp never invented",
+      "passed": true
+    },
+    {
+      "name": "cached reaping retained",
+      "passed": true
+    },
+    {
+      "name": "terminal forensics closes only as unproved",
+      "passed": true
+    },
+    {
+      "name": "forensic file is exact cached payload",
+      "passed": true
+    },
+    {
+      "name": "source-host forensic storage published",
+      "passed": true
+    },
+    {
+      "name": "forensic owner restored handlers",
+      "passed": true
+    },
+    {
+      "name": "forensic data cannot satisfy final manifest custody",
+      "passed": true
+    },
+    {
+      "name": "live cached process prevents forensic close",
+      "passed": true
+    },
+    {
+      "name": "open output prevents forensic close",
+      "passed": true
+    },
+    {
+      "name": "normal final publication refuses overwrite",
+      "passed": true
+    },
+    {
+      "name": "failed publication still restores owner",
+      "passed": true
+    },
+    {
+      "name": "post-close forensic fallback is not successful finalization",
+      "passed": true
+    },
+    {
+      "name": "forensic fallback preserves foreign destination",
+      "passed": true
+    },
+    {
+      "name": "forensic fallback published after owner close",
+      "passed": true
+    },
+    {
+      "name": "forensic close retains deferred signal",
+      "passed": true
+    },
+    {
+      "name": "forensic close is never accepted after signal",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "release_accepted": false
+}

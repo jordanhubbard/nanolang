@@ -1,0 +1,1056 @@
+{
+  "kind": "native_forced_sampler_body_pipe_models",
+  "count": 261,
+  "controls": [
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes None",
+      "passed": true
+    },
+    {
+      "name": "forced cleanup proves subsequent identity/progress data",
+      "passed": true
+    },
+    {
+      "name": "only one sampler SIGKILL action",
+      "passed": true
+    },
+    {
+      "name": "sampler exact forced returncode",
+      "passed": true
+    },
+    {
+      "name": "strict forced refusal is exact",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes exactly once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no cleanup action on expected path",
+      "passed": true
+    },
+    {
+      "name": "original target command sequence",
+      "passed": true
+    },
+    {
+      "name": "all three live query packets remain bound",
+      "passed": true
+    },
+    {
+      "name": "fixture binds canonical owner custody",
+      "passed": true
+    },
+    {
+      "name": "sampler independently binds retained bytes",
+      "passed": true
+    },
+    {
+      "name": "report mode bound",
+      "passed": true
+    },
+    {
+      "name": "report remains forensic",
+      "passed": true
+    },
+    {
+      "name": "prepared context compared twice",
+      "passed": true
+    },
+    {
+      "name": "exact forced record schema",
+      "passed": true
+    },
+    {
+      "name": "no attach/suspension claim",
+      "passed": true
+    },
+    {
+      "name": "no physical kill causation claim",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes None",
+      "passed": true
+    },
+    {
+      "name": "forced cleanup proves subsequent identity/progress data",
+      "passed": true
+    },
+    {
+      "name": "only one sampler SIGKILL action",
+      "passed": true
+    },
+    {
+      "name": "sampler exact forced returncode",
+      "passed": true
+    },
+    {
+      "name": "strict forced refusal is exact",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes exactly once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no cleanup action on expected path",
+      "passed": true
+    },
+    {
+      "name": "original target command sequence",
+      "passed": true
+    },
+    {
+      "name": "all three live query packets remain bound",
+      "passed": true
+    },
+    {
+      "name": "fixture binds canonical owner custody",
+      "passed": true
+    },
+    {
+      "name": "sampler independently binds retained bytes",
+      "passed": true
+    },
+    {
+      "name": "report mode bound",
+      "passed": true
+    },
+    {
+      "name": "report remains forensic",
+      "passed": true
+    },
+    {
+      "name": "prepared context compared twice",
+      "passed": true
+    },
+    {
+      "name": "exact forced record schema",
+      "passed": true
+    },
+    {
+      "name": "no attach/suspension claim",
+      "passed": true
+    },
+    {
+      "name": "no physical kill causation claim",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes None",
+      "passed": true
+    },
+    {
+      "name": "forced cleanup proves subsequent identity/progress data",
+      "passed": true
+    },
+    {
+      "name": "only one sampler SIGKILL action",
+      "passed": true
+    },
+    {
+      "name": "sampler exact forced returncode",
+      "passed": true
+    },
+    {
+      "name": "strict forced refusal is exact",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes exactly once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no cleanup action on expected path",
+      "passed": true
+    },
+    {
+      "name": "original target command sequence",
+      "passed": true
+    },
+    {
+      "name": "all three live query packets remain bound",
+      "passed": true
+    },
+    {
+      "name": "fixture binds canonical owner custody",
+      "passed": true
+    },
+    {
+      "name": "sampler independently binds retained bytes",
+      "passed": true
+    },
+    {
+      "name": "report mode bound",
+      "passed": true
+    },
+    {
+      "name": "report remains forensic",
+      "passed": true
+    },
+    {
+      "name": "prepared context compared twice",
+      "passed": true
+    },
+    {
+      "name": "exact forced record schema",
+      "passed": true
+    },
+    {
+      "name": "no attach/suspension claim",
+      "passed": true
+    },
+    {
+      "name": "no physical kill causation claim",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes kill-false",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure kill-false",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes header",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure header",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes late-header",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure late-header",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes missing-header",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure missing-header",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes early",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure early",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes stopped",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure stopped",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes orphan",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure orphan",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes generation",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure generation",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes heartbeat",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure heartbeat",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes wrong-kill",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure wrong-kill",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes late-bytes",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure late-bytes",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes eof-before-kill",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure eof-before-kill",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes coverage-gap",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure coverage-gap",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes held-writer",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure held-writer",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "missing EOF remains strongly fatal",
+      "passed": true
+    },
+    {
+      "name": "missing EOF retains actual owner",
+      "passed": true
+    },
+    {
+      "name": "missing EOF retains final forensic manifest",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes held-writer-cancel",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure held-writer-cancel",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "missing EOF remains strongly fatal",
+      "passed": true
+    },
+    {
+      "name": "missing EOF retains actual owner",
+      "passed": true
+    },
+    {
+      "name": "missing EOF retains final forensic manifest",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes cancel",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure cancel",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "forced interruption exact type",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes pending-close",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure pending-close",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "forced interruption exact type",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes late-pending",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure late-pending",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "forced interruption exact type",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes restore-error",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure restore-error",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes dirty-helper",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure dirty-helper",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes status-file",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure status-file",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes default-close",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure default-close",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes late-report",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure late-report",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes extra-file",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure extra-file",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes replaced-report",
+      "passed": true
+    },
+    {
+      "name": "intended forced failure replaced-report",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "forced failure retains cleanup paths",
+      "passed": true
+    }
+  ],
+  "real_pipe_IO": true,
+  "all_Popen_packets_queues_signals_timers_modeled": true,
+  "prepared_context_stubbed": true,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}

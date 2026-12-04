@@ -1,0 +1,603 @@
+{
+  "kind": "forced_sampler_data_and_source_inverse_controls",
+  "count": 148,
+  "controls": [
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes None",
+      "passed": true
+    },
+    {
+      "name": "forced cleanup proves subsequent identity/progress data",
+      "passed": true
+    },
+    {
+      "name": "only one sampler SIGKILL action",
+      "passed": true
+    },
+    {
+      "name": "sampler exact forced returncode",
+      "passed": true
+    },
+    {
+      "name": "strict forced refusal is exact",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes exactly once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no cleanup action on expected path",
+      "passed": true
+    },
+    {
+      "name": "original target command sequence",
+      "passed": true
+    },
+    {
+      "name": "all three live query packets remain bound",
+      "passed": true
+    },
+    {
+      "name": "fixture binds canonical owner custody",
+      "passed": true
+    },
+    {
+      "name": "sampler independently binds retained bytes",
+      "passed": true
+    },
+    {
+      "name": "report mode bound",
+      "passed": true
+    },
+    {
+      "name": "report remains forensic",
+      "passed": true
+    },
+    {
+      "name": "prepared context compared twice",
+      "passed": true
+    },
+    {
+      "name": "exact forced record schema",
+      "passed": true
+    },
+    {
+      "name": "no attach/suspension claim",
+      "passed": true
+    },
+    {
+      "name": "no physical kill causation claim",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "pinned original source bytes death-sampler.before-forced.py.txt",
+      "passed": true
+    },
+    {
+      "name": "pinned original source bytes observer-file.before-forced.py.txt",
+      "passed": true
+    },
+    {
+      "name": "pinned original source bytes product_controller.py",
+      "passed": true
+    },
+    {
+      "name": "pinned original source bytes sample_status.py",
+      "passed": true
+    },
+    {
+      "name": "pinned original source bytes fixture_checks.py",
+      "passed": true
+    },
+    {
+      "name": "shared retained-stream body is byte identical",
+      "passed": true
+    },
+    {
+      "name": "death binder exact whole-function inverse",
+      "passed": true
+    },
+    {
+      "name": "all prior report classes remain exact source prefix",
+      "passed": true
+    },
+    {
+      "name": "actual forced contract binding verifies",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses exit refusal",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict exit refusal",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses I/O error",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict I/O error",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses callback error",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict callback error",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses setup error",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict setup error",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses wrong returncode",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict wrong returncode",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses bool returncode",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict bool returncode",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses no owned session",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict no owned session",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses no cleanup decision",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict no cleanup decision",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses no forced flag",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict no forced flag",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses no finalizer policy",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict no finalizer policy",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses missing action",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict missing action",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses extra action",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict extra action",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses failed signal",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict failed signal",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses absent signal group",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict absent signal group",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses wrong reason",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict wrong reason",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses non-group action",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict non-group action",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses early action",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict early action",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses EOF before action",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict EOF before action",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses finalizer after reap",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict finalizer after reap",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses late reap",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict late reap",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses abandoned stream",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict abandoned stream",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses wrong cap",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict wrong cap",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses overflow",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict overflow",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses truncated count",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict truncated count",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses unexpected stdout",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict unexpected stdout",
+      "passed": true
+    },
+    {
+      "name": "forced raw custody refuses unknown stderr",
+      "passed": true
+    },
+    {
+      "name": "forced raw refusal precedes strict unknown stderr",
+      "passed": true
+    },
+    {
+      "name": "early refusal",
+      "passed": true
+    },
+    {
+      "name": "changed startup",
+      "passed": true
+    },
+    {
+      "name": "different strict refusal is not expected force",
+      "passed": true
+    },
+    {
+      "name": "strict success cannot admit forced sample",
+      "passed": true
+    },
+    {
+      "name": "unexpected strict exception propagates",
+      "passed": true
+    },
+    {
+      "name": "positive validator rejects forced record kind",
+      "passed": true
+    },
+    {
+      "name": "actual three-query/heartbeat binder baseline",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses mid generation",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses post generation",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses orphan target",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses stopped target",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses wrong policy",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses wrong sampler target",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses early post query",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses late post query",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses reused helper",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses startup after mid",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses extra heartbeat",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses early heartbeat write",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses late heartbeat receipt",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses failed heartbeat",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses wrong reap",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses wrong finish",
+      "passed": true
+    },
+    {
+      "name": "forced lifecycle refuses alarm command",
+      "passed": true
+    },
+    {
+      "name": "isolated metadata baseline still binds real bytes",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard owner not closed",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard pending signal",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard interrupted manifest",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard restoration error",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard incomplete finalization",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard unpublished storage",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard storage error",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard dirty non-sampler",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard sampler marked complete",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard sampler callback",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard wrong sampler PID",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard wrong sampler returncode",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard wrong retained digest",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard wrong retained count",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard wrong exit observation",
+      "passed": true
+    },
+    {
+      "name": "explicit finalized forced guard cached unowned session",
+      "passed": true
+    },
+    {
+      "name": "forced retained-byte tamper after close",
+      "passed": true
+    },
+    {
+      "name": "death report still rejects empty",
+      "passed": true
+    },
+    {
+      "name": "forced forensic report accepts empty bytes",
+      "passed": true
+    },
+    {
+      "name": "empty forensic report hash",
+      "passed": true
+    },
+    {
+      "name": "forced absent report explicit",
+      "passed": true
+    },
+    {
+      "name": "late forced report refuses absence",
+      "passed": true
+    },
+    {
+      "name": "forced report rejects symlink",
+      "passed": true
+    },
+    {
+      "name": "forced binding rejects changed forced-sampler-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "forced binding rejects changed forced-sampler-contract.md",
+      "passed": true
+    },
+    {
+      "name": "forced binding rejects changed forced-sampler-contract.before-close-fix.md",
+      "passed": true
+    },
+    {
+      "name": "forced binding rejects changed current-postreport-forced-sampler-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "forced binding rejects changed current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "forced binding rejects changed current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "forced binding rejects changed current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "indirect output refuses before owner",
+      "passed": true
+    },
+    {
+      "name": "indirect output creates no owner",
+      "passed": true
+    }
+  ],
+  "isolated_metadata_tests_stub_canonical_owner_check": true,
+  "full_body_owner_checks_stubbed": false,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}
