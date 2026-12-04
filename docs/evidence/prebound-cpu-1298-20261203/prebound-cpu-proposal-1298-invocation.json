@@ -1,0 +1,41 @@
+{
+  "kind": "prebound-cpu-proposal-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203",
+  "head": "4f9d3994785e5f86298211ba5fc2f0d6cd3e28fb",
+  "started_at": "2026-12-04T02:56:41.888107+00:00",
+  "seconds": 37.58454734200495,
+  "pid": 765830,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "6e535dfbbe8a211513f6345a63b78587e44edf2be528717cc0146f91293a0d32",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/ci_prebound_record_cpu.py": "f5263d6ca7a37b718eba7b83b59993ab1674404455ea94b3f85199838cd305ba",
+    ".github/workflows/prebound-record-cpu.yml": "980e3e6c269f971d6976c0c95d40983e396a4e18298873d407c02ade747965ad",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/prebound-cpu-1298-20261203/proposal.md": "5bcc94b94fc15f59de8408b65d69e6d67a3fc84ae903469034d74e2109ac66b7",
+    "docs/evidence/prebound-cpu-1298-20261203/source-controls.json": "33213cdec5e849db9328725f42b5438c5a9ceea72a3c79a710ede3c1a616f2ea"
+  },
+  "source_before_sha256": {
+    "scripts/ci_prebound_record_cpu.py": "f5263d6ca7a37b718eba7b83b59993ab1674404455ea94b3f85199838cd305ba",
+    ".github/workflows/prebound-record-cpu.yml": "980e3e6c269f971d6976c0c95d40983e396a4e18298873d407c02ade747965ad",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/prebound-cpu-1298-20261203/proposal.md": "5bcc94b94fc15f59de8408b65d69e6d67a3fc84ae903469034d74e2109ac66b7",
+    "docs/evidence/prebound-cpu-1298-20261203/source-controls.json": "33213cdec5e849db9328725f42b5438c5a9ceea72a3c79a710ede3c1a616f2ea"
+  },
+  "sources_unchanged": true
+}

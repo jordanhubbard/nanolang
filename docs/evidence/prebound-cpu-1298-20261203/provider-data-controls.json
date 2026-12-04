@@ -1,0 +1,19 @@
+{
+  "provider_data_reader_passed": true,
+  "method": "I call the unchanged frozen provider_bytes reader on the complete verified archive,new terminal API job metadata and source hashes computed from exact product Git blobs. I restore and execute no images.",
+  "product": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "run": 47238331254,
+  "job": 144723078375,
+  "artifact": 15791961309,
+  "zip_bytes": 73694814,
+  "zip_sha256": "9eb27f27c13a3cf968229ee780fc286a81527d3946793c14b3bd62ef2db26622",
+  "git_bootstrap_source_hashes": 1394,
+  "generated_index_sources": 1,
+  "retained_images": 6,
+  "retained_hosts": 6,
+  "bootstrap_steps": 17,
+  "raw_equal": true,
+  "source_tree_matches_git": true,
+  "native_execution": false,
+  "observation_or_release_accepted": false
+}

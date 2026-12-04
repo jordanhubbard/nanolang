@@ -1,0 +1,24 @@
+{
+  "observer_parent": "4f9d3994785e5f86298211ba5fc2f0d6cd3e28fb",
+  "product": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "provider_archive": 15791961309,
+  "provider_sha256": "9eb27f27c13a3cf968229ee780fc286a81527d3946793c14b3bd62ef2db26622",
+  "provider_bytes": 73694814,
+  "frozen_module_sha256": {
+    "ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "wrapper_sha256": "f5263d6ca7a37b718eba7b83b59993ab1674404455ea94b3f85199838cd305ba",
+  "workflow_sha256": "980e3e6c269f971d6976c0c95d40983e396a4e18298873d407c02ade747965ad",
+  "ast_yaml_shell_controls_passed": true,
+  "production_sources_changed": false,
+  "native_execution_locally": false,
+  "hosted_observation_accepted": false,
+  "original_limits_unchanged": [
+    300,
+    10
+  ],
+  "sample_window_milliseconds": 9000,
+  "all55_preserved": true
+}
