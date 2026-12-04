@@ -146,3 +146,37 @@ def bind_negative_lifecycle(*, pre_packet, pre_context, zombie_packet, zombie_co
             finish_request < terminal, "I refuse stale or misordered lifecycle evidence")
     return {"kind": "negative_lifecycle_data_only", "negative_data_bound": True,
             "native_control_run_not_checked": True, "descriptive_raw_report_valid": False}
+
+
+def bind_alarm_lifecycle(*,pre_packet,pre_context,mid_packet,mid_context,zombie_packet,zombie_context,
+                        absent_packet,absent_context,ready,arm,note,reap,finished,fixture_returncode,
+                        sample_start_ns,sampler_spawn_returned_ns,sample_end_ns,finish_request_ns,fixture_terminal_ns):
+    """I bind default SIGALRM to its own generation/order contract, never the live binder."""
+    keys={'controller_pid','parent_pid','child_pid','helper_pid','executable','outer_start_ns','outer_end_ns','helper_returncode'}
+    contexts=(pre_context,mid_context,zombie_context,absent_context)
+    require(all(type(c) is dict and set(c)==keys for c in contexts),'I refuse missing alarm lifecycle contexts')
+    for context in contexts[1:]:
+        for key in ('controller_pid','parent_pid','child_pid','executable'):
+            require(type(context[key]) is type(pre_context[key]) and context[key]==pre_context[key],
+                'I refuse changed alarm lifecycle ownership')
+    require(len({c['helper_pid'] for c in contexts})==4,'I refuse reused alarm query helper identities')
+    pre=identity.validate_query(pre_packet,**pre_context)
+    identity.validate_query(mid_packet,**mid_context,expected_generations=pre['generations'])
+    zombie=identity.decode_unlive(zombie_packet,state='zombie',expected_generations=pre['generations'],**zombie_context)
+    absent=identity.decode_unlive(absent_packet,state='absent',expected_generations=pre['generations'],**absent_context)
+    bound=death_bound(sample_start_ns=sample_start_ns,sample_end_ns=sample_end_ns,mid_packet=mid_packet,
+        mid_context=mid_context,expected_generations=pre['generations'],ready=ready,arm=arm,note=note,reap=reap)
+    spawn_return=integer(sampler_spawn_returned_ns,'sampler spawn return')
+    require(pre_context['outer_end_ns']<=sample_start_ns<=spawn_return<=mid_context['outer_start_ns']<
+        mid_context['outer_end_ns']<=spawn_return+identity._phase.REACTION_NS,
+        'I refuse an out-of-schedule alarm mid-query')
+    require(sample_end_ns<=zombie_context['outer_start_ns']<zombie_context['outer_end_ns']<=sample_end_ns+identity._phase.POST_NS and
+        zombie_context['outer_end_ns']-pre_context['outer_start_ns']<=identity._phase.ADMISSION_NS,
+        'I refuse an out-of-schedule alarm zombie query')
+    reap_start,reap_end=fixture_bracket(reap,'alarm reap')
+    finish=integer(finish_request_ns,'alarm finish request');terminal=integer(fixture_terminal_ns,'alarm fixture terminal')
+    require(zombie_context['outer_end_ns']<=reap_start<reap_end<=absent_context['outer_start_ns']<
+        absent_context['outer_end_ns']<=finish<terminal,'I refuse misordered alarm zombie/reap/absence/finish')
+    clean_finish(finished,fixture_returncode,14)
+    return dict(kind='alarm_lifecycle_data_only',generation_and_order_bound=True,death_bound=bound,zombie=zombie,absent=absent,
+        native_control_run_not_checked=True,descriptive_raw_report_valid=False)

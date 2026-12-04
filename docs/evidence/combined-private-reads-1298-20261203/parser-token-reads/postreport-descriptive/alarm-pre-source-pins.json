@@ -1,0 +1,42 @@
+{
+  "kind": "alarm_launch_inverse_original_source_binding",
+  "original_observer_commit": "5dd84c156ddf5ef34c6f0f6336154d43ec7a0cc0",
+  "files": [
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product-controller.before-alarm-launch.py.txt",
+      "git_blob": "84a29fe7be712cfc95dfd0f0a11224a30225d7a3",
+      "bytes": 24449,
+      "sha256": "368567d8b18d850aa5991c5141f6d56ee1e36736d3859116e346e2f362fe9e18",
+      "exact_source_blob_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture-checks.before-alarm.py.txt",
+      "git_blob": "103c5d9851972cf3dc0894b00366630a6a2a1826",
+      "bytes": 10001,
+      "sha256": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46",
+      "exact_source_blob_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer-file.before-alarm.py.txt",
+      "git_blob": "9c61ef6efea11cc434f5f3ea55ec92e7737d0e88",
+      "bytes": 4199,
+      "sha256": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659",
+      "exact_source_blob_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py",
+      "snapshot": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py",
+      "git_blob": "e0dc1d8e73127c7219cd622e9d3cafbc9f49e550",
+      "bytes": 9685,
+      "sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+      "exact_source_blob_equality": true
+    }
+  ],
+  "alarm_binding_sha256": "d6d13c50ff0fe823de862a3eb7b1802bf6d33e96d5be71125073c75c00e695bf",
+  "alarm_binding_constant_matches_actual_bytes": true,
+  "native_execution": false,
+  "release_accepted": false
+}

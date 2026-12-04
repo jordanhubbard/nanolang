@@ -1,0 +1,128 @@
+{
+  "kind": "shared_publication_source_data_controls",
+  "count": 30,
+  "controls": [
+    {
+      "name": "clean publication reads exact caller outcome",
+      "passed": true
+    },
+    {
+      "name": "different caller outcome refuses byte custody",
+      "passed": true
+    },
+    {
+      "name": "normal exact payload retained",
+      "passed": true
+    },
+    {
+      "name": "independent length and digest match file",
+      "passed": true
+    },
+    {
+      "name": "source-host published identity matches",
+      "passed": true
+    },
+    {
+      "name": "published file is private one-link regular data",
+      "passed": true
+    },
+    {
+      "name": "publication refuses overwrite",
+      "passed": true
+    },
+    {
+      "name": "refused overwrite preserves exact previous bytes",
+      "passed": true
+    },
+    {
+      "name": "publication refuses existing symlink target",
+      "passed": true
+    },
+    {
+      "name": "symlink refusal preserves foreign file",
+      "passed": true
+    },
+    {
+      "name": "invalid JSON value refuses before publication",
+      "passed": true
+    },
+    {
+      "name": "invalid or exceeded byte bound True",
+      "passed": true
+    },
+    {
+      "name": "invalid or exceeded byte bound 0",
+      "passed": true
+    },
+    {
+      "name": "invalid or exceeded byte bound -1",
+      "passed": true
+    },
+    {
+      "name": "invalid or exceeded byte bound 50",
+      "passed": true
+    },
+    {
+      "name": "inclusive publication byte limit",
+      "passed": true
+    },
+    {
+      "name": "fsync failure refuses publication",
+      "passed": true
+    },
+    {
+      "name": "failed fsync leaves no destination",
+      "passed": true
+    },
+    {
+      "name": "short write refuses before publication",
+      "passed": true
+    },
+    {
+      "name": "short write leaves no destination",
+      "passed": true
+    },
+    {
+      "name": "temporary files cleaned after ordinary failures",
+      "passed": true
+    },
+    {
+      "name": "real post-link unlink failure propagates",
+      "passed": true
+    },
+    {
+      "name": "post-link failure retains durable original bytes",
+      "passed": true
+    },
+    {
+      "name": "post-link storage records two links and leftover temporary",
+      "passed": true
+    },
+    {
+      "name": "leftover path is retained",
+      "passed": true
+    },
+    {
+      "name": "post-link failed result cannot pass publication readback",
+      "passed": true
+    },
+    {
+      "name": "different returned refusal remains refused after leftover removal",
+      "passed": true
+    },
+    {
+      "name": "same data with repaired storage is only byte custody",
+      "passed": true
+    },
+    {
+      "name": "actual multiply linked destination refuses",
+      "passed": true
+    },
+    {
+      "name": "same-byte replacement inode refuses",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "release_accepted": false
+}

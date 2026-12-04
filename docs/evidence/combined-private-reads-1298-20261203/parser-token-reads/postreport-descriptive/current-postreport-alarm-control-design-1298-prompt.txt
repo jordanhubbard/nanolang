@@ -1,0 +1,16 @@
+Review ONLY my proposed alarm-control-contract.md design clarification for #1298 before its implementation. Read docs/PERSONA.md in full and the contract/design/status and fixture dependencies as needed. Read/Glob/Grep only; NO shell, execution, edits, network, MCP, delegation or nested agents. This is design-only, no implementation/native/whole-main approval.
+
+The approved design already requires actual native mid-sample live query -> acknowledged100ms default timer -> NOTE_EXIT inside sample outer bracket, then original fixture-parent reap SIGALRM14. The strict happy-path/product sample status contract is immutable and unchanged. The clarification distinguishes negative death-control output: same exact sampler argv/spawn builder/caps/finalizer-reap/budget, naturally terminal sampler with complete capped bytes, strict status attempted and retained as validated/refused, NEVER relaxed admission of a stack or product. Negative natural exit code may be nonzero because target dies. It proves death inside the outer attempted-command bracket only; no attach/actualduration/CPU inference. Positive native live sample/report/status still mandatory independently before product. Full zombie/post-live-refusal, exact signal14 reap, absence, clean finish, report-present custody or explicit post-sampler/final absence, armed10ms root fixture-parent coverage and whole2second schedule remain. All acceptance/cost/adoption/release flags false. No repeated attempt or fallback. Reject ambiguity or weakening of native identity/lifecycle/preproduct guards and identify concrete blockers. Record remaining same-job native controls, main/fatal/import-binding/reader/whole-main review gates. Do not assume native Apple negative output.
+
+Files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+alarm-control-contract.md
+design-with-exit-origin.md
+sample-status-contract.md
+sample-status-clarifications.md
+fixture_checks.py
+fixture_protocol.py
+owned_fixture.c
+query_identity.c
+sample_status.py
+product_controller.py
+native_controller.py

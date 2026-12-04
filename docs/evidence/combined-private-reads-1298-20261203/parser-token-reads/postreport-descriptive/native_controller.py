@@ -28,6 +28,7 @@ def load(name,file):
 
 product=load('native_preparation_product','product_controller.py')
 admission=load('native_preparation_admission','native_admission.py')
+death_sampler=load('native_death_sampler','death_sampler.py')
 owner=product.ownership
 io=owner.io
 capture=io.capture
@@ -36,7 +37,7 @@ publication=owner.publication
 require=admission.require
 NS=1_000_000_000
 MAX_FILE=1024*1024*1024
-RUNTIME_FILES=('guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
+RUNTIME_FILES=('death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
  'controller_owner.py','controller_io.py','process_pump.py','exit_notice.py','exit_window.py','phase_window.py',
  'identity.py','fixture_protocol.py','fixture_checks.py','sample_report.py','macho_image.py','sample_status.py',
  'observer_file.py','publication.py','verify-exit-origin-binding.py','query_identity.c','owned_fixture.c')
@@ -49,8 +50,9 @@ def observer_paths():
     names=set(RUNTIME_FILES)|{'design.md','sample-identity-amendment.md','sample-identity-design-binding.json',
         'exit-origin-amendment.md','exit-origin-design-projection.json','exit-origin-design-binding.proposed.json',
         'design-with-exit-origin.proposed.md','exit-origin-design-binding.json','design-with-exit-origin.md',
-        'sample-status-contract-binding.json','sample-status-contract.md','sample-status-clarifications.md'}
-    for name in ('sample-identity-design-binding.json','exit-origin-design-binding.json','sample-status-contract-binding.json'):
+        'sample-status-contract-binding.json','sample-status-contract.md','sample-status-clarifications.md',
+        'alarm-control-contract-binding.json','alarm-control-contract.md'}
+    for name in ('sample-identity-design-binding.json','exit-origin-design-binding.json','sample-status-contract-binding.json','alarm-control-contract-binding.json'):
         value=json.loads((BASE/name).read_bytes(),object_pairs_hook=product.phase.unique_object)
         for key in ('approved_review','approved_invocation'):
             if key in value:
@@ -58,7 +60,7 @@ def observer_paths():
                 require(type(file) is str and re.fullmatch(r'[A-Za-z0-9_.-]+',file) is not None,'an indirect contract custody filename')
                 require(sha((BASE/file).read_bytes())==value[key+'_sha256'],'changed approved contract custody')
                 names.add(file)
-        if name=='sample-status-contract-binding.json':names.update(value['files'])
+        if name in ('sample-status-contract-binding.json','alarm-control-contract-binding.json'):names.update(value['files'])
     for name in names:
         require(re.fullmatch(r'[A-Za-z0-9_.-]+',name) is not None,'a nonlocal observer input')
     return [BASE/name for name in sorted(names)]
@@ -668,5 +670,108 @@ def identity_fixture_control(context,output,*,kind):
     after=prepared_unchanged(context)
     require(before==after,'changed prepared context across the native identity control')
     return dict(kind='native_identity_fixture_source_result',control=kind,data=data,prepared_context=after,
+        remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,
+        **{name:False for name in product.phase.FALSE_CLAIMS})
+
+
+def alarm_fixture_control(context,output):
+    """I bind a default-alarm death inside one attempted sampler outer bracket.
+
+    My negative status record cannot admit a report or product. Actual native
+    control qualification and whole-main review remain mandatory.
+    """
+    contract=death_sampler.verify_binding();before=prepared_unchanged(context)
+    output=Path(output);output.mkdir(mode=0o700,exist_ok=False)
+    helper=Path(context['helpers']['query_identity']['path']);executable=Path(context['helpers']['owned_fixture']['path'])
+    image=files.snapshot(executable,MAX_FILE,executable=True)[0]
+    disk,image_identity=product.image_before(executable,image)
+    environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
+                 if name in context['toolchain'].environment}
+    pump=owner.OwnedPump(output/'capture');primary=None;fixture=None;sample=None;data={};after=None
+    report=files.NegativeReportFile(output/'sample.txt',product.reports.MAX_REPORT)
+    cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
+    try:
+        fixture=io.OwnedFixture(pump,'fixture',executable,kind='alarm',cwd=context['source'].root,env=environment,observe_exit=True)
+        ready=fixture.ready(capture.now_ns()+2*NS);policy=default_alarm_policy(ready)
+        start_command=fixture.command('g',capture.now_ns()+2*NS)
+        pump.arm_exit_coverage('fixture',capture.now_ns())
+        pre,pre_context=fixture.query('alarm-pre',helper,capture.now_ns()+product.phase.REACTION_NS)
+        pre_packet=product.identity.parse_query(pre);pre_live=product.identity.validate_query(pre_packet,**pre_context)
+        sample,sample_start,deadline=product.start_sample(pump,label='sample',target_pid=ready['child'],report=report,
+            root=context['source'].root,environment=environment,deadline_ns=capture.now_ns()+product.phase.SAMPLE_NS,
+            watched=['fixture'],allow_stderr=[])
+        try:
+            require(not pump.done('sample'),'a sampler already terminal before the alarm mid-query')
+            mid,mid_context=fixture.query('alarm-mid',helper,min(deadline,sample['spawn_returned_ns']+product.phase.REACTION_NS))
+            mid_packet=product.identity.parse_query(mid)
+            product.identity.validate_query(mid_packet,**mid_context,expected_generations=pre_live['generations'])
+            require(not pump.done('sample'),'a sampler already terminal before the alarm arm')
+            arm=fixture.command('z',min(deadline,capture.now_ns()+2*NS))
+            io.wait_for(pump,lambda:fixture.stream.note is not None,deadline,watched=['fixture','sample'],allow_stderr=['sample'])
+            note=copy.deepcopy(fixture.stream.note)
+            io.wait_for(pump,lambda:pump.done('sample'),deadline,watched=['fixture','sample'],allow_stderr=['sample'])
+            require(pump.capture_complete('sample'),'incomplete negative sampler capture')
+            negative_status=death_sampler.record_from_row(sample,sample_start_ns=sample_start)
+            sample_end=sample['terminal_ns']
+            require(note['after_ns']<sample_end,'an exit note outside the negative sampler bracket')
+            report_mode=report.after_negative_sampler()
+        except BaseException:
+            pump._retain_exit_exception(sample,'I refuse failed negative sampler collection or custody.')
+            raise
+        zombie,zombie_context=fixture.query('alarm-zombie',helper,sample_end+product.phase.POST_NS)
+        zombie_packet=product.identity.parse_query(zombie)
+        reason='zombie, stopped' if zombie_context['helper_returncode']==0 else 'failed identity helper'
+        zombie_refusal=expected_refusal(lambda:product.identity.validate_query(zombie_packet,**zombie_context),reason)
+        product.identity.decode_unlive(zombie_packet,state='zombie',expected_generations=pre_live['generations'],**zombie_context)
+        reap=fixture.command('r',capture.now_ns()+2*NS)
+        absent,absent_context=fixture.query('alarm-absent',helper,capture.now_ns()+product.phase.REACTION_NS)
+        absent_packet=product.identity.parse_query(absent)
+        absent_refusal=expected_refusal(lambda:product.identity.validate_query(absent_packet,**absent_context),'failed identity helper')
+        finish_request=capture.now_ns();fixture.command('q',finish_request+2*NS)
+        lifecycle=io.protocol.checks.bind_alarm_lifecycle(pre_packet=pre_packet,pre_context=pre_context,
+            mid_packet=mid_packet,mid_context=mid_context,zombie_packet=zombie_packet,zombie_context=zombie_context,
+            absent_packet=absent_packet,absent_context=absent_context,ready=ready,arm=arm,note=note,reap=reap,
+            finished=fixture.stream.finished,fixture_returncode=fixture.row['returncode'],sample_start_ns=sample_start,
+            sampler_spawn_returned_ns=sample['spawn_returned_ns'],sample_end_ns=sample_end,
+            finish_request_ns=finish_request,fixture_terminal_ns=fixture.row['terminal_ns'])
+        product.image_after(executable,disk,fixture.row,image_identity)
+        report.read_negative_after_fixture()
+        data.update(ready=ready,policy=policy,start_command=start_command,pre_context=pre_context,mid_context=mid_context,
+            zombie_context=zombie_context,absent_context=absent_context,arm=arm,note=note,reap=reap,lifecycle=lifecycle,
+            negative_sampler=negative_status,zombie_refusal=zombie_refusal,absent_refusal=absent_refusal,
+            report_mode=report_mode,disk_guard=disk,attach_success_established=False)
+    except BaseException as error:primary=error
+    try:
+        manifest=product.finish_owned(pump,None,cleanup)
+        if primary is None:
+            require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
+                'alarm-control finalization errors')
+            require(all(row['capture_complete'] and not row['forced_actions'] and not row['callback_errors']
+                for row in manifest['processes']),'an incomplete or forced alarm capture')
+            io.check_owner_manifest(pump,manifest,require_published=True)
+            publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)
+            require(death_sampler.record_from_row(sample,sample_start_ns=sample_start)==data['negative_sampler'],
+                'changed negative sampler status after finalization')
+            data['sampler_custody']=death_sampler.bind_finalized(data['negative_sampler'],manifest,pump.directory)
+            report.verify_negative_after_finalization()
+            data.update(fixture_custody=fixture.bind_capture(manifest),owner_manifest_storage=pump.final_manifest_storage,
+                independent_parent_exit=pump.exit_evidence(fixture.row))
+            after=prepared_unchanged(context)
+            require(before==after,'changed prepared context across the native alarm control')
+    except BaseException as error:
+        if primary is None or not isinstance(error,Exception):primary=error
+    finally:
+        try:report.close()
+        except BaseException as error:
+            if primary is None or not isinstance(error,Exception):primary=error
+        try:data['report_custody']=report.negative_evidence()
+        except BaseException as error:
+            if primary is None or not isinstance(error,Exception):primary=error
+    if not pump._owner_closed:primary=owner.UnclosedOwnership(pump,primary)
+    elif pump._pending_signal is not None:primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
+    if primary is not None:
+        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
+        raise primary
+    return dict(kind='native_alarm_fixture_source_result',contract=contract,data=data,prepared_context=after,
         remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,
         **{name:False for name in product.phase.FALSE_CLAIMS})

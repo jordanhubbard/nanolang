@@ -1,0 +1,20 @@
+Re-review ONLY the revised alarm-control-contract.md against the first actual rejected design review. Read docs/PERSONA.md and current contract in full. Read/Glob/Grep ONLY; no shell/execution/edits/network/MCP/nested agents/delegation. This is design only, no native/implementation/whole-main approval. I preserve original rejected contract bytes and review.
+
+I close the two mechanical gaps by defining an exact death_control_sampler_v1 negative schema and new alarm-specific lifecycle binder, preserving the existing live binder. The revised contract fixes raw row/EOF/finalizer/cap/natural-code/strict-attempt custody, complete pre/mid/zombie/absence generation/order and SIGALRM14/cleanfinish. It anchors mid-query100ms to spawn return, whole2s preouterstart->zombieouterend and negative report's absent/present/refusal modes. It requires approved exact-byte contract binding and enumerates native prerequisites.
+
+One explicit change to your suggested remedy: factored shared launch cannot keep the ENTIRE existing product.collect_sample body byte-identical while making it delegate to a new helper. The proposal therefore permits ONLY replacing its initial argv/healthy/report-absent/start/spawn/deadline section with delegation; the whole existing try/record_from_row/report-open/except-retain-refusal tail and sample_status.record_from_row and validate stay byte-for-byte unchanged. Require actual implementation source/inverse verification and all original strict tests. Strict product/positive admission still raises on any status deviation; negative record cannot be accepted as status. No relaxed validator arguments, fallback or retries. Reject if this explicit narrow refactor weakens the approved guarantees. No implementation has been edited. All native execution gates, original deadlines and all false acceptance/cost/adoption/release flags stay.
+
+Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-alarm-control-design-1298-review.json
+alarm-control-contract.before-design-fixes.md
+alarm-control-contract.md
+design-with-exit-origin.md
+sample-status-contract.md
+sample-status-clarifications.md
+fixture_checks.py
+fixture_protocol.py
+owned_fixture.c
+query_identity.c
+sample_status.py
+product_controller.py
+native_controller.py

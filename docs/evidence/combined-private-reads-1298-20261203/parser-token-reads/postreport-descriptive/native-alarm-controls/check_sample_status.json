@@ -1,0 +1,554 @@
+{
+  "kind": "sampler_status_source_data_controls",
+  "count": 136,
+  "controls": [
+    {
+      "name": "actual reviewed design bytes and invocation bind",
+      "passed": true
+    },
+    {
+      "name": "strict singular whole-byte record accepts as data",
+      "passed": true
+    },
+    {
+      "name": "separate original-parent reap and sampler end",
+      "passed": true
+    },
+    {
+      "name": "plural refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong interval refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong duration refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong first PID refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong third PID refuses",
+      "passed": true
+    },
+    {
+      "name": "suffixed path refuses",
+      "passed": true
+    },
+    {
+      "name": "regex-special path literal refuses",
+      "passed": true
+    },
+    {
+      "name": "CRLF refuses",
+      "passed": true
+    },
+    {
+      "name": "no final LF refuses",
+      "passed": true
+    },
+    {
+      "name": "partial refuses",
+      "passed": true
+    },
+    {
+      "name": "prefix refuses",
+      "passed": true
+    },
+    {
+      "name": "suffix refuses",
+      "passed": true
+    },
+    {
+      "name": "missing line refuses",
+      "passed": true
+    },
+    {
+      "name": "reordered refuses",
+      "passed": true
+    },
+    {
+      "name": "empty refuses",
+      "passed": true
+    },
+    {
+      "name": "8192 nonmatch refuses",
+      "passed": true
+    },
+    {
+      "name": "8193 overflow refuses",
+      "passed": true
+    },
+    {
+      "name": "record sampler_pid=123 refuses",
+      "passed": true
+    },
+    {
+      "name": "record target_pid=True refuses",
+      "passed": true
+    },
+    {
+      "name": "record returncode=True refuses",
+      "passed": true
+    },
+    {
+      "name": "record returncode=1 refuses",
+      "passed": true
+    },
+    {
+      "name": "record returncode=-9 refuses",
+      "passed": true
+    },
+    {
+      "name": "record normal_exit=False refuses",
+      "passed": true
+    },
+    {
+      "name": "record forced_cleanup=True refuses",
+      "passed": true
+    },
+    {
+      "name": "record sample_start_ns=True refuses",
+      "passed": true
+    },
+    {
+      "name": "record clock='CLOCK_REALTIME' refuses",
+      "passed": true
+    },
+    {
+      "name": "record kind='other' refuses",
+      "passed": true
+    },
+    {
+      "name": "record expected_stderr_sha256='0000000000000000000000000000000000000000000000000000000000000000' refuses",
+      "passed": true
+    },
+    {
+      "name": "record label='../sample' refuses",
+      "passed": true
+    },
+    {
+      "name": "missing record argv",
+      "passed": true
+    },
+    {
+      "name": "missing record clock",
+      "passed": true
+    },
+    {
+      "name": "missing record expected_stderr_sha256",
+      "passed": true
+    },
+    {
+      "name": "missing record forced_cleanup",
+      "passed": true
+    },
+    {
+      "name": "missing record kind",
+      "passed": true
+    },
+    {
+      "name": "missing record label",
+      "passed": true
+    },
+    {
+      "name": "missing record normal_exit",
+      "passed": true
+    },
+    {
+      "name": "missing record pipes",
+      "passed": true
+    },
+    {
+      "name": "missing record returncode",
+      "passed": true
+    },
+    {
+      "name": "missing record sample_start_ns",
+      "passed": true
+    },
+    {
+      "name": "missing record sampler_pid",
+      "passed": true
+    },
+    {
+      "name": "missing record sampler_reap_observation_ns",
+      "passed": true
+    },
+    {
+      "name": "missing record target_pid",
+      "passed": true
+    },
+    {
+      "name": "extra record field",
+      "passed": true
+    },
+    {
+      "name": "missing pipe eof",
+      "passed": true
+    },
+    {
+      "name": "missing pipe eof_processing_complete_ns",
+      "passed": true
+    },
+    {
+      "name": "missing pipe first_read_zero_ns",
+      "passed": true
+    },
+    {
+      "name": "missing pipe raw_hex",
+      "passed": true
+    },
+    {
+      "name": "missing pipe retained_bytes",
+      "passed": true
+    },
+    {
+      "name": "missing pipe sha256",
+      "passed": true
+    },
+    {
+      "name": "missing pipe total_bytes",
+      "passed": true
+    },
+    {
+      "name": "pipe eof=False",
+      "passed": true
+    },
+    {
+      "name": "pipe first_read_zero_ns=100",
+      "passed": true
+    },
+    {
+      "name": "pipe first_read_zero_ns=99",
+      "passed": true
+    },
+    {
+      "name": "pipe first_read_zero_ns=True",
+      "passed": true
+    },
+    {
+      "name": "pipe eof_processing_complete_ns=119",
+      "passed": true
+    },
+    {
+      "name": "pipe eof_processing_complete_ns=201",
+      "passed": true
+    },
+    {
+      "name": "pipe retained_bytes=True",
+      "passed": true
+    },
+    {
+      "name": "pipe retained_bytes=1",
+      "passed": true
+    },
+    {
+      "name": "pipe total_bytes=8193",
+      "passed": true
+    },
+    {
+      "name": "pipe sha256='000000000000000000000000000000000000000",
+      "passed": true
+    },
+    {
+      "name": "pipe raw_hex='53616D706C696E672070726F636573732031323",
+      "passed": true
+    },
+    {
+      "name": "any stdout refuses",
+      "passed": true
+    },
+    {
+      "name": "inclusive1800ms end accepts",
+      "passed": true
+    },
+    {
+      "name": "1800ms plus1ns refuses",
+      "passed": true
+    },
+    {
+      "name": "window sample_start_ns mismatch",
+      "passed": true
+    },
+    {
+      "name": "window sample_end_ns mismatch",
+      "passed": true
+    },
+    {
+      "name": "window post_start_ns mismatch",
+      "passed": true
+    },
+    {
+      "name": "window reap_observation_ns mismatch",
+      "passed": true
+    },
+    {
+      "name": "window sample_end_ns mismatch",
+      "passed": true
+    },
+    {
+      "name": "invalid report path 'relative'",
+      "passed": true
+    },
+    {
+      "name": "invalid report path '/bad\\npath'",
+      "passed": true
+    },
+    {
+      "name": "invalid report path '/bad\\rpath'",
+      "passed": true
+    },
+    {
+      "name": "invalid report path '/bad\\x00path'",
+      "passed": true
+    },
+    {
+      "name": "invalid report path '/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "passed": true
+    },
+    {
+      "name": "invalid target True",
+      "passed": true
+    },
+    {
+      "name": "invalid target 0",
+      "passed": true
+    },
+    {
+      "name": "invalid target -1",
+      "passed": true
+    },
+    {
+      "name": "invalid target '123'",
+      "passed": true
+    },
+    {
+      "name": "noncanonical argv PID 0123",
+      "passed": true
+    },
+    {
+      "name": "noncanonical argv PID +123",
+      "passed": true
+    },
+    {
+      "name": "noncanonical argv PID 123x",
+      "passed": true
+    },
+    {
+      "name": "binding drift sample-status-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "binding drift sample-status-contract.md",
+      "passed": true
+    },
+    {
+      "name": "binding drift sample-status-clarifications.md",
+      "passed": true
+    },
+    {
+      "name": "binding drift current-postreport-sample-status-design-schema-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "binding drift current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "8192 keeps bounded prefix/count",
+      "passed": true
+    },
+    {
+      "name": "8192 overflow sticky",
+      "passed": true
+    },
+    {
+      "name": "8192 successful finalizers precede ordinary reap",
+      "passed": true
+    },
+    {
+      "name": "8193 keeps bounded prefix/count",
+      "passed": true
+    },
+    {
+      "name": "8193 overflow sticky",
+      "passed": true
+    },
+    {
+      "name": "8193 overflow adapter refuses retained row",
+      "passed": true
+    },
+    {
+      "name": "8193 refuses premature ordinary reap",
+      "passed": true
+    },
+    {
+      "name": "8193 forced capture refuses",
+      "passed": true
+    },
+    {
+      "name": "12289 keeps bounded prefix/count",
+      "passed": true
+    },
+    {
+      "name": "12289 overflow sticky",
+      "passed": true
+    },
+    {
+      "name": "12289 overflow adapter refuses retained row",
+      "passed": true
+    },
+    {
+      "name": "12289 refuses premature ordinary reap",
+      "passed": true
+    },
+    {
+      "name": "12289 forced capture refuses",
+      "passed": true
+    },
+    {
+      "name": "actual row matching status accepts None",
+      "passed": true
+    },
+    {
+      "name": "adapter bool start refuses",
+      "passed": true
+    },
+    {
+      "name": "adapter post-spawn start refuses",
+      "passed": true
+    },
+    {
+      "name": "adapter guard reap_after_finalizers",
+      "passed": true
+    },
+    {
+      "name": "adapter guard setup_error",
+      "passed": true
+    },
+    {
+      "name": "adapter guard io_errors",
+      "passed": true
+    },
+    {
+      "name": "adapter guard callback_errors",
+      "passed": true
+    },
+    {
+      "name": "adapter guard exit_refusals",
+      "passed": true
+    },
+    {
+      "name": "adapter guard forced_actions",
+      "passed": true
+    },
+    {
+      "name": "adapter guard cleanup_decided",
+      "passed": true
+    },
+    {
+      "name": "adapter guard forced_cleanup",
+      "passed": true
+    },
+    {
+      "name": "adapter guard returncode",
+      "passed": true
+    },
+    {
+      "name": "adapter guard spawn_returned_ns",
+      "passed": true
+    },
+    {
+      "name": "adapter guard argv",
+      "passed": true
+    },
+    {
+      "name": "adapter guard argv",
+      "passed": true
+    },
+    {
+      "name": "adapter channel guard endcapture_abandoned",
+      "passed": true
+    },
+    {
+      "name": "adapter channel guard retention_validFalse",
+      "passed": true
+    },
+    {
+      "name": "adapter channel guard limit_exceededTrue",
+      "passed": true
+    },
+    {
+      "name": "adapter channel guard retention_limitNone",
+      "passed": true
+    },
+    {
+      "name": "adapter channel guard retention_limit8191",
+      "passed": true
+    },
+    {
+      "name": "adapter missing retention limit",
+      "passed": true
+    },
+    {
+      "name": "adapter shorter buffer than retained count",
+      "passed": true
+    },
+    {
+      "name": "adapter missing channel",
+      "passed": true
+    },
+    {
+      "name": "sampler nongroup kill refuses before signal",
+      "passed": true
+    },
+    {
+      "name": "actual row matching status accepts 8192",
+      "passed": true
+    },
+    {
+      "name": "8193 expected status refuses before spawn",
+      "passed": true
+    },
+    {
+      "name": "sampler live nongroup kill refuses",
+      "passed": true
+    },
+    {
+      "name": "failed tick makes sampler refusal sticky",
+      "passed": true
+    },
+    {
+      "name": "failed tick row refuses record",
+      "passed": true
+    },
+    {
+      "name": "default helper keeps original reap and unbounded disk policy",
+      "passed": true
+    },
+    {
+      "name": "failed EOF finalizer withholds ordinary reap",
+      "passed": true
+    },
+    {
+      "name": "cleanup reap remains refused",
+      "passed": true
+    },
+    {
+      "name": "one EOF with descendant-held second writer withholds poll",
+      "passed": true
+    },
+    {
+      "name": "both successful finalizers permit first returning poll",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "native_spelling_verified": false,
+  "original_gate_passed": false,
+  "release_accepted": false
+}

@@ -242,8 +242,8 @@ def tool_snapshot(path):
     return metadata
 
 
-def collect_sample(pump,*,label,target_pid,report,root,environment,deadline_ns,watched,allow_stderr):
-    """I share this exact collector with the future same-job native control."""
+def start_sample(pump,*,label,target_pid,report,root,environment,deadline_ns,watched,allow_stderr):
+    """I share my exact pre-validation launch with positive and negative controls."""
     argv=status.argv_for(target_pid,str(report.path))
     for name in watched:io.healthy(pump,name,empty_stderr=name not in allow_stderr)
     report.require_absent()
@@ -253,6 +253,13 @@ def collect_sample(pump,*,label,target_pid,report,root,environment,deadline_ns,w
     row=pump.spawn(label,argv,cwd=root,env=environment,reap_after_finalizers=True,
         retention_limits=dict(stdout=status.LIMIT,stderr=status.LIMIT))
     deadline=min(start+phase.SAMPLE_NS,deadline_ns)
+    return row,start,deadline
+
+
+def collect_sample(pump,*,label,target_pid,report,root,environment,deadline_ns,watched,allow_stderr):
+    """I share this exact collector with the future same-job native control."""
+    row,start,deadline=start_sample(pump,label=label,target_pid=target_pid,report=report,root=root,
+        environment=environment,deadline_ns=deadline_ns,watched=watched,allow_stderr=allow_stderr)
     try:
         io.wait_for(pump,lambda:pump.done(label),deadline,watched=[*watched,label],
                     allow_stderr=[*allow_stderr,label])

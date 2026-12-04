@@ -1,0 +1,141 @@
+{
+  "kind": "native_alarm_partial_source_checkpoint",
+  "previous_checkpoint": "5dd84c156ddf5ef34c6f0f6336154d43ec7a0cc0",
+  "product_source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "reviews": [
+    {
+      "kind": "current-postreport-alarm-control-design-fixed-1298",
+      "review": "current-postreport-alarm-control-design-fixed-1298-review.json",
+      "review_sha256": "59ff39ac6371510402c5807c4fad98e42035dc24a276dec8239db5576ceccdb5",
+      "invocation": "current-postreport-alarm-control-design-fixed-1298-invocation.json",
+      "invocation_sha256": "1b6281d51d4ef54b118815d18be817d1f8b3815f84630bc79257e40e6ad29a21",
+      "verdict": "approve",
+      "scope": "Design-only re-review of the revised alarm-control-contract.md against the first rejected review (current-postreport-alarm-control-design-1298-review.json). I read PERSONA.md and the full contract. I cross-checked the product_controller.collect_sample (245-268), sample_status.validate/_record_from_row/record_from_row (93-167), fixture_checks.death_bound/clean_finish/bind_negative_lifecycle (20-148) and the SAMPLE_NS/POST_NS/ADMISSION_NS constants. I used Read/Grep only and executed nothing. Both blocking gaps and all four advisories from the first review are closed in the text. The explicit narrow launch refactor does not weaken the approved guarantees, provided the implementation review checks the conditions below. This approval covers design text only. It gives no implementation, native, whole-main, acceptance, cost, adoption or release approval.",
+      "advisories": [
+        {
+          "severity": "advisory",
+          "file": "alarm-control-contract.md (refactor paragraph vs product_controller.py:245-268)",
+          "problem": "The refactor is acceptable as written. The replaced section is only argv, healthy, require_absent, start stamp, spawn and deadline. The tail is untouched: try, wait_for, capture_complete, record_from_row, open_after_sampler and the except branch with _retain_exit_exception. The risk is in the helper boundary. The order healthy -> require_absent -> start stamp -> spawn must stay exact. The start stamp must stay before spawn. The deadline must stay min(start+SAMPLE_NS, deadline_ns) for the product. The helper must return row, start and deadline, with the same exception and cancellation behavior as the inline code. The comment at 251-252 says spawn must stay inside the caller's refusal guard so a stored child is never lost.",
+          "requested_change": "At implementation review, require an exact diff showing that the inverse projection (helper inlined back) reproduces the original lines 247-255 token for token. Require the original strict tests to pass unchanged, including spawn-failure and post-store cancellation cases. Require that the negative caller wraps the same post-spawn retain-and-raise guard around everything between spawn and terminal state, except that a StatusRefusal from the strict attempt is retained as data."
+        },
+        {
+          "severity": "advisory",
+          "file": "alarm-control-contract.md (strict_attempt paragraph vs sample_status.py:162-167)",
+          "problem": "The contract says no other exception may become a strict refusal. The unchanged record_from_row already converts KeyError, IndexError, TypeError, ValueError, UnicodeError and OverflowError into StatusRefusal('I refuse malformed owned sampler row data.'). It also raises StatusRefusal for setup, I/O, callback and exit errors, for a missing finalizer policy, and for overflow or incomplete capture. The negative schema already forbids those same conditions. A malformed or errored row could therefore be recorded as a strict refusal instead of refusing the whole control.",
+          "requested_change": "State the order explicitly. Build and validate the death_control_sampler_v1 raw custody first. Any row condition the negative schema forbids refuses the control. Only after that succeeds, call record_from_row and retain accepted or refusal_text. The final reader must rederive both in that order. Add inverse tests where a malformed or errored row refuses the control and is not retained as strict_attempt.accepted=false."
+        },
+        {
+          "severity": "advisory",
+          "file": "alarm-control-contract.md (2-second schedule)",
+          "problem": "The 2-second bound runs from pre-query outer start to zombie-query outer end. The sampler window is up to 1800 ms and the pre and zombie queries have their own budgets. A slow pre or zombie query could make a legitimate run refuse. That fails closed, but it may waste a native attempt.",
+          "requested_change": "No contract change. Record in the implementation review that the target dies near 100 ms, so the sampler normally exits early. A native refusal for lateness is a valid outcome. It must not trigger a retry, a wider bound or a fallback."
+        },
+        {
+          "severity": "advisory",
+          "file": "alarm-control-contract.md (report mode)",
+          "problem": "The three-outcome negative report mode needs a new ReportFile path. Existing open_after_sampler is called only after strict success, and require_absent runs before spawn. The contract leaves require_absent before spawn in place through the shared launch, so a stale report still refuses.",
+          "requested_change": "At implementation review, check that the absent-after-sampler and absent-after-close rechecks are new methods and not changes to the positive path. The positive collect_sample report behavior must remain byte-identical in its tail."
+        }
+      ],
+      "remaining_gates": [
+        "Actual restricted implementation review of the alarm-control change: exact inverse-projection diff of collect_sample, new launch helper, death_control_sampler_v1 builder, alarm lifecycle binder and negative report mode, plus all original strict tests",
+        "Approved exact-byte binding of this contract and its approving review/invocation into a digest-checked record that the controller verifies before the negative path can run",
+        "Separate same-job native positive live control: exact singular '1 second' spelling, strict 3-line status, empty stdout, exit 0, valid report and exact status",
+        "Native death control itself, with Apple negative output not assumed: mid-sample live query, acknowledged 100 ms timer, NOTE_EXIT inside the sampler bracket, SIGALRM status 14 on reap, zombie, ESRCH absence, clean finish",
+        "Native owned zombie and post-reap absence lifecycle control",
+        "Native wrong-parent, wrong-path and wrong-generation controls",
+        "Nonfatal-handler policy-incompatible control",
+        "Sampler-timeout and forced-cleanup control (owned processes only)",
+        "Held-writer control and native kernel, clock and cancellation coverage",
+        "Same-job source/tool/provider/OS-SDK identity records before the control and again before the product, with equality",
+        "Whole-main observer implementation review before workflow installation or hosted execution",
+        "Fatal main / entry-point review",
+        "Pre-import reviewed manifest and import-binding closure",
+        "Independent artifact reader review",
+        "All acceptance, cost, adoption and release flags stay false. No retry or fallback. Original deadlines stay. All 55 commitments and the three #1322 paths stay in 5.1"
+      ]
+    },
+    {
+      "kind": "current-postreport-alarm-implementation-fixed-1298",
+      "review": "current-postreport-alarm-implementation-fixed-1298-review.json",
+      "review_sha256": "001c48861909a87d8824cb7d6f9f9941b0f904db0b6eb17e8410bf1e58695525",
+      "invocation": "current-postreport-alarm-implementation-fixed-1298-invocation.json",
+      "invocation_sha256": "0975fcbd5772b7601ec103768bdfad92444cdc8a7588db7ed708f009f5972528",
+      "verdict": "approve",
+      "scope": "Source re-review (Read/Grep only, nothing executed) of the corrected PARTIAL #1298 default-alarm control against the earlier rejection. I read docs/PERSONA.md, the rejected review, death_sampler.py in full, native_controller.py alarm_fixture_control and its sibling controls, check_native_alarm_control.py and check_alarm_data.py in full, and the relevant parts of controller_io, process_pump and controller_owner. I also read the pins JSON and the BINDING_SHA references.\n\nBlocker closure (raw custody): closed by reading. bind_finalized (death_sampler.py:83-120) selects exactly one 'sample' row from the manifest. It binds pid, argv, returncode and terminal_ns by exact type and value. It requires capture_complete True, setup_error None, and empty forced_actions, io_errors and callback_errors. For both channels it binds the file path (owner dir/sample.<name>), sha256 and bytes to the raw record's total and retained counts. It binds EOF, retention_valid and the first-zero and finalizer stamps to the channel state. It then independently opens the file with NOFOLLOW, NONBLOCK and CLOEXEC, requires a regular single-link file at most 8192 bytes, checks stable fstat before and after, and verifies the exact length and hash. native_controller.py:753-755 calls it after check_owner_manifest, publication readback and the rederived-row comparison. The manifest check at controller_io.py:44-64 covers only the manifest, not the stream files, so this is the first independent file-byte check. The strict and code-1 flows assert metadata plus raw hashes (check_native_alarm_control.py:186-192). The 'status-file' case mutates the retained stderr at the same length before finalization and expects refusal. check_alarm_data refuses tampering of stdout and stderr digest and byte count, pid, boolean pid, returncode, argv, path, finalizer stamp, the complete flag, a duplicate row, and post-finalization byte change.\n\nAdvisory closures: the implementation-added prequery-to-launch bound is gone (native_controller.py:704 now only requires the sampler not already terminal). note.after < sample_end is checked at 716, before the zombie, reap and absence phases. The model matrix now includes stale, late-created and replaced reports, signalled returncode, overflow with the 8193/8192 proof, cancel, and sampler Popen failure with the original cause. The launch refactor, strict tail and sample_status.py are unchanged by the inverse and prefix tests.\n\nI found no new blocking defects. This is not native, whole-main or execution approval.",
+      "advisories": [
+        {
+          "severity": "advisory",
+          "file": "death_sampler.py:101; native_controller.py:684-690,755",
+          "problem": "bind_finalized requires directory==directory.resolve(strict=True). alarm_fixture_control passes pump.directory, which is Path(output)/'capture', and OwnedPump (process_pump.py:78) does not resolve it. The control never resolves output either (unlike product_controller.py:284). A caller-supplied output below a symlinked prefix, such as macOS /var or /tmp, would pass every earlier step and then refuse here, after the single native attempt has run. The check fails closed, and the Linux pipe models cannot exercise it.",
+          "requested_change": "Resolve output with strict=True before mkdir, as the product path does, or require and test a realpath output at the entry point. Say in the whole-main review that the alarm control needs a realpath output directory."
+        },
+        {
+          "severity": "advisory",
+          "file": "alarm-pre-source-pins.json",
+          "problem": "No script reads the pins file or compares it with git. check_alarm_data compares current files against the self-asserted snapshots and the sample_status.py hash from the design invocation. The git show/rev-parse results (blobs 84a29fe\u2026, 103c5d9\u2026, 9c61ef6\u2026, e0dc1d8\u2026) are recorded claims that I cannot reproduce with Read/Grep. I did confirm that the BINDING_SHA constant in death_sampler.py:9 matches the pins file's alarm_binding_sha256. I did not recompute either hash.",
+          "requested_change": "Have the next gate with a shell recompute the Git blob SHA1 and SHA256 of each snapshot against `git show 5dd84c156dd:<path>`, and the alarm binding SHA256. Attach a passing check_native_alarm_control and check_alarm_data run. I executed nothing, including the 72-run and 4896-check replay."
+        },
+        {
+          "severity": "advisory",
+          "file": "check_native_alarm_control.py:147-154",
+          "problem": "The early-sample and late-note expectations depend on modeled timing. Early-sample needs the 50 ms sampler to stay live through the mid-query and arm, or the earlier 'already terminal' requires fire first. I traced the model and expect both cases to hit the 'exit note outside the negative sampler bracket' text, but I could not run them. For status-file I traced the mutation happening before the original finish_owned. The manifest hash then matches the mutated file and the failure comes from bind_finalized, as the test expects.",
+          "requested_change": "Treat a passing run as the evidence for these reason strings. If a reason string drifts at run time, fix the model timing and do not relax the assertion."
+        },
+        {
+          "severity": "advisory",
+          "file": "native_controller.py:770 and check_native_alarm_control.py",
+          "problem": "The alarm control reuses the owner.UnclosedOwnership and ControllerInterrupted logic from the identity and live controls. No alarm-specific UnclosedOwnership model exists. You disclosed this. The cancel and sample-spawn models, plus the 57 unchanged product controls, cover the shared mechanism by reading.",
+          "requested_change": "Keep fatal-main and unclosed-owner coverage as a gate before whole-main approval."
+        }
+      ],
+      "remaining_gates": [
+        "Attached passing runs of check_native_alarm_control, check_alarm_data and the unchanged original 57 product controls, plus machine comparison of the snapshots with 5dd84c156dd blobs and of the binding SHA. I executed none of these.",
+        "Actual native positive same-job live control: exact '1 second' spelling, strict status, empty stdout, exit 0, valid report",
+        "Actual native default-alarm death control: mid-sample live query, acknowledged 100 ms timer, NOTE_EXIT inside the sampler bracket, SIGALRM 14, zombie, ESRCH absence. No retry, wider bound or fallback after a timing refusal",
+        "Native owned zombie and post-reap absence lifecycle control",
+        "Native wrong-parent, wrong-path and wrong-generation controls",
+        "Nonfatal-handler policy-incompatible control",
+        "Forced-sampler and sampler-timeout control on owned processes only",
+        "Held-writer control, and native kernel, clock and cancellation coverage including alarm unclosed-owner and fatal-main",
+        "Same-job source, tool, provider and OS-SDK identity records with equality before the control and the product",
+        "Whole-main observer implementation review, including realpath output handling for the alarm control",
+        "Fatal main and entry-point review",
+        "Pre-import manifest and import-binding closure (importdigest)",
+        "Independent artifact reader and CLI review, workflow and same-job qualification",
+        "All descriptive, acceptance, cost, adoption and release flags stay false; all 55 commitments and the three #1322 paths stay in 5.1"
+      ]
+    }
+  ],
+  "replay": "native-alarm-replay.json",
+  "replay_sha256": "7178b15496c1015dc1dd39532410696780b09e143ffbf0e1f37d13726112c381",
+  "runs_count": 72,
+  "checks_count": 5160,
+  "mode_outputs_identical_per_suite": true,
+  "current_reviewed_and_replayed_source_hashes_verified": true,
+  "retained_output_hashes_verified": true,
+  "before_fix_source_substitutions": {
+    "death_sampler.py": "native-alarm-before-review-fixes/death_sampler.py.txt",
+    "native_controller.py": "native-alarm-before-review-fixes/native_controller.py.txt",
+    "check_native_alarm_control.py": "native-alarm-before-review-fixes/check_native_alarm_control.py.txt",
+    "check_alarm_data.py": "native-alarm-before-review-fixes/check_alarm_data.py.txt"
+  },
+  "before_fix_replay": "native-alarm-replay-before-review-fixes.json",
+  "before_fix_replay_sha256": "020c5c4cd514ee578d09b9b2af6b2f8ef197675db80c75c5e8f20950af1b384b",
+  "source_pin_verification": "alarm-pre-source-verification.json",
+  "source_pin_verification_sha256": "eae03223540457e09a7fde911353c41cc1b9cca89e52929c5675e6c023d3c06c",
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "whole_main_implemented": false,
+  "whole_main_reviewed": false,
+  "workflow_installed": false,
+  "native_execution_approved": false,
+  "descriptive_raw_report_valid": false,
+  "accepted_interior_postreport": false,
+  "accepted_cleanup_cost": false,
+  "accepted_cpu_attribution": false,
+  "accepted_speedup": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

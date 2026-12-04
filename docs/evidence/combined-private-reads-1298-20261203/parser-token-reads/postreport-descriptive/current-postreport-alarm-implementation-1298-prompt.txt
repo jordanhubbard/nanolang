@@ -1,0 +1,30 @@
+Review my new PARTIAL default-alarm negative control IMPLEMENTATION for #1298 against the actual approved alarm-control-contract.md and design re-review advisories. Read docs/PERSONA.md and contract/review/new code/tests in full, reached dependencies as needed. Read/Glob/Grep ONLY; no shell/execution/edits/MCP/network/nested agents/delegation. This is partial implementation source review, NOT native or whole-main/execution approval.
+
+Changed production observer source: product_controller.start_sample factors ONLY the original collect_sample launch prefix, same bytes/order/start-before-spawn/caps/finalizer-reap/deadline; collect_sample delegates and its strict try/refusal/report tail remains byte-identical. sample_status.py is entirely unchanged. Before source snapshots and check_alarm_data assert exact whole-function inverse projection, untouched strict source, and old live-lifecycle/report source prefixes.
+
+death_sampler.py binds exact approved contract/review/invocation and builds distinct exact negative schema. It rejects malformed/error/forced/late/uncapped/unfinished raw custody BEFORE calling unchanged strict record_from_row; only its StatusRefusal becomes explicit strict_attempt data. No relaxed validator. Negative natural sampler code must be >=0 (<=255), no signal/cleanup. Negative kind is rejected by positive status. observer_file.NegativeReportFile adds explicit absent/present/refusal handling without changing positive methods. fixture_checks.bind_alarm_lifecycle is new; existing live binder/death_bound remain byte-identical. It binds pre/mid/zombie/absence to one topology/generation and distinct query helpers, exact alarm arm/note/reap14/cleanfinish and strict schedules.
+
+native_controller.alarm_fixture_control calls exact bound design before context, uses actual concrete owner, default fixture, armed10ms parent coverage, pre/live query, shared sampler launcher, mid live samegeneration query within100ms spawnreturn, acknowledged100ms timer, actual child NOTE_EXIT inside sampler bracket and native full zombie/post-refusal, parentreap14/ESRCHabsence/cleanfinish. It retains raw status/report custody even when strict status refuses, finalizes/publishes/readbacks concrete owner, rederives negative record, rechecks report and context, preserves interruption/fatal ownership. All stack/acceptance/cost/adoption/release flags false. No attach/actualduration claim. Strict positive native live sample/report/status remains independently mandatory. No native attempts occurred.
+
+Tests use real readers/protocol/owner/publication/pipes and modeled Popen/native packets/timers/signals/queues, prepared context stubbed. Two full positive data flows: exact strictstatus with present report, and natural code1/statusrefusal with repeated report absence. Failures: mid-generation, samplerterminal beforedeath, wrongwaitstatus, stopped/absent post-child, early/late note, late sampler and finalcontext error; must match intendedcause and retain manifest+cleanup/closedowner. Puredata tests inverse malformedrawguard vs strict call (spyassertnevercalled), error propagation, lifecycleorder/topology/generation/wait, invalid/replaced/late report, changedcontract/review/binding. No local C compile/preprocess or native helper/product/sampler executed. Target death near100ms is expected, but timing refusal is valid and grants no retry/wider bound/fallback.
+
+Find concrete blockers: raw schema/ownedcustody, generation/clocks, sourceinverse, phase-safe cleanup and exceptionpriority, status/reportpositive weakening, tests missing actual boundaries/falseclaims. Retain wholemain/native matrix/forcedsampler/heldwriter/kernel controls, fatalmain/importdigest/reader/CLI/workflow/samejob qualification as gates. Read against exact approved contract, not an invented native Apple output. Relevant files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+alarm-control-contract.md
+alarm-control-contract-binding.json
+current-postreport-alarm-control-design-fixed-1298-review.json
+current-postreport-alarm-control-design-fixed-1298-invocation.json
+death_sampler.py
+native_controller.py
+product_controller.py
+sample_status.py
+observer_file.py
+fixture_checks.py
+fixture_protocol.py
+controller_io.py
+controller_owner.py
+process_pump.py
+check_native_alarm_control.py
+check_alarm_data.py
+product-controller.before-alarm-launch.py.txt
+fixture-checks.before-alarm.py.txt
+observer-file.before-alarm.py.txt

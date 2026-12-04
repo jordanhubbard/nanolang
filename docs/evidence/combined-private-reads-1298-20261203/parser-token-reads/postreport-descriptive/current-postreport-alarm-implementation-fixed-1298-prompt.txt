@@ -1,0 +1,30 @@
+Re-review my corrected PARTIAL #1298 alarm implementation after current-postreport-alarm-implementation-1298 rejected it. Read docs/PERSONA.md, the rejected review, changed code/tests in full and reached dependencies as needed. Read/Glob/Grep ONLY, no shell/execution/edits/MCP/network/nested agents/delegation. No native/whole-main/execution approval is sought.
+
+Blocking raw-custody gap: death_sampler.bind_finalized selects exactly one sample row from the concrete owner's actual published/readback manifest, binds exact typed PID/argv/returncode/terminal, clean capture/errors/forced flags, both channels' filepaths/hash/bytes against raw negative record, EOF/count/finalizer fields. It independently opens NOFOLLOW/NONBLOCK/CLOEXEC retained regular single-link streams bounded8192, checks stable metadata and exact lengths/hashes. native_controller calls it after actual owner check/readback plus rederived row comparison. Both strict/code1 body flows assert metadata+raw hashes. Full-body equal-length retained stderr mutation before ownerfinalization must refuse. Puredata controls tamper stdout/stderr digest/count, pid/boolpid, rc, argv, path, finalizer, complete flag, duplicate sample and actual post-finalization file bytes.
+
+I remove the implementation-added prequery->launch bound and rely on approved schedule. I explicitly check note.after < sample_end before zombie/reap/absence; early-sample and late-note now assert that exact cause. I expand full actual-body models: stale report before sampler, late-created absent report, replaced present report, signal -15, live8193overflow with8192prefix/totalproof, deferredSIGTERM at stored midquery Popen and sampler Popen failure with actual SpawnSetupError/originalcause. No native runs. Existing original 57 product controls are rerun unchanged including pending/stored sampler cancellation, actual compiler pre-store Popen failure and unclosed-owner/fatal retention. No dedicated alarm UnclosedOwnership model is added; native/fatal-main remains gated.
+
+I retain pre-fix sources and72run/4896-check replay. alarm-pre-source-pins.json records actual read-only git show/rev-parse comparisons: all3before-snapshots and strictsample_status match exact 5dd84c156dd blobs; Git blob SHA1 is independently reconstructed andSHA256 pinned, alarm bindingconstant comparedwithactualJSON bytes. check_alarm_data tests exactwholecollector inverse and unchanged strict tail/status/livebinder/report prefixes. The strict bytes and fixed designbinding remain unchanged. Design approval covers onlycontract. Remaining wholemain/native controls/samejob/fatalimportreader/CLI/WF qualification gates stay. All descriptive/cost/adoption/release flags false; no retries/fallback.
+
+Assess blocker closure and new substantive defects; keep integration/native advisories explicit. Files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-alarm-implementation-1298-review.json
+alarm-pre-source-pins.json
+alarm-control-contract.md
+alarm-control-contract-binding.json
+current-postreport-alarm-control-design-fixed-1298-review.json
+current-postreport-alarm-control-design-fixed-1298-invocation.json
+death_sampler.py
+native_controller.py
+product_controller.py
+sample_status.py
+observer_file.py
+fixture_checks.py
+fixture_protocol.py
+controller_io.py
+controller_owner.py
+process_pump.py
+check_native_alarm_control.py
+check_alarm_data.py
+product-controller.before-alarm-launch.py.txt
+fixture-checks.before-alarm.py.txt
+observer-file.before-alarm.py.txt

@@ -97,3 +97,33 @@ class ReportFile:
         try:close_descriptor(descriptor)
         except BaseException as error:
             self.close_error=repr(error);raise
+
+
+class NegativeReportFile(ReportFile):
+    """I retain a negative report or repeated absence; I never parse a stack."""
+    def __init__(self,path,limit):
+        super().__init__(path,limit)
+        self.negative_state=None;self.absence_rechecked_after_finalization=False
+
+    def after_negative_sampler(self):
+        require(self.negative_state is None,'I refuse a repeated negative report check')
+        if os.path.lexists(self.path):
+            self.open_after_sampler();self.negative_state='present'
+        else:
+            self.require_absent();self.negative_state='absent-after-sampler'
+        return self.negative_state
+
+    def read_negative_after_fixture(self):
+        require(self.negative_state is not None,'I require my post-sampler negative report check')
+        if self.negative_state=='present':return self.read()
+        self.require_absent();return None
+
+    def verify_negative_after_finalization(self):
+        require(self.negative_state is not None,'I require my post-sampler negative report check')
+        if self.negative_state=='present':self.verify_after_finalization()
+        else:
+            self.require_absent();self.absence_rechecked_after_finalization=True
+
+    def negative_evidence(self):
+        return dict(mode=self.negative_state,absence_rechecked_after_finalization=self.absence_rechecked_after_finalization,
+            report=self.evidence(),descriptive_raw_report_valid=False)

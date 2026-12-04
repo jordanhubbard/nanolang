@@ -1,0 +1,486 @@
+{
+  "kind": "alarm_negative_data_and_launch_inverse_controls",
+  "count": 119,
+  "controls": [
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled alarm-command pipe write",
+      "passed": true
+    },
+    {
+      "name": "alarm owner closes None",
+      "passed": true
+    },
+    {
+      "name": "all modeled alarm processes are reaped",
+      "passed": true
+    },
+    {
+      "name": "new alarm binder executes",
+      "passed": true
+    },
+    {
+      "name": "default alarm death lies inside attempted-command bracket",
+      "passed": true
+    },
+    {
+      "name": "exact SIGALRM owner wait status",
+      "passed": true
+    },
+    {
+      "name": "post-query proves full zombie",
+      "passed": true
+    },
+    {
+      "name": "post-reap query proves absence",
+      "passed": true
+    },
+    {
+      "name": "strict status retains its exact result",
+      "passed": true
+    },
+    {
+      "name": "distinct negative status schema",
+      "passed": true
+    },
+    {
+      "name": "strict validator rejects negative record kind",
+      "passed": true
+    },
+    {
+      "name": "negative kind is never positive status",
+      "passed": true
+    },
+    {
+      "name": "report mode remains separate",
+      "passed": true
+    },
+    {
+      "name": "negative report custody reverified",
+      "passed": true
+    },
+    {
+      "name": "raw query bodies match final retained custody",
+      "passed": true
+    },
+    {
+      "name": "all four native queries occur",
+      "passed": true
+    },
+    {
+      "name": "fixture protocol binds published actual owner",
+      "passed": true
+    },
+    {
+      "name": "root-parent coverage is armed",
+      "passed": true
+    },
+    {
+      "name": "every natural row is unforced",
+      "passed": true
+    },
+    {
+      "name": "exact executable inventory",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before and after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "shared launch inlines to exact original bytes",
+      "passed": true
+    },
+    {
+      "name": "exact whole-collector inverse projection",
+      "passed": true
+    },
+    {
+      "name": "strict collector tail remains byte identical",
+      "passed": true
+    },
+    {
+      "name": "entire strict status source remains byte identical",
+      "passed": true
+    },
+    {
+      "name": "original live behavior source prefix unchanged fixture_checks.py",
+      "passed": true
+    },
+    {
+      "name": "original live behavior source prefix unchanged observer_file.py",
+      "passed": true
+    },
+    {
+      "name": "actual design contract binding verifies",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: bool returncode",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: bool returncode",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: signal returncode",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: signal returncode",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: missing returncode",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: missing returncode",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: missing finalizer policy",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: missing finalizer policy",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: setup error",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: setup error",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: I/O error",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: I/O error",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: callback error",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: callback error",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: exit refusal",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: exit refusal",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: forced action",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: forced action",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: cleanup decision",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: cleanup decision",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: forced cleanup",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: forced cleanup",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: late terminal",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: late terminal",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: missing terminal",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: missing terminal",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: reap before spawn return",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: reap before spawn return",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: missing EOF",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: missing EOF",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: missing finalizer",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: missing finalizer",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: reap before finalizer",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: reap before finalizer",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: overflow",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: overflow",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: invalid retention",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: invalid retention",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: wrong cap",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: wrong cap",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: truncation",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: truncation",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: wrong stream schema",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: wrong stream schema",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: wrong argv",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: wrong argv",
+      "passed": true
+    },
+    {
+      "name": "raw refusal before strict attempt: invalid label",
+      "passed": true
+    },
+    {
+      "name": "no strict attempt on malformed raw row: invalid label",
+      "passed": true
+    },
+    {
+      "name": "unexpected strict error propagates",
+      "passed": true
+    },
+    {
+      "name": "nonzero natural exit retains strict refusal only after sound capture",
+      "passed": true
+    },
+    {
+      "name": "actual alarm lifecycle baseline",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses changed mid generation",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses changed zombie generation",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses changed absent parent generation",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses wrong kind",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses nonfatal kind",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses wrong arm",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses wrong signal",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses reused helper",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses changed path",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses early zombie query",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses late zombie query",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses late mid query",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses absent before reap",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses finish before absent",
+      "passed": true
+    },
+    {
+      "name": "alarm lifecycle refuses wrong finish",
+      "passed": true
+    },
+    {
+      "name": "explicit negative report absence",
+      "passed": true
+    },
+    {
+      "name": "absence rechecked after finalization",
+      "passed": true
+    },
+    {
+      "name": "late-created report refuses absent mode",
+      "passed": true
+    },
+    {
+      "name": "explicit negative report presence",
+      "passed": true
+    },
+    {
+      "name": "replaced report refuses after finalization",
+      "passed": true
+    },
+    {
+      "name": "invalid negative report refuses empty",
+      "passed": true
+    },
+    {
+      "name": "invalid negative report refuses symlink",
+      "passed": true
+    },
+    {
+      "name": "invalid negative report refuses hardlink",
+      "passed": true
+    },
+    {
+      "name": "invalid negative report refuses directory",
+      "passed": true
+    },
+    {
+      "name": "invalid negative report refuses oversize",
+      "passed": true
+    },
+    {
+      "name": "alarm binding refuses changed alarm-control-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "alarm binding refuses changed alarm-control-contract.md",
+      "passed": true
+    },
+    {
+      "name": "alarm binding refuses changed current-postreport-alarm-control-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "alarm binding refuses changed current-postreport-alarm-control-design-fixed-1298-invocation.json",
+      "passed": true
+    }
+  ],
+  "body_support_checks": 32,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}
