@@ -1,0 +1,53 @@
+{
+  "kind": "partial_product_path_component_checkpoint",
+  "product_source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "previous_checkpoint": "74e13d5f214713ebe59a9c115762c80a38223c94",
+  "reviews": {
+    "current-postreport-sample-status-design-schema-fixed-1298": {
+      "review": "current-postreport-sample-status-design-schema-fixed-1298-review.json",
+      "review_sha256": "9d09f98296800f54949982d78f310c672e121ecf1bfbc11320730d173f516a67",
+      "invocation": "current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+      "invocation_sha256": "7db4a6cc9403a5f90f79872f72926d9b37b567f84859f526c6d135ace383b79b",
+      "verdict": "approve",
+      "source_hashes_verified": true,
+      "scope": "Design-only re-review of sample-status-contract.md against the two blocking findings in current-postreport-sample-status-design-order-fixed-1298-review.json. I read the contract and that prior review. I did not read product_controller.py, the other evidence files or PERSONA.md in full. I ran nothing. This approves the contract text for binding only. It approves no implementation, native control or execution."
+    },
+    "current-postreport-sample-status-component-fixed-1298": {
+      "review": "current-postreport-sample-status-component-fixed-1298-review.json",
+      "review_sha256": "6152fda7ca1132bd04deb1852a345e6f60eb1c1aa33056cfa34139a1eb6eb47d",
+      "invocation": "current-postreport-sample-status-component-fixed-1298-invocation.json",
+      "invocation_sha256": "6cb7ce396fb3ec4b82f3565ee26ea500beb96e45a66603ebc24cb6109f171d4a",
+      "verdict": "approve",
+      "source_hashes_verified": true,
+      "scope": "Component-only review of sample_status.py, check_sample_status.py and the opt-in sampler paths in process_pump.py (retention_limits, reap_after_finalizers, _drain, _close_channel, _observe_exit, capture_complete, kill_owned, tick failure marking). I also read docs/PERSONA.md, the bound contract, the clarifications, the binding JSON, the approving design review and its invocation, the earlier component review in current-postreport-sample-status-component-1298-review.json, and the SimulatedPopen seam in check_process_pump.py. I used Read, Glob and Grep only. I ran nothing and computed no SHA256s. I did not run check_sample_status.py or check_process_pump.py, and I did not diff against HEAD. Every \"controls pass\", hash-match and unchanged-default claim therefore rests on my reading only. This approves the component's data and source logic for binding. It does not approve the product driver, full main, same-job admission, native controls, CLI, workflow, hosted execution or any native result.\n\nThe earlier review in current-postreport-sample-status-component-1298-review.json returned changes_requested with two blockers. Both are resolved in the current source:\n- Sample start is now bound. record_from_row requires start <= spawn_start_ns <= spawn_returned_ns (sample_status.py:138-141). Controls cover a bool start, a post-spawn start, and an equal-to-spawn acceptance (check_sample_status.py:143-149).\n- record_from_row is now exercised against real Pump rows. Controls include acceptance of a matching row and of a status of exactly 8192 bytes, refusal of an 8193-byte status at argv_for, an overflow row that refuses, and one refusal per row guard.\n\nThree of that review's advisories are also addressed:\n- Malformed rows now raise StatusRefusal.\n- kill_owned on a sampler row requires process_group=True (process_pump.py:483-484), with a control.\n- A failed tick now marks reap_after_finalizers rows as refused (process_pump.py:393), with a control.\n\nChecked by reading:\n- Schema and types: the record and pipe schemas are exact. Typed checks exclude bool. Label, PID, path and argv grammar are strict. The expected stderr is built as raw bytes from the actual argv, with a fixed '/usr/bin/sample' and no tool parameter. Nothing is decoded, stripped or matched by regex.\n- Caps: the 8192 cap is inclusive in the expected-status builder and in the validator (total == retained <= 8192). Pump retention is inclusive too.\n- Sticky overflow: byte 8193 sets limit_exceeded and retention_valid=False, irreversibly. Disk and memory keep the contiguous first 8192 bytes. total_bytes keeps counting. Draining continues. eof_processing_complete_ns stays None, so the ordinary poll is withheld.\n- Reap policy: the first poll happens only after both real EOFs and both successful finalizers. terminal_ns is stamped right after that poll. After cleanup the row has forced_cleanup, and capture_complete is False.\n- Window and ordering: sample_start < first_read_zero <= eof_processing_complete <= sampler_reap <= start+1.8s is enforced inclusively. The sampler end is kept distinct from the parent's reap_observation_ns (strictly earlier) and is bounded by post_start_ns.\n- Default behavior: with reap_after_finalizers=False and retention_limits=None, the new branches are inert by inspection. The parent NOTE_EXIT/2s paths are untouched. A default-policy control exists, but I did not run it.\n- Binding custody: the invocation shows exit 0, no timeout, restricted tools, no MCP and no nested agents. source_before equals source_after for every entry. The contract hash 545b2012\u2026 is the same in the binding and the invocation. Reading alone cannot confirm that BINDING_SHA a755\u2026 and the file hashes match the bytes on disk.\n\nNo blocking component correctness issue remains."
+    },
+    "current-postreport-product-controller-final-1298": {
+      "review": "current-postreport-product-controller-final-1298-review.json",
+      "review_sha256": "8a6a327f19e5341abf1347dc8e50b43bb95d97f611f6d9641f3e7376f37eec48",
+      "invocation": "current-postreport-product-controller-final-1298-invocation.json",
+      "invocation_sha256": "48aa8fc11c825f428891ac4b73d33686f216965916e89edd3f0e6c119b2009ea",
+      "verdict": "approve",
+      "source_hashes_verified": true,
+      "scope": "Source and data review only, using Read/Glob/Grep. Nothing was executed. I read product_controller.py, check_product_controller.py, controller_owner.py (including publish_forensics and close_terminal_forensics), controller_io.py, observer_file.py, sample_status.py, the relevant parts of process_pump.py (spawn, drain, exit observation, kill/abandon, tick), and the three new checks (check_forensic_finalization, check_teardown_deadline, check_publication_cancel). I did not independently re-review sample_report, identity or phase_window. I did not read the contents of current-postreport-product-controller-fixed-1298-review.json or the final review; I only saw that the fixed review's verdict string is 'approve'. I did not rely on either. The verdict covers these components as a PARTIAL product-path component only.\n\nRe-review of the five prior blocking findings: all five are resolved at source level.\n1. Cancellation type: product_controller.py:367-369 converts any pending owner signal into ControllerInterrupted after finalization, ahead of an ordinary refusal. Lines 373-376 attach the packet to non-Exception primaries, and the manifest rides on the exception. finish_owned (214-216) re-raises BaseExceptions recorded during cleanup. The checks cover late image, late report, late close, interrupt over an ordinary refusal, and spawn-time cancellation.\n2. Teardown on non-tick failures: finish_owned wraps the drain, clock and pause failures. The per-label cleanup loop runs in a finally. Cleanup has a fallback owned-group kill/abandon. Failed close or publication falls back to publish_forensics or close_terminal_forensics. The unclosed-owner state is flagged (owner_remains_unclosed, full_entry_point_must_not_continue). Helpers are cleaned before the parent wait, with the parent given its original 300 s. Failed publication never discards the primary or cached custody.\n3. Sampler stderr: stdout and stderr are capped at 8192 live (the pump's retention-limit makes an overflow an io_error). collect_sample then runs record_from_row, which requires EOF on both pipes, ordered stamps, status exit 0, no forced cleanup, empty stdout and the exact expected stderr bytes. This happens before the post-query. Finalization re-binds the retained file sha256 and byte counts to the status record.\n4. Report custody: the report is in a separate observer/ directory, away from the product's TMPDIR and output. It is checked absent before the sampler launches. It is opened with O_NOFOLLOW|O_NONBLOCK and fstat-checked as a regular, one-link, bounded, non-empty file after the sampler. The held descriptor is read after the parent terminal. Identity and hash are re-verified after owner finalization.\n5. Preflight: bindings (report, exit, status), Mach-O metadata, image bytes and realpath, query and sample tool snapshots, obj and module_cache emptiness, the shadow-override prefix, and absence of the output directories, observer/product directories and manifest paths are all checked before attempt_count moves and before the single pump.spawn.\n\nI found no blocking correctness defect in these components. The advisories below are fail-closed or test-coverage items."
+    }
+  },
+  "replay": "product-component-replay.json",
+  "replay_sha256": "3f9c95399bca0e8f95511ac280e1c9ad3c8e2f470275085475357851e46eeb56",
+  "runs_count": 45,
+  "checks_count": 2634,
+  "source_hashes_verified": true,
+  "retained_outputs_verified": true,
+  "sample_status_binding_sha256": "a755775701371b3e3ca45dae95e76062cf8a2696341a83a8f1b70c4cffe765f7",
+  "local_native_execution": false,
+  "workflow_installed": false,
+  "whole_main_implemented": false,
+  "native_execution_approved": false,
+  "descriptive_raw_report_valid": false,
+  "accepted_interior_postreport": false,
+  "accepted_cleanup_cost": false,
+  "accepted_cpu_attribution": false,
+  "accepted_speedup": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

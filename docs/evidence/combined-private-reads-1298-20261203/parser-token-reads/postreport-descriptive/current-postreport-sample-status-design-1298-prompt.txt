@@ -1,0 +1,22 @@
+Review ONLY the proposed sample-status-contract.md as a design clarification for #1298.
+Read/Glob/Grep only; no shell, execution, edits, MCP, network, nested agents or delegation.
+Read PERSONA.md and the listed contract/data/design files. Do not read changing product_controller.py;
+its existing review records the blocker: broad unrestricted sampler stderr is not acceptable.
+The retained official archive's old status is DATA ONLY from a REFUSED8second sample. It shows empty stdout and
+three lines on stderr. It proves neither proposed1second spelling nor current native behaviour.
+The proposal permits only empty stdout plus exactly three LF-terminated known stderr lines, strict PID/path argv
+matching, duration1, interval10, and8192byte/channel collection limits, exit0 and no forced actions. Singular and
+plural duration1 are explicit alternatives, not a fallback parser. A fresh native owned-fixture exact1second
+control MUST satisfy this policy before the one product attempt, or the product is not attempted.
+No old observation acceptance transfers; status text supplies no liveness/time/cost proof. All existing identity,
+report grammar, independent exit notice, helper/sample budgets,10mscoverage, product300/10 and claim flags stay.
+Review whether this exact contract can be bound before its implementation. Request changes for ambiguities or
+weakened guarantees; separate required whole-observer/native qualification from this design-only decision.
+Relevant files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+sample-status-contract.md
+retained-sample-status.json
+retained-sample-status.stdout
+retained-sample-status.stderr
+current-postreport-product-controller-1298-review.json
+design-with-exit-origin.md
+exit-origin-amendment.md

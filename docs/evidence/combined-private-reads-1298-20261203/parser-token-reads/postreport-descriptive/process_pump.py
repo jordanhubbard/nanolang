@@ -86,17 +86,23 @@ class Pump:
                                       error=repr(error), monotonic_ns=now_ns()))
 
     def spawn(self, label, argv, *, cwd, env, stdin_pipe=False,
-              callbacks=None, end_callbacks=None, start_new_session=True, observe_exit=False):
+              callbacks=None, end_callbacks=None, start_new_session=True, observe_exit=False,retention_limits=None,reap_after_finalizers=False):
         if not (type(label) is str and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", label)
                 and label not in self.children):
             raise ValueError("I refuse an unsafe or repeated child label.")
         if not (type(argv) in (list, tuple) and argv and
                 all(type(arg) is str and arg and "\0" not in arg for arg in argv)):
             raise ValueError("I require an explicit nonempty argv without a shell.")
-        if any(type(value) is not bool for value in (stdin_pipe,start_new_session,observe_exit)):
+        if any(type(value) is not bool for value in (stdin_pipe,start_new_session,observe_exit,reap_after_finalizers)):
             raise ValueError("I require explicit boolean ownership options.")
         if signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL:
             raise RuntimeError("I refuse changed SIGCHLD ownership.")
+        if retention_limits is not None and type(retention_limits) is not dict:
+            raise ValueError('I refuse invalid capture retention limits.')
+        limits={} if retention_limits is None else dict(retention_limits)
+        if (set(limits)-{'stdout','stderr'} or
+                any(type(value) is not int or value<=0 for value in limits.values())):
+            raise ValueError('I refuse invalid capture retention limits.')
         row = dict(label=label, process=None, pid=None, argv=list(argv), cwd=str(cwd),
             spawn_start_ns=now_ns(), spawn_returned_ns=None, owned_session=start_new_session,
             terminal_ns=None, returncode=None, setup_error=None, cleanup_decided=False,
@@ -106,14 +112,16 @@ class Pump:
             stdout_eof_ns=None, stderr_eof_ns=None)
         row.update(exit_notice_required=observe_exit,exit_notice=None,exit_refusals=[],
                    exit_iterations=[],exit_wait_policy=[],forced_cleanup=False,
-                   exit_coverage_start_ns=None,exit_coverage_index=None)
+                   exit_coverage_start_ns=None,exit_coverage_index=None,
+                   reap_after_finalizers=reap_after_finalizers)
         # I reserve the label and row before files, launch or registration.
         self.children[label] = row
         try:
             for channel in ("stdout", "stderr"):
                 row["channels"][channel] = dict(registered=False, nonblocking=False, end=None,
                     end_ns=None, retention_valid=True, retained_bytes=0, total_bytes=0, memory_truncated=False,
-                    first_read_zero_ns=None,eof_processing_complete_ns=None)
+                    first_read_zero_ns=None,eof_processing_complete_ns=None,
+                    retention_limit=limits.get(channel),limit_exceeded=False)
                 row["outputs"][channel] = (self.directory/(label+"."+channel)).open("xb", buffering=0)
             row["process"] = subprocess.Popen(argv, cwd=cwd, env=env, close_fds=True,
                 start_new_session=start_new_session, stdin=subprocess.PIPE if stdin_pipe else None,
@@ -197,21 +205,27 @@ class Pump:
             self._close_channel(row, channel, "eof")
             return
         state["total_bytes"] += len(chunk)
-        room = self.memory_limit-len(row["buffers"][channel])
+        limit=state['retention_limit']
+        memory_limit=self.memory_limit if limit is None else min(limit,self.memory_limit)
+        room = memory_limit-len(row["buffers"][channel])
         row["buffers"][channel].extend(chunk[:room])
         state["memory_truncated"] |= len(chunk)>room
+        retained_chunk=chunk if limit is None else chunk[:max(0,limit-state['retained_bytes'])]
         if state["retention_valid"]:
             try:
-                wrote = row["outputs"][channel].write(chunk)
-                if type(wrote) is not int or not 0 <= wrote <= len(chunk):
+                wrote = row["outputs"][channel].write(retained_chunk) if retained_chunk else 0
+                if type(wrote) is not int or not 0 <= wrote <= len(retained_chunk):
                     raise OSError("I received an invalid retention write count.")
                 state["retained_bytes"] += wrote
-                if wrote != len(chunk): raise OSError("I could not retain the full output chunk.")
+                if wrote != len(retained_chunk): raise OSError("I could not retain the full output chunk.")
             except OSError as error:
                 state["retention_valid"] = False
                 try: state["retained_bytes"] = os.fstat(row["outputs"][channel].fileno()).st_size
                 except OSError: pass
                 self._error(row, channel, "retain", error)
+        if limit is not None and state['total_bytes']>limit and not state['limit_exceeded']:
+            state['limit_exceeded']=True;state['retention_valid']=False
+            self._error(row,channel,'retention-limit',RuntimeError('I refuse capture bytes beyond the retained prefix limit.'))
         # I never write later chunks after a retention failure: disk remains
         # a contiguous prefix. Drain/callback processing still continues.
         self._callback(row, channel, chunk)
@@ -223,6 +237,10 @@ class Pump:
         states = row["channels"].values()
         closed = all(state["end"] is not None for state in states)
         clean_eof = all(state["end"] == "eof" for state in row["channels"].values())
+        if row['reap_after_finalizers'] and not row['cleanup_decided']:
+            if (row['forced_cleanup'] or row['exit_refusals'] or
+                    not all(s['eof_processing_complete_ns'] is not None for s in row['channels'].values())):
+                return
         if row['exit_notice_required'] and not row['cleanup_decided']:
             notice=row['exit_notice']
             if (notice is None or notice.refused or notice.notice_ns is None or row['exit_refusals'] or
@@ -372,7 +390,7 @@ class Pump:
             # I deliberately refuse every active watched row for a failed tick;
             # my full controller watches only its original compiler parent.
             for row in self.children.values():
-                if row['exit_notice_required'] and row['process'] is not None and row['terminal_ns'] is None:
+                if (row['exit_notice_required'] or row['reap_after_finalizers']) and row['process'] is not None and row['terminal_ns'] is None:
                     self._retain_exit_exception(row,'I retain a failed capture tick: '+repr(error))
             raise
 
@@ -437,6 +455,10 @@ class Pump:
 
     def capture_complete(self,label):
         row=self.children[label]
+        if row['reap_after_finalizers'] and (row['forced_cleanup'] or row['exit_refusals'] or
+                row['terminal_ns'] is None or not all(s['eof_processing_complete_ns'] is not None
+                    for s in row['channels'].values())):
+            return False
         if row['exit_notice_required']:
             notice=row['exit_notice']
             if (row['forced_cleanup'] or row['exit_refusals'] or notice is None or notice.refused or
@@ -458,8 +480,8 @@ class Pump:
     def kill_owned(self,label,reason,*,process_group=False):
         row=self.children[label];process=row["process"]
         if process is None or process.returncode is not None: return False
-        if row['exit_notice_required'] and process_group is not True:
-            raise ValueError('I require explicit owned-group cleanup for my watched parent.')
+        if (row['exit_notice_required'] or row['reap_after_finalizers']) and process_group is not True:
+            raise ValueError('I require explicit owned-group cleanup for my watched parent or sampler.')
         if signal.getsignal(signal.SIGCHLD)!=signal.SIG_DFL:
             raise RuntimeError("I refuse changed child-reaping ownership.")
         action=dict(reason=str(reason),group=process_group,monotonic_ns=now_ns(),call_completed=False)

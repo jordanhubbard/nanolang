@@ -1,0 +1,42 @@
+{
+  "kind": "current-postreport-sample-status-component-fixed-1298",
+  "started_at": "2026-12-04T17:42:50.672342+00:00",
+  "seconds": 63.98574274999555,
+  "pid": 2708458,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "7df20cb8d79a8e5a0280cdfff62e6794b0e3d28c8326df71986e70ae9c6e3e24",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-component-1298-review.json": "d77aa339cf49762998228c1eceff81ca0098b5022f81c38a13b5c9cec503bbf3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-status-contract.md": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-status-clarifications.md": "aebbd08708e5ec1e14175c0e05b4ed0d807f86c99a0be33fd17b430780e052b7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-status-contract-binding.json": "a755775701371b3e3ca45dae95e76062cf8a2696341a83a8f1b70c4cffe765f7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-schema-fixed-1298-review.json": "9d09f98296800f54949982d78f310c672e121ecf1bfbc11320730d173f516a67",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-schema-fixed-1298-invocation.json": "7db4a6cc9403a5f90f79872f72926d9b37b567f84859f526c6d135ace383b79b"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-component-1298-review.json": "d77aa339cf49762998228c1eceff81ca0098b5022f81c38a13b5c9cec503bbf3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-status-contract.md": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-status-clarifications.md": "aebbd08708e5ec1e14175c0e05b4ed0d807f86c99a0be33fd17b430780e052b7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-status-contract-binding.json": "a755775701371b3e3ca45dae95e76062cf8a2696341a83a8f1b70c4cffe765f7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-schema-fixed-1298-review.json": "9d09f98296800f54949982d78f310c672e121ecf1bfbc11320730d173f516a67",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-sample-status-design-schema-fixed-1298-invocation.json": "7db4a6cc9403a5f90f79872f72926d9b37b567f84859f526c6d135ace383b79b"
+  },
+  "sources_unchanged": true
+}

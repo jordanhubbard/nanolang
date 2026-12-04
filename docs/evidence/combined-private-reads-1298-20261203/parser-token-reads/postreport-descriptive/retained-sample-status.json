@@ -1,0 +1,24 @@
+{
+  "kind": "retained_refused_sample_status_data_only",
+  "run": 47292514764,
+  "artifact": 15820990496,
+  "zip_bytes": 83286504,
+  "zip_sha256": "aefdea05457fd52fdbf75b484e722b4255abe17cab5ef7842761982b422b012d",
+  "streams": [
+    {
+      "member": "dispatch-start.sample.stdout",
+      "file": "retained-sample-status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "dispatch-start.sample.stderr",
+      "file": "retained-sample-status.stderr",
+      "bytes": 271,
+      "sha256": "104d81aff34927c263c129365ea4f036be14a3e9b10956d44b72dd05381f59b7"
+    }
+  ],
+  "old_observation_accepted": false,
+  "one_second_status_form_native_verified": false,
+  "native_acceptance_transferred": false
+}

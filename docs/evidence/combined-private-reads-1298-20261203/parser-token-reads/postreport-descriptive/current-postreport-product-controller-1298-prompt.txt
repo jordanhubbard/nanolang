@@ -1,0 +1,36 @@
+Review my single original-product capture controller and explicit stderr-policy extension for #1298.
+Read/Glob/Grep ONLY; no shell, execution, edits, MCP, network, nested agents or delegation. Read docs/PERSONA.md.
+This is partial product-path source/data review, NOT the complete observer or execution/workflow approval.
+Native provider/source/tool/image/SDK admission, native lifecycle/held-writer/format/clock controls, complete main
+and artifact ZIP readback remain required before hosted execution. The new module has no CLI and returns all
+native-observation/original-gate/cost/adoption/release claims FALSE even on product_capture_data_valid.
+Review product_controller.py against the approved design/amendment and existing actual owner/custody APIs:
+ONE direct Popen original command, no shell/wrapper or shadow timeout override; original300s command and10s
+shadow constraints; complete bounded phase streams, typed dispatch/report admission; one pre-query, fixed
+/usr/bin/sample CHILD 1 10 -file REPORT and one post-query at100/1800/100ms/two9.9s cutoffs; actual query contexts,
+unchanged generations, image realpath/hash before/after, actual sampler terminal bracket, no target resume/signals;
+final owner/published manifest and raw phase/report custody; no retries and exact refusal vs data-valid semantics.
+The additional8MiB per-stream callback memory guard only refuses observer capture; original product runs/deadlines
+continue. Refusal teardown may kill only owned helpers, waits for original parent notice or full original allowance,
+and explicitly records cleanup/error data. Pay special attention to preserving cancellation and ownership on failures.
+controller_io.wait_for/collect_query default stderr behavior is unchanged: every helper stderr remains empty;
+product compiler stderr is allowed only via explicit allow_stderr labels, with query-helper labels forbidden.
+check_product_controller uses REAL pipes and ACTUAL identity/report/phase/final-custody readers with synthetic
+Mach-O/report/query data; Popen, queues, PID signals and time are modeled, not native. It covers full happy data,
+late report, helper stderr, changed generation, sampler timeout/cancellation, image/query-file tamper and incomplete
+stdout/stderr. Existing controls are replayed separately, not claimed as executed by this review.
+Find concrete blockers and essential missing controls in this product path. Distinguish mandatory future full-main/
+native admission work from this source-only checkpoint. Never infer native acceptance from model test source.
+Files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+product_controller.py
+check_product_controller.py
+controller_io.py
+controller_owner.py
+process_pump.py
+identity.py
+sample_report.py
+phase_window.py
+exit_window.py
+exit-origin-amendment.md
+design-with-exit-origin.md
+current-postreport-final-custody-fixed-1298-review.json

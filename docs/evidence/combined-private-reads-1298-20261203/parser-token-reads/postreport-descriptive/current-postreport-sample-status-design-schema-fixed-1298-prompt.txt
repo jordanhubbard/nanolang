@@ -1,0 +1,43 @@
+Resolve ONLY the two last record/reap blockers from current-postreport-sample-status-design-order-fixed-1298-review.json.
+The contract now specifies the separate EXACT owned_sampler_status_v1 record and nested pipe schema, types and
+its equality to the unchanged window.sample_start/sample_end. No parent-window field is added or repurposed.
+The same Pump.tick loop withholds every ordinary sampler poll/wait/reap until both actual EOFs and successful
+finalizers; first returning poll gives code/terminal, start is before spawn, and live1800ms expiry permanently
+refuses before cleanup. Parent10ms coverage remains the shared timeline. All requested edge controls are listed.
+Check whether these explicit corrections close the named blockers and make the contract bindable. Please do
+not demand unrelated new schema fields at this design-only checkpoint; native/whole-implementation gates remain.
+Resolve the last timing finding against the explicit corrected helper/parent distinction.
+IMPORTANT: the version2 exit_notice_ns/reap_observation_ns are for the ORIGINAL compiler parent. The bound
+window requires sample_end < post_end < supervisor <= ORIGINAL parent exit_notice. Requiring that original
+notice <= sample_end would create a cycle and is not the approved design. The revised contract instead names
+sampler_reap_observation_ns as the auxiliary sampler Popen terminal_ns after both EOF/finalizers, with
+sample_end equal to it. No relative post-exit drain budget uses sampler EOF, so no independent sampler NOTE_EXIT
+is required; the original parent's independent notice/2s policy remains intact. Check that the whole-helper
+1800ms bracket and post-query ordering are now exact and bindable without adding a circular origin.
+Re-review the previous blocking findings against the corrected sample-status-contract.md. Review ONLY the proposed sample-status-contract.md as a design clarification for #1298.
+Read/Glob/Grep only; no shell, execution, edits, MCP, network, nested agents or delegation.
+Read PERSONA.md and the listed contract/data/design files. Do not read changing product_controller.py;
+its existing review records the blocker: broad unrestricted sampler stderr is not acceptable.
+The retained official archive's old status is DATA ONLY from a REFUSED8second sample. It shows empty stdout and
+three lines on stderr. It proves neither proposed1second spelling nor current native behaviour.
+The proposal permits only empty stdout plus exactly three LF-terminated known stderr lines, strict PID/path argv
+matching, duration1, interval10, and8192byte/channel collection limits, exit0 and no forced actions. Exactly singular1second is pre-bound; plural is refused before any product attempt.
+Both collector and validator are identical for same-job/tool/code/OS/SDK control and product, with raw whole-byte matching.
+Inclusive8192byte live prefix retention discards-but-counts overflow and keeps draining; EOF/finalizer stamps and
+immediate pre-post-query validation are explicit. The old draft union of spellings is removed. A fresh native owned-fixture exact1second
+control MUST satisfy this policy before the one product attempt, or the product is not attempted.
+No old observation acceptance transfers; status text supplies no liveness/time/cost proof. All existing identity,
+report grammar, independent exit notice, helper/sample budgets,10mscoverage, product300/10 and claim flags stay.
+Review whether this exact contract can be bound before its implementation. Request changes for ambiguities or
+weakened guarantees; separate required whole-observer/native qualification from this design-only decision.
+Relevant files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-sample-status-design-order-fixed-1298-review.json
+current-postreport-sample-status-design-fixed-1298-review.json
+current-postreport-sample-status-design-1298-review.json
+sample-status-contract.md
+retained-sample-status.json
+retained-sample-status.stdout
+retained-sample-status.stderr
+current-postreport-product-controller-1298-review.json
+design-with-exit-origin.md
+exit-origin-amendment.md

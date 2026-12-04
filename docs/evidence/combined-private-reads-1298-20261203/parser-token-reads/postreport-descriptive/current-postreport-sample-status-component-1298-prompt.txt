@@ -1,0 +1,24 @@
+Review ONLY my sampler-status COMPONENT implementation for #1298. Read PERSONA.md, sample_status.py,
+check_sample_status.py, process_pump.py and the exact bound status contract/clarifications/review.
+Read/Glob/Grep only; no shell, execution, edits, MCP, network, nested agents or delegation.
+The product driver, full main, same-job admission, native controls, CLI and workflow remain UNIMPLEMENTED.
+This is component review only; do not approve those absent integrations or execution. No native product or
+C-helper runs occurred. Real pipe tests use modeled Popen and mocked PID signals.
+Check exact typed schema/bytes/PID/path/grammar/8192 inclusive caps, sticky overflow retained prefix/count,
+sampler EOF-finalizer-before-reap policy, refusal persistence/cleanup, unchanged default helper behavior,
+and source/data control strength. The contract's two advisory clarifications are explicitly requested in the
+approving review and are bound separately to preserve the original reviewed contract bytes.
+Review binding custody/source hashes and whether any blocking component correctness issue remains.
+Parent independent NOTE_EXIT/2s policy remains unchanged. The sampler reap is distinct from the original
+parent reap. Status text proves no liveness/duration/interval/cost fact. The new sampler reap option is opt-in;
+existing nonwatched default helper semantics remain unchanged. Native GHA and whole-observer implementation
+review before workflow installation remain mandatory. Separate component blockers from remaining full-main/native
+gates. Files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+sample_status.py
+check_sample_status.py
+process_pump.py
+sample-status-contract.md
+sample-status-clarifications.md
+sample-status-contract-binding.json
+current-postreport-sample-status-design-schema-fixed-1298-review.json
+current-postreport-sample-status-design-schema-fixed-1298-invocation.json

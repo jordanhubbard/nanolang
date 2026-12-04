@@ -294,11 +294,56 @@ class OwnedPump(io.capture.Pump):
         if manifest_path is not None:self._publish(manifest_path)
         return copy.deepcopy(manifest)
 
+    def publish_forensics(self,reason,*,manifest_path):
+        """I publish failure evidence even after a failed final publication."""
+        previous=copy.deepcopy(self._manifest.get('controller_owner')) if self._owner_closed and self._manifest else None
+        manifest=self._forensic(reason)
+        if previous is not None:
+            previous['finalization_complete']=False
+            manifest['controller_owner']=previous
+            self._manifest=copy.deepcopy(manifest)
+        self._publish(manifest_path)
+        return copy.deepcopy(manifest)
+
+    def close_terminal_forensics(self,reason,*,manifest_path):
+        """I restore a failed owner only after cached reaping and closed pipes.
+
+        I invent no missing reap timestamp. This remains forensic-only and can
+        never satisfy finalization_complete or a qualifying capture window.
+        """
+        self._open()
+        for row in self.children.values():
+            process=row['process']
+            io.require(process is None or process.returncode is not None,
+                       'I retain a still-live owner instead of forensic close')
+            io.require((process is None or all(state['end'] is not None for state in row['channels'].values())) and
+                       all(stream.closed for stream in row['outputs'].values()),
+                       'I retain open capture channels instead of forensic close')
+        errors=[]
+        for row in self.children.values():
+            process=row['process']
+            if process is not None and process.stdin is not None:
+                try:process.stdin.close()
+                except BaseException as error:errors.append(repr(error))
+            notice=row['exit_notice']
+            if notice is not None:
+                try:notice.close()
+                except BaseException as error:errors.append(repr(error))
+        try:self.selector.close()
+        except BaseException as error:errors.append(repr(error))
+        manifest=self._forensic(reason)
+        manifest['forensic_close_errors']=errors
+        self._owner_closed=True
+        manifest['controller_owner']=self._owner_evidence(self._restore())
+        self._manifest=copy.deepcopy(manifest)
+        self._publish(manifest_path)
+        return copy.deepcopy(manifest)
+
     def _publish(self,path):
         # I serialize before touching the destination and never overwrite it.
         # The independent storage record binds these exact payload bytes; I do
         # not put a self-referential checksum inside the JSON being checksummed.
-        temporary=None
+        temporary=None;primary=None
         self._manifest_storage=dict(path=str(path),published=False,error=None)
         try:
             payload=(json.dumps(self._manifest,indent=2)+'\n').encode()
@@ -311,6 +356,7 @@ class OwnedPump(io.capture.Pump):
             os.link(temporary,path)
             self._manifest_storage['published']=True
         except BaseException as error:
+            primary=error
             self._manifest_storage['error']=repr(error)
             raise
         finally:
@@ -318,7 +364,8 @@ class OwnedPump(io.capture.Pump):
                 try:temporary.unlink()
                 except BaseException as error:
                     self._manifest_storage['temporary_cleanup_error']=repr(error)
-                    raise
+                    if primary is None:raise
+                    primary.controller_temporary_cleanup_error=repr(error)
 
     def close(self,*,allow_incomplete=False,manifest_path=None):
         self._open()

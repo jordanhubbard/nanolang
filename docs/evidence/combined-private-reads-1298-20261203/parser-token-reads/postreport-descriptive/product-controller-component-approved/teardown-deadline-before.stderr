@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_teardown_deadline.py", line 34, in <module>
+    rows=[run_case(offset) for offset in (0,1,-1)]
+          ~~~~~~~~^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_teardown_deadline.py", line 28, in run_case
+    if owner.ticks!=expected:raise RuntimeError(('I extended the original command budget by spawn latency.',offset,owner.ticks,expected))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ('I extended the original command budget by spawn latency.', 0, 1, 0)

@@ -1,0 +1,117 @@
+{
+  "kind": "original_product_controller_real_pipe_model_controls",
+  "passed": 27,
+  "native_execution": false,
+  "identity_and_report_readers_stubbed": false,
+  "descriptive_raw_report_valid": false,
+  "controls": [
+    {
+      "name": "single direct original command binds real readers and finalized modeled capture",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: late-report",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: query-stderr",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: changed-generation",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: sample-timeout",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: image-tamper",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: query-file-tamper",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: unterminated-stdout",
+      "passed": true
+    },
+    {
+      "name": "one-attempt refusal preserves deadlines and custody: unterminated-stderr",
+      "passed": true
+    },
+    {
+      "name": "deferred cancellation preserves its type while owned sample and parent finish",
+      "passed": true
+    },
+    {
+      "name": "original shadow override refuses before launching the command",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: late-image-interrupt",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: late-report-interrupt",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: late-close-interrupt",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: interrupt-over-refusal",
+      "passed": true
+    },
+    {
+      "name": "late cancellation survives finalization/refusal: cleanup-failure",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: sample-stderr",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: sample-nonzero",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: stale-report",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: symlink-report",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: hardlink-report",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: report-tamper-finalization",
+      "passed": true
+    },
+    {
+      "name": "targeted product observer refusal: teardown-clock",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: nonempty-cache",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: missing-tool",
+      "passed": true
+    },
+    {
+      "name": "cheap preflight prevents original attempt: nonexecutable-tool",
+      "passed": true
+    },
+    {
+      "name": "all inherited shadow prefixes refuse before product",
+      "passed": true
+    }
+  ]
+}

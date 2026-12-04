@@ -1,0 +1,750 @@
+{
+  "kind": "product_components_source_data_replay",
+  "runs": [
+    {
+      "script": "check_process_pump.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.046463459002552554,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.21097242398536764,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.0717876470007468,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5426947590021882,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.20746136998059228,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 1.449037916987436,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.09261208499083295,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.053143389988690615,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 42,
+      "seconds": 7.915397843986284,
+      "stdout_bytes": 4963,
+      "stdout_sha256": "b4f4d4109ea655473a2c615f900c5807e4aa763a7a7601a67f6e4a3da5873a91",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_product_controller.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.18488550299662165,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.10411991801811382,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.07969653600594029,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.053196608991129324,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.37824253799044527,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.08695797697873786,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_phase_window.json"
+    },
+    {
+      "script": "check_process_pump.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.04075566798564978,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.07388591000926681,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.05988127598538995,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5397203199972864,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.19257960398681462,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 3.083516804006649,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.09222660001250915,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.043561950005823746,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 42,
+      "seconds": 12.254242417984642,
+      "stdout_bytes": 4963,
+      "stdout_sha256": "b4f4d4109ea655473a2c615f900c5807e4aa763a7a7601a67f6e4a3da5873a91",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_product_controller.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.19526689298800193,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.08604923999519087,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.07409577502403408,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.062064037017989904,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.30282505898503587,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.08870046399533749,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_phase_window.json"
+    },
+    {
+      "script": "check_process_pump.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.04709193599410355,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.15389332798076794,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.07019034799304791,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5550011610030197,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.32376396597828716,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 2.097852206992684,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.19352915399940684,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.1710179630026687,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 42,
+      "seconds": 9.19497019899427,
+      "stdout_bytes": 4963,
+      "stdout_sha256": "b4f4d4109ea655473a2c615f900c5807e4aa763a7a7601a67f6e4a3da5873a91",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_product_controller.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.31587314800708555,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.21579230501083657,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.27195032700547017,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.18567520601209253,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.3379545460047666,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.10196284501580521,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "retained_output": "product-component-controls/check_phase_window.json"
+    }
+  ],
+  "source_before_sha256": {
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_io.py": "5630f1fda30f7785d8c4c08d37afd96560d34867c43f3f6434d8620a52b497c1",
+    "controller_owner.py": "7e90879bf232efbcd038282f1962c0aa74b84df67b3d270cebda9aaff9aa0ae3",
+    "sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "observer_file.py": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659",
+    "product_controller.py": "30a561372dd64d98a157b335c0b3111d77b072136b635cd9db0620f30f8ee688",
+    "check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "check_finalized_window.py": "c84ae1ed7b5fab85614b2695b7231d7aeef54b86076640390fb694ae6cacfaba",
+    "check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "check_observer_file.py": "274bd6aa84e97d3cbf29d5550b1aa937de3c7e00148e19d647708fb549683c15",
+    "check_product_controller.py": "dab726f5486f5f2bf4cae8018ae63e42aa7e771c9e14c13646098a6225b7391b",
+    "check_forensic_finalization.py": "a326d9cc15807be98c58ff676f4956db948f846eacc22c6ff46486b0dcd22307",
+    "check_teardown_deadline.py": "3f4aca23873013589ae2ef3ca8093b839a39c5d41e4f9e1b59c77a73ca4c6cf7",
+    "check_publication_cancel.py": "21d0ff3d5de2e993d7eee87a3360f86ae96545cd02c5c86fbee8553f553effe5",
+    "check_exit_notice.py": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb",
+    "check_exit_window.py": "5992e4a561356976be3730363fd02115997dd0f2677c4668d17122ee915db964",
+    "check_phase_window.py": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041"
+  },
+  "source_after_sha256": {
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_io.py": "5630f1fda30f7785d8c4c08d37afd96560d34867c43f3f6434d8620a52b497c1",
+    "controller_owner.py": "7e90879bf232efbcd038282f1962c0aa74b84df67b3d270cebda9aaff9aa0ae3",
+    "sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "observer_file.py": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659",
+    "product_controller.py": "30a561372dd64d98a157b335c0b3111d77b072136b635cd9db0620f30f8ee688",
+    "check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "check_finalized_window.py": "c84ae1ed7b5fab85614b2695b7231d7aeef54b86076640390fb694ae6cacfaba",
+    "check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "check_observer_file.py": "274bd6aa84e97d3cbf29d5550b1aa937de3c7e00148e19d647708fb549683c15",
+    "check_product_controller.py": "dab726f5486f5f2bf4cae8018ae63e42aa7e771c9e14c13646098a6225b7391b",
+    "check_forensic_finalization.py": "a326d9cc15807be98c58ff676f4956db948f846eacc22c6ff46486b0dcd22307",
+    "check_teardown_deadline.py": "3f4aca23873013589ae2ef3ca8093b839a39c5d41e4f9e1b59c77a73ca4c6cf7",
+    "check_publication_cancel.py": "21d0ff3d5de2e993d7eee87a3360f86ae96545cd02c5c86fbee8553f553effe5",
+    "check_exit_notice.py": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb",
+    "check_exit_window.py": "5992e4a561356976be3730363fd02115997dd0f2677c4668d17122ee915db964",
+    "check_phase_window.py": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041"
+  },
+  "sources_unchanged": true,
+  "native_execution": false,
+  "descriptive_raw_report_valid": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false,
+  "mode_outputs_identical_per_suite": true,
+  "runs_count": 45,
+  "checks_count": 2634
+}

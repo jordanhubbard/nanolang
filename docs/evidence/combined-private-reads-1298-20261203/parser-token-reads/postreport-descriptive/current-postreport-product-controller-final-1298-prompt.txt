@@ -1,0 +1,25 @@
+Re-review the five blocking findings from current-postreport-product-controller-1298-review.json against my corrected PARTIAL product controller. Read PERSONA.md and the listed files. Use Read/Glob/Grep only, no shell/execution/edit/MCP/network/nested agents/delegation.
+This is a product-path COMPONENT review. The full main/provider restore/tool/SDK admission/same-job control equality/native fixture matrix/artifact reader/CLI/workflow remain absent. Do not approve execution or claim those absent integrations. No native product/helper execution occurred locally. No workflow is installed for this observer. Fresh whole-main implementation review remains mandatory before hosted execution.
+Corrections: late deferred cancellation has priority after finalization over ordinary refusal; all cleanup labels are attempted after failures with fallback owned-group kill/abandon and forensic publication even after close failure; live sampler stdout/stderr caps and exact bound status/EOF/reap validation precede post-query; report is in a separate observer directory with absent checks, O_NOFOLLOW|NONBLOCK regular one-link open after sampler, held descriptor read after parent terminal, hash/stat recheck after finalization; cheap binding/image/tool/empty-cache preflight before the one attempt. Helpers use minimal environment; all NANO_SHADOW_* overrides refuse; full environment SHA only, whitelist retained. Image/tool stat/hash guards remain data-only and full admission stays open. Parent300/10,100/1800/100ms,9.9s admission, nativeNOTE_EXIT/2s and10ms coverage unchanged.
+Sampler component was independently source-approved current-postreport-sample-status-component-fixed-1298-review.json. Sampler reap != original parent reap. Parent is allowed natural terminal under original300s during refused cleanup, helpers are killed first. All acceptance/cost/adoption/release flags false. A ProductCaptureRefusal attaches retained packet; BaseException cancellation remains its type and carries packet/manifest. Refused sampler prefix bytes/counts live in finalized Pump manifest/files, not an accepted status record.
+Review code/control gaps and new teardown forensic APIs. Identify blocking correctness findings for THESE components; list whole-main/native gates separately. Do not equate this component API's explicit admission precondition with an implemented or qualified main. Relevant files in docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-product-controller-fixed-1298-review.json
+check_forensic_finalization.py
+check_teardown_deadline.py
+check_publication_cancel.py
+product_controller.py
+check_product_controller.py
+observer_file.py
+check_observer_file.py
+controller_io.py
+controller_owner.py
+process_pump.py
+sample_status.py
+current-postreport-product-controller-1298-review.json
+current-postreport-sample-status-component-fixed-1298-review.json
+sample-status-contract.md
+sample-status-clarifications.md
+sample-status-contract-binding.json
+verify-exit-origin-binding.py
+design-with-exit-origin.md
+exit-origin-amendment.md

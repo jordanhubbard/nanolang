@@ -80,11 +80,13 @@ def healthy(pump, label, *, empty_stderr=False):
     return row
 
 
-def wait_for(pump, predicate, deadline_ns, *, watched):
+def wait_for(pump, predicate, deadline_ns, *, watched,allow_stderr=()):
     """I service all owned streams while waiting; timeout never kills/retries."""
     integer(deadline_ns, "owned operation deadline")
+    require(type(allow_stderr) in (tuple,list) and all(type(label) is str and label in watched for label in allow_stderr),
+            'I refuse an unknown stderr policy')
     while True:
-        for label in watched: healthy(pump, label, empty_stderr=True)
+        for label in watched: healthy(pump, label, empty_stderr=label not in allow_stderr)
         require(capture.now_ns() <= deadline_ns, "I refuse an expired owned operation")
         if predicate(): return
         left = deadline_ns-capture.now_ns()
@@ -246,11 +248,11 @@ class OwnedFixture:
 
 
 def collect_query(pump, label, query_executable, *, parent_pid, child_pid, executable,
-                  cwd, env, deadline_ns, watched=()):
+                  cwd, env, deadline_ns, watched=(),allow_stderr=()):
     """I collect raw native-query bytes and independent context without judging state.
 
     Live and negative-state consumers must validate these bytes themselves.
-    Any stderr refuses. Owner finalization binds the recorded raw packet digest
+    Any helper stderr refuses. Owner finalization binds the recorded raw packet digest
     to its file custody; a plain Pump collector alone supplies no such binding.
     In particular, helper exit2 can describe an owned zombie or absent child.
     I never transfer successful helper execution into successful identity.
@@ -261,11 +263,14 @@ def collect_query(pump, label, query_executable, *, parent_pid, child_pid, execu
     integer(parent_pid,"query target parent",1)
     integer(child_pid,"query target child",1)
     require(parent_pid != child_pid, "I refuse ambiguous query targets")
+    require(type(allow_stderr) in (tuple,list) and
+            all(type(name) is str and name in watched and name!=label for name in allow_stderr),
+            'I refuse a nonempty identity-helper or unknown stderr policy')
     integer(deadline_ns,"query collection deadline")
     require(capture.now_ns() < deadline_ns, "I refuse a late native query launch")
     outer_start = capture.now_ns()
     row = pump.spawn(label,[str(query_executable),str(parent_pid),str(child_pid)],cwd=cwd,env=env)
-    wait_for(pump,lambda:pump.done(label),deadline_ns,watched=[*watched,label])
+    wait_for(pump,lambda:pump.done(label),deadline_ns,watched=[*watched,label],allow_stderr=allow_stderr)
     require(pump.capture_complete(label) and row["returncode"] in (0,2),
             "I refuse incomplete or failed native query collection")
     path=pump.directory/(label+'.stdout')
