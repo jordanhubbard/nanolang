@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203/docs/evidence/prebound-record-read-1298-20261203/read-original-platform.py",
+    "--cohort",
+    "linux-cache",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/15791876347.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/linux-cache-metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/linux-cache-job-refreshed.json",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/publication-component-admission-1280-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/linux-cache-refreshed-readback.json"
+  ],
+  "reader_sha256": "c4b404e52ea2206639ca55994e8696251d415aefea47d64939a0920e0af82ce8",
+  "exit_code": 0,
+  "seconds": 1.416005495004356,
+  "reason": "newly available terminal guard step metadata; prior refusal preserved",
+  "native_execution": false
+}

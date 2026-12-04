@@ -1,0 +1,60 @@
+{
+  "source": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "run": 47238331254,
+  "full_platform_accepted": false,
+  "release_accepted": false,
+  "optimization_adopted": false,
+  "native_execution_by_reader": false,
+  "cohorts": {
+    "linux-bootstrap": {
+      "archive_id": 15794170379,
+      "zip_bytes": 138108874,
+      "zip_sha256": "d1fe49c5fb5126a642ea4bea63eeb79689f14507018e9706905f6a8249ae7f6d",
+      "zip_members": 4065,
+      "full_archive_verified": true,
+      "job_success": false,
+      "stage2_raw_equal": true,
+      "recorded_bootstrap_steps": 17,
+      "native_methods": 36,
+      "emitter_methods": 0,
+      "original_shadow_deadline_seconds": 10,
+      "emitter_setup_failed": true
+    },
+    "darwin-bootstrap": {
+      "archive_id": 15791961309,
+      "zip_bytes": 73694814,
+      "zip_sha256": "9eb27f27c13a3cf968229ee780fc286a81527d3946793c14b3bd62ef2db26622",
+      "zip_members": 1912,
+      "full_archive_verified": true,
+      "job_success": false,
+      "stage2_raw_equal": true,
+      "recorded_bootstrap_steps": 17,
+      "native_methods": 36,
+      "emitter_methods": 0,
+      "original_shadow_deadline_seconds": 10,
+      "emitter_setup_failed": true
+    },
+    "linux-cache": {
+      "archive_id": 15791876347,
+      "zip_bytes": 75534950,
+      "zip_sha256": "bc74627c87955f3fc078ee92528c5f38fe1023e4c7f64e9ef64328dbea0367e4",
+      "zip_members": 179,
+      "full_archive_verified": true,
+      "job_success": true,
+      "accepted_original_cohort": true,
+      "frozen_assertions": 55
+    },
+    "darwin-cache": {
+      "archive_id": 15803325726,
+      "zip_bytes": 38185884,
+      "zip_sha256": "f1121ebba2b0a4691b5c5ebab726d34f1e8550ff53a877bab54403b566d79025",
+      "zip_members": 164,
+      "full_archive_verified": true,
+      "job_success": true,
+      "accepted_original_cohort": true,
+      "frozen_assertions": 53
+    }
+  },
+  "zip_bytes": 325524522,
+  "zip_members": 6320
+}

@@ -1,0 +1,220 @@
+{
+  "id": 144723078435,
+  "run_id": 47238331254,
+  "workflow_name": "C repair original qualification",
+  "head_branch": "work/5.1-prebound-record-read-1298-20261203",
+  "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47238331254",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOP5bOts8AAAAhsirtIw",
+  "head_sha": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144723078435",
+  "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47238331254/job/144723078435",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-04T00:44:32Z",
+  "started_at": "2026-12-04T00:44:34Z",
+  "completed_at": "2026-12-04T01:13:40Z",
+  "name": "C repair original gates (ubuntu-latest, cache)",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-04T00:44:35Z",
+      "completed_at": "2026-12-04T00:44:36Z"
+    },
+    {
+      "name": "Require a hosted worker before provisioning",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-04T00:44:36Z",
+      "completed_at": "2026-12-04T00:44:36Z"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-04T00:44:36Z",
+      "completed_at": "2026-12-04T00:54:25Z"
+    },
+    {
+      "name": "Check out Darwin product and original test inputs",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 4,
+      "started_at": "2026-12-04T00:54:25Z",
+      "completed_at": "2026-12-04T00:54:25Z"
+    },
+    {
+      "name": "Require storage headroom",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-04T00:54:25Z",
+      "completed_at": "2026-12-04T00:54:25Z"
+    },
+    {
+      "name": "Install Linux dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-04T00:54:25Z",
+      "completed_at": "2026-12-04T00:54:54Z"
+    },
+    {
+      "name": "Install Darwin dependencies",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 7,
+      "started_at": "2026-12-04T00:54:54Z",
+      "completed_at": "2026-12-04T00:54:54Z"
+    },
+    {
+      "name": "Select the pinned Darwin compiler and SDK",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 8,
+      "started_at": "2026-12-04T00:54:54Z",
+      "completed_at": "2026-12-04T00:54:54Z"
+    },
+    {
+      "name": "Install Python dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T00:54:54Z",
+      "completed_at": "2026-12-04T00:54:54Z"
+    },
+    {
+      "name": "Select the existing verified Linux capture assembler",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-04T00:54:54Z",
+      "completed_at": "2026-12-04T00:55:05Z"
+    },
+    {
+      "name": "Record source and tool identities",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-04T00:55:05Z",
+      "completed_at": "2026-12-04T00:55:05Z"
+    },
+    {
+      "name": "Build fresh production tools",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-04T00:55:05Z",
+      "completed_at": "2026-12-04T00:56:05Z"
+    },
+    {
+      "name": "Check managed STRING publication and exact alias retention",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-04T00:56:05Z",
+      "completed_at": "2026-12-04T00:56:39Z"
+    },
+    {
+      "name": "Execute my array repair regression",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-12-04T00:56:39Z",
+      "completed_at": "2026-12-04T00:57:51Z"
+    },
+    {
+      "name": "Execute the complete original cache and worker gates",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-04T00:57:51Z",
+      "completed_at": "2026-12-04T01:11:19Z"
+    },
+    {
+      "name": "Execute the original bootstrap with its default limits",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 16,
+      "started_at": "2026-12-04T01:11:19Z",
+      "completed_at": "2026-12-04T01:11:19Z"
+    },
+    {
+      "name": "Execute the original native compiler and emitter suites",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 17,
+      "started_at": "2026-12-04T01:11:19Z",
+      "completed_at": "2026-12-04T01:11:19Z"
+    },
+    {
+      "name": "Check compiler line boundaries and native length work",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 18,
+      "started_at": "2026-12-04T01:11:19Z",
+      "completed_at": "2026-12-04T01:11:19Z"
+    },
+    {
+      "name": "Localize a refused emitter setup at unchanged limits",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 19,
+      "started_at": "2026-12-04T01:11:19Z",
+      "completed_at": "2026-12-04T01:11:19Z"
+    },
+    {
+      "name": "Verify source and selected tool guards",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-04T01:11:19Z",
+      "completed_at": "2026-12-04T01:11:21Z"
+    },
+    {
+      "name": "Print retained bootstrap failure logs",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 21,
+      "started_at": "2026-12-04T01:11:21Z",
+      "completed_at": "2026-12-04T01:11:21Z"
+    },
+    {
+      "name": "Retain terminal logs, products and actual host closures",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2026-12-04T01:11:21Z",
+      "completed_at": "2026-12-04T01:11:28Z"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 44,
+      "started_at": "2026-12-04T01:11:28Z",
+      "completed_at": "2026-12-04T01:11:28Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 45,
+      "started_at": "2026-12-04T01:11:28Z",
+      "completed_at": "2026-12-04T01:11:28Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144723078435",
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "runner_id": 1000243687,
+  "runner_name": "GitHub Actions 1000243687",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

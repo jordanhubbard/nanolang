@@ -1,0 +1,6 @@
+{
+  "path": "actions/jobs/144723078091",
+  "exit_code": 1,
+  "stderr": "gh: Server Error (HTTP 502)\n",
+  "stdout": "{\n  \"message\": \"Server Error\"\n}\n"
+}

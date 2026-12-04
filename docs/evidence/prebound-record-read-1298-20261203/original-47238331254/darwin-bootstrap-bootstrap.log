@@ -1,0 +1,81 @@
+I retain original-bootstrap temporary evidence at /Users/runner/work/_temp/nano-qualification-7_u0t_s0
+✓ Bootstrap Stage 0: C reference compiler ready
+[tool] Building module index generator (C)...
+[modules] Generating module index from manifests...
+Generating module index...
+Found 47 module manifests
+  ✓ vector2d
+  ✓ preferences
+  ✓ audio_helpers
+  ✓ tools
+  ✓ pt2_state
+  ✓ ncurses
+  ✓ unicode
+  ✓ pty
+  ✓ pybridge_warp
+  ✓ math_ext
+  ✓ pt2_module
+  ✓ sdl_image
+  ✓ readline
+  ✓ mujoco
+  ✓ nano_eval
+  ✓ std
+  ✓ filesystem
+  ✓ ui_widgets
+  ✓ sqlite
+  ✓ sdl_ttf
+  ✓ uv
+  ✓ curl
+  ✓ pybridge
+  ✓ nano_highlight
+  ✓ glut
+  ✓ stdio
+  ✓ pybridge_matplotlib
+  ✓ github
+  ✓ http_server
+  ✓ sdl
+  ✓ bullet
+  ✓ audio_viz
+  ✓ stdlib
+  ✓ glew
+  ✓ pt2_audio
+  ✓ forth_see
+  ✓ glfw
+  ✓ nanoisa
+  ✓ sdl_term
+  ✓ event
+  ✓ nano_tools
+  ✓ sdl_helpers
+  ✓ proptest
+  ✓ openai
+  ✓ opengl
+  ✓ sdl_mixer
+  ✓ log
+
+✓ Generated modules/index.json
+  47 modules indexed
+python3 scripts/embed_binary64_parser.py --check
+I run seed; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/00-seed.log.
+I run seed-verify; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/01-seed-verify.log.
+I run stage1; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/02-stage1.log.
+I run stage1-verify; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/03-stage1-verify.log.
+I run stage1-translate; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/04-stage1-translate.log.
+I run stage1-native; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/05-stage1-native.log.
+I run stage1-hello-compile; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/06-stage1-hello-compile.log.
+I run stage1-hello-execute; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/07-stage1-hello-execute.log.
+I run stage2; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/08-stage2.log.
+I run stage2-verify; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/09-stage2-verify.log.
+I run stage2-translate; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/10-stage2-translate.log.
+I run stage2-native; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/11-stage2-native.log.
+I run stage2-hello-compile; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/12-stage2-hello-compile.log.
+I run stage2-hello-execute; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/13-stage2-hello-execute.log.
+I run seed-final-verify; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/14-seed-final-verify.log.
+I run stage1-final-verify; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/15-stage1-final-verify.log.
+I run stage2-final-verify; I retain its log at /Users/runner/work/nanolang/nanolang/obj/bootstrap-nanoisa/run-saw_05qk/16-stage2-final-verify.log.
+I compared raw Stage 1 and Stage 2 modules: they are byte-identical in this build.
+I have not established reproducibility across clean environments or proved compiler semantic correctness.
+I installed bin/nanoc from the verified Stage 2 module.
+Hello from NanoLang!
+🔍 Verifying self-hosted compiler works without bin/nanoc_c...
+Hello from NanoLang!
+✅ bin/nanoc succeeded with bin/nanoc_c removed

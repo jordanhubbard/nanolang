@@ -1,0 +1,17 @@
+{
+  "expected_cohorts": [
+    "darwin-bootstrap",
+    "darwin-cache",
+    "linux-bootstrap",
+    "linux-cache"
+  ],
+  "observed_cohorts": [
+    "darwin-bootstrap",
+    "darwin-cache",
+    "linux-bootstrap",
+    "linux-cache"
+  ],
+  "api_refusals": [],
+  "partial_api_receipt": false,
+  "original_full_platform_accepted": false
+}

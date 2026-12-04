@@ -1,0 +1,82 @@
+I retain original-native-suites temporary evidence at /home/runner/work/_temp/nano-qualification-rbqi70_b
+....................................
+----------------------------------------------------------------------
+Ran 36 tests in 33.841s
+
+OK
+python3 scripts/embed_binary64_parser.py --check
+E
+======================================================================
+ERROR: setUpClass (__main__.NativeShadowEmitter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/nanolang/nanolang/tests/test_native_shadow_emitter.py", line 25, in setUpClass
+    raise AssertionError(f"{compiler} exited {result.returncode}: {result.stdout}{result.stderr}")
+AssertionError: nanoc_c exited 1: Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 5102, column 13: Unused variable 'checked'
+Warning at line 5106, column 13: Unused variable 'checked'
+Warning at line 5547, column 17: Unused variable 'hinted'
+Warning at line 6892, column 21: Unused variable 'hinted'
+Warning at line 6898, column 21: Unused variable 'hinted'
+Warning at line 7756, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3927, column 9: Unused variable 'rejected'
+Warning at line 4329, column 9: Unused variable 'rejected'
+Warning at line 4336, column 13: Unused variable 'rejected'
+Warning at line 4341, column 9: Unused variable 'rejected'
+Warning at line 4345, column 9: Unused variable 'rejected'
+Warning at line 4349, column 9: Unused variable 'rejected'
+Warning at line 4356, column 13: Unused variable 'rejected'
+Warning at line 4618, column 9: Unused variable 'rejected'
+Warning at line 4622, column 9: Unused variable 'rejected'
+Warning at line 4627, column 13: Unused variable 'rejected'
+Warning at line 4681, column 9: Unused variable 'rejected'
+Warning at line 4687, column 9: Unused variable 'rejected'
+Warning at line 4691, column 9: Unused variable 'rejected'
+Warning at line 4698, column 13: Unused variable 'rejected'
+Warning at line 10690, column 17: Unused variable 'imported'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 5102, column 13: Unused variable 'checked'
+Warning at line 5106, column 13: Unused variable 'checked'
+Warning at line 5547, column 17: Unused variable 'hinted'
+Warning at line 6892, column 21: Unused variable 'hinted'
+Warning at line 6898, column 21: Unused variable 'hinted'
+Warning at line 7756, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 9, column 1: Unused variable 'parser'
+Warning at line 5102, column 13: Unused variable 'checked'
+Warning at line 5106, column 13: Unused variable 'checked'
+Warning at line 5547, column 17: Unused variable 'hinted'
+Warning at line 6892, column 21: Unused variable 'hinted'
+Warning at line 6898, column 21: Unused variable 'hinted'
+Warning at line 7756, column 9: Unused variable 'checked_body'
+Warning at line 179, column 9: Unused variable 'ignored'
+Warning at line 3927, column 9: Unused variable 'rejected'
+Warning at line 4329, column 9: Unused variable 'rejected'
+Warning at line 4336, column 13: Unused variable 'rejected'
+Warning at line 4341, column 9: Unused variable 'rejected'
+Warning at line 4345, column 9: Unused variable 'rejected'
+Warning at line 4349, column 9: Unused variable 'rejected'
+Warning at line 4356, column 13: Unused variable 'rejected'
+Warning at line 4618, column 9: Unused variable 'rejected'
+Warning at line 4622, column 9: Unused variable 'rejected'
+Warning at line 4627, column 13: Unused variable 'rejected'
+Warning at line 4681, column 9: Unused variable 'rejected'
+Warning at line 4687, column 9: Unused variable 'rejected'
+Warning at line 4691, column 9: Unused variable 'rejected'
+Warning at line 4698, column 13: Unused variable 'rejected'
+Warning at line 10690, column 17: Unused variable 'imported'
+I stopped shadow execution after 10 seconds.
+Shadow tests failed
+
+
+----------------------------------------------------------------------
+Ran 0 tests in 39.084s
+
+FAILED (errors=1)
+make: *** [Makefile.gnu:3876: test-native-shadow-emitter] Error 1
