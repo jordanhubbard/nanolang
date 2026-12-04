@@ -1,0 +1,23 @@
+{
+  "parent": "b9a75436000d6d389bb7baf6d3cf0c881438fa44",
+  "make_before_sha256": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31",
+  "make_after_sha256": "467e261189ca40461531a688e94d0b4400874ca0c8d44bd07697cf8fe5207612",
+  "make_exact_original_bytes_recovered": true,
+  "added_provider_operands": 2,
+  "all_c_and_fixture_bytes_unchanged": true,
+  "source_guards": {
+    "tests/test_eval_record_fields.c": "02c570551453bf492b90dd66a0aa391152e2da91939bb83044946389331b9a62",
+    "tests/test_eval_bstring.c": "40584d01ac8e9d9459bd86ce90218e080a1c06a44a2bdb498d25d8e387b313b5",
+    "tests/test_env_symbol_index.c": "44c01e08baa9d147f1378b5349591e8024dd9407beda636e5fd6297c1c0656da",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/eval.c": "b492fcd3ba10273ca04bd83db19d343c7a7284bda0418f3c2dd10e5e87724538",
+    "src/eval/carrier_runtime.c": "7982d336790d7bc4ae9edb330dd44794fc8f2aba8bb610aa75f4f128aa7942f1",
+    "src/module_builder.c": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc"
+  },
+  "normal_index_passed": true,
+  "original_eval_methods_passed": 134,
+  "record_sanitizer_link_failed_before_execution": true,
+  "bstring_failure_demonstrated": false,
+  "native_product_execution": false,
+  "changed_source_hosted_accepted": false
+}

@@ -1,0 +1,18 @@
+{
+  "string-builtin-operands/typechecker.log": {
+    "bytes": 6578,
+    "sha256": "28bb1aa373ab0f2a1631ee17f107bdd2a311adcbeb1f7fe48b67326968fde234"
+  },
+  "string-builtin-operands/environment.log": {
+    "bytes": 18338,
+    "sha256": "f9a2ae70489caa80b80bbf700ca4a9b7e4329ef67037e6e79776fd22eda9bcd9"
+  },
+  "string-builtin-operands/parser.log": {
+    "bytes": 7645,
+    "sha256": "28c735ffc6b72b7999f94af44f8cd18c5d2a3e17d0414362167beb3d713ab47f"
+  },
+  "string-builtin-operands/build.log": {
+    "bytes": 49116,
+    "sha256": "fa81e1a1069f67f43f63b109f8ec0f24cd088909359d014449713dfd3082d763"
+  }
+}
