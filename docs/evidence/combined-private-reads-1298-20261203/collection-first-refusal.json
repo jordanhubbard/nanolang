@@ -1,0 +1,10 @@
+{
+  "data_collection_refused": true,
+  "product_failure": false,
+  "native_execution": false,
+  "run": 47266314863,
+  "snapshot": "snapshot-20261204T042851782366Z",
+  "reason": "My first collector assumed every artifact used the qualification namespace. The verified capture-assembler action also uploads its own control capsules on cache miss.",
+  "correction": "I retain complete API metadata and download/hash/CRC-check both exact qualification packets and narrowly named capture-assembler control capsules. The independent qualification reader already filters only its own namespace and checks complete API totals.",
+  "unchanged_ci_retry": false
+}

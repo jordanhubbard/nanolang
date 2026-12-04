@@ -1,0 +1,15 @@
+{
+  "run": 47270684471,
+  "head": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "event": "workflow_dispatch",
+  "workflow_sha256": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+  "workflow_byte_identical_to_canonical95": true,
+  "jobs": {
+    "C repair original gates (ubuntu-latest, bootstrap)": 144832279869,
+    "C repair original gates (xcode-27, cache)": 144832280144,
+    "C repair original gates (ubuntu-latest, cache)": 144832280180,
+    "C repair original gates (xcode-27, bootstrap)": 144832280349
+  },
+  "full_platform_accepted": false,
+  "original_deadlines_preserved": true
+}
