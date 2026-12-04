@@ -1,0 +1,37 @@
+{
+  "kind": "current-postreport-descriptive-design-fixed-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "1a7ea76f06c16a3d8ca0a67a0ab29c738b87c3aa",
+  "started_at": "2026-12-04T11:12:10.654590+00:00",
+  "seconds": 44.925974393001525,
+  "pid": 264271,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "f167d489362569fb1326bf76913eeded0d129c8e720ef449bbe9552e60574983",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design.md": "e80d0740c4c2d176fd680fb9596e93e3a5370b9e982618263a4b24f7ecf9362b",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_shadow_lifecycle.c": "c75d7381a0cd835c381356a386d49f40a05a080e35f2a5c5244ab66887eb4278"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design.md": "e80d0740c4c2d176fd680fb9596e93e3a5370b9e982618263a4b24f7ecf9362b",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_shadow_lifecycle.c": "c75d7381a0cd835c381356a386d49f40a05a080e35f2a5c5244ab66887eb4278"
+  },
+  "sources_unchanged": true
+}

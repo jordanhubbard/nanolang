@@ -1,0 +1,15 @@
+{
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "source_sha256": {
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    ".github/workflows/c-repair-original-gates.yml": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db"
+  },
+  "report_option_absent_from_fixed_diagnostic": true,
+  "main_unsets_report_environment_without_option": true,
+  "report_function_returns_true_without_path": true,
+  "physical_report_write_claim_withdrawn": true,
+  "traced_1150_completions_unchanged": true,
+  "original_timeout_and_missing_completion_unchanged": true,
+  "native_execution": false
+}

@@ -65,5 +65,8 @@
   "post_report_cpu_attribution_accepted": false,
   "cleanup_wall_time_accepted": false,
   "emitter_factory_passed": false,
-  "native_execution": false
+  "native_execution": false,
+  "report_file_requested": false,
+  "report_file_creation_claimed": false,
+  "report_marker_scope": "I record only the report routine return; with no configured path it returns true without opening a file."
 }
