@@ -1,0 +1,125 @@
+{
+  "kind": "actual_two_interpreter_AST_display_and_structural_codec_replay",
+  "program": "import ast,hashlib,importlib.util,json,sys\nfrom pathlib import Path\nb=Path(sys.argv[1]);s=importlib.util.spec_from_file_location('portable_ast_bootstrap',b/'observer_bootstrap.py');h=importlib.util.module_from_spec(s);s.loader.exec_module(h)\nrows=[]\nfor name in ['native_controller.py','provider_binding.py']:\n for node in ast.walk(ast.parse((b/name).read_bytes())):\n  if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in ('exec','compile'):\n   rows.append(dict(file=name,line=node.lineno,call=node.func.id,display_sha256=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest(),structural_sha256=h.ast_pin(node),matches_pin=h.ast_pin(node)==h.EXEC_NODES[(name,node.lineno,node.func.id)]))\nprint(json.dumps(dict(python=sys.version.split()[0],nodes=rows),sort_keys=True))\n",
+  "runs": [
+    {
+      "executable": "python3",
+      "exit_code": 0,
+      "stdout_sha256": "0e4196bcb7da41cb81e2b2a4107e20c723b65820755f64e88a3d0c79831d91d1",
+      "result": {
+        "nodes": [
+          {
+            "call": "exec",
+            "display_sha256": "eaa05f5b9ea2106a850d88fcb874feb63e3b52d8cb22bfa241772d7057438c3c",
+            "file": "native_controller.py",
+            "line": 207,
+            "matches_pin": true,
+            "structural_sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+          },
+          {
+            "call": "compile",
+            "display_sha256": "ea97d84551484416722153c8d9b8475018814c7c6f087fd3a9240f3348a6f25b",
+            "file": "native_controller.py",
+            "line": 207,
+            "matches_pin": true,
+            "structural_sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+          },
+          {
+            "call": "exec",
+            "display_sha256": "03dd68240ffddbf86125d943c954983e517795166361ab898fda7a8309bc72e1",
+            "file": "provider_binding.py",
+            "line": 49,
+            "matches_pin": true,
+            "structural_sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+          },
+          {
+            "call": "exec",
+            "display_sha256": "6d85894026ab262112050f83c8784242e6b2fc9988d3b3a32ba8385b865244cf",
+            "file": "provider_binding.py",
+            "line": 63,
+            "matches_pin": true,
+            "structural_sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+          },
+          {
+            "call": "compile",
+            "display_sha256": "cd63db012f6d8b572d09d3af35e34a717d9f2833d46681e0fafede1d79591e3c",
+            "file": "provider_binding.py",
+            "line": 49,
+            "matches_pin": true,
+            "structural_sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+          },
+          {
+            "call": "compile",
+            "display_sha256": "ea36827fcd0eb1f048298077c18bccb40b0e808c3bc887bb2b650cdcc3784458",
+            "file": "provider_binding.py",
+            "line": 63,
+            "matches_pin": true,
+            "structural_sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+          }
+        ],
+        "python": "3.15.2"
+      }
+    },
+    {
+      "executable": "python3.12",
+      "exit_code": 0,
+      "stdout_sha256": "13ad664557ddd319907a79cf75695826abad07fbdccac8ebfccbb4cd17e78ca0",
+      "result": {
+        "nodes": [
+          {
+            "call": "exec",
+            "display_sha256": "160f6ccd91826ecc7a95a5cf5a437560405e412e3d816dd4677bb1e9e91a0393",
+            "file": "native_controller.py",
+            "line": 207,
+            "matches_pin": true,
+            "structural_sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+          },
+          {
+            "call": "compile",
+            "display_sha256": "90a2dc014e2680427eed73871f02890d8d2ae51f2ac7dd4ff527093bd6c8a2da",
+            "file": "native_controller.py",
+            "line": 207,
+            "matches_pin": true,
+            "structural_sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+          },
+          {
+            "call": "exec",
+            "display_sha256": "089c6c6429910329c2ecf3701170add1b36f88ce4de176e834af3fd8e56b52ca",
+            "file": "provider_binding.py",
+            "line": 49,
+            "matches_pin": true,
+            "structural_sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+          },
+          {
+            "call": "exec",
+            "display_sha256": "bb09c294b844b73b356b5acaa7c73b12af7c5db02cc0464643d2fe9a1335b6a8",
+            "file": "provider_binding.py",
+            "line": 63,
+            "matches_pin": true,
+            "structural_sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+          },
+          {
+            "call": "compile",
+            "display_sha256": "ee077d6a2c51f4d61fab6f6257222ab6289b3b742ea44f80b1db67e530b15775",
+            "file": "provider_binding.py",
+            "line": 49,
+            "matches_pin": true,
+            "structural_sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+          },
+          {
+            "call": "compile",
+            "display_sha256": "df20e34b0c83a94277f459261130681cec4853c86970b0f62ea1ec9934439f40",
+            "file": "provider_binding.py",
+            "line": 63,
+            "matches_pin": true,
+            "structural_sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+          }
+        ],
+        "python": "3.12.3"
+      }
+    }
+  ],
+  "all_six_display_hashes_differ": true,
+  "all_six_structural_hashes_match": true,
+  "native_execution": false
+}

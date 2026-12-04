@@ -1,0 +1,49 @@
+{
+  "kind": "AST_dump_format_is_not_a_portable_codec",
+  "observation": "I observe different ast.dump hashes for the same six call nodes on Python3.15 and3.12. I replace display-text hashes with a structural JSON AST codec retaining empty lists and omitting absent/None optional fields. I change no admitted source or call set.",
+  "nodes": [
+    {
+      "file": "native_controller.py",
+      "line": 207,
+      "call": "exec",
+      "old_Python315_dump_sha256": "eaa05f5b9ea2106a850d88fcb874feb63e3b52d8cb22bfa241772d7057438c3c",
+      "canonical_ast_sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 207,
+      "call": "compile",
+      "old_Python315_dump_sha256": "ea97d84551484416722153c8d9b8475018814c7c6f087fd3a9240f3348a6f25b",
+      "canonical_ast_sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 49,
+      "call": "exec",
+      "old_Python315_dump_sha256": "03dd68240ffddbf86125d943c954983e517795166361ab898fda7a8309bc72e1",
+      "canonical_ast_sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 63,
+      "call": "exec",
+      "old_Python315_dump_sha256": "6d85894026ab262112050f83c8784242e6b2fc9988d3b3a32ba8385b865244cf",
+      "canonical_ast_sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 49,
+      "call": "compile",
+      "old_Python315_dump_sha256": "cd63db012f6d8b572d09d3af35e34a717d9f2833d46681e0fafede1d79591e3c",
+      "canonical_ast_sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 63,
+      "call": "compile",
+      "old_Python315_dump_sha256": "ea36827fcd0eb1f048298077c18bccb40b0e808c3bc887bb2b650cdcc3784458",
+      "canonical_ast_sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+    }
+  ],
+  "native_execution": false
+}

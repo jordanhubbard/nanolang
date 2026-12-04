@@ -1,0 +1,10 @@
+{
+  "kind": "endpoint_receipt_representation_correction",
+  "initial_error": "I refuse stale source/Git correspondence",
+  "different_field": "exact_six_direct_execution_nodes",
+  "diagnosis": "I compared in-memory Python tuples to their JSON-array representation. The six values match after JSON normalization. I independently confirmed that the reviewed source-receipt bytes had not changed.",
+  "correction": "I normalize the recomputed receipt through JSON before its exact comparison, preserving all field values and reviewed bytes.",
+  "runtime_source_changed": false,
+  "reviewed_receipt_changed": false,
+  "native_execution": false
+}

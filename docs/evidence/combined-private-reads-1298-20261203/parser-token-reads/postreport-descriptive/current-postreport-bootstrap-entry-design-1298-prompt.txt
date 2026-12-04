@@ -1,0 +1,16 @@
+Review bootstrap-entry-plan.md DESIGN before runtime edits. Read docs/PERSONA.md and relevant current source/dependencies. This adds a NEW stdlib-only verified code/data manifest/bootstrap/private-import loader and fatal-owned-stage helper; existing runtime/C/product/delta files stayunchanged. Full fixed native-main orchestration/independentreader/CLI/workflow/tools/SDK/resources remainOPEN. Do not mistake a prerequisite for whole-main completion. User authorizes only restricted source/design review plus Python source/data/pipe-model checks. No native/helper/product/C execution, preprocessing/build, hostedattempt orworkflowinstall may beapproved here. Read/Glob/Grep ONLY; no shell/execution/edits/network/MCP/delegation/nestedagents.
+
+Keyboundary: Python/stdlib/bootstrapitself and expectedexternalmanifestSHA are trusted by futurelauncher, not self-authenticated. Verify allnamedfiles BEFORERUNNINGlocalcode. Boundedstrictduplicate/type/name/hash/inventory schema and nofollowregular1linkowner/mode/statstable snapshots; declared floor includesdeath+4knownsiblings, externalreviewmustprovecompletecode/data inventory. PreservetrustsameUIDsinglecontroller, notisolation. Hook importlib.util.spec_from_file_location forverifiedlocal.pyonly compileRETainedbytesoptimize0, noDiskLoader/pyc/sys.modules/sys.path. KeepFRESHeachload existingprivateclasssemantics (observed40instances/25files), nofilebaseddedup! Hookownedcontextlifetimes andpre/post sourcecustody, no fallbackload. Actual -I-S-B optimize0/mainthread1 required, futureentry flags/trustroot explicit. Newcall_owned_stage locates ACTUAL UnclosedOwnership types fromverifiedcontroller_owner module instances, stronglyretainsowner/error and os._exit70immediatelyonfatal/classificationfailure; noI/O/publication/destructors orlaterphase. Mockedexitreturn/raisefailclosedwithBaseException; ordinaryerrorsrethrowunchanged; fixedmainmustabortordinaryerrors. Testsloadactualcurrentcodeonly(importno native) andmodelownership/no actualos_exit. Native/whole-mainreview acceptance stillrequired. Identify concrete blockers andmechanical safeguards, keep scope honest.
+
+Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+bootstrap-entry-plan.md
+native_controller.py
+controller_owner.py
+controller_io.py
+process_pump.py
+product_controller.py
+native_admission.py
+observer_file.py
+sample_report.py
+whole-main-baseline-input-audit.json
+control-advisories-checkpoint.json

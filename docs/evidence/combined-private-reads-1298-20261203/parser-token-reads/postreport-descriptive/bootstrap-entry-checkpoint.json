@@ -1,0 +1,55 @@
+{
+  "kind": "final_bootstrap_entry_prerequisite_endpoint_verification",
+  "checked_at": "2026-12-04T23:42:31.223329+00:00",
+  "source_retention_review": "approve",
+  "review_bound_files_rechecked": 25,
+  "review_input_bytes_unchanged": true,
+  "actual_Git_known_inputs_reverified": 88,
+  "all_existing_runtime_and_product_unchanged": true,
+  "puck_source_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "new_source_sha256": {
+    "observer_bootstrap.py": "b9469c21fec8a7488a8d030500c35141f7b468df1dfbcbe067549d9626e3a598",
+    "check_observer_bootstrap.py": "977a355518c37b028a6b64bad17be2ea35a1cec0f57f02072d3a862e51c34869"
+  },
+  "historical_review_source_snapshots_reverified": true,
+  "historical_replay_checks": 713,
+  "current_replay_checks": 735,
+  "current_runs": [
+    {
+      "mode": "python315",
+      "count": 365,
+      "python_version": "3.15.2"
+    },
+    {
+      "mode": "python312",
+      "count": 365,
+      "python_version": "3.12.3"
+    },
+    {
+      "mode": "optimized-refusal",
+      "count": 5,
+      "python_version": "3.15.2"
+    }
+  ],
+  "normal_controls_identical_across_versions": true,
+  "actual_startup_flags_rechecked": true,
+  "all_stdout_bytes_and_digests_rechecked": true,
+  "all_stderr_files_empty": true,
+  "six_portable_AST_nodes_rechecked": true,
+  "current_module_instances": 40,
+  "current_code_files": 25,
+  "known_inputs_are_floor_not_transitive_completeness": true,
+  "source_receipt_sha256": "862fd2a08b3eb58f0305d067687c5fd018143ca4f0b4272058a2f9e5744c5340",
+  "replay_sha256": "70e78b761b2891174e024fb97c7668b454f2d8934160bdd1ae3b89e746fe0d2c",
+  "review_sha256": "76176f6b9ef83bd99f1f759955385ee2e9dbae905d6e2100817c9451978f5845",
+  "actual_os_exit": false,
+  "native_execution": false,
+  "C_preprocessing": false,
+  "C_compilation": false,
+  "whole_main_approved": false,
+  "workflow_installed": false,
+  "hosted_dispatch": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

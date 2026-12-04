@@ -1,0 +1,28 @@
+Review FINAL IMPLEMENTATION of bootstrap-entry-plan-v2.md against its actual corrected approving design review and bootstrap-entry-clarifications.md. Read docs/PERSONA.md. Read/Glob/Grep ONLY; no shell, execution, edits, MCP, network, delegation or nested agents. You review source retention only; never approve native/helper/product/C build/preprocessing/execution, actualos._exit, workflow/hosted or whole-main execution/acceptance. Full main/reader/CLI/workflow/tools/SDK/resources and unhookeddata/repoexec remainOPEN.
+
+NEWobserver_bootstrap.py and NEWcheck_observer_bootstrap.py only, all88existingknowninputs actuallyGitcomparedunchanged from678dc8b5a81920e94bf4cb56275a89c7368d1878 andproduct/Puckunchanged byseparateactualshellreceipt. Exactbeforeimportaudit40instances/25files/88inputs. Strict externaldigestflatmanifest/code/data roles, known5floor, stdlibstartup -I-S-B optimize0/thread1, boundedstablefile+manifest+rootcustody (root excludesdirectorytimestamps, toleratesundeclaredentries). Allpreverifiedbeforehookinstalled, accessorretainedimmutablebytes, runtimeDATAreadsunhookedgateexplicit. Repo-root scripts/Git/tool/SDK codeoutsideflatmanifest separateadmission.
+
+ScopedASTdirectsyntaxcheck, NOTarbitraryPythonisolation. Importmechanismsandbuiltinexecaliases restricted, re.compile allowed; exceptions3exec+3compile actualnodesexactfile/line. ast.dumpdisplayhashesdifferbetween315/312, retainedobservation; structuralJSONASTcodec normalizesmissing/Nonefields andretains emptylists soall6samepinsbothversions. Noexistingstatementadmittedanew. Hook ModuleSpec.has_location+os.fspath, compileverifiedmemoryopt0noDiskLoader/pyc/sys.modules/sys.path. PreserveEVERYfreshprivateinstance, noinvasiveclasscoalescing. Partialmodulesretained, activefilecyclesrefuse, cap256. Hookownedone-usecontext permitsnestedloads, postimportreadbackbeforehandle returns, actualcontrollerobserver_pathsverifiedsubset. Contextrestoresoriginalhook/closesFD andpreservesexactprimarywithboundedsecondaryonerror.
+
+Fatalstagepre/postcustody; normalreturnassumesapprovedactionclosesowner, noownerregistry. Postcheckordinaryabort; fixedmainmustaborteveryordinaryerror/CtrlInterrupted/KeyboardInterrupt withnoBaseExceptioncatch. Actualownerclassobjectsfromallverifiedcontroller_ownermodules, direct/subclassorwrappedcause/context/BaseExceptionGroup matching. Realbuiltinexceptiondescriptors avoidcustomgetattribute; iterativeDFS gray+visited distinguishesDAGandcycles, unique256 plusedge1024 cap BEFOREcopygroupmembers. Cycle/bound/classificationfailure conservativelyhardexit. BundlelatchesBEFOREcalltimeos._exit70; noextraI/O/publication/cleanup; recordsretainexacttop/nested/owner/modulesuntilrealexit(discardsmemory/mayleavechildren). Mockexitreturn/raise->dedicatedBaseExceptionandperbundlelatchedload/controller/stagecannotexecute. Newbundleaftermocknotprevented documentedlimit, fixedmainmustnotretry.
+
+NewtestsrunrealI-S-B Python3.15/3.12 andoptimizedadmissionrefusalonly. os._exitALWAYSgloballymocked; subprocess.Popenblockedduringactualruntimeimport. Casesstrictschema/types/digest/names/floor/count/memorybounds/nonregular/FIFO/link/mode/uid/unstableread/exacterrnos+everyopenedFDclosed; pycpayloadvalidbutignored; retainedoldsourceexecutesafterchangeddisksourcebutpostcheckrefusesnohandle; accessorholdsoldbytes(unhookedreadlimithonest); undeclared/custom/package/main/recursiveimports,code/dataroles,root/manifestidentityreplace,primarypreservation,thread/reentry/flags/hookrestore. Actual40module/25filegraphcurrentimportsnoactualnativeorPopen; actualprivateidentityrefusalspropagateexactly, separateownerclasscopiesandactualForcedSamplerUnresolvedtypefakeowners. Purefixtureowners/groups/chains/context/DAG/cycle/bound/classification/exitreturn/exitraise/impostor/latch; noactualexit. All354checks passonbothnormalversionsandoptimizedrefusal5checks passes(replayexactcountreadreceipt); 713totalexpected. AuthorindependentreceiptsestablishGit/currenthashcorrespondence, reviewer mustinspectcodeandnotassumeexecutionfromprose. Identifyconcreteblockingbugs ormaterialremaininggates.
+
+Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+observer_bootstrap.py
+check_observer_bootstrap.py
+bootstrap-entry-plan-v2.md
+bootstrap-entry-clarifications.md
+bootstrap-entry-before-import-audit.json
+bootstrap-ast-pin-portability.json
+bootstrap-entry-source-verification.json
+bootstrap-entry-replay.json
+current-postreport-bootstrap-entry-design-1298-review.json
+current-postreport-bootstrap-entry-design-fixed-1298-review.json
+current-postreport-bootstrap-entry-design-fixed-1298-invocation.json
+native_controller.py
+controller_owner.py
+product_controller.py
+provider_binding.py
+native_admission.py
+observer_file.py

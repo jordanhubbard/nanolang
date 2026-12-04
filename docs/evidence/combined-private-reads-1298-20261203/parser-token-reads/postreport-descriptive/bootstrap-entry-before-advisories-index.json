@@ -1,0 +1,28 @@
+{
+  "kind": "approved_first_implementation_history_with_test_advisories",
+  "review": "current-postreport-bootstrap-entry-implementation-1298-review.json",
+  "verdict": "approve",
+  "snapshots": [
+    {
+      "original": "observer_bootstrap.py",
+      "snapshot": "bootstrap-entry-before-advisories.py.txt",
+      "sha256": "7c075c4ce2c7e4853d706033def015066d795a331fd5630c0d5fee74a717ca55"
+    },
+    {
+      "original": "check_observer_bootstrap.py",
+      "snapshot": "bootstrap-check-before-advisories.py.txt",
+      "sha256": "931f447b1f7629ca0cb1132daf653dc06b6fcbad33e0c8fd8081b2f015ed4add"
+    },
+    {
+      "original": "bootstrap-entry-replay.json",
+      "snapshot": "bootstrap-entry-before-advisories-replay.json",
+      "sha256": "d51bd2d39101dd7c3c3df1010f3dd4b74e5e689ff01cdb1ba8e8b6246f2ac0a8"
+    },
+    {
+      "original": "bootstrap-entry-source-verification.json",
+      "snapshot": "bootstrap-entry-before-advisories-source-verification.json",
+      "sha256": "d617b85ceae0769f1291c2ee5f2e4dc891aa71a816dd229592762e9db538db49"
+    }
+  ],
+  "explanation": "I preserve the first approved source/test/receipts before correcting callback-assertion masking, UID fault isolation and compile/latch hardening. The original three output files remain at their recorded private paths."
+}
