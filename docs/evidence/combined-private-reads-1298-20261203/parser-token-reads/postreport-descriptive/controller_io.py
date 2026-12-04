@@ -6,7 +6,9 @@ whole observer must review and qualify these operations before native use.
 import copy
 import hashlib
 import importlib.util
+import json
 import os
+import stat
 from pathlib import Path
 import threading
 
@@ -25,6 +27,46 @@ capture = _load("controller_owned_pump", "process_pump.py")
 identity = protocol.identity
 require, integer = identity.require, identity.integer
 write_pipe = os.write
+_OWNER_TYPE=None  # I bind this to the actual class after its module finishes loading.
+
+
+def check_owner_manifest(pump,manifest,*,require_published=False):
+    """I share owner finalization checks; strict custody also reads published bytes."""
+    require(type(require_published) is bool,'I require an explicit published-custody policy')
+    require(type(manifest) is dict and manifest.get('kind')=='owned_process_capture_only' and
+            manifest.get('acceptance') is False and type(manifest.get('processes')) is list,
+            'I refuse a foreign capture manifest')
+    advertised=hasattr(type(pump),'final_manifest')
+    owner_checked=_OWNER_TYPE is not None and isinstance(pump,_OWNER_TYPE)
+    require(not advertised or owner_checked,'I refuse a foreign standalone owner')
+    require(owner_checked or not require_published,'I require actual standalone owner custody')
+    if not owner_checked:return False
+    require(manifest==pump.final_manifest,'I refuse a forged owner capture manifest')
+    owner=manifest.get('controller_owner',{});storage=pump.final_manifest_storage
+    require(owner.get('interrupted') is False and owner.get('signal_clock_failure') is False and
+            owner.get('finalization_complete') is True and owner.get('handler_restoration_errors')==[] and
+            (storage is None or (storage.get('error') is None and storage.get('temporary_cleanup_error') is None)),
+            'I refuse interrupted or failed owner custody')
+    if require_published:
+        require(type(storage) is dict and storage.get('published') is True,
+                'I refuse unpublished owner custody')
+        payload=(json.dumps(manifest,indent=2)+'\n').encode()
+        require(type(storage.get('bytes')) is int and storage['bytes']==len(payload) and
+                storage.get('sha256')==hashlib.sha256(payload).hexdigest() and
+                type(storage.get('path')) is str,'I refuse inconsistent published owner custody')
+        try:
+            descriptor=os.open(storage['path'],os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC|os.O_NONBLOCK)
+        except OSError as error:
+            raise identity.Refusal('I refuse nonregular or unavailable published owner custody') from error
+        with os.fdopen(descriptor,'rb') as stream:
+            status=os.fstat(stream.fileno())
+            require(stat.S_ISREG(status.st_mode) and type(storage.get('device')) is int and
+                    type(storage.get('inode')) is int and
+                    (status.st_dev,status.st_ino)==(storage['device'],storage['inode']),
+                    'I refuse a different published owner file identity')
+            stored=stream.read(len(payload)+1)
+        require(stored==payload,'I refuse changed published owner custody')
+    return True
 
 
 def healthy(pump, label, *, empty_stderr=False):
@@ -118,19 +160,7 @@ class OwnedFixture:
         """
         require(self.closed and not self.failed and self.result is not None,
                 "I refuse custody for an incomplete or failed fixture session")
-        require(type(manifest) is dict and manifest.get("kind")=="owned_process_capture_only" and
-                manifest.get("acceptance") is False and type(manifest.get("processes")) is list,
-                "I refuse a foreign capture manifest")
-        owner_checked=hasattr(type(self.pump),'final_manifest')
-        if owner_checked:
-            require(manifest==self.pump.final_manifest,"I refuse a forged owner capture manifest")
-            owner=manifest.get('controller_owner',{})
-            storage=self.pump.final_manifest_storage
-            require(owner.get('interrupted') is False and owner.get('signal_clock_failure') is False and
-                    owner.get('finalization_complete') is True and
-                    owner.get('handler_restoration_errors')==[] and
-                    (storage is None or (storage.get('error') is None and storage.get('temporary_cleanup_error') is None)),
-                    "I refuse interrupted or failed owner custody")
+        owner_checked=check_owner_manifest(self.pump,manifest)
         matches=[row for row in manifest["processes"] if type(row) is dict and row.get("label")==self.label]
         require(len(matches)==1, "I refuse an ambiguous fixture capture manifest")
         row=matches[0]

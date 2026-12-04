@@ -266,6 +266,88 @@ def main():
                     raise RuntimeError('I lost the fallible clock evidence.')
                 equal(row['process'].poll_calls,0);equal(m.pump.capture_complete(row['label']),False)
     check('failed refusal clocks preserve the original exception and every watched owner',failed_refusal_clock)
+    def inner_cancellation(stage):
+        with model() as m:
+            row=spawn(m);original=KeyboardInterrupt('modeled inner cancellation');clock_failed=False
+            real_clock=p.now_ns
+            def clock():
+                if clock_failed:raise OSError(5,'modeled inner refusal clock failure')
+                return real_clock()
+            if stage=='close':
+                row['process'].finish();emit(m,row);m.pump.tick(0)
+                def operation():
+                    nonlocal clock_failed
+                    clock_failed=True;raise original
+                m.queue.close=operation
+                action=lambda:m.pump.close(allow_incomplete=True)
+            else:
+                def operation(changes,count,timeout):
+                    nonlocal clock_failed
+                    clock_failed=True;raise original
+                m.queue.control=operation
+                action=lambda:m.pump.tick(0)
+            with patch.object(p,'now_ns',clock),patch.object(p.notice_module,'now_ns',clock):
+                try:action()
+                except KeyboardInterrupt as caught:
+                    if caught is not original:raise RuntimeError('I replaced the inner cancellation.')
+                else:raise RuntimeError('I swallowed inner cancellation.')
+            if not any('clock_error' in entry for entry in row['exit_refusals']):
+                raise RuntimeError('I lost the simultaneous logging-clock failure.')
+            equal(m.pump.capture_complete('parent'),False)
+    check('notice-poll cancellation survives its refusal-clock failure',lambda:inner_cancellation('poll'))
+    check('queue-close cancellation survives its refusal-clock failure',lambda:inner_cancellation('close'))
+    def invalid_timeout():
+        with model() as m:
+            row=spawn(m)
+            check('invalid active timeout deliberately refuses',lambda:m.pump.tick(.003),'beyond two milliseconds')
+            if 'failed capture tick' not in row['exit_refusals'][0]['message']:
+                raise RuntimeError('I lost invalid-timeout refusal.')
+            row['process'].finish();emit(m,row);m.pump.tick(0)
+            equal(m.pump.capture_complete('parent'),False);equal(row['process'].poll_calls,0)
+    check('invalid timeout cannot be repaired into an eligible watched capture',invalid_timeout)
+    def cross_row():
+        with model() as m:
+            first=spawn(m);other_queue=Queue()
+            with patch.object(p.notice_module,'make_queue',lambda:other_queue):
+                other=m.pump.spawn('other',['not-executed'],cwd=m.root,env={},observe_exit=True)
+            emit(m,first);m.queue.events[0].ident+=1
+            check('one-row failure refuses the shared tick',lambda:m.pump.tick(0),'watched capture')
+            for row in (first,other):
+                if not row['exit_refusals']:raise RuntimeError('I failed to retain shared-tick refusal.')
+                equal(row['process'].poll_calls,0)
+            if not any('failed capture tick' in entry['message'] for entry in other['exit_refusals']):
+                raise RuntimeError('I changed cross-row refusal policy.')
+    check('failed shared tick deliberately refuses every active watched owner',cross_row)
+    def interrupted_retention():
+        with model() as m:
+            row=spawn(m);original=OSError(5,'original selector failure')
+            with patch.object(m.pump.selector,'select',side_effect=original),patch.object(
+                    m.pump,'_refuse_exit',side_effect=KeyboardInterrupt('modeled early retention interruption')):
+                try:m.pump.tick(0)
+                except OSError as caught:
+                    if caught is not original:raise RuntimeError('I replaced original failure during retention.')
+                else:raise RuntimeError('I swallowed original failure during retention.')
+            entry=row['exit_refusals'][0]
+            if 'retention_error' not in entry:raise RuntimeError('I lost fallback refusal evidence.')
+            equal(entry['monotonic_ns'],None)
+    check('one early retention interruption still leaves an irreversible refusal',interrupted_retention)
+    def trailing_clock_failure():
+        with model() as m:
+            row=spawn(m);m.pump.arm_exit_coverage('parent',m.clock.value);m.pump.tick(0)
+            emit(m,row);actual=m.queue.control;failed=False;clock=p.notice_module.now_ns
+            def control(changes,count,timeout):
+                nonlocal failed
+                events=actual(changes,count,timeout);failed=True;return events
+            def failing_clock():
+                if failed:raise OSError(5,'modeled successful-poll trailing clock failure')
+                return clock()
+            with patch.object(m.queue,'control',control),patch.object(p.notice_module,'now_ns',failing_clock):
+                check('successful poll with failed trailing clock refuses',lambda:m.pump.tick(0),'watched capture')
+            poll=row['exit_notice'].polls[-1]
+            equal(poll['after_ns'],None);equal(len(poll['events']),1)
+            if 'after_clock_error' not in poll:raise RuntimeError('I lost the trailing clock failure.')
+            equal(row['process'].poll_calls,0);equal(m.pump.capture_complete('parent'),False)
+    check('missing trailing poll stamp refuses without None arithmetic or lost event data',trailing_clock_failure)
     for eof in (False,True):
         def callback_interrupt(eof=eof):
             with model() as m:

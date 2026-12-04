@@ -192,6 +192,59 @@ class OwnedPump(io.capture.Pump):
     def final_manifest_storage(self):
         return copy.deepcopy(self._manifest_storage)
 
+    def finalized_exit_window(self,label,observations,*,child_pid):
+        """I bind source/data to final custody, without granting native acceptance.
+
+        I deliberately refuse unterminated output on either stream, as my bound
+        phase parser requires. I never retry that refused observation.
+        """
+        io.require(self._owner_closed is True,'I require finalized owner custody before a window')
+        manifest=self.final_manifest
+        io.check_owner_manifest(self,manifest,require_published=True)
+        labels=[row.get('label') for row in manifest['processes']]
+        io.require(len(labels)==len(self.children) and len(set(labels))==len(labels) and
+                   set(labels)==set(self.children),'I refuse different finalized process ownership')
+        io.require(label in self.children,'I refuse an unknown watched owner')
+        snapshots={}
+        for process in manifest['processes']:
+            name=process['label'];cached=self.children[name]
+            io.require(process.get('capture_complete') is True and process.get('setup_error') is None and
+                       process.get('io_errors')==[] and process.get('callback_errors')==[] and
+                       process.get('forced_actions')==[], 'I refuse incomplete finalized process custody')
+            for key in ('pid','argv','cwd','spawn_start_ns','spawn_returned_ns','terminal_ns','returncode',
+                        'channels','forced_actions','callback_errors','io_errors','setup_error'):
+                io.require(process.get(key)==cached[key],'I refuse rewritten cached process custody')
+            io.require(process.get('exit_observation')==self.exit_evidence(cached),
+                       'I refuse rewritten cached exit custody')
+            if cached['exit_notice_required']:
+                evidence=process['exit_observation']
+                io.require(evidence['queue_closed'] is True and not evidence['exit_refusals'] and
+                           evidence['forced_cleanup'] is False,'I refuse failed finalized exit custody')
+            for channel in ('stdout','stderr'):
+                state=process['channels'][channel];file=process['files'][channel]
+                path=self.directory/(name+'.'+channel)
+                count=io.integer(file.get('bytes'),'finalized stream length')
+                io.require(state.get('end')=='eof' and state.get('retention_valid') is True and
+                           count==state.get('total_bytes')==state.get('retained_bytes') and
+                           file.get('path')==str(path),'I refuse inconsistent finalized stream custody')
+                # I hash and parse the same immutable bytes, never two reads.
+                with path.open('rb') as stream:raw=stream.read(count+1)
+                io.require(len(raw)==count and hashlib.sha256(raw).hexdigest()==file.get('sha256'),
+                           'I refuse changed finalized stream bytes')
+                if name==label:snapshots[channel]=raw
+        phase=io.capture.exit_window.phase
+        streams={channel:phase.PhaseStream(channel) for channel in ('stdout','stderr')}
+        for channel,stream in streams.items():stream.feed(snapshots[channel])
+        io.require(streams['stdout'].finish()==[],'I refuse phase markers outside my captured stderr')
+        rows=streams['stderr'].finish()
+        window=self.build_exit_window(label,rows,observations,child_pid=child_pid)
+        storage=self.final_manifest_storage
+        return dict(kind='finalized_exit_window_custody_data_only',window=window,phase_rows=rows,
+            owner_manifest_storage=storage,owner_manifest_checked=True,published_manifest_checked=True,
+            raw_stream_custody_checked=True,native_identity_checked=False,native_notice_source_not_checked=True,
+            full_artifact_readback_not_checked=True,raw_stack_checked=False,descriptive_raw_report_valid=False,
+            **{name:False for name in phase.FALSE_CLAIMS})
+
     @property
     def forensic_history(self):
         return copy.deepcopy(self._forensic_history)
@@ -253,6 +306,8 @@ class OwnedPump(io.capture.Pump):
             with tempfile.NamedTemporaryFile(prefix='.owned-capture-',dir=Path(path).parent,delete=False) as stream:
                 temporary=Path(stream.name)
                 stream.write(payload);stream.flush();os.fsync(stream.fileno())
+                status=os.fstat(stream.fileno())
+                self._manifest_storage.update(device=status.st_dev,inode=status.st_ino)
             os.link(temporary,path)
             self._manifest_storage['published']=True
         except BaseException as error:
@@ -317,3 +372,6 @@ class OwnedPump(io.capture.Pump):
             if restoration_errors or any(not row['capture_complete'] or row['callback_errors'] for row in manifest['processes']):
                 raise io.capture.CaptureIncompleteError(self.final_manifest)
         return copy.deepcopy(manifest)
+
+
+io._OWNER_TYPE=OwnedPump

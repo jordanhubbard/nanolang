@@ -47,8 +47,12 @@ class ExitNotice:
 
     def _fail(self,message,error=None):
         self.refused=True
-        self.errors.append(dict(message=message,error=None if error is None else repr(error),
-                                monotonic_ns=now_ns()))
+        record=dict(message=message,error=None if error is None else repr(error),monotonic_ns=None)
+        self.errors.append(record)
+        try:record['monotonic_ns']=now_ns()
+        except BaseException as clock_error:
+            record['clock_error']=repr(clock_error)
+            if error is None and not isinstance(clock_error,Exception):raise
         if error is not None and not isinstance(error,Exception):
             raise error
         raise NoticeRefusal(message) from error
@@ -72,7 +76,11 @@ class ExitNotice:
                 # max_events=0 submits the changelist only. I collect any
                 # immediate event separately, with an independent empty poll.
                 events=self.queue.control([event],0,0)
-            finally:self.registration['after_ns']=now_ns()
+            except BaseException:
+                try:self.registration['after_ns']=now_ns()
+                except BaseException as clock_error:self.registration['after_clock_error']=repr(clock_error)
+                raise
+            self.registration['after_ns']=now_ns()
             self.registration['result_count']=len(events)
             if events:self._fail('I refuse registration-time native events.')
             self.registration['outcome']='registered'
@@ -94,14 +102,19 @@ class ExitNotice:
         row=dict(before_ns=now_ns(),after_ns=None,events=[])
         # I retain even failed and partially decoded polls for forensic use.
         self.polls.append(row)
-        try:
-            events=self.queue.control(None,MAX_EVENTS,0)
-            row['after_ns']=now_ns()
-            for event in events:
-                row['events'].append({name:getattr(event,name) for name in
-                                     ('ident','filter','flags','fflags','data','udata')})
-        finally:
-            if row['after_ns'] is None:row['after_ns']=now_ns()
+        try:events=self.queue.control(None,MAX_EVENTS,0)
+        except BaseException:
+            try:row['after_ns']=now_ns()
+            except BaseException as clock_error:row['after_clock_error']=repr(clock_error)
+            raise
+        after_error=None
+        try:row['after_ns']=now_ns()
+        except BaseException as error:
+            row['after_clock_error']=repr(error);after_error=error
+        for event in events:
+            row['events'].append({name:getattr(event,name) for name in
+                                 ('ident','filter','flags','fflags','data','udata')})
+        if after_error is not None:raise after_error
         return row
 
     def poll(self):

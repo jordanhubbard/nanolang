@@ -1,0 +1,60 @@
+Re-review the advisory fixes from current-postreport-final-custody-1298-review.json, then review my final owner-custody binder and cancellation fixes for #1298 using Read/Glob/Grep ONLY.
+No shell, execution, edits, MCP, network, nested agents or delegation. Read docs/PERSONA.md first.
+This is partial source/data review, NOT whole-observer review, native execution or workflow approval.
+Initial-source .txt files preserve the exact previously approved source for comparison.
+New fixes: _poll_raw records a failed successful-call trailing clock and retains delivered events; the cadence
+helper treats missing poll stamps as refused, not None arithmetic. A Pump integration control exercises that path.
+check_owner_manifest now requires isinstance(pump, _OWNER_TYPE) for any advertised owner; controller_owner binds
+its actual class into its own canonical io module only after class definition. Root must use that canonical owner.io.
+Strict published read uses O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC, fstat regular-file checks and the device/inode recorded
+from the original publisher temporary fd before its hardlink. FIFO/symlink/same-bytes-at-other-inode controls refuse.
+The fixture's plain-Pump default remains explicitly data-only. Duck-typed owner claims refuse.
+New controls exercise unknown/changed label sets and a second non-watched process that is forced, has io errors,
+or has changed stream bytes. A clean second process passes. Unterminated-line refusal and message-level logging
+limits are documented. File inode identity is checked on the source host; later ZIP readback transfers byte/hash
+custody and must not pretend extracted collector inodes match the source host.
+1. process_pump._retain_exit_exception shares robust refusal retention in poll, close and tick handlers;
+logging-clock failures cannot replace an exception already in flight. A pre-append retention interruption gets a
+clock-free fallback. Cross-row tick refusal is deliberate, as is invalid active-timeout refusal. Arbitrary repeated
+asynchronous exceptions remain outside the owner contract; ordinary cancellation is deferred by OwnedPump.
+2. exit_notice now appends refusal before a fallible clock, preserves primary registration/poll exceptions when
+trailing timestamp reads fail and keeps missing timestamps/clock errors in refused forensic records only.
+Eligible v2 schemas and successful native clock call order are unchanged; no fallback/retry/native acceptance is added.
+Controls combine registration, poll and queue-close cancellation with both queue/Pump clocks failing.
+3. controller_io.check_owner_manifest shares the existing fixture owner checks. Its strict require_published mode
+also verifies the same actual owner's completed, uninterrupted final manifest against its independently hashed
+published bytes. The fixture default retains its original data-only/memory-manifest behavior.
+4. OwnedPump.finalized_exit_window requires closed/finalized/published owner custody, all owned process captures
+clean and unforced, exact cached fields/exit-state correspondence, and each retained stream's current byte count/SHA.
+It hashes and parses the SAME stream snapshots; phase rows derive only from actual captured stderr, with stdout
+markers/partial glued phase text refused. It invokes the unchanged v2 builder/checker, retains false native/stack/
+observation/original-gate/adoption/release flags and references the same published manifest. child_pid still requires
+independent native query/identity context in the future full controller. Artifact ZIP readback is not established here.
+The native control phase and product phase must use separately finalized owners: this binder requires EVERY process
+in its product-capture owner to be clean/unforced. Original parent returncode can be nonzero (the observed failed gate).
+Check concrete binding, exception-preservation, schema/claim and missing essential control issues. Distinguish these
+from required future provider/source/tool/image/SDK/full-controller and native qualification work. No product or helper
+was compiled or executed locally; controls use Python, real pipes, simulated Popen/queues and mocked PID signals.
+Remaining complete observer review is mandatory BEFORE any workflow installation or hosted execution.
+Relevant files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-final-custody-1298-review.json
+final-custody-initial-source.json
+process_pump.py
+controller_owner.py
+controller_io.py
+exit_notice.py
+check_watched_pump.py
+check_finalized_window.py
+check_exit_notice.py
+phase_window.py
+exit_window.py
+exit-origin-amendment.md
+exit-origin-design-binding.json
+current-postreport-watched-pump-clock-fixed-1298-review.json
+final-custody-before-source.json
+final-custody-initial-source/process_pump.py.txt
+final-custody-initial-source/controller_owner.py.txt
+final-custody-initial-source/controller_io.py.txt
+final-custody-initial-source/exit_notice.py.txt
+final-custody-initial-source/check_watched_pump.py.txt
+final-custody-initial-source/check_exit_notice.py.txt

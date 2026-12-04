@@ -95,6 +95,27 @@ def main():
             equal(reg['requested_filter'],n.KQUEUE_CONSTANTS['KQ_FILTER_PROC'])
             equal(reg['requested_fflags'],n.KQUEUE_CONSTANTS['KQ_NOTE_EXIT'])
     check('real event constructor matches retained requests and pinned constants',request_literals)
+    def registration_clock_failure():
+        with model() as (notice,q):
+            original=KeyboardInterrupt('modeled registration cancellation');failed=False
+            real_clock=n.now_ns
+            def clock():
+                if failed:raise OSError(5,'modeled registration clock failure')
+                return real_clock()
+            def cancel(changes,count,timeout):
+                nonlocal failed
+                failed=True;raise original
+            q.control=cancel
+            with patch.object(n,'now_ns',clock):
+                try:notice.register()
+                except KeyboardInterrupt as caught:
+                    if caught is not original:raise RuntimeError('I replaced registration cancellation.')
+                else:raise RuntimeError('I swallowed registration cancellation.')
+            equal(notice.refused,True);equal(notice.registration['after_ns'],None)
+            if 'after_clock_error' not in notice.registration or 'clock_error' not in notice.errors[0]:
+                raise RuntimeError('I lost registration or refusal-clock evidence.')
+            notice.close()
+    check('registration cancellation survives trailing and refusal-clock failures',registration_clock_failure)
     def registration_event():
         with model() as (notice,q):
             q.steps=[[event()]]

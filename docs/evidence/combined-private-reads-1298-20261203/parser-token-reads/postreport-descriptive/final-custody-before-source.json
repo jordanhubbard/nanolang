@@ -1,0 +1,35 @@
+{
+  "commit": "06324faaaae1d93f0b10603e6e1b15be51086f2b",
+  "files": [
+    {
+      "file": "final-custody-before-source/process_pump.py.txt",
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py",
+      "sha256": "70a2e67a6d3ee8e2127a5525ccf6b58954f932f4924e815413e63e4988a48650"
+    },
+    {
+      "file": "final-custody-before-source/controller_owner.py.txt",
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py",
+      "sha256": "df06849d211a5ac815f80a5ea79ea0da825caeef8002af647d95262bfc0b10c5"
+    },
+    {
+      "file": "final-custody-before-source/controller_io.py.txt",
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py",
+      "sha256": "a45017f91de0fbfbbdfeff67378bf28d7256f1b22f0f703047cc72868514e810"
+    },
+    {
+      "file": "final-custody-before-source/exit_notice.py.txt",
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py",
+      "sha256": "a80927338583c371fde5d1c0f5341827ba911ba7f74db829570f1cb518544d5e"
+    },
+    {
+      "file": "final-custody-before-source/check_watched_pump.py.txt",
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py",
+      "sha256": "2e6079f3b7e28920bb09aa62c2107546a6885e68fb39c801d3692f5d06a453d4"
+    },
+    {
+      "file": "final-custody-before-source/check_exit_notice.py.txt",
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_exit_notice.py",
+      "sha256": "ba87d0e0d6997dce8272801f1553588808fc9a1a02dcffc8b37d38f1df4257e7"
+    }
+  ]
+}

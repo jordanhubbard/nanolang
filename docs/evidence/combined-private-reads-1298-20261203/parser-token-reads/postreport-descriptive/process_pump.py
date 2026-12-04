@@ -247,6 +247,21 @@ class Pump:
                 raise
         return ExitCaptureRefusal(row['label'],row) if first else None
 
+    def _retain_exit_exception(self,row,message):
+        """I retain refusal without replacing an exception already in flight."""
+        first=not row['exit_refusals']
+        try:self._refuse_exit(row,message)
+        except BaseException as retention_error:
+            # I also cover a retention interruption before _refuse_exit appended.
+            # Arbitrary repeated asynchronous exceptions remain outside my owner
+            # contract. Ordinary owner cancellation is deferred, not raised here.
+            if not row['exit_refusals']:
+                row['exit_refusals'].append(dict(message=message,monotonic_ns=None,
+                    retention_error=repr(retention_error)))
+            # If an earlier refusal exists, this later message can be lost.
+            # I preserve irreversible refusal and the primary exception.
+        return ExitCaptureRefusal(row['label'],row) if first else None
+
     def _exit_budget(self,row,moment):
         if row['forced_cleanup'] or row['exit_refusals'] or row['terminal_ns'] is not None:return None
         notice=row['exit_notice']
@@ -287,8 +302,10 @@ class Pump:
     @staticmethod
     def _long_exit_iteration(entry,previous):
         poll=entry['poll']
-        return (poll is None or entry['end_ns']-entry['start_ns']>10_000_000 or
+        return (poll is None or type(poll.get('after_ns')) is not int or
+            entry['end_ns']-entry['start_ns']>10_000_000 or
             (previous is not None and (previous['poll'] is None or
+             type(previous['poll'].get('after_ns')) is not int or
              entry['start_ns']-previous['end_ns']>10_000_000 or
              poll['after_ns']-previous['poll']['after_ns']>10_000_000)))
 
@@ -352,13 +369,11 @@ class Pump:
             # I preserve failure even when a caller later resumes draining.
             # I never convert cancellation or another exception into success.
             # Invalid timeout arguments also deliberately refuse active capture.
+            # I deliberately refuse every active watched row for a failed tick;
+            # my full controller watches only its original compiler parent.
             for row in self.children.values():
                 if row['exit_notice_required'] and row['process'] is not None and row['terminal_ns'] is None:
-                    try:self._refuse_exit(row,'I retain a failed capture tick: '+repr(error))
-                    except BaseException:
-                        # The refusal exists before its fallible clock. I try
-                        # every owner and preserve the original tick exception.
-                        pass
+                    self._retain_exit_exception(row,'I retain a failed capture tick: '+repr(error))
             raise
 
     def _tick(self, timeout):
@@ -392,7 +407,7 @@ class Pump:
                 try:poll=notice.poll()
                 except BaseException as error:
                     if len(notice.polls)>count:poll=notice.polls[-1]
-                    refusal=self._refuse_exit(row,repr(error));pending=pending or refusal
+                    refusal=self._retain_exit_exception(row,repr(error));pending=pending or refusal
                     if not isinstance(error,Exception):raise
             watched[index]=(row,poll)
             error=self._exit_budget(row,now_ns());pending=pending or error
@@ -507,7 +522,7 @@ class Pump:
             if notice is not None:
                 try:notice.close()
                 except BaseException as error:
-                    self._refuse_exit(row,repr(error))
+                    self._retain_exit_exception(row,repr(error))
                     if not isinstance(error,Exception):raise
         self.selector.close()
         rows=[]

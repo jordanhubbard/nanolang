@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "file": "final-custody-initial-source/process_pump.py.txt",
+      "sha256": "46d2bf756eadd73d72651ab655366f3f8293e319b284ac7e5dd8701b519c7f8d"
+    },
+    {
+      "file": "final-custody-initial-source/controller_owner.py.txt",
+      "sha256": "d4332a3a5d8f3df2c3925c6e4671e5997fb698adc460fcc0daf50e5e0205b4b0"
+    },
+    {
+      "file": "final-custody-initial-source/controller_io.py.txt",
+      "sha256": "bd93eedfd89fe98b89e99e1d234ad2ccd77d770aa5aedba8a3ec0f30493fcc4c"
+    },
+    {
+      "file": "final-custody-initial-source/exit_notice.py.txt",
+      "sha256": "714e7192f2a4556e29fe3b09a509723c0cd19cfc88d3993562aa40643d6091b7"
+    },
+    {
+      "file": "final-custody-initial-source/check_watched_pump.py.txt",
+      "sha256": "ee1ee08f2bd3cd50196b29a5e46593787e2b8d79367eb43812c0ba6d0666e9bd"
+    },
+    {
+      "file": "final-custody-initial-source/check_finalized_window.py.txt",
+      "sha256": "819de22df7c937e6d5561167926979a05188d608fe56c042026f6ee7d9c8a4ff"
+    },
+    {
+      "file": "final-custody-initial-source/check_exit_notice.py.txt",
+      "sha256": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "kind": "final_custody_source_data_checkpoint",
+  "review": "current-postreport-final-custody-fixed-1298-review.json",
+  "verdict": "approve",
+  "review_sha256": "29fc05bb6790f231302c9cf80c43d2fcc25c400f75f5e15d2d61300295006156",
+  "invocation_sha256": "7736af1b95e982b8624c9f6eff1ec49c46e27eb7782485eb9c12da0462554eb1",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-final-custody-1298-review.json": "cf13b8cb5084ea4e019b8b52c704b1c0b7c18802a3528b5e8bb9fbbae89ebcb0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/final-custody-initial-source.json": "d134e80b92437f51deed3783351beb749479a44ea55bf7435cf6985324aeefba",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "95f18c14fea176967d35b8440cd7bb9dc594e24e24fa832bac52387b5bae0cef",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "b096782f72a89cf89c3cb80ce3cdc2d9039cc85ce69bca99bdd45e9f0fcbfe2b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py": "4ddd5ea82ee09ca572238e4305092bbd6be1780670f152b0f712cb667b6fa7e1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_finalized_window.py": "c84ae1ed7b5fab85614b2695b7231d7aeef54b86076640390fb694ae6cacfaba",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_exit_notice.py": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_window.py": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit-origin-amendment.md": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit-origin-design-binding.json": "3402b297686d40a94d11088eb2d2dabad8d3a58d95494f2af7d0dd17fcab9600",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-watched-pump-clock-fixed-1298-review.json": "723afb186c2f8a4c55770a4af418febf78774ada615933bee9d5c8e9bb70cf95",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/final-custody-before-source.json": "26a2983eaf8970b74d027b3e86c98885eb2d61cbd6ae1bae499fc76f634683a2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/final-custody-initial-source/process_pump.py.txt": "46d2bf756eadd73d72651ab655366f3f8293e319b284ac7e5dd8701b519c7f8d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/final-custody-initial-source/controller_owner.py.txt": "d4332a3a5d8f3df2c3925c6e4671e5997fb698adc460fcc0daf50e5e0205b4b0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/final-custody-initial-source/controller_io.py.txt": "bd93eedfd89fe98b89e99e1d234ad2ccd77d770aa5aedba8a3ec0f30493fcc4c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/final-custody-initial-source/exit_notice.py.txt": "714e7192f2a4556e29fe3b09a509723c0cd19cfc88d3993562aa40643d6091b7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/final-custody-initial-source/check_watched_pump.py.txt": "ee1ee08f2bd3cd50196b29a5e46593787e2b8d79367eb43812c0ba6d0666e9bd",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/final-custody-initial-source/check_exit_notice.py.txt": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb"
+  },
+  "controls": [
+    {
+      "file": "finalized-window-controls.json",
+      "bytes": 4256,
+      "sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "passed": 44
+    },
+    {
+      "file": "finalized-window-controls-optimized.json",
+      "bytes": 4256,
+      "sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "passed": 44
+    },
+    {
+      "file": "finalized-window-controls-python312.json",
+      "bytes": 4256,
+      "sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "passed": 44
+    },
+    {
+      "file": "final-custody-watched-controls.json",
+      "bytes": 7117,
+      "sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "passed": 68
+    },
+    {
+      "file": "final-custody-watched-controls-optimized.json",
+      "bytes": 7117,
+      "sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "passed": 68
+    },
+    {
+      "file": "final-custody-watched-controls-python312.json",
+      "bytes": 7117,
+      "sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "passed": 68
+    },
+    {
+      "file": "final-custody-notice-controls.json",
+      "bytes": 4398,
+      "sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "passed": 47
+    },
+    {
+      "file": "final-custody-notice-controls-optimized.json",
+      "bytes": 4398,
+      "sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "passed": 47
+    },
+    {
+      "file": "final-custody-notice-controls-python312.json",
+      "bytes": 4398,
+      "sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "passed": 47
+    },
+    {
+      "file": "final-custody-pump-controls.json",
+      "bytes": 7092,
+      "sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "passed": 75
+    },
+    {
+      "file": "final-custody-pump-controls-optimized.json",
+      "bytes": 7092,
+      "sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "passed": 75
+    },
+    {
+      "file": "final-custody-pump-controls-python312.json",
+      "bytes": 7092,
+      "sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "passed": 75
+    },
+    {
+      "file": "final-custody-owner-controls.json",
+      "bytes": 6948,
+      "sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "passed": 70
+    },
+    {
+      "file": "final-custody-owner-controls-optimized.json",
+      "bytes": 6948,
+      "sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "passed": 70
+    },
+    {
+      "file": "final-custody-owner-controls-python312.json",
+      "bytes": 6948,
+      "sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "passed": 70
+    },
+    {
+      "file": "final-custody-owner-fixture-controls.json",
+      "bytes": 3590,
+      "sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "passed": 30
+    },
+    {
+      "file": "final-custody-owner-fixture-controls-optimized.json",
+      "bytes": 3590,
+      "sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "passed": 30
+    },
+    {
+      "file": "final-custody-owner-fixture-controls-python312.json",
+      "bytes": 3590,
+      "sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "passed": 30
+    },
+    {
+      "file": "final-custody-adapter-controls.json",
+      "bytes": 5686,
+      "sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "passed": 59
+    },
+    {
+      "file": "final-custody-adapter-controls-optimized.json",
+      "bytes": 5686,
+      "sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "passed": 59
+    },
+    {
+      "file": "final-custody-adapter-controls-python312.json",
+      "bytes": 5686,
+      "sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "passed": 59
+    }
+  ],
+  "product_source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "native_execution": false,
+  "whole_observer_approved": false,
+  "descriptive_raw_report_valid": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}
