@@ -1,0 +1,186 @@
+{
+  "controls": [
+    {
+      "case": "unchanged-qualified-source",
+      "expected_refusal": false,
+      "eligible": 357,
+      "passed": true
+    },
+    {
+      "case": "multiline-call-retained",
+      "expected_refusal": false,
+      "eligible": 357,
+      "passed": true
+    },
+    {
+      "case": "dotted-call-retained",
+      "expected_refusal": false,
+      "eligible": 357,
+      "passed": true
+    },
+    {
+      "case": "nested-call-retained",
+      "expected_refusal": false,
+      "eligible": 357,
+      "passed": true
+    },
+    {
+      "case": "string-and-comment-calls-ignored",
+      "expected_refusal": false,
+      "eligible": 357,
+      "passed": true
+    },
+    {
+      "case": "char-literal-subset-refusal",
+      "expected_refusal": true,
+      "refusal": "I refuse char literals outside this first-scanner subset.",
+      "passed": true
+    },
+    {
+      "case": "fstring-subset-refusal",
+      "expected_refusal": true,
+      "refusal": "I refuse unsupported f-string interpolation before rewriting.",
+      "passed": true
+    },
+    {
+      "case": "lambda-operand-binding-refusal",
+      "expected_refusal": true,
+      "refusal": "I refuse match-pattern or anonymous-function bindings in selected bodies.",
+      "passed": true
+    },
+    {
+      "case": "match-operand-binding-refusal",
+      "expected_refusal": true,
+      "refusal": "I refuse match-pattern or anonymous-function bindings in selected bodies.",
+      "passed": true
+    },
+    {
+      "case": "local-shadow-parser_current",
+      "expected_refusal": true,
+      "refusal": "I refuse a shadowing local binding.",
+      "passed": true
+    },
+    {
+      "case": "local-shadow-parser_is_at_end",
+      "expected_refusal": true,
+      "refusal": "I refuse a shadowing local binding.",
+      "passed": true
+    },
+    {
+      "case": "local-shadow-parser_token_read_at_end",
+      "expected_refusal": true,
+      "refusal": "I refuse a shadowing local binding.",
+      "passed": true
+    },
+    {
+      "case": "local-shadow-parser_token_read_current",
+      "expected_refusal": true,
+      "refusal": "I refuse a shadowing local binding.",
+      "passed": true
+    },
+    {
+      "case": "mutable-helper-shadow",
+      "expected_refusal": true,
+      "refusal": "I refuse a shadowing local binding.",
+      "passed": true
+    },
+    {
+      "case": "for-wrapper-shadow",
+      "expected_refusal": true,
+      "refusal": "I refuse a shadowing loop/local declaration.",
+      "passed": true
+    },
+    {
+      "case": "top-level-helper-shadow",
+      "expected_refusal": true,
+      "refusal": "I refuse a conflicting top-level/imported binding.",
+      "passed": true
+    },
+    {
+      "case": "imported-wrapper-shadow",
+      "expected_refusal": true,
+      "refusal": "I refuse a conflicting top-level/imported binding.",
+      "passed": true
+    },
+    {
+      "case": "import-alias-operand",
+      "expected_refusal": true,
+      "refusal": "('I refuse enum/struct/union/import-alias ambiguity.', 'p')",
+      "passed": true
+    },
+    {
+      "case": "type-operand-struct",
+      "expected_refusal": true,
+      "refusal": "('I refuse enum/struct/union/import-alias ambiguity.', 'p')",
+      "passed": true
+    },
+    {
+      "case": "type-operand-enum",
+      "expected_refusal": true,
+      "refusal": "('I refuse enum/struct/union/import-alias ambiguity.', 'p')",
+      "passed": true
+    },
+    {
+      "case": "type-operand-union",
+      "expected_refusal": true,
+      "refusal": "('I refuse enum/struct/union/import-alias ambiguity.', 'p')",
+      "passed": true
+    },
+    {
+      "case": "wrong-type-parameter",
+      "expected_refusal": true,
+      "refusal": "('I require an exact Parser parameter.', 'p')",
+      "passed": true
+    },
+    {
+      "case": "wrong-type-let",
+      "expected_refusal": true,
+      "refusal": "('I require every same-name local annotation to be exactly Parser.', 'parse_qualified_name', 'p_dc')",
+      "passed": true
+    },
+    {
+      "case": "wrong-type-let-mut",
+      "expected_refusal": true,
+      "refusal": "('I require every same-name local annotation to be exactly Parser.', 'parse_qualified_name', 'cur')",
+      "passed": true
+    },
+    {
+      "case": "for-operand-shadow",
+      "expected_refusal": true,
+      "refusal": "I refuse a loop/local-type/function operand binding in this bounded rewrite.",
+      "passed": true
+    },
+    {
+      "case": "use-before-local-binding",
+      "expected_refusal": true,
+      "refusal": "('I refuse a missing active Parser binding.', 'parse_qualified_name', 'cur', 995)",
+      "passed": true
+    }
+  ],
+  "all_controls_passed": true,
+  "dry_run_in_memory_only": true,
+  "source_before_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "predicted_after_sha256": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9",
+  "forward_sites": 357,
+  "reverse_recovers_qualified_utf8_bytes_exactly": true,
+  "independent_post_lexer_rederives_all_sites": true,
+  "qualified_projection_sites": 3,
+  "dry_run_projection_sites": 360,
+  "all_new_projection_operand_triples_exact": true,
+  "code_brace_scope_topology_unchanged": true,
+  "residual_counts": {
+    "dotted": 9,
+    "shadow": 20
+  },
+  "all_279_shadow_bodies_and_order_preserved": true,
+  "all_declaration_signatures_and_exports_preserved": true,
+  "all_wrappers_helpers_bodies_preserved": true,
+  "total_line_count_preserved": true,
+  "data_tokens_before": 74411,
+  "data_tokens_after": 77267,
+  "predicted_added_field_accesses": 1071,
+  "predicted_expression_nodes_added_not_native_AST_proof": 1785,
+  "native_AST_codegen_capacity_checks_pending": true,
+  "native_execution": false,
+  "source_file_modified": false
+}

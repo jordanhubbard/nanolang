@@ -1,0 +1,5266 @@
+{
+  "source_product": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "source_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "function_count": 279,
+  "shadow_count": 279,
+  "candidate_internal_sites": 357,
+  "candidate_functions": 52,
+  "calls_by_callee": {
+    "parser_current": 211,
+    "parser_is_at_end": 146
+  },
+  "only_bare_identifier_arguments": true,
+  "strings_and_comments_excluded": true,
+  "all_shadow_regions_excluded": true,
+  "nested_or_dotted_arguments_excluded": true,
+  "source_modified": false,
+  "native_execution": false,
+  "sites": [
+    {
+      "function": "parse_qualified_name",
+      "line": 995,
+      "start": 38807,
+      "end": 38827,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_qualified_name",
+      "line": 998,
+      "start": 38934,
+      "end": 38952,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_qualified_name",
+      "line": 1005,
+      "start": 39209,
+      "end": 39231,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_qualified_name",
+      "line": 1006,
+      "start": 39272,
+      "end": 39292,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_qualified_name",
+      "line": 1009,
+      "start": 39437,
+      "end": 39460,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_dc",
+      "current_expression": "(parser_is_at_end p_dc)",
+      "proposed_expression": "(parser_token_read_at_end p_dc.tokens p_dc.position p_dc.token_count)"
+    },
+    {
+      "function": "parse_qualified_name",
+      "line": 1012,
+      "start": 39620,
+      "end": 39641,
+      "callee": "parser_current",
+      "parser_variable": "p_dc",
+      "current_expression": "(parser_current p_dc)",
+      "proposed_expression": "(parser_token_read_current p_dc.tokens p_dc.position p_dc.token_count)"
+    },
+    {
+      "function": "parse_call_name",
+      "line": 1049,
+      "start": 41051,
+      "end": 41071,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_call_name",
+      "line": 1052,
+      "start": 41178,
+      "end": 41196,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_call_name",
+      "line": 1059,
+      "start": 41453,
+      "end": 41475,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_call_name",
+      "line": 1060,
+      "start": 41516,
+      "end": 41536,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_call_name",
+      "line": 1063,
+      "start": 41681,
+      "end": 41704,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_dc",
+      "current_expression": "(parser_is_at_end p_dc)",
+      "proposed_expression": "(parser_token_read_at_end p_dc.tokens p_dc.position p_dc.token_count)"
+    },
+    {
+      "function": "parse_call_name",
+      "line": 1066,
+      "start": 41864,
+      "end": 41885,
+      "callee": "parser_current",
+      "parser_variable": "p_dc",
+      "current_expression": "(parser_current p_dc)",
+      "proposed_expression": "(parser_token_read_current p_dc.tokens p_dc.position p_dc.token_count)"
+    },
+    {
+      "function": "parse_call_name",
+      "line": 1078,
+      "start": 42459,
+      "end": 42483,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_dot",
+      "current_expression": "(parser_is_at_end p_dot)",
+      "proposed_expression": "(parser_token_read_at_end p_dot.tokens p_dot.position p_dot.token_count)"
+    },
+    {
+      "function": "parse_call_name",
+      "line": 1081,
+      "start": 42656,
+      "end": 42678,
+      "callee": "parser_current",
+      "parser_variable": "p_dot",
+      "current_expression": "(parser_current p_dot)",
+      "proposed_expression": "(parser_token_read_current p_dot.tokens p_dot.position p_dot.token_count)"
+    },
+    {
+      "function": "parse_row_type_string",
+      "line": 1163,
+      "start": 45626,
+      "end": 45646,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_row_type_string",
+      "line": 1164,
+      "start": 45721,
+      "end": 45741,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_row_type_string",
+      "line": 1178,
+      "start": 46560,
+      "end": 46580,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_row_type_string",
+      "line": 1180,
+      "start": 46670,
+      "end": 46690,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_row_type_string",
+      "line": 1182,
+      "start": 46802,
+      "end": 46822,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parser_row_field_types",
+      "line": 1209,
+      "start": 48532,
+      "end": 48552,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parser_row_field_types",
+      "line": 1215,
+      "start": 48910,
+      "end": 48930,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1229,
+      "start": 49554,
+      "end": 49574,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1230,
+      "start": 49610,
+      "end": 49628,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1237,
+      "start": 49923,
+      "end": 49943,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1240,
+      "start": 50055,
+      "end": 50073,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1258,
+      "start": 50930,
+      "end": 50953,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur2",
+      "current_expression": "(parser_is_at_end cur2)",
+      "proposed_expression": "(parser_token_read_at_end cur2.tokens cur2.position cur2.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1259,
+      "start": 51012,
+      "end": 51033,
+      "callee": "parser_current",
+      "parser_variable": "cur2",
+      "current_expression": "(parser_current cur2)",
+      "proposed_expression": "(parser_token_read_current cur2.tokens cur2.position cur2.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1274,
+      "start": 51837,
+      "end": 51860,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur2",
+      "current_expression": "(parser_is_at_end cur2)",
+      "proposed_expression": "(parser_token_read_at_end cur2.tokens cur2.position cur2.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1275,
+      "start": 51940,
+      "end": 51961,
+      "callee": "parser_current",
+      "parser_variable": "cur2",
+      "current_expression": "(parser_current cur2)",
+      "proposed_expression": "(parser_token_read_current cur2.tokens cur2.position cur2.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1326,
+      "start": 54660,
+      "end": 54683,
+      "callee": "parser_is_at_end",
+      "parser_variable": "tcur",
+      "current_expression": "(parser_is_at_end tcur)",
+      "proposed_expression": "(parser_token_read_at_end tcur.tokens tcur.position tcur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1327,
+      "start": 54728,
+      "end": 54749,
+      "callee": "parser_current",
+      "parser_variable": "tcur",
+      "current_expression": "(parser_current tcur)",
+      "proposed_expression": "(parser_token_read_current tcur.tokens tcur.position tcur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1367,
+      "start": 56595,
+      "end": 56617,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1368,
+      "start": 56645,
+      "end": 56665,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1370,
+      "start": 56764,
+      "end": 56786,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1371,
+      "start": 56903,
+      "end": 56923,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1382,
+      "start": 57469,
+      "end": 57491,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1383,
+      "start": 57534,
+      "end": 57554,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1396,
+      "start": 58121,
+      "end": 58144,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur2",
+      "current_expression": "(parser_is_at_end cur2)",
+      "proposed_expression": "(parser_token_read_at_end cur2.tokens cur2.position cur2.token_count)"
+    },
+    {
+      "function": "parse_type_string",
+      "line": 1397,
+      "start": 58193,
+      "end": 58214,
+      "callee": "parser_current",
+      "parser_variable": "cur2",
+      "current_expression": "(parser_current cur2)",
+      "proposed_expression": "(parser_token_read_current cur2.tokens cur2.position cur2.token_count)"
+    },
+    {
+      "function": "parse_union_construct",
+      "line": 2513,
+      "start": 101555,
+      "end": 101578,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_union_construct",
+      "line": 2514,
+      "start": 101612,
+      "end": 101633,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_union_construct",
+      "line": 2536,
+      "start": 102786,
+      "end": 102809,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_union_construct",
+      "line": 2539,
+      "start": 102962,
+      "end": 102983,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_record_fields",
+      "line": 2571,
+      "start": 104057,
+      "end": 104080,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_record_fields",
+      "line": 2572,
+      "start": 104115,
+      "end": 104136,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_record_fields",
+      "line": 2584,
+      "start": 104742,
+      "end": 104763,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_record_fields",
+      "line": 2587,
+      "start": 104887,
+      "end": 104906,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_record_fields",
+      "line": 2603,
+      "start": 105836,
+      "end": 105857,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_record_spread",
+      "line": 2646,
+      "start": 107916,
+      "end": 107934,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_record_spread",
+      "line": 2652,
+      "start": 108194,
+      "end": 108214,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_record_spread",
+      "line": 2653,
+      "start": 108292,
+      "end": 108312,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_cond_expression",
+      "line": 2669,
+      "start": 109200,
+      "end": 109218,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_cond_expression",
+      "line": 2672,
+      "start": 109290,
+      "end": 109311,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_cond_expression",
+      "line": 2675,
+      "start": 109401,
+      "end": 109420,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_cond_clauses",
+      "line": 2690,
+      "start": 109971,
+      "end": 109991,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_cond_clauses",
+      "line": 2693,
+      "start": 110079,
+      "end": 110097,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_cond_clauses",
+      "line": 2698,
+      "start": 110291,
+      "end": 110312,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_cond_clauses",
+      "line": 2701,
+      "start": 110426,
+      "end": 110445,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_match_guard",
+      "line": 2773,
+      "start": 114242,
+      "end": 114262,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_match_guard",
+      "line": 2774,
+      "start": 114312,
+      "end": 114330,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_match_alternatives",
+      "line": 2821,
+      "start": 116815,
+      "end": 116835,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_match_alternatives",
+      "line": 2822,
+      "start": 116946,
+      "end": 116964,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_match_alternatives",
+      "line": 2827,
+      "start": 117189,
+      "end": 117209,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_match_alternatives",
+      "line": 2831,
+      "start": 117415,
+      "end": 117437,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_match_alternatives",
+      "line": 2831,
+      "start": 117443,
+      "end": 117463,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_match_alternatives",
+      "line": 2833,
+      "start": 117556,
+      "end": 117578,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_match_alternatives",
+      "line": 2833,
+      "start": 117583,
+      "end": 117603,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_match_alternatives",
+      "line": 2836,
+      "start": 117778,
+      "end": 117798,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2882,
+      "start": 119908,
+      "end": 119926,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2894,
+      "start": 120285,
+      "end": 120306,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2897,
+      "start": 120408,
+      "end": 120427,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2910,
+      "start": 121036,
+      "end": 121059,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2911,
+      "start": 121106,
+      "end": 121127,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2929,
+      "start": 122517,
+      "end": 122539,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1e",
+      "current_expression": "(parser_is_at_end p1e)",
+      "proposed_expression": "(parser_token_read_at_end p1e.tokens p1e.position p1e.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2932,
+      "start": 122727,
+      "end": 122747,
+      "callee": "parser_current",
+      "parser_variable": "p1e",
+      "current_expression": "(parser_current p1e)",
+      "proposed_expression": "(parser_token_read_current p1e.tokens p1e.position p1e.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2947,
+      "start": 123942,
+      "end": 123965,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2948,
+      "start": 124045,
+      "end": 124066,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2968,
+      "start": 125603,
+      "end": 125626,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2969,
+      "start": 125706,
+      "end": 125727,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2985,
+      "start": 126796,
+      "end": 126818,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1e",
+      "current_expression": "(parser_is_at_end p1e)",
+      "proposed_expression": "(parser_token_read_at_end p1e.tokens p1e.position p1e.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 2988,
+      "start": 127006,
+      "end": 127026,
+      "callee": "parser_current",
+      "parser_variable": "p1e",
+      "current_expression": "(parser_current p1e)",
+      "proposed_expression": "(parser_token_read_current p1e.tokens p1e.position p1e.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3003,
+      "start": 128213,
+      "end": 128236,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3004,
+      "start": 128316,
+      "end": 128337,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3024,
+      "start": 129866,
+      "end": 129889,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3025,
+      "start": 129969,
+      "end": 129990,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3034,
+      "start": 130517,
+      "end": 130537,
+      "callee": "parser_current",
+      "parser_variable": "p1a",
+      "current_expression": "(parser_current p1a)",
+      "proposed_expression": "(parser_token_read_current p1a.tokens p1a.position p1a.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3043,
+      "start": 131308,
+      "end": 131338,
+      "callee": "parser_is_at_end",
+      "parser_variable": "after_arrow",
+      "current_expression": "(parser_is_at_end after_arrow)",
+      "proposed_expression": "(parser_token_read_at_end after_arrow.tokens after_arrow.position after_arrow.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3044,
+      "start": 131446,
+      "end": 131474,
+      "callee": "parser_current",
+      "parser_variable": "after_arrow",
+      "current_expression": "(parser_current after_arrow)",
+      "proposed_expression": "(parser_token_read_current after_arrow.tokens after_arrow.position after_arrow.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3060,
+      "start": 132708,
+      "end": 132731,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3060,
+      "start": 132737,
+      "end": 132758,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3067,
+      "start": 133213,
+      "end": 133235,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1b",
+      "current_expression": "(parser_is_at_end p1b)",
+      "proposed_expression": "(parser_token_read_at_end p1b.tokens p1b.position p1b.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3068,
+      "start": 133347,
+      "end": 133367,
+      "callee": "parser_current",
+      "parser_variable": "p1b",
+      "current_expression": "(parser_current p1b)",
+      "proposed_expression": "(parser_token_read_current p1b.tokens p1b.position p1b.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3086,
+      "start": 134888,
+      "end": 134910,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1e",
+      "current_expression": "(parser_is_at_end p1e)",
+      "proposed_expression": "(parser_token_read_at_end p1e.tokens p1e.position p1e.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3089,
+      "start": 135146,
+      "end": 135166,
+      "callee": "parser_current",
+      "parser_variable": "p1e",
+      "current_expression": "(parser_current p1e)",
+      "proposed_expression": "(parser_token_read_current p1e.tokens p1e.position p1e.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3105,
+      "start": 136693,
+      "end": 136716,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3106,
+      "start": 136812,
+      "end": 136833,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3127,
+      "start": 138782,
+      "end": 138805,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_match",
+      "line": 3128,
+      "start": 138901,
+      "end": 138922,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3179,
+      "start": 141838,
+      "end": 141858,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3182,
+      "start": 141946,
+      "end": 141964,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3196,
+      "start": 142962,
+      "end": 142986,
+      "callee": "parser_current",
+      "parser_variable": "operand",
+      "current_expression": "(parser_current operand)",
+      "proposed_expression": "(parser_token_read_current operand.tokens operand.position operand.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3217,
+      "start": 144242,
+      "end": 144270,
+      "callee": "parser_is_at_end",
+      "parser_variable": "after_dot",
+      "current_expression": "(parser_is_at_end after_dot)",
+      "proposed_expression": "(parser_token_read_at_end after_dot.tokens after_dot.position after_dot.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3218,
+      "start": 144367,
+      "end": 144393,
+      "callee": "parser_current",
+      "parser_variable": "after_dot",
+      "current_expression": "(parser_current after_dot)",
+      "proposed_expression": "(parser_token_read_current after_dot.tokens after_dot.position after_dot.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3231,
+      "start": 145035,
+      "end": 145057,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3232,
+      "start": 145100,
+      "end": 145120,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3239,
+      "start": 145532,
+      "end": 145558,
+      "callee": "parser_is_at_end",
+      "parser_variable": "operand",
+      "current_expression": "(parser_is_at_end operand)",
+      "proposed_expression": "(parser_token_read_at_end operand.tokens operand.position operand.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3239,
+      "start": 145564,
+      "end": 145588,
+      "callee": "parser_current",
+      "parser_variable": "operand",
+      "current_expression": "(parser_current operand)",
+      "proposed_expression": "(parser_token_read_current operand.tokens operand.position operand.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3240,
+      "start": 145667,
+      "end": 145691,
+      "callee": "parser_current",
+      "parser_variable": "operand",
+      "current_expression": "(parser_current operand)",
+      "proposed_expression": "(parser_token_read_current operand.tokens operand.position operand.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3242,
+      "start": 145783,
+      "end": 145814,
+      "callee": "parser_is_at_end",
+      "parser_variable": "field_parser",
+      "current_expression": "(parser_is_at_end field_parser)",
+      "proposed_expression": "(parser_token_read_at_end field_parser.tokens field_parser.position field_parser.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3242,
+      "start": 145819,
+      "end": 145848,
+      "callee": "parser_current",
+      "parser_variable": "field_parser",
+      "current_expression": "(parser_current field_parser)",
+      "proposed_expression": "(parser_token_read_current field_parser.tokens field_parser.position field_parser.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3246,
+      "start": 146089,
+      "end": 146118,
+      "callee": "parser_current",
+      "parser_variable": "field_parser",
+      "current_expression": "(parser_current field_parser)",
+      "proposed_expression": "(parser_token_read_current field_parser.tokens field_parser.position field_parser.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3286,
+      "start": 148766,
+      "end": 148796,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_lookahead",
+      "current_expression": "(parser_is_at_end p_lookahead)",
+      "proposed_expression": "(parser_token_read_at_end p_lookahead.tokens p_lookahead.position p_lookahead.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3287,
+      "start": 148843,
+      "end": 148871,
+      "callee": "parser_current",
+      "parser_variable": "p_lookahead",
+      "current_expression": "(parser_current p_lookahead)",
+      "proposed_expression": "(parser_token_read_current p_lookahead.tokens p_lookahead.position p_lookahead.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3310,
+      "start": 149681,
+      "end": 149704,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3311,
+      "start": 149747,
+      "end": 149768,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3329,
+      "start": 150736,
+      "end": 150757,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3362,
+      "start": 152373,
+      "end": 152394,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3365,
+      "start": 152524,
+      "end": 152543,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3408,
+      "start": 155283,
+      "end": 155314,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_after_name",
+      "current_expression": "(parser_is_at_end p_after_name)",
+      "proposed_expression": "(parser_token_read_at_end p_after_name.tokens p_after_name.position p_after_name.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3409,
+      "start": 155374,
+      "end": 155403,
+      "callee": "parser_current",
+      "parser_variable": "p_after_name",
+      "current_expression": "(parser_current p_after_name)",
+      "proposed_expression": "(parser_token_read_current p_after_name.tokens p_after_name.position p_after_name.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3435,
+      "start": 156923,
+      "end": 156944,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3438,
+      "start": 157106,
+      "end": 157125,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3453,
+      "start": 158009,
+      "end": 158034,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_left",
+      "current_expression": "(parser_is_at_end p_left)",
+      "proposed_expression": "(parser_token_read_at_end p_left.tokens p_left.position p_left.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3454,
+      "start": 158109,
+      "end": 158132,
+      "callee": "parser_current",
+      "parser_variable": "p_left",
+      "current_expression": "(parser_current p_left)",
+      "proposed_expression": "(parser_token_read_current p_left.tokens p_left.position p_left.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3513,
+      "start": 162760,
+      "end": 162791,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_after_name",
+      "current_expression": "(parser_is_at_end p_after_name)",
+      "proposed_expression": "(parser_token_read_at_end p_after_name.tokens p_after_name.position p_after_name.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3514,
+      "start": 162874,
+      "end": 162903,
+      "callee": "parser_current",
+      "parser_variable": "p_after_name",
+      "current_expression": "(parser_current p_after_name)",
+      "proposed_expression": "(parser_token_read_current p_after_name.tokens p_after_name.position p_after_name.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3525,
+      "start": 163929,
+      "end": 163952,
+      "callee": "parser_is_at_end",
+      "parser_variable": "ptup",
+      "current_expression": "(parser_is_at_end ptup)",
+      "proposed_expression": "(parser_token_read_at_end ptup.tokens ptup.position ptup.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3526,
+      "start": 164039,
+      "end": 164060,
+      "callee": "parser_current",
+      "parser_variable": "ptup",
+      "current_expression": "(parser_current ptup)",
+      "proposed_expression": "(parser_token_read_current ptup.tokens ptup.position ptup.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3540,
+      "start": 165386,
+      "end": 165407,
+      "callee": "parser_current",
+      "parser_variable": "ptup",
+      "current_expression": "(parser_current ptup)",
+      "proposed_expression": "(parser_token_read_current ptup.tokens ptup.position ptup.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3560,
+      "start": 167049,
+      "end": 167080,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_after_name",
+      "current_expression": "(parser_is_at_end p_after_name)",
+      "proposed_expression": "(parser_token_read_at_end p_after_name.tokens p_after_name.position p_after_name.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3561,
+      "start": 167164,
+      "end": 167193,
+      "callee": "parser_current",
+      "parser_variable": "p_after_name",
+      "current_expression": "(parser_current p_after_name)",
+      "proposed_expression": "(parser_token_read_current p_after_name.tokens p_after_name.position p_after_name.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3599,
+      "start": 170307,
+      "end": 170330,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3600,
+      "start": 170440,
+      "end": 170461,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3642,
+      "start": 174150,
+      "end": 174169,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3652,
+      "start": 175007,
+      "end": 175030,
+      "callee": "parser_is_at_end",
+      "parser_variable": "ptup",
+      "current_expression": "(parser_is_at_end ptup)",
+      "proposed_expression": "(parser_token_read_at_end ptup.tokens ptup.position ptup.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3653,
+      "start": 175113,
+      "end": 175134,
+      "callee": "parser_current",
+      "parser_variable": "ptup",
+      "current_expression": "(parser_current ptup)",
+      "proposed_expression": "(parser_token_read_current ptup.tokens ptup.position ptup.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3667,
+      "start": 176408,
+      "end": 176429,
+      "callee": "parser_current",
+      "parser_variable": "ptup",
+      "current_expression": "(parser_current ptup)",
+      "proposed_expression": "(parser_token_read_current ptup.tokens ptup.position ptup.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3701,
+      "start": 179478,
+      "end": 179501,
+      "callee": "parser_is_at_end",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_is_at_end pcur)",
+      "proposed_expression": "(parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_primary",
+      "line": 3702,
+      "start": 179619,
+      "end": 179640,
+      "callee": "parser_current",
+      "parser_variable": "pcur",
+      "current_expression": "(parser_current pcur)",
+      "proposed_expression": "(parser_token_read_current pcur.tokens pcur.position pcur.token_count)"
+    },
+    {
+      "function": "parse_parenthesized_head",
+      "line": 3875,
+      "start": 191641,
+      "end": 191659,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_expression_recursive",
+      "line": 3946,
+      "start": 194955,
+      "end": 194975,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_expression_recursive",
+      "line": 3949,
+      "start": 195050,
+      "end": 195068,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_expression_recursive",
+      "line": 3994,
+      "start": 197175,
+      "end": 197203,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_postfix",
+      "current_expression": "(parser_is_at_end p_postfix)",
+      "proposed_expression": "(parser_token_read_at_end p_postfix.tokens p_postfix.position p_postfix.token_count)"
+    },
+    {
+      "function": "parse_expression_recursive",
+      "line": 3997,
+      "start": 197336,
+      "end": 197362,
+      "callee": "parser_current",
+      "parser_variable": "p_postfix",
+      "current_expression": "(parser_current p_postfix)",
+      "proposed_expression": "(parser_token_read_current p_postfix.tokens p_postfix.position p_postfix.token_count)"
+    },
+    {
+      "function": "parse_expression_recursive",
+      "line": 4003,
+      "start": 197671,
+      "end": 197695,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_dot",
+      "current_expression": "(parser_is_at_end p_dot)",
+      "proposed_expression": "(parser_token_read_at_end p_dot.tokens p_dot.position p_dot.token_count)"
+    },
+    {
+      "function": "parse_expression_recursive",
+      "line": 4006,
+      "start": 197853,
+      "end": 197875,
+      "callee": "parser_current",
+      "parser_variable": "p_dot",
+      "current_expression": "(parser_current p_dot)",
+      "proposed_expression": "(parser_token_read_current p_dot.tokens p_dot.position p_dot.token_count)"
+    },
+    {
+      "function": "parse_expression_recursive",
+      "line": 4022,
+      "start": 199151,
+      "end": 199177,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_field",
+      "current_expression": "(parser_is_at_end p_field)",
+      "proposed_expression": "(parser_token_read_at_end p_field.tokens p_field.position p_field.token_count)"
+    },
+    {
+      "function": "parse_expression_recursive",
+      "line": 4023,
+      "start": 199253,
+      "end": 199277,
+      "callee": "parser_current",
+      "parser_variable": "p_field",
+      "current_expression": "(parser_current p_field)",
+      "proposed_expression": "(parser_token_read_current p_field.tokens p_field.position p_field.token_count)"
+    },
+    {
+      "function": "parse_owned_pattern",
+      "line": 5952,
+      "start": 273799,
+      "end": 273817,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_owned_pattern",
+      "line": 5956,
+      "start": 274034,
+      "end": 274057,
+      "callee": "parser_current",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_current cursor)",
+      "proposed_expression": "(parser_token_read_current cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_owned_pattern",
+      "line": 5962,
+      "start": 274376,
+      "end": 274399,
+      "callee": "parser_current",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_current cursor)",
+      "proposed_expression": "(parser_token_read_current cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_owned_pattern",
+      "line": 5970,
+      "start": 274826,
+      "end": 274849,
+      "callee": "parser_current",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_current cursor)",
+      "proposed_expression": "(parser_token_read_current cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_block_recursive",
+      "line": 6028,
+      "start": 278153,
+      "end": 278178,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_is_at_end cursor)",
+      "proposed_expression": "(parser_token_read_at_end cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_block_recursive",
+      "line": 6029,
+      "start": 278256,
+      "end": 278279,
+      "callee": "parser_current",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_current cursor)",
+      "proposed_expression": "(parser_token_read_current cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_block_recursive",
+      "line": 6052,
+      "start": 279362,
+      "end": 279386,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_let",
+      "current_expression": "(parser_is_at_end p_let)",
+      "proposed_expression": "(parser_token_read_at_end p_let.tokens p_let.position p_let.token_count)"
+    },
+    {
+      "function": "parse_block_recursive",
+      "line": 6053,
+      "start": 279442,
+      "end": 279464,
+      "callee": "parser_current",
+      "parser_variable": "p_let",
+      "current_expression": "(parser_current p_let)",
+      "proposed_expression": "(parser_token_read_current p_let.tokens p_let.position p_let.token_count)"
+    },
+    {
+      "function": "parse_block",
+      "line": 6081,
+      "start": 280428,
+      "end": 280448,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_block",
+      "line": 6084,
+      "start": 280536,
+      "end": 280554,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_unsafe_block_recursive",
+      "line": 6240,
+      "start": 287154,
+      "end": 287179,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_is_at_end cursor)",
+      "proposed_expression": "(parser_token_read_at_end cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_unsafe_block_recursive",
+      "line": 6241,
+      "start": 287257,
+      "end": 287280,
+      "callee": "parser_current",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_current cursor)",
+      "proposed_expression": "(parser_token_read_current cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_unsafe_block",
+      "line": 6289,
+      "start": 289621,
+      "end": 289641,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_unsafe_block",
+      "line": 6292,
+      "start": 289729,
+      "end": 289747,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_unsafe_block",
+      "line": 6295,
+      "start": 289883,
+      "end": 289904,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_unsafe_block",
+      "line": 6298,
+      "start": 290018,
+      "end": 290037,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_let_body",
+      "line": 6323,
+      "start": 290819,
+      "end": 290839,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_let_body",
+      "line": 6326,
+      "start": 290927,
+      "end": 290945,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_let_body",
+      "line": 6331,
+      "start": 291129,
+      "end": 291150,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_let_body",
+      "line": 6334,
+      "start": 291264,
+      "end": 291283,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_tuple_destructure",
+      "line": 6402,
+      "start": 294348,
+      "end": 294372,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_cur",
+      "current_expression": "(parser_is_at_end p_cur)",
+      "proposed_expression": "(parser_token_read_at_end p_cur.tokens p_cur.position p_cur.token_count)"
+    },
+    {
+      "function": "parse_tuple_destructure",
+      "line": 6403,
+      "start": 294407,
+      "end": 294429,
+      "callee": "parser_current",
+      "parser_variable": "p_cur",
+      "current_expression": "(parser_current p_cur)",
+      "proposed_expression": "(parser_token_read_current p_cur.tokens p_cur.position p_cur.token_count)"
+    },
+    {
+      "function": "parse_tuple_destructure",
+      "line": 6408,
+      "start": 294640,
+      "end": 294664,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_cur",
+      "current_expression": "(parser_is_at_end p_cur)",
+      "proposed_expression": "(parser_token_read_at_end p_cur.tokens p_cur.position p_cur.token_count)"
+    },
+    {
+      "function": "parse_tuple_destructure",
+      "line": 6411,
+      "start": 294762,
+      "end": 294784,
+      "callee": "parser_current",
+      "parser_variable": "p_cur",
+      "current_expression": "(parser_current p_cur)",
+      "proposed_expression": "(parser_token_read_current p_cur.tokens p_cur.position p_cur.token_count)"
+    },
+    {
+      "function": "parse_let_statement",
+      "line": 6483,
+      "start": 297438,
+      "end": 297458,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_let_statement",
+      "line": 6486,
+      "start": 297546,
+      "end": 297564,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_let_statement",
+      "line": 6492,
+      "start": 297750,
+      "end": 297771,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_let_statement",
+      "line": 6495,
+      "start": 297885,
+      "end": 297904,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_if_statement",
+      "line": 6518,
+      "start": 298608,
+      "end": 298628,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_if_statement",
+      "line": 6521,
+      "start": 298716,
+      "end": 298734,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_if_statement",
+      "line": 6541,
+      "start": 299493,
+      "end": 299514,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p3",
+      "current_expression": "(parser_is_at_end p3)",
+      "proposed_expression": "(parser_token_read_at_end p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_if_statement",
+      "line": 6544,
+      "start": 299709,
+      "end": 299728,
+      "callee": "parser_current",
+      "parser_variable": "p3",
+      "current_expression": "(parser_current p3)",
+      "proposed_expression": "(parser_token_read_current p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_if_statement",
+      "line": 6549,
+      "start": 300020,
+      "end": 300041,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p4",
+      "current_expression": "(parser_is_at_end p4)",
+      "proposed_expression": "(parser_token_read_at_end p4.tokens p4.position p4.token_count)"
+    },
+    {
+      "function": "parse_if_statement",
+      "line": 6552,
+      "start": 300203,
+      "end": 300222,
+      "callee": "parser_current",
+      "parser_variable": "p4",
+      "current_expression": "(parser_current p4)",
+      "proposed_expression": "(parser_token_read_current p4.tokens p4.position p4.token_count)"
+    },
+    {
+      "function": "parse_while_statement",
+      "line": 6608,
+      "start": 303302,
+      "end": 303322,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_while_statement",
+      "line": 6611,
+      "start": 303410,
+      "end": 303428,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_return_statement",
+      "line": 6643,
+      "start": 304410,
+      "end": 304430,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_return_statement",
+      "line": 6646,
+      "start": 304518,
+      "end": 304536,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_return_statement",
+      "line": 6652,
+      "start": 304743,
+      "end": 304764,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_return_statement",
+      "line": 6655,
+      "start": 304901,
+      "end": 304920,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_return_statement",
+      "line": 6657,
+      "start": 305045,
+      "end": 305066,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_assert_statement",
+      "line": 6683,
+      "start": 305910,
+      "end": 305930,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_assert_statement",
+      "line": 6686,
+      "start": 306018,
+      "end": 306036,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_for_statement",
+      "line": 6705,
+      "start": 306605,
+      "end": 306625,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_for_statement",
+      "line": 6708,
+      "start": 306713,
+      "end": 306731,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_for_statement",
+      "line": 6713,
+      "start": 306883,
+      "end": 306904,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_for_statement",
+      "line": 6716,
+      "start": 307018,
+      "end": 307037,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_for_statement",
+      "line": 6722,
+      "start": 307326,
+      "end": 307347,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_for_statement",
+      "line": 6725,
+      "start": 307485,
+      "end": 307504,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_legacy_par",
+      "line": 6899,
+      "start": 314555,
+      "end": 314573,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_legacy_par",
+      "line": 6902,
+      "start": 314731,
+      "end": 314754,
+      "callee": "parser_current",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_current cursor)",
+      "proposed_expression": "(parser_token_read_current cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_legacy_par",
+      "line": 6903,
+      "start": 314834,
+      "end": 314859,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_is_at_end cursor)",
+      "proposed_expression": "(parser_token_read_at_end cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_legacy_par",
+      "line": 6904,
+      "start": 314935,
+      "end": 314958,
+      "callee": "parser_current",
+      "parser_variable": "cursor",
+      "current_expression": "(parser_current cursor)",
+      "proposed_expression": "(parser_token_read_current cursor.tokens cursor.position cursor.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 6961,
+      "start": 318712,
+      "end": 318730,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 6962,
+      "start": 318875,
+      "end": 318893,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 6962,
+      "start": 318947,
+      "end": 318965,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 6965,
+      "start": 319127,
+      "end": 319145,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 6971,
+      "start": 319431,
+      "end": 319451,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 6974,
+      "start": 319539,
+      "end": 319557,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 6979,
+      "start": 319846,
+      "end": 319872,
+      "callee": "parser_is_at_end",
+      "parser_variable": "operand",
+      "current_expression": "(parser_is_at_end operand)",
+      "proposed_expression": "(parser_token_read_at_end operand.tokens operand.position operand.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 6999,
+      "start": 320985,
+      "end": 321006,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 7002,
+      "start": 321132,
+      "end": 321151,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 7007,
+      "start": 321453,
+      "end": 321472,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_statement",
+      "line": 7009,
+      "start": 321619,
+      "end": 321638,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_parameter_type",
+      "line": 8126,
+      "start": 366215,
+      "end": 366235,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_parameter_type",
+      "line": 8127,
+      "start": 366297,
+      "end": 366315,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_parameter_type",
+      "line": 8131,
+      "start": 366499,
+      "end": 366521,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_parameter_type",
+      "line": 8132,
+      "start": 366556,
+      "end": 366576,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_function_params",
+      "line": 8159,
+      "start": 367830,
+      "end": 367850,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_function_params",
+      "line": 8162,
+      "start": 368000,
+      "end": 368018,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_function_params",
+      "line": 8180,
+      "start": 368634,
+      "end": 368656,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_function_params",
+      "line": 8183,
+      "start": 368837,
+      "end": 368857,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_function_params",
+      "line": 8206,
+      "start": 370303,
+      "end": 370324,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p4",
+      "current_expression": "(parser_is_at_end p4)",
+      "proposed_expression": "(parser_token_read_at_end p4.tokens p4.position p4.token_count)"
+    },
+    {
+      "function": "parse_function_params",
+      "line": 8209,
+      "start": 370561,
+      "end": 370580,
+      "callee": "parser_current",
+      "parser_variable": "p4",
+      "current_expression": "(parser_current p4)",
+      "proposed_expression": "(parser_token_read_current p4.tokens p4.position p4.token_count)"
+    },
+    {
+      "function": "parse_extern_function_definition",
+      "line": 8238,
+      "start": 371847,
+      "end": 371867,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_extern_function_definition",
+      "line": 8241,
+      "start": 371955,
+      "end": 371973,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_extern_function_definition",
+      "line": 8249,
+      "start": 372259,
+      "end": 372280,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_extern_function_definition",
+      "line": 8252,
+      "start": 372406,
+      "end": 372425,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8335,
+      "start": 375905,
+      "end": 375925,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8338,
+      "start": 376013,
+      "end": 376031,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8344,
+      "start": 376219,
+      "end": 376240,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8347,
+      "start": 376354,
+      "end": 376373,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8386,
+      "start": 378465,
+      "end": 378494,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_contract",
+      "current_expression": "(parser_is_at_end p_contract)",
+      "proposed_expression": "(parser_token_read_at_end p_contract.tokens p_contract.position p_contract.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8386,
+      "start": 378500,
+      "end": 378527,
+      "callee": "parser_current",
+      "parser_variable": "p_contract",
+      "current_expression": "(parser_current p_contract)",
+      "proposed_expression": "(parser_token_read_current p_contract.tokens p_contract.position p_contract.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8387,
+      "start": 378622,
+      "end": 378649,
+      "callee": "parser_current",
+      "parser_variable": "p_contract",
+      "current_expression": "(parser_current p_contract)",
+      "proposed_expression": "(parser_token_read_current p_contract.tokens p_contract.position p_contract.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8405,
+      "start": 379835,
+      "end": 379864,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_contract",
+      "current_expression": "(parser_is_at_end p_contract)",
+      "proposed_expression": "(parser_token_read_at_end p_contract.tokens p_contract.position p_contract.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8405,
+      "start": 379870,
+      "end": 379897,
+      "callee": "parser_current",
+      "parser_variable": "p_contract",
+      "current_expression": "(parser_current p_contract)",
+      "proposed_expression": "(parser_token_read_current p_contract.tokens p_contract.position p_contract.token_count)"
+    },
+    {
+      "function": "parse_function_definition",
+      "line": 8406,
+      "start": 379991,
+      "end": 380018,
+      "callee": "parser_current",
+      "parser_variable": "p_contract",
+      "current_expression": "(parser_current p_contract)",
+      "proposed_expression": "(parser_token_read_current p_contract.tokens p_contract.position p_contract.token_count)"
+    },
+    {
+      "function": "parse_struct_fields",
+      "line": 8487,
+      "start": 384627,
+      "end": 384652,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_is_at_end p_work)",
+      "proposed_expression": "(parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_struct_fields",
+      "line": 8492,
+      "start": 384790,
+      "end": 384813,
+      "callee": "parser_current",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_current p_work)",
+      "proposed_expression": "(parser_token_read_current p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_struct_fields",
+      "line": 8526,
+      "start": 386309,
+      "end": 386330,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p3",
+      "current_expression": "(parser_is_at_end p3)",
+      "proposed_expression": "(parser_token_read_at_end p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_struct_fields",
+      "line": 8527,
+      "start": 386381,
+      "end": 386400,
+      "callee": "parser_current",
+      "parser_variable": "p3",
+      "current_expression": "(parser_current p3)",
+      "proposed_expression": "(parser_token_read_current p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_struct_definition",
+      "line": 8556,
+      "start": 387581,
+      "end": 387601,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_struct_definition",
+      "line": 8559,
+      "start": 387689,
+      "end": 387707,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_struct_definition",
+      "line": 8568,
+      "start": 387970,
+      "end": 387997,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_struct",
+      "current_expression": "(parser_is_at_end p_struct)",
+      "proposed_expression": "(parser_token_read_at_end p_struct.tokens p_struct.position p_struct.token_count)"
+    },
+    {
+      "function": "parse_struct_definition",
+      "line": 8571,
+      "start": 388120,
+      "end": 388145,
+      "callee": "parser_current",
+      "parser_variable": "p_struct",
+      "current_expression": "(parser_current p_struct)",
+      "proposed_expression": "(parser_token_read_current p_struct.tokens p_struct.position p_struct.token_count)"
+    },
+    {
+      "function": "parse_struct_definition",
+      "line": 8577,
+      "start": 388353,
+      "end": 388374,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_struct_definition",
+      "line": 8580,
+      "start": 388488,
+      "end": 388507,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_enum_variants",
+      "line": 8618,
+      "start": 390169,
+      "end": 390189,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_enum_variants",
+      "line": 8621,
+      "start": 390289,
+      "end": 390307,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_enum_variants",
+      "line": 8635,
+      "start": 391023,
+      "end": 391044,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_enum_variants",
+      "line": 8635,
+      "start": 391050,
+      "end": 391069,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_enum_variants",
+      "line": 8639,
+      "start": 391276,
+      "end": 391297,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p3",
+      "current_expression": "(parser_is_at_end p3)",
+      "proposed_expression": "(parser_token_read_at_end p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_enum_variants",
+      "line": 8642,
+      "start": 391447,
+      "end": 391466,
+      "callee": "parser_current",
+      "parser_variable": "p3",
+      "current_expression": "(parser_current p3)",
+      "proposed_expression": "(parser_token_read_current p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_enum_variants",
+      "line": 8658,
+      "start": 392210,
+      "end": 392242,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_after_value",
+      "current_expression": "(parser_is_at_end p_after_value)",
+      "proposed_expression": "(parser_token_read_at_end p_after_value.tokens p_after_value.position p_after_value.token_count)"
+    },
+    {
+      "function": "parse_enum_variants",
+      "line": 8661,
+      "start": 392395,
+      "end": 392425,
+      "callee": "parser_current",
+      "parser_variable": "p_after_value",
+      "current_expression": "(parser_current p_after_value)",
+      "proposed_expression": "(parser_token_read_current p_after_value.tokens p_after_value.position p_after_value.token_count)"
+    },
+    {
+      "function": "parse_enum_definition",
+      "line": 8695,
+      "start": 394083,
+      "end": 394103,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_enum_definition",
+      "line": 8698,
+      "start": 394191,
+      "end": 394209,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_enum_definition",
+      "line": 8704,
+      "start": 394397,
+      "end": 394418,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_enum_definition",
+      "line": 8707,
+      "start": 394532,
+      "end": 394551,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8739,
+      "start": 395825,
+      "end": 395845,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8742,
+      "start": 395945,
+      "end": 395963,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8756,
+      "start": 396758,
+      "end": 396779,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8759,
+      "start": 396917,
+      "end": 396936,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8779,
+      "start": 398137,
+      "end": 398158,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p5",
+      "current_expression": "(parser_is_at_end p5)",
+      "proposed_expression": "(parser_token_read_at_end p5.tokens p5.position p5.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8782,
+      "start": 398356,
+      "end": 398375,
+      "callee": "parser_current",
+      "parser_variable": "p5",
+      "current_expression": "(parser_current p5)",
+      "proposed_expression": "(parser_token_read_current p5.tokens p5.position p5.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8801,
+      "start": 399899,
+      "end": 399920,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p3",
+      "current_expression": "(parser_is_at_end p3)",
+      "proposed_expression": "(parser_token_read_at_end p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8801,
+      "start": 399926,
+      "end": 399945,
+      "callee": "parser_current",
+      "parser_variable": "p3",
+      "current_expression": "(parser_current p3)",
+      "proposed_expression": "(parser_token_read_current p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8803,
+      "start": 400108,
+      "end": 400127,
+      "callee": "parser_current",
+      "parser_variable": "p3",
+      "current_expression": "(parser_current p3)",
+      "proposed_expression": "(parser_token_read_current p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8828,
+      "start": 401526,
+      "end": 401547,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p3",
+      "current_expression": "(parser_is_at_end p3)",
+      "proposed_expression": "(parser_token_read_at_end p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8828,
+      "start": 401553,
+      "end": 401572,
+      "callee": "parser_current",
+      "parser_variable": "p3",
+      "current_expression": "(parser_current p3)",
+      "proposed_expression": "(parser_token_read_current p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8833,
+      "start": 401797,
+      "end": 401818,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p3",
+      "current_expression": "(parser_is_at_end p3)",
+      "proposed_expression": "(parser_token_read_at_end p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8839,
+      "start": 402182,
+      "end": 402203,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p4",
+      "current_expression": "(parser_is_at_end p4)",
+      "proposed_expression": "(parser_token_read_at_end p4.tokens p4.position p4.token_count)"
+    },
+    {
+      "function": "parse_union_variants",
+      "line": 8842,
+      "start": 402389,
+      "end": 402408,
+      "callee": "parser_current",
+      "parser_variable": "p4",
+      "current_expression": "(parser_current p4)",
+      "proposed_expression": "(parser_token_read_current p4.tokens p4.position p4.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8870,
+      "start": 403685,
+      "end": 403705,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8873,
+      "start": 403793,
+      "end": 403811,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8879,
+      "start": 403982,
+      "end": 404003,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8882,
+      "start": 404117,
+      "end": 404136,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8890,
+      "start": 404547,
+      "end": 404568,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8890,
+      "start": 404574,
+      "end": 404593,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8892,
+      "start": 404730,
+      "end": 404751,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8892,
+      "start": 404757,
+      "end": 404776,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8893,
+      "start": 404854,
+      "end": 404873,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8899,
+      "start": 405302,
+      "end": 405323,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8899,
+      "start": 405329,
+      "end": 405348,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_union_definition",
+      "line": 8906,
+      "start": 405701,
+      "end": 405722,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_import",
+      "line": 8943,
+      "start": 407182,
+      "end": 407200,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_import",
+      "line": 8945,
+      "start": 407248,
+      "end": 407269,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_import",
+      "line": 8946,
+      "start": 407336,
+      "end": 407355,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_import",
+      "line": 8953,
+      "start": 407719,
+      "end": 407742,
+      "callee": "parser_is_at_end",
+      "parser_variable": "next",
+      "current_expression": "(parser_is_at_end next)",
+      "proposed_expression": "(parser_token_read_at_end next.tokens next.position next.token_count)"
+    },
+    {
+      "function": "parse_import",
+      "line": 8953,
+      "start": 407748,
+      "end": 407769,
+      "callee": "parser_current",
+      "parser_variable": "next",
+      "current_expression": "(parser_current next)",
+      "proposed_expression": "(parser_token_read_current next.tokens next.position next.token_count)"
+    },
+    {
+      "function": "parse_import",
+      "line": 8955,
+      "start": 407850,
+      "end": 407873,
+      "callee": "parser_is_at_end",
+      "parser_variable": "next",
+      "current_expression": "(parser_is_at_end next)",
+      "proposed_expression": "(parser_token_read_at_end next.tokens next.position next.token_count)"
+    },
+    {
+      "function": "parse_import",
+      "line": 8955,
+      "start": 407878,
+      "end": 407899,
+      "callee": "parser_current",
+      "parser_variable": "next",
+      "current_expression": "(parser_current next)",
+      "proposed_expression": "(parser_token_read_current next.tokens next.position next.token_count)"
+    },
+    {
+      "function": "parse_import",
+      "line": 8956,
+      "start": 407991,
+      "end": 408012,
+      "callee": "parser_current",
+      "parser_variable": "next",
+      "current_expression": "(parser_current next)",
+      "proposed_expression": "(parser_token_read_current next.tokens next.position next.token_count)"
+    },
+    {
+      "function": "parse_module_import",
+      "line": 8965,
+      "start": 408380,
+      "end": 408398,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_module_import",
+      "line": 8968,
+      "start": 408475,
+      "end": 408496,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_module_import",
+      "line": 8971,
+      "start": 408586,
+      "end": 408605,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_module_import",
+      "line": 8977,
+      "start": 408824,
+      "end": 408845,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_module_import",
+      "line": 8977,
+      "start": 408851,
+      "end": 408870,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_module_import",
+      "line": 8980,
+      "start": 408970,
+      "end": 408991,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p3",
+      "current_expression": "(parser_is_at_end p3)",
+      "proposed_expression": "(parser_token_read_at_end p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_module_import",
+      "line": 8983,
+      "start": 409117,
+      "end": 409136,
+      "callee": "parser_current",
+      "parser_variable": "p3",
+      "current_expression": "(parser_current p3)",
+      "proposed_expression": "(parser_token_read_current p3.tokens p3.position p3.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9016,
+      "start": 410483,
+      "end": 410501,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9019,
+      "start": 410576,
+      "end": 410597,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9022,
+      "start": 410687,
+      "end": 410706,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9031,
+      "start": 411174,
+      "end": 411195,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9034,
+      "start": 411309,
+      "end": 411328,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9047,
+      "start": 411882,
+      "end": 411907,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_is_at_end p_work)",
+      "proposed_expression": "(parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9048,
+      "start": 411973,
+      "end": 411996,
+      "callee": "parser_current",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_current p_work)",
+      "proposed_expression": "(parser_token_read_current p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9061,
+      "start": 412726,
+      "end": 412751,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_is_at_end p_work)",
+      "proposed_expression": "(parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9061,
+      "start": 412757,
+      "end": 412780,
+      "callee": "parser_current",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_current p_work)",
+      "proposed_expression": "(parser_token_read_current p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9063,
+      "start": 412928,
+      "end": 412954,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_alias",
+      "current_expression": "(parser_is_at_end p_alias)",
+      "proposed_expression": "(parser_token_read_at_end p_alias.tokens p_alias.position p_alias.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9066,
+      "start": 413150,
+      "end": 413174,
+      "callee": "parser_current",
+      "parser_variable": "p_alias",
+      "current_expression": "(parser_current p_alias)",
+      "proposed_expression": "(parser_token_read_current p_alias.tokens p_alias.position p_alias.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9081,
+      "start": 414065,
+      "end": 414090,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_is_at_end p_work)",
+      "proposed_expression": "(parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_from_import",
+      "line": 9081,
+      "start": 414096,
+      "end": 414119,
+      "callee": "parser_current",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_current p_work)",
+      "proposed_expression": "(parser_token_read_current p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_opaque_type",
+      "line": 9112,
+      "start": 415451,
+      "end": 415469,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_opaque_type",
+      "line": 9116,
+      "start": 415634,
+      "end": 415655,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_opaque_type",
+      "line": 9117,
+      "start": 415687,
+      "end": 415706,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_opaque_type",
+      "line": 9127,
+      "start": 415920,
+      "end": 415941,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p2",
+      "current_expression": "(parser_is_at_end p2)",
+      "proposed_expression": "(parser_token_read_at_end p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_opaque_type",
+      "line": 9130,
+      "start": 416031,
+      "end": 416050,
+      "callee": "parser_current",
+      "parser_variable": "p2",
+      "current_expression": "(parser_current p2)",
+      "proposed_expression": "(parser_token_read_current p2.tokens p2.position p2.token_count)"
+    },
+    {
+      "function": "parse_shadow",
+      "line": 9147,
+      "start": 416530,
+      "end": 416548,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_shadow",
+      "line": 9150,
+      "start": 416625,
+      "end": 416646,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_shadow",
+      "line": 9153,
+      "start": 416736,
+      "end": 416755,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_service_declaration",
+      "line": 9210,
+      "start": 418927,
+      "end": 418945,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9297,
+      "start": 424647,
+      "end": 424667,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9300,
+      "start": 424759,
+      "end": 424777,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9310,
+      "start": 425175,
+      "end": 425200,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_is_at_end p_work)",
+      "proposed_expression": "(parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9313,
+      "start": 425303,
+      "end": 425326,
+      "callee": "parser_current",
+      "parser_variable": "p_work",
+      "current_expression": "(parser_current p_work)",
+      "proposed_expression": "(parser_token_read_current p_work.tokens p_work.position p_work.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9349,
+      "start": 427020,
+      "end": 427041,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p1",
+      "current_expression": "(parser_is_at_end p1)",
+      "proposed_expression": "(parser_token_read_at_end p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9352,
+      "start": 427159,
+      "end": 427178,
+      "callee": "parser_current",
+      "parser_variable": "p1",
+      "current_expression": "(parser_current p1)",
+      "proposed_expression": "(parser_token_read_current p1.tokens p1.position p1.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9369,
+      "start": 427831,
+      "end": 427864,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_after_extern",
+      "current_expression": "(parser_is_at_end p_after_extern)",
+      "proposed_expression": "(parser_token_read_at_end p_after_extern.tokens p_after_extern.position p_after_extern.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9372,
+      "start": 427994,
+      "end": 428025,
+      "callee": "parser_current",
+      "parser_variable": "p_after_extern",
+      "current_expression": "(parser_current p_after_extern)",
+      "proposed_expression": "(parser_token_read_current p_after_extern.tokens p_after_extern.position p_after_extern.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9388,
+      "start": 428797,
+      "end": 428828,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p_after_pure",
+      "current_expression": "(parser_is_at_end p_after_pure)",
+      "proposed_expression": "(parser_token_read_at_end p_after_pure.tokens p_after_pure.position p_after_pure.token_count)"
+    },
+    {
+      "function": "parse_definition",
+      "line": 9391,
+      "start": 428968,
+      "end": 428997,
+      "callee": "parser_current",
+      "parser_variable": "p_after_pure",
+      "current_expression": "(parser_current p_after_pure)",
+      "proposed_expression": "(parser_token_read_current p_after_pure.tokens p_after_pure.position p_after_pure.token_count)"
+    },
+    {
+      "function": "parse_program",
+      "line": 9494,
+      "start": 434123,
+      "end": 434143,
+      "callee": "parser_is_at_end",
+      "parser_variable": "p",
+      "current_expression": "(parser_is_at_end p)",
+      "proposed_expression": "(parser_token_read_at_end p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_effect_declaration",
+      "line": 10965,
+      "start": 490426,
+      "end": 490444,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_effect_declaration",
+      "line": 10967,
+      "start": 490517,
+      "end": 490537,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_declaration",
+      "line": 10975,
+      "start": 490942,
+      "end": 490962,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_declaration",
+      "line": 10976,
+      "start": 491042,
+      "end": 491062,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_declaration",
+      "line": 10980,
+      "start": 491341,
+      "end": 491361,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_declaration",
+      "line": 10985,
+      "start": 491652,
+      "end": 491672,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_declaration",
+      "line": 10997,
+      "start": 492328,
+      "end": 492348,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11023,
+      "start": 493792,
+      "end": 493810,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11025,
+      "start": 493890,
+      "end": 493910,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11028,
+      "start": 494128,
+      "end": 494148,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11032,
+      "start": 494352,
+      "end": 494372,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11035,
+      "start": 494533,
+      "end": 494553,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11039,
+      "start": 494740,
+      "end": 494760,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11043,
+      "start": 494967,
+      "end": 494987,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11043,
+      "start": 495037,
+      "end": 495057,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11043,
+      "start": 495103,
+      "end": 495125,
+      "callee": "parser_is_at_end",
+      "parser_variable": "cur",
+      "current_expression": "(parser_is_at_end cur)",
+      "proposed_expression": "(parser_token_read_at_end cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_perform",
+      "line": 11051,
+      "start": 495567,
+      "end": 495587,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_handle",
+      "line": 11076,
+      "start": 497138,
+      "end": 497156,
+      "callee": "parser_current",
+      "parser_variable": "p",
+      "current_expression": "(parser_current p)",
+      "proposed_expression": "(parser_token_read_current p.tokens p.position p.token_count)"
+    },
+    {
+      "function": "parse_effect_handle",
+      "line": 11078,
+      "start": 497213,
+      "end": 497233,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_handle",
+      "line": 11093,
+      "start": 497916,
+      "end": 497936,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_handle",
+      "line": 11094,
+      "start": 498016,
+      "end": 498036,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_handle",
+      "line": 11098,
+      "start": 498249,
+      "end": 498269,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_handle",
+      "line": 11101,
+      "start": 498450,
+      "end": 498470,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_handle",
+      "line": 11102,
+      "start": 498553,
+      "end": 498573,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    },
+    {
+      "function": "parse_effect_handle",
+      "line": 11110,
+      "start": 499003,
+      "end": 499023,
+      "callee": "parser_current",
+      "parser_variable": "cur",
+      "current_expression": "(parser_current cur)",
+      "proposed_expression": "(parser_token_read_current cur.tokens cur.position cur.token_count)"
+    }
+  ],
+  "shadow_manifest": [
+    {
+      "name": "parser_init_ast_lists",
+      "start": 5553,
+      "end": 5832,
+      "sha256": "4718bc959a02167da66e426fd45fcbb43841a88336c2e63f55d5fb589ab80bbf"
+    },
+    {
+      "name": "parser_new",
+      "start": 8927,
+      "end": 9165,
+      "sha256": "5b3dd84cd78e841b2eab7f42be0854eec5d4b0aa76444a3cebf6318a21ec87aa"
+    },
+    {
+      "name": "parser_allocate_id",
+      "start": 9288,
+      "end": 9568,
+      "sha256": "40e519bb5ce7edd1f9f0ae9773c67c01bccb8eaf7522830695545b2bcff05de4"
+    },
+    {
+      "name": "parser_token_read_at_end",
+      "start": 9931,
+      "end": 11293,
+      "sha256": "031635ef0d22291865d58cfe0bc236045c2d5c2f78c6f67f3f9442577a32da48"
+    },
+    {
+      "name": "parser_token_read_current",
+      "start": 11712,
+      "end": 14547,
+      "sha256": "44f3802fc008f2096174101b3213de4cb70917a241814d3856ee80b99dba65cc"
+    },
+    {
+      "name": "parser_token_read_match",
+      "start": 14901,
+      "end": 17411,
+      "sha256": "64ae89641cfa633e050f6a7c165830a7fee2b44f3b3a836ae4bb25bc05b14c08"
+    },
+    {
+      "name": "parser_is_at_end",
+      "start": 17577,
+      "end": 17759,
+      "sha256": "6eeba31670245e69ebf334be0c54ad061a2a3c1c68871a4266eac77a6360cc19"
+    },
+    {
+      "name": "parser_with_position",
+      "start": 20854,
+      "end": 21250,
+      "sha256": "c9a82da046f0dad43fcc523fa2af283270d147179274286acf7e21032d176c8c"
+    },
+    {
+      "name": "parser_advance",
+      "start": 21566,
+      "end": 21796,
+      "sha256": "d6b52b241e4bf1347dda869f6e6a1020b43b0f051eeac3fbdd69711c0101b694"
+    },
+    {
+      "name": "parser_position",
+      "start": 21893,
+      "end": 22080,
+      "sha256": "73f5f285f8848c1766790b162e2066eb5ed27ebdbe785ff8829869f208c06f94"
+    },
+    {
+      "name": "parser_current",
+      "start": 22249,
+      "end": 23851,
+      "sha256": "07aff76a6471ecc5ed3ed27c0e83b7db36aff3d8a96ade9e08cf7cf314d8d5cd"
+    },
+    {
+      "name": "parser_match",
+      "start": 24045,
+      "end": 24227,
+      "sha256": "b16b5058da22be3881546e8b2fac207cf4a59ebb902329f78fa41c241efa3c08"
+    },
+    {
+      "name": "parser_expect",
+      "start": 24538,
+      "end": 24792,
+      "sha256": "438cc6849c8b303e79399a4811e92835ac47b46d2febee2e212136186a38b7cd"
+    },
+    {
+      "name": "parser_peek",
+      "start": 25180,
+      "end": 25397,
+      "sha256": "96af4fcbe894a385380ead02675c83281a0d29d41368e27c8e2973b5c07a9c84"
+    },
+    {
+      "name": "parser_with_error",
+      "start": 28477,
+      "end": 28581,
+      "sha256": "c41deebf536e9dcba6bee0e2b33c19db77e1091bb7e79424bed4cd4d92c83086"
+    },
+    {
+      "name": "parser_has_error",
+      "start": 28701,
+      "end": 28894,
+      "sha256": "b2b1e08165c197ede9f7117fe7e0d7e35626de5f25ba41bb1d1bfa4b2990b92c"
+    },
+    {
+      "name": "token_number",
+      "start": 29112,
+      "end": 29190,
+      "sha256": "6f9380efee303900164e58f30ff7bec47bda22a62a72a6b0631af4bf62c93369"
+    },
+    {
+      "name": "token_identifier",
+      "start": 29264,
+      "end": 29354,
+      "sha256": "6983260051395d9a490d019b9f93788700f53f7d71626bb7b3c675450b05c7bf"
+    },
+    {
+      "name": "token_string",
+      "start": 29420,
+      "end": 29498,
+      "sha256": "1ca4d9718f10350fabe4eec49cb12c68090a789e349f6dcc663a7be7518a4a84"
+    },
+    {
+      "name": "token_true",
+      "start": 29560,
+      "end": 29632,
+      "sha256": "7a6bdf06c110ea97f02c800ef5a79a910749fdab8c83e83ee511c4bfb8203faf"
+    },
+    {
+      "name": "token_false",
+      "start": 29696,
+      "end": 29771,
+      "sha256": "3a37efaba34470594775590106ab5441ffeb2e3e60a5ccde57df464e7585d82a"
+    },
+    {
+      "name": "token_lparen",
+      "start": 29837,
+      "end": 29915,
+      "sha256": "9a28997415aa32aa21bfd9cb2b4b38df11e97170d78b575b785a59c1314cdeff"
+    },
+    {
+      "name": "token_rparen",
+      "start": 29981,
+      "end": 30059,
+      "sha256": "7d62451d2ad76558a99b7b69af9e3ba3c9eab4b240eba3de525ffeb4184b685d"
+    },
+    {
+      "name": "token_plus",
+      "start": 30121,
+      "end": 30193,
+      "sha256": "b8b5e9ac99672f4f53c90123a617fa97d99095aa8823863ac60a2cc2c0f1dda6"
+    },
+    {
+      "name": "token_minus",
+      "start": 30257,
+      "end": 30332,
+      "sha256": "3a972bfc4295c27cd6fcab1bd65cd61d96cc269365616f26e2f84d0e7a7a29f1"
+    },
+    {
+      "name": "token_star",
+      "start": 30394,
+      "end": 30466,
+      "sha256": "f1de709645208bc31bb1c17d970398bde236b7285a490ed53e0d580e4e431746"
+    },
+    {
+      "name": "token_slash",
+      "start": 30530,
+      "end": 30605,
+      "sha256": "19a84f062eae02d44890ad71e510b5fab26ae042b1b90a4cf372f2f6e6cc7534"
+    },
+    {
+      "name": "token_eq",
+      "start": 30663,
+      "end": 30729,
+      "sha256": "b99b6ba4d06de78e1784869c646abafb58136514e90ef190700468f43aa3a215"
+    },
+    {
+      "name": "token_ne",
+      "start": 30787,
+      "end": 30853,
+      "sha256": "a3cfff1777049a278e00b8bf4b02b1bd616cfb9f544817bf10a001e2b8ab06be"
+    },
+    {
+      "name": "token_lt",
+      "start": 30911,
+      "end": 30977,
+      "sha256": "6e4cebb4c22cb4b4bd040938a8deee0403a617d50b1bb52d770818cb79803118"
+    },
+    {
+      "name": "token_le",
+      "start": 31035,
+      "end": 31101,
+      "sha256": "3875e52cead85918139e1831de0ea8ebe936de316b6b2d09a3fd0910f0b5fc91"
+    },
+    {
+      "name": "token_gt",
+      "start": 31159,
+      "end": 31225,
+      "sha256": "97b88360e91bf711d2398fbef97a81cb52891c98f07ce0894759a7cc91dc2893"
+    },
+    {
+      "name": "token_ge",
+      "start": 31283,
+      "end": 31349,
+      "sha256": "d3c45c85bd3275ce91b6e6836f382f3921e12f3206fc93ba090a57e069e00fc8"
+    },
+    {
+      "name": "token_and",
+      "start": 31409,
+      "end": 31478,
+      "sha256": "6fc84ea5b8cdc0e0cdfde4163538673cdae15198c151c0860f08978a72c0fc48"
+    },
+    {
+      "name": "token_or",
+      "start": 31536,
+      "end": 31602,
+      "sha256": "fa91565a5a4501219170e8634962f94e4168490afad54d67ff3afc08d1cf38f7"
+    },
+    {
+      "name": "token_comma",
+      "start": 31666,
+      "end": 31741,
+      "sha256": "164eec236bb2aa53e4db8fd179798d0e834babae57b35351beae28bafc1909d0"
+    },
+    {
+      "name": "token_lbrace",
+      "start": 31807,
+      "end": 31885,
+      "sha256": "b078de73a5d20811217bcee6a468235cedab62931cf7392c860e83c01b7cd746"
+    },
+    {
+      "name": "token_rbrace",
+      "start": 31951,
+      "end": 32029,
+      "sha256": "8dbcd8e58a96e1c4d7ded737794ca14c1a0b15807f867730b014f925d0929f58"
+    },
+    {
+      "name": "token_let",
+      "start": 32089,
+      "end": 32158,
+      "sha256": "57d1c5c85115dbf68d3809d5506d4d7d94de00fa101b42a94dfcf78758e8e098"
+    },
+    {
+      "name": "token_if",
+      "start": 32216,
+      "end": 32282,
+      "sha256": "8ee9fe9dd99739d9d678fd5f9bfec71d542fdbaa4aaf9791eab7aaf21d918abb"
+    },
+    {
+      "name": "token_else",
+      "start": 32344,
+      "end": 32416,
+      "sha256": "8884d06e76faef0f7a342af3ea3f644cacb9ce482986f93434a682d1e23ca0fe"
+    },
+    {
+      "name": "token_while",
+      "start": 32480,
+      "end": 32555,
+      "sha256": "2ce643f462f559be2da6bdcb659ad76f1b051ddeccbddc31b1526c4c344579ae"
+    },
+    {
+      "name": "token_return",
+      "start": 32621,
+      "end": 32699,
+      "sha256": "87531b74995013356a22c98853623c3d80419c848386b19356cec6ac1ce14aaa"
+    },
+    {
+      "name": "token_colon",
+      "start": 32763,
+      "end": 32838,
+      "sha256": "66fb93637eb09b2ef4968a163d38a544ed5fb3c0f43b11c93b52575efdc2e3eb"
+    },
+    {
+      "name": "token_mut",
+      "start": 32898,
+      "end": 32967,
+      "sha256": "8a790ff368657edf87e4a8028286d81719785ceadb915ed49454afa0e68df4d4"
+    },
+    {
+      "name": "token_assign",
+      "start": 33033,
+      "end": 33111,
+      "sha256": "09dd3e4211a02fa8b185dbdc1a5e2b0a2dc6ea63a66619bbe539c14a11dfd21d"
+    },
+    {
+      "name": "token_arrow",
+      "start": 33175,
+      "end": 33250,
+      "sha256": "3003ca1f9acc89d5a5ba47d003a11b8c8001a4052a2b0e8827a29c1554fb1529"
+    },
+    {
+      "name": "token_fn",
+      "start": 33308,
+      "end": 33374,
+      "sha256": "aeb4171c0c3d64cc192de74c56b70e91757ba5a80b1b6ee7dc4e855662035d48"
+    },
+    {
+      "name": "token_extern",
+      "start": 33440,
+      "end": 33518,
+      "sha256": "1b29b0291223de2aa986a196aa0eef747be7b6de362b30a6a0e9d5faabbd7331"
+    },
+    {
+      "name": "token_set",
+      "start": 33578,
+      "end": 33647,
+      "sha256": "1638aebb92f98b79bb55c89f9ce74ca2d085aae1c338b08945b5320fdcc3e7e6"
+    },
+    {
+      "name": "token_struct",
+      "start": 33713,
+      "end": 33791,
+      "sha256": "92ea3b79ee0a65fc6e64556e6467b866efc9b3fccda1a919de5883462938ec32"
+    },
+    {
+      "name": "token_enum",
+      "start": 33853,
+      "end": 33925,
+      "sha256": "fab3b9f3be5371f24e41a46e53892b1abcee9a2f3e1b47a4f8f9dac0a5dbbf68"
+    },
+    {
+      "name": "token_union",
+      "start": 33989,
+      "end": 34064,
+      "sha256": "72d0b61d5591177e4d34b46bca4d0723e698ea2bea6f05e991618119b2993369"
+    },
+    {
+      "name": "token_for",
+      "start": 34189,
+      "end": 34258,
+      "sha256": "a623d815c1f2204c12ee722a93c25f1b6cf83d413e1450aa85b9a3c70cba0d98"
+    },
+    {
+      "name": "token_in",
+      "start": 34316,
+      "end": 34382,
+      "sha256": "246d73394a4521e45ae259a48843d2987fa17b6cb269d66eb5576bed6c4fea32"
+    },
+    {
+      "name": "token_assert",
+      "start": 34448,
+      "end": 34526,
+      "sha256": "2cf550159d9e8858b3280ed536b602e64e63295efc575cea61726d20f6615bfd"
+    },
+    {
+      "name": "token_requires",
+      "start": 34596,
+      "end": 34680,
+      "sha256": "054259c77deeb8644ea45f46c8d2d75f895122291fdd1e4b4306591b68054636"
+    },
+    {
+      "name": "token_ensures",
+      "start": 34748,
+      "end": 34829,
+      "sha256": "f8985854d1f8f9fed575f07c0530d924fd5147e2d53ff89f8d6e115ec1d5d7aa"
+    },
+    {
+      "name": "token_unsafe",
+      "start": 34895,
+      "end": 34973,
+      "sha256": "942a02b5e69456c7d194217ca602f2ef3e8393fdbf90ad6b28d1f60cbb14a8a4"
+    },
+    {
+      "name": "token_shadow",
+      "start": 35039,
+      "end": 35117,
+      "sha256": "37e2b2cf7707a2ef112a2650194cbda34c533572bae80edcdf5b7f279de43d1b"
+    },
+    {
+      "name": "token_match",
+      "start": 35181,
+      "end": 35256,
+      "sha256": "8e2ab75be27703d258d994a46a94851214d255631d49b539b28bd9158f56e072"
+    },
+    {
+      "name": "token_import",
+      "start": 35322,
+      "end": 35400,
+      "sha256": "1bfebbe3a5932e5be6660cea1572e5dbd95129269ccb3b3f2009d51044799620"
+    },
+    {
+      "name": "token_as",
+      "start": 35458,
+      "end": 35524,
+      "sha256": "768aed6b31c4e8fdc197171faea5ba8dcbbfce02bb15b3fef04068417a03a5b5"
+    },
+    {
+      "name": "token_pub",
+      "start": 35584,
+      "end": 35653,
+      "sha256": "c96748f7ef420e233433c25ad9c9d3a754d366b3ebc987860fbbaacec5ebe233"
+    },
+    {
+      "name": "token_pure",
+      "start": 35715,
+      "end": 35787,
+      "sha256": "479b073e47e523c7e1ac74c35faecdbddb0b5574a8a7b48649b607e440dbe7a1"
+    },
+    {
+      "name": "token_opaque",
+      "start": 35853,
+      "end": 35931,
+      "sha256": "74b93facba9a2e98dbd18a54dcdb8b34550e7cace25ac5fe2b7d1bd1ff48eb36"
+    },
+    {
+      "name": "token_lbracket",
+      "start": 36001,
+      "end": 36085,
+      "sha256": "af8992d2fb5f512855d06017aa7eaf56b9c75cc5128c5c6b54422a8ae794ff73"
+    },
+    {
+      "name": "token_rbracket",
+      "start": 36155,
+      "end": 36239,
+      "sha256": "110ec54d5a3782bb9feeafdc65c5cb23f57b87360e34bea8a3e0391f068e3123"
+    },
+    {
+      "name": "token_dot",
+      "start": 36299,
+      "end": 36368,
+      "sha256": "d36b14407534b1562b8f846f56ecdb98ec5d7d2622923553a1d548650e34469c"
+    },
+    {
+      "name": "token_double_colon",
+      "start": 36446,
+      "end": 36542,
+      "sha256": "e1e20e47cfb45fe41104102b90ad53325caac372b915de6ef95a289b9ad19580"
+    },
+    {
+      "name": "token_percent",
+      "start": 36610,
+      "end": 36691,
+      "sha256": "452575fce70a2c8e75e31e7252cde4700f0806efe3e72b60c150ad16fd2eefb2"
+    },
+    {
+      "name": "token_not",
+      "start": 36751,
+      "end": 36820,
+      "sha256": "fea93a6fc112dcd734e58c24b02be800f9c1268c3950b10ea9b624fd4a3049a2"
+    },
+    {
+      "name": "token_pipe",
+      "start": 36882,
+      "end": 36954,
+      "sha256": "547442bf1445a90fa8d20d07b45f3ed75b92f8d2bf3a3e704744c7a0e4504f9d"
+    },
+    {
+      "name": "token_grammar",
+      "start": 37022,
+      "end": 37103,
+      "sha256": "6340780254ca49b91291ff7747f05f58d16dbd90be0fc7119c2267f1b129c20b"
+    },
+    {
+      "name": "token_larrow",
+      "start": 37169,
+      "end": 37247,
+      "sha256": "5f4ebbc69c7a19dc815df3a9052aec820dec97f4f982c0d44d59d69a88fa7c60"
+    },
+    {
+      "name": "token_question",
+      "start": 37317,
+      "end": 37401,
+      "sha256": "d720bdac1435ae79cb07fc050c13448bf46e3eeae029c0a5129b0ff4e1894631"
+    },
+    {
+      "name": "token_array",
+      "start": 37465,
+      "end": 37540,
+      "sha256": "98f3cb3f3832d0f9896f87fb88e19a3bf55f3fb3dff04b99095246f0aafc6a38"
+    },
+    {
+      "name": "token_type_int",
+      "start": 37610,
+      "end": 37694,
+      "sha256": "ff3a8adc448f166ee5cb50125da9bbc6aff97f9a28ec1f3c820e08a747e32066"
+    },
+    {
+      "name": "token_type_u8",
+      "start": 37762,
+      "end": 37843,
+      "sha256": "e3857d867b410060b2228e4d31bb957038e2f3b402a87459fe944f408654afa7"
+    },
+    {
+      "name": "token_type_float",
+      "start": 37917,
+      "end": 38007,
+      "sha256": "26f27ab81ae780fd0b3bf82c4aab33e68750965601f0362bb86462249d9aaedd"
+    },
+    {
+      "name": "token_type_bool",
+      "start": 38079,
+      "end": 38166,
+      "sha256": "a3ddde86462669f08216c025957e62db54f45b6d2e2457e3b5ac89429e05cca3"
+    },
+    {
+      "name": "token_type_string",
+      "start": 38242,
+      "end": 38335,
+      "sha256": "ab506457e102e0909b568c33d0f36548927b48b49222afef74d04102b40b09f5"
+    },
+    {
+      "name": "token_type_bstring",
+      "start": 38413,
+      "end": 38509,
+      "sha256": "5439c43f503205189ba85b7c1eb65fcc6b74d21502aa65b2ab683c6b778ae46f"
+    },
+    {
+      "name": "token_type_void",
+      "start": 38581,
+      "end": 38668,
+      "sha256": "2fc0db25b3cff639d3e0aad90d83780d8225f313a91482af43771f478b25bdfd"
+    },
+    {
+      "name": "parse_qualified_name",
+      "start": 40263,
+      "end": 40675,
+      "sha256": "90beb97689d309ed15494b630383794de17d4123854c902246aec468817bd155"
+    },
+    {
+      "name": "parse_call_name",
+      "start": 43454,
+      "end": 43860,
+      "sha256": "f17e8e30fd1a049dc9d38744f0bfc5f2dc9eae698d1786975d3722fda56a1a38"
+    },
+    {
+      "name": "is_type_start_token_type",
+      "start": 45185,
+      "end": 45387,
+      "sha256": "ba533ea46745a9f911c66f65a1d68d36f80dc03ddff5340bfc6f537144d74e94"
+    },
+    {
+      "name": "parse_row_type_string",
+      "start": 47224,
+      "end": 47927,
+      "sha256": "856876c4024b572c0fc2c66ba8fa71a4df542be90fe8842fbbb56f9928ea5218"
+    },
+    {
+      "name": "parser_row_field_types",
+      "start": 49064,
+      "end": 49487,
+      "sha256": "ea1abab50c22e92b6bd18bb6905ab6a75bf5d8ed6f5e4942bd2a8921e30d0f36"
+    },
+    {
+      "name": "parse_type_string",
+      "start": 59822,
+      "end": 62733,
+      "sha256": "bd1154af7ef0f76e3cee6db61e135dfce17640e24847405854a060a47a7b255d"
+    },
+    {
+      "name": "parser_store_number",
+      "start": 66082,
+      "end": 66188,
+      "sha256": "a6dbfe799c8ed981014edfa64a702cdd819083aa858a7f721aaf8d42a35c3496"
+    },
+    {
+      "name": "parser_store_string",
+      "start": 69566,
+      "end": 69616,
+      "sha256": "5490eb7f62ad0c244b54ed30e9dd1fc9a041310a1f6704e94d578c03497adcbd"
+    },
+    {
+      "name": "parser_store_bool",
+      "start": 72974,
+      "end": 73022,
+      "sha256": "9b01aa1d13403ecae013ee4d02eafe9a3b7f811d77914207cf58098c8112893c"
+    },
+    {
+      "name": "parser_store_identifier",
+      "start": 76483,
+      "end": 76593,
+      "sha256": "c097c95951aa4382f1b1ac5dfb4dda4c426d5605f35728edc40a46f1ce2c4c9a"
+    },
+    {
+      "name": "parser_store_binary_op",
+      "start": 80164,
+      "end": 80273,
+      "sha256": "67423e44dcf35eeaa49c729203be3bf0e9d70edb4f8c62a676535ac39c9cd749"
+    },
+    {
+      "name": "parser_mark_unary",
+      "start": 80788,
+      "end": 81130,
+      "sha256": "6199a84d80df2aaa4e2f176fc42f9e894a2917f64325400f60eb26eb57a89f64"
+    },
+    {
+      "name": "parser_store_call",
+      "start": 84684,
+      "end": 84732,
+      "sha256": "d16b2a446deea82e9b9b73d3053054543b12d62c7b546376a789df77c621405a"
+    },
+    {
+      "name": "parser_store_module_qualified_call",
+      "start": 88378,
+      "end": 88443,
+      "sha256": "194927c4e7de57745638be7f4210d3a478285dfdcd76bc956235eddb404c737e"
+    },
+    {
+      "name": "name_contains_dot",
+      "start": 88826,
+      "end": 89039,
+      "sha256": "8a3c11bbf34a23d778bca4e30b8cc5e40593eca22b6be32a8c488b04b687ddde"
+    },
+    {
+      "name": "parser_store_call_arg",
+      "start": 92334,
+      "end": 92386,
+      "sha256": "b35fadd9b8512ec5f3d7c3a63133c18908626573e5e185e5ef5291a792d2b4f3"
+    },
+    {
+      "name": "parser_store_array_element",
+      "start": 95692,
+      "end": 95749,
+      "sha256": "7e2eabfb38a7e7b5a564f1f718556779fba8034ab8797657133a6a6db667851a"
+    },
+    {
+      "name": "literal_type_spelling",
+      "start": 96176,
+      "end": 97125,
+      "sha256": "bd4a991d84ed11360853b343263b7f4a01b161f5922372e672b5587c0b746e11"
+    },
+    {
+      "name": "parser_brace_starts_statement",
+      "start": 97510,
+      "end": 98079,
+      "sha256": "551ea60ea0966045dc0b49772ee864e1765cb7ad7bb71f68c11cdd67db734ef5"
+    },
+    {
+      "name": "parse_named_literal",
+      "start": 99392,
+      "end": 101108,
+      "sha256": "49183a7e7619f7089a44a35d3cd85211b8cda847c4cef4558da4939c8a2ec91d"
+    },
+    {
+      "name": "parse_union_construct",
+      "start": 103441,
+      "end": 103493,
+      "sha256": "3c0e02813d8fa27372b5c591cce1ab61c0c08ab5afa47a7efff8f07f52c498d8"
+    },
+    {
+      "name": "parse_record_fields",
+      "start": 106836,
+      "end": 107208,
+      "sha256": "c59ce2814493743c59d3f5cefea178b948949b4ebff7c7a3626b1f5c878090db"
+    },
+    {
+      "name": "parse_struct_literal",
+      "start": 107396,
+      "end": 107764,
+      "sha256": "3cfd9bfd03a2d24c8efdadf69fb4faebbca078d788b9e5aba07bcaa7d9466ac5"
+    },
+    {
+      "name": "parse_record_spread",
+      "start": 108481,
+      "end": 109014,
+      "sha256": "1ddbae47747d96fe5c11470d2d65e7b5a3d5c56666be8a839416f5afd78e9b6c"
+    },
+    {
+      "name": "parse_cond_expression",
+      "start": 113992,
+      "end": 114044,
+      "sha256": "82f8dd5fa5bacbd7d41d9c40fa8992f9650825c577a0e7605bdfd2f6f5c925c7"
+    },
+    {
+      "name": "parse_cond_clauses",
+      "start": 114046,
+      "end": 114095,
+      "sha256": "30de5fa69329c623843423369634addd347e916dced017d0645c3488b704c037"
+    },
+    {
+      "name": "parse_match_guard",
+      "start": 114444,
+      "end": 115133,
+      "sha256": "60f586070df732287fb356ee014be8ca5b529ae82446d4d72b2530234267bb96"
+    },
+    {
+      "name": "parser_match_arm_unconditional",
+      "start": 115504,
+      "end": 116222,
+      "sha256": "73f4fc17f1c73f58a99dcdf254f21744a5a8826a3325051170f5d2d8e6433b46"
+    },
+    {
+      "name": "parser_expect_match_arrow",
+      "start": 116224,
+      "end": 116679,
+      "sha256": "f430d20e179bd63606736a99caf7de5412fed92055389fea2f6d0f949ae86c96"
+    },
+    {
+      "name": "parse_match_alternatives",
+      "start": 117915,
+      "end": 118616,
+      "sha256": "f05ec5470567402b146957a8c70e17ac438dec6e4a96db3779d03e0cc7ae23ec"
+    },
+    {
+      "name": "parser_match_pattern_variants",
+      "start": 119389,
+      "end": 119776,
+      "sha256": "af2b591addf69b60fb058b8c06b2056a164285c1aa21e3a9781c3a4ce8b27285"
+    },
+    {
+      "name": "parse_match",
+      "start": 139878,
+      "end": 141706,
+      "sha256": "e92474bcf3e16522027b71e5418de88404e807d546093bac6aeebb269b9c8dc6"
+    },
+    {
+      "name": "parse_primary",
+      "start": 185827,
+      "end": 191225,
+      "sha256": "8242979f8a736b1160a1c7e442be89217b04661138ed4a45aff161d0cdbcb4ab"
+    },
+    {
+      "name": "parse_parenthesized_head",
+      "start": 191850,
+      "end": 192559,
+      "sha256": "14e714d6da8eb0478b2c8df6580bc097fc50e102925a485557c8df2142e9711e"
+    },
+    {
+      "name": "parenthesized_call_start",
+      "start": 193187,
+      "end": 193841,
+      "sha256": "2b358c175d0f6d9078c5d8d59e404fb079c0e3fe7ed13d57bd4d5366738be01a"
+    },
+    {
+      "name": "is_binary_op",
+      "start": 194481,
+      "end": 194652,
+      "sha256": "afefda48b9bbd9df1c2131278fa0a02239f1e317282b70dfec9ba7cf50c32719"
+    },
+    {
+      "name": "parse_expression_recursive",
+      "start": 205529,
+      "end": 205662,
+      "sha256": "bafa846dd22d39653382b196c3ba5a1d18f3e24dc6dd31f8a424e6f9a8192c34"
+    },
+    {
+      "name": "parse_expression",
+      "start": 205664,
+      "end": 205787,
+      "sha256": "8c486991c8099ac587b966c93abf4181e5fba9d19fd2864e61a4519b966c3218"
+    },
+    {
+      "name": "parser_store_let",
+      "start": 209527,
+      "end": 209790,
+      "sha256": "a61afa320340ba75edc7b8e7f5142e40eaf88e079f68f8eeb934700b51c91bec"
+    },
+    {
+      "name": "parser_store_set",
+      "start": 213301,
+      "end": 213756,
+      "sha256": "144bf3270b41edf52e509256c2c353cd7f73c36f07188101231e8f18e2e3f9d4"
+    },
+    {
+      "name": "parser_store_if",
+      "start": 217293,
+      "end": 217339,
+      "sha256": "8b03c5a5c30630e5ada83c1263cfc1c9d1ee221bf39a72405448f89dc53c0641"
+    },
+    {
+      "name": "parser_store_while",
+      "start": 220839,
+      "end": 220888,
+      "sha256": "6251a773f23c9fa7e04948a32975e564a4666440a5145f62782e066cde75d40c"
+    },
+    {
+      "name": "parser_finish_array_literal",
+      "start": 224878,
+      "end": 225571,
+      "sha256": "9b9eed9435e49295dababfc4a22585c1b0ed4eec970dd98dcfa8e149d4d6b650"
+    },
+    {
+      "name": "parser_always_returns",
+      "start": 231431,
+      "end": 231920,
+      "sha256": "0c8944ab1b5f7ffbaca9a2ecbbb8537ec53d123015ff99856c0c38c9bb8fc70f"
+    },
+    {
+      "name": "parser_is_value_expression",
+      "start": 231922,
+      "end": 232240,
+      "sha256": "20808e532b18eb6f25b4c42aed27b8d5896c1a689b7ab8f40a70c3253657d0ec"
+    },
+    {
+      "name": "parser_decode_import_path",
+      "start": 233033,
+      "end": 233331,
+      "sha256": "196e9c1a41cc8e5c7e91970bf5d41e5da1b71a4e65d9e8231bb5c578092cf35b"
+    },
+    {
+      "name": "parser_store_return",
+      "start": 257938,
+      "end": 257988,
+      "sha256": "790970a5744ba815a74ce43fee5278d1fa0b293ebdc56c64a69e5acbd57fac86"
+    },
+    {
+      "name": "parser_store_print",
+      "start": 261434,
+      "end": 262480,
+      "sha256": "3e3f9a747321f808dd3efee794d202e4ff29ee8cf09e7f972cfcb5b730213a72"
+    },
+    {
+      "name": "parser_store_assert",
+      "start": 265875,
+      "end": 265925,
+      "sha256": "f8c60c34d63d81d9801bae6807303d3b9f7d8e5fc61eba56ff293d6dfb4030ed"
+    },
+    {
+      "name": "parser_store_block",
+      "start": 269482,
+      "end": 269531,
+      "sha256": "eff120b80d8715d5f0f2e8fb93cccf9d5ad639812b2a5f0c9e80c248afd3d20e"
+    },
+    {
+      "name": "parser_wrap_if_in_block",
+      "start": 270046,
+      "end": 270100,
+      "sha256": "fc7f0f05e3d7266212ea37a1da6e471b102622afa7382367e3d8c94d7f7b0ec2"
+    },
+    {
+      "name": "expr_kind_to_pnode",
+      "start": 270710,
+      "end": 270940,
+      "sha256": "1f8bd9686aac79d89038ffdf33b2034c1659535aa5509d2994cb8a62cc737f17"
+    },
+    {
+      "name": "parser_starts_owned_pattern",
+      "start": 271472,
+      "end": 271763,
+      "sha256": "6eca9c8e219de7c230a7914fc8b9648a025472c88da5660ee8f2a8504d17c965"
+    },
+    {
+      "name": "parser_mark_generated",
+      "start": 272418,
+      "end": 272775,
+      "sha256": "75f19e8ea350205820ce3e2983ff4ff07e7ae790041a1c1056b2f853fadfdf69"
+    },
+    {
+      "name": "parser_mark_owned",
+      "start": 273363,
+      "end": 273698,
+      "sha256": "8a79b5787e55c3748469b383232222c8aa42cfc5b844c6990de040ba0406066c"
+    },
+    {
+      "name": "parse_owned_pattern",
+      "start": 276456,
+      "end": 277799,
+      "sha256": "f294c19f3e416fe0de481a2043ef920fb95e135ca79b117d8d61d267648e4906"
+    },
+    {
+      "name": "parse_block_recursive",
+      "start": 280897,
+      "end": 283202,
+      "sha256": "4e6969055f1aeef7e265f5522f0f9f15cf48e4730b883f7c56cf95121138cc86"
+    },
+    {
+      "name": "parse_block",
+      "start": 283204,
+      "end": 283246,
+      "sha256": "6a0c798eab8ac6ffb367d4df2c48d4a717d428e1aa566c4131c925a9fb32fdcc"
+    },
+    {
+      "name": "parser_store_unsafe_block",
+      "start": 286666,
+      "end": 286722,
+      "sha256": "3238d0dd1b7ed85dc82c8bb3337c5b20b87d3b62feba6f73aa77c153a5a20130"
+    },
+    {
+      "name": "parse_unsafe_block_recursive",
+      "start": 287882,
+      "end": 289519,
+      "sha256": "12948ffab5015f2c8b5f9b1fe783b348a952601940b7f901ac6959e5234a1256"
+    },
+    {
+      "name": "parse_unsafe_block",
+      "start": 290523,
+      "end": 290572,
+      "sha256": "d798383e2efe4b9a30bf6740a32d0a6d1fa279f252c419cd05ac52ce405bd779"
+    },
+    {
+      "name": "parse_let_body",
+      "start": 290574,
+      "end": 290619,
+      "sha256": "fcbc94462ba2d9265197cfa0b4d27372ff0a5c1e8f2f2448065ab37e5a84a8d0"
+    },
+    {
+      "name": "parse_tuple_destructure",
+      "start": 297268,
+      "end": 297322,
+      "sha256": "1506a8cbffbd6ebd1d033a6caccfe14a400a4de16943d7ac8bf281ae8641109f"
+    },
+    {
+      "name": "parse_let_statement",
+      "start": 298425,
+      "end": 298475,
+      "sha256": "73927ef5c6f31a9b28e1ff48e893f949f66771c6590426d36d9b68d300fc6bd7"
+    },
+    {
+      "name": "parse_if_statement",
+      "start": 301883,
+      "end": 303182,
+      "sha256": "d3fcc29312edf2ff526e196e032ee833ba367f795828b5bff1238487b58cfde1"
+    },
+    {
+      "name": "parse_while_statement",
+      "start": 304250,
+      "end": 304302,
+      "sha256": "23d8724d55cd54abf3c05ee5dde6e53bb569b2b1ea9303944eff4ae3e1272a85"
+    },
+    {
+      "name": "parse_return_statement",
+      "start": 305751,
+      "end": 305804,
+      "sha256": "2c0ebd8d397c825913a1a6bd58417bb0fa7cfddac6144a047c7a49ffb01b78e7"
+    },
+    {
+      "name": "parse_assert_statement",
+      "start": 306435,
+      "end": 306488,
+      "sha256": "e008bdfb9473bc46b1d86c384f80715a3bdb82636a66185c6e1ecd1727d3c3b4"
+    },
+    {
+      "name": "parse_for_statement",
+      "start": 309003,
+      "end": 309053,
+      "sha256": "d7604a38d4bfee6d07ad781dc2d10549f2ccc1f2689974c0d708e80188684fce"
+    },
+    {
+      "name": "parser_with_node",
+      "start": 312110,
+      "end": 312330,
+      "sha256": "5c7f3818f3bdf9eb3a6a26857b4e043ec12ee1b6d968afd76b1cf6331bdd5312"
+    },
+    {
+      "name": "parser_with_statement",
+      "start": 312433,
+      "end": 312662,
+      "sha256": "0b7fe9425fe1b0a22bf6cf91411934de90566ff7acf899f26117b68f1575406e"
+    },
+    {
+      "name": "parser_mark_passive",
+      "start": 313162,
+      "end": 313695,
+      "sha256": "2b3851acfdc41940067b327600bd36d124a05aebab1017bba67a6c6be8d65f49"
+    },
+    {
+      "name": "parser_mark_par",
+      "start": 313778,
+      "end": 314410,
+      "sha256": "96fdce3faffacfd7411a05ff1b89b2d39cf0eaccc6524d89c9f3e46cf2629531"
+    },
+    {
+      "name": "parse_legacy_par",
+      "start": 316299,
+      "end": 316908,
+      "sha256": "b9b004ab417da7a55967097e8c4b1076efa9fc00177096130e7084ae1d732625"
+    },
+    {
+      "name": "parse_named_function",
+      "start": 318048,
+      "end": 318652,
+      "sha256": "31d1708c08d325a84bca58f9df1e9b5ff9f4c660bfd3ec511f65c3c264f008ef"
+    },
+    {
+      "name": "parse_statement",
+      "start": 323871,
+      "end": 325094,
+      "sha256": "cea24422d194680f0d40632287af02acd6bd0133f7e3fb9833c335a4b86df811"
+    },
+    {
+      "name": "parser_mark_lambda",
+      "start": 325868,
+      "end": 326273,
+      "sha256": "e31c4cae33baf93c11705477729fbeef8b71357b5048a1313356b388ee3715d0"
+    },
+    {
+      "name": "parser_lambda_function",
+      "start": 326840,
+      "end": 328060,
+      "sha256": "2fd2034f89bfea748f9baa53b3b9ef3288e309eda0c6fe9c1899f23352f4f099"
+    },
+    {
+      "name": "parser_mark_pure",
+      "start": 328780,
+      "end": 329165,
+      "sha256": "ca161c20cdc45bf92acd522b1ab99a7e35abfe1a5f34525317342f176988483d"
+    },
+    {
+      "name": "parser_mark_async",
+      "start": 329956,
+      "end": 330849,
+      "sha256": "d26d25b9fe5159a193679878eb93dda85a2159fe19a4fd290812f6e18673d05f"
+    },
+    {
+      "name": "parser_set_function_affine",
+      "start": 331594,
+      "end": 332006,
+      "sha256": "5420fba88c235708feea6cfba42c6de1e52317cd36893d3830b0a0dd70cf5507"
+    },
+    {
+      "name": "parser_store_function",
+      "start": 335645,
+      "end": 335697,
+      "sha256": "8a2d8a1885d4e82bbe07467958da5c4f6c9067f358e4c1c4bd2c331a8edf9bd7"
+    },
+    {
+      "name": "parser_store_struct",
+      "start": 339372,
+      "end": 339724,
+      "sha256": "bb7a1fbcb2f77a9a71783fdb1f240415b275afcce35a6b3d46071b7e3947e7c2"
+    },
+    {
+      "name": "parser_store_enum",
+      "start": 343271,
+      "end": 343693,
+      "sha256": "97d7996f391edfeea16f9b1e002e846965f5664b6c1404eaaa69fc018a5b8b86"
+    },
+    {
+      "name": "parser_store_union",
+      "start": 347590,
+      "end": 347639,
+      "sha256": "f6e2b24a2f1e34a10f75163f502b93a331a8da3373176f9692c30e1d53953035"
+    },
+    {
+      "name": "parse_parameter_type",
+      "start": 366877,
+      "end": 367591,
+      "sha256": "67a8655edeafa5645203864c8323b3b8c76fb298876408bf6cb8be26867171f9"
+    },
+    {
+      "name": "parse_function_params",
+      "start": 371648,
+      "end": 371700,
+      "sha256": "fef070d576d5543f62f16e002dd1c81d580afd4fea426d6f9f830c6101a061e3"
+    },
+    {
+      "name": "parse_extern_function_definition",
+      "start": 374401,
+      "end": 375771,
+      "sha256": "3192b21b5e5a7d6e8ca59701804672fe4035cc97cf78ab5e4265b43b2e06ff81"
+    },
+    {
+      "name": "parse_function_definition",
+      "start": 384091,
+      "end": 384147,
+      "sha256": "8d9d4bcbca913158107085fe3b195bea5c0f0ee333f73fd2ab66b37e7c074759"
+    },
+    {
+      "name": "parse_struct_fields",
+      "start": 386819,
+      "end": 387440,
+      "sha256": "aa9b58807e3e92997e6de8037ef2777b635282b321dc1d1d34bce9189295568d"
+    },
+    {
+      "name": "parse_struct_definition",
+      "start": 389234,
+      "end": 389859,
+      "sha256": "db869999dc6420664258004a088d132db05fdeb793d5efddad10da3eae4691a2"
+    },
+    {
+      "name": "parse_enum_variants",
+      "start": 393227,
+      "end": 393964,
+      "sha256": "0b41c555647c92997762a92c522282335964779900cc60f093ae7c0ca8999a20"
+    },
+    {
+      "name": "parse_enum_definition",
+      "start": 395343,
+      "end": 395395,
+      "sha256": "14f2690c0ae93c51b7f20fa4d6b6382aa0290e87fe2e9357069f5f2ab71a0d2d"
+    },
+    {
+      "name": "parse_union_variants",
+      "start": 403484,
+      "end": 403535,
+      "sha256": "60b9e6601c07880d124873251e5c6fbee2d8e7937c138b4bd026a28c7b20221a"
+    },
+    {
+      "name": "parse_union_definition",
+      "start": 406886,
+      "end": 406939,
+      "sha256": "5d287f1e7981b3e31c49ccbb27327c892686defae5d54614f23d332c2faae711"
+    },
+    {
+      "name": "parse_module_import",
+      "start": 409881,
+      "end": 409931,
+      "sha256": "8dc114e857c752b654687290b9c5621be73df8fac790e6e7e49bbd14302fe032"
+    },
+    {
+      "name": "parse_import",
+      "start": 409933,
+      "end": 410351,
+      "sha256": "37781d0e9a56059396b50f5760799d0c2fa233117f38458eac4d3df39ef091fd"
+    },
+    {
+      "name": "parse_from_import",
+      "start": 414885,
+      "end": 415333,
+      "sha256": "5e3582d3c1d2b5dad2dc1e234ccf22e11022b2064f1e5bfb21486e2eb074fd18"
+    },
+    {
+      "name": "parse_opaque_type",
+      "start": 416362,
+      "end": 416410,
+      "sha256": "d5e7618e0561f67d2b71cd0b587314c79d52b040f7931f17c2ca1fa95e8de659"
+    },
+    {
+      "name": "parse_shadow",
+      "start": 417280,
+      "end": 417323,
+      "sha256": "06a32f7d2b89d65c37c3b2d6578fde9d5ebfc88546d035eb973cdc50c791f4d6"
+    },
+    {
+      "name": "parser_public_let",
+      "start": 423030,
+      "end": 423413,
+      "sha256": "a6fd12f355fe94dfc3d8413394545f9c6748a869b744ad9c41d88d9d6792f4b1"
+    },
+    {
+      "name": "parser_public_use",
+      "start": 424193,
+      "end": 424595,
+      "sha256": "fe2c53ace020ab5c18889da4dfc36c6e1c294c478a656650bd741d95a0d9d19e"
+    },
+    {
+      "name": "parse_definition",
+      "start": 431433,
+      "end": 433209,
+      "sha256": "38bd5d35e0770b0ea1c99ab6066335a094b46625cb17995b1d763a30e1b76ebb"
+    },
+    {
+      "name": "parse_program",
+      "start": 434486,
+      "end": 435221,
+      "sha256": "6e9e62a227b4c515490fb11a48fd88c6b025d94c1a3cda57b049bffe82704ef8"
+    },
+    {
+      "name": "create_number_node",
+      "start": 435443,
+      "end": 435585,
+      "sha256": "461b88f123a3527f3c089e329494710df048a5ef0af6ac45c20a558599301f82"
+    },
+    {
+      "name": "create_identifier_node",
+      "start": 435874,
+      "end": 436027,
+      "sha256": "5e3949d76ff81918cb0d5fc24c4806cc7b3d8189eb671e7438d275d8198b07cb"
+    },
+    {
+      "name": "test_parser_structure",
+      "start": 436426,
+      "end": 436500,
+      "sha256": "deec3311b297bc8af78a273d7e1923dac746efc1c3648b0643d2c9899050dd2b"
+    },
+    {
+      "name": "parser_get_function_count",
+      "start": 437063,
+      "end": 437270,
+      "sha256": "047db630a61fd47fde566c4c44a5dc17e6ee3943be0311d3898ae6a3fd4a2c72"
+    },
+    {
+      "name": "parser_set_let_var_type",
+      "start": 438424,
+      "end": 438887,
+      "sha256": "78fefc28a9fd649497ec088d477bdce8e2c3d41c71632e269b1c652034853acf"
+    },
+    {
+      "name": "parser_affine_owner_same",
+      "start": 439944,
+      "end": 440472,
+      "sha256": "6698d44637b2bfa600b26871895d3bdb001d47579010b940be50913f20cf9c9e"
+    },
+    {
+      "name": "parser_identifier_affine_use",
+      "start": 441107,
+      "end": 441158,
+      "sha256": "6bc1f40a135223c3fc4804999ba91ac6acdb23360877eb79114816ee76722fb5"
+    },
+    {
+      "name": "parser_set_identifier_affine",
+      "start": 441160,
+      "end": 441918,
+      "sha256": "12394289fcfbd3b51d9798eb2ce30e31e0f6b3320fee58b5237d3f3f6a7ec614"
+    },
+    {
+      "name": "parser_get_for",
+      "start": 444199,
+      "end": 444660,
+      "sha256": "5ef1ab9277bbd19f0f618c372b015dbf4009e350b23dd59bebd3d3c2b4aa8910"
+    },
+    {
+      "name": "parser_get_struct_def_count",
+      "start": 448623,
+      "end": 449049,
+      "sha256": "5b607d49125cbcc1a73edc048c0ef916a60b23481df7599f90d5e217f43f4741"
+    },
+    {
+      "name": "parser_get_struct_def",
+      "start": 449204,
+      "end": 449606,
+      "sha256": "0187c84068ebaf87a50c112718f4e4ff098f5037f502b9bd38d49d5008c5e0d5"
+    },
+    {
+      "name": "parser_get_enum_count",
+      "start": 450072,
+      "end": 450329,
+      "sha256": "a605d0c1d2c54b7d356856b6ae8e0b7c3feb54b553876bab9d378735e99ca20c"
+    },
+    {
+      "name": "parser_get_enum",
+      "start": 450471,
+      "end": 450708,
+      "sha256": "caef9bf6f9fc923d40ccef43bd4401a7469c2d781dabef0acc065d9b4404d84d"
+    },
+    {
+      "name": "parser_get_union_count",
+      "start": 450844,
+      "end": 451290,
+      "sha256": "657f9c5fa63d9d6f75072fd72f09137adaabc0650e6753ffae1acf2227614e43"
+    },
+    {
+      "name": "parser_get_union",
+      "start": 451436,
+      "end": 451954,
+      "sha256": "e31e92f2e0d447192af7e71d5a93cf54af3b65bbbaa4601a2ecde604e350a479"
+    },
+    {
+      "name": "parser_store_array_literal",
+      "start": 453776,
+      "end": 454019,
+      "sha256": "9428c07d8bfc4e03e116e25f20cc9300c8286a345257f2ba61021cd0193d4d1d"
+    },
+    {
+      "name": "parser_store_field_access",
+      "start": 454021,
+      "end": 454295,
+      "sha256": "382559705f3b89758182b9217ed33f1ba8b6438d7c7557a0b13c58e9ec8c82f9"
+    },
+    {
+      "name": "parser_store_float",
+      "start": 454297,
+      "end": 454500,
+      "sha256": "ddf4149de2289c9d71167aa94f3a6706ec1a1c7b3f3bf4170d8d1298eebfcb6a"
+    },
+    {
+      "name": "parser_store_for",
+      "start": 454502,
+      "end": 454734,
+      "sha256": "7f01baec8a1b35bba1cae588fdb15344c2de2c7caa6bf352d223fe704031e977"
+    },
+    {
+      "name": "parser_store_import",
+      "start": 454736,
+      "end": 455075,
+      "sha256": "d676b8639facb6903995c4a912eaede205f2a672f429ed637968286b2c4ceb15"
+    },
+    {
+      "name": "parser_set_match_coverage",
+      "start": 455783,
+      "end": 456295,
+      "sha256": "861a488d9d7df5411f096c9d324ef277d74fa3ae4799e9d5f3a630e11a3781e2"
+    },
+    {
+      "name": "parser_store_match",
+      "start": 456297,
+      "end": 456754,
+      "sha256": "839c7bf430212b9937612ed82f5f1a083dd117eccc8e0c83d8031e93ee3447c1"
+    },
+    {
+      "name": "parser_store_opaque_type",
+      "start": 456756,
+      "end": 456999,
+      "sha256": "b5ede3a2e774188734342f7040d04a5b5803ab531884e5a7de08fb84e334e9c9"
+    },
+    {
+      "name": "parser_store_shadow",
+      "start": 457001,
+      "end": 457232,
+      "sha256": "270a4e73ae2e63092bcee5734f161827cb735810ce872a84de88f87e925728ee"
+    },
+    {
+      "name": "parser_store_struct_literal",
+      "start": 457234,
+      "end": 457738,
+      "sha256": "9ce3e8bc5b34ca27a72e35f4d8d51f584827675d2564820e0139c88ecf7edabf"
+    },
+    {
+      "name": "parser_store_tuple_index",
+      "start": 457740,
+      "end": 457998,
+      "sha256": "bded3795608ca0ca4747b97a7d77a0bf67224740b5bb82b480cd37a357228f93"
+    },
+    {
+      "name": "parser_store_tuple_literal",
+      "start": 458000,
+      "end": 458407,
+      "sha256": "a752d1e7bc02bc6d9f1ae7e586a72d3f1797a558e2dee8ba3560a9fa0fc0f91c"
+    },
+    {
+      "name": "parser_store_union_construct",
+      "start": 458409,
+      "end": 458783,
+      "sha256": "e1ab49a23c5bade7cb67d293dcf0ec6ef993be6e1cfb680acf3d11a4c90c8874"
+    },
+    {
+      "name": "parser_get_function",
+      "start": 458785,
+      "end": 459012,
+      "sha256": "a09996103e8010e202bb071f60978f693822798fab8a0311b6bcd71364b8fb1c"
+    },
+    {
+      "name": "parser_get_let_count",
+      "start": 459014,
+      "end": 459244,
+      "sha256": "2dc377e6dc1e6b511ff89ceff0e0fa1b97008bf2bea40a7556f5efebfc214a5e"
+    },
+    {
+      "name": "parser_get_let",
+      "start": 459246,
+      "end": 459452,
+      "sha256": "8fc83f347e6d85ae92fcd5e079f9313205016a750bdccf07246c95bcfe4303a1"
+    },
+    {
+      "name": "parser_get_identifier_count",
+      "start": 459454,
+      "end": 459694,
+      "sha256": "37f7ee69acfe9f0942f99a33d5b7c505dc4a3776ab95900b700c5432e7474430"
+    },
+    {
+      "name": "parser_get_identifier",
+      "start": 459696,
+      "end": 459914,
+      "sha256": "655f946dd41b39ed7fcf52fbe39a21c72528ea6701b5fa87e7c878678d812ca0"
+    },
+    {
+      "name": "parser_get_number_count",
+      "start": 459916,
+      "end": 460140,
+      "sha256": "28fc694b5da90dcd8c29ca6f91d89ed24b650eb919eef79b5ed41e3078ea6bc6"
+    },
+    {
+      "name": "parser_get_number",
+      "start": 460142,
+      "end": 460343,
+      "sha256": "a65d2beec54ab6d378e870630c4264c02e808cc06f81c88eaf0a75ec56113fa1"
+    },
+    {
+      "name": "parser_get_float_count",
+      "start": 460345,
+      "end": 460567,
+      "sha256": "dbc6b4ed9ac0a6e843cf258da04f671a9ed32a3cc48aae8dc3fd7a5584dd4211"
+    },
+    {
+      "name": "parser_get_float",
+      "start": 460569,
+      "end": 460770,
+      "sha256": "793a8abfb7c2eab057c49652bf648f0927cd1b7a54e165ea0fe7136b23101b27"
+    },
+    {
+      "name": "parser_get_binary_op_count",
+      "start": 460772,
+      "end": 461176,
+      "sha256": "fd848b3b3fe1c9c03705060e3ed961c9b74f3dc1e97250803ae0b79d46f2ab4e"
+    },
+    {
+      "name": "parser_get_binary_op",
+      "start": 461178,
+      "end": 461579,
+      "sha256": "f98b93a515c84a9d41fd5a13a5488706fd4a630ffbf43460aa9cf4315d145c9d"
+    },
+    {
+      "name": "parser_get_return_count",
+      "start": 461581,
+      "end": 461899,
+      "sha256": "d05b4ef9de0199214c8f27963a5cc410b19d9d3a97ba79e60b47d99f465e9483"
+    },
+    {
+      "name": "parser_get_return",
+      "start": 461901,
+      "end": 462213,
+      "sha256": "321728aeb9da8c27326a3f30af4ce10a2bb059cc6165d81c02cdfbc5c9c94a24"
+    },
+    {
+      "name": "parser_get_block_count",
+      "start": 462215,
+      "end": 462493,
+      "sha256": "a7a7ef4d137cce2eccb6fa3405d0ce93e52b82dde230abbe4166de7dca9516a3"
+    },
+    {
+      "name": "parser_get_block",
+      "start": 462495,
+      "end": 462778,
+      "sha256": "13a14d877bcdfd6cd34d3ec39996bf7142439d24ad8e9d682f088f7b25489db5"
+    },
+    {
+      "name": "parser_get_if_count",
+      "start": 462780,
+      "end": 463249,
+      "sha256": "e7c563a80f0553690678b38375edb9d00c0f97b982b9ff2ccbf81a5b71fcc4c3"
+    },
+    {
+      "name": "parser_get_if",
+      "start": 463251,
+      "end": 463712,
+      "sha256": "9988f5e350fc60f5c0ad88600ecbb67c5021cc11bbc558505765f0da10e5ae5e"
+    },
+    {
+      "name": "parser_get_while_count",
+      "start": 463714,
+      "end": 464192,
+      "sha256": "3d3f6fd9cec85e59833ed6f994b3b5981379db23d396ba0b3dd85b5b2768e5dd"
+    },
+    {
+      "name": "parser_get_while",
+      "start": 464194,
+      "end": 464659,
+      "sha256": "e21bf55959d82a56baaad61e9a8981d150e5d2e84487666e90e0fb6bf1a37477"
+    },
+    {
+      "name": "parser_get_unsafe_block",
+      "start": 464661,
+      "end": 464973,
+      "sha256": "38855969a06d63fc7484ecd5a2271e648e4f6325f344d5b9bc61d6260e3f8b66"
+    },
+    {
+      "name": "parser_get_call_count",
+      "start": 464975,
+      "end": 465326,
+      "sha256": "39ddcd8b2d139ed923c31404e8d8661f4cf349444fb60a3e5c036173c8b0643a"
+    },
+    {
+      "name": "parser_get_call",
+      "start": 465328,
+      "end": 465659,
+      "sha256": "d0038e1e93885b0b48499465ce9b5042e875a9cf85dbad4eadff831a8f729dcf"
+    },
+    {
+      "name": "parser_get_module_qualified_call_count",
+      "start": 465661,
+      "end": 465958,
+      "sha256": "67fdc38d6449412b2235834f3509b6ab33ac2c18cfb48d69ce8dd53c80ed398e"
+    },
+    {
+      "name": "parser_get_module_qualified_call",
+      "start": 465960,
+      "end": 466240,
+      "sha256": "be4b8ba0d38938b5164398540a5bba39e4527d3963a7fade373ce074c586f3a7"
+    },
+    {
+      "name": "parser_get_call_arg_count",
+      "start": 466242,
+      "end": 466495,
+      "sha256": "157bd3735443cb39d3b2fcb7cf5addc2b04210e67acd5aee7791ba3904ee14be"
+    },
+    {
+      "name": "parser_get_call_arg",
+      "start": 466497,
+      "end": 466730,
+      "sha256": "81169ec3dd90a082e0a0256317687f72f59ce0edbca4315ef60b8ef80a617b39"
+    },
+    {
+      "name": "parser_get_set_count",
+      "start": 466732,
+      "end": 467045,
+      "sha256": "df4a2fea655730762ec83570012b1a7f547820d9deab2c88549c66cfaa99ab8e"
+    },
+    {
+      "name": "parser_get_set",
+      "start": 467047,
+      "end": 467338,
+      "sha256": "2bd21f12b42918a0de695332b002eabfc80ed228fe5fb511ce585a9e8d9e81f4"
+    },
+    {
+      "name": "parser_get_string_count",
+      "start": 467340,
+      "end": 467565,
+      "sha256": "e855c4c55401550f8c985a485340d6d1803b947220a4684ad8ede21f837627cf"
+    },
+    {
+      "name": "parser_get_string",
+      "start": 467567,
+      "end": 467770,
+      "sha256": "d0cf3667eaac4927591cb56a67d2436d2ed4e5a90b7ab659983d2255e43e0f1e"
+    },
+    {
+      "name": "parser_get_bool_count",
+      "start": 467772,
+      "end": 467989,
+      "sha256": "39b8a152a7cb05ce9265e948ea751fcc2f4368adc1f82ceef89d7347f61dc340"
+    },
+    {
+      "name": "parser_get_bool",
+      "start": 467991,
+      "end": 468186,
+      "sha256": "250f00d31e9a26576c7cd2ce1d0933e2bbe8811e33f2119ac05aeeee3c2fcd38"
+    },
+    {
+      "name": "parser_get_assert_count",
+      "start": 468188,
+      "end": 468505,
+      "sha256": "6a44dbaa1584413b06646820c96e657e11fce762c9124252aaf29f7eda15900e"
+    },
+    {
+      "name": "parser_get_assert",
+      "start": 468507,
+      "end": 468822,
+      "sha256": "d0b20734febe8ef00e7cf26d2ce9f000d41722b723be0af6dc73f71b667e8452"
+    },
+    {
+      "name": "parser_get_field_access_count",
+      "start": 468824,
+      "end": 469109,
+      "sha256": "d8926b8b3cff53ad9f787fa1e029593979651a3b8f185a3795afcb8150035ae5"
+    },
+    {
+      "name": "parser_get_field_access",
+      "start": 469111,
+      "end": 469383,
+      "sha256": "ca4788bc51352db74d1caf19ca592669ac5713f3ac2792e9d4cdb705b234921d"
+    },
+    {
+      "name": "parser_get_array_literal_count",
+      "start": 469385,
+      "end": 469640,
+      "sha256": "d5fcea87262201d92440eb8955a2b26a651eabf9eec29c3da356501992a7fb58"
+    },
+    {
+      "name": "parser_get_array_literal",
+      "start": 469642,
+      "end": 469883,
+      "sha256": "4c38acc41e29a89209c4cc51bf2513affca400fb889ffcb61eeb85c447391521"
+    },
+    {
+      "name": "parser_set_array_literal_element_type",
+      "start": 469885,
+      "end": 470214,
+      "sha256": "7ee548fb66fc8d23284f8a593b363033094d9242dc96d12502fc9de437cc92fd"
+    },
+    {
+      "name": "parser_get_array_element_count",
+      "start": 470216,
+      "end": 470489,
+      "sha256": "d23722c30a1e0f42ff32e08f719e9e31514550180e1772538cc91d1656e76a84"
+    },
+    {
+      "name": "parser_get_array_element",
+      "start": 470491,
+      "end": 470741,
+      "sha256": "26ff06e80c72ccdf953567521141b5a7be11d29951f082d560ef1fd64eeace26"
+    },
+    {
+      "name": "parser_get_struct_literal_count",
+      "start": 470743,
+      "end": 471255,
+      "sha256": "ad8bb1cb70872c408fb71b14970aa9483e8af4f1e363d184b1e1138bf725588b"
+    },
+    {
+      "name": "parser_get_struct_literal",
+      "start": 471257,
+      "end": 471759,
+      "sha256": "f8ba2f1f00c196d1b486b445504b4d546435cdd603fd8e34d2bff2fc69629d92"
+    },
+    {
+      "name": "parser_get_union_construct_count",
+      "start": 471761,
+      "end": 472145,
+      "sha256": "e2f29c5e845adafd3b308ea252f5658e651549c21e259cca2340b165a2d40936"
+    },
+    {
+      "name": "parser_get_union_construct",
+      "start": 472147,
+      "end": 472519,
+      "sha256": "06898c90a007eefd7ede64b80123df6aeacf6f40a705438c9b2cef4728c8f457"
+    },
+    {
+      "name": "parser_get_match_count",
+      "start": 472521,
+      "end": 472960,
+      "sha256": "de3cfc880a96258d642e856aeb8ca01dec036167b2f412b4b1e9b546a8dbcdd0"
+    },
+    {
+      "name": "parser_get_match",
+      "start": 472962,
+      "end": 473380,
+      "sha256": "496723460158c7ff0badb7e2e0bcc20597a0dcc684f86797a84b762cb0ee0613"
+    },
+    {
+      "name": "parser_get_tuple_literal_count",
+      "start": 473382,
+      "end": 473801,
+      "sha256": "3975ee7788d1679293b21a0ba80e7764cdda269799c06c811bde50e33c0f1395"
+    },
+    {
+      "name": "parser_get_tuple_literal",
+      "start": 473803,
+      "end": 474208,
+      "sha256": "a4b79c6d7a8683f1a9911402bc2a67ff5813719ce5fe4cb5952839d98e4e2266"
+    },
+    {
+      "name": "parser_get_tuple_index_count",
+      "start": 474210,
+      "end": 474488,
+      "sha256": "7ef24fab13bb440127c44613b85f71f0b12acf6a889a53dc7b64e216610df692"
+    },
+    {
+      "name": "parser_get_tuple_index",
+      "start": 474490,
+      "end": 474746,
+      "sha256": "0f8cfce0ffa6a10aab9faf35e23e8a735b31b92ab3c72f0901bb4e103bd5ebe8"
+    },
+    {
+      "name": "parser_get_import_count",
+      "start": 474748,
+      "end": 475097,
+      "sha256": "b5dcd201e67e94a80ecaceebae0d4d2dd4f59dce0d47bf31030790414ba87942"
+    },
+    {
+      "name": "parser_get_import",
+      "start": 475099,
+      "end": 475436,
+      "sha256": "8c001a5b7f52219a8a2b13ebe6dcb7d19c5229146105add00db88caff041a65f"
+    },
+    {
+      "name": "parse_phase_run",
+      "start": 477294,
+      "end": 483261,
+      "sha256": "fec47169025eef8a0d96dafad0c7132f27a509d5202bf6b0df0f3546ff3ab0d9"
+    },
+    {
+      "name": "parser_service_utf8",
+      "start": 483263,
+      "end": 484052,
+      "sha256": "0a08ffd9dcc455629c24fe4a2171d7d4fca1fcf0baeb7d9344aa054123e89daf"
+    },
+    {
+      "name": "parser_store_service",
+      "start": 484054,
+      "end": 484656,
+      "sha256": "743c602e7a5839487f9cad93de2d333ea6362ebb4da56864ec1ea96b2f78f8cc"
+    },
+    {
+      "name": "parse_service_declaration",
+      "start": 484658,
+      "end": 486241,
+      "sha256": "e2f85048d6aa70b52c974cb30ba03028640f417a8e545fce8a3a00c7d1d04040"
+    },
+    {
+      "name": "parser_get_service_count",
+      "start": 486243,
+      "end": 486500,
+      "sha256": "41edbc10cc6c85a3695b7c2e415754bc6e920ee76ea597d50ea5fc6134341436"
+    },
+    {
+      "name": "parser_get_service",
+      "start": 486502,
+      "end": 486850,
+      "sha256": "5b9c989b32b186b599791edf770033b25bda97c4780fd2a144597f42b3a46fdd"
+    },
+    {
+      "name": "parser_with_effects",
+      "start": 489971,
+      "end": 490251,
+      "sha256": "1bd072dd8a1a954fd39d47701fc48b677b5c59e94fd4607d0407bb1a26b66a86"
+    },
+    {
+      "name": "parse_effect_declaration",
+      "start": 493020,
+      "end": 493701,
+      "sha256": "840f80bad893d23350a19317fb9f78f53a2a956a9a228cf9cf923a00c936d5e1"
+    },
+    {
+      "name": "parse_effect_perform",
+      "start": 496292,
+      "end": 497062,
+      "sha256": "655a675cac15bc3755616a8b8753ad871119c95b57deb7e605ee2c0d4d6ae933"
+    },
+    {
+      "name": "parse_effect_handle",
+      "start": 500083,
+      "end": 501089,
+      "sha256": "d84710db2fda9aec5ef182ff460b774efb7b8e497a91caa0d5d7fd0e824cc7e7"
+    }
+  ]
+}

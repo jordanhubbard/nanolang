@@ -1,0 +1,51 @@
+{
+  "kind": "parser-query-callers-design-fixed-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "96a1c278e5e95f7d74cee309bbd453ff3d4a4b90",
+  "started_at": "2026-12-04T09:31:42.465278+00:00",
+  "seconds": 46.53794158800156,
+  "pid": 3762957,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "878ff3587a20cfcdb17ab32c92a784af8d6700a0128ec9becb257257540ac0f4",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-callers-proposal.md": "76c313d713bba976482b11e16ce1fe6fca86315d5a5edbc7d131da4a7b44b566",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-caller-survey.json": "02d2303e1a381b9d6f1209e43a4161c6d8dda8ff4bc29eac94cfeeb3cb4557fc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-qualified-before-callers.nano.txt": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/survey-parser-query-callers.py": "76c6d11bfea12fafc1c3d8323bcfd6f70971f56d0e25c00fb882516323867458",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser_query_binding_gate.py": "3f8547a24250f7e7628c866fbab5222eda8f11e28d48a7ef7dae78b25730f901",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-binding-proof.json": "6889ff1d43a79d83e8f3ac81aafe15f8bafa027dd2d3269bcfc9ac3ff13e566d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/check_parser_query_binding_controls.py": "4113800bd3e7895bb5c963aa8a8a2adb932afc1a45302b5fa59977f6998f4e1c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-gate-controls.json": "6a1eaf777906b6e849ff716a8f3dacd0e9cfba42a09ec916a96866c4e770ee9e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-inverse-dry-run.json": "ff9e6ba819265f657dc387afe2020f59e89917bf1905158627683a8f8c4af778",
+    "src_nano/parser.nano": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-callers-proposal.md": "76c313d713bba976482b11e16ce1fe6fca86315d5a5edbc7d131da4a7b44b566",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-caller-survey.json": "02d2303e1a381b9d6f1209e43a4161c6d8dda8ff4bc29eac94cfeeb3cb4557fc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-qualified-before-callers.nano.txt": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/survey-parser-query-callers.py": "76c6d11bfea12fafc1c3d8323bcfd6f70971f56d0e25c00fb882516323867458",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser_query_binding_gate.py": "3f8547a24250f7e7628c866fbab5222eda8f11e28d48a7ef7dae78b25730f901",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-binding-proof.json": "6889ff1d43a79d83e8f3ac81aafe15f8bafa027dd2d3269bcfc9ac3ff13e566d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/check_parser_query_binding_controls.py": "4113800bd3e7895bb5c963aa8a8a2adb932afc1a45302b5fa59977f6998f4e1c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-gate-controls.json": "6a1eaf777906b6e849ff716a8f3dacd0e9cfba42a09ec916a96866c4e770ee9e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-inverse-dry-run.json": "ff9e6ba819265f657dc387afe2020f59e89917bf1905158627683a8f8c4af778",
+    "src_nano/parser.nano": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2"
+  },
+  "sources_unchanged": true
+}

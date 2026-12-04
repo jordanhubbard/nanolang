@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-12-04T09:26:53.170822+00:00",
+  "free_inodes_before": 741,
+  "free_inodes_after": 2087,
+  "only_two_exact_closed_owned_control_trees": true,
+  "original_provider_archives_removed": false,
+  "source_or_worktree_removed": false,
+  "native_execution": false,
+  "ci_rerun": false,
+  "global_capacity_fix_claimed": false,
+  "archives": [
+    {
+      "source_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-focused-run-47288653456/combined-corruptions-8avamgbk",
+      "report_sha256": "bdd659332a78fd3391a3828b86ed4849683ba073603a456380ed24fdc5439faf",
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204/combined-corruptions-8avamgbk.tar.gz",
+      "archive_sha256": "79dbe52c1f3d9e1328e7a8a5d7bed535239d58afe43b1743fc76c783cac79d60",
+      "archive_bytes": 255636,
+      "manifest": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204/combined-corruptions-8avamgbk.manifest.json",
+      "manifest_sha256": "360ec5e6d372d4f34eb01f9d8c24ece0a13a932845b44d3f243a4a510b550ab1",
+      "entries_preserved": 720,
+      "regular_bytes_preserved": 2419813,
+      "all_bytes_modes_owners_nanosecond_times_links_verified": true,
+      "closed_original_scratch_entries_reclaimed": true,
+      "symlink_targets_followed_or_removed": false
+    },
+    {
+      "source_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-corruptions-pwjex5lb",
+      "report_sha256": "445d5fa8b3b6f8e26d66013c9ce79fe5d47ad1bc8ffd6ecc6ff49ff038e46ea9",
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204/combined-corruptions-pwjex5lb.tar.gz",
+      "archive_sha256": "fca8845841a699d23ea9ce1e8441d34d338e4bbe2eab7efe1820706a35959679",
+      "archive_bytes": 224484,
+      "manifest": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204/combined-corruptions-pwjex5lb.manifest.json",
+      "manifest_sha256": "d66652b890c2b12090711fa33abd4d1332804423d54a9138d2b54c21f2721008",
+      "entries_preserved": 630,
+      "regular_bytes_preserved": 2130199,
+      "all_bytes_modes_owners_nanosecond_times_links_verified": true,
+      "closed_original_scratch_entries_reclaimed": true,
+      "symlink_targets_followed_or_removed": false
+    }
+  ]
+}
