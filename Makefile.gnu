@@ -2642,7 +2642,7 @@ test-units: test-eval-bstring-sanitizers
 .PHONY: test-eval-record-fields-sanitizers
 test-eval-record-fields-sanitizers: | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -UNDEBUG -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
-		tests/test_eval_record_fields.c src/env.c src/runtime/gc.c src/runtime/dyn_array.c src/runtime/gc_struct.c src/runtime/nl_string.c src/utf8.c \
+		tests/test_eval_record_fields.c src/env.c src/eval/carrier_runtime.c src/runtime/gc.c src/runtime/dyn_array.c src/runtime/gc_struct.c src/runtime/nl_string.c src/utf8.c \
 		-o $(OBJ_DIR)/test_eval_record_fields -Xlinker $(if $(filter Darwin,$(UNAME_S)),-dead_strip,--gc-sections) $(filter-out $(EXPORT_DYNAMIC_LDFLAGS),$(LDFLAGS))
 	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/test_eval_record_fields
 
@@ -8977,3 +8977,18 @@ test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm nvm2c
 	NANO_COMPOUND_NATIVE=1 python3 -m unittest -v tests.test_compound_list_dispatch
 
 test-units: test-compound-list-dispatch test-vm-list-intrinsics
+
+# I validate private packed clones while retaining every public name-copy test.
+.PHONY: test-packed-record-copy
+$(OBJ_DIR)/test_packed_record_copy: tests/test_packed_record_copy.c src/env.c src/eval/value_journal.inc src/eval/record_storage.inc $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $@ tests/test_packed_record_copy.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(LDFLAGS)
+test-packed-record-copy: $(OBJ_DIR)/test_packed_record_copy
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_packed_record_copy
+test-units: test-packed-record-copy
+
+# I exercise publication controls with fake outward commands and no native build.
+.PHONY: test-release-publication
+test-release-publication:
+	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
+
+test-release-gates: test-release-publication

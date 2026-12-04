@@ -1,0 +1,45 @@
+test_a_later_release_keeps_current_product_failures_blocking (tests.test_release_gates.ApprovedDeliveryScopeTest.test_a_later_release_keeps_current_product_failures_blocking) ... ok
+test_absent_formal_supplement_keeps_unknown_work_blocking (tests.test_release_gates.ApprovedDeliveryScopeTest.test_absent_formal_supplement_keeps_unknown_work_blocking) ... ok
+test_approved_later_contract_with_original_history_is_not_a_5_1_gate (tests.test_release_gates.ApprovedDeliveryScopeTest.test_approved_later_contract_with_original_history_is_not_a_5_1_gate) ... ok
+test_changed_formal_identity_or_release_assignment_blocks (tests.test_release_gates.ApprovedDeliveryScopeTest.test_changed_formal_identity_or_release_assignment_blocks) ... ok
+test_current_blocker_cannot_be_moved_by_changing_one_plan_assignment (tests.test_release_gates.ApprovedDeliveryScopeTest.test_current_blocker_cannot_be_moved_by_changing_one_plan_assignment) ... ok
+test_current_loader_and_mixed_pr_still_block (tests.test_release_gates.ApprovedDeliveryScopeTest.test_current_loader_and_mixed_pr_still_block) ... ok
+test_current_release_label_is_never_overridden (tests.test_release_gates.ApprovedDeliveryScopeTest.test_current_release_label_is_never_overridden) ... ok
+test_delegated_shell_queries_complete_open_issues_and_prs (tests.test_release_gates.ApprovedDeliveryScopeTest.test_delegated_shell_queries_complete_open_issues_and_prs) ... ok
+test_exact_approved_formal_supplement_passes_actual_shell (tests.test_release_gates.ApprovedDeliveryScopeTest.test_exact_approved_formal_supplement_passes_actual_shell) ... ok
+test_exact_previously_reviewed_non_gate_boundary_is_retained (tests.test_release_gates.ApprovedDeliveryScopeTest.test_exact_previously_reviewed_non_gate_boundary_is_retained) ... ok
+test_formal_review_never_turns_query_failure_or_malformed_review_green (tests.test_release_gates.ApprovedDeliveryScopeTest.test_formal_review_never_turns_query_failure_or_malformed_review_green) ... ok
+test_formal_review_preserves_unknown_and_current_product_blockers (tests.test_release_gates.ApprovedDeliveryScopeTest.test_formal_review_preserves_unknown_and_current_product_blockers) ... ok
+test_formal_supplement_cannot_duplicate_or_expand_the_approved_selection (tests.test_release_gates.ApprovedDeliveryScopeTest.test_formal_supplement_cannot_duplicate_or_expand_the_approved_selection) ... ok
+test_formal_supplement_cannot_override_a_baseline_blocker (tests.test_release_gates.ApprovedDeliveryScopeTest.test_formal_supplement_cannot_override_a_baseline_blocker) ... ok
+test_formal_supplement_requires_approval_and_exact_base (tests.test_release_gates.ApprovedDeliveryScopeTest.test_formal_supplement_requires_approval_and_exact_base) ... ok
+test_independent_infrastructure_history_does_not_gate_5_1 (tests.test_release_gates.ApprovedDeliveryScopeTest.test_independent_infrastructure_history_does_not_gate_5_1) ... ok
+test_malformed_and_capped_lists_prevent_release (tests.test_release_gates.ApprovedDeliveryScopeTest.test_malformed_and_capped_lists_prevent_release) ... ok
+test_marker_is_required_before_old_history_can_be_overridden (tests.test_release_gates.ApprovedDeliveryScopeTest.test_marker_is_required_before_old_history_can_be_overridden) ... ok
+test_missing_plan_prevents_release (tests.test_release_gates.ApprovedDeliveryScopeTest.test_missing_plan_prevents_release) ... ok
+test_ordinary_unmapped_version_matching_uses_literal_boundaries (tests.test_release_gates.ApprovedDeliveryScopeTest.test_ordinary_unmapped_version_matching_uses_literal_boundaries) ... ok
+test_query_failure_is_not_an_empty_green_scope (tests.test_release_gates.ApprovedDeliveryScopeTest.test_query_failure_is_not_an_empty_green_scope) ... ok
+test_repository_query_failure_prevents_release (tests.test_release_gates.ApprovedDeliveryScopeTest.test_repository_query_failure_prevents_release) ... ok
+test_unapproved_or_other_repository_plan_prevents_release (tests.test_release_gates.ApprovedDeliveryScopeTest.test_unapproved_or_other_repository_plan_prevents_release) ... ok
+test_unregistered_future_milestone_does_not_exempt_work (tests.test_release_gates.ApprovedDeliveryScopeTest.test_unregistered_future_milestone_does_not_exempt_work) ... ok
+test_wrong_live_destination_blocks_an_approved_later_issue (tests.test_release_gates.ApprovedDeliveryScopeTest.test_wrong_live_destination_blocks_an_approved_later_issue) ... ok
+test_a_document_that_moved_with_its_subject_is_not_reported (tests.test_release_gates.ReleaseGateTest.test_a_document_that_moved_with_its_subject_is_not_reported)
+The gate asks for attention, not for a commit to every file. ... ok
+test_a_neglected_document_is_reported (tests.test_release_gates.ReleaseGateTest.test_a_neglected_document_is_reported)
+The same watch, with the document left alone. ... ok
+test_acknowledgement_requires_a_reason_not_a_boolean (tests.test_release_gates.ReleaseGateTest.test_acknowledgement_requires_a_reason_not_a_boolean)
+`=1` says nothing to a later reader, so it must not unlock the gate. ... ok
+test_catches_the_contributing_regression (tests.test_release_gates.ReleaseGateTest.test_catches_the_contributing_regression)
+The defect that motivated the gate must trip it. ... ok
+test_current_tree_is_releasable (tests.test_release_gates.ReleaseGateTest.test_current_tree_is_releasable)
+Whatever else is true, main must not be shipping stale prose. ... ok
+test_deck_matches_its_specification (tests.test_release_gates.ReleaseGateTest.test_deck_matches_its_specification)
+The slide count is a claim the specification makes; check it. ... ok
+test_git_paths_survive_unstaged_edits_renames_and_special_characters (tests.test_release_gates.ReleaseGateTest.test_git_paths_survive_unstaged_edits_renames_and_special_characters) ... ok
+test_report_is_quiet_when_there_is_nothing_to_say (tests.test_release_gates.ReleaseGateTest.test_report_is_quiet_when_there_is_nothing_to_say) ... ok
+test_report_names_the_document_and_its_evidence (tests.test_release_gates.ReleaseGateTest.test_report_names_the_document_and_its_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 11.691s
+
+OK

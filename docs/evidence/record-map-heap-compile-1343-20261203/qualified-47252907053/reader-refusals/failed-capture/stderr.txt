@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py", line 327, in <module>
+    result = read(args)
+             ^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py", line 159, in read
+    check('error' not in capture and capture.get('settings_unchanged') is True and capture.get('selection') in [original_selection, fixed_selection] and capture.get('environment_changed') is (capture.get('selection') == fixed_selection), 'I require a successful settings-preserving capture selection.')
+  File "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py", line 36, in check
+    raise AssertionError(reason)
+AssertionError: I require a successful settings-preserving capture selection.

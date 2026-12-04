@@ -1,0 +1,49 @@
+{
+  "kind": "standalone-carrier-link-1342",
+  "cwd": "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+  "head": "b9a75436000d6d389bb7baf6d3cf0c881438fa44",
+  "started_at": "2026-12-04T01:16:19.974321+00:00",
+  "seconds": 50.94428194500506,
+  "pid": 4178796,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "09db7375427cba88308df86d3035fe047669de5b0704e78bb87fe639726bcad9",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "Makefile.gnu": "467e261189ca40461531a688e94d0b4400874ca0c8d44bd07697cf8fe5207612",
+    "tests/test_env_symbol_index.c": "44c01e08baa9d147f1378b5349591e8024dd9407beda636e5fd6297c1c0656da",
+    "tests/test_eval_record_fields.c": "02c570551453bf492b90dd66a0aa391152e2da91939bb83044946389331b9a62",
+    "tests/test_eval_bstring.c": "40584d01ac8e9d9459bd86ce90218e080a1c06a44a2bdb498d25d8e387b313b5",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/eval/carrier_runtime.c": "7982d336790d7bc4ae9edb330dd44794fc8f2aba8bb610aa75f4f128aa7942f1",
+    "src/eval/carrier_runtime.h": "d5b3ba747b5795d93fc31e1694a229b358e2b22c3905c386d2b411c87cd1d255",
+    "src/eval/value_journal.inc": "0ef3bc82d37d65f6e0db2c69b4b69a299be6489783fcae67242a30e87bbf80c4",
+    ".github/workflows/string-builtin-operands.yml": "9a54d9b857175a8ab962719cc2e08fd01658ea5da3b7c8ed968a915ad9d4220c",
+    "docs/evidence/standalone-carrier-link-1342-20261203/proposal.md": "8dba3b0d2ae4911b33dcac2221510574c29e9fa99e15266d528e1733ca90943d",
+    "docs/evidence/standalone-carrier-link-1342-20261203/source-controls.json": "3478265304bfa616230242c330b56b7e7c86ea3f4d10ea5331c1cc47593d1e9e"
+  },
+  "source_before_sha256": {
+    "Makefile.gnu": "467e261189ca40461531a688e94d0b4400874ca0c8d44bd07697cf8fe5207612",
+    "tests/test_env_symbol_index.c": "44c01e08baa9d147f1378b5349591e8024dd9407beda636e5fd6297c1c0656da",
+    "tests/test_eval_record_fields.c": "02c570551453bf492b90dd66a0aa391152e2da91939bb83044946389331b9a62",
+    "tests/test_eval_bstring.c": "40584d01ac8e9d9459bd86ce90218e080a1c06a44a2bdb498d25d8e387b313b5",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/eval/carrier_runtime.c": "7982d336790d7bc4ae9edb330dd44794fc8f2aba8bb610aa75f4f128aa7942f1",
+    "src/eval/carrier_runtime.h": "d5b3ba747b5795d93fc31e1694a229b358e2b22c3905c386d2b411c87cd1d255",
+    "src/eval/value_journal.inc": "0ef3bc82d37d65f6e0db2c69b4b69a299be6489783fcae67242a30e87bbf80c4",
+    ".github/workflows/string-builtin-operands.yml": "9a54d9b857175a8ab962719cc2e08fd01658ea5da3b7c8ed968a915ad9d4220c",
+    "docs/evidence/standalone-carrier-link-1342-20261203/proposal.md": "8dba3b0d2ae4911b33dcac2221510574c29e9fa99e15266d528e1733ca90943d",
+    "docs/evidence/standalone-carrier-link-1342-20261203/source-controls.json": "3478265304bfa616230242c330b56b7e7c86ea3f4d10ea5331c1cc47593d1e9e"
+  },
+  "sources_unchanged": true
+}

@@ -1,0 +1,33 @@
+{
+  "reader_sha256": "fa32afb246d70e6b084d03f4be6e1565737cf9354523c0b6002992f7e80a4122",
+  "controls": [
+    {
+      "case": "wrong-head",
+      "exit_code": 1,
+      "expected_assertion_source": "==(RUN,HEAD,1,'pull_request','completed','success')",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/guide-checkout-1316-20261203/docs/evidence/guide-checkout-1316-20261203/read-guide-packets.py\", line 9, in <module>\n    run=load('run.json');assert (run['id'],run['head_sha'],run['run_attempt'],run['event'],run['status'],run['conclusion'])==(RUN,HEAD,1,'pull_request','completed','success')\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "prior_report_preserved": false,
+      "new_acceptance_report_absent": true
+    },
+    {
+      "case": "deploy-ran",
+      "exit_code": 1,
+      "expected_assertion_source": "('deploy','completed','skipped')",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/guide-checkout-1316-20261203/docs/evidence/guide-checkout-1316-20261203/read-guide-packets.py\", line 14, in <module>\n    assert {(j['name'],j['status'],j['conclusion'])for j in jobs['jobs']}=={('build','completed','success'),('deploy','completed','skipped')}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "prior_report_preserved": false,
+      "new_acceptance_report_absent": true
+    },
+    {
+      "case": "existing-report",
+      "exit_code": 1,
+      "expected_assertion_source": "assert not a.out.exists()",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/jkh/.worktrees/nanolang/guide-checkout-1316-20261203/docs/evidence/guide-checkout-1316-20261203/read-guide-packets.py\", line 6, in <module>\n    a=p.parse_args();assert not a.out.exists()and not a.out.is_symlink()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "prior_report_preserved": true,
+      "new_acceptance_report_absent": false
+    }
+  ],
+  "all_three_refusals_passed": true,
+  "immutable_inputs_unchanged": true,
+  "scope": "I exercise only the three listed metadata/output guards.",
+  "reader_native_product_execution": false
+}

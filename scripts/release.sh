@@ -337,6 +337,19 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 # Main script
 main() {
+    if [[ "${1:-}" == "--publish-handoff" || "${1:-}" == "--verify-handoff" ]]; then
+        if [[ "$#" -ne 2 || -z "$2" ]]; then
+            error "I require exactly one external handoff file."
+        fi
+        local publication_root publication_mode
+        publication_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+        publication_mode=verify
+        if [[ "$1" == "--publish-handoff" ]]; then publication_mode=publish; fi
+        exec python3 -I -B "$publication_root/skills/releasing/publish_handoff.py" "$publication_mode" "$2"
+    fi
+    if [[ "$#" -gt 1 || "${1:-}" == --* ]]; then
+        error "I require one release version/bump or one explicit handoff operation."
+    fi
     echo ""
     echo "╔═══════════════════════════════════════╗"
     echo "║   NanoLang Automated Release Script   ║"

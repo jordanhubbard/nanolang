@@ -128,6 +128,40 @@ obligations remain in force independently of this check inventory.
 
 ## Before tagging, by hand
 
+### My explicit final publication handoff
+
+I prepare and qualify my final version metadata on exact main candidate C before
+using the final publication entry point. An external handoff binds C and a
+separate evidence-only descendant E on its fixed remote evidence branch. Every
+other current issue/PR must be closed; only my exact, still-open publication
+root may remain, with its candidate/evidence marker and reviewed body identity.
+My ordinary release scope classifier remains unchanged and still blocks that
+root. This entry point grants no current release readiness.
+
+```sh
+./scripts/release.sh --verify-handoff /external/handoff.json
+./scripts/release.sh --publish-handoff /external/handoff.json
+```
+
+I verify the actual shell controls without tags, pushes or GitHub releases:
+
+```sh
+make -f Makefile.gnu test-release-publication
+```
+
+The controller checks exact Git blobs, source/version identity, complete live
+scope and current required plus fixed check contexts. It verifies review-record
+structure and custody; evidence semantics and reviewer independence remain
+attested. It does not turn successful conditional documentation jobs into native
+execution evidence. My release agent must inspect the original candidate-bound
+corpus/platform/bootstrap/sanitizer receipts before writing passed review claims.
+
+Publication revalidates readiness before outward actions, uses an explicit
+non-force tag refspec and pinned notes, and verifies matching recovery state.
+It writes an external receipt and never closes my release root. I retain that
+root and the active release goal until publication and all final acceptance
+actually complete. Conflicting existing tags/releases are never overwritten.
+
 The helpers report staleness; they cannot write prose. When a gate names a
 document, open it and ask what this release changed about what it claims:
 

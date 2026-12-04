@@ -1,0 +1,14 @@
+{
+  "parent": "9f1be15efefb505fca448040f898103ff5f3eb84",
+  "value_before_sha256": "30aa39afe9b6fd2fce7211f291a489c55a05a1b9b1cdf326003fdf7078252e12",
+  "value_after_sha256": "1213a823c61439c2950260d71a205bed7707130f456efbd24a01669d3175e8af",
+  "original_bytes_recovered": true,
+  "added_lines": [
+    "#ifndef _POSIX_C_SOURCE",
+    "#endif"
+  ],
+  "all_original_functions_and_test_sources_unchanged": true,
+  "local_native_execution": false,
+  "hosted_repair_accepted": false,
+  "all55_preserved": true
+}

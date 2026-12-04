@@ -1,0 +1,6 @@
+{
+  "reason": "My new test replay omitted the after map required by the unchanged original final assertion.",
+  "before_native_execution": true,
+  "original_guard_changed": false,
+  "correction": "I supply the current file-hash map before replaying that same original assertion."
+}

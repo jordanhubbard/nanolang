@@ -1,0 +1,42 @@
+{
+  "cJSON.o": {
+    "bytes": 122296,
+    "sha256": "6383c2b23578150e22ed46f9ab55a8c047a1b2590f5723eb6fc7bccb9004525e"
+  },
+  "test_module_generation_probe": {
+    "bytes": 714312,
+    "sha256": "29ef6c4f4c3185739281e7523552ad9a0722ba08fde1536922292c7446db986f"
+  },
+  "utf8.o": {
+    "bytes": 14400,
+    "sha256": "b425d8f6958887259cbae571b9357ddf16e0260bce3a60de7c048f76dd7735c8"
+  },
+  "utf8.d": {
+    "bytes": 46,
+    "sha256": "49cf37489a7db0853ed5aa7c61395c5461f766474d809140f0734242ab4ddb02"
+  },
+  "cJSON.d": {
+    "bytes": 50,
+    "sha256": "c38b50b6016ebdd81cff96430270ba9f15734037d05c62793355eee2a0aa8e86"
+  },
+  "build_bootstrap/schema.stamp": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runtime/module_build_dir.o": {
+    "bytes": 13496,
+    "sha256": "f99ef801105ab95d8c2b50dc7e3b3bc41f1dd8add38c80346307142ba06226d0"
+  },
+  "runtime/module_build_dir.d": {
+    "bytes": 130,
+    "sha256": "df9cae03db827b466b5b2889de4f97e700c0fad60f8b148c5e661bd0b2f39d8d"
+  },
+  "runtime/ffi_loader.o": {
+    "bytes": 39880,
+    "sha256": "cea5ae430aebb40147642d5bb3ee04363922b7ae151ad91b7065d5daebef04df"
+  },
+  "runtime/ffi_loader.d": {
+    "bytes": 169,
+    "sha256": "9d16921121cb51a5df9e9898caa44b0e32bbf66d065ae35add25db972a5ac5b8"
+  }
+}

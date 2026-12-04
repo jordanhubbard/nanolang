@@ -1,0 +1,271 @@
+{
+  "workflow_sha256": "e81c0e226270c9340a8539430deb98796398d93122cfc58f0110faa3c02c119c",
+  "original": "f9d29577e9b62bf3cd892abc77faa3b0c3d39e8e",
+  "only_parent_selector_added": true,
+  "all_other_workflow_bytes_unchanged": true,
+  "cases": [
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": ".github/workflows/packed-record-copy.yml",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "scripts/qualify_short_record_names.py",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "src/env.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "src/eval/value_journal.inc",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "src/eval/record_storage.inc",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "tests/test_record_name_copy.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "tests/test_packed_record_copy.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "tests/test_eval.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "tests/test_eval_match_miss_child.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "Makefile.gnu",
+      "schedules_component": true
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "README.md",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "docs/ROADMAP.md",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/5.1-current-packed-copy-1298-20261203",
+      "path": "src/unrelated.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": ".github/workflows/packed-record-copy.yml",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "scripts/qualify_short_record_names.py",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "src/env.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "src/eval/value_journal.inc",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "src/eval/record_storage.inc",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "tests/test_record_name_copy.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "tests/test_packed_record_copy.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "tests/test_eval.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "tests/test_eval_match_miss_child.c",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "Makefile.gnu",
+      "schedules_component": true
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "README.md",
+      "schedules_component": false
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "docs/ROADMAP.md",
+      "schedules_component": false
+    },
+    {
+      "branch": "fix/5.1-sdk-memcpy-1332-20261203",
+      "path": "src/unrelated.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": ".github/workflows/packed-record-copy.yml",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "scripts/qualify_short_record_names.py",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "src/env.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "src/eval/value_journal.inc",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "src/eval/record_storage.inc",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "tests/test_record_name_copy.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "tests/test_packed_record_copy.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "tests/test_eval.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "tests/test_eval_match_miss_child.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "Makefile.gnu",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "README.md",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "docs/ROADMAP.md",
+      "schedules_component": false
+    },
+    {
+      "branch": "main",
+      "path": "src/unrelated.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": ".github/workflows/packed-record-copy.yml",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "scripts/qualify_short_record_names.py",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "src/env.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "src/eval/value_journal.inc",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "src/eval/record_storage.inc",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "tests/test_record_name_copy.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "tests/test_packed_record_copy.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "tests/test_eval.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "tests/test_eval_match_miss_child.c",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "Makefile.gnu",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "README.md",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "docs/ROADMAP.md",
+      "schedules_component": false
+    },
+    {
+      "branch": "work/unrelated",
+      "path": "src/unrelated.c",
+      "schedules_component": false
+    }
+  ],
+  "native_execution": false,
+  "accepted_exact_head_component": false,
+  "accepted_release": false
+}

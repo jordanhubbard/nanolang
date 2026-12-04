@@ -1,0 +1,150 @@
+name: My corrected VM feature macro and original fixture controls
+on:
+  push:
+    branches: [fix/5.1-symbol-index-reclaim-1339-20261203]
+    paths: [.github/workflows/record-map-heap-controls.yml, src/nanovm/value.c]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    name: My original VM and fixture controls (${{ matrix.os }}, ${{ matrix.compiler }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, compiler: gcc}
+          - {os: ubuntu-latest, compiler: clang}
+          - {os: xcode-27, compiler: cc}
+    timeout-minutes: 90
+    env:
+      CC: ${{ matrix.compiler }}
+      RECORD_ARRAY_VM_CC: ${{ matrix.compiler }}
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
+            /docs/evidence/capture-diagnostic-checkpoint-20261121/
+            /docs/evidence/capture-hosted-20261122/
+            /docs/evidence/capture-reap-polling-20261122/
+            /docs/evidence/response-native-fixture-20261122/
+            /docs/evidence/capture-darwin-20261121/
+      - name: Install my original Linux prerequisites
+        if: runner.os == 'Linux'
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential clang pkg-config libssl-dev libffi-dev
+      - name: Select my original verified capture assembler
+        if: runner.os == 'Linux'
+        timeout-minutes: 90
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Install my original Darwin prerequisites
+        if: runner.os == 'macOS'
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Select my original Darwin compiler and SDK
+        if: runner.os == 'macOS'
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Bind my exact original source and compiler
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,shlex,shutil,subprocess,tempfile
+          from pathlib import Path
+          out=Path('.test_output/record-map-heap-controls');out.mkdir(parents=True)
+          sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
+          git=lambda *args:subprocess.check_output(['git',*args],text=True).strip()
+          assert git('rev-parse','HEAD')==os.environ['GITHUB_SHA']
+          assert not git('diff','--name-only','HEAD')
+          assert all(not os.environ.get(name)for name in ['CFLAGS','CPPFLAGS','CXXFLAGS','LDFLAGS','MAKEFLAGS','MAKEFILES','RECORD_ARRAY_VM_CFLAGS'])
+          assert sha('src/nanovm/value.c')=='1213a823c61439c2950260d71a205bed7707130f456efbd24a01669d3175e8af'
+          names=subprocess.check_output(['git','ls-files','-z','--','src','tests']).decode().split('\0')
+          sources={name:sha(name)for name in names if name}
+          compiler=shlex.split(os.environ.get('RECORD_ARRAY_VM_CC','cc'));assert len(compiler)==1
+          selected=Path(shutil.which(compiler[0])).resolve(strict=True)
+          tools={};(out/'selected-tools').mkdir()
+          for name,path in [('cc',selected),('python3',Path(shutil.which('python3')).resolve(strict=True)),('nm',Path(shutil.which('nm')).resolve(strict=True))]:
+              tools[name]={'path':str(path),'sha256':sha(path)};shutil.copyfile(path,out/'selected-tools'/name)
+          version=subprocess.run([str(selected),'--version'],capture_output=True,text=True,timeout=10,check=True)
+          query=subprocess.run([str(selected),'-print-prog-name=as'],capture_output=True,text=True,timeout=10,check=True)
+          prefixes=['nano-record-map-heap-','nano-record-map-string-heap-','nano-record-map-ordinary-heap-']
+          temp=Path(tempfile.gettempdir());assert not [p for prefix in prefixes for p in temp.glob(prefix+'*')]
+          observer=Path('.github/workflows/record-map-heap-controls.yml')
+          observer_commit=git('rev-parse','HEAD');assert observer_commit==os.environ['GITHUB_SHA']
+          record={'observer_commit':observer_commit,'source':git('rev-parse','HEAD'),'tree':git('rev-parse','HEAD^{tree}'),'sources':sources,'tools':tools,'compiler_argv':compiler,'compiler_version':version.stdout,'compiler_as_query':query.stdout,'temporary_root':str(temp),'prefixes':prefixes,'observer_sha256':sha(observer),'environment':{name:os.environ.get(name)for name in ['CC','RECORD_ARRAY_VM_CC','RECORD_ARRAY_VM_CFLAGS','PATH','COMPILER_PATH','GCC_EXEC_PREFIX','TMPDIR']},'qualification':False,'release_accepted':False}
+          (out/'before.json').write_text(json.dumps(record,indent=2)+'\n')
+          shutil.copyfile(observer,out/'executed-workflow.yml')
+          PY
+      - name: Observe my original default and selected feature macros
+        run: |
+          python3 - <<'PYMACRO'
+          import json,re,subprocess
+          from pathlib import Path
+          out=Path('.test_output/record-map-heap-controls');before=json.loads((out/'before.json').read_text());cc=before['compiler_argv'];rows=[]
+          def probe(label,args):
+              argv=[*cc,*args];done=subprocess.run(argv,capture_output=True,timeout=60)
+              (out/(label+'.stdout')).write_bytes(done.stdout);(out/(label+'.stderr')).write_bytes(done.stderr)
+              macros={m.group(1):m.group(2)for line in done.stdout.decode().splitlines()if(m:=re.match(r'^#define (\w+)\s+(.*)$',line))}
+              row={'label':label,'argv':argv,'returncode':done.returncode,'posix':macros.get('_POSIX_C_SOURCE')};rows.append(row);(out/'feature-probes.json').write_text(json.dumps(rows,indent=2)+'\n')
+              assert done.returncode==0
+              return row['posix']
+          base=['-std=c11','-Wall','-Wextra','-Werror','-Isrc','-E','-dM']
+          assert probe('default',[*base,'src/nanovm/value.c'])=='200809L'
+          assert probe('selected',[*base,'-D_POSIX_C_SOURCE=202405L','src/nanovm/value.c'])=='202405L'
+          forced=[*base,'-D_DEFAULT_SOURCE','-DRA_ALLOC_WRAP','-include','tests/nanoisa/record_array_alloc.h']
+          selected=probe('header-before',[*forced,'-x','c','/dev/null'])
+          assert probe('header-after',[*forced,'src/nanovm/value.c'])==(selected or '200809L')
+          PYMACRO
+      - name: Execute my unchanged original environment and VM fixtures
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu -j1 CC="$CC" test-env-symbol-index test-eval test-eval-record-fields-sanitizers test-eval-bstring-sanitizers test-nanovm \
+            2>&1 | tee .test_output/record-map-heap-controls/original-fixtures.log
+      - name: Execute the three unchanged original heap tests
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_record_map_heap tests.test_record_map_string_heap tests.test_record_map_ordinary_heap \
+            2>&1 | tee .test_output/record-map-heap-controls/tests.log
+      - name: Preserve my original temporary compiler evidence and source guards
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,shutil,tempfile,subprocess
+          from pathlib import Path
+          out=Path('.test_output/record-map-heap-controls');out.mkdir(parents=True,exist_ok=True)
+          before=out/'before.json'
+          if before.exists():
+              state=json.loads(before.read_text());sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
+              after={name:sha(name)for name in state['sources']};tools={name:sha(row['path'])for name,row in state['tools'].items()}
+              roots=sorted({p for prefix in state['prefixes']for p in Path(state['temporary_root']).glob(prefix+'*')})
+              assert all(p.is_dir()and not p.is_symlink()for p in roots)
+              for root in roots:shutil.copytree(root,out/'heap-roots'/root.name,symlinks=True)
+              grouped={prefix:[str(p)for p in roots if p.name.startswith(prefix)]for prefix in state['prefixes']}
+              images={};(out/'images').mkdir(exist_ok=True)
+              for name in ['obj/test_env_symbol_index','obj/test_eval_record_fields','obj/test_eval_bstring','obj/nanovm/value.o']:
+                  path=Path(name)
+                  if path.is_file():
+                      retained=out/'images'/path.name;shutil.copyfile(path,retained);done=subprocess.run([state['tools']['nm']['path'],str(path)],capture_output=True,timeout=30)
+                      (out/'images'/(path.name+'.nm')).write_bytes(done.stdout);(out/'images'/(path.name+'.nm.stderr')).write_bytes(done.stderr)
+                      images[name]={'sha256':sha(path),'retained':str(retained),'nm_returncode':done.returncode}
+              report={'source_match':after==state['sources'],'tools_match':tools=={name:row['sha256']for name,row in state['tools'].items()},'sources_after':after,'tools_after':tools,'roots':[str(p)for p in roots],'roots_by_prefix':grouped,'missing_prefixes':[prefix for prefix,items in grouped.items()if not items],'images':images,'qualification':False,'release_accepted':False,'complete_tool_or_sdk_closure':False}
+              (out/'after.json').write_text(json.dumps(report,indent=2)+'\n')
+              assert report['source_match']and report['tools_match']
+          PY
+      - name: Retain my complete fixture controls and any refusal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: record-map-heap-controls-${{ matrix.os }}-${{ matrix.compiler }}-${{ github.sha }}
+          path: .test_output/record-map-heap-controls/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

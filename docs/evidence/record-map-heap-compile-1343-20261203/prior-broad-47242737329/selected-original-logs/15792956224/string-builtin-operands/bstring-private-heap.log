@@ -1,0 +1,53 @@
+test_private_heap (tests.test_record_map_heap.RecordMapHeap.test_private_heap) ... I retain heap artifacts at /tmp/nano-record-map-heap-6tjlziz3
+FAIL
+test_string_heap (tests.test_record_map_string_heap.RecordMapStringHeap.test_string_heap) ... I retain heap artifacts at /tmp/nano-record-map-string-heap-66ogx0jg
+FAIL
+test_ordinary_heap (tests.test_record_map_ordinary_heap.RecordMapOrdinaryHeap.test_ordinary_heap) ... I retain heap artifacts at /tmp/nano-record-map-ordinary-heap-9uopeu5v
+FAIL
+
+======================================================================
+FAIL: test_private_heap (tests.test_record_map_heap.RecordMapHeap.test_private_heap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/nanolang/nanolang/tests/test_record_map_heap.py", line 34, in test_private_heap
+    self.command(Path(source).stem + '-build', [*cc, *flags, '-DRA_ALLOC_WRAP',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-include', 'tests/nanoisa/record_array_alloc.h', '-c', compiled, '-o', str(obj)])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nanolang/nanolang/tests/test_file_cyclic.py", line 86, in command
+    self.assertEqual(status["returncode"], 0, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'timeout': False, 'returncode': 1, 'leader_reaped': True, 'group_disappeared': True, 'bound_seconds': 240, 'errors': [], 'cleanup_signals': [], 'launched': True}
+
+======================================================================
+FAIL: test_string_heap (tests.test_record_map_string_heap.RecordMapStringHeap.test_string_heap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/nanolang/nanolang/tests/test_record_map_string_heap.py", line 34, in test_string_heap
+    self.command(Path(source).stem + '-build', [*cc, *flags, '-DRA_ALLOC_WRAP',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-include', 'tests/nanoisa/record_array_alloc.h', '-c', compiled, '-o', str(obj)])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nanolang/nanolang/tests/test_file_cyclic.py", line 86, in command
+    self.assertEqual(status["returncode"], 0, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'timeout': False, 'returncode': 1, 'leader_reaped': True, 'group_disappeared': True, 'bound_seconds': 240, 'errors': [], 'cleanup_signals': [], 'launched': True}
+
+======================================================================
+FAIL: test_ordinary_heap (tests.test_record_map_ordinary_heap.RecordMapOrdinaryHeap.test_ordinary_heap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/nanolang/nanolang/tests/test_record_map_ordinary_heap.py", line 34, in test_ordinary_heap
+    self.command(Path(source).stem + '-build', [*cc, *flags, '-DRA_ALLOC_WRAP',
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-include', 'tests/nanoisa/record_array_alloc.h', '-c', compiled, '-o', str(obj)])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/nanolang/nanolang/tests/test_file_cyclic.py", line 86, in command
+    self.assertEqual(status["returncode"], 0, status)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {'timeout': False, 'returncode': 1, 'leader_reaped': True, 'group_disappeared': True, 'bound_seconds': 240, 'errors': [], 'cleanup_signals': [], 'launched': True}
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.685s
+
+FAILED (failures=3)

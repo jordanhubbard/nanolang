@@ -1,0 +1,14 @@
+{
+  "reader_sha256": "b8f1e2de2dbbdbaca79152a718c987f75ddc9567763ffb23529b55e19bd02d86",
+  "refusal_harness_sha256": "67b658f2ce361f3f0ea6209a60809123e3613e63c2f531125591f3691c404b2f",
+  "specific_negative_cases": 23,
+  "all_real_profiles_accepted": [
+    "gcc",
+    "clang",
+    "cc"
+  ],
+  "original_workflow_and_production_sources_unchanged_since_675bce": true,
+  "native_execution_locally": false,
+  "complete_tool_or_sdk_closure": false,
+  "release_accepted": false
+}

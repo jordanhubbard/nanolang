@@ -1,0 +1,182 @@
+{
+  "artifact": 15691123835,
+  "product": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "sample_sha256": "62d73cf8f5828e55ae66acdcf9e6312e6bd2efab769f2c08f2c7d471ae71bfcc",
+  "image_sha256": "2b93a2870ffa82da53565be30c0bde4dc9749a7d09042014f83166199c9f0269",
+  "env_source": {
+    "git_blob": "084f7a38758dc9bb1e27b3efed11929a83f8a478",
+    "sha256": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "size": 162716
+  },
+  "collapsed_top": [
+    {
+      "symbol": "_platform_memmove",
+      "image": "libsystem_platform.dylib",
+      "collapsed_samples": 96
+    },
+    {
+      "symbol": "eval_expression_impl",
+      "image": "nanoc_c",
+      "collapsed_samples": 52
+    },
+    {
+      "symbol": "_platform_strcmp$VARIANT$Base",
+      "image": "libsystem_platform.dylib",
+      "collapsed_samples": 51
+    },
+    {
+      "symbol": "_xzm_xzone_malloc_freelist_outlined",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 50
+    },
+    {
+      "symbol": "create_struct_owned_impl",
+      "image": "nanoc_c",
+      "collapsed_samples": 40
+    },
+    {
+      "symbol": "symbol_lookup",
+      "image": "nanoc_c",
+      "collapsed_samples": 29
+    },
+    {
+      "symbol": "env_journal_record_storage",
+      "image": "nanoc_c",
+      "collapsed_samples": 22
+    },
+    {
+      "symbol": "env_get_function_at",
+      "image": "nanoc_c",
+      "collapsed_samples": 21
+    },
+    {
+      "symbol": "_platform_strlen",
+      "image": "libsystem_platform.dylib",
+      "collapsed_samples": 17
+    },
+    {
+      "symbol": "journal_new_handle",
+      "image": "nanoc_c",
+      "collapsed_samples": 17
+    },
+    {
+      "symbol": "_xzm_xzone_thread_cache_fill_and_malloc",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 16
+    },
+    {
+      "symbol": "function_named",
+      "image": "nanoc_c",
+      "collapsed_samples": 15
+    },
+    {
+      "symbol": "eval_expression_with_record_origin",
+      "image": "nanoc_c",
+      "collapsed_samples": 14
+    },
+    {
+      "symbol": "_xzm_malloc_tc",
+      "image": "libsystem_malloc.dylib",
+      "collapsed_samples": 12
+    },
+    {
+      "symbol": "DYLD-STUB$$_platform_strcmp",
+      "image": "libsystem_platform.dylib",
+      "collapsed_samples": 11
+    },
+    {
+      "symbol": "eval_call",
+      "image": "nanoc_c",
+      "collapsed_samples": 10
+    },
+    {
+      "symbol": "eval_evaluated_call",
+      "image": "nanoc_c",
+      "collapsed_samples": 9
+    },
+    {
+      "symbol": "DYLD-STUB$$strcmp",
+      "image": "nanoc_c",
+      "collapsed_samples": 8
+    },
+    {
+      "symbol": "eval_record_field_value",
+      "image": "nanoc_c",
+      "collapsed_samples": 8
+    },
+    {
+      "symbol": "eval_statement_impl",
+      "image": "nanoc_c",
+      "collapsed_samples": 8
+    },
+    {
+      "symbol": "symbol_index_sync",
+      "image": "nanoc_c",
+      "collapsed_samples": 8
+    },
+    {
+      "symbol": "env_get_struct",
+      "image": "nanoc_c",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "function_import_binding",
+      "image": "nanoc_c",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "struct_carrier_layout_source",
+      "image": "nanoc_c",
+      "collapsed_samples": 6
+    },
+    {
+      "symbol": "gc_alloc",
+      "image": "nanoc_c",
+      "collapsed_samples": 5
+    },
+    {
+      "symbol": "struct_carrier_initialize",
+      "image": "nanoc_c",
+      "collapsed_samples": 5
+    }
+  ],
+  "memmove_immediate_callers": {
+    "create_struct_owned_impl + 796": 89,
+    "struct_carrier_initialize + 168": 3,
+    "eval_evaluated_call + 22120": 1,
+    "struct_carrier_initialize + 132": 1,
+    "env_define_var_impl + 408": 1,
+    "create_string + 72": 1
+  },
+  "disassembly_tool": {
+    "path": "/usr/local/bin/llvm-objdump",
+    "sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f"
+  },
+  "selected_instructions": [
+    "100029804: 3940c3e8    \tldrb\tw8, [sp, #0x30]",
+    "100029808: 7100051f    \tcmp\tw8, #0x1",
+    "10002980c: 54000481    \tb.ne\t0x10002989c <_create_struct_owned_impl+0x374>",
+    "100029810: b9801b48    \tldrsw\tx8, [x26, #0x18]",
+    "100029814: d37df109    \tlsl\tx9, x8, #3",
+    "100029818: 8b09029b    \tadd\tx27, x20, x9",
+    "10002981c: a9008b14    \tstp\tx20, x2, [x24, #0x8]",
+    "100029820: b9001b08    \tstr\tw8, [x24, #0x18]",
+    "100029824: 52800028    \tmov\tw8, #0x1                ; =1",
+    "100029828: 39007308    \tstrb\tw8, [x24, #0x1c]",
+    "10002982c: f900031b    \tstr\tx27, [x24]",
+    "100029830: f9400341    \tldr\tx1, [x26]",
+    "100029834: f94007e8    \tldr\tx8, [sp, #0x8]",
+    "100029838: cb090102    \tsub\tx2, x8, x9",
+    "10002983c: aa1b03e0    \tmov\tx0, x27",
+    "100029840: 940a4251    \tbl\t0x1002ba184 <_write+0x1002ba184>",
+    "100029844: b9401b48    \tldr\tw8, [x26, #0x18]",
+    "100029848: 7100051f    \tcmp\tw8, #0x1",
+    "10002984c: 5400034b    \tb.lt\t0x1000298b4 <_create_struct_owned_impl+0x38c>",
+    "100029850: aa1a03eb    \tmov\tx11, x26"
+  ],
+  "memcpy_stub": "0x00000001002ba184 28791 _memcpy",
+  "interpretation": "I observe 89 memory-copy leaf samples returning to create_struct_owned_impl+796. The actual retained image places that return immediately after the memcpy in my inlined canonical private packed-copy branch. This establishes that the path executes; it does not measure its byte-span distribution, whole-phase cost or paired speedup.",
+  "native_product_execution": false,
+  "accepted_speedup": false,
+  "accepted_release": false
+}

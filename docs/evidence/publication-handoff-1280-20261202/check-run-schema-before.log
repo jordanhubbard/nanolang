@@ -1,0 +1,19 @@
+test_real_check_runs_do_not_require_creation_timestamps (tests.test_release_publication.PublicationShellTest.test_real_check_runs_do_not_require_creation_timestamps) ... FAIL
+
+======================================================================
+FAIL: test_real_check_runs_do_not_require_creation_timestamps (tests.test_release_publication.PublicationShellTest.test_real_check_runs_do_not_require_creation_timestamps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 309, in test_real_check_runs_do_not_require_creation_timestamps
+    self.invoke("--verify-handoff", str(self.handoff_path))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 273, in invoke
+    self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True : I refuse publication: I require complete candidate check identities.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.688s
+
+FAILED (failures=1)

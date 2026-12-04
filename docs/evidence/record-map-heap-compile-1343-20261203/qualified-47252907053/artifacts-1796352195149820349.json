@@ -1,0 +1,85 @@
+{
+  "total_count": 4,
+  "artifacts": [
+    {
+      "id": 15803561922,
+      "node_id": "MDg6QXJ0aWZhY3QxNTgwMzU2MTkyMg==",
+      "name": "capture-assembler-controls-Linux-X64-80a3f8aa9e25",
+      "size_in_bytes": 5497295,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15803561922",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15803561922/zip",
+      "expired": false,
+      "digest": "sha256:58ca034023a31a82668101638effdb8f16fb32af0dc03cd5ae32bf8d23d946c3",
+      "created_at": "2026-12-04T02:41:23Z",
+      "updated_at": "2026-12-04T02:41:23Z",
+      "expires_at": "2026-12-18T02:41:22Z",
+      "workflow_run": {
+        "id": 47252907053,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+        "head_sha": "675bce594d77ca485ab47c5f7c30b751bb4c919b"
+      }
+    },
+    {
+      "id": 15803441712,
+      "node_id": "MDg6QXJ0aWZhY3QxNTgwMzQ0MTcxMg==",
+      "name": "record-map-heap-controls-xcode-27-cc-675bce594d77ca485ab47c5f7c30b751bb4c919b",
+      "size_in_bytes": 44971050,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15803441712",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15803441712/zip",
+      "expired": false,
+      "digest": "sha256:32c812074b2b523e084ac0ddace2351df805746215c92f708796006447379378",
+      "created_at": "2026-12-04T02:38:54Z",
+      "updated_at": "2026-12-04T02:38:54Z",
+      "expires_at": "2026-12-18T02:38:49Z",
+      "workflow_run": {
+        "id": 47252907053,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+        "head_sha": "675bce594d77ca485ab47c5f7c30b751bb4c919b"
+      }
+    },
+    {
+      "id": 15803112088,
+      "node_id": "MDg6QXJ0aWZhY3QxNTgwMzExMjA4OA==",
+      "name": "capture-assembler-controls-Linux-X64-dc11dde835ac",
+      "size_in_bytes": 5675195,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15803112088",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15803112088/zip",
+      "expired": false,
+      "digest": "sha256:ee99178435642262e9f0fb618c204df88392a8ac230d088c4754e0a0ecddc262",
+      "created_at": "2026-12-04T02:39:37Z",
+      "updated_at": "2026-12-04T02:39:37Z",
+      "expires_at": "2026-12-18T02:39:36Z",
+      "workflow_run": {
+        "id": 47252907053,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+        "head_sha": "675bce594d77ca485ab47c5f7c30b751bb4c919b"
+      }
+    },
+    {
+      "id": 15802464566,
+      "node_id": "MDg6QXJ0aWZhY3QxNTgwMjQ2NDU2Ng==",
+      "name": "record-map-heap-controls-ubuntu-latest-gcc-675bce594d77ca485ab47c5f7c30b751bb4c919b",
+      "size_in_bytes": 10816026,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15802464566",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15802464566/zip",
+      "expired": false,
+      "digest": "sha256:f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+      "created_at": "2026-12-04T02:42:03Z",
+      "updated_at": "2026-12-04T02:42:03Z",
+      "expires_at": "2026-12-18T02:42:01Z",
+      "workflow_run": {
+        "id": 47252907053,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+        "head_sha": "675bce594d77ca485ab47c5f7c30b751bb4c919b"
+      }
+    }
+  ]
+}

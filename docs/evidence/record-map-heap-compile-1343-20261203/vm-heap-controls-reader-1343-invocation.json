@@ -1,0 +1,41 @@
+{
+  "kind": "vm-heap-controls-reader-1343",
+  "cwd": "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+  "head": "675bce594d77ca485ab47c5f7c30b751bb4c919b",
+  "started_at": "2026-12-04T02:40:58.084805+00:00",
+  "seconds": 138.8467248659872,
+  "pid": 612980,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "50e05d14c92955b6996d29e7129c6cbbab860d071f17a44209b911f8c9bd6880",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py": "06fef364123e92174356d845793b81b8ffc9c368a84e58b2bd55e95081924f29",
+    ".github/workflows/record-map-heap-controls.yml": "1cac762ff199159cffd81293d893a2bb2fe20ff8bf4a3b4b5c72105756b650f6",
+    "tests/test_record_map_heap.py": "ab8964dfaaaba9e9003d7db4aa3851e6421eecc762febde3efe7f4e040de2f00",
+    "tests/test_record_map_string_heap.py": "4821939748343250011b7148f9ddb2e65cf746de23725939717888717cb1c593",
+    "tests/test_record_map_ordinary_heap.py": "6df0e28363d5c796272971b6e231030583ab49812a344e4a251d9f0a4b8facac",
+    "tests/test_file_cyclic.py": "8b99083c1c339b7f572e429265ca07e12dd4677939d440c2da2a95c695b3c273",
+    "Makefile.gnu": "48394968b0fb67c76e047015b7ba01d487d59e6470c811c9ab672e2727230f37"
+  },
+  "source_before_sha256": {
+    "docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py": "06fef364123e92174356d845793b81b8ffc9c368a84e58b2bd55e95081924f29",
+    ".github/workflows/record-map-heap-controls.yml": "1cac762ff199159cffd81293d893a2bb2fe20ff8bf4a3b4b5c72105756b650f6",
+    "tests/test_record_map_heap.py": "ab8964dfaaaba9e9003d7db4aa3851e6421eecc762febde3efe7f4e040de2f00",
+    "tests/test_record_map_string_heap.py": "4821939748343250011b7148f9ddb2e65cf746de23725939717888717cb1c593",
+    "tests/test_record_map_ordinary_heap.py": "6df0e28363d5c796272971b6e231030583ab49812a344e4a251d9f0a4b8facac",
+    "tests/test_file_cyclic.py": "8b99083c1c339b7f572e429265ca07e12dd4677939d440c2da2a95c695b3c273",
+    "Makefile.gnu": "48394968b0fb67c76e047015b7ba01d487d59e6470c811c9ab672e2727230f37"
+  },
+  "sources_unchanged": true
+}

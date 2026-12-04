@@ -1,0 +1,17 @@
+{
+  "head": "f41f3f5f1c89685912de6041b40111c82d01acca",
+  "parent": "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "paths": [
+    "docs/ROADMAP.md",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/proposal.md",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/review-response.md",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/source-controls.json",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/symbol-index-isolation-invocation.json",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/symbol-index-isolation-prompt.txt",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/symbol-index-isolation-review.json",
+    "tests/test_env_symbol_index.c"
+  ],
+  "exact_fixture_additions": 1,
+  "exact_fixture_deletions": 0,
+  "runtime_changes": false
+}

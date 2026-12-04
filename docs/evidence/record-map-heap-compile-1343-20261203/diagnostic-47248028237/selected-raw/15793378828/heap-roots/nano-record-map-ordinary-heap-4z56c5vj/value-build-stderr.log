@@ -1,0 +1,11 @@
+src/nanovm/value.c:5:9: error: ‘_POSIX_C_SOURCE’ redefined [-Werror]
+    5 | #define _POSIX_C_SOURCE 200809L  /* For strdup() */
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from ./tests/nanoisa/record_array_alloc.h:3,
+                 from <command-line>:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors

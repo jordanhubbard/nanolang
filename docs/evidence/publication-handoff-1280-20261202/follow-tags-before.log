@@ -1,0 +1,15 @@
+test_tag_push_disables_implicit_follow_tags (tests.test_release_publication.PublicationShellTest.test_tag_push_disables_implicit_follow_tags) ... FAIL
+
+======================================================================
+FAIL: test_tag_push_disables_implicit_follow_tags (tests.test_release_publication.PublicationShellTest.test_tag_push_disables_implicit_follow_tags)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/publication-handoff-1280-20261202/tests/test_release_publication.py", line 318, in test_tag_push_disables_implicit_follow_tags
+    self.assertIn("--no-follow-tags", pushes[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--no-follow-tags' not found in ['push', 'origin', 'refs/tags/v5.1.0:refs/tags/v5.1.0']
+
+----------------------------------------------------------------------
+Ran 1 test in 12.461s
+
+FAILED (failures=1)

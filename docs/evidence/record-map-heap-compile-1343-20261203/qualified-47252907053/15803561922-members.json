@@ -1,0 +1,82 @@
+{
+  ".test_output/capture-assembler-ci/fixed-admission.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".test_output/capture-assembler-ci/fixed-selection.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".test_output/capture-assembler-ci/fixed-admission.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".test_output/capture-assembler-ci/fixed-selection.stdout": {
+    "bytes": 56,
+    "sha256": "c94a4cb7de43139c9c449995a9cebe40c081dbf9e74e24e576ffe02b158f6f05"
+  },
+  ".test_output/capture-assembler-ci/fixed-version.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".test_output/capture-assembler-ci/fixed-version.stdout": {
+    "bytes": 363,
+    "sha256": "7350fa2f0f6183708a068d76fa396475938c90a69598edda5f3c141f6449933a"
+  },
+  ".test_output/capture-assembler-ci/original-admission.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".test_output/capture-assembler-ci/original-admission.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".test_output/capture-assembler-ci/original-selection.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".test_output/capture-assembler-ci/original-selection.stdout": {
+    "bytes": 12,
+    "sha256": "8da608f7de858044d3e6a30591485e30b05dea2b119168771f88f44a52a59534"
+  },
+  ".test_output/capture-assembler-ci/original-version.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".test_output/capture-assembler-ci/original-version.stdout": {
+    "bytes": 327,
+    "sha256": "638a82783cb7b4b0f262f4c10683c5f7d43d7083f79e51991a47ecd68bf68e78"
+  },
+  ".test_output/capture-assembler-ci/result.json": {
+    "bytes": 2522,
+    "sha256": "90befa03f51c126cc746f530606c64a29aedb26e5a8013c3c54f2c1fa101c362"
+  },
+  ".test_output/capture-assembler-ci/selected-as": {
+    "bytes": 10003728,
+    "sha256": "7e9edb4b7fc0c7ce97fbcdd4ecb63e3eb1c1663e2452cd32ce0249110b253bf5"
+  },
+  ".test_output/capture-assembler-ci/validated-profile.json": {
+    "bytes": 4429,
+    "sha256": "5b71950c1159c09b6479db1c5ef17cc5ece21f6a78d5ffd1167e55af34c70fbd"
+  },
+  ".test_output/capture-assembler-checks/build.log": {
+    "bytes": 1281,
+    "sha256": "9bcc25191d6568bec3ba1bf4a56fac984978b1dccba8d6fa0596b1c641e1cd36"
+  },
+  ".test_output/capture-assembler-checks/controls.log": {
+    "bytes": 1578,
+    "sha256": "971fc4e7049366ee8e7ef7d2d0d37fc878a52ddb2095ef02d4c202517886be09"
+  },
+  ".test_output/capture-assembler-checks/identity.json": {
+    "bytes": 134,
+    "sha256": "f0decd5ee0cbde1f5674c9407120f46066b2ae9b3b2ec8e109b1b778a87c5718"
+  },
+  "bin/nano_as_capture.so": {
+    "bytes": 41888,
+    "sha256": "678c89bbd9a0b9cdfc01be19f281726139fef337303e5bb7639b4b1061a0ce0e"
+  },
+  "obj/test_module_generation_probe": {
+    "bytes": 714312,
+    "sha256": "29ef6c4f4c3185739281e7523552ad9a0722ba08fde1536922292c7446db986f"
+  }
+}

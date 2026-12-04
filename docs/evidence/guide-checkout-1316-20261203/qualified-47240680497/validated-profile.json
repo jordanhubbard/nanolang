@@ -1,0 +1,111 @@
+{
+  "profile": "fixed-as246",
+  "url": "https://sourceware.org/pub/binutils/releases/binutils-2.46.0.tar.xz",
+  "expected_source_sha256": "d75a94f4d73e7a4086f7513e67e439e8fcdcbb726ffe63f4661744e6256b2cf2",
+  "limits": [
+    "I build only a private identified tool. I install nothing and change no default compiler or generic GNU admission. I retain source archives, selected native products and logs; temporary build objects receive normal cleanup. A tagged baseline image is an explicitly unqualified negative control and is never selected for capture."
+  ],
+  "available_workspace_bytes": 81436344320,
+  "available_temporary_bytes": 81436344320,
+  "stage": "complete",
+  "download_seconds": 14.189643492999991,
+  "source_sha256": "d75a94f4d73e7a4086f7513e67e439e8fcdcbb726ffe63f4661744e6256b2cf2",
+  "configure": [
+    "/tmp/nano-capture-assembler-_3a43kq1/binutils-2.46.0/configure",
+    "--disable-nls",
+    "--disable-werror",
+    "--disable-gdb",
+    "--disable-gdbserver",
+    "--disable-gprofng",
+    "--disable-gprof",
+    "--disable-ld",
+    "--disable-gold",
+    "CFLAGS=-O2 -g -std=gnu17",
+    "--with-pkgversion=GNU Binutils for NanoLang retained capture r1"
+  ],
+  "test_packages": {
+    "dejagnu": {
+      "version": "1.6.3-2",
+      "sha256": "8379bf9b1f7e1a29a1f8553516dc63c9ba0f193b5b68cd453467558f88015c17"
+    },
+    "expect": {
+      "version": "5.45.4-4build1",
+      "sha256": "e92ad56cb7b895410ead923c3869bdf2335c95c0f1c212efaca7e050df74638e"
+    },
+    "libtcl8.6": {
+      "version": "8.6.17+dfsg-1build1",
+      "sha256": "24ecaecb46cf195b35fa3d46ca953ee2a44d96852db0444025ae9d3b1243b0e3"
+    },
+    "tcl-expect": {
+      "version": "5.45.4-4build1",
+      "sha256": "32f5dcb43bd06839e55228346555ff5a75ef9bae61e0a39cd6b89684773c4240"
+    }
+  },
+  "fixed_source_sha256": "6ffe0ed82d02c8f92198b4c2b5200a8093b7eea0a07a96bf951eecabf021b036",
+  "gas_cases": 2095,
+  "gas_expected_passes": 2091,
+  "gas_unsupported": 4,
+  "witnesses": [
+    {
+      "case": "actual-markers.s",
+      "tool": "baseline",
+      "original_source_identity": false,
+      "expected": false,
+      "object_sha256": "f1ca4d4d50bf757ff49a979818937ef6ceed4b648929425090ec6a468b55b4e3"
+    },
+    {
+      "case": "actual-markers.s",
+      "tool": "fixed",
+      "original_source_identity": true,
+      "expected": true,
+      "object_sha256": "13ccaed8aee25f9dda387f3a7f0913feb0ea331c9531bbcd44d1c4e16165fe84"
+    },
+    {
+      "case": "without-directory.s",
+      "tool": "baseline",
+      "original_source_identity": true,
+      "expected": true,
+      "object_sha256": "cc9f02939fa56558559d3b150c91bc00fa8d1d98bc25e5f88e3b7e6b9477a290"
+    },
+    {
+      "case": "without-directory.s",
+      "tool": "fixed",
+      "original_source_identity": true,
+      "expected": true,
+      "object_sha256": "13ccaed8aee25f9dda387f3a7f0913feb0ea331c9531bbcd44d1c4e16165fe84"
+    },
+    {
+      "case": "without-predef.s",
+      "tool": "baseline",
+      "original_source_identity": true,
+      "expected": true,
+      "object_sha256": "cc9f02939fa56558559d3b150c91bc00fa8d1d98bc25e5f88e3b7e6b9477a290"
+    },
+    {
+      "case": "without-predef.s",
+      "tool": "fixed",
+      "original_source_identity": true,
+      "expected": true,
+      "object_sha256": "13ccaed8aee25f9dda387f3a7f0913feb0ea331c9531bbcd44d1c4e16165fe84"
+    },
+    {
+      "case": "source-marker-only.s",
+      "tool": "baseline",
+      "original_source_identity": true,
+      "expected": true,
+      "object_sha256": "aa0526b403fff55214fe25c6466b86296aa6db4ee40e0f18fa57c2847ddfc6fa"
+    },
+    {
+      "case": "source-marker-only.s",
+      "tool": "fixed",
+      "original_source_identity": true,
+      "expected": true,
+      "object_sha256": "cfa576be7d4d6ba88370be677724d66c1e6f5c29f334eb9da9b186cdb480f8a6"
+    }
+  ],
+  "assembler_sha256": "7e9edb4b7fc0c7ce97fbcdd4ecb63e3eb1c1663e2452cd32ce0249110b253bf5",
+  "assembler_version": "GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-pc-linux-gnu'.\n",
+  "compiler": "/usr/bin/x86_64-linux-gnu-gcc-15",
+  "compiler_sha256": "864711037b900acdb7a449cf48d912cefa935b527fb60c767ccb956779e66136",
+  "completed": true
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "head": "23b510c4fa760da6d303ec0a39a1084957777792",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "tools": {
+    "git": "git version 2.56.1",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)"
+  },
+  "expected_methods": 58,
+  "executed_methods": 58,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [],
+  "seconds": 299.60921675,
+  "source_sha256_before": {
+    ".github/workflows/release-publication.yml": "692260b797f01aca94aa556fc506f016a38bb40f51d9f147134466c81d7ddb65",
+    ".github/merge-gates.json": "d63fad8615c44a33b068c2460b0ac38893fb390a6611a81d63222f6ddebd41aa",
+    "scripts/release.sh": "1185fe7cec967dfc8e9c98590681bf66ad768e673dcd146dff3cbabe285fa22c",
+    "skills/releasing/lib/publication.py": "495157e19062f05d3394151b08d405463c34c77fc6464f09a3d7e15d68733a01",
+    "skills/releasing/publish_handoff.py": "eaa9c784a77ce9f543db3c345a2179ca5011f0e101fc1897cd3cc2a7d0aa895c",
+    "skills/releasing/lib/scope.py": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac",
+    "tests/test_release_publication.py": "118c8e72c0fd51aaf2351dfc11471c1a83ee913111da86339ec4594940e6501e",
+    "docs/RELEASE_DELIVERY_PLAN.json": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+    "docs/RELEASE_SCOPE_SUPPLEMENT.json": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31"
+  },
+  "source_sha256_after": {
+    ".github/workflows/release-publication.yml": "692260b797f01aca94aa556fc506f016a38bb40f51d9f147134466c81d7ddb65",
+    ".github/merge-gates.json": "d63fad8615c44a33b068c2460b0ac38893fb390a6611a81d63222f6ddebd41aa",
+    "scripts/release.sh": "1185fe7cec967dfc8e9c98590681bf66ad768e673dcd146dff3cbabe285fa22c",
+    "skills/releasing/lib/publication.py": "495157e19062f05d3394151b08d405463c34c77fc6464f09a3d7e15d68733a01",
+    "skills/releasing/publish_handoff.py": "eaa9c784a77ce9f543db3c345a2179ca5011f0e101fc1897cd3cc2a7d0aa895c",
+    "skills/releasing/lib/scope.py": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac",
+    "tests/test_release_publication.py": "118c8e72c0fd51aaf2351dfc11471c1a83ee913111da86339ec4594940e6501e",
+    "docs/RELEASE_DELIVERY_PLAN.json": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+    "docs/RELEASE_SCOPE_SUPPLEMENT.json": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31"
+  },
+  "passed": true,
+  "publication_commands": "fake; no real tag/push/release",
+  "release_acceptance": false
+}

@@ -1,0 +1,26 @@
+{
+  "string-builtin-operands/build.log": {
+    "bytes": 49076,
+    "sha256": "d6c7c5b23ad623768c3c9741efdc4c03e027f59b5e9b01e75ec66fe9f8a3edea"
+  },
+  "string-builtin-operands/parser.log": {
+    "bytes": 7645,
+    "sha256": "28c735ffc6b72b7999f94af44f8cd18c5d2a3e17d0414362167beb3d713ab47f"
+  },
+  "string-builtin-operands/typechecker.log": {
+    "bytes": 6578,
+    "sha256": "28bb1aa373ab0f2a1631ee17f107bdd2a311adcbeb1f7fe48b67326968fde234"
+  },
+  "string-builtin-operands/bstring-private-heap.log": {
+    "bytes": 3954,
+    "sha256": "d3ea6d0e98bdf1a60448b2b45648f8df82627757caaf15c65bbefa0f07efbe08"
+  },
+  "string-builtin-operands/bstring-ownership.log": {
+    "bytes": 23798,
+    "sha256": "b4c21f043081d97c316ffc3d5be31a2ff8fb4772ec5c820a118bbf877c89a6e3"
+  },
+  "string-builtin-operands/environment.log": {
+    "bytes": 18172,
+    "sha256": "1850a1da8bd710b836f49ad56686b104921d651a3362c11d957a792db327a9e3"
+  }
+}

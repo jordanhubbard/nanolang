@@ -1,0 +1,20 @@
+{
+  "base": "af4c62e10e2559c49494c393586d046fce39ca8d",
+  "fixture_original_sha256": "f5e81768fd7d41fb33e91348f28711c5868a400724957d049adef3accaf59384",
+  "fixture_corrected_sha256": "0b864917e401e8b8648a7fc9e6d771b81a7abe087b2d3dcebbe66cbf6339cea3",
+  "only_added_lines": [
+    "#pragma push_macro(\"memcpy\")",
+    "#undef memcpy",
+    "#pragma pop_macro(\"memcpy\")"
+  ],
+  "all_original_fixture_bytes_preserved": true,
+  "production_source_paths_unchanged": [
+    "src/env.c",
+    "src/main.c",
+    "src/module_builder.c",
+    "src/nanolang.h",
+    "src_nano/typecheck.nano",
+    "src_nano/compiler/nanoisa_codegen.nano"
+  ],
+  "native_execution": false
+}

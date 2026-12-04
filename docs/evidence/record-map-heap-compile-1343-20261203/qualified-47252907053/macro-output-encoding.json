@@ -1,0 +1,78 @@
+{
+  "reason": "My precommit whitespace guard refuses genuine trailing spaces in empty preprocessor macro definitions. I retain exact raw bytes in official ZIPs and encode the Git mirrors losslessly as JSON,with byte recovery verified. No commit or push continued past that refusal.",
+  "records": [
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/cc/default.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/cc/default.stdout.json",
+      "sha256": "047b09f511e768503cd5b6ef323e062b9d530c47e95429032d56a7a120487534",
+      "bytes": 209391
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/cc/header-after.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/cc/header-after.stdout.json",
+      "sha256": "6514fa525112793f5a788dda90e5a5d49bac1e5706784c3ef6b755faeeef3156",
+      "bytes": 221344
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/cc/header-before.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/cc/header-before.stdout.json",
+      "sha256": "e98ec164698ec608cb49524cfa376c2906fbd2d7ccbb44b49740485019554981",
+      "bytes": 212555
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/cc/selected.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/cc/selected.stdout.json",
+      "sha256": "b3b7242337e6e9b520271c77dd3dca3b8345141882183cb54602dd3bb687fc09",
+      "bytes": 209391
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/clang/default.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/clang/default.stdout.json",
+      "sha256": "f6b30e47be8425fde3d33c79e8cbd7aa85c4ccef91a69c11dda204eb8fa8036e",
+      "bytes": 32551
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/clang/header-after.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/clang/header-after.stdout.json",
+      "sha256": "edab1f337dfd444c82158ba7e0c0d8100c830a8586f8cf1b5148afc829eb633a",
+      "bytes": 37024
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/clang/header-before.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/clang/header-before.stdout.json",
+      "sha256": "935fb3c3295f58175304d7876aa06a624fd007f965ab2e154ba34b542f1cc5b3",
+      "bytes": 29440
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/clang/selected.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/clang/selected.stdout.json",
+      "sha256": "7e8001d263b08be6e6b1e5a1d96c90c95b5c8a6a9f8af9c4953e326f579b05a8",
+      "bytes": 32577
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/gcc/default.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/gcc/default.stdout.json",
+      "sha256": "f6402510e0aac87914063d907e638d96cbf8a97facb88bc080c6476747188c24",
+      "bytes": 35461
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/gcc/header-after.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/gcc/header-after.stdout.json",
+      "sha256": "fb6d6f5e10cff177b48d761408c7f400f053ef306bf41389370c98c8cf9d7d7f",
+      "bytes": 39934
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/gcc/header-before.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/gcc/header-before.stdout.json",
+      "sha256": "796c4674bd52be831f5201c6327693a586dd7a0c44128cd35de54207021d5df8",
+      "bytes": 32385
+    },
+    {
+      "original_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/gcc/selected.stdout",
+      "lossless_json_path": "docs/evidence/record-map-heap-compile-1343-20261203/qualified-47252907053/selected-original-records/gcc/selected.stdout.json",
+      "sha256": "967aa219405751dd885fcde55f770ce4d0b68dd81599dc43e4cc2e13e3840856",
+      "bytes": 35487
+    }
+  ],
+  "product_or_workflow_changed": false
+}
