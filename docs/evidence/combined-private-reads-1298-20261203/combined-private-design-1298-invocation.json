@@ -1,0 +1,43 @@
+{
+  "kind": "combined-private-design-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+  "head": "95e13b7962f7daf619a637ac060d21f222baa65c",
+  "started_at": "2026-12-04T03:41:35.674577+00:00",
+  "seconds": 57.1255486930022,
+  "pid": 1139031,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "f732472659708105fb0be4e9a79fe0f202c5a69a64a74f753db438df901c76ad",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/proposal.md": "50a0100687c1cc4b91a40dedd393fa16b12054fbbce35cef52fc1eafbf3077a3",
+    "docs/evidence/combined-private-reads-1298-20261203/source-selection.json": "1437f3756ccaa211a2957a1eec434c9a698966f31add68b0c5862915417a9e59",
+    "docs/evidence/combined-private-reads-1298-20261203/array-filter.patch-view.txt": "e0c61a31ff6e2332f056274156a94143fab13f99a8e5bdafbca2b0cbeaea56d7",
+    "docs/evidence/combined-private-reads-1298-20261203/private-values.patch.json": "52a366567476ece0983bb4cdb664e249d108eb4e8f89bd48debba240a76d4979",
+    "docs/evidence/combined-private-reads-1298-20261203/array-filter.patch.json": "0bfc1249022345a1610788ea93295fdc57ed6bec18a0c0d1c884a9388643ca73",
+    "docs/evidence/combined-private-reads-1298-20261203/prebound-receiver.patch-view.txt": "88462b72557b82fb62a21bbc0a5e9905554fab87b31b2d61de724322344d1f0d",
+    "docs/evidence/combined-private-reads-1298-20261203/prebound-receiver.patch.json": "c98d8dfeb07bf60c109be0c17555b3fcf7e1313b97c8fde199878897a9f24e6b",
+    "docs/evidence/combined-private-reads-1298-20261203/private-values.patch-view.txt": "b82f034ac189bd6b254208cfedd5bc07d35a284588140f3a11125bb179cd17a8"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/proposal.md": "50a0100687c1cc4b91a40dedd393fa16b12054fbbce35cef52fc1eafbf3077a3",
+    "docs/evidence/combined-private-reads-1298-20261203/source-selection.json": "1437f3756ccaa211a2957a1eec434c9a698966f31add68b0c5862915417a9e59",
+    "docs/evidence/combined-private-reads-1298-20261203/array-filter.patch-view.txt": "e0c61a31ff6e2332f056274156a94143fab13f99a8e5bdafbca2b0cbeaea56d7",
+    "docs/evidence/combined-private-reads-1298-20261203/private-values.patch.json": "52a366567476ece0983bb4cdb664e249d108eb4e8f89bd48debba240a76d4979",
+    "docs/evidence/combined-private-reads-1298-20261203/array-filter.patch.json": "0bfc1249022345a1610788ea93295fdc57ed6bec18a0c0d1c884a9388643ca73",
+    "docs/evidence/combined-private-reads-1298-20261203/prebound-receiver.patch-view.txt": "88462b72557b82fb62a21bbc0a5e9905554fab87b31b2d61de724322344d1f0d",
+    "docs/evidence/combined-private-reads-1298-20261203/prebound-receiver.patch.json": "c98d8dfeb07bf60c109be0c17555b3fcf7e1313b97c8fde199878897a9f24e6b",
+    "docs/evidence/combined-private-reads-1298-20261203/private-values.patch-view.txt": "b82f034ac189bd6b254208cfedd5bc07d35a284588140f3a11125bb179cd17a8"
+  },
+  "sources_unchanged": true
+}

@@ -1,0 +1,22 @@
+{
+  "tests/test_prebound_record_read.c": {
+    "qualified_revision": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+    "sha256": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab",
+    "snapshot": "docs/evidence/combined-private-reads-1298-20261203/constituent-fixtures/test_prebound_record_read.c"
+  },
+  "tests/test_prebound_record_product.c": {
+    "qualified_revision": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+    "sha256": "e08e0f1efab9a5d05b9eaa6f80475c492f84f0073a2ec57985d2e7ea26f40563",
+    "snapshot": "docs/evidence/combined-private-reads-1298-20261203/constituent-fixtures/test_prebound_record_product.c"
+  },
+  "tests/test_private_value_copy.c": {
+    "qualified_revision": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+    "sha256": "46dd7a269cc10f9a94b66132102f5f7a9d8b8bb79791752971605fc598b8e61a",
+    "snapshot": "docs/evidence/combined-private-reads-1298-20261203/constituent-fixtures/test_private_value_copy.c"
+  },
+  "tests/test_builtin_array_operation_filter.c": {
+    "qualified_revision": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+    "sha256": "b8355b483bfc8715c34690de53435a72b472ead44fef1959778025a24a9a3579",
+    "snapshot": "docs/evidence/combined-private-reads-1298-20261203/constituent-fixtures/test_builtin_array_operation_filter.c"
+  }
+}

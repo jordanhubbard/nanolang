@@ -1,5 +1,11 @@
 # My 5.1 compiler architecture and release order
 
+- [ ] Under #1298 I implement the combined experiment's reviewed acceptance blockers additively:ARRAY/VOID/UNION and same-arena private-value/partial-publication cases;VOID/global/array_push/carrier receiver cases;real env.o/registry.o semantic links;composed callback records;and GCC single-gate production-code attribution. Both actual design reviews permit experimental implementation only. I retain all original fixture bodies and the exact95 baseline;fresh6profile/full4platform/1322four-role/matched valid-factory gates remain. [My implementation handoff](evidence/combined-private-reads-1298-20261203/implementation-handoff.md).
+
+
+- [ ] Under #1298 I review one experimental composition of the separately qualified privateValue08e,arrayfilter422 and receiver4712 changes on live canonical95e13b. Exact current CPU/census evidence now locates copy work and97.73percent raw field observations;it supplies no speedup. I select only their three disjoint runtime file patches,retain newer fixture/VM repairs and Puck1252,and require fresh six-profile constituent+original correctness,unchanged full4platform300/10 gates and unchanged valid-factory matched performance before any adoption. [My design](evidence/combined-private-reads-1298-20261203/proposal.md) applies no runtime code yet and preserves all55.
+
+
 - [x] Under #1339/#1342/#1343 I land PR1340 in canonical integration6895ea724da0 with both85f69c/192a1aa histories and exactly the qualified receipt-tip tree. Every final-tip CI check succeeds or is skipped;all qualified source/test/script/schema/Make/workflow bytes still equal675bce594d77,and Puck1252 remains byte-identical. [My landing receipt](evidence/record-map-heap-compile-1343-20261203/canonical-landing.json) closes only these three demonstrated repairs;main,original emitter/performance/security/final release gates remain open and all55 commitments stay intact.
 
 

@@ -1,0 +1,33 @@
+{
+  "baseline": "95e13b7962f7daf619a637ac060d21f222baa65c",
+  "checks": {
+    "private-values": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checking patch src/env.c...\n",
+      "exact_base_git_diff_verified": true,
+      "offset_or_fuzz_reported": false,
+      "runtime_source_unmodified": true
+    },
+    "array-filter": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checking patch src/builtins_registry.c...\n",
+      "exact_base_git_diff_verified": true,
+      "offset_or_fuzz_reported": false,
+      "runtime_source_unmodified": true
+    },
+    "prebound-receiver": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checking patch src/eval.c...\n",
+      "exact_base_git_diff_verified": true,
+      "offset_or_fuzz_reported": false,
+      "runtime_source_unmodified": true
+    }
+  },
+  "all_constituent_snapshots_match_qualified_git": true,
+  "method": "I run git apply --check --index --verbose on each exact Git-generated JSON patch; this checks source and index without applying edits. Hunk headers include three context lines before changed lines; no base offset is reported.",
+  "runtime_edits_applied": false,
+  "native_execution": false
+}
