@@ -1,0 +1,41 @@
+{
+  "kind": "symbol-index-isolation",
+  "cwd": "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+  "head": "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "started_at": "2026-12-04T00:47:25.730229+00:00",
+  "seconds": 31.91824935300974,
+  "pid": 3947294,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "c94ed8eca9d069f5588ea28a4548a94ec0359d38ad2a7893b9cbc995aeab1701",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "tests/test_env_symbol_index.c": "44c01e08baa9d147f1378b5349591e8024dd9407beda636e5fd6297c1c0656da",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/eval.c": "b492fcd3ba10273ca04bd83db19d343c7a7284bda0418f3c2dd10e5e87724538",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31",
+    ".github/workflows/string-builtin-operands.yml": "9a54d9b857175a8ab962719cc2e08fd01658ea5da3b7c8ed968a915ad9d4220c",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/proposal.md": "8308d460b9306398e9cc11012a42b92ea33cbfdf37df05be4e272ad58a1e6adb",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/source-controls.json": "66d3bbe7b90dd400c9bc0b6df09622feb5dea7dea25036b7e8d892ce5397e8bb"
+  },
+  "source_before_sha256": {
+    "tests/test_env_symbol_index.c": "44c01e08baa9d147f1378b5349591e8024dd9407beda636e5fd6297c1c0656da",
+    "src/env.c": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+    "src/eval.c": "b492fcd3ba10273ca04bd83db19d343c7a7284bda0418f3c2dd10e5e87724538",
+    "Makefile.gnu": "b126d4aa9b2a71bc9fe19b070018b3e1ce3c24771c1eb3228d52669589294c31",
+    ".github/workflows/string-builtin-operands.yml": "9a54d9b857175a8ab962719cc2e08fd01658ea5da3b7c8ed968a915ad9d4220c",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/proposal.md": "8308d460b9306398e9cc11012a42b92ea33cbfdf37df05be4e272ad58a1e6adb",
+    "docs/evidence/symbol-index-reclaim-1339-20261203/source-controls.json": "66d3bbe7b90dd400c9bc0b6df09622feb5dea7dea25036b7e8d892ce5397e8bb"
+  },
+  "sources_unchanged": true
+}

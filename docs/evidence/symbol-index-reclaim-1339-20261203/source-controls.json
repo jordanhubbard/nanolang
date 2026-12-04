@@ -1,0 +1,14 @@
+{
+  "parent": "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "original_sha256": "709305807e22b6f8b9ad1a07de5ae1ced5fd2ae137243def44b46e9fdd9c908b",
+  "fixed_sha256": "44c01e08baa9d147f1378b5349591e8024dd9407beda636e5fd6297c1c0656da",
+  "original_bytes_recovered": true,
+  "all_original_assertions_preserved": true,
+  "only_added_line": "    free(reclaim.pending);",
+  "focused_run": 47231697565,
+  "focused_source": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "focused_receipts_commit": "22aa58b7f5c",
+  "isolated_head_qualified": false,
+  "runtime_changes": false,
+  "native_product_execution": false
+}
