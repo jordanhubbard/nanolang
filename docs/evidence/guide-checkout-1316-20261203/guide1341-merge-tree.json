@@ -1,0 +1,10 @@
+{
+  "pr": 1341,
+  "branch_head": "3c194c5d595f1e6b680751df3b4e94e9deef0719",
+  "event_merge_commit": "bf4f5d6c0a7ecc86b5998725b9dca8d01b08b7c6",
+  "base": "dc25038ca2c07f38bc514f1ea78998b95d7f409b",
+  "tree": "6e9c74fcf6c6e6536421deda5304004f1017bf19",
+  "same_tree": true,
+  "qualified": false,
+  "scope": "I bind the default PR merge checkout to the exact proposed tree; the commits are distinct."
+}

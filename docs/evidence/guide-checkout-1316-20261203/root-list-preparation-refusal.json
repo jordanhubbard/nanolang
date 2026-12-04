@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "accepted": false,
+  "error": "I updated the workflow to eight roots before the scripted checker edit stopped at its literal-match guard; the old three-root checker refused the new workflow.",
+  "correction": "I assign the exact eight-root checker constant explicitly and preserve its original closure/hash assertions.",
+  "hosted_guide_run_started": false,
+  "native_product_execution": false
+}
