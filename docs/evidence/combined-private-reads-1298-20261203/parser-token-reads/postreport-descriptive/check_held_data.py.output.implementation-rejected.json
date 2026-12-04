@@ -1,0 +1,320 @@
+{
+  "kind": "held_writer_data_build_inverse_controls",
+  "count": 77,
+  "controls": [
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes None",
+      "passed": true
+    },
+    {
+      "name": "actual public tick produces exact two refusal entries",
+      "passed": true
+    },
+    {
+      "name": "no ordinary Popen poll before group cleanup",
+      "passed": true
+    },
+    {
+      "name": "single reserved group action",
+      "passed": true
+    },
+    {
+      "name": "controlled parent reaps exit0 after forced group cleanup",
+      "passed": true
+    },
+    {
+      "name": "held expected lifecycle and refusal bind",
+      "passed": true
+    },
+    {
+      "name": "native notice is retained independently",
+      "passed": true
+    },
+    {
+      "name": "fixed observed drain deadline",
+      "passed": true
+    },
+    {
+      "name": "all retained bytes/protocol/queries bind",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no extra expected cleanup",
+      "passed": true
+    },
+    {
+      "name": "expected absence attempt count",
+      "passed": true
+    },
+    {
+      "name": "named zombie outcome never relabeled complete",
+      "passed": true
+    },
+    {
+      "name": "all non-held queries have no exit refusals",
+      "passed": true
+    },
+    {
+      "name": "exact guard schema",
+      "passed": true
+    },
+    {
+      "name": "reserved leader lookup fallback explicit",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before/after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim kill_causation_established",
+      "passed": true
+    },
+    {
+      "name": "false claim kernel_delivery_bound_established",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "raw query header shares exact original checks",
+      "passed": true
+    },
+    {
+      "name": "entire identity source inverse",
+      "passed": true
+    },
+    {
+      "name": "default query collector whole-function inverse",
+      "passed": true
+    },
+    {
+      "name": "prior collector module prefix remains exact",
+      "passed": true
+    },
+    {
+      "name": "original default two-helper body inverse",
+      "passed": true
+    },
+    {
+      "name": "complete held executed/design/inverse input closure listed",
+      "passed": true
+    },
+    {
+      "name": "actual complete held/tick design binding verifies",
+      "passed": true
+    },
+    {
+      "name": "detached parent/writer live baseline",
+      "passed": true
+    },
+    {
+      "name": "strict post-reap absence baseline",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses parent first_bsd.result",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses parent second_bsd.expected_size",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses parent usage.errno",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses parent path.errno",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses parent first_bsd.pid",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses child first_bsd.result",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses child second_bsd.expected_size",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses child usage.errno",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses child path.errno",
+      "passed": true
+    },
+    {
+      "name": "strict absence refuses child first_bsd.pid",
+      "passed": true
+    },
+    {
+      "name": "detached topology refuses parent.first_bsd.status",
+      "passed": true
+    },
+    {
+      "name": "detached topology refuses parent.second_bsd.start_seconds",
+      "passed": true
+    },
+    {
+      "name": "detached topology refuses child.first_bsd.ppid",
+      "passed": true
+    },
+    {
+      "name": "detached topology refuses child.usage.start_absolute",
+      "passed": true
+    },
+    {
+      "name": "detached topology refuses helper_ppid",
+      "passed": true
+    },
+    {
+      "name": "detached topology refuses state_constants.SZOMB",
+      "passed": true
+    },
+    {
+      "name": "detached helper returncode rederived",
+      "passed": true
+    },
+    {
+      "name": "mixed zombie/ESRCH packet remains terminal",
+      "passed": true
+    },
+    {
+      "name": "new helper build traverses real owner/Popen label validation",
+      "passed": true
+    },
+    {
+      "name": "new helper source/header/resource closure",
+      "passed": true
+    },
+    {
+      "name": "new helper build preserves strict target flags",
+      "passed": true
+    },
+    {
+      "name": "new helper synthetic image bytes bind",
+      "passed": true
+    },
+    {
+      "name": "prepare merges all three helpers before retention",
+      "passed": true
+    },
+    {
+      "name": "merged held helper bytes retained",
+      "passed": true
+    },
+    {
+      "name": "positive prepare remains only a modeled source flow",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed held-writer-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed held-writer-contract.md",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed held-writer-clarifications.md",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed identity.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed native-controller.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed controller-io.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed held-pre-source-pins.json",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed held-writer-tick-clarification.md",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed current-postreport-held-writer-tick-design-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed current-postreport-held-writer-tick-design-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed current-postreport-held-writer-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "held binding refuses changed current-postreport-held-writer-design-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "held indirect output refuses before owner",
+      "passed": true
+    },
+    {
+      "name": "invalid held path creates no owner",
+      "passed": true
+    }
+  ],
+  "source_provider_resource_tool_admission_mocked_for_prepare": true,
+  "compiler_output_synthetic": true,
+  "real_pipe_owner_IO": true,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}

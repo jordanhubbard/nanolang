@@ -1,0 +1,1445 @@
+{
+  "kind": "native_held_components_source_data_replay",
+  "runs": [
+    {
+      "script": "check_process_pump.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.07126952899852768,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.18520048999926075,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.10300803900463507,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5941760760033503,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.26260405700304545,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 2.0224954659934156,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.11371247700299136,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.07089192399871536,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 57,
+      "seconds": 25.233289599011187,
+      "stdout_bytes": 6767,
+      "stdout_sha256": "95316ebde21345d174e81374198ec777e1b361373d8c5d0bb6bc209ce771a238",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_product_controller.json"
+    },
+    {
+      "script": "check_publication.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.09381985798245296,
+      "stdout_bytes": 2926,
+      "stdout_sha256": "11e592b65151b2c2c928451cdd5168378b09e27ef37960b726dadff31dc49158",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_publication.json"
+    },
+    {
+      "script": "check_native_admission.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 53,
+      "seconds": 0.10731404699617997,
+      "stdout_bytes": 5105,
+      "stdout_sha256": "778fc730d019708b6cafdce0be4909fb030ff01d4d358bfbabec6764e36809a8",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_native_admission.json"
+    },
+    {
+      "script": "check_native_controller.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 66,
+      "seconds": 1.0154464610095602,
+      "stdout_bytes": 6844,
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_native_controller.json"
+    },
+    {
+      "script": "check_native_live_control.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 17,
+      "seconds": 0.44012054699123837,
+      "stdout_bytes": 1741,
+      "stdout_sha256": "cb7b736dc25bfa5e83df5bdd9b860c5a70c33fcde0460883ae389aa8d2d07ff7",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_native_live_control.json"
+    },
+    {
+      "script": "check_native_identity_controls.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 133,
+      "seconds": 0.38158371098688804,
+      "stdout_bytes": 11730,
+      "stdout_sha256": "9d0bee066782d7b28f3f353d00d19ce7c5f3f4b23b63ab899a135c4ab023f825",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_native_identity_controls.json"
+    },
+    {
+      "script": "check_native_alarm_control.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 214,
+      "seconds": 1.5282366940227803,
+      "stdout_bytes": 19010,
+      "stdout_sha256": "22617118065e683a478d73bfb0fc5537cf599bdcccfcfac54e636c81156771bc",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_native_alarm_control.json"
+    },
+    {
+      "script": "check_alarm_data.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 135,
+      "seconds": 0.3858543300011661,
+      "stdout_bytes": 13380,
+      "stdout_sha256": "058be50a0f937cecf34551f8f4681290f14e213b643aec5f2320dcf616781c5f",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_alarm_data.json"
+    },
+    {
+      "script": "check_native_forced_control.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 261,
+      "seconds": 1.0612845050054602,
+      "stdout_bytes": 23367,
+      "stdout_sha256": "9675bda641736cc9092b6bc58553b24274e648ac2213633c5abf01d426bc232e",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_native_forced_control.json"
+    },
+    {
+      "script": "check_forced_data.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 148,
+      "seconds": 0.3212878100166563,
+      "stdout_bytes": 14500,
+      "stdout_sha256": "5e3fd5d8c5635d6a6c29c041677e1b71762cb2be33b139551c67a6a014c45e3e",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_forced_data.json"
+    },
+    {
+      "script": "check_native_held_writer.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 313,
+      "seconds": 4.865707835007925,
+      "stdout_bytes": 27777,
+      "stdout_sha256": "500c044acb956ff245f8e200c6ecf0c75c16ff6b6ff0bc901b3043226e47c905",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_native_held_writer.json"
+    },
+    {
+      "script": "check_held_data.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 83,
+      "seconds": 1.6586644999915734,
+      "stdout_bytes": 8372,
+      "stdout_sha256": "c4af1270294647cba1c2b6efd1a8fd2adafb81fa28d534d34ca646e5f75c4728",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_held_data.json"
+    },
+    {
+      "script": "check_identity.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 83,
+      "seconds": 0.04651370699866675,
+      "stdout_bytes": 7328,
+      "stdout_sha256": "625fc1446f6497b65585934e48b1669c2d36e1495b551cf76388e511801498c5",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_identity.json"
+    },
+    {
+      "script": "check_fixture_states.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 88,
+      "seconds": 0.0476866030076053,
+      "stdout_bytes": 8383,
+      "stdout_sha256": "e68e38eae11fd59a530cdb2c31b7f395dc8061871fcee5533c3ae3416bfbe527",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_fixture_states.json"
+    },
+    {
+      "script": "check_fixture_protocol.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 91,
+      "seconds": 0.04859247099375352,
+      "stdout_bytes": 7686,
+      "stdout_sha256": "4f76fb3e64cc80cecd16242afc51591146136a071ee9af0ef0ef3d81c501d809",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_fixture_protocol.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.23791387199889868,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.13103338499786332,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.1139701220090501,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.08363739401102066,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.37146997899981216,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.11855839399504475,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python315-check_phase_window.json"
+    },
+    {
+      "script": "check_process_pump.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.055302421998931095,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.12223722998169251,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.10100171598605812,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5777564000163693,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.2361020219977945,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 2.9121272299962584,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.11720930298906751,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.06930613698204979,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 57,
+      "seconds": 33.95412958099041,
+      "stdout_bytes": 6767,
+      "stdout_sha256": "95316ebde21345d174e81374198ec777e1b361373d8c5d0bb6bc209ce771a238",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_product_controller.json"
+    },
+    {
+      "script": "check_publication.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.14646106501459144,
+      "stdout_bytes": 2926,
+      "stdout_sha256": "11e592b65151b2c2c928451cdd5168378b09e27ef37960b726dadff31dc49158",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_publication.json"
+    },
+    {
+      "script": "check_native_admission.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 53,
+      "seconds": 0.08035961599671282,
+      "stdout_bytes": 5105,
+      "stdout_sha256": "778fc730d019708b6cafdce0be4909fb030ff01d4d358bfbabec6764e36809a8",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_native_admission.json"
+    },
+    {
+      "script": "check_native_controller.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 66,
+      "seconds": 1.3043677060049959,
+      "stdout_bytes": 6844,
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_native_controller.json"
+    },
+    {
+      "script": "check_native_live_control.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 17,
+      "seconds": 0.44568569600232877,
+      "stdout_bytes": 1741,
+      "stdout_sha256": "cb7b736dc25bfa5e83df5bdd9b860c5a70c33fcde0460883ae389aa8d2d07ff7",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_native_live_control.json"
+    },
+    {
+      "script": "check_native_identity_controls.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 133,
+      "seconds": 0.2898825330194086,
+      "stdout_bytes": 11730,
+      "stdout_sha256": "9d0bee066782d7b28f3f353d00d19ce7c5f3f4b23b63ab899a135c4ab023f825",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_native_identity_controls.json"
+    },
+    {
+      "script": "check_native_alarm_control.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 214,
+      "seconds": 1.6710845699999481,
+      "stdout_bytes": 19010,
+      "stdout_sha256": "22617118065e683a478d73bfb0fc5537cf599bdcccfcfac54e636c81156771bc",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_native_alarm_control.json"
+    },
+    {
+      "script": "check_alarm_data.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 135,
+      "seconds": 0.40116933098761365,
+      "stdout_bytes": 13380,
+      "stdout_sha256": "058be50a0f937cecf34551f8f4681290f14e213b643aec5f2320dcf616781c5f",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_alarm_data.json"
+    },
+    {
+      "script": "check_native_forced_control.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 261,
+      "seconds": 1.3727330349793192,
+      "stdout_bytes": 23367,
+      "stdout_sha256": "9675bda641736cc9092b6bc58553b24274e648ac2213633c5abf01d426bc232e",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_native_forced_control.json"
+    },
+    {
+      "script": "check_forced_data.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 148,
+      "seconds": 0.27715374701074325,
+      "stdout_bytes": 14500,
+      "stdout_sha256": "5e3fd5d8c5635d6a6c29c041677e1b71762cb2be33b139551c67a6a014c45e3e",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_forced_data.json"
+    },
+    {
+      "script": "check_native_held_writer.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 313,
+      "seconds": 7.294880799978273,
+      "stdout_bytes": 27777,
+      "stdout_sha256": "500c044acb956ff245f8e200c6ecf0c75c16ff6b6ff0bc901b3043226e47c905",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_native_held_writer.json"
+    },
+    {
+      "script": "check_held_data.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 83,
+      "seconds": 1.949191677995259,
+      "stdout_bytes": 8372,
+      "stdout_sha256": "c4af1270294647cba1c2b6efd1a8fd2adafb81fa28d534d34ca646e5f75c4728",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_held_data.json"
+    },
+    {
+      "script": "check_identity.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 83,
+      "seconds": 0.04806050899787806,
+      "stdout_bytes": 7328,
+      "stdout_sha256": "625fc1446f6497b65585934e48b1669c2d36e1495b551cf76388e511801498c5",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_identity.json"
+    },
+    {
+      "script": "check_fixture_states.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 88,
+      "seconds": 0.05824961100006476,
+      "stdout_bytes": 8383,
+      "stdout_sha256": "e68e38eae11fd59a530cdb2c31b7f395dc8061871fcee5533c3ae3416bfbe527",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_fixture_states.json"
+    },
+    {
+      "script": "check_fixture_protocol.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 91,
+      "seconds": 0.060681067989207804,
+      "stdout_bytes": 7686,
+      "stdout_sha256": "4f76fb3e64cc80cecd16242afc51591146136a071ee9af0ef0ef3d81c501d809",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_fixture_protocol.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.18773896401398815,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.09380588002386503,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.10115367901744321,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.05550846800906584,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.3463886429963168,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.07762028000433929,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-python312-check_phase_window.json"
+    },
+    {
+      "script": "check_process_pump.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.05303305698907934,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.2677869730105158,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.07805281400214881,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5900080790161155,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.3998231609875802,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 1.8946069880039431,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.22945547898416407,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.2382358250033576,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 57,
+      "seconds": 26.065545772988116,
+      "stdout_bytes": 6767,
+      "stdout_sha256": "95316ebde21345d174e81374198ec777e1b361373d8c5d0bb6bc209ce771a238",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_product_controller.json"
+    },
+    {
+      "script": "check_publication.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.28525686901411973,
+      "stdout_bytes": 2926,
+      "stdout_sha256": "11e592b65151b2c2c928451cdd5168378b09e27ef37960b726dadff31dc49158",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_publication.json"
+    },
+    {
+      "script": "check_native_admission.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 53,
+      "seconds": 0.24046842299867421,
+      "stdout_bytes": 5105,
+      "stdout_sha256": "778fc730d019708b6cafdce0be4909fb030ff01d4d358bfbabec6764e36809a8",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_native_admission.json"
+    },
+    {
+      "script": "check_native_controller.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 66,
+      "seconds": 0.959050245990511,
+      "stdout_bytes": 6844,
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_native_controller.json"
+    },
+    {
+      "script": "check_native_live_control.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 17,
+      "seconds": 0.6209142429870553,
+      "stdout_bytes": 1741,
+      "stdout_sha256": "cb7b736dc25bfa5e83df5bdd9b860c5a70c33fcde0460883ae389aa8d2d07ff7",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_native_live_control.json"
+    },
+    {
+      "script": "check_native_identity_controls.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 133,
+      "seconds": 0.5599619099812116,
+      "stdout_bytes": 11730,
+      "stdout_sha256": "9d0bee066782d7b28f3f353d00d19ce7c5f3f4b23b63ab899a135c4ab023f825",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_native_identity_controls.json"
+    },
+    {
+      "script": "check_native_alarm_control.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 214,
+      "seconds": 1.5379792309831828,
+      "stdout_bytes": 19010,
+      "stdout_sha256": "22617118065e683a478d73bfb0fc5537cf599bdcccfcfac54e636c81156771bc",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_native_alarm_control.json"
+    },
+    {
+      "script": "check_alarm_data.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 135,
+      "seconds": 0.5506748360057827,
+      "stdout_bytes": 13380,
+      "stdout_sha256": "058be50a0f937cecf34551f8f4681290f14e213b643aec5f2320dcf616781c5f",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_alarm_data.json"
+    },
+    {
+      "script": "check_native_forced_control.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 261,
+      "seconds": 1.228915726998821,
+      "stdout_bytes": 23367,
+      "stdout_sha256": "9675bda641736cc9092b6bc58553b24274e648ac2213633c5abf01d426bc232e",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_native_forced_control.json"
+    },
+    {
+      "script": "check_forced_data.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 148,
+      "seconds": 0.5119705699908081,
+      "stdout_bytes": 14500,
+      "stdout_sha256": "5e3fd5d8c5635d6a6c29c041677e1b71762cb2be33b139551c67a6a014c45e3e",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_forced_data.json"
+    },
+    {
+      "script": "check_native_held_writer.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 313,
+      "seconds": 4.843165478989249,
+      "stdout_bytes": 27777,
+      "stdout_sha256": "500c044acb956ff245f8e200c6ecf0c75c16ff6b6ff0bc901b3043226e47c905",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_native_held_writer.json"
+    },
+    {
+      "script": "check_held_data.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 83,
+      "seconds": 1.6758017159882002,
+      "stdout_bytes": 8372,
+      "stdout_sha256": "c4af1270294647cba1c2b6efd1a8fd2adafb81fa28d534d34ca646e5f75c4728",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_held_data.json"
+    },
+    {
+      "script": "check_identity.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 83,
+      "seconds": 0.07909698400180787,
+      "stdout_bytes": 7328,
+      "stdout_sha256": "625fc1446f6497b65585934e48b1669c2d36e1495b551cf76388e511801498c5",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_identity.json"
+    },
+    {
+      "script": "check_fixture_states.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 88,
+      "seconds": 0.05607347999466583,
+      "stdout_bytes": 8383,
+      "stdout_sha256": "e68e38eae11fd59a530cdb2c31b7f395dc8061871fcee5533c3ae3416bfbe527",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_fixture_states.json"
+    },
+    {
+      "script": "check_fixture_protocol.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 91,
+      "seconds": 0.06540674599818885,
+      "stdout_bytes": 7686,
+      "stdout_sha256": "4f76fb3e64cc80cecd16242afc51591146136a071ee9af0ef0ef3d81c501d809",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_fixture_protocol.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.33360868599265814,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.2940629860095214,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.3144266929884907,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.2327736569859553,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.36231501898146234,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.10332144697895274,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "output_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/native-held-optimized-check_phase_window.json"
+    }
+  ],
+  "source_before_sha256": {
+    "held_writer.py": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465",
+    "detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+    "owned_held_writer.c": "781d6cbd16a71994ad51d8f66087aaa239da1b271013a039019eed10d76f9d5b",
+    "forced_sampler.py": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325",
+    "sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+    "death_sampler.py": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df",
+    "fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "guard_commands.py": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+    "native_controller.py": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+    "native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "product_controller.py": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+    "check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "check_finalized_window.py": "c84ae1ed7b5fab85614b2695b7231d7aeef54b86076640390fb694ae6cacfaba",
+    "check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "check_observer_file.py": "274bd6aa84e97d3cbf29d5550b1aa937de3c7e00148e19d647708fb549683c15",
+    "check_product_controller.py": "ad680e23e6ff1545e29bde6779c6b680eed9f1f4bf3d7d053761845f80881c1d",
+    "check_publication.py": "6f356effd0088493c0bb62d42670f07c61a186c7c765884c27423cb9b5c64487",
+    "check_native_admission.py": "c829dfcb557608f52c30492c5500aece4bb208d4d009f7958a72f19e4e564223",
+    "check_native_controller.py": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "check_native_live_control.py": "1e3110a5da323c9524c872cb7d2c16da6681d305d51a74ad3db45d42032a5384",
+    "check_native_identity_controls.py": "bc7ead02bfa39cead3e0c45f19468e26180a0f6b99af3bf7ca97532927b9de8d",
+    "check_native_alarm_control.py": "823bf8affc6684baf9015874d8f4635bf590f3e5f79552f1235c8a908dad4e55",
+    "check_alarm_data.py": "f41d72d70b55daccbde4803ed32135da04a8f6b50edd0fe64c626d83106d3a2b",
+    "check_native_forced_control.py": "0315bc17953e90b6cf9a89564953ee5d4ed693b15bf5b8ec3f897867f24b24ef",
+    "check_forced_data.py": "e4eb16ad522b8a5694699229a24bd555e938579fc57c12e274b776b8d5bf2993",
+    "check_native_held_writer.py": "3715ea4991980168a2618c74bb6f5e821293b61bcf5c1b8945d51cf793adb6a1",
+    "check_held_data.py": "e1d85613a119c5df84fe1117b98d23cd643d3294391c3119dfca5919c304e6bc",
+    "check_identity.py": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+    "check_fixture_states.py": "be18703710a61b4c720c62537447b84fd5109586aa227cf89115ad42e079e768",
+    "check_fixture_protocol.py": "7d23feb2e74815ca68d49a282b4b4a52bc34d62430aededb574ccfda5d542912",
+    "check_forensic_finalization.py": "a326d9cc15807be98c58ff676f4956db948f846eacc22c6ff46486b0dcd22307",
+    "check_teardown_deadline.py": "7927f65c9f729a4896a371ad10e956d523ba1231cd054bddb05bf71293b6dc6c",
+    "check_publication_cancel.py": "21d0ff3d5de2e993d7eee87a3360f86ae96545cd02c5c86fbee8553f553effe5",
+    "check_exit_notice.py": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb",
+    "check_exit_window.py": "5992e4a561356976be3730363fd02115997dd0f2677c4668d17122ee915db964",
+    "check_phase_window.py": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041"
+  },
+  "source_after_sha256": {
+    "held_writer.py": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465",
+    "detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+    "owned_held_writer.c": "781d6cbd16a71994ad51d8f66087aaa239da1b271013a039019eed10d76f9d5b",
+    "forced_sampler.py": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325",
+    "sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+    "death_sampler.py": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df",
+    "fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "guard_commands.py": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+    "native_controller.py": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+    "native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "product_controller.py": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+    "check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "check_finalized_window.py": "c84ae1ed7b5fab85614b2695b7231d7aeef54b86076640390fb694ae6cacfaba",
+    "check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "check_observer_file.py": "274bd6aa84e97d3cbf29d5550b1aa937de3c7e00148e19d647708fb549683c15",
+    "check_product_controller.py": "ad680e23e6ff1545e29bde6779c6b680eed9f1f4bf3d7d053761845f80881c1d",
+    "check_publication.py": "6f356effd0088493c0bb62d42670f07c61a186c7c765884c27423cb9b5c64487",
+    "check_native_admission.py": "c829dfcb557608f52c30492c5500aece4bb208d4d009f7958a72f19e4e564223",
+    "check_native_controller.py": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "check_native_live_control.py": "1e3110a5da323c9524c872cb7d2c16da6681d305d51a74ad3db45d42032a5384",
+    "check_native_identity_controls.py": "bc7ead02bfa39cead3e0c45f19468e26180a0f6b99af3bf7ca97532927b9de8d",
+    "check_native_alarm_control.py": "823bf8affc6684baf9015874d8f4635bf590f3e5f79552f1235c8a908dad4e55",
+    "check_alarm_data.py": "f41d72d70b55daccbde4803ed32135da04a8f6b50edd0fe64c626d83106d3a2b",
+    "check_native_forced_control.py": "0315bc17953e90b6cf9a89564953ee5d4ed693b15bf5b8ec3f897867f24b24ef",
+    "check_forced_data.py": "e4eb16ad522b8a5694699229a24bd555e938579fc57c12e274b776b8d5bf2993",
+    "check_native_held_writer.py": "3715ea4991980168a2618c74bb6f5e821293b61bcf5c1b8945d51cf793adb6a1",
+    "check_held_data.py": "e1d85613a119c5df84fe1117b98d23cd643d3294391c3119dfca5919c304e6bc",
+    "check_identity.py": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+    "check_fixture_states.py": "be18703710a61b4c720c62537447b84fd5109586aa227cf89115ad42e079e768",
+    "check_fixture_protocol.py": "7d23feb2e74815ca68d49a282b4b4a52bc34d62430aededb574ccfda5d542912",
+    "check_forensic_finalization.py": "a326d9cc15807be98c58ff676f4956db948f846eacc22c6ff46486b0dcd22307",
+    "check_teardown_deadline.py": "7927f65c9f729a4896a371ad10e956d523ba1231cd054bddb05bf71293b6dc6c",
+    "check_publication_cancel.py": "21d0ff3d5de2e993d7eee87a3360f86ae96545cd02c5c86fbee8553f553effe5",
+    "check_exit_notice.py": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb",
+    "check_exit_window.py": "5992e4a561356976be3730363fd02115997dd0f2677c4668d17122ee915db964",
+    "check_phase_window.py": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041"
+  },
+  "sources_unchanged": true,
+  "native_execution": false,
+  "descriptive_raw_report_valid": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

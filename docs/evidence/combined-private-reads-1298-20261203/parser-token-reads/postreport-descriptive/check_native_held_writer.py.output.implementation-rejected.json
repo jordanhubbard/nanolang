@@ -1,0 +1,976 @@
+{
+  "kind": "held_writer_public_tick_body_pipe_models",
+  "count": 241,
+  "controls": [
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes None",
+      "passed": true
+    },
+    {
+      "name": "actual public tick produces exact two refusal entries",
+      "passed": true
+    },
+    {
+      "name": "no ordinary Popen poll before group cleanup",
+      "passed": true
+    },
+    {
+      "name": "single reserved group action",
+      "passed": true
+    },
+    {
+      "name": "controlled parent reaps exit0 after forced group cleanup",
+      "passed": true
+    },
+    {
+      "name": "held expected lifecycle and refusal bind",
+      "passed": true
+    },
+    {
+      "name": "native notice is retained independently",
+      "passed": true
+    },
+    {
+      "name": "fixed observed drain deadline",
+      "passed": true
+    },
+    {
+      "name": "all retained bytes/protocol/queries bind",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no extra expected cleanup",
+      "passed": true
+    },
+    {
+      "name": "expected absence attempt count",
+      "passed": true
+    },
+    {
+      "name": "named zombie outcome never relabeled complete",
+      "passed": true
+    },
+    {
+      "name": "all non-held queries have no exit refusals",
+      "passed": true
+    },
+    {
+      "name": "exact guard schema",
+      "passed": true
+    },
+    {
+      "name": "reserved leader lookup fallback explicit",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before/after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim kill_causation_established",
+      "passed": true
+    },
+    {
+      "name": "false claim kernel_delivery_bound_established",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes None",
+      "passed": true
+    },
+    {
+      "name": "actual public tick produces exact two refusal entries",
+      "passed": true
+    },
+    {
+      "name": "no ordinary Popen poll before group cleanup",
+      "passed": true
+    },
+    {
+      "name": "single reserved group action",
+      "passed": true
+    },
+    {
+      "name": "controlled parent reaps exit0 after forced group cleanup",
+      "passed": true
+    },
+    {
+      "name": "held expected lifecycle and refusal bind",
+      "passed": true
+    },
+    {
+      "name": "native notice is retained independently",
+      "passed": true
+    },
+    {
+      "name": "fixed observed drain deadline",
+      "passed": true
+    },
+    {
+      "name": "all retained bytes/protocol/queries bind",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no extra expected cleanup",
+      "passed": true
+    },
+    {
+      "name": "expected absence attempt count",
+      "passed": true
+    },
+    {
+      "name": "named zombie outcome never relabeled complete",
+      "passed": true
+    },
+    {
+      "name": "all non-held queries have no exit refusals",
+      "passed": true
+    },
+    {
+      "name": "exact guard schema",
+      "passed": true
+    },
+    {
+      "name": "reserved leader lookup fallback explicit",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before/after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim kill_causation_established",
+      "passed": true
+    },
+    {
+      "name": "false claim kernel_delivery_bound_established",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes None",
+      "passed": true
+    },
+    {
+      "name": "actual public tick produces exact two refusal entries",
+      "passed": true
+    },
+    {
+      "name": "no ordinary Popen poll before group cleanup",
+      "passed": true
+    },
+    {
+      "name": "single reserved group action",
+      "passed": true
+    },
+    {
+      "name": "controlled parent reaps exit0 after forced group cleanup",
+      "passed": true
+    },
+    {
+      "name": "held expected lifecycle and refusal bind",
+      "passed": true
+    },
+    {
+      "name": "native notice is retained independently",
+      "passed": true
+    },
+    {
+      "name": "fixed observed drain deadline",
+      "passed": true
+    },
+    {
+      "name": "all retained bytes/protocol/queries bind",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no extra expected cleanup",
+      "passed": true
+    },
+    {
+      "name": "expected absence attempt count",
+      "passed": true
+    },
+    {
+      "name": "named zombie outcome never relabeled complete",
+      "passed": true
+    },
+    {
+      "name": "all non-held queries have no exit refusals",
+      "passed": true
+    },
+    {
+      "name": "exact guard schema",
+      "passed": true
+    },
+    {
+      "name": "reserved leader lookup fallback explicit",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before/after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim kill_causation_established",
+      "passed": true
+    },
+    {
+      "name": "false claim kernel_delivery_bound_established",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes None",
+      "passed": true
+    },
+    {
+      "name": "actual public tick produces exact two refusal entries",
+      "passed": true
+    },
+    {
+      "name": "no ordinary Popen poll before group cleanup",
+      "passed": true
+    },
+    {
+      "name": "single reserved group action",
+      "passed": true
+    },
+    {
+      "name": "controlled parent reaps exit0 after forced group cleanup",
+      "passed": true
+    },
+    {
+      "name": "held expected lifecycle and refusal bind",
+      "passed": true
+    },
+    {
+      "name": "native notice is retained independently",
+      "passed": true
+    },
+    {
+      "name": "fixed observed drain deadline",
+      "passed": true
+    },
+    {
+      "name": "all retained bytes/protocol/queries bind",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no extra expected cleanup",
+      "passed": true
+    },
+    {
+      "name": "expected absence attempt count",
+      "passed": true
+    },
+    {
+      "name": "named zombie outcome never relabeled complete",
+      "passed": true
+    },
+    {
+      "name": "all non-held queries have no exit refusals",
+      "passed": true
+    },
+    {
+      "name": "exact guard schema",
+      "passed": true
+    },
+    {
+      "name": "reserved leader lookup fallback explicit",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before/after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim kill_causation_established",
+      "passed": true
+    },
+    {
+      "name": "false claim kernel_delivery_bound_established",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes leader-absent",
+      "passed": true
+    },
+    {
+      "name": "actual public tick produces exact two refusal entries",
+      "passed": true
+    },
+    {
+      "name": "no ordinary Popen poll before group cleanup",
+      "passed": true
+    },
+    {
+      "name": "single reserved group action",
+      "passed": true
+    },
+    {
+      "name": "controlled parent reaps exit0 after forced group cleanup",
+      "passed": true
+    },
+    {
+      "name": "held expected lifecycle and refusal bind",
+      "passed": true
+    },
+    {
+      "name": "native notice is retained independently",
+      "passed": true
+    },
+    {
+      "name": "fixed observed drain deadline",
+      "passed": true
+    },
+    {
+      "name": "all retained bytes/protocol/queries bind",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no extra expected cleanup",
+      "passed": true
+    },
+    {
+      "name": "expected absence attempt count",
+      "passed": true
+    },
+    {
+      "name": "named zombie outcome never relabeled complete",
+      "passed": true
+    },
+    {
+      "name": "all non-held queries have no exit refusals",
+      "passed": true
+    },
+    {
+      "name": "exact guard schema",
+      "passed": true
+    },
+    {
+      "name": "reserved leader lookup fallback explicit",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before/after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim kill_causation_established",
+      "passed": true
+    },
+    {
+      "name": "false claim kernel_delivery_bound_established",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes no-notice",
+      "passed": true
+    },
+    {
+      "name": "intended held failure no-notice",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes foreign-notice",
+      "passed": true
+    },
+    {
+      "name": "intended held failure foreign-notice",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes early-eof",
+      "passed": true
+    },
+    {
+      "name": "intended held failure early-eof",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes parent-live",
+      "passed": true
+    },
+    {
+      "name": "intended held failure parent-live",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes not-adopted",
+      "passed": true
+    },
+    {
+      "name": "intended held failure not-adopted",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes generation",
+      "passed": true
+    },
+    {
+      "name": "intended held failure generation",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes wrong-group",
+      "passed": true
+    },
+    {
+      "name": "intended held failure wrong-group",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "held unresolved state is strongly fatal",
+      "passed": true
+    },
+    {
+      "name": "held fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes wrong-reap",
+      "passed": true
+    },
+    {
+      "name": "intended held failure wrong-reap",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes coverage-gap",
+      "passed": true
+    },
+    {
+      "name": "intended held failure coverage-gap",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes absence-live",
+      "passed": true
+    },
+    {
+      "name": "intended held failure absence-live",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "held unresolved state is strongly fatal",
+      "passed": true
+    },
+    {
+      "name": "held fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes absence-transition",
+      "passed": true
+    },
+    {
+      "name": "intended held failure absence-transition",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "held unresolved state is strongly fatal",
+      "passed": true
+    },
+    {
+      "name": "held fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes absent-group",
+      "passed": true
+    },
+    {
+      "name": "intended held failure absent-group",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "held unresolved state is strongly fatal",
+      "passed": true
+    },
+    {
+      "name": "held fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes held-cleanup",
+      "passed": true
+    },
+    {
+      "name": "intended held failure held-cleanup",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "held unresolved state is strongly fatal",
+      "passed": true
+    },
+    {
+      "name": "held fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes held-cleanup-cancel",
+      "passed": true
+    },
+    {
+      "name": "intended held failure held-cleanup-cancel",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "held unresolved state is strongly fatal",
+      "passed": true
+    },
+    {
+      "name": "held fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes status-file",
+      "passed": true
+    },
+    {
+      "name": "intended held failure status-file",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes dirty-query",
+      "passed": true
+    },
+    {
+      "name": "intended held failure dirty-query",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes pending-close",
+      "passed": true
+    },
+    {
+      "name": "intended held failure pending-close",
+      "passed": true
+    },
+    {
+      "name": "held failure retains actual manifest",
+      "passed": true
+    }
+  ],
+  "all_Popen_packets_queues_signals_modeled": true,
+  "real_pipe_IO": true,
+  "prepared_context_stubbed": true,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}

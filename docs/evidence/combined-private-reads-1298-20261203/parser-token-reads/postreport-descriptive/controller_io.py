@@ -247,8 +247,8 @@ class OwnedFixture:
             raise
 
 
-def collect_query(pump, label, query_executable, *, parent_pid, child_pid, executable,
-                  cwd, env, deadline_ns, watched=(),allow_stderr=()):
+def _collect_query(pump, label, query_executable, *, parent_pid, child_pid, executable,
+                  cwd, env, deadline_ns, watched=(),allow_stderr=(),cleanup_drain=False):
     """I collect raw native-query bytes and independent context without judging state.
 
     Live and negative-state consumers must validate these bytes themselves.
@@ -270,7 +270,11 @@ def collect_query(pump, label, query_executable, *, parent_pid, child_pid, execu
     require(capture.now_ns() < deadline_ns, "I refuse a late native query launch")
     outer_start = capture.now_ns()
     row = pump.spawn(label,[str(query_executable),str(parent_pid),str(child_pid)],cwd=cwd,env=env)
-    wait_for(pump,lambda:pump.done(label),deadline_ns,watched=[*watched,label],allow_stderr=allow_stderr)
+    if cleanup_drain:
+        with pump.failure_drain():
+            wait_for(pump,lambda:pump.done(label),deadline_ns,watched=[*watched,label],allow_stderr=allow_stderr)
+    else:
+        wait_for(pump,lambda:pump.done(label),deadline_ns,watched=[*watched,label],allow_stderr=allow_stderr)
     require(pump.capture_complete(label) and row["returncode"] in (0,2),
             "I refuse incomplete or failed native query collection")
     path=pump.directory/(label+'.stdout')
@@ -286,3 +290,14 @@ def collect_query(pump, label, query_executable, *, parent_pid, child_pid, execu
                  helper_pid=row["pid"],executable=os.fsdecode(executable),
                  outer_start_ns=outer_start,outer_end_ns=outer_end,helper_returncode=row["returncode"])
     return raw,context
+
+
+def collect_query(pump,label,query_executable,*,parent_pid,child_pid,executable,cwd,env,deadline_ns,watched=(),allow_stderr=()):
+    return _collect_query(pump,label,query_executable,parent_pid=parent_pid,child_pid=child_pid,executable=executable,
+        cwd=cwd,env=env,deadline_ns=deadline_ns,watched=watched,allow_stderr=allow_stderr)
+
+
+def collect_query_after_refusal(pump,label,query_executable,*,parent_pid,child_pid,executable,cwd,env,deadline_ns):
+    """I launch outside failure drain, then drain only the new clean query there."""
+    return _collect_query(pump,label,query_executable,parent_pid=parent_pid,child_pid=child_pid,executable=executable,
+        cwd=cwd,env=env,deadline_ns=deadline_ns,watched=(),allow_stderr=(),cleanup_drain=True)

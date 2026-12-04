@@ -1,0 +1,40 @@
+RE-REVIEW my corrected partial source. Read the prior actual implementation review and current changed code/tests against the unchanged approved design. The old review and exact rejected source snapshots are retained. FIXES: C later_ns re-reads at most1024 times until strictly after the exit before stamp, failing _exit2 if exhausted; before stays after x read. A fullbody equal-exit-stamp packet refuses via real public tick/callback with no authoritative guard. Group kill exceptions or False become strong HeldWriterUnresolved; all non-EOF held parent channel ends upgrade after failure cleanup. New fullbody EPERM and changed kill-group tests prove original primary cause and TWO forensic action records survive cleanup/closed owner as strong fatal, never an accepted guard; read_failed is actual modeled read_pipe EIO and stays strongly fatal; killFalse tested. Exactly one group action applies only to the expected path. Additional fixes: upfront exact freeze/refusal schemas; final registered queue/empty initial poll/CLOEXEC/registration clock/single NOTE_EXIT custody assertions and four corruption fullbody cases; whole-file native_controller inverse; static C alarm/FD/noexec checks. Initial corrected body suite313 and data suite83 pass. Old broad replay87/7590 retained as rejected-source history; corrected broad replay follows. Remaining prior test advisories and the fail-closed C2s pre-g/g/x policy discrepancy are explicit ROADMAP gates before native use, not resolved design approval. You may approve only partial source retention if those remain nonblocking. No native execution or whole-main approval sought.
+
+Review my PARTIAL #1298 held-writer IMPLEMENTATION against held-writer-contract.md, held-writer-clarifications.md and the later approved held-writer-tick-clarification.md. Read docs/PERSONA.md and relevant listed code/tests/contracts in full. Read/Glob/Grep ONLY. No shell, execution, edits, MCP, network, delegation or nested agents. No whole-observer or native execution approval is sought.
+
+I implement one owned parent that exits naturally after x while its writer child retains stdout/stderr. Root retains original parent PID unreaped and independent NOTE_EXIT. A strict raw query establishes same-generation SZOMB original parent and live writer adopted by PID1. Failure is terminal without retry. I query writer PGID after detached query, then the actual PUBLIC pump.tick reaches its existing 2s notice-relative drain refusal. The approved clarification preserves exactly TWO original refusal entries, including the public tick wrapper, instead of bypassing it. I freeze still-open/unreaped state and issue exactly one owned group kill while reservation is held, within 10ms of deadline; group ESRCH is fatal, reserved leader lookup ESRCH permitted. Parent reaps 0 only after explicit decision and real EOF/finalizers. Fixed cleanup bound notice+7s. Post-reap raw queries occur at slots 0/100/500ms, each within100ms and fixed cleanup bound; first full absence stops; three full writer zombies produce inconclusive. Mixed SZOMB/ESRCH/live/recycled packets refuse. Missing EOF/group ambiguity retains strong HeldWriterUnresolved even after failure cleanup/cancellation. No authoritative guard on refusal. All original physical/kernel/native/release flags remain false.
+
+Read owned_held_writer.c statically only: it is NOT preprocessed/compiled/executed. Check fork/group/stdin/internalpipe/parent-before-child descriptor handling, child alarm15s with nominal margin only and enforced root group action <= gAck+10s, parent g/x protocol and natural _exit(0) without reaping expected path. Parent failure cleanup is bounded and owns unreaped writer. Check first-person diagnostics.
+
+identity.py extracts query_header from EXACT original checks, preserving default _query_parent live requirement. controller_io.py defaults collect_query through same code; collect_query_after_refusal launches before failure_drain and only wraps wait, because spawn is forbidden inside failure_drain. native_controller.py refactors exact two-helper body behind unchanged wrapper, adds separate one-helper wrapper and merges held helper before retain_inputs. observer_paths includes runtime/C/design/binding/reviews/before-snapshots. check_held_data.py performs exact whole-file/function inverses, real owner/pipe modeled compiler build and actual prepare flow with mocked source/provider/resource/tool admission and synthetic dependency/Mach-O writes, no real compiler.
+
+check_native_held_writer.py executes actual control/readers/owner/publication with real pipes and modeled Popen, kernel queue, raw queries and signals. It checks five positive bounded variants including 3-zombie inconclusive and deadleader lookup, failures around notice/EOF/topology/generation/group/reap/coverage/mixed raw packets/file custody/pending cancellation/cleanup, and verifies Popen.poll is NEVER called before group kill, exactly one group action and one expected finish_owned close without extra cleanup. check_held_data tests invalid raw APIs, binding corruption, build flow and default-source inverses. Both tests pass in initial Python3 runs; broader 3-mode replay follows.
+
+Find substantive blockers in actual ownership/timing/signal/process identity/raw/ABI/status/record custody/fullbody behavior/fatal priority/default refactors/tests. Preserve all original deadlines, 55 commitments and all three #1322 paths. Keep native kernel/CLOEXEC/races/cancellation, full standalone main/import digest, independent reader, CLI/workflow and whole-observer review gates open. A partial source approval cannot admit hosted/native/product execution. Files are under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-held-writer-implementation-1298-review.json
+held-implementation-rejected-source.json
+owned_held_writer.c.implementation-rejected.txt
+native_controller.py.implementation-rejected.txt
+held_writer.py.implementation-rejected.txt
+held-writer-contract.md
+held-writer-clarifications.md
+held-writer-tick-clarification.md
+held-writer-contract-binding.json
+current-postreport-held-writer-design-fixed-1298-review.json
+current-postreport-held-writer-tick-design-1298-review.json
+held_writer.py
+detached_identity.py
+owned_held_writer.c
+identity.py
+native_controller.py
+controller_io.py
+controller_owner.py
+process_pump.py
+exit_notice.py
+product_controller.py
+check_native_held_writer.py
+check_held_data.py
+held-pre-source-pins.json
+identity.before-held.py.txt
+native-controller.before-held.py.txt
+controller-io.before-held.py.txt

@@ -1,0 +1,12 @@
+Review ONLY held-writer-tick-clarification.md for #1298 as a narrow mechanical correction before implementing its dependent controller/record logic. Read docs/PERSONA.md, clarification, approved contract/review and actual process_pump.tick/_tick/_exit_budget/_refuse_exit/_retain_exit_exception and controller_owner.tick. Read/Glob/Grep ONLY; no shell/execution/edits/MCP/network/delegation/nested agents. Design-only, no native/source/whole-main approval.
+
+I found that approvedtextsingleprecleanuprefusal cannotmatchpublicPump.tick: it records deadlineRefusal thenretainswrapper repr(ExitCaptureRefusal). I explicitlypreservepublictickandalloldtests; expectedpathmustcontainEXACTtwofixedmessages/stamps/label/row/type, notanyexception. No bypassprivate_tick/no deleteerrors/no widening. Finalknownpostforce messagesallowedonlyafteraction, no competingcause. Alloriginal2s/300s/10ms/group/falseclaims/fullnativegatesunchanged. The other draftmodules are in progress andnotpartofthis review; no localCpreprocess/build/nativeexec. Clarificationandapprovalwillbeexactlyboundbeforethispathruns. Checkexactreprmessageandexceptionmechanics, clock/order/irreversibility; approveonlyifnoreviewedguaranteeisweakened.
+
+Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+held-writer-tick-clarification.md
+held-writer-contract.md
+held-writer-clarifications.md
+current-postreport-held-writer-design-fixed-1298-review.json
+process_pump.py
+controller_owner.py
+exit_window.py

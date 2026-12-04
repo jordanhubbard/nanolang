@@ -30,6 +30,7 @@ product=load('native_preparation_product','product_controller.py')
 admission=load('native_preparation_admission','native_admission.py')
 death_sampler=load('native_death_sampler','death_sampler.py')
 forced_sampler=load('native_forced_sampler','forced_sampler.py')
+held_writer=load('native_held_writer','held_writer.py')
 owner=product.ownership
 io=owner.io
 capture=io.capture
@@ -38,7 +39,7 @@ publication=owner.publication
 require=admission.require
 NS=1_000_000_000
 MAX_FILE=1024*1024*1024
-RUNTIME_FILES=('forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
+RUNTIME_FILES=('held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
  'controller_owner.py','controller_io.py','process_pump.py','exit_notice.py','exit_window.py','phase_window.py',
  'identity.py','fixture_protocol.py','fixture_checks.py','sample_report.py','macho_image.py','sample_status.py',
  'observer_file.py','publication.py','verify-exit-origin-binding.py','query_identity.c','owned_fixture.c')
@@ -53,8 +54,9 @@ def observer_paths():
         'design-with-exit-origin.proposed.md','exit-origin-design-binding.json','design-with-exit-origin.md',
         'sample-status-contract-binding.json','sample-status-contract.md','sample-status-clarifications.md',
         'alarm-control-contract-binding.json','alarm-control-contract.md',
-        'forced-sampler-contract-binding.json','forced-sampler-contract.md'}
-    for name in ('sample-identity-design-binding.json','exit-origin-design-binding.json','sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json'):
+        'forced-sampler-contract-binding.json','forced-sampler-contract.md',
+        'held-writer-contract-binding.json','held-writer-contract.md','held-writer-clarifications.md','held-writer-tick-clarification.md'}
+    for name in ('sample-identity-design-binding.json','exit-origin-design-binding.json','sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json','held-writer-contract-binding.json'):
         value=json.loads((BASE/name).read_bytes(),object_pairs_hook=product.phase.unique_object)
         for key in ('approved_review','approved_invocation'):
             if key in value:
@@ -62,7 +64,7 @@ def observer_paths():
                 require(type(file) is str and re.fullmatch(r'[A-Za-z0-9_.-]+',file) is not None,'an indirect contract custody filename')
                 require(sha((BASE/file).read_bytes())==value[key+'_sha256'],'changed approved contract custody')
                 names.add(file)
-        if name in ('sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json'):names.update(value['files'])
+        if name in ('sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json','held-writer-contract-binding.json'):names.update(value['files'])
     for name in names:
         require(re.fullmatch(r'[A-Za-z0-9_.-]+',name) is not None,'a nonlocal observer input')
     return [BASE/name for name in sorted(names)]
@@ -297,8 +299,9 @@ def owned_command(directory,label,argv,*,cwd,environment,seconds=60):
                 manifest=manifest,storage=pump.final_manifest_storage)
 
 
-def build_helpers(source,toolchain,output,*,observer):
+def _build_helpers_for(source,toolchain,output,*,observer,names):
     """I call no compiler until the future whole-controller entry point admits it."""
+    require(names in (('query_identity','owned_fixture'),('owned_held_writer',)),'an unknown native helper plan')
     output=Path(output);output.mkdir(mode=0o700,exist_ok=False)
     env={name:toolchain.environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL') if name in toolchain.environment}
     require(type(observer) is dict and bool(observer),'missing reviewed observer source custody')
@@ -320,7 +323,7 @@ def build_helpers(source,toolchain,output,*,observer):
     require(toolchain.compiler.parent.parent/'lib/clang' in resource.parents,'a foreign compiler resource directory')
     toolchain.resource=resource
     result={}
-    for name in ('query_identity','owned_fixture'):
+    for name in names:
         path=(BASE/(name+'.c')).resolve(strict=True);before_source=files.snapshot(path,1024*1024)[1]
         target=output/name;before_dep=output/(name+'.before.d');after_dep=output/(name+'.after.d')
         flags=['--no-default-config','-arch','arm64','-std=c11','-Wall','-Wextra','-Werror','-O1','-g',
@@ -345,6 +348,14 @@ def build_helpers(source,toolchain,output,*,observer):
                           preprocess_dep_sha256=sha(before_raw),compile_dep_sha256=sha(after_raw),argv=argv)
         toolchain.verify()
     return result
+
+
+def build_helpers(source,toolchain,output,*,observer):
+    return _build_helpers_for(source,toolchain,output,observer=observer,names=('query_identity','owned_fixture'))
+
+
+def build_held_writer(source,toolchain,output,*,observer):
+    return _build_helpers_for(source,toolchain,output,observer=observer,names=('owned_held_writer',))
 
 
 def retain_inputs(source,toolchain,payload,helpers,observer,output,*,resource_raw):
@@ -419,6 +430,7 @@ def prepare(*,archive,metadata,job,output):
         source.unchanged();toolchain.verify()
         completed='provider-restoration';active='helper-build'
         helpers=build_helpers(source,toolchain,output/'helpers',observer=observer)
+        helpers.update(build_held_writer(source,toolchain,output/'held-helper',observer=observer))
         source.unchanged();toolchain.verify();restored.verify()
         completed='helper-build';active='retaining-inputs'
         require(files.snapshot(output/'admission.json',1024*1024)[1]==admission_metadata,'changed resource admission custody')
@@ -894,4 +906,157 @@ def forced_fixture_control(context,output):
         raise primary
     return dict(kind='native_forced_fixture_source_result',contract=contract,data=data,prepared_context=after,
         remaining_matrix_not_qualified=True,attach_or_suspension_established=False,kill_causation_established=False,
+        descriptive_raw_report_valid=False,**{name:False for name in product.phase.FALSE_CLAIMS})
+
+
+class HeldWriterUnresolved(owner.UnclosedOwnership):
+    """I keep uncertain descendant cleanup fatal even after forensic owner close."""
+
+
+def held_writer_control(context,output):
+    """I exercise the unchanged public two-second drain refusal and owned cleanup."""
+    output=Path(output);require(output.is_absolute() and output.parent==output.parent.resolve(strict=True) and
+        not os.path.lexists(output),'an indirect or reused held-control output')
+    contract=held_writer.verify_binding();before=prepared_unchanged(context);output.mkdir(mode=0o700)
+    helper=Path(context['helpers']['query_identity']['path']);executable=Path(context['helpers']['owned_held_writer']['path'])
+    image=files.snapshot(executable,MAX_FILE,executable=True)[0];disk,image_identity=product.image_before(executable,image)
+    environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
+        if name in context['toolchain'].environment}
+    pump=owner.OwnedPump(output/'capture');row=None;stream=None;primary=None;data={};after=None
+    cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
+    packets={};absence_packets=[];absence_attempts=[]
+    def retain(error):
+        nonlocal primary
+        if isinstance(primary,owner.UnclosedOwnership):
+            extra=getattr(primary,'secondary_control_errors',[])
+            if len(extra)<16:extra.append(repr(error))
+            primary.secondary_control_errors=extra
+        elif primary is None or not isinstance(error,Exception):primary=error
+    def healthy():
+        io.healthy(pump,'held-parent',empty_stderr=True)
+    def wait(predicate,deadline):
+        while True:
+            healthy();require(capture.now_ns()<=deadline,'an expired held protocol operation')
+            if predicate():return
+            left=deadline-capture.now_ns();require(left>0,'an expired held protocol operation')
+            pump.tick(min(.002,left/NS))
+    def command(value,deadline):
+        pump.tick(0);healthy()
+        while True:
+            moment=capture.now_ns();require(moment<deadline,'a late held command write')
+            copy.deepcopy(stream).written(value,moment,moment,1)
+            start=capture.now_ns()
+            try:count=io.write_pipe(row['process'].stdin.fileno(),value.encode('ascii'))
+            except (BlockingIOError,InterruptedError):
+                left=deadline-capture.now_ns();require(left>0,'a late held command write');pump.tick(min(.002,left/NS));continue
+            end=capture.now_ns();stream.written(value,start,end,count);return
+    try:
+        row=pump.spawn('held-parent',[str(executable)],cwd=context['source'].root,env=environment,stdin_pipe=True,
+            observe_exit=True,retention_limits=dict(stdout=held_writer.LIMIT,stderr=held_writer.LIMIT))
+        try:
+            stream=held_writer.HeldStream(row['pid'],os.getpid(),row['spawn_start_ns'])
+            os.set_blocking(row['process'].stdin.fileno(),False)
+            row['callbacks']['stdout']=lambda chunk:stream.feed(chunk,capture.now_ns())
+            row['end_callbacks']['stdout']=lambda:stream.finish(capture.now_ns())
+        except BaseException as error:
+            row['setup_error']='I failed held protocol setup: '+repr(error);raise
+        wait(lambda:stream.ready is not None,capture.now_ns()+2*NS)
+        command('g',capture.now_ns()+2*NS);wait(lambda:stream.started is not None,capture.now_ns()+2*NS)
+        g_received=stream.rows[1]['received_ns'];pump.arm_exit_coverage('held-parent',capture.now_ns())
+        raw,pc=io.collect_query(pump,'held-pre',helper,parent_pid=row['pid'],child_pid=stream.ready['writer'],executable=executable,
+            cwd=context['source'].root,env=environment,deadline_ns=g_received+product.phase.REACTION_NS,watched=['held-parent'])
+        packets['held-pre']=raw;pre=product.identity.parse_query(raw);live=product.identity.validate_query(pre,**pc)
+        command('x',g_received+200_000_000);wait(lambda:stream.exiting is not None,g_received+300_000_000)
+        x_received=stream.rows[2]['received_ns']
+        wait(lambda:row['exit_notice'].notice_ns is not None,x_received+NS)
+        notice=row['exit_notice'].notice_ns
+        raw,dc=io.collect_query(pump,'held-detached',helper,parent_pid=row['pid'],child_pid=stream.ready['writer'],executable=executable,
+            cwd=context['source'].root,env=environment,deadline_ns=notice+product.phase.REACTION_NS,watched=['held-parent'])
+        packets['held-detached']=raw;detached_packet=product.identity.parse_query(raw)
+        held_writer.detached.decode_detached(detached_packet,dc,live['generations'])
+        group_before=capture.now_ns()
+        try:pgid=capture.get_process_group(stream.ready['writer'])
+        except BaseException as error:raise HeldWriterUnresolved(pump,error)
+        group_after=capture.now_ns()
+        if pgid!=row['pid']:raise HeldWriterUnresolved(pump,ValueError('I refuse a changed held writer process group.'))
+        group=dict(before_ns=group_before,after_ns=group_after,pid=stream.ready['writer'],pgid=pgid)
+        require(all(pump.done(label) for label in pump.children if label!='held-parent'),'an active helper at the held refusal')
+        while True:
+            healthy();require(row['terminal_ns'] is None and all(s['end'] is None for s in row['channels'].values()),
+                'early held EOF or ordinary reap')
+            try:pump.tick(.002)
+            except capture.ExitCaptureRefusal as refusal:
+                require(type(refusal) is capture.ExitCaptureRefusal and refusal.label=='held-parent' and refusal.row is row,
+                    'a foreign held deadline refusal')
+                break
+        pre_cleanup=dict(checked_ns=capture.now_ns(),parent_returncode=row['process'].returncode,terminal_ns=row['terminal_ns'],
+            stdout_end=row['channels']['stdout']['end'],stderr_end=row['channels']['stderr']['end'],
+            stdout_zero_ns=row['channels']['stdout']['first_read_zero_ns'],stderr_zero_ns=row['channels']['stderr']['first_read_zero_ns'],
+            stdout_processing_ns=row['channels']['stdout']['eof_processing_complete_ns'],stderr_processing_ns=row['channels']['stderr']['eof_processing_complete_ns'],
+            exit_refusals=copy.deepcopy(row['exit_refusals']))
+        refs=pre_cleanup['exit_refusals'];require(len(refs)==2 and [r['message'] for r in refs]==[held_writer.DEADLINE_REFUSAL,held_writer.TICK_REFUSAL] and
+            all(set(r)=={'message','monotonic_ns'} and type(r['monotonic_ns']) is int for r in refs),
+            'a different held public-tick refusal')
+        require(all(v is None for k,v in pre_cleanup.items() if k not in ('checked_ns','exit_refusals')) and
+            notice+2*NS<=refs[0]['monotonic_ns']<=refs[1]['monotonic_ns']<=pre_cleanup['checked_ns']<=notice+2*NS+held_writer.GAP,
+            'a late, early-EOF or reaped held refusal')
+        count=len(row['exit_iterations']);coverage_start=row['exit_coverage_index'];cleanup_deadline=notice+7*NS
+        try:
+            completed=pump.kill_owned('held-parent',held_writer.REASON,process_group=True)
+            require(completed is True,'a missing held group cleanup action')
+        except Exception as error:raise HeldWriterUnresolved(pump,error)
+        if row['forced_actions'][-1].get('reserved_group_absent'):
+            raise HeldWriterUnresolved(pump,ProcessLookupError('I refuse an absent held writer group.'))
+        with pump.failure_drain():
+            while not pump.done('held-parent'):
+                left=cleanup_deadline-capture.now_ns()
+                if left<=0:raise HeldWriterUnresolved(pump,TimeoutError('I lack held cleanup EOF/reap by my fixed deadline.'))
+                pump.tick(min(.002,left/NS))
+        for index,offset in enumerate(held_writer.OFFSETS):
+            scheduled=row['terminal_ns']+offset;deadline=min(scheduled+product.phase.REACTION_NS,cleanup_deadline)
+            require(scheduled<deadline,'missing time for a required held absence slot')
+            with pump.failure_drain():
+                while capture.now_ns()<scheduled:
+                    left=scheduled-capture.now_ns();pump.tick(min(.002,max(0,left/NS)))
+            label='held-absence-'+str(index)
+            raw,ac=io.collect_query_after_refusal(pump,label,helper,parent_pid=row['pid'],child_pid=stream.ready['writer'],executable=executable,
+                cwd=context['source'].root,env=environment,deadline_ns=deadline)
+            packets[label]=raw;absence_packets.append(raw)
+            try:state=held_writer.detached.decode_after_cleanup(product.identity.parse_query(raw),ac,live['generations'])['state']
+            except BaseException as error:raise HeldWriterUnresolved(pump,error)
+            absence_attempts.append(dict(label=label,scheduled_ns=scheduled,state=state,context=ac,bytes=len(raw),sha256=sha(raw)))
+            if state=='absent':break
+        record=held_writer.record_from_row(row,generations=live['generations'],g_ack_ns=stream.started['after_ns'],
+            pre_cleanup=pre_cleanup,absence_attempts=absence_attempts)
+        lifecycle=held_writer.bind_lifecycle(record,pre_packet=pre,pre_context=pc,detached_packet=detached_packet,
+            detached_context=dc,absence_packets=absence_packets,protocol=stream.result,group=group,
+            iterations=copy.deepcopy(row['exit_iterations'][coverage_start:count]))
+        product.image_after(executable,disk,row,image_identity)
+        data.update(guard=record,lifecycle=lifecycle,protocol=stream.result,pre_context=pc,detached_context=dc,
+            writer_group=group,disk_guard=disk,coverage_count=count,coverage_start_index=coverage_start)
+    except BaseException as error:retain(error)
+    try:
+        manifest=product.finish_owned(pump,None,cleanup)
+        if primary is None:
+            require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
+                'held-control finalization errors')
+            publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)
+            data['final_custody']=held_writer.bind_finalized(data['guard'],pump,manifest,owner_io=io,protocol=stream.result,
+                query_packets=packets,argv=[str(executable)])
+            require(held_writer.record_from_row(row,generations=live['generations'],g_ack_ns=stream.started['after_ns'],
+                pre_cleanup=pre_cleanup,absence_attempts=absence_attempts)==data['guard'],'changed held record after finalization')
+            require(set(os.listdir(output))=={'capture','manifest.json'} and set(os.listdir(pump.directory))==
+                {p['label']+'.'+c for p in manifest['processes'] for c in ('stdout','stderr')},'unexpected held output/capture entries')
+            after=prepared_unchanged(context);require(before==after,'changed prepared context across held writer control')
+    except BaseException as error:retain(error)
+    if row is not None and primary is not None and any(s['end']!='eof' for s in row['channels'].values()) and not isinstance(primary,owner.UnclosedOwnership):
+        primary=HeldWriterUnresolved(pump,primary)
+    if not pump._owner_closed and not isinstance(primary,owner.UnclosedOwnership):primary=owner.UnclosedOwnership(pump,primary)
+    elif pump._pending_signal is not None and not isinstance(primary,owner.UnclosedOwnership):primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
+    if primary is not None:
+        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
+        if isinstance(primary,owner.UnclosedOwnership):primary.manifest=pump.final_manifest
+        raise primary
+    return dict(kind='native_held_writer_source_result',contract=contract,data=data,prepared_context=after,
+        remaining_matrix_not_qualified=True,kill_causation_established=False,kernel_delivery_bound_established=False,
         descriptive_raw_report_valid=False,**{name:False for name in product.phase.FALSE_CLAIMS})

@@ -96,7 +96,7 @@ def process_read(row, pid, ppid, path_bytes, label):
     return (pid, first[2], first[3], start), bracket
 
 
-def _query_parent(packet, *, controller_pid, parent_pid, child_pid, helper_pid,
+def query_header(packet, *, controller_pid, parent_pid, child_pid, helper_pid,
                   executable, outer_start_ns, outer_end_ns, helper_returncode,
                   allowed_returncodes=(0,)):
     for label, value in (("controller", controller_pid), ("parent", parent_pid),
@@ -126,6 +126,17 @@ def _query_parent(packet, *, controller_pid, parent_pid, child_pid, helper_pid,
     require(all(type(packet["state_constants"][k]) is int and packet["state_constants"][k] == v
                 for k, v in STATES.items()), "I refuse incompatible native state constants")
     whole_start, whole_end = clock_bracket(packet, "query")
+    return before, after, whole_start, whole_end, path_bytes
+
+
+def _query_parent(packet, *, controller_pid, parent_pid, child_pid, helper_pid,
+                  executable, outer_start_ns, outer_end_ns, helper_returncode,
+                  allowed_returncodes=(0,)):
+    before, after, whole_start, whole_end, path_bytes = query_header(
+        packet, controller_pid=controller_pid, parent_pid=parent_pid, child_pid=child_pid,
+        helper_pid=helper_pid, executable=executable, outer_start_ns=outer_start_ns,
+        outer_end_ns=outer_end_ns, helper_returncode=helper_returncode,
+        allowed_returncodes=allowed_returncodes)
     parent, parent_bracket = process_read(packet["parent"], parent_pid, controller_pid, path_bytes, "parent")
     return before, after, whole_start, whole_end, path_bytes, parent, parent_bracket
 

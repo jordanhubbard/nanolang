@@ -1,0 +1,23 @@
+Re-review ONLY corrected held-writer-contract.md against your actual first rejected design. Read docs/PERSONA.md, earlier review and revised contract in full; Read/Glob/Grep only, no shell/execution/edits/MCP/network/delegation/nested agents. No runtime changes or implementation/native/whole-main approval.
+
+I resolve launchd-reap ordering with at most3 declared retained postcleanup observation slots at parentreap offsets0/100/500ms, eachquery<=100msslot andwithinfixed5scleanupdeadline; stopfirststrictabsence, onlyknownwriterzombieallowedinterim, rc2. All3zombie yieldsnamedinconclusive_clean (notliveownershipfailure), no native/productadmission; only observedabsencecanqualifycontrol. OtherAPI/pid/livestate failsfatal. No controlrestart/productretry/fallback. I explicitlystate NOTE_EXITbeforeSZOMB/adoptionpossible: one detachedqueryouterstart>=noticeandexitmarkerreceived, outerend<=notice+100ms; transitionmismatchterminalrefusal/no reinterpret/retry. Fullmodule/C/contract/binding/native_controller/identity/approvedreview+invocation custodylist andfixedbindingnametuple/tests areexplicit.
+
+I also pin forkFDclosure/pre-gEOFexit, g-to-pre100ms/xwrite200ms/xreceipt300ms, noticereceiptwithin1scontrolprecondition(notkernelclaim), action<=gAck+10s/emergencymargin5s; allquerylabels and2mstick/10mscoverage behavior, explicit post-refusal scoped failure_drain with spawnoutside becausefailure_drain forbidsnewlaunch. Defaultcollect_query unchanged, additive rawmodeidenticalcontext/capture. Returncode mappingexplicitbothAPIsets0otherwise2; precleanupwriterearlydeath/absentgroup fatal. ExactrecordnowincludesgAck/classification/retainedabsenceattempts. Groupcleanupstillonlywhileleaderreserved beforeownedreap; no individualPIDsignals. Original2srelative/300sabsolute/defaultvalidatorslimitsunchanged. Review mechanicalcompleteness, consistencyandnewblockers. All55/3#1322paths/remainingnative/fullmain/importdigest/reader/CLI/WFgatesfalseacceptanceremain.
+
+Relevant files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-held-writer-design-1298-review.json
+held-writer-contract.before-design-fixes.md
+held-writer-contract.md
+exit-origin-amendment.md
+design-with-exit-origin.md
+native_controller.py
+controller_owner.py
+process_pump.py
+exit_notice.py
+exit_window.py
+controller_io.py
+identity.py
+query_identity.c
+fixture_checks.py
+sample_status.py
+sampler_custody.py

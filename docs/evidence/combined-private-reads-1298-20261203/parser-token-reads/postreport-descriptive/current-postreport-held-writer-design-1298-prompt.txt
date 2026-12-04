@@ -1,0 +1,21 @@
+Review ONLY held-writer-contract.md design for #1298 before runtime edits. Read docs/PERSONA.md and contract in full; read the unchanged approved exit-origin/design and reached source as needed. Read/Glob/Grep ONLY: no shell/execution/edits/MCP/network/delegation/nested agents. No implementation/native/whole-main approval is sought.
+
+I add an owned C parent/forkedwriter fixture under a reserved Popen group; child holds bothstdioends with15s emergencydefaultalarm afterg; parentg/x strict3row protocol and controlled_exit0 withoutreap onx. RootregistersoriginalnativeExitNotice beforedrain, prelivequery/generation, thenparentexitnotice and rawfullBSDzombieparent/liveadoptedwriter query, read-onlypgidproof. ContinueexactoldPump2sdrain until firstspecificbudgetRefusal withnoEOF/noordinaryreap, 10mscoverage and300s cap; preserveprecleanupsnapshot+immutableiterationcount, then one reservedgroupkill, boundedEOF/reap0 withforced/incompleteclassification, strictdoubleESRCHbothPIDs aftercleanup. Nativequeryhelper staysunchanged; additive rawqueryheader extraction with exactinverse preservesexistingliveparent semantics; separate detached_identity decoder handlesnewtopology/negative API andhelperrc semantics ratherthanfakingliveparent. Buildrefactor preserves defaulttwohelpers/sixcommands; thirdhelperguardedcompilebeforeinputretention. No localCcompile/preprocessor/nativehelper/productrun.
+
+Contract pins typed held_writer_guard_v1, rawprotocol/query andexpectedrefusal/forced metadata, originalnoticeorigin, actualownerallowIncompleteclose/postchecks/retainedfiles/context andunknownentryrefusal. Earlierfailure,missingwriterabsence/EOF, cancellation andfatalprioritygatefullmain; no repeatedattempt/retry/fallback. Allphysicalexit/lag/cost/speedup/originalgate/adoption/releaseclaimsfalse. Allothernative/fullmain/importdigest/reader/CLI/WF/qualificationgatesremain/all55commitments/3#1322paths stay5.1. Find mechanical gaps inhelper lifecycle/forkFD ownership, rawdecoding/APIreturncodes/generations, nativeheldwritercleanup/groupreservation/ESRCH andadoption assumptions, bound/tick/refusal loop, exactrecord/manifest/sourcebuildcustody. Reject weakenedguarantees/ambiguity; distinguish design fromsource/nativeapproval.
+
+Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+held-writer-contract.md
+exit-origin-amendment.md
+design-with-exit-origin.md
+native_controller.py
+controller_owner.py
+process_pump.py
+exit_notice.py
+exit_window.py
+controller_io.py
+identity.py
+query_identity.c
+fixture_checks.py
+sample_status.py
+sampler_custody.py

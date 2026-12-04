@@ -1,0 +1,35 @@
+{
+  "review": "current-postreport-held-writer-implementation-1298-review.json",
+  "files": [
+    {
+      "source": "owned_held_writer.c",
+      "snapshot": "owned_held_writer.c.implementation-rejected.txt",
+      "sha256": "b0c9c074719174746ec9bd24ac9268038525a243cbe24109110810b81a2832fc"
+    },
+    {
+      "source": "native_controller.py",
+      "snapshot": "native_controller.py.implementation-rejected.txt",
+      "sha256": "c90def79df10a9034cc2e366c27dcb323a7fe945a173d28edfd770a84543cb20"
+    },
+    {
+      "source": "held_writer.py",
+      "snapshot": "held_writer.py.implementation-rejected.txt",
+      "sha256": "81ba8da00e19a3a3bfc40fba5a41df45d2b6af6d908b8f8bbd93cedf0b22f3e3"
+    },
+    {
+      "source": "check_native_held_writer.py",
+      "snapshot": "check_native_held_writer.py.implementation-rejected.txt",
+      "sha256": "e27e9a5adcf4e1bf1c41e00d07d2c68ad2927da62df80d2a67cf5df0711d777d"
+    },
+    {
+      "source": "check_held_data.py",
+      "snapshot": "check_held_data.py.implementation-rejected.txt",
+      "sha256": "0320daf60c95771a5548a037e5a775c31a8278674d5e0fdafd21ec8785cda207"
+    },
+    {
+      "source": "native-held-replay.json",
+      "snapshot": "native-held-replay.json.implementation-rejected.txt",
+      "sha256": "69aa0985a05d7e8cc19ea372e63e8a97666fab2e3717fc0ba8ad55c693277d70"
+    }
+  ]
+}

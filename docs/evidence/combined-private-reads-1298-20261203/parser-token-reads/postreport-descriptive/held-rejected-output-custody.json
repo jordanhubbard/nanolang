@@ -1,0 +1,18 @@
+{
+  "kind": "rejected_held_suite_output_custody",
+  "outputs": [
+    {
+      "script": "check_native_held_writer.py",
+      "output": "check_native_held_writer.py.output.implementation-rejected.json",
+      "sha256": "10c2007b4f4aba588753311ab52462c0150cbe192f77cf173c2a755abffca427",
+      "all_three_modes_identical": true
+    },
+    {
+      "script": "check_held_data.py",
+      "output": "check_held_data.py.output.implementation-rejected.json",
+      "sha256": "a7999b2bc9f0d5b57b082ef5df5580b53b2c632c5b640a18c16d8dc9789f4b64",
+      "all_three_modes_identical": true
+    }
+  ],
+  "metadata_write_note": "I briefly added output references to held-implementation-rejected-source.json during the corrected review, then restored its exact original bytes. I changed no reviewed executable source or tests. I keep output references in this separate file; the review receipt checks endpoint hashes only."
+}

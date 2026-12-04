@@ -1,0 +1,98 @@
+{
+  "kind": "actual_read_only_held_source_verification",
+  "checked_at": "2026-12-04T21:09:20.107396+00:00",
+  "original_observer_commit": "0bd876e73ad6a0b1c3a4e1ead247c53749c15985",
+  "pins_sha256": "494f0f7904efa23abe288710a7de929394092cc3c162d7101baa22a681d70321",
+  "files": [
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py",
+      "snapshot": "identity.before-held.py.txt",
+      "git_blob": "1ee466fc09e74c5462b72d8d0ba3617fb89c2a4e",
+      "sha256": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+      "bytes": 16337,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "snapshot": "native-controller.before-held.py.txt",
+      "git_blob": "a0d149d4f9b4d59cfd6a0fddf3422fc9b67c3631",
+      "sha256": "b14f379290e4dc1ed3b649663a7fbef538f00236d0e11e04096c9b9a0d6f5038",
+      "bytes": 61924,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py",
+      "snapshot": "controller-io.before-held.py.txt",
+      "git_blob": "76d834c5c8c1ac1dda92bbb8be791e2862912c13",
+      "sha256": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81",
+      "bytes": 16124,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py",
+      "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+      "bytes": 24866,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py",
+      "sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+      "bytes": 9685,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py",
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+      "bytes": 12980,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py",
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+      "bytes": 33006,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py",
+      "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+      "bytes": 21343,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/forced_sampler.py",
+      "sha256": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325",
+      "bytes": 15409,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/death_sampler.py",
+      "sha256": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df",
+      "bytes": 7557,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py",
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+      "bytes": 6931,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/query_identity.c",
+      "sha256": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53",
+      "bytes": 5301,
+      "exact_equality": true
+    },
+    {
+      "source": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owned_fixture.c",
+      "sha256": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+      "bytes": 10200,
+      "exact_equality": true
+    }
+  ],
+  "product_source_unchanged": true,
+  "puck_source_pin_unchanged": true,
+  "puck_source_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "native_execution": false,
+  "local_C_preprocessing": false,
+  "local_C_compilation": false
+}
