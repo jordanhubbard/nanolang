@@ -1,0 +1,28 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "provider_run": 47270684471,
+  "provider_complete_failed_packet_readbacks": [
+    {
+      "cohort": "darwin-bootstrap",
+      "job": 144832280349,
+      "artifact": 15812373275,
+      "zip_bytes": 73698936,
+      "zip_sha256": "c4f30c07fc3bc93658d0d14c5bb5441529e602137e8b9dc89cd07f620427fc09"
+    },
+    {
+      "cohort": "linux-bootstrap",
+      "job": 144832279869,
+      "artifact": 15814280195,
+      "zip_bytes": 138114245,
+      "zip_sha256": "0518b996dacb6d18a904e415cac59316d07d327e7fa24dd21ac633356f5efc61"
+    }
+  ],
+  "both_bootstrap_subcomponents_verified": true,
+  "both_overall_emitter_gates_failed": true,
+  "workflow_exact_reverse_verified": true,
+  "workflow_sha256": "60e40724d3dd1d470d9ee6db66e40be21e84e56e08121d4813ec1a613cc309f3",
+  "observer_unchanged_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "all_original_assertions_cases_and_limits_unchanged": true,
+  "full_1322_acceptance_pending": true,
+  "release_accepted": false
+}

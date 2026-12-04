@@ -21,8 +21,9 @@
   "shadow_seconds": 10,
   "containing_emitter_unittest_seconds": 100.887,
   "containing_elapsed_is_not_child_shadow_duration": true,
-  "artifact_full_readback_pending": true,
+  "artifact_full_readback_pending": false,
   "full_platform_accepted": false,
   "paired_measurement_dispatched": false,
-  "adopted": false
+  "adopted": false,
+  "supplemental_failed_packet_readback": "darwin-bootstrap-failure-readback.json"
 }

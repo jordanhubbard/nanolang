@@ -1,0 +1,9 @@
+{
+  "data_reader_attempt": "after successful Darwin forensic readback, before Linux download completion",
+  "refusal": "I reject the incomplete Linux ZIP at the complete size and provider digest assertion before decoding it.",
+  "linux_artifact": 15814280195,
+  "expected_bytes": 138114245,
+  "linux_decode_or_acceptance": false,
+  "ci_rerun": false,
+  "correction": "I wait for the downloader to complete and verify bytes before reading the Linux packet."
+}
