@@ -1,0 +1,41 @@
+Review my FINAL remaining-control integration source against control-integration-plan.md, actual approving design review and implementation clarifications. Read docs/PERSONA.md, new/changed runtime/helper/tests and relevant dependencies. Read/Glob/Grep ONLY; no shell/execution/edits/MCP/network/delegation/nested agents. No native, hosted or whole-main execution approval. All55commitments and three#1322paths stay5.1; no product/C/owner/launcher/status/death-binder change, no deadline widening or retry.
+
+Runtime edits are in native_controller.py only. New prefix helpers/classes snapshot owned stored sample row at first primary BEFORE cleanup, even when start_sample tuple never returned: actual stored Popen and terminal/EOF/zero/finalizer/setup predicates; no poll/tick/reap; deepcopy frozen facts. Existing strong exception is preserved and receives missing sampler facts. After finalization missingEOF/terminal also becomes fatal even withoutprimary. Shared retention preserves exact strong subtype/owner/primary, bounded16secondary4096character representations withmarker, primary type/text rendering <=4096 plusbaseprefix. Exactprimary object remains. Final helper never rewrapsstrong, refreshesactualfinalmanifest, recordslatepending signal attribute. Held tail is byte-identical and unchanged. Source before-fix model reproduces ordinaryRuntimeError despite active sampler at primary andlatercleanupEOF; current models require strong.
+
+live/identity/alarm get realpath/fresh output gate BEFORE binding/context/owner and recheckcreateddir. Live and identity finalcontext movesINSIDE custody-preservingtry. Live already closed ReportFile in finally; I preserve it and strengthen failure priority, not claim a leak. Ready default/nonfatal policy checked beforeg. Identity fixtures explicitly notice_only_unarmed with both cached/retainedcoverage fieldsNone. Retained-query helper rereads actualregularsinglelink files, compares rawbytes/digest/count/manifest/query_packet/actualcontext+argv+spawn/reap enclosure, rederives generations/brackets using real unchanged privatepaireddecoder, bindsfixedexecinventory. Forced argv checks at launch and afterfinalization onmanifest/cache/record require actualreport.path==output/sample.txt andreadychildtarget; failurepath usesstoredrow.
+
+All prior model assertions remain except TWO deliberate bugfix expectation corrections: active-sampler forced cancel andalarm cancel now EXACT strong subclass + EXACToriginal ControllerInterrupted as primary + signum/owner/finalmanifest/modelindependentactivewriters. Forced pending-close/late-pending and identity cancel retainEXACToldtype. Live model addsprimary-mid/cancel-mid/late-cancel/finalcontext; exactRuntimeError assertion preserves oldreport-evidence test despitebroadercatch. Forced addsstored-Pope selectorfailure/cancel-beforetuple, Popenraisesnon-strong withunchangedcause, earlyprimary withlaterclosedcleanup, primarypostkillbefore500ms withabandonedcapture, pendingcancel/reportclose10000charerror/finishKeyboardInterrupt beforeownerclose, actualread_pipeEIO afterkillstdout, preexistingreport(no samplerlaunch), correctsecondstatuslineearly, extracapturefile, argv mismatchateachend, finalcontext. New cases keepintendedreason+type/primary/manifest/noresult. Identity addsmixedparent/childgeneration/bracket/rc, wrongpostgeneration, invalidack, extralaunchedhelper, failed/changedfinalcontext; realprivatefunctionsrun. Alarm preservesoldcases plusnewprimary andlatecancel; Popenraises staysexactSpawnSetupError/processNone. TargetedfirstPython315 runs pass; broad96runreplay follows independently.
+
+TEST-ONLY inverse: control_source_inverse.py hardpins fc4dd1baselineSHA256 andGitblobSHA1, parsesuniqueASTdefinitionname/kind and whole-definition spans INCLUDINGseparator, inverts19explicitreviewedfunctions/classes/additions, requiresexactbyteequality tostoredbaseline; currentinput mustmatchafterSHA. Unchangedregionscome fromactualnewsource, nottable. Oldheld check changesONLY import and source-textargument: restore current toprovenfc4dd1 THEN executeALLoriginalheld assertions/pins/inverses; runtime modelsalwaysloadactualnewimplementation. Negativeprobes DELIBERATELYbypassrestore toprovebotholdwholefileinverse andbytepin stillfail onnewrawsource. Delta mutations rejectafterSHA/name/kind/duplicate/edit/foreignblob andforgedafterSHAcannot hideappend/duplicatedef. Proofinputs addedtoobserver_paths forretention. Gitcorrespondence independentlychecked withactualGit shellreceipt, notclaimedfromPythondataalone.
+
+New reportdata tests actualForcedReportFile rejectsize/hardlink/directory/FIFO/present-toENOENT, wholedeathfileinverse exactbyteequality. Isolatedmetadata cases STUBcanonicalowner anddeliberatelyaltertrustedrecordvalues toisolatetypecheckfromnumeric equality; duplicate/wrongset/callback/exitrefusal/boolfields tested. Fullbodycanonicalowner andrealpipes remainactual, Popen/queries/queues/signals modeled. Unitfailure ownersareexplicitSimpleNamespace models; fullbodytestsprovideconcreteownerintegration. No syntheticreceipt qualifiesnativebehavior. Check actualsourcecode, sourcecorrespondence mechanics, intendedcauses andstrongpriority. Identifyblockinggaps andonlyconcrete remaining requirements. Mainhardexit/importclosure/sourcebindings/resources/tool/SDK/reader/CLI/workflow andallkernel/native controlsremainopen. All acceptance/speedup/cost/adoption/releaseflags stayfalse.
+
+Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+control-integration-plan.md
+control-integration-clarifications.md
+current-postreport-control-integration-design-1298-review.json
+current-postreport-control-integration-design-1298-invocation.json
+control-priority-before-fix.json
+control-priority-before-model.py.txt
+native_controller.py
+control_source_inverse.py
+control-integration-source-delta.json
+control-integration-source-pins.json
+control-integration-before-native.py.txt
+check_control_integration.py
+check_control_report_data.py
+check_native_live_control.py
+check_native_identity_controls.py
+check_native_alarm_control.py
+check_native_forced_control.py
+check_held_data.py
+check_held_gates.py
+held_source_checks.py
+forced_sampler.py
+death_sampler.py
+controller_owner.py
+controller_io.py
+process_pump.py
+product_controller.py
+observer_file.py
+fixture_protocol.py

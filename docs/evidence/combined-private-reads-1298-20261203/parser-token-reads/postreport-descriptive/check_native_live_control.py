@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import signal
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -29,7 +30,7 @@ results=[]
 def record(name,left,right):
     equal(left,right);results.append(dict(name=name,passed=True))
 
-def run_case(evidence_failure=False):
+def run_case(evidence_failure=False,failure=None):
     old=w.p;w.p=n.capture;oldcap=i.cap;i.cap=n.capture
     try:
         with w.model(pump_type=n.owner.OwnedPump) as m:
@@ -63,7 +64,7 @@ def run_case(evidence_failure=False):
                             packet['child']['path']=dict(result=0,errno=3,capacity=4096,nul_terminated=True,bytes_hex='')
                         self.write('stdout',json.dumps(packet,separators=(',',':')).encode()+b'\n');self.finish(code)
                     elif argv[0]=='/usr/bin/sample':
-                        state['sampler']=self;state['sample_end']=m.clock.value+n.NS;state['report_path']=Path(argv[-1])
+                        state['sampler']=self;state['sample_spawn']=m.clock.value;state['sample_end']=m.clock.value+n.NS;state['report_path']=Path(argv[-1])
                     else:raise RuntimeError('I attempted an unmodeled native command.')
                 def emit(self,row):self.write('stdout',json.dumps(row,separators=(',',':')).encode()+b'\n')
                 def command(self,command):
@@ -74,10 +75,22 @@ def run_case(evidence_failure=False):
                 def finish(self,status=0):
                     super().finish(status)
                     if self.input is not None:os.close(self.input);self.input=None
-            original_tick=m.pump.tick;selector=m.pump.selector.select
+            original_tick=m.pump.tick;selector=m.pump.selector.select;original_finish=n.product.finish_owned;prepared=[]
+            def finish(*args,**kwargs):
+                value=original_finish(*args,**kwargs)
+                if failure=='late-cancel':m.pump._receive(signal.SIGTERM,None)
+                return value
+            def unchanged(context):
+                prepared.append(True)
+                if failure=='final-context' and len(prepared)==2:raise RuntimeError('I model live final-context failure.')
+                return dict(modeled_context=True)
             def tick(timeout=.002):
                 m.clock.value+=1_000_000
                 sample=state['sampler']
+                if sample is not None and sample.exit_status is None and failure in ('primary-mid','cancel-mid') and not state.get('injected') and m.clock.value>=state['sample_spawn']+20_000_000:
+                    state['injected']=True;state['independent_primary_status']=sample.exit_status;state['independent_primary_writers']=set(sample.writers)
+                    if failure=='cancel-mid':m.pump._receive(signal.SIGTERM,None)
+                    else:raise RuntimeError('I model live sampler primary.')
                 if sample is not None and sample.exit_status is None and m.clock.value>=state['sample_end']:
                     parent=state['fixture']
                     state['report_path'].write_bytes(r.report(name='owned_fixture',pid=parent.child,parent=parent.pid,
@@ -93,12 +106,33 @@ def run_case(evidence_failure=False):
             try:
                 evidence_patch=patch.object(n.files.ReportFile,'evidence',side_effect=RuntimeError('modeled report evidence failure')) if evidence_failure else nullcontext()
                 with evidence_patch,patch.object(n.capture.subprocess,'Popen',Process),patch.object(n.owner,'OwnedPump',make),\
-                     patch.object(n,'prepared_unchanged',lambda ctx:dict(modeled_context=True)),\
+                     patch.object(n,'prepared_unchanged',unchanged),patch.object(n.product,'finish_owned',finish),\
                      patch.object(m.pump,'tick',tick),patch.object(m.pump.selector,'select',lambda timeout:selector(0)),\
                      patch.object(n.io,'write_pipe',write_command):
+                    value=None
                     try:value=n.live_fixture_control(context,root/'live-control')
-                    except RuntimeError as error:
+                    except BaseException as error:
+                        if failure is not None:
+                            record('failed live control emits no result '+failure,value,None)
+                            expected={'primary-mid':n.LiveSamplerUnresolved,'cancel-mid':n.LiveSamplerUnresolved,
+                                'late-cancel':n.owner.ControllerInterrupted,'final-context':RuntimeError}[failure]
+                            record('live failure exact type '+failure,type(error),expected)
+                            record('live failure retains actual manifest '+failure,error.native_control_manifest==m.pump.final_manifest,True)
+                            record('live failure retains cleanup '+failure,set(('manifest_path','forensic_path'))<=error.native_control_cleanup.keys(),True)
+                            if failure in ('primary-mid','cancel-mid'):
+                                record('independent live sampler active at primary',state['independent_primary_status'],None)
+                                record('independent live sampler writers held',state['independent_primary_writers'],{'stdout','stderr'})
+                                record('live fatal retains owner and final manifest',error.owner is m.pump and error.manifest==m.pump.final_manifest,True)
+                                record('live fatal freezes sampler before cleanup',error.sampler_at_failure['stage'],'primary')
+                                if failure=='cancel-mid':
+                                    record('live original cancellation exact type',type(error.primary),n.owner.ControllerInterrupted)
+                                    record('live original cancellation signum',error.primary.signum,signal.SIGTERM)
+                                else:record('live exact original primary',str(error.primary),'I model live sampler primary.')
+                            if failure=='late-cancel':record('late live cancellation follows resolved sampler',state['sampler'].exit_status,0)
+                            if failure=='final-context':record('live final-context exact cause',str(error),'I model live final-context failure.')
+                            return
                         if not evidence_failure:raise
+                        record('report evidence failure retains exact original type',type(error),RuntimeError)
                         record('report evidence failure preserves its cause',str(error),'modeled report evidence failure')
                         record('report evidence failure retains finalized owner',m.pump._owner_closed,True)
                         record('report evidence failure attaches cleanup custody',hasattr(error,'native_control_cleanup'),True)
@@ -117,6 +151,7 @@ def run_case(evidence_failure=False):
 
 def main():
     run_case();run_case(evidence_failure=True)
+    for failure in ('primary-mid','cancel-mid','late-cancel','final-context'):run_case(failure=failure)
     print(json.dumps(dict(kind='native_live_control_body_pipe_model',count=len(results),controls=results,
         phase_identity_report_readers_stubbed=False,prepared_context_stubbed=True,native_execution=False,
         native_live_control_positive_executed=False,remaining_matrix_qualified=False,release_accepted=False),indent=2))

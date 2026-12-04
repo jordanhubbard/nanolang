@@ -1,0 +1,70 @@
+{
+  "review": "current-postreport-control-integration-implementation-1298-review.json",
+  "files": [
+    {
+      "source": "native_controller.py",
+      "snapshot": "control-integration-rejected-native_controller.py.txt",
+      "sha256": "85b42923767e87897ef516353a7df817aa2a350ef929721462db02ce8e14338c"
+    },
+    {
+      "source": "control-integration-source-delta.json",
+      "snapshot": "control-integration-rejected-control-integration-source-delta.json.txt",
+      "sha256": "e45c52ad24085a076afc882cf5a8cc113597b98857f026393ffccea458ad564d"
+    },
+    {
+      "source": "control-integration-source-pins.json",
+      "snapshot": "control-integration-rejected-control-integration-source-pins.json.txt",
+      "sha256": "277de9a5f1a630fc1e3dfe5436b4a51de3b0900f0f1d3639a8f9a2f7ae8fe05f"
+    },
+    {
+      "source": "control_source_inverse.py",
+      "snapshot": "control-integration-rejected-control_source_inverse.py.txt",
+      "sha256": "e1ac6c068ab4626e95c619e40be8eb123343af4f02b09ef58b88790c1074ee48"
+    },
+    {
+      "source": "check_control_integration.py",
+      "snapshot": "control-integration-rejected-check_control_integration.py.txt",
+      "sha256": "0b774747fb4005929cb9373186a14c87aa8979d7a3c93262f6cec97ef81a065b"
+    },
+    {
+      "source": "check_control_report_data.py",
+      "snapshot": "control-integration-rejected-check_control_report_data.py.txt",
+      "sha256": "de5171ef436655618312e8df453f01bada7c7620240502f4591d48f051f4c8dc"
+    },
+    {
+      "source": "check_native_live_control.py",
+      "snapshot": "control-integration-rejected-check_native_live_control.py.txt",
+      "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+    },
+    {
+      "source": "check_native_identity_controls.py",
+      "snapshot": "control-integration-rejected-check_native_identity_controls.py.txt",
+      "sha256": "0d1fbaa5a5af5115708e8b499ba785088b44bf02f62ecf38a83b752882fe9664"
+    },
+    {
+      "source": "check_native_alarm_control.py",
+      "snapshot": "control-integration-rejected-check_native_alarm_control.py.txt",
+      "sha256": "fcd811156ef00de3437a7c482ca39c359dc1f0a884c6d35b1a95f1931787e1a2"
+    },
+    {
+      "source": "check_native_forced_control.py",
+      "snapshot": "control-integration-rejected-check_native_forced_control.py.txt",
+      "sha256": "8ab205b9f82e173e36ce30c0f602cd5c34504e7806473903010e920aa65fbda5"
+    },
+    {
+      "source": "check_held_data.py",
+      "snapshot": "control-integration-rejected-check_held_data.py.txt",
+      "sha256": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90"
+    },
+    {
+      "source": "check_held_gates.py",
+      "snapshot": "control-integration-rejected-check_held_gates.py.txt",
+      "sha256": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853"
+    },
+    {
+      "source": "control-integration-source-verification.json",
+      "snapshot": "control-integration-rejected-control-integration-source-verification.json.txt",
+      "sha256": "2a2494beb467243a56c6c4eefe82fb406842bb6a59d26dedf50c2e092d009c20"
+    }
+  ]
+}

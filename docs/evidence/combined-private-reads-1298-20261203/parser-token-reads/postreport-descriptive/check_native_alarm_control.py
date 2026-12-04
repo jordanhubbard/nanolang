@@ -65,7 +65,9 @@ def run_case(mode='nonzero',failure=None):
                         if failure=='mid-generation' and len(state['queries'])==1:packet['child']['usage']['start_absolute']+=1
                         raw=json.dumps(packet,separators=(',',':')).encode()+b'\n';state['queries'].append((self.pid,raw))
                         self.write('stdout',raw);self.finish(code)
-                        if failure=='cancel' and len(state['queries'])==2:m.pump._receive(signal.SIGTERM,None)
+                        if failure=='cancel' and len(state['queries'])==2:
+                            state['cancel_model_sample_status']=state['sample'].exit_status;state['cancel_model_writers']=set(state['sample'].writers)
+                            m.pump._receive(signal.SIGTERM,None)
                     elif argv[0]=='/usr/bin/sample':
                         state['sample']=self;state['report_path']=Path(argv[-1])
                         state['sample_end']=m.clock.value+(50_000_000 if failure=='early-sample' else n.NS)
@@ -94,7 +96,9 @@ def run_case(mode='nonzero',failure=None):
                     path=pump.directory/'sample.stderr';raw=path.read_bytes();path.write_bytes(b'X'+raw[1:])
                 if failure=='replaced-report':
                     path=root/'control/sample.txt';raw=path.read_bytes();path.rename(root/'old-report');path.write_bytes(raw)
-                return original_finish(pump,parent,cleanup)
+                value=original_finish(pump,parent,cleanup)
+                if failure=='late-cancel':pump._receive(signal.SIGTERM,None)
+                return value
             def report_after(report):
                 mode=original_report(report)
                 if failure=='late-report':report.path.write_bytes(b'late report')
@@ -102,6 +106,10 @@ def run_case(mode='nonzero',failure=None):
             original_tick=m.pump.tick;selector=m.pump.selector.select
             def tick(timeout=.002):
                 m.clock.value+=1_000_000
+                sample=state['sample']
+                if failure=='primary-undrained' and sample is not None and sample.exit_status is None and not state.get('injected'):
+                    state['injected']=True;state['independent_primary_status']=sample.exit_status
+                    raise RuntimeError('I model an early alarm sampler primary.')
                 arm=state['arm_at'];delay=1_200_000_000 if failure=='late-note' else (50_000_000 if failure=='early-note' else 100_000_000)
                 if arm is not None and not state['note'] and m.clock.value>=arm+delay:
                     state['note']=True;state['child_state']='zombie';parent=state['fixture'];before=m.clock.now();after=m.clock.now()
@@ -151,9 +159,11 @@ def run_case(mode='nonzero',failure=None):
                     'status-file':'changed finalized negative sampler stream custody','stale-report':'stale or pre-existing sample report',
                     'late-report':'stale or pre-existing sample report','replaced-report':'replaced sample-report identity',
                     'signalled':'invalid negative sampler natural returncode','overflow':'capture',
-                    'cancel':'retain owned capture after controller interruption','sample-spawn':'retain ownership after child setup failed: sample'}
+                    'cancel':'retain owned capture after controller interruption','sample-spawn':'retain ownership after child setup failed: sample','primary-undrained':'I model an early alarm sampler primary.',
+                    'late-cancel':'retain owned capture after controller interruption'}
                 if reasons[failure] not in str(error):raise RuntimeError((failure,str(error)))
                 record('intended alarm failure '+failure,True,True)
+                record('failed alarm control emits no result '+failure,value,None)
                 if failure in ('wait-status','early-note'):
                     callbacks=next(row for row in m.pump.final_manifest['processes'] if row['label']=='fixture')['callback_errors']
                     reason='foreign or unsuccessful fixture reap' if failure=='wait-status' else 'impossibly early default alarm exit'
@@ -161,7 +171,31 @@ def run_case(mode='nonzero',failure=None):
                 if failure=='overflow':
                     state=m.pump.children['sample']['channels']['stderr']
                     record('exact overflow total and retained prefix',(state['total_bytes'],state['retained_bytes']),(8193,8192))
-                if failure=='cancel':record('alarm cancellation has exact owner type',type(error),n.owner.ControllerInterrupted)
+                if failure=='overflow':
+                    record('overflow has exact capture-health primary type',type(error.primary),n.io.identity.Refusal)
+                    record('overflow has exact capture-health reason',str(error.primary),'I refuse erroneous or forcibly cleaned owned capture')
+                    record('overflow retains actual byte-cap violation',m.pump.children['sample']['channels']['stderr']['limit_exceeded'],True)
+                    record('overflow retains actual8193bytes',m.pump.children['sample']['channels']['stderr']['total_bytes'],8193)
+                if failure=='sample-spawn':
+                    record('alarm failed Popen stays exact setup error',type(error),n.capture.SpawnSetupError)
+                    record('alarm failed Popen retains original cause',str(error.__cause__),'modeled sampler spawn failure')
+                    record('alarm failed Popen stores no process',m.pump.children['sample']['process'],None)
+                if failure=='primary-undrained':
+                    record('alarm earlier primary is exact strong subtype',type(error),n.AlarmSamplerUnresolved)
+                    record('independent alarm sampler active at primary',state['independent_primary_status'],None)
+                    record('alarm earlier primary retained',str(error.primary),'I model an early alarm sampler primary.')
+                    record('alarm earlier primary retains owner',error.owner is m.pump,True)
+                    record('alarm earlier primary retains final manifest',error.manifest==m.pump.final_manifest,True)
+                if failure=='late-cancel':
+                    record('alarm late cancellation exact old type',type(error),n.owner.ControllerInterrupted)
+                    record('alarm late cancellation follows resolved sampler',state['sample'].exit_status,1)
+                if failure=='cancel':
+                    record('alarm active-sampler cancellation exact fatal type',type(error),n.AlarmSamplerUnresolved)
+                    record('independent alarm sampler active at cancel',state['cancel_model_sample_status'],None)
+                    record('independent alarm sampler writers held',state['cancel_model_writers'],{'stdout','stderr'})
+                    record('alarm original cancellation primary exact type',type(error.primary),n.owner.ControllerInterrupted)
+                    record('alarm original cancellation signum',error.primary.signum,signal.SIGTERM)
+                    record('alarm fatal retains owner and final manifest',error.owner is m.pump and error.manifest==m.pump.final_manifest,True)
                 if failure=='sample-spawn':record('sampler setup retains original cause',str(error.__cause__),'modeled sampler spawn failure')
                 record('alarm failure retains actual manifest',error.native_control_manifest==m.pump.final_manifest,True)
                 record('alarm failure retains cleanup paths',set(('manifest_path','forensic_path'))<=error.native_control_cleanup.keys(),True)
@@ -220,6 +254,7 @@ def main():
     for failure in ('mid-generation','early-sample','wait-status','post-stopped','post-absent','early-note','late-note','late-sample','final-context','status-file','stale-report','late-report','signalled','overflow','cancel','sample-spawn'):
         run_case(failure=failure)
     run_case('strict',failure='replaced-report')
+    run_case(failure='primary-undrained');run_case(failure='late-cancel')
     print(json.dumps(dict(kind='native_alarm_control_body_pipe_models',count=len(results),controls=results,
         real_pipe_IO=True,all_Popen_native_packets_signals_queues_timers_modeled=True,prepared_context_stubbed=True,
         native_execution=False,native_controls_qualified=False,release_accepted=False),indent=2))

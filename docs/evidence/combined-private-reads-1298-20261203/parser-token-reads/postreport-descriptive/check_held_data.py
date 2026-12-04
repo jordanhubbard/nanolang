@@ -20,6 +20,7 @@ def load(name,file):
 a=load('held_data_body','check_native_held_writer.py');n=a.n;h=n.held_writer;d=h.detached
 legacy=load('held_build_models','check_native_controller.py')
 source_checks=load('held_reviewed_source_checks','held_source_checks.py')
+integration_inverse=load('held_data_control_integration_inverse','control_source_inverse.py')
 results=[]
 
 
@@ -60,7 +61,7 @@ def source_inverses():
     inverse=private.replace('def _collect_query(','def collect_query(',1).replace('watched=(),allow_stderr=(),cleanup_drain=False):','watched=(),allow_stderr=()):',1).replace(branch,original)
     record('default query collector whole-function inverse',inverse,old)
     record('prior collector module prefix remains exact',current[:current.index('def _collect_query(')],before[:before.index('def collect_query(')])
-    before=(BASE/'native-controller.before-held.py.txt').read_text();current=(BASE/'native_controller.py').read_text()
+    before=(BASE/'native-controller.before-held.py.txt').read_text();current=integration_inverse.restore_native((BASE/'native_controller.py').read_text())
     old=fn(before,'build_helpers');private=fn(current,'_build_helpers_for')
     inverse=private.replace('def _build_helpers_for(','def build_helpers(',1).replace('*,observer,names):','*,observer):',1)
     inverse=inverse.replace("    require(names in (('query_identity','owned_fixture'),('owned_held_writer',)),'an unknown native helper plan')\n",'')

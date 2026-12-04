@@ -1,0 +1,24 @@
+Review control-integration-plan.md BEFORE runtime Python edits, to close existing identity/alarm/forced/live source/model integration gaps before whole-main. Read docs/PERSONA.md, the plan, prior relevant advisory reviews and current controller/dependencies. Read/Glob/Grep ONLY; no shell/execution/edits/MCP/network/delegation/nested agents. No native or whole-main execution approval sought. All55commitments and three#1322paths stay5.1. No product/C change, native local compilation/preprocessing/execution, new retries or deadline widening.
+
+Key design: immediately retain strong UnclosedOwnership if any owned sampler row is unfinished/nonEOF/missing finalizers at unexpected primary error, even if start_sample did not return its tuple. Only actual stored Popen establishes ownership; failed spawn with processNone is not a live process. Preserve fatal owner/originalprimary/finalmanifest through cleanup/closedowner/cancellation/report-close failures. Add exact originalcause to strong exception text; preserve exact ControllerInterrupted as primary. Existing cancel models currently expect ordinary outer interruption even with an unfinishedsampler. Correct those EXACT expectations to the stronger fatal subtype plus exact original cancellation primary/signum; do not relax to alternatives. Late cancellation after resolvedsample retains oldexacttype. Keep shared owner/launcher/status/death behavior.
+
+Realpath output preflight before owner/attempt; finalcontext checks inside evidence-preservingfinaltry; explicit forced sampler/reportargv transitivefinalbinding. Identity notice-only/unarmed label ratherthanclaim10mscoverage; retainedrawquery digests/counts/gens/brackets/context+actualfinalstream equality; fixedexecinventory; explicitnonfatalreadybeforecommands, private paireddecodercallunchanged. Report andmetadata specificnegativecases/wholefiledeathinverse; all other main/importclosure/reader/native qualificationsremainopen.
+
+To preserve prior held source assertions while runtimePython intentionallychanges, a TEST-ONLY mandatory exactsourceinverse will verify newnative sourceSHA, invert explicitreviewed per-function/addition edits, verify wholebyteequality to actualGit-boundfc4dd1before source, thenrun ALL priorheld inverses/pins/assertions on that provenprecedingstage. Runtime models importactualnewimplementation. This is not a stored-snapshot substitution or disabledoldtest. Sourcebefore/deltatable andcurrentafter joinactualsource review. Newtest-only helper may be drafted concurrently; listed runtime/plan files stayfixed. Assess substantive design gaps, approve only source/designintent; all source edits still need actualsource review and3mode tests.
+
+Paths under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+control-integration-plan.md
+native_controller.py
+controller_owner.py
+product_controller.py
+forced_sampler.py
+death_sampler.py
+controller_io.py
+fixture_protocol.py
+observer_file.py
+current-postreport-native-identity-controls-1298-review.json
+current-postreport-alarm-implementation-fixed-1298-review.json
+current-postreport-forced-sampler-implementation-1298-review.json
+held_source_checks.py
+check_held_data.py
+check_held_gates.py

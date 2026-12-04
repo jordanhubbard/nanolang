@@ -16,6 +16,7 @@ def load(name,file):
 
 a=load('held_gate_body_models','check_native_held_writer.py');h=a.n.held_writer
 s=load('held_gate_static_source','held_source_checks.py')
+integration_inverse=load('held_gate_control_integration_inverse','control_source_inverse.py')
 results=[]
 
 
@@ -33,7 +34,7 @@ def refuses(name,action,*,error=ValueError,reason=None):
 
 
 def static_sources():
-    c=(BASE/'owned_held_writer.c').read_text();native=(BASE/'native_controller.py').read_text();pins=s.pins()
+    c=(BASE/'owned_held_writer.c').read_text();native=integration_inverse.restore_native((BASE/'native_controller.py').read_text());pins=s.pins()
     check('reviewed token and byte source pins agree',s.sha(c.encode())==pins['c_source_sha256'] and
         s.sha(native.encode())==pins['native_source_sha256'])
     check('actual C source satisfies reviewed tokens/order',s.check_c(c,pins)['reviewed_c_tokens_checked'])

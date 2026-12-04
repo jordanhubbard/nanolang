@@ -54,6 +54,11 @@ def observer_paths():
         'design-with-exit-origin.proposed.md','exit-origin-design-binding.json','design-with-exit-origin.md',
         'sample-status-contract-binding.json','sample-status-contract.md','sample-status-clarifications.md',
         'alarm-control-contract-binding.json','alarm-control-contract.md',
+        'control_source_inverse.py','control-integration-source-delta.json','control-integration-source-pins.json',
+        'control-integration-before-native.py.txt','control-integration-plan.md','control-integration-clarifications.md','control-integration-review-fixes.md',
+        'check_control_integration.py','check_control_report_data.py','check_native_live_control.py',
+        'check_native_identity_controls.py','check_native_alarm_control.py','check_native_forced_control.py',
+        'check_held_data.py','check_held_gates.py',
         'forced-sampler-contract-binding.json','forced-sampler-contract.md',
         'held-writer-contract-binding.json','held-writer-contract.md','held-writer-clarifications.md','held-writer-tick-clarification.md'}
     for name in ('sample-identity-design-binding.json','exit-origin-design-binding.json','sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json','held-writer-contract-binding.json'):
@@ -481,20 +486,20 @@ def live_fixture_control(context,output):
     deadlines. I admit no product: the remaining native matrix and whole-main
     review/entry point are still required. This function has not run natively.
     """
-    output=Path(output);output.mkdir(mode=0o700,exist_ok=False)
-    before=prepared_unchanged(context)
+    output=_control_output(output,'live');before=prepared_unchanged(context)
+    _created_control_output(output)
     helper=Path(context['helpers']['query_identity']['path'])
     executable=Path(context['helpers']['owned_fixture']['path'])
     image=files.snapshot(executable,MAX_FILE,executable=True)[0]
     disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
-    pump=owner.OwnedPump(output/'capture');fixture=None;primary=None;data={}
+    pump=owner.OwnedPump(output/'capture');fixture=None;primary=None;data={};after=None
     report=files.ReportFile(output/'sample.txt',product.reports.MAX_REPORT)
     cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
     try:
         fixture=io.OwnedFixture(pump,'fixture',executable,kind='live',cwd=context['source'].root,env=environment,observe_exit=True)
-        ready=fixture.ready(capture.now_ns()+2*NS)
+        ready=fixture.ready(capture.now_ns()+2*NS);policy=default_alarm_policy(ready)
         start_command=fixture.command('g',capture.now_ns()+2*NS)
         pump.arm_exit_coverage('fixture',capture.now_ns())
         pre,pre_context=fixture.query('live-pre',helper,capture.now_ns()+product.phase.REACTION_NS)
@@ -532,11 +537,12 @@ def live_fixture_control(context,output):
         raw=report.read()
         parsed=product.reports.read_fixture_report(raw,image,pre_packet=pre,post_packet=post,
             pre_context=pre_context,post_context=post_context,sample_start_ns=sample_start,sample_end_ns=sample_end,disk_guard=disk)
-        data.update(ready=ready,pre_context=pre_context,post_context=post_context,sampler_status=status,pair=pair,
+        data.update(ready=ready,policy=policy,pre_context=pre_context,post_context=post_context,sampler_status=status,pair=pair,
             start_command=start_command,heartbeat=heartbeat,zombie_context=zombie_context,absent_context=absent_context,lifecycle=lifecycle,
             zombie=zombie_data,absent=absent_data,report=parsed,disk_guard=disk,
             zombie_refusal=zombie_refusal,absent_refusal=absent_refusal)
-    except BaseException as error:primary=error
+    except BaseException as error:
+        primary=_sampler_control_error(pump,_retain_control_error(primary,error),LiveSamplerUnresolved,stage='primary')
     try:
         manifest=product.finish_owned(pump,None,cleanup)
         if primary is None:
@@ -559,25 +565,153 @@ def live_fixture_control(context,output):
                 expected_generations=wrong_generation),'changed child generation')
             data.update(path_refusal=path_refusal,generation_refusal=generation_refusal)
             data['independent_parent_exit']=pump.exit_evidence(fixture.row)
+        after=prepared_unchanged(context)
+        require(before==after,'changed prepared context across the native live control')
     except BaseException as error:
-        if primary is None or not isinstance(error,Exception):primary=error
+        primary=_retain_control_error(primary,error)
     finally:
         try:report.close()
         except BaseException as error:
-            if primary is None or not isinstance(error,Exception):primary=error
+            primary=_retain_control_error(primary,error)
         try:data['report_custody']=report.evidence()
         except BaseException as error:
-            if primary is None or not isinstance(error,Exception):primary=error
-    if not pump._owner_closed:primary=owner.UnclosedOwnership(pump,primary)
-    elif pump._pending_signal is not None:primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
-    if primary is not None:
-        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
-        raise primary
-    after=prepared_unchanged(context)
-    require(before==after,'changed prepared context across the native live control')
+            primary=_retain_control_error(primary,error)
+    _raise_control_error(pump,primary,cleanup,LiveSamplerUnresolved)
     return dict(kind='native_live_fixture_source_result',data=data,prepared_context=after,
                 remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,
                 **{name:False for name in product.phase.FALSE_CLAIMS})
+
+
+class ControlUnresolved(owner.UnclosedOwnership):
+    """I keep my exact primary while bounding its diagnostic rendering."""
+    TEXT_LIMIT=4096
+
+    def __init__(self,pump,primary):
+        super().__init__(pump,primary)
+        self.args=(self.args[0]+' Primary: '+_control_error_text(primary),)
+
+
+class LiveSamplerUnresolved(ControlUnresolved):pass
+
+
+class AlarmSamplerUnresolved(ControlUnresolved):pass
+
+
+def _control_error_text(error,*,representation=False):
+    try:text=repr(error) if representation else str(error)
+    except BaseException:text='<unprintable>'
+    text=type(error).__name__+': '+text;limit=ControlUnresolved.TEXT_LIMIT;marker='[truncated]'
+    return text if len(text)<=limit else text[:limit-len(marker)]+marker
+
+
+def _retain_control_error(primary,error):
+    if primary is None or primary is error:return error
+    if not isinstance(primary,owner.UnclosedOwnership) and not isinstance(error,Exception):
+        error.replaced_primary=primary
+        return error
+    errors=getattr(primary,'secondary_control_errors',[])
+    if len(errors)<16:errors.append(_control_error_text(error,representation=True))
+    else:primary.dropped_secondary_control_errors=getattr(primary,'dropped_secondary_control_errors',0)+1
+    primary.secondary_control_errors=errors
+    return primary
+
+
+def _sampler_control_error(pump,primary,subtype,*,stage):
+    try:
+        if stage=='primary' and primary is None:return None
+        row=pump.children.get('sample')
+        if row is None or row['process'] is None:return primary
+        states={name:{key:state[key] for key in ('end','first_read_zero_ns','eof_processing_complete_ns')}
+            for name,state in row['channels'].items()}
+        missing=(row['terminal_ns'] is None or row['setup_error'] is not None or set(states)!={'stdout','stderr'} or
+            any(state['end']!='eof' or state['first_read_zero_ns'] is None or state['eof_processing_complete_ns'] is None
+                for state in states.values()))
+        if not missing:return primary
+        original=primary if primary is not None else RuntimeError('I retain missing sampler EOF after finalization.')
+        fatal=primary if isinstance(primary,owner.UnclosedOwnership) else subtype(pump,original)
+        if not hasattr(fatal,'sampler_at_failure'):
+            fatal.sampler_at_failure=copy.deepcopy(dict(stage=stage,process_stored=True,label='sample',pid=row['pid'],
+                argv=row['argv'],returncode=row['returncode'],terminal_ns=row['terminal_ns'],setup_error=row['setup_error'],channels=states))
+        return fatal
+    except BaseException as classification_error:
+        original=primary if primary is not None else classification_error
+        fatal=primary if isinstance(primary,owner.UnclosedOwnership) else subtype(pump,original)
+        fatal.sampler_classification_failed=True
+        if not hasattr(fatal,'sampler_classification_error'):fatal.sampler_classification_error=classification_error
+        return _retain_control_error(fatal,classification_error)
+
+
+def _raise_control_error(pump,primary,cleanup,subtype):
+    primary=_sampler_control_error(pump,primary,subtype,stage='after-finalization')
+    if not pump._owner_closed and not isinstance(primary,owner.UnclosedOwnership):primary=ControlUnresolved(pump,primary)
+    if pump._pending_signal is not None:
+        if isinstance(primary,(owner.UnclosedOwnership,owner.ControllerInterrupted)):primary.pending_control_signal=pump._pending_signal
+        elif not isinstance(primary,owner.ControllerInterrupted):
+            interrupted=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
+            if primary is not None:interrupted.primary=primary
+            primary=interrupted
+    if primary is not None:
+        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
+        if isinstance(primary,(owner.UnclosedOwnership,owner.ControllerInterrupted)):primary.manifest=pump.final_manifest
+        raise primary
+
+
+def _control_output(output,kind):
+    output=Path(output)
+    require(output.is_absolute() and output.parent==output.parent.resolve(strict=True) and not os.path.lexists(output),
+        'an indirect or reused '+kind+'-control output')
+    return output
+
+
+def _created_control_output(output):
+    output.mkdir(mode=0o700)
+    require(output==output.resolve(strict=True),'an indirect created control output')
+
+
+def _nonfatal_fixture_policy(ready):
+    product.identity.require(type(ready) is dict and ready.get('event')=='owned-ready' and
+        ready.get('kind')=='nonfatal' and ready.get('nonfatal_fixture') is True,
+        'I refuse an invalid nonfatal fixture policy')
+    return dict(known_nonfatal_fixture_policy=True,arbitrary_signal_handlers_inspected=False)
+
+
+def _sampler_report_argv(row,report,output,target_pid):
+    argv=row['argv']
+    require(type(argv) is list and len(argv)==6 and argv[0]=='/usr/bin/sample' and argv[1]==str(target_pid) and
+        argv[2:5]==['1','10','-file'] and argv[5]==str(report.path)==str(output/'sample.txt'),
+        'a mismatched forced sampler report argument or target')
+
+
+def _identity_packet_facts(raw,context,actual_child_parent):
+    packet=product.identity.parse_query(raw)
+    before,after,start,end,path,parent,pb=product.identity._query_parent(packet,**context)
+    child,cb=product.identity.process_read(packet['child'],context['child_pid'],actual_child_parent,path,'retained child')
+    require(before<=start<=pb[0]<pb[1]<=cb[0]<cb[1]<=end<=after,'out-of-bracket retained identity reads')
+    return dict(generations=dict(parent=parent,child=child),brackets=dict(outer=(before,after),collection=(start,end),parent=pb,child=cb))
+
+
+def _identity_retained_queries(pump,manifest,queries,helper,fixture_argv):
+    expected=dict(fixture_argv)
+    for label,entry in queries.items():
+        context=entry['context'];expected[label]=[str(helper),str(context['parent_pid']),str(context['child_pid'])]
+    rows=manifest['processes']
+    require(len(rows)==len(expected) and {row['label'] for row in rows}==set(expected),'a different identity-control executable inventory')
+    require(all(row['argv']==expected[row['label']] for row in rows),'changed identity-control executable argv')
+    retained={}
+    for label,entry in queries.items():
+        row=next(row for row in rows if row['label']==label);context=entry['context'];file=row['files']['stdout']
+        path=pump.directory/(label+'.stdout');raw,metadata=files.snapshot(path,product.identity.MAX_QUERY_BYTES)
+        require(metadata['links']==1 and file['path']==str(path) and raw==entry['raw'] and
+            file['bytes']==len(raw) and file['sha256']==sha(raw) and row['query_packet']==dict(bytes=len(raw),sha256=sha(raw)),
+            'changed retained identity-control query bytes')
+        require(type(row['pid']) is int and row['pid']==context['helper_pid'] and type(row['returncode']) is int and row['returncode']==context['helper_returncode']==0 and
+            all(type(row[key]) is int for key in ('spawn_start_ns','spawn_returned_ns','terminal_ns')) and
+            context['outer_start_ns']<=row['spawn_start_ns']<=row['spawn_returned_ns']<=row['terminal_ns']<=context['outer_end_ns'],
+            'changed retained identity-control helper context')
+        facts=_identity_packet_facts(raw,context,entry['actual_child_parent'])
+        require(facts['generations']==entry['generations'],'changed retained identity-control generations')
+        retained[label]=dict(bytes=len(raw),sha256=sha(raw),context=copy.deepcopy(context),**facts)
+    return retained,[{key:copy.deepcopy(row[key]) for key in ('label','pid','argv')} for row in rows]
 
 
 def default_alarm_policy(ready):
@@ -596,15 +730,15 @@ def identity_fixture_control(context,output,*,kind):
     these controls. I expose no entry point and grant no product admission.
     """
     require(type(kind) is str and kind in ('wrong-parent','nonfatal'),'an unknown identity control')
-    before=prepared_unchanged(context)
-    output=Path(output);output.mkdir(mode=0o700,exist_ok=False)
+    output=_control_output(output,'identity');before=prepared_unchanged(context)
+    _created_control_output(output)
     helper=Path(context['helpers']['query_identity']['path'])
     executable=Path(context['helpers']['owned_fixture']['path'])
     image=files.snapshot(executable,MAX_FILE,executable=True)[0]
     disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
-    pump=owner.OwnedPump(output/'capture');fixtures=[];primary=None;data={};references={}
+    pump=owner.OwnedPump(output/'capture');fixtures=[];primary=None;data={};references={};queries={};after=None
     cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
     try:
         labels=('parent-a','parent-b') if kind=='wrong-parent' else ('nonfatal',)
@@ -613,10 +747,12 @@ def identity_fixture_control(context,output,*,kind):
                 cwd=context['source'].root,env=environment,observe_exit=True)
             fixtures.append(fixture)
             ready=fixture.ready(capture.now_ns()+2*NS)
+            policy=default_alarm_policy(ready) if kind=='wrong-parent' else _nonfatal_fixture_policy(ready)
             start=fixture.command('g',capture.now_ns()+2*NS)
             raw,query_context=fixture.query(label+'-pre',helper,capture.now_ns()+product.phase.REACTION_NS)
             live=product.identity.validate_query(product.identity.parse_query(raw),**query_context)
-            references[label]=dict(ready=ready,start_command=start,pre_context=query_context,pre_live=live)
+            references[label]=dict(ready=ready,policy=policy,start_command=start,pre_context=query_context,pre_live=live)
+            queries[label+'-pre']=dict(raw=raw,context=copy.deepcopy(query_context),actual_child_parent=fixture.row['pid'],generations=copy.deepcopy(live['generations']))
         require(len({pid for f in fixtures for pid in (f.row['pid'],f.stream.ready['child'])})==2*len(fixtures),
             'overlapping identity-control fixture generations')
         if kind=='wrong-parent':
@@ -635,6 +771,8 @@ def identity_fixture_control(context,output,*,kind):
                 child==references[b.label]['pre_live']['generations']['child'],'changed mixed-query generations')
             require(before_ns<=whole_start<=parent_bracket[0]<parent_bracket[1]<=child_bracket[0]<child_bracket[1]<=whole_end<=after_ns,
                 'out-of-bracket wrong-parent reads')
+            queries['wrong-parent-query']=dict(raw=raw,context=copy.deepcopy(mixed_context),actual_child_parent=b.row['pid'],
+                generations=dict(parent=references[a.label]['pre_live']['generations']['parent'],child=references[b.label]['pre_live']['generations']['child']))
             data.update(mixed_context=mixed_context,refusal=refusal,actual_child_parent=b.row['pid'],
                 queried_parent=a.row['pid'],policies=policies,raw_query_rewritten=False)
         else:
@@ -654,10 +792,11 @@ def identity_fixture_control(context,output,*,kind):
             live=product.identity.validate_query(product.identity.parse_query(raw),**query_context,
                 expected_generations=references[fixture.label]['pre_live']['generations'])
             references[fixture.label].update(post_context=query_context,post_live=live)
+            queries[fixture.label+'-post']=dict(raw=raw,context=copy.deepcopy(query_context),actual_child_parent=fixture.row['pid'],generations=copy.deepcopy(references[fixture.label]['pre_live']['generations']))
         for fixture in fixtures:
             commands={command:fixture.command(command,capture.now_ns()+2*NS) for command in ('x','r','q')}
             references[fixture.label]['finish_commands']=commands
-    except BaseException as error:primary=error
+    except BaseException as error:primary=_retain_control_error(primary,error)
     try:
         manifest=product.finish_owned(pump,None,cleanup)
         if primary is None:
@@ -671,18 +810,21 @@ def identity_fixture_control(context,output,*,kind):
             for fixture in fixtures:
                 guard=copy.deepcopy(disk)
                 product.image_after(executable,guard,fixture.row,image_identity)
+                exit_data=pump.exit_evidence(fixture.row)
+                require(all(fixture.row[key] is None and exit_data[key] is None for key in ('exit_coverage_start_ns','exit_coverage_index')),
+                    'an armed identity notice-only fixture')
                 custody[fixture.label]=dict(protocol=fixture.bind_capture(manifest),disk_guard=guard,
-                    independent_parent_exit=pump.exit_evidence(fixture.row))
-            data.update(references=references,fixture_custody=custody,owner_manifest_storage=pump.final_manifest_storage)
+                    independent_parent_exit=exit_data,exit_data_kind='notice_only_unarmed',coverage_armed=False)
+            fixture_argv={fixture.label:[str(executable),'live' if kind=='wrong-parent' else 'nonfatal'] for fixture in fixtures}
+            retained,inventory=_identity_retained_queries(pump,manifest,queries,helper,fixture_argv)
+            data.update(references=references,fixture_custody=custody,owner_manifest_storage=pump.final_manifest_storage,
+                retained_queries=retained,launched_executables=inventory)
+            if kind=='wrong-parent':data['mixed_query']=retained['wrong-parent-query']
+            after=prepared_unchanged(context)
+            require(before==after,'changed prepared context across the native identity control')
     except BaseException as error:
-        if primary is None or not isinstance(error,Exception):primary=error
-    if not pump._owner_closed:primary=owner.UnclosedOwnership(pump,primary)
-    elif pump._pending_signal is not None:primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
-    if primary is not None:
-        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
-        raise primary
-    after=prepared_unchanged(context)
-    require(before==after,'changed prepared context across the native identity control')
+        primary=_retain_control_error(primary,error)
+    _raise_control_error(pump,primary,cleanup,ControlUnresolved)
     return dict(kind='native_identity_fixture_source_result',control=kind,data=data,prepared_context=after,
         remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,
         **{name:False for name in product.phase.FALSE_CLAIMS})
@@ -694,8 +836,9 @@ def alarm_fixture_control(context,output):
     My negative status record cannot admit a report or product. Actual native
     control qualification and whole-main review remain mandatory.
     """
+    output=_control_output(output,'alarm')
     contract=death_sampler.verify_binding();before=prepared_unchanged(context)
-    output=Path(output);output.mkdir(mode=0o700,exist_ok=False)
+    _created_control_output(output)
     helper=Path(context['helpers']['query_identity']['path']);executable=Path(context['helpers']['owned_fixture']['path'])
     image=files.snapshot(executable,MAX_FILE,executable=True)[0]
     disk,image_identity=product.image_before(executable,image)
@@ -754,7 +897,8 @@ def alarm_fixture_control(context,output):
             zombie_context=zombie_context,absent_context=absent_context,arm=arm,note=note,reap=reap,lifecycle=lifecycle,
             negative_sampler=negative_status,zombie_refusal=zombie_refusal,absent_refusal=absent_refusal,
             report_mode=report_mode,disk_guard=disk,attach_success_established=False)
-    except BaseException as error:primary=error
+    except BaseException as error:
+        primary=_sampler_control_error(pump,_retain_control_error(primary,error),AlarmSamplerUnresolved,stage='primary')
     try:
         manifest=product.finish_owned(pump,None,cleanup)
         if primary is None:
@@ -773,25 +917,21 @@ def alarm_fixture_control(context,output):
             after=prepared_unchanged(context)
             require(before==after,'changed prepared context across the native alarm control')
     except BaseException as error:
-        if primary is None or not isinstance(error,Exception):primary=error
+        primary=_retain_control_error(primary,error)
     finally:
         try:report.close()
         except BaseException as error:
-            if primary is None or not isinstance(error,Exception):primary=error
+            primary=_retain_control_error(primary,error)
         try:data['report_custody']=report.negative_evidence()
         except BaseException as error:
-            if primary is None or not isinstance(error,Exception):primary=error
-    if not pump._owner_closed:primary=owner.UnclosedOwnership(pump,primary)
-    elif pump._pending_signal is not None:primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
-    if primary is not None:
-        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
-        raise primary
+            primary=_retain_control_error(primary,error)
+    _raise_control_error(pump,primary,cleanup,AlarmSamplerUnresolved)
     return dict(kind='native_alarm_fixture_source_result',contract=contract,data=data,prepared_context=after,
         remaining_matrix_not_qualified=True,descriptive_raw_report_valid=False,
         **{name:False for name in product.phase.FALSE_CLAIMS})
 
 
-class ForcedSamplerUnresolved(owner.UnclosedOwnership):
+class ForcedSamplerUnresolved(ControlUnresolved):
     """I retain fatal missing sampler EOF even if later cleanup abandons capture."""
 
 
@@ -806,7 +946,7 @@ def forced_fixture_control(context,output):
         'an indirect forced-control output parent')
     require(not os.path.lexists(output),'a reused forced-control output')
     contract=forced_sampler.verify_binding();before=prepared_unchanged(context)
-    output.mkdir(mode=0o700)
+    _created_control_output(output)
     helper=Path(context['helpers']['query_identity']['path']);executable=Path(context['helpers']['owned_fixture']['path'])
     image=files.snapshot(executable,MAX_FILE,executable=True)[0];disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
@@ -816,11 +956,7 @@ def forced_fixture_control(context,output):
     cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
     def retain(error):
         nonlocal primary
-        if isinstance(primary,owner.UnclosedOwnership):
-            errors=getattr(primary,'secondary_control_errors',[])
-            if len(errors)<16:errors.append(repr(error))
-            primary.secondary_control_errors=errors
-        elif primary is None or not isinstance(error,Exception):primary=error
+        primary=_retain_control_error(primary,error)
     try:
         fixture=io.OwnedFixture(pump,'fixture',executable,kind='live',cwd=context['source'].root,env=environment,observe_exit=True)
         ready=fixture.ready(capture.now_ns()+2*NS);policy=default_alarm_policy(ready)
@@ -830,6 +966,7 @@ def forced_fixture_control(context,output):
         sample,start,_=product.start_sample(pump,label='sample',target_pid=ready['child'],report=report,
             root=context['source'].root,environment=environment,deadline_ns=capture.now_ns()+product.phase.SAMPLE_NS,
             watched=['fixture'],allow_stderr=[])
+        _sampler_report_argv(sample,report,output,ready['child'])
         deadline=start+forced_sampler.CONTROL_NS;cleanup_deadline=deadline+forced_sampler.CLEANUP_NS
         first=product.status.expected_stderr(sample['argv']).splitlines(keepends=True)[0]
         def prekill_health():
@@ -874,13 +1011,23 @@ def forced_fixture_control(context,output):
         product.image_after(executable,disk,fixture.row,image_identity);report.read_negative_after_fixture()
         data.update(ready=ready,policy=policy,pre_context=pc,mid_context=mc,post_context=poc,lifecycle=lifecycle,
             forced_sampler=forced,report_mode=report_mode,disk_guard=disk,observation_refused_before_cleanup=True)
-    except BaseException as error:retain(error)
+    except BaseException as error:
+        retain(error)
+        primary=_sampler_control_error(pump,primary,ForcedSamplerUnresolved,stage='primary')
+        stored=pump.children.get('sample')
+        if stored is not None and stored['process'] is not None:
+            try:_sampler_report_argv(stored,report,output,ready['child'])
+            except BaseException as argv_error:retain(argv_error)
     try:
         manifest=product.finish_owned(pump,None,cleanup)
         if primary is None:
             require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
                 'forced-control finalization errors')
             publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)
+            matches=[row for row in manifest['processes'] if row['label']=='sample']
+            require(len(matches)==1,'an ambiguous forced sampler report argument')
+            for retained in (matches[0],pump.children['sample'],data['forced_sampler']):
+                _sampler_report_argv(retained,report,output,ready['child'])
             data['sampler_custody']=forced_sampler.bind_finalized(data['forced_sampler'],pump,manifest,owner_io=io)
             require(forced_sampler.record_from_row(sample,sample_start_ns=start,startup=startup,refusal_ns=refusal)==data['forced_sampler'],
                 'changed forced sampler record after finalization')
@@ -897,13 +1044,7 @@ def forced_fixture_control(context,output):
         except BaseException as error:retain(error)
         try:data['report_custody']=report.negative_evidence()
         except BaseException as error:retain(error)
-    if not pump._owner_closed and not isinstance(primary,owner.UnclosedOwnership):primary=owner.UnclosedOwnership(pump,primary)
-    elif pump._pending_signal is not None and not isinstance(primary,owner.UnclosedOwnership):
-        primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
-    if primary is not None:
-        primary.native_control_cleanup=cleanup;primary.native_control_manifest=pump.final_manifest
-        if isinstance(primary,owner.UnclosedOwnership):primary.manifest=pump.final_manifest
-        raise primary
+    _raise_control_error(pump,primary,cleanup,ForcedSamplerUnresolved)
     return dict(kind='native_forced_fixture_source_result',contract=contract,data=data,prepared_context=after,
         remaining_matrix_not_qualified=True,attach_or_suspension_established=False,kill_causation_established=False,
         descriptive_raw_report_valid=False,**{name:False for name in product.phase.FALSE_CLAIMS})

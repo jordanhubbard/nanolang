@@ -1,0 +1,38 @@
+{
+  "kind": "final_control_integration_endpoint_verification",
+  "checked_at": "2026-12-04T22:54:23.673844+00:00",
+  "review_verdict": "approve",
+  "review_bound_files_rechecked": 33,
+  "source_receipt_independently_reverified": true,
+  "actual_Git_baselines_reverified": true,
+  "whole_AST_inverse_reverified": true,
+  "six_check_diff_reverified": true,
+  "held_assertion_inverses_reverified": true,
+  "held_tail_unchanged": true,
+  "replay_runs": 96,
+  "replay_checks": 11073,
+  "suites": 32,
+  "modes": [
+    "Python 3.15.2",
+    "Python 3.12.3",
+    "optimized Python 3.15.2"
+  ],
+  "all_output_files_hash_checked": true,
+  "all_three_mode_outputs_identical": true,
+  "replay_sha256": "a835c208e647967ee7493b0ac77b29ea95e069beb4e0fcfa83088bd894e188d3",
+  "native_source_sha256": "bf65243eddb18d675a23ff418f97cf04b6703c8c23ce45306832b05ad2d58d35",
+  "source_receipt_sha256": "f9a596d623eb81f03e05531d8a1cdca042d0c9726662504a752276d901a34826",
+  "review_sha256": "f467198d7bc7f5732aea4d6d838b90d3100d12dea3987c4cd3de60c2b1003b9c",
+  "open_advisories": [
+    "I must add death-sampler.before-forced.py.txt to the reviewed observer input closure before native use. Its actual Git blob/SHA and whole-file inverse are checked separately.",
+    "I negative-guard only report-path and target-pid launch arguments in this checkpoint; executable and fixed option conjuncts are source-reviewed only.",
+    "I inject retained-query field faults into the first label only. I must rotate post and mixed labels before full integration acceptance."
+  ],
+  "native_execution": false,
+  "workflow_installed": false,
+  "hosted_dispatch": false,
+  "whole_main_approved": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

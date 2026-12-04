@@ -1,0 +1,17 @@
+{
+  "kind": "unfinished_sampler_priority_gap_before_fix",
+  "native_source_sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+  "observed": [
+    {
+      "raised_type": "RuntimeError",
+      "raised_text": "I model an early unresolved sampler primary.",
+      "strong_unclosed": false,
+      "manifest_attached": true,
+      "all_streams_EOF": true
+    }
+  ],
+  "model_assertion": "('earlier primary remains strongly fatal after cleanup', False, True)",
+  "native_execution": false,
+  "model_source_sha256": "87f1bce5f6549dca84c5d6f6091830a77ec3b1e43bd611db108abcd9c55c766a",
+  "model_source": "control-priority-before-model.py.txt"
+}
