@@ -1,0 +1,41 @@
+{
+  "kind": "combined-private-cpu-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+  "head": "fac588a9906bafab95310efc229b6c7675a0c8f3",
+  "started_at": "2026-12-04T05:51:04.023716+00:00",
+  "seconds": 31.705230492021656,
+  "pid": 2032394,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "b58a132299a3c16a1d4c52b1979658ae0612bc0735248b4d86c8ca49cbd4f49b",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/ci_combined_private_cpu.py": "e13f02f2b7604d9dee9dc2f4e6d8d86d5650e0f514956f639d415b3528318eb9",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-workflow.prepared.yml": "5133025ad34c3f4d8a3a0c6369ce076c6be68827dc733fca6d8e1c1c4c9f3982",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-preparation.json": "7b6a02570120551873d0db8ce0b6dd482410c708bbba45d749085f43384776c5",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-proposal.md": "dcc9c04e2e1c590e73fb01aeb0350a91bdca2408008626c8cc57286268fcd132"
+  },
+  "source_before_sha256": {
+    "scripts/ci_combined_private_cpu.py": "e13f02f2b7604d9dee9dc2f4e6d8d86d5650e0f514956f639d415b3528318eb9",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-workflow.prepared.yml": "5133025ad34c3f4d8a3a0c6369ce076c6be68827dc733fca6d8e1c1c4c9f3982",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-preparation.json": "7b6a02570120551873d0db8ce0b6dd482410c708bbba45d749085f43384776c5",
+    "docs/evidence/combined-private-reads-1298-20261203/cpu-proposal.md": "dcc9c04e2e1c590e73fb01aeb0350a91bdca2408008626c8cc57286268fcd132"
+  },
+  "sources_unchanged": true
+}

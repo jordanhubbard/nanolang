@@ -1,0 +1,28 @@
+{
+  "job": 144832280349,
+  "complete_job_log_bytes": 275375,
+  "complete_job_log_sha256": "ef037f0b773c484144b483d3dc4749d21de58aa22c417b9abd78c82b0755b429",
+  "terminal_escape_sequences_kept_private": true,
+  "selected_lines": [
+    "2026-12-04T05:31:53.7610850Z assert len(re.findall(r'^Ran 36 tests? in ',log,re.M))==1",
+    "2026-12-04T05:32:38.7781640Z Ran 36 tests in 43.765s",
+    "2026-12-04T05:34:20.0793750Z ERROR: setUpClass (__main__.NativeShadowEmitter)",
+    "2026-12-04T05:34:20.0799470Z   File \"/Users/runner/work/nanolang/nanolang/tests/test_native_shadow_emitter.py\", line 25, in setUpClass",
+    "2026-12-04T05:34:20.1094680Z I stopped shadow execution after 10 seconds.",
+    "2026-12-04T05:34:20.1095650Z Shadow tests failed",
+    "2026-12-04T05:34:20.1097780Z Ran 0 tests in 100.887s",
+    "2026-12-04T05:34:20.1131860Z make: *** [test-native-shadow-emitter] Error 1"
+  ],
+  "bootstrap_step": "success",
+  "native_methods": 36,
+  "native_success": true,
+  "emitter_methods": 0,
+  "emitter_factory_exit_code": 1,
+  "shadow_seconds": 10,
+  "containing_emitter_unittest_seconds": 100.887,
+  "containing_elapsed_is_not_child_shadow_duration": true,
+  "artifact_full_readback_pending": true,
+  "full_platform_accepted": false,
+  "paired_measurement_dispatched": false,
+  "adopted": false
+}
