@@ -1,0 +1,45 @@
+{
+  "kind": "prebound-census-source-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/prebound-copy-census-1298-20261203",
+  "head": "82976a15ef0a19a47aa6b67f7c7a86c0a4f92217",
+  "started_at": "2026-12-04T03:21:06.230286+00:00",
+  "seconds": 34.87894038698869,
+  "pid": 999811,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "d5e49e5dc247b67c08da3ff108da0d878c490a1f8c523ab011b9b01e3043dc5d",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/ci_prebound_copy_census.py": "c7f27412ac87972bbb4fb7c578334526fee6393d15325847a9e2b9172802b97f",
+    "scripts/ci_run_prebound_copy_census.py": "e131305b99ba877d03e0e3822828af439352c5d58e52465d8f75b57135a5ad69",
+    ".github/workflows/prebound-copy-census.yml": "7a70b80a7cf7b9004803a39b401c3e3bad8aa225f0f4ae91c147a411a9fcebce",
+    "scripts/ci_current_copy_census.py": "b9d995c0a46b0967dca2e8377a877eb7d34bcb2bab268569a9304235b84de56d",
+    "scripts/ci_run_current_copy_census.py": "ee392b29443f4868e87b389400eb18ea3dca36289d0d9e1ffadb1283cbd81cc2",
+    ".github/workflows/current-copy-census.yml": "11e71bf910c0671d2829bb2f2ad1b8a2c363faa1972ce2644f3c937bc188ff5f",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/prebound-copy-census-1298-20261203/proposal.md": "7f035a8b615d21cce22ee457709571061fc82bb02f14f6c9ed66ae879547d1ae",
+    "docs/evidence/prebound-copy-census-1298-20261203/source-controls.json": "b59da5cd98935dac1cc3ed834f32d31272bd45b9711ffa31d1ba233a3d5c2c1c"
+  },
+  "source_before_sha256": {
+    "scripts/ci_prebound_copy_census.py": "c7f27412ac87972bbb4fb7c578334526fee6393d15325847a9e2b9172802b97f",
+    "scripts/ci_run_prebound_copy_census.py": "e131305b99ba877d03e0e3822828af439352c5d58e52465d8f75b57135a5ad69",
+    ".github/workflows/prebound-copy-census.yml": "7a70b80a7cf7b9004803a39b401c3e3bad8aa225f0f4ae91c147a411a9fcebce",
+    "scripts/ci_current_copy_census.py": "b9d995c0a46b0967dca2e8377a877eb7d34bcb2bab268569a9304235b84de56d",
+    "scripts/ci_run_current_copy_census.py": "ee392b29443f4868e87b389400eb18ea3dca36289d0d9e1ffadb1283cbd81cc2",
+    ".github/workflows/current-copy-census.yml": "11e71bf910c0671d2829bb2f2ad1b8a2c363faa1972ce2644f3c937bc188ff5f",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "docs/evidence/prebound-copy-census-1298-20261203/proposal.md": "7f035a8b615d21cce22ee457709571061fc82bb02f14f6c9ed66ae879547d1ae",
+    "docs/evidence/prebound-copy-census-1298-20261203/source-controls.json": "b59da5cd98935dac1cc3ed834f32d31272bd45b9711ffa31d1ba233a3d5c2c1c"
+  },
+  "sources_unchanged": true
+}

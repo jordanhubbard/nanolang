@@ -1,5 +1,8 @@
 # My 5.1 compiler architecture and release order
 
+- [ ] Under #1298 I measure exact4712 receiver copy/allocation spans after accepted CPU observation47255687757 locates92of105memmove samples at the packed-character copy. My old2863 census has identical env.c but its dynamic counts are not current evidence. I reuse its existing two-file overlay,normal/killed-child arithmetic controls,real1337-byte positive leak gate,original/instrumented boundary controls and original300/10 execution. Only source/product/observer identities change;no allocation/copy policy or assertion is weakened. My actual source review now approves one hosted attempt and every reviewed hash matches. Independent complete readback remains required. [My proposal](evidence/prebound-copy-census-1298-20261203/proposal.md) preserves all55 and Puck1252.
+
+
 - [x] Under #1298 I independently accept exact receiver CPU observation47255687757 at4712/observer710239ef:complete83286688-byte/83-member packet,5458 Git inputs,six images/six hosts/eight tool copies,all81 frozen reader assertions and five specific refusals. The8.990121-second interior records4.839173583user/3.359254875system seconds;original10 still fails. Apple665 sampled stacks conserve independently and match its collapsed leaf summary;92of105memmove samples bind to the actual packed-character memcpy return. [My bounded receipt](evidence/prebound-cpu-1298-20261203/qualified-47255687757/README.md) transfers no historical2863 size counts and claims no speedup,emitter success,adoption or release;all55 remain.
 
 

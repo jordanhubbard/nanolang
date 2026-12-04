@@ -1,0 +1,31 @@
+{
+  "product": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "observer_parent": "82976a15ef0a19a47aa6b67f7c7a86c0a4f92217",
+  "generator_source_recovered_except_product": true,
+  "runner_source_recovered_except_generator_names": true,
+  "generator_sha256": "c7f27412ac87972bbb4fb7c578334526fee6393d15325847a9e2b9172802b97f",
+  "runner_sha256": "e131305b99ba877d03e0e3822828af439352c5d58e52465d8f75b57135a5ad69",
+  "workflow_sha256": "7a70b80a7cf7b9004803a39b401c3e3bad8aa225f0f4ae91c147a411a9fcebce",
+  "old_generator_sha256": "b9d995c0a46b0967dca2e8377a877eb7d34bcb2bab268569a9304235b84de56d",
+  "old_runner_sha256": "ee392b29443f4868e87b389400eb18ea3dca36289d0d9e1ffadb1283cbd81cc2",
+  "frozen_guard_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "in_memory_overlay_original_byte_recovery_passed": true,
+  "overlay_source_hashes": {
+    "src/env.c": {
+      "original": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+      "instrumented": "82ac94007a221321c1b47c87afecd52cacf6af769e31b41c62552f4a7986cdee"
+    },
+    "src/main.c": {
+      "original": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+      "instrumented": "861919f3e45c997a98900087ffd82f332047265fe34c400e4ee8f12c34f4bca8"
+    }
+  },
+  "generator_assertions_preserved": true,
+  "runner_assertions_preserved": true,
+  "ast_yaml_shell_controls_passed": true,
+  "copy_or_allocation_policy_changed": false,
+  "production_source_changed": false,
+  "native_execution_locally": false,
+  "hosted_census_accepted": false,
+  "all55_preserved": true
+}
