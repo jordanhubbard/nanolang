@@ -1,0 +1,43 @@
+{
+  "kind": "heap-compiler-diagnosis-1343",
+  "cwd": "/home/jkh/.worktrees/nanolang/record-map-heap-diagnosis-1343-20261203",
+  "head": "85f69c3040699cbb9a5f40e8732d897fe819f9e2",
+  "started_at": "2026-12-04T01:54:44.218416+00:00",
+  "seconds": 59.09490965100122,
+  "pid": 261316,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "5730721e62585b43e89875733dce56d427ac2f5e5ec11a8c3b82bdf7c8776ffe",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    ".github/workflows/record-map-heap-diagnosis.yml": "ca8a005f767544cc1798a75234b8d7e3357d0775e9e0afb17d00f8cb69280b16",
+    "docs/evidence/record-map-heap-compile-1343-20261203/proposal.md": "34d9533b191cf323c3969f1a34ff4bfb16051f92288a70ce82e773acc5a5d108",
+    "docs/evidence/record-map-heap-compile-1343-20261203/source-controls.json": "3984d14fbce54ef9b6ddc09ffde248fb86987e9d29965c0453e17d1b544eadf0",
+    "tests/test_record_map_heap.py": "ab8964dfaaaba9e9003d7db4aa3851e6421eecc762febde3efe7f4e040de2f00",
+    "tests/test_record_map_string_heap.py": "4821939748343250011b7148f9ddb2e65cf746de23725939717888717cb1c593",
+    "tests/test_record_map_ordinary_heap.py": "6df0e28363d5c796272971b6e231030583ab49812a344e4a251d9f0a4b8facac",
+    "tests/test_file_cyclic.py": "8b99083c1c339b7f572e429265ca07e12dd4677939d440c2da2a95c695b3c273",
+    ".github/actions/setup-capture-assembler/action.yml": "c7160eabe9bb352fcce815d4922c7ed84de60e4bcdc45003227c136792f022ce"
+  },
+  "source_before_sha256": {
+    ".github/workflows/record-map-heap-diagnosis.yml": "ca8a005f767544cc1798a75234b8d7e3357d0775e9e0afb17d00f8cb69280b16",
+    "docs/evidence/record-map-heap-compile-1343-20261203/proposal.md": "34d9533b191cf323c3969f1a34ff4bfb16051f92288a70ce82e773acc5a5d108",
+    "docs/evidence/record-map-heap-compile-1343-20261203/source-controls.json": "3984d14fbce54ef9b6ddc09ffde248fb86987e9d29965c0453e17d1b544eadf0",
+    "tests/test_record_map_heap.py": "ab8964dfaaaba9e9003d7db4aa3851e6421eecc762febde3efe7f4e040de2f00",
+    "tests/test_record_map_string_heap.py": "4821939748343250011b7148f9ddb2e65cf746de23725939717888717cb1c593",
+    "tests/test_record_map_ordinary_heap.py": "6df0e28363d5c796272971b6e231030583ab49812a344e4a251d9f0a4b8facac",
+    "tests/test_file_cyclic.py": "8b99083c1c339b7f572e429265ca07e12dd4677939d440c2da2a95c695b3c273",
+    ".github/actions/setup-capture-assembler/action.yml": "c7160eabe9bb352fcce815d4922c7ed84de60e4bcdc45003227c136792f022ce"
+  },
+  "sources_unchanged": true
+}

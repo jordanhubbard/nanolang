@@ -1,0 +1,25 @@
+{
+  "workflow_sha256": "ca8a005f767544cc1798a75234b8d7e3357d0775e9e0afb17d00f8cb69280b16",
+  "yaml_and_shell_syntax_passed": true,
+  "embedded_python_blocks": 2,
+  "original_test_command_preserved": true,
+  "product_and_test_files_identical_to_9a4af6f58c": [
+    "tests/test_record_map_heap.py",
+    "tests/test_record_map_string_heap.py",
+    "tests/test_record_map_ordinary_heap.py",
+    "tests/test_file_cyclic.py",
+    "src/nanovm/heap.c",
+    "src/nanovm/heap_cycles.c",
+    "src/nanovm/value.c",
+    "src/nanoisa/isa.c",
+    "tests/nanoisa/record_array_alloc.h",
+    "tests/nanovm/test_record_map_heap.c",
+    "tests/nanovm/test_record_map_string_heap.c",
+    "tests/nanovm/test_record_map_ordinary_heap.c"
+  ],
+  "original_per_command_seconds": 240,
+  "qualification": false,
+  "local_native_product_execution": false,
+  "observer_commit_matches_event_guard": true,
+  "workflow_matches_actual_review": true
+}
