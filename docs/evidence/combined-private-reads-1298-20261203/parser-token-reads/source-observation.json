@@ -1,0 +1,14 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "parser_source_sha256": "bc764ad8e215b23d39112e2499a532d1e9f280c67bd05fb71c1cceac9e8b0d1e",
+  "generated_ast_source_sha256": "7fe1153089b8dd012e6f9418fe10d3e9508d11940dc01558db54968ff253effd",
+  "static_parser_fields": 80,
+  "static_parser_type_and_field_name_bytes": 1007,
+  "observed_packed_span": 1007,
+  "observed_span_count": 609571,
+  "observed_span_bytes": 613837997,
+  "current_census_run": 47280495612,
+  "current_cpu_run": 47277107648,
+  "static_shape_match_not_dynamic_type_attribution": true,
+  "native_execution": false
+}
