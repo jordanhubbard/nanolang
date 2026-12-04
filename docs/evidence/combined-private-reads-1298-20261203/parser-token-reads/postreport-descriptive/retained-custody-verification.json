@@ -1,0 +1,27 @@
+{
+  "kind": "independent_old_sample_custody_verification",
+  "verifier_sha256": "be236eeb47db898098940787c0292e0c9425b1c14db6a22da3cdde6a7da50245",
+  "manifest_sha256": "cda7f88dedb5847bd6845922277d947a50216180a4c9bec1efd3a461fa480e38",
+  "archive_sha256": "aefdea05457fd52fdbf75b484e722b4255abe17cab5ef7842761982b422b012d",
+  "files": [
+    {
+      "member": "dispatch-start.sample.txt",
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/postreport-parser-inputs-47292514764/dispatch-start.sample.txt",
+      "bytes": 13603952,
+      "sha256": "bde7a1599d1cfdc6feec239597756f6f2bd8322b394f6ea583013e90792c5004"
+    },
+    {
+      "member": "images/nanoc_c",
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/postreport-parser-inputs-47292514764/nanoc_c.macho",
+      "bytes": 12894648,
+      "sha256": "4ab1c745412f5a69a8ed2f6da155141a4d7c8b4479bb5d606a17bd77b651fdad"
+    }
+  ],
+  "uuid": "e747583ce9273525bdbe05a221135793",
+  "grammar_and_matching_uuid_verified": true,
+  "frame_rows": 32450,
+  "custody_verified": true,
+  "synthetic_identity_for_parser_controls_only": true,
+  "descriptive_raw_report_valid": false,
+  "native_execution": false
+}

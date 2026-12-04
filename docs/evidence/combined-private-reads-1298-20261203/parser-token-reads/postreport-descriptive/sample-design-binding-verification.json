@@ -1,0 +1,10 @@
+{
+  "kind": "sample_design_binding_verification",
+  "old_design_sha256": "cd0c2c097c25a1d349c753257781febb05622cc1103fc2ff64b2df0b86d5c0db",
+  "bound_design_sha256": "5861bcc6b14f8f4e6b3bc46781032e2481492e78638c17006f4b7e10c7a5bc99",
+  "bound_amendment_sha256": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622",
+  "exact_two_clause_projection_verified": true,
+  "old_0f_observation_stays_refused": true,
+  "native_execution_approved": false,
+  "descriptive_raw_report_valid": false
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "partial_macho_metadata_validation",
+  "runs": [
+    {
+      "output": "macho-controls-python315.json",
+      "passed": 42,
+      "sha256": "7e8dffbf386305a7684c5957990cd537dec695afc06614170f0a388d83aca96a",
+      "executable": "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+      "flags": [
+        "-IB"
+      ],
+      "real_old_image_included": true,
+      "runtime": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+    },
+    {
+      "output": "macho-controls-python312.json",
+      "passed": 42,
+      "sha256": "7e8dffbf386305a7684c5957990cd537dec695afc06614170f0a388d83aca96a",
+      "executable": "/usr/bin/python3",
+      "flags": [
+        "-IB"
+      ],
+      "real_old_image_included": true,
+      "runtime": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    {
+      "output": "macho-controls-python315-optimized.json",
+      "passed": 38,
+      "sha256": "e9858e08a34831a22b53842ca5a154735d566de283a428e2cb284dcb475ba386",
+      "executable": "/home/linuxbrew/.linuxbrew/opt/python@3.15/bin/python3.15",
+      "flags": [
+        "-IBO"
+      ],
+      "real_old_image_included": false,
+      "runtime": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+    }
+  ],
+  "current_helper_sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+  "current_checker_sha256": "5f0a348b9c845c8909684685dfef2d4edcfdef89767d1b89266a55b99adc6036",
+  "helper_logic_ast_unchanged_since_source_review": true,
+  "post_review_edits": "helper scope docstring and explicit custody-image SHA control",
+  "native_execution": false,
+  "report_parser_implemented": false,
+  "whole_observer_review_complete": false,
+  "accepted_observation": false
+}

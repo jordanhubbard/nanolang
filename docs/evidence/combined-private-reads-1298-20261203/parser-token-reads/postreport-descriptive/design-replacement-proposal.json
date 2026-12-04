@@ -1,0 +1,11 @@
+{
+  "old_design_sha256": "cd0c2c097c25a1d349c753257781febb05622cc1103fc2ff64b2df0b86d5c0db",
+  "amendment_sha256": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622",
+  "replacements": {
+    "Apple's header must identify exactly the owned nanoc_c PID and actual retained executable image; recorded binary images/UUIDs and on-disk SHA guards must correspond to the provider bytes.": "I bind Apple's header and program image using the controlling sample-identity-amendment.md and its design binding record: native PID/generation/realpath and on-disk SHA guards remain exact; recognized report privacy templates supply basename-only evidence, never literal path proof. UUID/load/visible-PC and strict aggregate grammar checks remain required.",
+    "PID/header Path and the nanoc_c binary-image UUID must match the queried child, exact path and LC_UUID parsed from the original provider Mach-O bytes.": "The derived native child PID/parent/path, provider Mach-O UUID, runtime load and visible executable PCs must agree under sample-identity-amendment.md; report paths are explicitly literal_native_path or privacy_template_basename_only. I preserve raw elided rows without source claims and transfer no old0f observation acceptance."
+  },
+  "projected_design_sha256": "5861bcc6b14f8f4e6b3bc46781032e2481492e78638c17006f4b7e10c7a5bc99",
+  "old_0f_observation_stays_refused": true,
+  "applied": false
+}

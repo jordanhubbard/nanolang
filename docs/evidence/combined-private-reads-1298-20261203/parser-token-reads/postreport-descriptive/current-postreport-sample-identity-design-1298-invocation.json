@@ -1,0 +1,39 @@
+{
+  "kind": "current-postreport-sample-identity-design-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "a63351f0e674586f99b784de47572809731b3608",
+  "started_at": "2026-12-04T12:18:51.805490+00:00",
+  "seconds": 90.81045139799244,
+  "pid": 701691,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "da80e42532c3efbdc328f72aa2d0ed83b61edb068e1d8b9eae4ede27cdd0d69f",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-identity-amendment.md": "07cce5a07ecf9a8608c9a5c5d769614d7b8e93cf75dc0d80341e74c650f11ad4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/apple-sample-path-observation.json": "a8d20acd5740494e73a56c8e058b8d7f6619510b1d6fa14a3a1c6287f1324bc2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/apple-sample-man.puck.txt": "4ead0d5ee746927ac079732f5bba97f57b690000a2ce4a7ff1b4b3d0955a54e0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design.md": "cd0c2c097c25a1d349c753257781febb05622cc1103fc2ff64b2df0b86d5c0db",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py": "dc1ca45a458942d72bc473d96602c248f0fb47343eab705bb71e7c59649e6ef1"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample-identity-amendment.md": "07cce5a07ecf9a8608c9a5c5d769614d7b8e93cf75dc0d80341e74c650f11ad4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/apple-sample-path-observation.json": "a8d20acd5740494e73a56c8e058b8d7f6619510b1d6fa14a3a1c6287f1324bc2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/apple-sample-man.puck.txt": "4ead0d5ee746927ac079732f5bba97f57b690000a2ce4a7ff1b4b3d0955a54e0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/design.md": "cd0c2c097c25a1d349c753257781febb05622cc1103fc2ff64b2df0b86d5c0db",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py": "dc1ca45a458942d72bc473d96602c248f0fb47343eab705bb71e7c59649e6ef1"
+  },
+  "sources_unchanged": true
+}

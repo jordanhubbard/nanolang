@@ -1,0 +1,67 @@
+{
+  "artifact": 15820990496,
+  "archive_sha256": "aefdea05457fd52fdbf75b484e722b4255abe17cab5ef7842761982b422b012d",
+  "image": {
+    "kind": "arm64_macho_image_metadata",
+    "sha256": "4ab1c745412f5a69a8ed2f6da155141a4d7c8b4479bb5d606a17bd77b651fdad",
+    "uuid": "E747583C-E927-3525-BDBE-05A221135793",
+    "preferred_load_address": 4294967296,
+    "text_file_backed_vm_range": [
+      4294967296,
+      4298571776
+    ],
+    "file_backed_executable_vm_ranges": [
+      [
+        4294967296,
+        4298571776
+      ]
+    ],
+    "segments": [
+      {
+        "name": "__PAGEZERO",
+        "vmaddr": 0,
+        "vmsize": 4294967296,
+        "fileoff": 0,
+        "filesize": 0,
+        "initprot": 0
+      },
+      {
+        "name": "__TEXT",
+        "vmaddr": 4294967296,
+        "vmsize": 3604480,
+        "fileoff": 0,
+        "filesize": 3604480,
+        "initprot": 5
+      },
+      {
+        "name": "__DATA_CONST",
+        "vmaddr": 4298571776,
+        "vmsize": 49152,
+        "fileoff": 3604480,
+        "filesize": 49152,
+        "initprot": 3
+      },
+      {
+        "name": "__DATA",
+        "vmaddr": 4298620928,
+        "vmsize": 8683520,
+        "fileoff": 3653632,
+        "filesize": 8404992,
+        "initprot": 3
+      },
+      {
+        "name": "__LINKEDIT",
+        "vmaddr": 4307304448,
+        "vmsize": 851968,
+        "fileoff": 12058624,
+        "filesize": 836024,
+        "initprot": 1
+      }
+    ],
+    "full_executable_verification": false,
+    "descriptive_raw_report_valid": false
+  },
+  "synthetic_native_identity_inputs_only": true,
+  "descriptive_raw_report_valid": false,
+  "native_execution": false
+}

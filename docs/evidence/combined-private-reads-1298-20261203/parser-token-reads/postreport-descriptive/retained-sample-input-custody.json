@@ -1,0 +1,56 @@
+{
+  "kind": "retained_old_sample_and_matching_image_data_custody",
+  "source": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "run": 47292514764,
+  "artifact": 15820990496,
+  "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-cpu-run-47292514764/15820990496.zip",
+  "archive_bytes": 83286504,
+  "archive_sha256": "aefdea05457fd52fdbf75b484e722b4255abe17cab5ef7842761982b422b012d",
+  "files": [
+    {
+      "member": "dispatch-start.sample.txt",
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/postreport-parser-inputs-47292514764/dispatch-start.sample.txt",
+      "bytes": 13603952,
+      "sha256": "bde7a1599d1cfdc6feec239597756f6f2bd8322b394f6ea583013e90792c5004"
+    },
+    {
+      "member": "images/nanoc_c",
+      "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/postreport-parser-inputs-47292514764/nanoc_c.macho",
+      "bytes": 12894648,
+      "sha256": "4ab1c745412f5a69a8ed2f6da155141a4d7c8b4479bb5d606a17bd77b651fdad"
+    }
+  ],
+  "sole_image_uuid": "e747583ce9273525bdbe05a221135793",
+  "uuid_matches_report_binary_image": true,
+  "grammar": {
+    "section_markers": [
+      "Call graph:",
+      "Total number in stack (recursive counted multiple, when >=5):",
+      "Sort by top of stack, same collapsed (when >= 5):",
+      "Binary Images:"
+    ],
+    "main_thread_lines": [
+      "    675 Thread_17337   DispatchQueue_1: com.apple.main-thread  (serial)"
+    ],
+    "frame_count": 32450,
+    "single_pc_example": "      669 start  (in dyld) + 6688  [0x18c383e80]",
+    "complete_pc_list_examples": [
+      "      +       !       :   | +   !         :     |         + 2 function_named  (in nanoc_c) + 936,1328  [0x102830870,0x1028309f8]",
+      "      +       !       :   |   +                                         !       :     |   +         !                           :                         |                                                     2 journal_new_handle  (in nanoc_c) + 612,672  [0x10283e300,0x10283e33c]"
+    ],
+    "elided_pc_examples": [
+      "      +       !       :   | +   !       :   |       +       !         :         |         +                   !                   :         |         +     !   : |       +         !     :                         5 journal_new_handle  (in nanoc_c) + 608,612,...  [0x10283e2fc,0x10283e300,...]"
+    ],
+    "report_end_is_binary_image_table": true,
+    "tree_last_lines": [
+      "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                1 eval_expression_with_record_origin  (in nanoc_c) + 144  [0x1028427e0]",
+      "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  1 eval_call  (in nanoc_c) + 484  [0x102846e10]",
+      "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    1 env_get_function_at  (in nanoc_c) + 592  [0x102838cec]",
+      ""
+    ]
+  },
+  "native_identity_inputs_for_future_data_control": "synthetic and explicitly labeled",
+  "descriptive_raw_report_valid": false,
+  "native_execution": false,
+  "accepted_current_source_observation": false
+}

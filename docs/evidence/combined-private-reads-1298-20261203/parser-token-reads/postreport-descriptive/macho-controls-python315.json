@@ -1,0 +1,175 @@
+{
+  "kind": "macho_metadata_source_data_controls",
+  "passed": 42,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "thin ARM64 executable metadata",
+      "passed": true
+    },
+    {
+      "name": "text base excludes PAGEZERO",
+      "passed": true
+    },
+    {
+      "name": "only file-backed executable range",
+      "passed": true
+    },
+    {
+      "name": "metadata never verifies full executable or accepts observation",
+      "passed": true
+    },
+    {
+      "name": "slid ranges",
+      "passed": true
+    },
+    {
+      "name": "slid overflow refuses",
+      "passed": true
+    },
+    {
+      "name": "boolean load address refuses",
+      "passed": true
+    },
+    {
+      "name": "short header refuses",
+      "passed": true
+    },
+    {
+      "name": "universal magic refuses",
+      "passed": true
+    },
+    {
+      "name": "other CPU refuses",
+      "passed": true
+    },
+    {
+      "name": "object file refuses",
+      "passed": true
+    },
+    {
+      "name": "reserved header refuses",
+      "passed": true
+    },
+    {
+      "name": "bad command header (16, 0)",
+      "passed": true
+    },
+    {
+      "name": "bad command header (16, 1000)",
+      "passed": true
+    },
+    {
+      "name": "bad command header (20, 239)",
+      "passed": true
+    },
+    {
+      "name": "bad command header (20, 16384)",
+      "passed": true
+    },
+    {
+      "name": "bad command size 0",
+      "passed": true
+    },
+    {
+      "name": "bad command size 7",
+      "passed": true
+    },
+    {
+      "name": "bad command size 73",
+      "passed": true
+    },
+    {
+      "name": "bad command size 8192",
+      "passed": true
+    },
+    {
+      "name": "unconsumed load bytes refuse",
+      "passed": true
+    },
+    {
+      "name": "wrong UUID size refuses",
+      "passed": true
+    },
+    {
+      "name": "missing UUID refuses",
+      "passed": true
+    },
+    {
+      "name": "zero UUID refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate UUID refuses",
+      "passed": true
+    },
+    {
+      "name": "inconsistent sections refuse",
+      "passed": true
+    },
+    {
+      "name": "zero-sized VM span refuses",
+      "passed": true
+    },
+    {
+      "name": "physical segment past EOF refuses",
+      "passed": true
+    },
+    {
+      "name": "physical overlap refuses",
+      "passed": true
+    },
+    {
+      "name": "virtual overlap refuses",
+      "passed": true
+    },
+    {
+      "name": "overflowing VM refuses",
+      "passed": true
+    },
+    {
+      "name": "file span greater than VM refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid protection refuses",
+      "passed": true
+    },
+    {
+      "name": "missing __TEXT refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate segment name refuses",
+      "passed": true
+    },
+    {
+      "name": "interior NUL segment refuses",
+      "passed": true
+    },
+    {
+      "name": "non-executable text refuses",
+      "passed": true
+    },
+    {
+      "name": "text base without header refuses",
+      "passed": true
+    },
+    {
+      "name": "real retained old image UUID metadata",
+      "passed": true
+    },
+    {
+      "name": "real retained old image size",
+      "passed": true
+    },
+    {
+      "name": "real retained old text base, not PAGEZERO",
+      "passed": true
+    },
+    {
+      "name": "real retained image hash equals independent custody",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "current-postreport-macho-metadata-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "a63351f0e674586f99b784de47572809731b3608",
+  "started_at": "2026-12-04T12:34:26.747392+00:00",
+  "seconds": 55.73389098799089,
+  "pid": 754976,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "68d96ce3ac222143c9336867dadab6ad0fcf4571affc5a16e4d20f9f898cf0f6",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/macho_image.py": "aa39b2c9053dfd86f928b9d72742bf3a369b5d6841a287371999dc32795238b7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py": "adb2975c9b1a4ffabc4fa202999ca3be1c4ba8fb4049760e90b45fdc8eeb9cd2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-sample-input-custody.json": "cda7f88dedb5847bd6845922277d947a50216180a4c9bec1efd3a461fa480e38",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-custody-verification.json": "f1bd66b21c18e443ed38a7cb6929d971731b774451dace6280adc941a85e8fcc"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/macho_image.py": "aa39b2c9053dfd86f928b9d72742bf3a369b5d6841a287371999dc32795238b7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py": "adb2975c9b1a4ffabc4fa202999ca3be1c4ba8fb4049760e90b45fdc8eeb9cd2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-sample-input-custody.json": "cda7f88dedb5847bd6845922277d947a50216180a4c9bec1efd3a461fa480e38",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/retained-custody-verification.json": "f1bd66b21c18e443ed38a7cb6929d971731b774451dace6280adc941a85e8fcc"
+  },
+  "sources_unchanged": true
+}
