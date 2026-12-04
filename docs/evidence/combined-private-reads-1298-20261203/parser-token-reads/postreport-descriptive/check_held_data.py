@@ -19,6 +19,7 @@ def load(name,file):
 
 a=load('held_data_body','check_native_held_writer.py');n=a.n;h=n.held_writer;d=h.detached
 legacy=load('held_build_models','check_native_controller.py')
+source_checks=load('held_reviewed_source_checks','held_source_checks.py')
 results=[]
 
 
@@ -65,7 +66,7 @@ def source_inverses():
     inverse=inverse.replace("    require(names in (('query_identity','owned_fixture'),('owned_held_writer',)),'an unknown native helper plan')\n",'')
     inverse=inverse.replace('for name in names:',"for name in ('query_identity','owned_fixture'):")
     record('original default two-helper body inverse',inverse,old)
-    restored=current.split('\n\nclass HeldWriterUnresolved(',1)[0]
+    restored=source_checks.native_prefix(current,source_checks.pins())
     restored=restored.replace(fn(current,'build_helpers')+'\n\n','',1).replace(fn(current,'build_held_writer')+'\n\n','',1)
     restored=restored.replace(private,old,1)
     restored=restored.replace("held_writer=load('native_held_writer','held_writer.py')\n",'',1)
@@ -75,6 +76,7 @@ def source_inverses():
     restored=restored.replace("        helpers.update(build_held_writer(source,toolchain,output/'held-helper',observer=observer))\n",'',1)
     record('entire native controller source inverse',restored,before)
     c=(BASE/'owned_held_writer.c').read_text()
+    record('reviewed C token identity and actual order',source_checks.check_c(c,source_checks.pins())['reviewed_c_tokens_checked'],True)
     record('held exit bracket advances under a finite read bound',
         'attempt < 1024' in c and 'if (after > before) return after;' in c and
         c.index("read_byte(STDIN_FILENO, 'x')")<c.index('uint64_t after = later_ns(before);'),True)

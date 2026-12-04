@@ -1,0 +1,82 @@
+{
+  "kind": "held_integration_actual_git_source_verification",
+  "checked_at": "2026-12-04T21:32:37.123583+00:00",
+  "baseline_commit": "073a32a55dbc2e346408cea49e7240fc8cf2a69c",
+  "files": [
+    {
+      "file": "native_controller.py",
+      "sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+      "bytes": 74840,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "held_writer.py",
+      "sha256": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465",
+      "bytes": 23712,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "detached_identity.py",
+      "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+      "bytes": 5710,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "identity.py",
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+      "bytes": 16970,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "controller_io.py",
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+      "bytes": 17088,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "process_pump.py",
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+      "bytes": 33006,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "controller_owner.py",
+      "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+      "bytes": 21343,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "product_controller.py",
+      "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+      "bytes": 24866,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "sample_status.py",
+      "sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+      "bytes": 9685,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "query_identity.c",
+      "sha256": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53",
+      "bytes": 5301,
+      "unchanged_from_pushed_baseline": true
+    },
+    {
+      "file": "owned_fixture.c",
+      "sha256": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+      "bytes": 10200,
+      "unchanged_from_pushed_baseline": true
+    }
+  ],
+  "c_before_sha256": "781d6cbd16a71994ad51d8f66087aaa239da1b271013a039019eed10d76f9d5b",
+  "c_after_sha256": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1",
+  "whole_C_file_inverse_verified": true,
+  "c_changes_only_command_read_and_unused_poll_include": true,
+  "product_source_unchanged": true,
+  "puck_source_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "native_execution": false,
+  "local_C_preprocessing": false,
+  "local_C_compilation": false
+}

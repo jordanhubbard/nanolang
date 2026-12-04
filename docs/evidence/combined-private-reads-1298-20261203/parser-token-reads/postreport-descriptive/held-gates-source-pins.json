@@ -1,0 +1,10 @@
+{
+  "kind": "held_integration_review_source_identity",
+  "original_commit": "073a32a55dbc2e346408cea49e7240fc8cf2a69c",
+  "c_source_sha256": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1",
+  "c_token_sha256": "75a80f4fd6f0adad72b3f9f84b1b2e3ff68184d38fce3995c49dcdad3e773762",
+  "native_source_sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+  "native_tail_sha256": "78bc3b3d7e83a63d33e07b07e8c3e4363be8ab3634af74c34530a3611669bef2",
+  "source_identity_only": true,
+  "native_semantics_established": false
+}

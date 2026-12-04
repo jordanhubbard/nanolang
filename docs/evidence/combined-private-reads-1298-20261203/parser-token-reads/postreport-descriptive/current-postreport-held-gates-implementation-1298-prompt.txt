@@ -1,0 +1,31 @@
+Review my FINAL held-writer integration-gates source against the already approved contract, the actual held-gates DESIGN review, clarifications, and the four advisories of the prior implementation-fixed review. Read docs/PERSONA.md and changed C/source-check/tests in full, relevant unchanged dependencies as needed. Read/Glob/Grep ONLY; no shell/execution/edits/MCP/network/delegation/nested agents. No native, whole-main or hosted execution approval is sought. All original55commitments and three#1322paths stay5.1.
+
+C change ONLY: remove undocumented poll/read2s budget and unused poll.h, use blocking one-byte read repeating EINTR with EOF/short/wrong-byte refusal. Actual design review confirms this RESTORES the already approved root-controlled command policy without changing contract binding. Root ready/g/x/pre/detached/notice/10mscoverage/2sdrain/7scleanup/300sabsolute bounds and group cleanup remain unchanged. Bounded2sWNOHANG C failure cleanup and later_ns1024read bound remain. No C preprocessing/compilation/execution has occurred locally. Current native_controller.py and all runtime Python are unchanged from pushed073a32a55d.
+
+held_source_checks.py is TEST-ONLY. It lexes C source data without interpretation/preprocessing: ASCII known tokens only, rejects malformed strings/comments/escapes/unknownbytes, ALL line splices (including inside // comments) and trigraphs, retains PP newline boundary. Exact pinned token SHA plus independent order/FD/readbudget/defaultSIGALRM->alarm->ack/later_ns printed-after checks, no session/group/exec mutation. Pins come from exactly current C and original unchanged native tail; final source review and endpoint digest checks must bind them. This is source identity ONLY, not proof of C semantics. native_prefix AST requires exactly unique class/function markers as last2definitions, final Return/no following bytes exceptnewline, exact reviewed tailSHA. Existing whole-file inverse then reconstructs pre-held native file. Corruptions reject appended code/duplicate marker/definition/dead code, comments replacing criticalC, restoredpoll/POLLIN/readdeadline, wrongprintedclock/reordering/mutateddefault. Isolated structural-guard tests DELIBERATELY replace trustedtokenSHA to exercise duplicate checks separately, clearly marked in data result; ordinary tests use actualpinnedSHA.
+
+Original313 body assertions remain. Expanded body408 checks execute actualcontrol/publicPump/readers/owner/publication over real pipes with modeledPopen/query/signal/queue and preparedcontextstub. Addedcases: extra/reorderedrefusals (actualpublictick error preserved before injection); latehelper launch/slot overrun/cleanupnear7s preventingthirdslot (noextendeddeadline); helperstderr, rc0 rawmismatchstrongfatal, rc3 collectionordinaryrefusal; malformed/duplicateprotocol; actual lateNOTE_EXIT stamped after xreceipt+1s (unchanged10mscoverage refuses first); stdoutEIO read_failedstrongfatal. Each checks intendedcause, exactstrong/ordinaryclass and noauthoritativeguard, retainedmanifest; late-slot launcheszerohelpers, insufficienttimeonlytwoabsences. patch.multiple groups existinginstancepatches to staybelowPythonstaticnestinglimit, nooriginalassertionremoved. Data103 checks (includesoneactualbodybaseline) independentlyexercise exact typedfreeze/refusal shapes/stamps/order, slot/mincleanupdeadline clipping, early/latepre anddetachedwindows, exactone-secondnoticecondition. Old build/data suite84 checks preserveoriginal83 plusnewtokencheck andstrengthenedinverse. FirstPython315 runs pass; broad90run3modereplay is running independently, no reviewer execution permitted.
+
+Find substantive blockers and whether the previously named held source/data integration advisories and C timeout discrepancy are resolved at source/model level. Do not generate native claims from synthetic data. All nativekernel/clock/CLOEXEC/race/cancel, wholefatalmain/preimportdigest, independentreader/CLI/WF, samejobtool/SDK/source/resources, othercontroladvisories and full-observerreview gates stayopen. Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+held-gates-plan.md
+held-gates-clarifications.md
+current-postreport-held-gates-design-1298-review.json
+current-postreport-held-gates-design-1298-invocation.json
+held-writer-contract.md
+held-writer-clarifications.md
+held-writer-tick-clarification.md
+current-postreport-held-writer-implementation-fixed-1298-review.json
+held-gates-source-pins.json
+held_source_checks.py
+owned_held_writer.c
+check_held_gates.py
+check_native_held_writer.py
+check_held_data.py
+native_controller.py
+held_writer.py
+detached_identity.py
+controller_io.py
+controller_owner.py
+process_pump.py
+exit_notice.py
+product_controller.py

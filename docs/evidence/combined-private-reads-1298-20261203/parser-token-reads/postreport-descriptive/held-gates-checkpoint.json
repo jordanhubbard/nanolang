@@ -1,0 +1,158 @@
+{
+  "kind": "held_writer_integration_source_model_checkpoint",
+  "checked_at": "2026-12-04T21:35:16.201404+00:00",
+  "baseline_commit": "073a32a55dbc2e346408cea49e7240fc8cf2a69c",
+  "product_source_commit": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "reviews": [
+    {
+      "review": "current-postreport-held-gates-design-1298-review.json",
+      "review_sha256": "b85f443961c49be18094626ede57e7757863ee1af39923f7a102e4c40d19b3cf",
+      "invocation": "current-postreport-held-gates-design-1298-invocation.json",
+      "invocation_sha256": "8f3ec5cbb28124f69220bae425b3360b78a8d1f5906b3323c1321e42c6ba2980",
+      "verdict": "approve",
+      "findings": [
+        {
+          "severity": "advisory",
+          "file": "owned_held_writer.c",
+          "problem": "Removing the C poll/2s budget conforms to the approved contract. The contract puts the pre-g window under root-owned-group cleanup and the 300s cap. It requires the child to exit on EOF, short read or non-g. It requires bounded WNOHANG cleanup on C failure. It does not mention a C-local timeout, so no policy amendment is needed. Containment still holds. held_writer_control already bounds ready (2s), g write (2s), started (2s), pre query (g+100ms), x (g+200ms), exit marker (g+300ms) and notice (x+1s). Any expiry raises, retain() runs, and finish_owned runs cleanup_owned on the owned group with a 5s deadline. A blocked C parent or child is therefore killed by the root. EOF still reaches read_byte as count==0 because the parent closes command[0] and ack[1] after fork and the child closes the complementary ends. The 15s alarm stays armed only after g. One residue: stop_owned_child still has a 2s monotonic WNOHANG budget, plus a 1ms nanosleep loop. That is the contract's 'bounded WNOHANG cleanup', not a new policy. The plan only says 'remains bounded' and does not name it.",
+          "requested_change": "State in the plan that stop_owned_child's 2s WNOHANG loop is the contract's bounded failure cleanup and the only C-local time bound left. Include it in the token pin. Keep the 'no poll/POLL*/read deadline' assertion separate from that exemption so stop_owned_child's deadline cannot be mistaken for a read budget. Also drop the now-unused `#include <poll.h>` so the preprocess header closure matches the code, or justify keeping it."
+        },
+        {
+          "severity": "advisory",
+          "file": "check_held_data.py",
+          "problem": "The planned C lexer is the main new risk. The helper has preprocessor lines (#if/#error/#define), char literals ('g', 'x'), UINT64_C macros, designated initialisers (.fd), adjacent string-literal concatenation in printf, and both comment forms. A lexer that silently skips an unknown character, an unterminated comment or an unterminated string could let source drift past the pin. Preprocessor lines also need newline-sensitive tokens. Otherwise `#define` or `#if` content can merge with the following code. The token pin is also circular unless it is generated from the source that the final restricted review actually approves.",
+          "requested_change": "Make the lexer fail closed on any unknown byte, unterminated comment or string, or line continuation it does not model. Emit a newline token for preprocessor directives. Generate the pin only from the source text reviewed after the poll removal, and bind its digest in the retained evidence. Keep the label that a token pin establishes source identity, not C semantics. Do not preprocess or compile any C."
+        },
+        {
+          "severity": "advisory",
+          "file": "check_held_data.py",
+          "problem": "The planned native_controller inverse is right: admit exactly the two held definitions and nothing after held_writer_control's final return. It remains weak if it still splits on a marker and discards the tail. The existing `split('\\n\\nclass HeldWriterUnresolved(',1)[0]` at line 68 is the same weakness the prior review flagged.",
+          "requested_change": "Require the tail to equal the exact expected text or a pinned digest. Assert that HeldWriterUnresolved and held_writer_control each occur exactly once, in that order. Assert that the file ends at the return of held_writer_control, apart from the final newline. Add corruption controls for appended code, a duplicated marker and a second definition."
+        },
+        {
+          "severity": "advisory",
+          "file": "check_native_held_writer.py",
+          "problem": "The planned full-body failure list covers the open prior advisories: extra or reordered exit_refusals, late/overrun/insufficient-time absence slots, absence stderr and wrong rc, malformed or duplicate protocol rows, late notice and stdout read_failed. Four related cases are not named. A tick-refusal entry that is wrong in type, stamp or order is not named. The mixed SZOMB/ESRCH writer packet that the clarification says must refuse is not named. A late or early pre/detached query relative to the g+100ms and notice+100ms windows is not named. A control that restores a C-side poll/timeout in read_byte is not named.",
+          "requested_change": "Add these cases to the plan. Add a source control that reinserts poll(), POLLIN or a now_ns()+timeout read deadline into read_byte and must fail the token pin. Keep the existing scenarios unchanged, and keep the intended cause, ordinary-versus-strong classification, no authoritative guard and actual forensic owner/streams retained for each."
+        },
+        {
+          "severity": "advisory",
+          "file": "held-gates-plan.md",
+          "problem": "The plan says it changes no contract, but held-gates-plan.md is not covered by held-writer-contract-binding.json. The binding's file list does not include it, and adding it would change BINDING_SHA and the verify_binding and inverse tests. I read this plan as a design-intent record, not an approved contract input. The approved prior review is also an implementation review, not a design review of this change. The poll removal restores approved behaviour, but the new C source and inverse still need their own restricted source review.",
+          "requested_change": "Do not add the plan to the contract binding. Retain it with this review's prompt, JSON and stderr as evidence. State plainly that this review is a design/source-intent check and that actual restricted source review of the final C, inverse and tests remains required before native use."
+        }
+      ],
+      "scope": "I read, in full, docs/PERSONA.md, held-gates-plan.md, held-writer-contract.md, held-writer-clarifications.md, held-writer-tick-clarification.md, the prior implementation-fixed review JSON, owned_held_writer.c and held_writer.py. From native_controller.py I read HeldWriterUnresolved and held_writer_control (lines 900-1062). I did not read the rest of native_controller.py in full. I read the finish_owned cleanup path in product_controller.py (lines 135-175) and check_held_data.py lines 60-94. I grepped the directory for poll, timeout and binding references. I ran and edited nothing. I did not read controller_io.py, process_pump.py or identity.py beyond the prior review's findings. I did not read the binding JSON or the before-snapshots. This review makes no claim that any test passes, and it is not native, hosted or whole-main approval. I found no blocker. The poll/2s removal conforms to the approved contract without a policy amendment. The root deadlines, the 300s cap, owned-group cleanup and the alarm after g are unchanged. No unbounded retry is introduced. The only retry is EINTR in read_byte, and the helper installs no handlers (SIGCHLD is default). I read nothing that would stop me preserving all 55 commitments and all three #1322 paths in 5.1.",
+      "remaining_native_gates": [
+        "Actual restricted source review of the final owned_held_writer.c, the token pin, the inverse and the new tests",
+        "Real compile/preprocess of owned_held_writer.c under the pinned Darwin ARM64 toolchain and an actual same-job native held-writer control",
+        "Native kernel, NOTE_EXIT, CLOEXEC, clock-resolution, race and cancellation controls",
+        "Execution of the affected body/data/build tests and prior regression suites in Python3.15/3.12/optimized3.15 by the user",
+        "Full standalone main and import closure, complete before-import digest",
+        "Independent artifact reader, CLI and workflow",
+        "Whole-observer implementation review before any workflow install or hosted use",
+        "All other live/status/report/identity/alarm/forced-sampler controls and fatal-main handling",
+        "Source/tool/SDK/resource qualification and all original release gates, all 55 commitments and all three #1322 paths in 5.1"
+      ]
+    },
+    {
+      "review": "current-postreport-held-gates-implementation-1298-review.json",
+      "review_sha256": "160fa3603d0bbf7c4bb76072eae8ab89a2f2187bdae730b41744b17bb65dff2c",
+      "invocation": "current-postreport-held-gates-implementation-1298-invocation.json",
+      "invocation_sha256": "b7900c16ddf3c980649301f66a86053f331a7a9f2bdd5057f59f647489ba41a4",
+      "verdict": "approve",
+      "findings": [
+        {
+          "severity": "advisory",
+          "file": "owned_held_writer.c",
+          "problem": "The C-timeout discrepancy is resolved at source level. read_byte is now a blocking one-byte read that repeats only on EINTR and returns true only for count==1 with the expected byte. EOF, short reads, errors and wrong bytes all refuse. poll.h is gone, and every remaining include is used (errno, inttypes PRIu64, signal, stdbool, stdint, stdio, string memset, sys/types, sys/wait waitpid, time, unistd). The pre-g window is therefore bounded only by the root's ready/g/started/pre/x/exit/notice deadlines, owned-group cleanup and the 300s cap, as the contract says. After fork the parent closes command[0] and ack[1], and the child closes command[1], ack[0] and stdin. Parent failure or exit therefore reaches the child as EOF. The alarm(15) is armed only after g with SIGALRM reset to default. The only C-local time bounds left are the stop_owned_child 2s WNOHANG loop and the later_ns 1024-read cap. This is a read of the source only; I compiled and ran nothing.",
+          "requested_change": "None. When the final evidence is bound, keep the label that stop_owned_child's 2s loop is the contract's bounded failure cleanup and not a read budget. The clarifications file already says this."
+        },
+        {
+          "severity": "advisory",
+          "file": "held_source_checks.py",
+          "problem": "The lexer fails closed on the cases that mattered. It rejects non-ASCII and unknown bytes, including NUL and control bytes. It rejects unterminated strings, chars and comments, bad escapes, and multi-unit char literals. It rejects every backslash-newline, including inside // comments, and every trigraph introducer. It rejects an embedded '#' and multiline comments inside directives. It emits <PP-END> at directive newlines. By trace, the whole-stream token hash is the real guard. The independent checks add a second layer: no poll/POLL*/now_ns/deadline token inside read_byte, no setsid/setpgid/exec*, and default<sigaction<alarm<ack. They also check the descriptor closes, the x-then-before=now_ns boundary (the main[x+6:x+12] slice is index-correct), the later_ns-before-printed order, the 1024 bound and the 2s cleanup. I traced the isolated forged-pin cases (poll, POLLIN, deadline, execve, wrong printed clock, reordered alarm, wrong default handler, shifted x clock). Each hits a distinct structural check, not just the token hash. Two limits: the structural checks are negative or order checks only. The read_byte EINTR and value==expected shape is guarded solely by the token pin. The pins file names 'original_commit' 073a32a5 next to c_source_sha256 and c_token_sha256, but the C has changed since that commit. That is accurate only for the native-source fields.",
+          "requested_change": "Nothing blocking. In the final source-review and endpoint binding, state that original_commit applies to native_source_sha256 and native_tail_sha256 only. State also that the C pins are digests of the working-tree C reviewed here. I could not compute the pin hashes without execution, so the evidence must bind the actual bytes reviewed."
+        },
+        {
+          "severity": "advisory",
+          "file": "held_source_checks.py",
+          "problem": "The native-tail advisory is resolved at source level. native_prefix requires each marker exactly once as text and exactly once as a top-level AST definition. It requires ClassDef then FunctionDef as the last two body nodes, with the last body statement a Return and no lines after the function end. It requires the exact tail SHA and a '\\n\\n\\n' separator before the class. check_held_data now builds its whole-file inverse from native_prefix, replacing the old marker split that discarded the tail. The corruption set covers appended assignment, appended definition, duplicate marker (comment), duplicate function, and code after the final return. It also covers a changed tail. I confirmed that the replacement string in 'changed tail' exists at native_controller.py:1060, so that case really mutates the file.",
+          "requested_change": "None."
+        },
+        {
+          "severity": "advisory",
+          "file": "check_native_held_writer.py",
+          "problem": "The body-model advisories are resolved at model level. The traces below were done by hand, not by execution. The wrong-tick and extra/reordered cases are injected after the actual public tick raises, and the controller's len==2 and message-order require (native_controller.py:997) refuses them. The expected messages[2]/[:2] evidence checks agree with that. late-slot adds 101ms before collect_query_after_refusal, which hits controller_io.py:270 and leaves absence_index at 0. insufficient-slot-time delays cleanup by 4.65s, so slot 2 reaches the 'scheduled<deadline' check at native_controller.py:1017 and exactly two slots launch. absence-rc-zero (rc0 with a raw mismatch), absence-stderr, rc3, malformed/duplicate protocol and stdout-read-failed each have an intended-cause substring. Strong versus ordinary class is asserted exactly (only stdout-read-failed and absence-rc-zero are UnclosedOwnership). Each case checks that no guard value is returned, that the manifest is retained, and that the forensic owner is retained. The late-notice model refuses first at the unchanged 10ms coverage guard, as the clarifications disclose. The x-receipt+1s rule is exercised only post hoc, through bind_lifecycle in check_held_gates.py:121. The controller's own wait at native_controller.py:971 is covered only by no-notice.",
+          "requested_change": "Nothing blocking. The final review should record that the controller-level 1s notice wait is not independently reached by a late-notice body model. The coverage guard preempts it, and the separate lifecycle mutation covers the rule as data."
+        },
+        {
+          "severity": "advisory",
+          "file": "check_held_gates.py",
+          "problem": "The data-level claims check out against held_writer.py. The typed freeze/refusal mutations raise identity.Refusal via exact()/require(), so error=typed is sound. The 'fixed cleanup deadline clips' case isolates a single cause: the baseline has one absence slot, and scheduled==end holds, so only outer_end>min(scheduled+100ms, cleanup_deadline) fails. The pre-query window cases (received-1, +100ms+1) and the detached window cases (notice-1, notice+100ms+1) map to the two require clauses at held_writer.py:191 and 196. The one-second notice case maps to held_writer.py:194. The mixed SZOMB/ESRCH case is in check_held_data.py:157. The held-source-pin/'unchanged native_controller' claim is consistent with git status, which shows native_controller.py unmodified. I could not verify that the 103/408/84 counts or the Python 3.15 passes are as stated, because I ran nothing. I also did not read the plan or the binding file for byte-binding of the new documents.",
+          "requested_change": "None for this review. Before the endpoint, bind exact counts and digests from the user's own runs (3.15, 3.12 and optimized 3.15) into the evidence. Do not treat this static review as a test result."
+        }
+      ],
+      "scope": "I read, in full: docs/PERSONA.md; owned_held_writer.c; held_source_checks.py; held-gates-plan.md; held-gates-clarifications.md; held-gates-source-pins.json; check_held_gates.py; check_held_data.py; check_native_held_writer.py; held_writer.py; and the design review JSON. I read native_controller.py:900-1062 (held control) plus grep hits. I grepped identity.py (require/object_keys) and controller_io.py (late-launch refusal). I did not read in full: held-writer-contract.md, held-writer-clarifications.md, held-writer-tick-clarification.md, the prior implementation-fixed review JSON, the invocation JSON, detached_identity.py, controller_owner.py, process_pump.py, exit_notice.py, product_controller.py, or the rest of controller_io.py and native_controller.py. I did not read the before-held snapshots. I ran, compiled, preprocessed and edited nothing. I verified by reading that native_controller.py is unmodified in git status. I could not verify SHA pins, test counts or passing runs. I found no blocking defect. The poll/read2s budget removal restores the approved root-controlled policy. The previously named held source/data integration advisories and the C timeout discrepancy are resolved at source and model level. This is not native, whole-main or hosted approval. I found nothing that would stop me preserving all 55 original commitments and all three #1322 paths in 5.1.",
+      "remaining_native_gates": [
+        "Compile and preprocess owned_held_writer.c under the pinned Darwin ARM64 toolchain, then a real same-job native held-writer control",
+        "Native kernel, NOTE_EXIT, CLOEXEC, clock-resolution, race and cancellation controls",
+        "User execution of the body, data and build suites and the prior regression suites in Python 3.15, 3.12 and optimized 3.15, with exact counts and digests bound into the evidence",
+        "Binding of the actual C and native source pin digests reviewed in the final source-review and endpoint evidence",
+        "Whole fatal-main and pre-import digest closure",
+        "Independent artifact reader, CLI and workflow",
+        "Same-job tool, SDK, source and resource qualification",
+        "All other live, status, report, identity, alarm and forced-sampler control advisories",
+        "Full whole-observer implementation review before any workflow install or hosted use",
+        "All original release gates, all 55 commitments and all three #1322 paths remain 5.1"
+      ]
+    }
+  ],
+  "replay": "held-gates-replay.json",
+  "replay_sha256": "2bc3f5a9503005b2f063a7591d654f98d3a6376a8d15006033bf014876c24061",
+  "runs_count": 90,
+  "checks_count": 8421,
+  "suite_count": 30,
+  "mode_outputs_identical_per_suite": true,
+  "reviewed_source_endpoint_hashes_verified": true,
+  "replayed_source_hashes_verified": true,
+  "retained_output_hashes_verified": true,
+  "source_verification": "held-gates-source-verification.json",
+  "source_verification_sha256": "966a9150c78ff158b9f7bb461311b3a349bcb1b604c471da3817f0734a715c09",
+  "pins": "held-gates-source-pins.json",
+  "pins_sha256": "d6814f386a734a6fa978467c438c3cf55aef14fda328128be6269d69c5f9fef5",
+  "c_pin_provenance": {
+    "kind": "working_tree_C_reviewed_in_this_checkpoint",
+    "source_sha256": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1",
+    "token_sha256": "75a80f4fd6f0adad72b3f9f84b1b2e3ff68184d38fce3995c49dcdad3e773762",
+    "C_semantics_established": false
+  },
+  "native_pin_provenance": {
+    "kind": "unchanged_Git_source",
+    "commit": "073a32a55dbc2e346408cea49e7240fc8cf2a69c",
+    "source_sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+    "tail_sha256": "78bc3b3d7e83a63d33e07b07e8c3e4363be8ab3634af74c34530a3611669bef2"
+  },
+  "held_integration_advisories_resolved_at_source_model_level": true,
+  "controller_notice_wait_independently_late_modeled": false,
+  "lifecycle_one_second_notice_rule_data_tested": true,
+  "native_execution": false,
+  "local_C_preprocessing": false,
+  "local_C_compilation": false,
+  "native_controls_qualified": false,
+  "whole_main_implemented": false,
+  "whole_main_reviewed": false,
+  "workflow_installed": false,
+  "native_execution_approved": false,
+  "kill_causation_established": false,
+  "kernel_delivery_bound_established": false,
+  "descriptive_raw_report_valid": false,
+  "accepted_interior_postreport": false,
+  "accepted_cleanup_cost": false,
+  "accepted_cpu_attribution": false,
+  "accepted_speedup": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false,
+  "exact_design_implementation_source_chain_verified": true
+}

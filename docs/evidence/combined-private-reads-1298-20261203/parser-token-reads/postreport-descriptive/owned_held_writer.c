@@ -6,7 +6,6 @@
 #endif
 #include <errno.h>
 #include <inttypes.h>
-#include <poll.h>
 #include <signal.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -41,20 +40,10 @@ static bool write_byte(int fd, char value) {
 }
 
 static bool read_byte(int fd, char expected) {
-    uint64_t deadline = now_ns() + UINT64_C(2000000000);
-    for (;;) {
-        uint64_t now = now_ns();
-        if (now >= deadline) return false;
-        int milliseconds = (int)((deadline - now + UINT64_C(999999)) / UINT64_C(1000000));
-        struct pollfd item = {.fd = fd, .events = POLLIN};
-        int ready = poll(&item, 1, milliseconds);
-        if (ready < 0 && errno == EINTR) continue;
-        if (ready != 1 || !(item.revents & (POLLIN | POLLHUP))) return false;
-        char value = 0;
-        ssize_t count;
-        do { count = read(fd, &value, 1); } while (count < 0 && errno == EINTR);
-        return count == 1 && value == expected;
-    }
+    char value = 0;
+    ssize_t count;
+    do { count = read(fd, &value, 1); } while (count < 0 && errno == EINTR);
+    return count == 1 && value == expected;
 }
 
 static void writer_run(int command, int ack) {

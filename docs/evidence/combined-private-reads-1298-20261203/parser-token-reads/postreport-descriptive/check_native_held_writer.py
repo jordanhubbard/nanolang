@@ -80,9 +80,16 @@ def run_case(states=('absent',),failure=None):
                                 for key in ('first_bsd','second_bsd'):packet['child'][key]['ppid']=parent
                             if failure=='generation':packet['child']['usage']['start_absolute']+=1
                         raw=json.dumps(packet,separators=(',',':')).encode()+b'\n';state['queries'].append((self.pid,raw))
+                        if state['cleaned'] and failure=='absence-stderr':self.write('stderr',b'I model unexpected absence stderr.\n')
+                        if state['cleaned'] and failure=='absence-rc-zero':code=0
+                        if state['cleaned'] and failure=='absence-rc-three':code=3
+                        if state['cleaned'] and failure=='slot-overrun':m.clock.value+=101_000_000
                         self.write('stdout',raw);self.finish(code)
                     else:raise RuntimeError('I attempted an unmodeled native command.')
-                def emit(self,row):self.write('stdout',json.dumps(row,separators=(',',':')).encode()+b'\n')
+                def emit(self,row):
+                    if failure=='malformed-protocol' and row['event']=='held-ready':self.write('stdout',b'{invalid}\n');return
+                    raw=json.dumps(row,separators=(',',':')).encode()+b'\n';self.write('stdout',raw)
+                    if failure=='duplicate-protocol' and row['event']=='held-parent-exit':self.write('stdout',raw)
                 def command(self,command):
                     before=m.clock.now()
                     after=m.clock.now()
@@ -109,11 +116,31 @@ def run_case(states=('absent',),failure=None):
             original_tick=m.pump.tick;selector=m.pump.selector.select;original_read=n.capture.read_pipe
             original_finish=n.product.finish_owned;original_close=m.pump.close;original_kill=m.pump.kill_owned
             original_cleanup=m.pump.cleanup_owned;original_abandon=m.pump.abandon_capture
+            original_control=m.queue.control;original_collect=n.io.collect_query_after_refusal;original_feed=n.held_writer.HeldStream.feed
+            def feed(stream,chunk,received):
+                result=original_feed(stream,chunk,received)
+                if stream.exiting is not None:state['exit_received_ns']=stream.rows[2]['received_ns']
+                return result
+            def control(changes,maxevents,timeout):
+                if failure=='late-notice' and changes is None and m.queue.events and not state.get('late_notice'):
+                    state['late_notice']=True;m.clock.value+=1_100_000_000
+                return original_control(changes,maxevents,timeout)
+            def collect_after(*args,**kwargs):
+                if failure=='late-slot':m.clock.value+=101_000_000
+                return original_collect(*args,**kwargs)
             def tick(timeout=.002):
                 m.clock.value+=20_000_000 if failure=='coverage-gap' else 1_000_000
                 if failure=='early-eof' and state['exited'] and not state.get('early_eof') and m.clock.value>=state['exit_clock']+50_000_000:
                     state['early_eof']=True;state['parent'].finish()
-                return original_tick(timeout)
+                if failure=='insufficient-slot-time' and state['cleaned'] and not state.get('delayed_cleanup'):
+                    state['delayed_cleanup']=True;m.clock.value+=4_650_000_000
+                try:return original_tick(timeout)
+                except n.capture.ExitCaptureRefusal:
+                    row=m.pump.children.get('held-parent')
+                    if row is not None and not state['finish_active']:
+                        if failure=='extra-refusal':row['exit_refusals'].append(dict(message=n.held_writer.POLL_REFUSAL,monotonic_ns=m.clock.now()))
+                        if failure=='reordered-refusals':row['exit_refusals'].reverse()
+                    raise
             def write_command(fd,body):
                 process=next(p for p in state['processes'].values() if p.stdin is not None and not p.stdin.closed and p.stdin.fileno()==fd)
                 count=os.write(fd,body);record('exact held command-pipe bytes',os.read(process.input,count),body);process.command(body.decode());return count
@@ -131,8 +158,10 @@ def run_case(states=('absent',),failure=None):
                 state['processes'][pid].kill()
             def read_pipe(fd,size):
                 parent=state['parent']
-                if failure=='read-failed' and state['cleaned'] and parent is not None and not parent.stderr.closed and fd==parent.stderr.fileno():
-                    raise OSError(errno.EIO,'I model failed held stderr reading.')
+                channel='stdout' if failure=='stdout-read-failed' else 'stderr'
+                stream=None if parent is None else getattr(parent,channel)
+                if failure in ('read-failed','stdout-read-failed') and state['cleaned'] and stream is not None and not stream.closed and fd==stream.fileno():
+                    raise OSError(errno.EIO,'I model failed held '+channel+' reading.')
                 return original_read(fd,size)
             def make(directory,**kwargs):m.pump.directory.rename(directory);m.pump.directory=Path(directory);return m.pump
             def close(*args,**kwargs):state['closes']+=1;return original_close(*args,**kwargs)
@@ -166,11 +195,11 @@ def run_case(states=('absent',),failure=None):
             error=None;value=None
             try:
                 with patch.object(n.capture.subprocess,'Popen',Process),patch.object(n.owner,'OwnedPump',make),\
-                     patch.object(n,'prepared_unchanged',unchanged),patch.object(m.pump,'tick',tick),\
+                     patch.object(n,'prepared_unchanged',unchanged),patch.multiple(m.pump,tick=tick,close=close,kill_owned=kill,cleanup_owned=cleanup,abandon_capture=abandon),\
                      patch.object(m.pump.selector,'select',lambda timeout:selector(0)),patch.object(n.io,'write_pipe',write_command),\
+                     patch.object(n.held_writer.HeldStream,'feed',feed),patch.object(m.queue,'control',control),patch.object(n.io,'collect_query_after_refusal',collect_after),\
                      patch.object(n.capture,'read_pipe',read_pipe),patch.object(n.capture,'get_process_group',group),patch.object(n.capture,'signal_group',signal_group),\
-                     patch.object(n.product,'finish_owned',finish),patch.object(m.pump,'close',close),\
-                     patch.object(m.pump,'kill_owned',kill),patch.object(m.pump,'cleanup_owned',cleanup),patch.object(m.pump,'abandon_capture',abandon):
+                     patch.object(n.product,'finish_owned',finish):
                     try:value=n.held_writer_control(context,root/'control')
                     except BaseException as caught:error=caught
             finally:
@@ -189,11 +218,16 @@ def run_case(states=('absent',),failure=None):
                     'signal-permission':'unresolved owned processes','kill-group-changed':'unresolved owned processes',
                     'kill-false':'unresolved owned processes','read-failed':'unresolved owned processes','equal-exit-clock':'watched capture',
                     'registration-outcome':'unqualified held exit registration','registration-cloexec':'unqualified held exit registration',
-                    'registration-clock':'late or reversed held exit registration','registration-initial-poll':'unqualified held exit registration'}
+                    'registration-clock':'late or reversed held exit registration','registration-initial-poll':'unqualified held exit registration',
+                    'extra-refusal':'different held public-tick refusal','reordered-refusals':'different held public-tick refusal',
+                    'late-slot':'late native query launch','slot-overrun':'expired owned operation','insufficient-slot-time':'missing time for a required held absence slot',
+                    'absence-stderr':'unexpected owned fixture stderr','absence-rc-zero':'unresolved owned processes','absence-rc-three':'incomplete or failed native query collection',
+                    'malformed-protocol':'watched capture','duplicate-protocol':'watched capture','late-notice':'watched capture',
+                    'stdout-read-failed':'unresolved owned processes'}
                 if reasons[failure] not in str(error):raise RuntimeError((failure,str(error)))
                 record('intended held failure '+failure,True,True)
                 record('held failure retains actual manifest',error.native_control_manifest==m.pump.final_manifest,True)
-                if failure in ('wrong-group','absence-live','absence-transition','absent-group','held-cleanup','held-cleanup-cancel','signal-permission','kill-group-changed','kill-false','read-failed'):
+                if failure in ('wrong-group','absence-live','absence-transition','absent-group','held-cleanup','held-cleanup-cancel','signal-permission','kill-group-changed','kill-false','read-failed','stdout-read-failed','absence-rc-zero'):
                     record('held unresolved state is strongly fatal',isinstance(error,n.owner.UnclosedOwnership),True)
                     record('held fatal retains owner and final manifest',error.owner is m.pump and error.manifest==m.pump.final_manifest,True)
                     record('multiple forensic forced actions require strong fatal ownership',len(m.pump.children['held-parent']['forced_actions'])<=1 or isinstance(error,n.owner.UnclosedOwnership),True)
@@ -205,8 +239,24 @@ def run_case(states=('absent',),failure=None):
                 if failure=='equal-exit-clock':
                     record('equal native bracket retains protocol failure',bool(m.pump.children['held-parent']['callback_errors']),True)
                     record('equal native bracket emits no guard',value,None)
-                if failure=='read-failed':
-                    record('actual read failure retained',m.pump.children['held-parent']['channels']['stderr']['end'],'read_failed')
+                if failure in ('read-failed','stdout-read-failed'):
+                    channel='stdout' if failure=='stdout-read-failed' else 'stderr'
+                    record('actual '+channel+' read failure retained',m.pump.children['held-parent']['channels'][channel]['end'],'read_failed')
+                new_cases={'extra-refusal','reordered-refusals','late-slot','slot-overrun','insufficient-slot-time','absence-stderr','absence-rc-zero','absence-rc-three',
+                    'malformed-protocol','duplicate-protocol','late-notice','stdout-read-failed'}
+                if failure in new_cases:
+                    fatal=failure in ('stdout-read-failed','absence-rc-zero')
+                    record('exact strong versus ordinary held refusal '+failure,isinstance(error,n.owner.UnclosedOwnership),fatal)
+                    record('refused held path emits no authoritative guard '+failure,value,None)
+                    if failure in ('extra-refusal','reordered-refusals'):
+                        messages=[item['message'] for item in m.pump.children['held-parent']['exit_refusals']]
+                        record('actual extra/reordered public tick evidence remains',messages[2]==n.held_writer.POLL_REFUSAL if failure=='extra-refusal' else messages[:2]==[n.held_writer.TICK_REFUSAL,n.held_writer.DEADLINE_REFUSAL],True)
+                    if failure=='late-notice':
+                        row=m.pump.children['held-parent'];notice=row['exit_notice'].notice_ns
+                        record('actual late queue notice retained',notice is not None and state['late_notice'] and notice>state['exit_received_ns']+n.NS,True)
+                    if failure=='late-slot':record('late slot refuses before helper launch',state['absence_index'],0)
+                    if failure=='absence-rc-zero':record('fatal retains exact raw rc mismatch',str(error.primary),'I refuse inconsistent detached helper returncode')
+                    if failure=='insufficient-slot-time':record('no third absence launched without slot time',state['absence_index'],2)
                 return
             if error is not None:raise error
             data=value['data'];guard=data['guard'];manifest=m.pump.final_manifest
@@ -240,6 +290,10 @@ def main():
     for failure in ('no-notice','foreign-notice','early-eof','parent-live','not-adopted','generation','wrong-group','wrong-reap','coverage-gap',
                     'absence-live','absence-transition','absent-group','held-cleanup','held-cleanup-cancel','status-file','dirty-query','pending-close','signal-permission','kill-group-changed','kill-false','read-failed','equal-exit-clock','registration-outcome','registration-cloexec','registration-clock','registration-initial-poll'):
         run_case(failure=failure)
+    for failure in ('extra-refusal','reordered-refusals','late-slot','slot-overrun','absence-stderr','absence-rc-zero','absence-rc-three',
+                    'malformed-protocol','duplicate-protocol','late-notice','stdout-read-failed'):
+        run_case(failure=failure)
+    run_case(states=('writer_zombie',)*3,failure='insufficient-slot-time')
     print(json.dumps(dict(kind='held_writer_public_tick_body_pipe_models',count=len(results),controls=results,
         all_Popen_packets_queues_signals_modeled=True,real_pipe_IO=True,prepared_context_stubbed=True,native_execution=False,
         native_controls_qualified=False,release_accepted=False),indent=2))

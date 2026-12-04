@@ -1,0 +1,9 @@
+Review held-gates-plan.md as my source/data integration closure design, especially restoring read_byte to the ALREADY APPROVED root-controlled command policy by removing the undocumented C-local2s timeouts. Read docs/PERSONA.md, the plan, governing contract/clarifications, prior implementation review and relevant current C/controller in full. Read/Glob/Grep ONLY; no shell/execution/edits/MCP/network/delegation/nested agents. No native or whole-main execution approval sought. The root deadlines and absolute300s cap stay fixed, owned group cleanup and alarm containment unchanged; no unbounded observation/control retry. I remove C poll/timeout and use blocking one-byte read with EINTR repeat, short/EOF/wrong-byte refusal, child failure cleanup remains bounded. Check whether this conforms to approved contract without a policy amendment and preserves failure containment. Also check planned exact inverse-tail/tokenized C/source identity and missing full-body refusal tests. Existing model tests may be extended concurrently; listed plan/runtime inputs remain fixed. Find substantive blockers, preserve all55commitments/three#1322paths. Paths under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+held-gates-plan.md
+held-writer-contract.md
+held-writer-clarifications.md
+held-writer-tick-clarification.md
+current-postreport-held-writer-implementation-fixed-1298-review.json
+owned_held_writer.c
+native_controller.py
+held_writer.py
