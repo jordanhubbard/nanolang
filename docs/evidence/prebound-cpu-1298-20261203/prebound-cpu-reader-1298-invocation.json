@@ -1,0 +1,41 @@
+{
+  "kind": "prebound-cpu-reader-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203",
+  "head": "710239efc8486ca48a2ed3c0335dddf3dedce5af",
+  "started_at": "2026-12-04T03:02:59.879582+00:00",
+  "seconds": 41.35022847499931,
+  "pid": 838168,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "97ff2c1b511715cb00ff70bd7db199674ee6cfe0773e5e043c74adad797d609a",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py": "577ba920bb0a5b4942d4ef41fda7ca944b6f8187b6af346b16ccced740f2eec0",
+    "docs/evidence/prebound-cpu-1298-20261203/frozen-body-reader-source.py": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+    "docs/evidence/prebound-cpu-1298-20261203/reader-source-controls.json": "1a2d2ee1e67b7ca2269627189eeea9b589dec66b1cc1c694971cbb6b330f0fb4",
+    "scripts/ci_prebound_record_cpu.py": "f5263d6ca7a37b718eba7b83b59993ab1674404455ea94b3f85199838cd305ba",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "source_before_sha256": {
+    "docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py": "577ba920bb0a5b4942d4ef41fda7ca944b6f8187b6af346b16ccced740f2eec0",
+    "docs/evidence/prebound-cpu-1298-20261203/frozen-body-reader-source.py": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+    "docs/evidence/prebound-cpu-1298-20261203/reader-source-controls.json": "1a2d2ee1e67b7ca2269627189eeea9b589dec66b1cc1c694971cbb6b330f0fb4",
+    "scripts/ci_prebound_record_cpu.py": "f5263d6ca7a37b718eba7b83b59993ab1674404455ea94b3f85199838cd305ba",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "sources_unchanged": true
+}

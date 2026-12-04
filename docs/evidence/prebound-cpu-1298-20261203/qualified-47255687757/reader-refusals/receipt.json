@@ -1,0 +1,120 @@
+{
+  "reader_sha256": "577ba920bb0a5b4942d4ef41fda7ca944b6f8187b6af346b16ccced740f2eec0",
+  "official_archive_sha256": "1c21414557bf2a51b1f1e34f4181e4f96b92fb862c059ea95fa9ccfcd948db50",
+  "specific_refusal_cases": 5,
+  "cases": [
+    {
+      "case": "wrong-head",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203/docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/15803189925.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/wrong-head/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/job.json",
+        "--provider-archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/15791961309.zip",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/wrong-head/report.json"
+      ],
+      "exit_code": 1,
+      "frozen_assertion_line": 33,
+      "frozen_assertion": "assert meta['workflow_run']['head_sha'] == job['head_sha'] == observer",
+      "report_withheld": true
+    },
+    {
+      "case": "wrong-run",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203/docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/15803189925.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/wrong-run/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/job.json",
+        "--provider-archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/15791961309.zip",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/wrong-run/report.json"
+      ],
+      "exit_code": 1,
+      "frozen_assertion_line": 32,
+      "frozen_assertion": "assert meta['workflow_run']['id'] == job['run_id'] == run and job['id'] == job_id",
+      "report_withheld": true
+    },
+    {
+      "case": "wrong-namespace",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203/docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/15803189925.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/wrong-namespace/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/job.json",
+        "--provider-archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/15791961309.zip",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/wrong-namespace/report.json"
+      ],
+      "exit_code": 1,
+      "frozen_assertion_line": 34,
+      "frozen_assertion": "assert meta['name'] == 'private-value-cpu-' + PRODUCT + '-' + observer and not meta['expired']",
+      "report_withheld": true
+    },
+    {
+      "case": "wrong-api-digest",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203/docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/15803189925.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/wrong-api-digest/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/job.json",
+        "--provider-archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/15791961309.zip",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/wrong-api-digest/report.json"
+      ],
+      "exit_code": 1,
+      "frozen_assertion_line": 37,
+      "frozen_assertion": "assert len(raw) == meta['size_in_bytes'] and 'sha256:' + sha(raw) == meta['digest']",
+      "report_withheld": true
+    },
+    {
+      "case": "existing-report",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203/docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-reader-controls/existing-report.json"
+      ],
+      "exit_code": 1,
+      "specific_refusal": "I refuse an existing report.",
+      "previous_bytes_preserved": true
+    }
+  ],
+  "reader_and_original_packet_unchanged": true,
+  "native_execution": false
+}

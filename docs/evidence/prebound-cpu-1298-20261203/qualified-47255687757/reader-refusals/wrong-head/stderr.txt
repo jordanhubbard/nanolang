@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203/docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py", line 19, in <module>
+    exec(compile(text,SOURCE,'exec'),{'__name__':'__main__'})
+  File "docs/evidence/private-value-cpu-1298-20261203/read-body-packet.py", line 205, in <module>
+  File "docs/evidence/private-value-cpu-1298-20261203/read-body-packet.py", line 33, in main
+AssertionError

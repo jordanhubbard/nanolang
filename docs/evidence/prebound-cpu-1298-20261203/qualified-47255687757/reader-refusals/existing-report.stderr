@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203/docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py", line 12, in <module>
+    assert not out.exists(), 'I refuse an existing report.'
+           ^^^^^^^^^^^^^^^^
+AssertionError: I refuse an existing report.

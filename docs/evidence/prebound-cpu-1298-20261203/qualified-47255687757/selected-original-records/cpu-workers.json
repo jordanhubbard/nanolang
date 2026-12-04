@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "cpu",
+    "pid": 6403,
+    "argv": [
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/cpu-observer",
+      "6400",
+      "4394",
+      "60000",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/cpu.jsonl"
+    ],
+    "returncode": 0,
+    "forced_stop": false,
+    "terminal_seen_ns": 315375697000
+  },
+  {
+    "kind": "dispatch-start",
+    "pid": 6405,
+    "argv": [
+      "/usr/bin/sample",
+      "6400",
+      "8",
+      "10",
+      "-file",
+      "/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/dispatch-start.sample.txt"
+    ],
+    "returncode": 0,
+    "forced_stop": false,
+    "terminal_seen_ns": 313489844000
+  }
+]

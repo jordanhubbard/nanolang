@@ -1,0 +1,55 @@
+{
+  "product": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "nanoc_c_sha256": "e7cca9fd1c796e066a3f8e7fce2cb7bf459fc4dbc7d93f04cad134cc4cfe02e3",
+  "source_env_sha256": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+  "symbol_unslid_address": "0x100029528",
+  "sample_load_address": "0x100f3c000",
+  "preferred_image_address": "0x100000000",
+  "sample_site": "create_struct_owned_impl  (in nanoc_c) + 796  [0x100f65844]",
+  "nearest_program_exclusive_samples_at_site": 92,
+  "call_instruction_unslid": "0x100029840",
+  "return_instruction_unslid": "0x100029844",
+  "import_stub": "0x1002ba34c",
+  "import_symbol": "_memcpy",
+  "source_operation": "memcpy(names, source->struct_name, layout.names - pointers);",
+  "callsite_disassembly_sha256": "9a4ce9f990d1197b4a0559192e9ad2c9e2f31014a7c2c090063466d514c6856f",
+  "read_only_tool_invocations": {
+    "symbol-map": {
+      "argv": [
+        "llvm-nm",
+        "-n",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/nanoc_c.macho"
+      ],
+      "returncode": 0,
+      "tool": "/usr/local/bin/llvm-nm",
+      "tool_sha256": "38a98f50a5472c1fe442d8b831f8ef21a86795b0b695b12bff85b9f18b104ac8",
+      "stdout_sha256": "7bb3d2a78622fd55cac2dbd03c72abf82c42cf89142ad0e059301271beb49405"
+    },
+    "indirect-symbols": {
+      "argv": [
+        "llvm-objdump",
+        "--macho",
+        "--indirect-symbols",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/nanoc_c.macho"
+      ],
+      "returncode": 0,
+      "tool": "/usr/local/bin/llvm-objdump",
+      "tool_sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f",
+      "stdout_sha256": "395065256296813c4dcee8dad2f89fcefaf72a56fc704d4a0cf9f9ceecde1595"
+    }
+  },
+  "native_product_execution": false,
+  "historical_census_product": "2863d2d7fb528d34746915265e4438c984458c48",
+  "historical_census_copy_source_identical": true,
+  "historical_census_receipt_sha256": "b7368e21ee134f57b06241d29d07883d453f150463afce58810915c4fe4fc444",
+  "historical_span_dominant_bytes": 1007,
+  "historical_span_dominant_count": 418035,
+  "historical_counts_transferred_to_current_source": false,
+  "current_copy_byte_distribution_measured": false,
+  "paired_speedup_accepted": false,
+  "release_accepted": false,
+  "exclusive_leaf_counts_at_site": {
+    "_platform_memmove (in libsystem_platform.dylib)": 92
+  },
+  "apple_collapsed_leaf_summary_matches": true
+}

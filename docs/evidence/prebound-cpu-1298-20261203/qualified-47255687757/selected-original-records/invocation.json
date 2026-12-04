@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/Users/runner/work/nanolang/nanolang/bin/nanoc_c",
+    "/Users/runner/work/nanolang/nanolang/tests/selfhost_shadow_emitter.nano",
+    "-o",
+    "/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu/emitter"
+  ],
+  "cwd": "/Users/runner/work/nanolang/nanolang",
+  "environment": {
+    "CC": null,
+    "PATH": "/Users/runner/work/nanolang/nanolang/.test_output/retirement/selected-tools:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools",
+    "SDKROOT": "/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.0.app/Contents/Developer",
+    "NANO_SHADOW_TIMEOUT_SECONDS": null,
+    "NANO_SHADOW_TRACE": null,
+    "NANO_SHADOW_PHASE_TRACE": "1",
+    "NANO_BUILD_CACHE": "/Users/runner/work/nanolang/nanolang/obj/module_cache",
+    "TMPDIR": "/Users/runner/work/nanolang/nanolang/.test_output/current-emitter-cpu"
+  }
+}

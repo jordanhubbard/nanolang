@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203/docs/evidence/prebound-cpu-1298-20261203/read-body-packet.py",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/15803189925.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/job.json",
+    "--provider-archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-original-run-47238331254/15791961309.zip",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/prebound-cpu-1298-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/prebound-cpu-run-47255687757/readback.json"
+  ],
+  "exit_code": 0,
+  "seconds": 3.3705345309863333,
+  "reader_sha256": "577ba920bb0a5b4942d4ef41fda7ca944b6f8187b6af346b16ccced740f2eec0",
+  "identity_override_flags": false,
+  "native_execution": false
+}

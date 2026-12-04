@@ -1,0 +1,26 @@
+{
+  "obj/module_cache/v2-190a4dbe8ac3bf97c9c6efbfcca5d38f7a2694d0fde7fc5091c200755ddd223f/.nano-gen-laat4y/libnanoisa.dylib": {
+    "sha256": "55bd5c02f9abe0bd149200b81e41683f2dbc265a107261b8eb1aa850b7aefa35",
+    "retained": "hosts/0"
+  },
+  "obj/module_cache/v2-5bd17f08f966499131391000880b97edf2e6f4947fa4b6628ea2264ff8174936/.nano-gen-3P1NYe/libfile_product.dylib": {
+    "sha256": "2904520929aefaf38a022c696810d167ced458ea92df8e7b565c889cfea144d5",
+    "retained": "hosts/1"
+  },
+  "obj/module_cache/v2-6100fa94fa43acd105c7cdd461357360c99650dcbdaa6e0615784c5612cc7281/.nano-gen-Or91wK/libstd.dylib": {
+    "sha256": "6271857eabd7ed4e5e2d0cd1d81d86db00bb4ea05fb81f929903e68d979cfce4",
+    "retained": "hosts/2"
+  },
+  "obj/module_cache/v2-65ca85d8510a2c13efe6a716496e77b77c5f191b2d356183d19ef0d7ba66461d/.nano-gen-HwxaJY/libfile_source_catalog.dylib": {
+    "sha256": "4e1724e2163cd4752a240664fdde9f3cc48b424f64f362ac85f4709d025665fe",
+    "retained": "hosts/3"
+  },
+  "obj/module_cache/v2-9f54104ebd00051e545db7f509d537b8903a489ca3c37e0602168031b9234788/.nano-gen-wLdbZC/libcompiler_support.dylib": {
+    "sha256": "835db0779935a38f9f3dd78332ba32e47f53485ef731a6ef4ae03a32880f6653",
+    "retained": "hosts/4"
+  },
+  "obj/module_cache/v2-dc95d46b243587a75dc6fe3403406dc92b203d19c75c570a69559869a5ed5bb3/.nano-gen-foWcba/libfile_source_inputs.dylib": {
+    "sha256": "496e5604ca26319c5023ac82cda53f590a8b7cd62edff209d8f8157eb1cba66b",
+    "retained": "hosts/5"
+  }
+}
