@@ -1,0 +1,29 @@
+{
+  "workflow_sha256": "1cac762ff199159cffd81293d893a2bb2fe20ff8bf4a3b4b5c72105756b650f6",
+  "embedded_python_blocks": 3,
+  "yaml_shell_python_syntax_passed": true,
+  "original_test_sources_and_flags_and_240_seconds_preserved": true,
+  "compiler_roles": [
+    "gcc/Linux",
+    "clang/Linux",
+    "cc/Darwin"
+  ],
+  "original_make_targets": [
+    "test-env-symbol-index",
+    "test-eval",
+    "test-eval-record-fields-sanitizers",
+    "test-eval-bstring-sanitizers",
+    "test-nanovm"
+  ],
+  "new_make_step_seconds": 600,
+  "macro_probe_seconds": 60,
+  "local_native_execution": false,
+  "hosted_accepted": false,
+  "external_assertion_disabling_flag_overrides_rejected": true,
+  "independent_affected_tests_before_broad_checks": true,
+  "single_push_trigger": true,
+  "make_targets_separate_600_second_steps": true,
+  "make_configured_heap_modes_added": true,
+  "provisioned_objects_moved_before_make": true,
+  "libc_and_forced_header_path_recorded": true
+}
