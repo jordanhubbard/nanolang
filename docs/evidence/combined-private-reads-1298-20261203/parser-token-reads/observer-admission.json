@@ -1,0 +1,18 @@
+{
+  "source_product": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "source_parent": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "parser_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "actual_observer_review": "approve",
+  "all_reviewed_hashes_verified": true,
+  "all17_data_controls_rerun": true,
+  "all125_frozen_assertion_asts_preserved": true,
+  "workflow_sha256": "8822d74fb419190fe151de3fdf1c61b8d35b9f5a06eb128f32952a16997c6460",
+  "wrapper_sha256": "59798043207b09ed730c488569b5a7c9a5fea42b463ddf5b935b60cb5ee462eb",
+  "next_commit_must_be_direct_metadata_child_of_source": true,
+  "original_four_run": 47286700403,
+  "original_four_workflow": ".github/workflows/c-repair-original-gates.yml",
+  "review_advisory_correction": "I preserve the review text but distinguish workflows:the running0f handle uses the unchanged original4workflow,not the frozen focused6controller. Its result remains original-platform evidence and is never counted as a focused6profile packet.",
+  "six_profile_results_pending": true,
+  "local_native_execution": false,
+  "adopted": false
+}

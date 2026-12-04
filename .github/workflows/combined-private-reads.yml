@@ -1,8 +1,10 @@
-name: My combined private record controls
+name: My parser token-read controls
 on:
   push:
-    branches: [work/5.1-combined-private-reads-1298-20261203]
+    branches: [work/5.1-parser-token-read-1298-20261204]
     paths:
+      - src_nano/parser.nano
+      - docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify.py
       - src/env.c
       - src/builtins_registry.c
       - src/eval.c
@@ -42,6 +44,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+          fetch-depth: 3
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -49,6 +52,7 @@ jobs:
             /docs/evidence/capture-complete-hosted-20261122/
             /docs/evidence/gas246-identified-x86-20261121/
             /docs/evidence/gas246-regression-20261121/
+            /docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
@@ -109,12 +113,14 @@ jobs:
         if: runner.os == 'macOS'
         run: python3 scripts/ci_select_capture_clang.py
       - name: Qualify my combined gates and original cohorts
+        env:
+          PYTHONPATH: scripts
         run: |
           compiler='${{ matrix.compiler }}'
           if [ "$compiler" = llvm ]; then
             compiler="$(brew --prefix llvm)/bin/clang"
           fi
-          python3 scripts/ci_combined_private_reads.py --compiler "$compiler" --profile '${{ matrix.profile }}'
+          python3 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify.py --compiler "$compiler" --profile '${{ matrix.profile }}'
       - name: Retain my complete controls and any refusal
         if: always()
         uses: actions/upload-artifact@v4
