@@ -1,0 +1,5 @@
+# My caller-source retained Stage2 qualification
+
+I accept all four current-source Stage2 component packets, source9d7ce352/observerab51da05/run47317495322. Each frozen141-assertion reader passes; all14specific corruption/publication controls refuse as intended. I rehash all six official archives after the controls. My report retains124positive modules and124strict sanitized native consumers, with31positive and8expected-refusal cases per role;49selected shadows includes2in the deliberately refused module, leaving47successful selected shadows.
+
+I keep all three #1322 paths in5.1 and preserve10ordinary/30compiler-shadow/300command/1800build limits. The18identity replacements reverse byte-for-byte to the preceding reviewed reader; helper and frozen-reader source hashes stay pinned. The outer acceptance driver additionally binds provider artifact IDs and actual conclusions: Linux job144958147395/artifact15830765676 succeeds; Darwin144958147517/artifact15830416017 fails its original emitter factory while its retained bootstrap subcomponents pass. I do not waive that failure or claim full-platform, matched comparison, adoption or release acceptance.

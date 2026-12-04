@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-12-04T10:53:29.888134+00:00",
+  "run": 47317495322,
+  "observer": "ab51da055c437ef059caf240b34d09029a7ac925",
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "reader_sha256": "520f1a565986f0a22395b4897b4a55efef4799458d30f4d6216e95b7fd8a7f8d",
+  "all_four_frozen_readers_pass": true,
+  "frozen_assertions_per_reader": 141,
+  "all_14_specific_controls_pass": true,
+  "official_archives": 6,
+  "all_archive_bytes": 227989810,
+  "core_archive_bytes": 216639414,
+  "all_members": 3150,
+  "core_members": 3110,
+  "git_source_comparisons": 21860,
+  "commands": 1044,
+  "positive_modules": 124,
+  "strict_sanitized_native_products": 124,
+  "positive_cases_per_role": 31,
+  "expected_refusals_per_role": 8,
+  "successful_selected_shadows_per_role": 47,
+  "selected_shadows_in_deliberate_failing_module_per_role": 2,
+  "provider_conclusions": {
+    "linux": "success",
+    "darwin": "failure"
+  },
+  "provider_artifacts": {
+    "linux": 15830765676,
+    "darwin": 15830416017
+  },
+  "all_official_zip_digests_rechecked_after_controls": true,
+  "accepted_component": true,
+  "accepted_original_platform": false,
+  "accepted_adoption": false,
+  "accepted_release": false,
+  "native_execution_by_reader": false
+}

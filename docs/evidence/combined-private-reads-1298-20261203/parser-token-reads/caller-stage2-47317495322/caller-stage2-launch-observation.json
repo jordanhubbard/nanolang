@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-04T10:40:05.410710+00:00",
+  "run": 47317495322,
+  "observer": "ab51da055c437ef059caf240b34d09029a7ac925",
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "url": "https://github.com/jordanhubbard/nanolang/actions/runs/47317495322",
+  "status": "completed",
+  "jobs": [
+    {
+      "id": 144988149938,
+      "name": "My genuine Stage2 compound routes (xcode-27, raw)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144988150253,
+      "name": "My genuine Stage2 compound routes (ubuntu-latest, native)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144988150256,
+      "name": "My genuine Stage2 compound routes (xcode-27, native)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144988150280,
+      "name": "My genuine Stage2 compound routes (ubuntu-latest, raw)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "accepted": false
+}

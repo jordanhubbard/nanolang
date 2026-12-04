@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-04T10:43:17.408883+00:00",
+  "free_inodes_before": 700,
+  "free_inodes_after": 1418,
+  "only_one_exact_closed_owned_control_tree": true,
+  "original_provider_archives_removed": false,
+  "source_or_worktree_removed": false,
+  "native_execution": false,
+  "ci_rerun": false,
+  "global_capacity_fix_claimed": false,
+  "archives": [
+    {
+      "source_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-focused-run-47309771804/combined-corruptions-oxrizpes",
+      "report_sha256": "6b1593f0bb8d623107e2734cdaacaea1e1546f60a3c5f0416ea555632a4202e4",
+      "archive": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204-caller/combined-corruptions-oxrizpes.tar.gz",
+      "archive_sha256": "bf461eaf74b891f83beb861d070c8bfd3d05a433a2b3f3e7079e89f1b8c52c5b",
+      "archive_bytes": 253772,
+      "manifest": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/inode-recovery-20261204-caller/combined-corruptions-oxrizpes.manifest.json",
+      "manifest_sha256": "398cdcee1b9b4d0ccec46aba82cc04af57711b0dcfbefdae25c572520ae7137f",
+      "entries_preserved": 720,
+      "regular_bytes_preserved": 2422415,
+      "all_bytes_modes_owners_nanosecond_times_links_verified": true,
+      "closed_original_scratch_entries_reclaimed": true,
+      "symlink_targets_followed_or_removed": false
+    }
+  ]
+}

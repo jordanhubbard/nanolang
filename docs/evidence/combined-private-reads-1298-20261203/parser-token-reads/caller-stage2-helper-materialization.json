@@ -1,0 +1,8 @@
+{
+  "path": "docs/evidence/compound-list-portable-1322-20261202/readback.py",
+  "sha256": "4e34250f5ec9a9383241b430e38b1e081c08e691bcad0723c190726d43c7f9d0",
+  "matches_HEAD_and_pinned_reader_revision": true,
+  "sparse_worktree_file_was_absent": true,
+  "tracked_source_modified": false,
+  "native_execution": false
+}

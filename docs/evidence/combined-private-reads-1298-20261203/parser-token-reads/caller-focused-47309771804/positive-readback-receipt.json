@@ -11,9 +11,13 @@
   "core_archive_bytes": 1424031822,
   "all_archives_bytes": 1446732591,
   "git_source_comparisons": 114747,
-  "corruption_controls_complete": false,
-  "corruption_harness_is_live": true,
-  "accepted_C_campaign": false,
+  "corruption_controls_complete": true,
+  "corruption_harness_is_live": false,
+  "accepted_C_campaign": true,
   "adopted": false,
-  "release_accepted": false
+  "release_accepted": false,
+  "all_46_specific_refusals_pass": true,
+  "all_official_zip_digests_rechecked_after_controls": true,
+  "official_zip_members": 3219,
+  "closed_control_scratch_losslessly_archived": true
 }

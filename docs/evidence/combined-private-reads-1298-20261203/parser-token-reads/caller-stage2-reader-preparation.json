@@ -1,0 +1,102 @@
+{
+  "original_reader_sha256": "f54c864048ae47abaaeaf87d905d2bad1631a701b430847ccd5c54a67232c48c",
+  "reader_sha256": "520f1a565986f0a22395b4897b4a55efef4799458d30f4d6216e95b7fd8a7f8d",
+  "identity_replacements": [
+    {
+      "before": "3d5c9561e9c9e0f0b95c29e4c60819a07442719c",
+      "after": "ab51da055c437ef059caf240b34d09029a7ac925",
+      "count": 1
+    },
+    {
+      "before": "47294639814",
+      "after": "47317495322",
+      "count": 1
+    },
+    {
+      "before": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+      "after": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+      "count": 1
+    },
+    {
+      "before": "144911070078",
+      "after": "144988150280",
+      "count": 1
+    },
+    {
+      "before": "15821058094",
+      "after": "15832640003",
+      "count": 1
+    },
+    {
+      "before": "144911070041",
+      "after": "144988150253",
+      "count": 1
+    },
+    {
+      "before": "15820353775",
+      "after": "15830453724",
+      "count": 1
+    },
+    {
+      "before": "144911069918",
+      "after": "144988149938",
+      "count": 1
+    },
+    {
+      "before": "15821551808",
+      "after": "15832380419",
+      "count": 1
+    },
+    {
+      "before": "144911069598",
+      "after": "144988150256",
+      "count": 1
+    },
+    {
+      "before": "15821132793",
+      "after": "15830319330",
+      "count": 1
+    },
+    {
+      "before": "144884986560",
+      "after": "144958147395",
+      "count": 2
+    },
+    {
+      "before": "144884986932",
+      "after": "144958147517",
+      "count": 2
+    },
+    {
+      "before": "47286700403",
+      "after": "47308684183",
+      "count": 1
+    },
+    {
+      "before": "138124575",
+      "after": "129371099",
+      "count": 1
+    },
+    {
+      "before": "b78ca6e8cfac6fde33e9879c5028ba4ff86bf0ec97ae5fb5d8b310d6f8abee14",
+      "after": "f2d02d5bfd9332e51ef46d75ea229717d5468952489586c0b1340641549aa6ba",
+      "count": 1
+    },
+    {
+      "before": "73707837",
+      "after": "73993603",
+      "count": 1
+    },
+    {
+      "before": "493e7b7d01a5b6c85155cf87f98a810ca317c56956853ec1e9ae53d25d7e7564",
+      "after": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+      "count": 1
+    }
+  ],
+  "previous_reader_recovered_byte_exactly": true,
+  "frozen_reader_sha256": "e1944814efc12da8b027724178073220f5eeb2951ac5ea85af83c0cffd7bca7b",
+  "all_141_frozen_assertions_unchanged": true,
+  "linux_provider_success_and_darwin_failure_are_both_explicit": true,
+  "accepted": false,
+  "native_execution": false
+}

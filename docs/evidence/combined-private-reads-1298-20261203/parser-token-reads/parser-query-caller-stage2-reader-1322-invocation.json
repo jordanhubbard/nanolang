@@ -1,0 +1,33 @@
+{
+  "kind": "parser-query-caller-stage2-reader-1322",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "7b0795940df72a2706eb9f0a0912a0986954fcd5",
+  "started_at": "2026-12-04T10:45:31.726041+00:00",
+  "seconds": 23.60654760498437,
+  "pid": 89740,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "2099e7fd85b080f72ed9f2b5ff3184da6cf7d80900c8ddabcddc5d3698756c05",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-caller-stage2-packet.py": "520f1a565986f0a22395b4897b4a55efef4799458d30f4d6216e95b7fd8a7f8d",
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-stage2-packet.py": "f54c864048ae47abaaeaf87d905d2bad1631a701b430847ccd5c54a67232c48c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-stage2-reader-preparation.json": "fc60549f4ca8f8b49022a215650f95af8506afe85c6d1ba3f72d36d7290a4fdc"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-caller-stage2-packet.py": "520f1a565986f0a22395b4897b4a55efef4799458d30f4d6216e95b7fd8a7f8d",
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-stage2-packet.py": "f54c864048ae47abaaeaf87d905d2bad1631a701b430847ccd5c54a67232c48c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-stage2-reader-preparation.json": "fc60549f4ca8f8b49022a215650f95af8506afe85c6d1ba3f72d36d7290a4fdc"
+  },
+  "sources_unchanged": true
+}
