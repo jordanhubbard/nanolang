@@ -1,0 +1,32 @@
+{
+  "kind": "prior_refused_sample_format_observation",
+  "product": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "run": 47292514764,
+  "artifact": 15820990496,
+  "archive_bytes": 83286504,
+  "archive_sha256": "aefdea05457fd52fdbf75b484e722b4255abe17cab5ef7842761982b422b012d",
+  "member": "dispatch-start.sample.txt",
+  "member_bytes": 13603952,
+  "member_sha256": "bde7a1599d1cfdc6feec239597756f6f2bd8322b394f6ea583013e90792c5004",
+  "header_path_line": "Path:            /Users/USER/*/nanoc_c",
+  "binary_image_line": "       0x102810000 -        0x102b7f1e7 +nanoc_c (0) <E747583C-E927-3525-BDBE-05A221135793> /Users/*/nanoc_c",
+  "header_and_binary_paths_redacted": true,
+  "exact_literal_path_design_requirement_unresolved": true,
+  "manual_command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "jkh@puck.local",
+    "MANPAGER=cat /usr/bin/man 1 sample"
+  ],
+  "manual_sha256": "4ead0d5ee746927ac079732f5bba97f57b690000a2ce4a7ff1b4b3d0955a54e0",
+  "manual_describes_fullPaths_as_source_paths_only": true,
+  "manual_from_same_provider_worker": false,
+  "native_product_execution": false,
+  "current_source_observation": false,
+  "accepted_stack": false,
+  "accepted_cpu": false,
+  "accepted_release": false
+}

@@ -96,17 +96,16 @@ def process_read(row, pid, ppid, path_bytes, label):
     return (pid, first[2], first[3], start), bracket
 
 
-def validate_query(packet, *, controller_pid, parent_pid, child_pid, helper_pid,
-                   executable, outer_start_ns, outer_end_ns, helper_returncode,
-                   expected_generations=None):
-    """I require Popen-owned context supplied independently of helper output."""
+def _query_parent(packet, *, controller_pid, parent_pid, child_pid, helper_pid,
+                  executable, outer_start_ns, outer_end_ns, helper_returncode,
+                  allowed_returncodes=(0,)):
     for label, value in (("controller", controller_pid), ("parent", parent_pid),
                          ("child", child_pid), ("helper", helper_pid)):
         integer(value, label + " pid", 1)
     require(len({controller_pid, parent_pid, child_pid, helper_pid}) == 4,
             "I refuse ambiguous owned process identities")
     integer(helper_returncode, "helper returncode", -255)
-    require(helper_returncode == 0, "I refuse a failed identity helper")
+    require(helper_returncode in allowed_returncodes, "I refuse a failed identity helper")
     before = integer(outer_start_ns, "outer identity start")
     after = integer(outer_end_ns, "outer identity end")
     require(before < after, "I refuse a reversed outer identity bracket")
@@ -128,6 +127,17 @@ def validate_query(packet, *, controller_pid, parent_pid, child_pid, helper_pid,
                 for k, v in STATES.items()), "I refuse incompatible native state constants")
     whole_start, whole_end = clock_bracket(packet, "query")
     parent, parent_bracket = process_read(packet["parent"], parent_pid, controller_pid, path_bytes, "parent")
+    return before, after, whole_start, whole_end, path_bytes, parent, parent_bracket
+
+
+def validate_query(packet, *, controller_pid, parent_pid, child_pid, helper_pid,
+                   executable, outer_start_ns, outer_end_ns, helper_returncode,
+                   expected_generations=None):
+    """I require Popen-owned context supplied independently of helper output."""
+    before, after, whole_start, whole_end, path_bytes, parent, parent_bracket = _query_parent(
+        packet, controller_pid=controller_pid, parent_pid=parent_pid, child_pid=child_pid,
+        helper_pid=helper_pid, executable=executable, outer_start_ns=outer_start_ns,
+        outer_end_ns=outer_end_ns, helper_returncode=helper_returncode)
     child, child_bracket = process_read(packet["child"], child_pid, parent_pid, path_bytes, "child")
     require(before <= whole_start <= parent_bracket[0] < parent_bracket[1] <=
             child_bracket[0] < child_bracket[1] <= whole_end <= after,
@@ -171,3 +181,93 @@ def validate_pair(pre_packet, post_packet, *, pre_context, post_context,
             "pre_outer_bracket_ns": pre["outer_bracket_ns"],
             "post_outer_bracket_ns": post["outer_bracket_ns"],
             "descriptive_raw_report_valid": False}
+
+
+def decode_unlive(packet, *, state, expected_generations, **context):
+    """I decode negative native facts, never a successful live observation.
+
+    'absent' means two ESRCH BSD reads, not proof of an earlier reap. My
+    controller must additionally bind the owning fixture's actual reap record.
+    A zombie may still have successful usage/path APIs, and helper exit 0.
+    """
+    require(state in ("zombie", "absent"), "I refuse an unknown negative identity state")
+    require(type(expected_generations) is dict and set(expected_generations) == {"parent", "child"},
+            "I refuse a missing negative expected-generation pair")
+    expected = {}
+    for role, value in expected_generations.items():
+        require(type(value) in (list, tuple) and len(value) == 4 and
+                all(type(x) is int and x > 0 for x in value[:2]) and
+                type(value[2]) is int and 0 <= value[2] < 1_000_000 and
+                type(value[3]) is int and 0 < value[3] < 2**64,
+                "I refuse an invalid negative expected-generation token")
+        expected[role] = tuple(value)
+    keys = {"controller_pid", "parent_pid", "child_pid", "helper_pid", "executable",
+            "outer_start_ns", "outer_end_ns", "helper_returncode"}
+    require(set(context) == keys, "I refuse an incomplete negative identity context")
+    before, after, whole_start, whole_end, path_bytes, parent, parent_bracket = _query_parent(
+        packet, **context, allowed_returncodes=(0, 2))
+    require(parent == expected["parent"], "I refuse a changed negative-query parent generation")
+    pid, ppid = context["child_pid"], context["parent_pid"]
+    require(expected["child"][0] == pid, "I refuse a wrong negative expected child pid")
+    child = packet["child"]
+    object_keys(child, "pid clock before_ok after_ok before_ns after_ns first_bsd usage path second_bsd", "negative child")
+    integer(child["pid"], "negative child pid", 1)
+    require(child["pid"] == pid, "I refuse a foreign negative child pid")
+    child_bracket = clock_bracket(child, "negative child")
+    require(before <= whole_start <= parent_bracket[0] < parent_bracket[1] <=
+            child_bracket[0] < child_bracket[1] <= whole_end <= after,
+            "I refuse negative reads outside collection brackets")
+    for name in ("first_bsd", "second_bsd"):
+        row = child[name]
+        object_keys(row, "result errno expected_size pid ppid status start_seconds start_microseconds", "negative BSD")
+        for key, value in row.items():
+            integer(value, "negative BSD " + key)
+        require(row["expected_size"] == BSD_BYTES, "I refuse an incompatible negative BSD ABI")
+        if state == "zombie":
+            require(row["result"] == BSD_BYTES and row["status"] == STATES["SZOMB"],
+                    "I refuse an unproved full-BSD zombie")
+            require((row["pid"], row["start_seconds"], row["start_microseconds"]) == expected["child"][:3] and
+                    row["ppid"] == ppid, "I refuse a changed or foreign zombie generation")
+        else:
+            require(row["result"] == 0 and row["errno"] == 3 and
+                    all(row[k] == 0 for k in ("pid", "ppid", "status", "start_seconds", "start_microseconds")),
+                    "I refuse unproved ESRCH absence")
+    usage = child["usage"]
+    object_keys(usage, "result errno start_absolute exit_absolute", "negative usage")
+    integer(usage["result"], "negative usage result", -1)
+    integer(usage["errno"], "negative usage errno")
+    for key in ("start_absolute", "exit_absolute"):
+        integer(usage[key], "negative " + key)
+        require(usage[key] < 2**64, "I refuse an invalid negative opaque token")
+    mach_start_verified = usage["result"] == 0
+    if mach_start_verified:
+        require(state == "zombie" and usage["start_absolute"] == expected["child"][3],
+                "I refuse a changed zombie Mach generation or a present absent process")
+    else:
+        require(usage == {"result": -1, "errno": 3, "start_absolute": 0, "exit_absolute": 0},
+                "I refuse an unexplained negative usage failure")
+    path = child["path"]
+    object_keys(path, "result errno capacity nul_terminated bytes_hex", "negative path")
+    integer(path["result"], "negative path result")
+    integer(path["errno"], "negative path errno")
+    integer(path["capacity"], "negative path capacity")
+    require(path["capacity"] == PATH_CAPACITY and path["nul_terminated"] is True,
+            "I refuse a truncated negative path")
+    if path["result"] == 0:
+        require(path["errno"] == 3 and path["bytes_hex"] == "",
+                "I refuse an unexplained negative path failure")
+    else:
+        encoded = path["bytes_hex"]
+        require(state == "zombie" and type(encoded) is str and
+                re.fullmatch(r"(?:[0-9a-f]{2})+", encoded) is not None,
+                "I refuse a present absent path or invalid zombie path encoding")
+        raw = bytes.fromhex(encoded)
+        require(path["result"] == len(raw) < PATH_CAPACITY and raw == path_bytes,
+                "I refuse a foreign or inconsistent zombie path")
+    # Both BSD reads succeed for a zombie; the parent's APIs already passed.
+    api_collection_ok = state == "zombie" and mach_start_verified and path["result"] > 0
+    require(context["helper_returncode"] == (0 if api_collection_ok else 2),
+            "I refuse an inconsistent negative helper exit")
+    return {"kind": "negative_identity_data_only", "state": state,
+            "bsd_generation_matched": state == "zombie", "mach_start_verified": mach_start_verified,
+            "owner_reap_not_checked": True, "descriptive_raw_report_valid": False}

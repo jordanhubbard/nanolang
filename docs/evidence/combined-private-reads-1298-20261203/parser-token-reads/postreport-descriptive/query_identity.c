@@ -22,6 +22,7 @@
 typedef char nl_identity_bsd_size[(sizeof(struct proc_bsdinfo) == 136) ? 1 : -1];
 typedef char nl_identity_path_size[(PROC_PIDPATHINFO_MAXSIZE == 4096) ? 1 : -1];
 typedef char nl_identity_state_values[(SRUN == 2 && SSLEEP == 3 && SZOMB == 5 && SSTOP == 4) ? 1 : -1];
+typedef char nl_identity_absence_errno[(ESRCH == 3) ? 1 : -1];
 
 /* I collect raw identity reads only. I never signal, suspend or reap a PID.
  * My exit status describes API/clock collection, never target liveness or

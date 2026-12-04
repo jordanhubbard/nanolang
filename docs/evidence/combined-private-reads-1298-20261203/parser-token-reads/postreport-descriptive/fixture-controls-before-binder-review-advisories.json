@@ -1,0 +1,335 @@
+{
+  "kind": "fixture_state_source_data_controls",
+  "passed": 82,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "zombie with optional API failures (False, False)",
+      "passed": true
+    },
+    {
+      "name": "zombie with optional API failures (False, True)",
+      "passed": true
+    },
+    {
+      "name": "zombie with optional API failures (True, False)",
+      "passed": true
+    },
+    {
+      "name": "zombie with optional API failures (True, True)",
+      "passed": true
+    },
+    {
+      "name": "two ESRCH reads establish absence only",
+      "passed": true
+    },
+    {
+      "name": "live validator still refuses zombie despite helper exit0",
+      "passed": true
+    },
+    {
+      "name": "helper exit alone never proves zombie",
+      "passed": true
+    },
+    {
+      "name": "negative parent generation must match zombie",
+      "passed": true
+    },
+    {
+      "name": "negative foreign query owner refuses zombie",
+      "passed": true
+    },
+    {
+      "name": "negative typed BSD return zombie",
+      "passed": true
+    },
+    {
+      "name": "negative clock failure refuses zombie",
+      "passed": true
+    },
+    {
+      "name": "helper exit alone never proves absent",
+      "passed": true
+    },
+    {
+      "name": "negative parent generation must match absent",
+      "passed": true
+    },
+    {
+      "name": "negative foreign query owner refuses absent",
+      "passed": true
+    },
+    {
+      "name": "negative typed BSD return absent",
+      "passed": true
+    },
+    {
+      "name": "negative clock failure refuses absent",
+      "passed": true
+    },
+    {
+      "name": "coherent changed zombie BSD generation refuses",
+      "passed": true
+    },
+    {
+      "name": "changed zombie Mach generation refuses",
+      "passed": true
+    },
+    {
+      "name": "live process cannot masquerade as zombie",
+      "passed": true
+    },
+    {
+      "name": "wrong zombie parent refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong negative ABI refuses",
+      "passed": true
+    },
+    {
+      "name": "new or reused PID is not absence",
+      "passed": true
+    },
+    {
+      "name": "EPERM is not absence",
+      "passed": true
+    },
+    {
+      "name": "present usage contradicts absence",
+      "passed": true
+    },
+    {
+      "name": "EPERM usage is not expected ESRCH",
+      "passed": true
+    },
+    {
+      "name": "EPERM path is not expected ESRCH",
+      "passed": true
+    },
+    {
+      "name": "opaque token overflow refuses",
+      "passed": true
+    },
+    {
+      "name": "inconsistent helper2 for all APIs successful zombie refuses",
+      "passed": true
+    },
+    {
+      "name": "inconsistent helper0 for absent process refuses",
+      "passed": true
+    },
+    {
+      "name": "changed negative child expected PID refuses",
+      "passed": true
+    },
+    {
+      "name": "missing negative-generation pair refuses",
+      "passed": true
+    },
+    {
+      "name": "negative absence does not grant stack or reap acceptance",
+      "passed": true
+    },
+    {
+      "name": "live mid-query and later exit bound death inside outer sample",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses ready.nonfatal_fixtureTrue",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses ready.parent201",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses ready.controllerTrue",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses arm.commandg",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses arm.validFalse",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses note.event_pid301",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses note.event_filter-4",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses note.countTrue",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses note.flags16384",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses note.fflags0",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses note.last_no_event_ns1170000001",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses note.after_ns1400000000",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses arm.before_ns1040000000",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses sample_start_ns999000000",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses reap.reapedFalse",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses reap.before_ns1399999999",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses reap.wait_status9",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses reap.wait_status0",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses note.clockMACH_ABSOLUTE_TIME",
+      "passed": true
+    },
+    {
+      "name": "death boundary refuses mid_packet.child.first_bsd.status5",
+      "passed": true
+    },
+    {
+      "name": "last no-event is not used as death lower bound",
+      "passed": true
+    },
+    {
+      "name": "mid-window pre-generations cannot be omitted",
+      "passed": true
+    },
+    {
+      "name": "mid-window context cannot be omitted",
+      "passed": true
+    },
+    {
+      "name": "complete negative lifecycle data bind",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses zombie_context.parent_pid201",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses absent_context.executableb'/wrong'",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses pre_contextNone",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses ready.kindalarm",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses ready.child301",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses request_exit.reapedTrue",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses request_exit.after_ns799",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses note.event_pid301",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses note.fflags0",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses note.last_no_event_ns701",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses note.clockMACH_ABSOLUTE_TIME",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses reap.wait_status14",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses reap.reapedFalse",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses finished.wait_status1",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses finished.forced_cleanupTrue",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses finished.reapedFalse",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses finished.validFalse",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses fixture_returncode1",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses fixture_returncodeFalse",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses finish_request_ns1540",
+      "passed": true
+    },
+    {
+      "name": "lifecycle bind refuses fixture_terminal_ns1600",
+      "passed": true
+    },
+    {
+      "name": "coherent stale zombie query preceding exit refuses",
+      "passed": true
+    },
+    {
+      "name": "coherent zombie query after reap refuses",
+      "passed": true
+    },
+    {
+      "name": "coherent absence query before owner reap refuses",
+      "passed": true
+    },
+    {
+      "name": "fixture timer, requested acknowledgments and bounded-reap source guards",
+      "passed": true
+    }
+  ]
+}
