@@ -1,0 +1,309 @@
+{
+  "kind": "owned_pump_pipe_controls",
+  "passed": 75,
+  "real_pipe_IO_exercised": true,
+  "Popen_owners_simulated": true,
+  "native_product_execution": false,
+  "controls": [
+    {
+      "name": "both real pipes drained in one fair iteration",
+      "passed": true
+    },
+    {
+      "name": "callback gets exact raw bytes",
+      "passed": true
+    },
+    {
+      "name": "stdin inheritance stays default for original command",
+      "passed": true
+    },
+    {
+      "name": "recorded actual spawn kwargs use owned session and close_fds",
+      "passed": true
+    },
+    {
+      "name": "live simulated owner is not done",
+      "passed": true
+    },
+    {
+      "name": "bounded wait expires without forced termination",
+      "passed": true
+    },
+    {
+      "name": "timeout does not implicitly signal",
+      "passed": true
+    },
+    {
+      "name": "close refuses live owner",
+      "passed": true
+    },
+    {
+      "name": "EOF alone is not a terminal process",
+      "passed": true
+    },
+    {
+      "name": "terminal plus both EOF completes owner",
+      "passed": true
+    },
+    {
+      "name": "finalizer runs once at actual EOF",
+      "passed": true
+    },
+    {
+      "name": "retained stream bytes match complete input",
+      "passed": true
+    },
+    {
+      "name": "reaped owner cannot be signaled",
+      "passed": true
+    },
+    {
+      "name": "no forced action recorded after already reaped owner",
+      "passed": true
+    },
+    {
+      "name": "unsafe label refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate label refuses",
+      "passed": true
+    },
+    {
+      "name": "shell string refuses",
+      "passed": true
+    },
+    {
+      "name": "long poll refuses",
+      "passed": true
+    },
+    {
+      "name": "NaN poll refuses",
+      "passed": true
+    },
+    {
+      "name": "parser failure retained and callback disabled",
+      "passed": true
+    },
+    {
+      "name": "pipes keep draining after parser refusal",
+      "passed": true
+    },
+    {
+      "name": "EOF finalizer remains available after feed callback error",
+      "passed": true
+    },
+    {
+      "name": "forced action stays explicit",
+      "passed": true
+    },
+    {
+      "name": "tick stamps monotonic and explicit",
+      "passed": true
+    },
+    {
+      "name": "owned stdin is closed at completion",
+      "passed": true
+    },
+    {
+      "name": "manifest never grants acceptance",
+      "passed": true
+    },
+    {
+      "name": "manifest includes return codes and retained byte counts",
+      "passed": true
+    },
+    {
+      "name": "leader with inherited open pipes remains unreaped",
+      "passed": true
+    },
+    {
+      "name": "group seam can close leaked writers without PID reuse",
+      "passed": true
+    },
+    {
+      "name": "lookup ESRCH uses reserved original group",
+      "passed": true
+    },
+    {
+      "name": "group ESRCH records explicit absent-group decision",
+      "passed": true
+    },
+    {
+      "name": "failed signal neither decides cleanup nor reaps leader",
+      "passed": true
+    },
+    {
+      "name": "failed signal forbids capture abandonment",
+      "passed": true
+    },
+    {
+      "name": "changed group refuses signal",
+      "passed": true
+    },
+    {
+      "name": "changed group leaves leader owned and unreaped",
+      "passed": true
+    },
+    {
+      "name": "unowned session refuses group signal",
+      "passed": true
+    },
+    {
+      "name": "unowned session leaves cleanup undecided",
+      "passed": true
+    },
+    {
+      "name": "abandonment requires prior group decision",
+      "passed": true
+    },
+    {
+      "name": "refused abandonment leaves both pipes open",
+      "passed": true
+    },
+    {
+      "name": "setup failure remains owned set-stdout",
+      "passed": true
+    },
+    {
+      "name": "setup failure reserves label set-stdout",
+      "passed": true
+    },
+    {
+      "name": "failed setup never clean capture set-stdout",
+      "passed": true
+    },
+    {
+      "name": "failed setup outputs close set-stdout",
+      "passed": true
+    },
+    {
+      "name": "setup failure remains owned set-stderr",
+      "passed": true
+    },
+    {
+      "name": "setup failure reserves label set-stderr",
+      "passed": true
+    },
+    {
+      "name": "failed setup never clean capture set-stderr",
+      "passed": true
+    },
+    {
+      "name": "failed setup outputs close set-stderr",
+      "passed": true
+    },
+    {
+      "name": "setup failure remains owned register-stdout",
+      "passed": true
+    },
+    {
+      "name": "setup failure reserves label register-stdout",
+      "passed": true
+    },
+    {
+      "name": "failed setup never clean capture register-stdout",
+      "passed": true
+    },
+    {
+      "name": "failed setup outputs close register-stdout",
+      "passed": true
+    },
+    {
+      "name": "setup failure remains owned register-stderr",
+      "passed": true
+    },
+    {
+      "name": "setup failure reserves label register-stderr",
+      "passed": true
+    },
+    {
+      "name": "failed setup never clean capture register-stderr",
+      "passed": true
+    },
+    {
+      "name": "failed setup outputs close register-stderr",
+      "passed": true
+    },
+    {
+      "name": "setup failure remains owned keyboard",
+      "passed": true
+    },
+    {
+      "name": "setup failure reserves label keyboard",
+      "passed": true
+    },
+    {
+      "name": "failed setup never clean capture keyboard",
+      "passed": true
+    },
+    {
+      "name": "failed setup outputs close keyboard",
+      "passed": true
+    },
+    {
+      "name": "setup failure remains owned registered-keyboard",
+      "passed": true
+    },
+    {
+      "name": "setup failure reserves label registered-keyboard",
+      "passed": true
+    },
+    {
+      "name": "failed setup never clean capture registered-keyboard",
+      "passed": true
+    },
+    {
+      "name": "failed setup outputs close registered-keyboard",
+      "passed": true
+    },
+    {
+      "name": "failed launch has reserved row and closed outputs",
+      "passed": true
+    },
+    {
+      "name": "failed launch label cannot be retried",
+      "passed": true
+    },
+    {
+      "name": "read error does not stop other stream",
+      "passed": true
+    },
+    {
+      "name": "failed read is not a fake EOF",
+      "passed": true
+    },
+    {
+      "name": "clean close refuses failed I/O",
+      "passed": true
+    },
+    {
+      "name": "retention failure freezes contiguous disk prefix",
+      "passed": true
+    },
+    {
+      "name": "retained and total byte counts expose gap",
+      "passed": true
+    },
+    {
+      "name": "memory prefix is bounded and disclosed",
+      "passed": true
+    },
+    {
+      "name": "close/flush failure invalidates retained capture",
+      "passed": true
+    },
+    {
+      "name": "final close can release failed output handle",
+      "passed": true
+    },
+    {
+      "name": "both busy pipes progress in first fair iteration",
+      "passed": true
+    },
+    {
+      "name": "both streams retain more than 64KiB without starvation",
+      "passed": true
+    }
+  ]
+}

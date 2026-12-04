@@ -1,0 +1,947 @@
+{
+  "kind": "native_preparation_components_source_data_replay",
+  "runs": [
+    {
+      "script": "check_process_pump.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.07120305500575341,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.18264084501424804,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.10811043798457831,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5913389770139474,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.247095161001198,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 1.6304532549984287,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.09744406599202193,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.06983914898592047,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 57,
+      "seconds": 26.402952260017628,
+      "stdout_bytes": 6767,
+      "stdout_sha256": "95316ebde21345d174e81374198ec777e1b361373d8c5d0bb6bc209ce771a238",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_product_controller.json"
+    },
+    {
+      "script": "check_publication.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.15673761398647912,
+      "stdout_bytes": 2926,
+      "stdout_sha256": "11e592b65151b2c2c928451cdd5168378b09e27ef37960b726dadff31dc49158",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_publication.json"
+    },
+    {
+      "script": "check_native_admission.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 49,
+      "seconds": 0.0822537179919891,
+      "stdout_bytes": 4777,
+      "stdout_sha256": "af2235cc2b690e1e6e2d8f50baa2fccc1bc29d60c8fe2eb12d0f2d3926329674",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_admission.json"
+    },
+    {
+      "script": "check_native_controller.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 55,
+      "seconds": 0.8022981550020631,
+      "stdout_bytes": 5648,
+      "stdout_sha256": "53c79bd840272056ae380a1a1e522b1ddd70d3a72ed230adb326dd05d876af6c",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_controller.json"
+    },
+    {
+      "script": "check_native_live_control.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 8,
+      "seconds": 0.3401862939936109,
+      "stdout_bytes": 299,
+      "stdout_sha256": "ef3155858b12cbec42e30ffecf98dc3e2b4e0f0e99ba1860cacb1b65e12b77dc",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_live_control.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.1979845390014816,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.12602443498326465,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.13632718598819338,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.06985891101066954,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.3455238470050972,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "python315",
+      "argv": [
+        "python3",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.11783423798624426,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_phase_window.json"
+    },
+    {
+      "script": "check_process_pump.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.054776564007624984,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.11644494099891745,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.08101151199662127,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5688750029949006,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.26834548701299354,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 2.670977005007444,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.10601401200983673,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.09606561801047064,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 57,
+      "seconds": 34.40743629698409,
+      "stdout_bytes": 6767,
+      "stdout_sha256": "95316ebde21345d174e81374198ec777e1b361373d8c5d0bb6bc209ce771a238",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_product_controller.json"
+    },
+    {
+      "script": "check_publication.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.1253939629823435,
+      "stdout_bytes": 2926,
+      "stdout_sha256": "11e592b65151b2c2c928451cdd5168378b09e27ef37960b726dadff31dc49158",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_publication.json"
+    },
+    {
+      "script": "check_native_admission.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 49,
+      "seconds": 0.08237530398764648,
+      "stdout_bytes": 4777,
+      "stdout_sha256": "af2235cc2b690e1e6e2d8f50baa2fccc1bc29d60c8fe2eb12d0f2d3926329674",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_admission.json"
+    },
+    {
+      "script": "check_native_controller.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 55,
+      "seconds": 1.10393160401145,
+      "stdout_bytes": 5648,
+      "stdout_sha256": "53c79bd840272056ae380a1a1e522b1ddd70d3a72ed230adb326dd05d876af6c",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_controller.json"
+    },
+    {
+      "script": "check_native_live_control.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 8,
+      "seconds": 0.34144251700490713,
+      "stdout_bytes": 299,
+      "stdout_sha256": "ef3155858b12cbec42e30ffecf98dc3e2b4e0f0e99ba1860cacb1b65e12b77dc",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_live_control.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.17703053599689156,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.09759670798666775,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.09818033099872991,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.07264758399105631,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.3383651030017063,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "python312",
+      "argv": [
+        "python3.12",
+        "-B"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.07961838998016901,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_phase_window.json"
+    },
+    {
+      "script": "check_process_pump.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 75,
+      "seconds": 0.06034320799517445,
+      "stdout_bytes": 7092,
+      "stdout_sha256": "354ceb7f7f9bccdb27ba3ab62f5172f7f6a20f9eeb7c3c535fb293b617ff5777",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_process_pump.json"
+    },
+    {
+      "script": "check_controller_owner.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 70,
+      "seconds": 0.1609371060039848,
+      "stdout_bytes": 6948,
+      "stdout_sha256": "5688ab0b5081421999309d5cbad59c45a13e08894c53731b41fdf9fb27cd5d36",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_controller_owner.json"
+    },
+    {
+      "script": "check_owner_fixture_integration.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.10816157402587123,
+      "stdout_bytes": 3590,
+      "stdout_sha256": "65ed52aadb06db35b587efac273d88eb5da007d25fa0a6cbde42a7ef361e3e9b",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_owner_fixture_integration.json"
+    },
+    {
+      "script": "check_controller_io.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 59,
+      "seconds": 0.5983005820016842,
+      "stdout_bytes": 5686,
+      "stdout_sha256": "4d4c836b7dae30e10b4d49ebacc5c087f07cefba13306e7eed4863b96565c965",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_controller_io.json"
+    },
+    {
+      "script": "check_watched_pump.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 68,
+      "seconds": 0.4097534079919569,
+      "stdout_bytes": 7117,
+      "stdout_sha256": "a9b573316872feab6b213feef43dee0680b09d2d53b4e02de09cfc1d59ccaba0",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_watched_pump.json"
+    },
+    {
+      "script": "check_finalized_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 44,
+      "seconds": 1.8857993480050936,
+      "stdout_bytes": 4256,
+      "stdout_sha256": "b14f24a41b8fecbf32a10aeb7097496d4cc579f313e1d5607278a4673845b872",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_finalized_window.json"
+    },
+    {
+      "script": "check_sample_status.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.24362438198295422,
+      "stdout_bytes": 11533,
+      "stdout_sha256": "ad04b1d1fca67249bab9f7607fba8daeed6ec6bc4ef06c823aa1b3a3afad3bd8",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_sample_status.json"
+    },
+    {
+      "script": "check_observer_file.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "seconds": 0.2165602240129374,
+      "stdout_bytes": 2111,
+      "stdout_sha256": "aded884a1d710b28d4878c8d313649c4ba23ca8ea4077e22deac0ec3e05b43e3",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_observer_file.json"
+    },
+    {
+      "script": "check_product_controller.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 57,
+      "seconds": 26.022783142980188,
+      "stdout_bytes": 6767,
+      "stdout_sha256": "95316ebde21345d174e81374198ec777e1b361373d8c5d0bb6bc209ce771a238",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_product_controller.json"
+    },
+    {
+      "script": "check_publication.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 30,
+      "seconds": 0.26364565297262743,
+      "stdout_bytes": 2926,
+      "stdout_sha256": "11e592b65151b2c2c928451cdd5168378b09e27ef37960b726dadff31dc49158",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_publication.json"
+    },
+    {
+      "script": "check_native_admission.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 49,
+      "seconds": 0.22036799899069592,
+      "stdout_bytes": 4777,
+      "stdout_sha256": "af2235cc2b690e1e6e2d8f50baa2fccc1bc29d60c8fe2eb12d0f2d3926329674",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_admission.json"
+    },
+    {
+      "script": "check_native_controller.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 55,
+      "seconds": 0.849015498009976,
+      "stdout_bytes": 5648,
+      "stdout_sha256": "53c79bd840272056ae380a1a1e522b1ddd70d3a72ed230adb326dd05d876af6c",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_controller.json"
+    },
+    {
+      "script": "check_native_live_control.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 8,
+      "seconds": 0.5304507209802978,
+      "stdout_bytes": 299,
+      "stdout_sha256": "ef3155858b12cbec42e30ffecf98dc3e2b4e0f0e99ba1860cacb1b65e12b77dc",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_native_live_control.json"
+    },
+    {
+      "script": "check_forensic_finalization.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 16,
+      "seconds": 0.3055007290095091,
+      "stdout_bytes": 1635,
+      "stdout_sha256": "3df1e724a870d8e0e0e18e98ca75dd3dd6c208a3497b0b56829751667a27f88c",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_forensic_finalization.json"
+    },
+    {
+      "script": "check_teardown_deadline.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 3,
+      "seconds": 0.28827358898706734,
+      "stdout_bytes": 434,
+      "stdout_sha256": "46d0415d137e7bf43083ca4525ad00a76bcc835f1eb3b1161d86828cb7785296",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_teardown_deadline.json"
+    },
+    {
+      "script": "check_publication_cancel.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 1,
+      "seconds": 0.2630524930136744,
+      "stdout_bytes": 272,
+      "stdout_sha256": "a4e77fc6bf5118208a1d04346d53aa6af365a08dbf93843dcf9721e228f28ff0",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_publication_cancel.json"
+    },
+    {
+      "script": "check_exit_notice.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 47,
+      "seconds": 0.21801617802702822,
+      "stdout_bytes": 4398,
+      "stdout_sha256": "785b38d5d53056dc051737b3520b5147e80a4aa5fa29f4ebe97e3be30e07efaa",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_exit_notice.json"
+    },
+    {
+      "script": "check_exit_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 130,
+      "seconds": 0.35944112300057895,
+      "stdout_bytes": 10482,
+      "stdout_sha256": "a40c1e5073ec8ff6381807500d716e8ca602387b88d8cb68ba20ece6573bcb26",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_exit_window.json"
+    },
+    {
+      "script": "check_phase_window.py",
+      "mode": "optimized",
+      "argv": [
+        "python3",
+        "-B",
+        "-O"
+      ],
+      "exit_code": 0,
+      "count": 136,
+      "seconds": 0.09468232101062313,
+      "stdout_bytes": 12030,
+      "stdout_sha256": "25b525a9a3888d207ce561b080d1a7e86d31ec68ac338f0b747f36efc86727bb",
+      "stderr_bytes": 0,
+      "retained_output": "native-preparation-controls-before-review-fixes/check_phase_window.json"
+    }
+  ],
+  "source_before_sha256": {
+    "native_controller.py": "0e6b8c3a7c08eefcd1ef2ed08b7b87abcd1c92147692a90f0cd59728eb279b74",
+    "native_admission.py": "0d535381d41ad56366ae8e9b344a29ac2a746d6cbde02191c0d8e1068e15f932",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_io.py": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "observer_file.py": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659",
+    "product_controller.py": "368567d8b18d850aa5991c5141f6d56ee1e36736d3859116e346e2f362fe9e18",
+    "check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "check_finalized_window.py": "c84ae1ed7b5fab85614b2695b7231d7aeef54b86076640390fb694ae6cacfaba",
+    "check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "check_observer_file.py": "274bd6aa84e97d3cbf29d5550b1aa937de3c7e00148e19d647708fb549683c15",
+    "check_product_controller.py": "ad680e23e6ff1545e29bde6779c6b680eed9f1f4bf3d7d053761845f80881c1d",
+    "check_publication.py": "6f356effd0088493c0bb62d42670f07c61a186c7c765884c27423cb9b5c64487",
+    "check_native_admission.py": "ece5b15f27198bf70473ce77ac69d1f791de3da1b3bc447dde97f98ac52b8720",
+    "check_native_controller.py": "f642eaf0fc3572e43d730ba58cca13cac5ff2380958a4f2843fe0978ac3fe184",
+    "check_native_live_control.py": "523554080156a231ba4c34ea94352c65803577b10ddaae651c94c5f36762222c",
+    "check_forensic_finalization.py": "a326d9cc15807be98c58ff676f4956db948f846eacc22c6ff46486b0dcd22307",
+    "check_teardown_deadline.py": "7927f65c9f729a4896a371ad10e956d523ba1231cd054bddb05bf71293b6dc6c",
+    "check_publication_cancel.py": "21d0ff3d5de2e993d7eee87a3360f86ae96545cd02c5c86fbee8553f553effe5",
+    "check_exit_notice.py": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb",
+    "check_exit_window.py": "5992e4a561356976be3730363fd02115997dd0f2677c4668d17122ee915db964",
+    "check_phase_window.py": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041"
+  },
+  "source_after_sha256": {
+    "native_controller.py": "0e6b8c3a7c08eefcd1ef2ed08b7b87abcd1c92147692a90f0cd59728eb279b74",
+    "native_admission.py": "0d535381d41ad56366ae8e9b344a29ac2a746d6cbde02191c0d8e1068e15f932",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_io.py": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "observer_file.py": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659",
+    "product_controller.py": "368567d8b18d850aa5991c5141f6d56ee1e36736d3859116e346e2f362fe9e18",
+    "check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "check_finalized_window.py": "c84ae1ed7b5fab85614b2695b7231d7aeef54b86076640390fb694ae6cacfaba",
+    "check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "check_observer_file.py": "274bd6aa84e97d3cbf29d5550b1aa937de3c7e00148e19d647708fb549683c15",
+    "check_product_controller.py": "ad680e23e6ff1545e29bde6779c6b680eed9f1f4bf3d7d053761845f80881c1d",
+    "check_publication.py": "6f356effd0088493c0bb62d42670f07c61a186c7c765884c27423cb9b5c64487",
+    "check_native_admission.py": "ece5b15f27198bf70473ce77ac69d1f791de3da1b3bc447dde97f98ac52b8720",
+    "check_native_controller.py": "f642eaf0fc3572e43d730ba58cca13cac5ff2380958a4f2843fe0978ac3fe184",
+    "check_native_live_control.py": "523554080156a231ba4c34ea94352c65803577b10ddaae651c94c5f36762222c",
+    "check_forensic_finalization.py": "a326d9cc15807be98c58ff676f4956db948f846eacc22c6ff46486b0dcd22307",
+    "check_teardown_deadline.py": "7927f65c9f729a4896a371ad10e956d523ba1231cd054bddb05bf71293b6dc6c",
+    "check_publication_cancel.py": "21d0ff3d5de2e993d7eee87a3360f86ae96545cd02c5c86fbee8553f553effe5",
+    "check_exit_notice.py": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb",
+    "check_exit_window.py": "5992e4a561356976be3730363fd02115997dd0f2677c4668d17122ee915db964",
+    "check_phase_window.py": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041"
+  },
+  "sources_unchanged": true,
+  "native_execution": false,
+  "descriptive_raw_report_valid": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

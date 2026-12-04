@@ -101,7 +101,7 @@ class OwnedFixture:
     Pump ownership, perform explicit cleanup and refuse the control. This class
     never signals a PID or group and never closes the shared Pump.
     """
-    def __init__(self, pump, label, executable, *, kind, cwd, env):
+    def __init__(self, pump, label, executable, *, kind, cwd, env, observe_exit=False):
         require(threading.current_thread() is threading.main_thread(),
                 "I require main-thread owned fixture control")
         executable = Path(executable)
@@ -116,7 +116,7 @@ class OwnedFixture:
         # I install callbacks only after their state exists. An owner can raise
         # an interruption after storing Popen but before returning from spawn;
         # its cleanup must still drain raw pipes without uninitialized callbacks.
-        self.row = pump.spawn(label,[str(executable),kind],cwd=cwd,env=env,stdin_pipe=True)
+        self.row = pump.spawn(label,[str(executable),kind],cwd=cwd,env=env,stdin_pipe=True,observe_exit=observe_exit)
         try:
             self.stream = protocol.FixtureStream(parent_pid=self.row["pid"],controller_pid=os.getpid(),
                 kind=kind,spawn_start_ns=self.row["spawn_start_ns"])

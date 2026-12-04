@@ -1,0 +1,11 @@
+Review ONLY the final two test changes after my approved native-preparation component review. Read PERSONA.md, the previous review/invocation and listed tests/runtime as needed. Read/Glob/Grep ONLY, no shell/execution/edits/MCP/network/delegation/nested agents. Partial source/data component review only, no native/whole-main/execution approval.
+Runtime source is unchanged since current-postreport-native-preparation-fixed-1298 approval. I add: (1) a modeled mid-prepare restore failure through actual prepare(), with SourceAdmission/Toolchain/resource admission mocked and real exclusive RestoredFiles.install colliding after first file. It asserts provider-before-selector order, no helper build, actual restore-intent.json present with13planned entries, exact active/completed stage, propagated/nested actual created-file records and preserved foreign bytes. (2) live-control count is now len(executed named results), not a literal8; a second real-pipe model patches report.evidence to raise after owner close, requires finalized owner and attached native_control_cleanup. Positive phase/protocol/identity/report readers remain real; prepared context and native packets/Popen/queues/signals are modeled. All compiler/preprocessor outputs remain synthetic. No C code or native helper/product/sampler/tool runs locally. Read whether these close the two test advisories without weakening assertions.
+No runtime change or native claim is requested. Preserve remaining reviewed-digest-before-import, original admission/restore-intent recheck, fresh pre-control resources, HOME/system Git config, actual tool/SDK/native positive qualification, full matrix/main/fatal exit/reader/CLI/workflow and whole-main review gates. All original300/10,100/1800/100,2s/10ms and false acceptance/cost/adoption/release flags remain. Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-native-preparation-fixed-1298-review.json
+current-postreport-native-preparation-fixed-1298-invocation.json
+check_native_controller.py
+check_native_live_control.py
+native_controller.py
+native_admission.py
+guard_commands.py
+controller_io.py

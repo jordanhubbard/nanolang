@@ -1,0 +1,246 @@
+{
+  "kind": "controller_fixture_real_pipe_model_controls",
+  "passed": 59,
+  "real_pipe_IO": true,
+  "Popen_owners_and_fixture_native_events_simulated": true,
+  "native_execution": false,
+  "PID_signaling": false,
+  "controls": [
+    {
+      "name": "ready derives parent from independent simulated Popen",
+      "passed": true
+    },
+    {
+      "name": "write backpressure continues pumping before one successful write",
+      "passed": true
+    },
+    {
+      "name": "handshake acknowledgment binds actual write",
+      "passed": true
+    },
+    {
+      "name": "integrated protocol reaches full EOF and actual simulated exit0",
+      "passed": true
+    },
+    {
+      "name": "model receives exactly one successful byte per command",
+      "passed": true
+    },
+    {
+      "name": "integrated transcript remains data only",
+      "passed": true
+    },
+    {
+      "name": "actual final Pump file custody binds protocol stdout",
+      "passed": true
+    },
+    {
+      "name": "manifest refuses changed pid",
+      "passed": true
+    },
+    {
+      "name": "manifest refuses changed returncode",
+      "passed": true
+    },
+    {
+      "name": "manifest refuses changed forced_actions",
+      "passed": true
+    },
+    {
+      "name": "manifest refuses foreign stdout digest",
+      "passed": true
+    },
+    {
+      "name": "manifest refuses duplicate fixture label",
+      "passed": true
+    },
+    {
+      "name": "session refuses use after clean quit",
+      "passed": true
+    },
+    {
+      "name": "invalid quit refuses before actual pipe write",
+      "passed": true
+    },
+    {
+      "name": "invalid quit sends no byte",
+      "passed": true
+    },
+    {
+      "name": "short command write refuses",
+      "passed": true
+    },
+    {
+      "name": "failed command makes session sticky",
+      "passed": true
+    },
+    {
+      "name": "unexpected fixture stderr refuses",
+      "passed": true
+    },
+    {
+      "name": "protocol callback failure prevents command success",
+      "passed": true
+    },
+    {
+      "name": "protocol refusal remains captured",
+      "passed": true
+    },
+    {
+      "name": "expired ready refuses even if data is available",
+      "passed": true
+    },
+    {
+      "name": "alarm e-preceding integrated protocol and custody",
+      "passed": true
+    },
+    {
+      "name": "modeled alarm is after owner e write and before native e bracket",
+      "passed": true
+    },
+    {
+      "name": "alarm normal integrated protocol and custody",
+      "passed": true
+    },
+    {
+      "name": "nonfatal normal integrated protocol and custody",
+      "passed": true
+    },
+    {
+      "name": "partial stdout refuses before owner write",
+      "passed": true
+    },
+    {
+      "name": "partial stdout sends no command",
+      "passed": true
+    },
+    {
+      "name": "partial-line remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "stdin EPIPE invalidates session",
+      "passed": true
+    },
+    {
+      "name": "EPIPE remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "early-eof refuses command",
+      "passed": true
+    },
+    {
+      "name": "early-eof remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "nonzero-q refuses completed session",
+      "passed": true
+    },
+    {
+      "name": "nonzero-q remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "signal-q refuses completed session",
+      "passed": true
+    },
+    {
+      "name": "signal-q remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "no-ack refuses command",
+      "passed": true
+    },
+    {
+      "name": "no-ack remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "q-hang refuses completed session",
+      "passed": true
+    },
+    {
+      "name": "q-hang remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "forced-action prevents use",
+      "passed": true
+    },
+    {
+      "name": "forced-action remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "io-error prevents use",
+      "passed": true
+    },
+    {
+      "name": "io-error remains a failed session",
+      "passed": true
+    },
+    {
+      "name": "real retained-file alteration cannot bind protocol custody",
+      "passed": true
+    },
+    {
+      "name": "session query derives target ownership and executable",
+      "passed": true
+    },
+    {
+      "name": "session query exit2 remains unvalidated state",
+      "passed": true
+    },
+    {
+      "name": "session query automatically watches fixture stderr",
+      "passed": true
+    },
+    {
+      "name": "query-stderr refuses raw query collection",
+      "passed": true
+    },
+    {
+      "name": "query-bad-exit refuses raw query collection",
+      "passed": true
+    },
+    {
+      "name": "query-oversized refuses raw query collection",
+      "passed": true
+    },
+    {
+      "name": "query-hang refuses raw query collection",
+      "passed": true
+    },
+    {
+      "name": "shortened retained query refuses before context publication",
+      "passed": true
+    },
+    {
+      "name": "query collector retains bytes without treating them as identity",
+      "passed": true
+    },
+    {
+      "name": "query collector independently binds helper PID and exit2",
+      "passed": true
+    },
+    {
+      "name": "query collection bracket is complete and positive",
+      "passed": true
+    },
+    {
+      "name": "expired query cannot spawn",
+      "passed": true
+    },
+    {
+      "name": "expired query leaves no new owner",
+      "passed": true
+    },
+    {
+      "name": "all modeled threads finish without errors",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "refused_teardown_deadline_data_controls",
+  "count": 3,
+  "controls": [
+    {
+      "name": "original300second cleanup boundary offset 0",
+      "passed": true
+    },
+    {
+      "name": "original300second cleanup boundary offset 1",
+      "passed": true
+    },
+    {
+      "name": "original300second cleanup boundary offset -1",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "release_accepted": false
+}

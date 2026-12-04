@@ -1,0 +1,184 @@
+{
+  "kind": "finalized_exit_window_real_pipe_modeled_owner_controls",
+  "passed": 44,
+  "native_execution": false,
+  "descriptive_raw_report_valid": false,
+  "controls": [
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "window derives phases and custody from the same published owner",
+      "passed": true
+    },
+    {
+      "name": "published manifest append refuses",
+      "passed": true
+    },
+    {
+      "name": "published manifest symlink refuses",
+      "passed": true
+    },
+    {
+      "name": "published manifest FIFO refuses without waiting for a writer",
+      "passed": true
+    },
+    {
+      "name": "same published bytes at a different inode refuse",
+      "passed": true
+    },
+    {
+      "name": "owner storage published refuses",
+      "passed": true
+    },
+    {
+      "name": "owner storage sha256 refuses",
+      "passed": true
+    },
+    {
+      "name": "owner storage bytes refuses",
+      "passed": true
+    },
+    {
+      "name": "owner storage error refuses",
+      "passed": true
+    },
+    {
+      "name": "owner storage temporary_cleanup_error refuses",
+      "passed": true
+    },
+    {
+      "name": "owner finalization interrupted refuses",
+      "passed": true
+    },
+    {
+      "name": "owner finalization signal_clock_failure refuses",
+      "passed": true
+    },
+    {
+      "name": "owner finalization finalization_complete refuses",
+      "passed": true
+    },
+    {
+      "name": "owner finalization handler_restoration_errors refuses",
+      "passed": true
+    },
+    {
+      "name": "stdout same-size byte replacement refuses",
+      "passed": true
+    },
+    {
+      "name": "stdout appended bytes refuse",
+      "passed": true
+    },
+    {
+      "name": "stderr same-size byte replacement refuses",
+      "passed": true
+    },
+    {
+      "name": "stderr appended bytes refuse",
+      "passed": true
+    },
+    {
+      "name": "cached launch stamp rewrite refuses",
+      "passed": true
+    },
+    {
+      "name": "cached native notice rewrite refuses",
+      "passed": true
+    },
+    {
+      "name": "cached queue close rewrite refuses",
+      "passed": true
+    },
+    {
+      "name": "in-memory finalized manifest rewrite refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong independently supplied child PID refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown watched label refuses",
+      "passed": true
+    },
+    {
+      "name": "manifest and live owner label-set mismatch refuses",
+      "passed": true
+    },
+    {
+      "name": "duck-typed owner cannot claim actual final custody",
+      "passed": true
+    },
+    {
+      "name": "custody remains valid after restoring modeled tamper",
+      "passed": true
+    },
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "unpublished complete owner is insufficient",
+      "passed": true
+    },
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "real captured stdout phase markers refuse",
+      "passed": true
+    },
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "actual glued stderr marker refuses despite valid file custody",
+      "passed": true
+    },
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "late file-length failure cannot be repaired by a pre-close window",
+      "passed": true
+    },
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "whole-owner auxiliary clean",
+      "passed": true
+    },
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "whole-owner auxiliary forced",
+      "passed": true
+    },
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "whole-owner auxiliary io",
+      "passed": true
+    },
+    {
+      "name": "owner binding requires close before window",
+      "passed": true
+    },
+    {
+      "name": "whole-owner auxiliary changed",
+      "passed": true
+    }
+  ]
+}

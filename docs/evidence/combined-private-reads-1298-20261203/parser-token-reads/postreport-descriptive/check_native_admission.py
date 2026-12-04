@@ -40,6 +40,12 @@ def main():
         for value in values:
             bad=dict(env);bad[key]=value
             check('invalid '+key+' '+repr(value),lambda bad=bad:n.job_identity(bad),True)
+    for name in ('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_CONFIG_COUNT','GIT_CONFIG_SYSTEM',
+                 'GIT_CONFIG_GLOBAL','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES','GIT_FUTURE_REDIRECT',
+                 'NANO_SHADOW_TIMEOUT_SECONDS','NANO_SHADOW_FUTURE_OVERRIDE'):
+        bad=dict(env);bad[name]='redirected'
+        check('source environment refuses '+name,lambda bad=bad:n.admitted_environment(bad),True)
+    check('canonical source environment admits data identity',lambda:equal(n.admitted_environment(env),identity))
     check('non-dict environment refuses',lambda:n.job_identity(list(env.items())),True)
     check('environment digest independent of mapping insertion order',lambda:equal(n.environment_digest(env),n.environment_digest(dict(reversed(list(env.items()))))))
     changed=dict(env,PRIVATE_TEST_TOKEN='not-a-real-secret')
@@ -53,6 +59,18 @@ def main():
     with patch.object(n,'git') as git,patch.object(n.platform,'system',return_value='Darwin'),patch.object(n.platform,'machine',return_value='arm64'):
         check('foreign native root refuses before Git',lambda:n.SourceAdmission(BASE,env),True)
         check('root refusal invokes no Git',lambda:equal(git.call_count,0))
+    commands=n.guard_commands.PinnedCommands();seen=[]
+    def output(argv,**kwargs):seen.append((argv,kwargs));return b'modeled guard output'
+    with patch.object(n.guard_commands.subprocess,'check_output',output):
+        for name,path in n.guard_commands.COMMANDS.items():
+            check('frozen guard pins '+name,lambda name=name,path=path:equal(
+                (commands.check_output([name]),seen[-1]),(b'modeled guard output',([path],dict(timeout=60)))))
+        for argv,kwargs in [(['gh','api'],{}),(['git'],dict(timeout=0)),(['git'],dict(timeout=True)),
+                            (['git'],dict(timeout=61)),(['git'],dict(shell=True)),(['git'],dict(executable='/foreign'))]:
+            try:commands.check_output(argv,**kwargs)
+            except ValueError:pass
+            else:raise RuntimeError('I accepted unsupported frozen guard dispatch.')
+        check('guard refuses unsupported dispatch before spawning',lambda:equal(len(seen),3))
     print(json.dumps(dict(kind='native_admission_data_and_early_refusal_controls',count=len(results),controls=results,
         native_source_positive_path_executed=False,native_execution=False,native_host_attested=False,
         provider_restored=False,release_accepted=False),indent=2))

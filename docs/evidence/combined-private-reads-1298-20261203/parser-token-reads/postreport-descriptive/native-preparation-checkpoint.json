@@ -1,0 +1,51 @@
+{
+  "kind": "native_preparation_component_checkpoint",
+  "previous_checkpoint": "caa01bb746ee5e5266923f9b83b07069825aa654",
+  "product_source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "reviews": {
+    "current-postreport-native-preparation-fixed-1298": {
+      "review": "current-postreport-native-preparation-fixed-1298-review.json",
+      "review_sha256": "c4294121d34f1726158ea523853daed25bf64cad65df36548af53fdd911092a1",
+      "invocation": "current-postreport-native-preparation-fixed-1298-invocation.json",
+      "invocation_sha256": "b0f700743243dfd274d9f156a9b992e7c52f83f2e5c3c2893f9520176d7245d3",
+      "verdict": "approve",
+      "source_hashes_verified": true,
+      "subsequent_control_test_revision_reviewed_separately": [
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_live_control.py"
+      ],
+      "scope": "PARTIAL SOURCE/DATA component re-review only (Read/Glob/Grep; nothing executed, no native or whole-main approval). I read in full: PERSONA.md (docs/PERSONA.md), the prior review JSON, native_controller.py, check_native_controller.py, check_native_live_control.py, check_native_admission.py, guard_commands.py and native_admission.py. I also read the frozen guard sections of scripts/ci_selfhosted_compound_audit.py (memory_admission, admission, source_guard and the call sites) and the binding JSON fields. I grepped process_pump.py (label regex), provider_binding.py (guard exec), and the scripts/ci_current_emitter_cpu.py subprocess call sites. I confirmed that the observer data and approved-review files named by the bindings exist. I did not re-read controller_io, controller_owner, product_controller, identity, fixture_*, sample_status or publication; I relied on the prior review for their consistency with native_controller.\\n\\nPrior blocking finding is closed. command() in build_helpers (native_controller.py:301-310) keeps directory names such as query_identity-dependencies but derives label=name.replace('_','-') and checks it against r'[a-z0-9][a-z0-9-]{0,79}', which matches process_pump.py:90. The new test (check_native_controller.py:169-192) runs the complete build_helpers through the real owned_command and OwnedPump.spawn, using a modeled Popen. It asserts the six labels read back from the published manifests: compiler-version, compiler-resources, query-identity-dependencies, query-identity-build, owned-fixture-dependencies and owned-fixture-build. Those are the labels the pump actually accepted, not a stubbed regex. I found no remaining component blocker.\\n\\nOther corrections, checked in source:\\n- prepare() attaches stage, output, restored and nested restoration custody to any BaseException.\\n- restore-intent.json is published and read back before install(), and install() attaches its own custody.\\n- The selector bytes are checked against the source-guard cohort before exec; the cohort is the git-blob-verified source set at the historical product commit.\\n- Observer custody includes the contract, design and approved-review/invocation files with their hashes checked; the named files exist.\\n- admission.json is retained as original bytes and as a published canonical readback.\\n- The wrong-path and wrong-generation checks run after finalization.\\n- The g receipt is stored as start_command.\\n- report.evidence() is guarded.\\n- GIT_* and NANO_SHADOW_* refuse.\\n- The frozen function bodies are unchanged. Their subprocess dependency is replaced by PinnedCommands, which accepts only git, sysctl and vm_stat at absolute paths, enforces a 60s timeout or less, and refuses shell and executable options. The kwargs the reached frozen paths use (cwd, text, timeout) are admitted.\\n\\nI treat the same-job design as stated: the provider is the fixed original failed job, and the same-job requirement applies to native controls and the one product diagnostic in the new observer job. Nothing was executed, so all behaviour remains modeled."
+    },
+    "current-postreport-native-preparation-final-controls-1298": {
+      "review": "current-postreport-native-preparation-final-controls-1298-review.json",
+      "review_sha256": "7a18340266cf8425577a1a63eccd813b74f6af802177ac769a01ebec40cd9091",
+      "invocation": "current-postreport-native-preparation-final-controls-1298-invocation.json",
+      "invocation_sha256": "c52726a41fe6ae1f646758c0916dd885da24a0269e85a97650a952130cf14770",
+      "verdict": "approve",
+      "source_hashes_verified": true,
+      "subsequent_control_test_revision_reviewed_separately": [],
+      "scope": "Partial source/data component review of the two final test changes only: the mid-prepare restore-failure model in check_native_controller.py:235-265 and the live-control count plus evidence-failure model in check_native_live_control.py:32-125. I read native_controller.py (RestoredFiles, prepare, live_fixture_control), publication.py and observer_file.py.ReportFile. I did not re-read the earlier approval JSON or PERSONA.md, and I ran nothing, so I did not confirm the tests pass. Runtime source is as you described. This is not a native, whole-main or execution approval."
+    }
+  },
+  "replay": "native-preparation-replay.json",
+  "replay_sha256": "83868c177967bd0cee9b69eaf30bddf5562782a5d6494ab23724fe58018607c9",
+  "runs_count": 57,
+  "checks_count": 3177,
+  "retained_output_hashes_verified": true,
+  "native_positive_preparation_executed": false,
+  "native_live_control_executed": false,
+  "local_C_preprocessing_executed": false,
+  "local_native_execution": false,
+  "whole_main_implemented": false,
+  "native_matrix_complete": false,
+  "workflow_installed": false,
+  "native_execution_approved": false,
+  "descriptive_raw_report_valid": false,
+  "accepted_interior_postreport": false,
+  "accepted_cleanup_cost": false,
+  "accepted_cpu_attribution": false,
+  "accepted_speedup": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

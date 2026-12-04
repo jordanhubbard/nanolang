@@ -1,0 +1,21 @@
+Review my NEW native-controller PREPARATION and live-control source for #1298. Read PERSONA.md, the listed files, and the original scripts/ci_select_capture_clang.py and frozen provider/guard sources if needed. Read/Glob/Grep ONLY: no shell, execution, edits, MCP, network, nested agents/delegation. Review is PARTIAL COMPONENT SOURCE/DATA ONLY. No whole-main/native execution approval is requested. I have NO CLI/workflow/new native execution. No compiler/preprocessor/product/C helper/sampler executed locally.
+Native_controller.py now implements exact provider restore (6images/6hosts/generated-index) with exclusive creation, no overwrite/removal of foreign/stale paths, preserved partial failure, actual byte/stat/mode/hash guards. It admits source-qualified capture selector/PINS, actual record/wrappers/compiler/as/ld/Python/sample/SDK settings and PATH/developer/SDK aliases. Preparatory owned commands have fixed<=60s budgets and8MiB/channel capture, finalized manifest/readback and fatal owner retention. Helper build plans run dependency preprocessing then strict -MD compile with selectedSDK/resource/linker and compare the full source/header snapshots; helpers' Mach-O metadata and selected tools are rechecked. Actual future prep first reuses frozen20GB/>10% memory admission. It retains exact provider/tool/header/observer byte copies, source tree/bootstrap/roles and provenance documents for future independent readback. Observer sources and helper header closure are rechecked before/after commands and later phases.
+Native source admission now refuses all GIT_* and NANO_SHADOW_* env overrides, retains actual OS version identity and requires equality later. Positive native source admission is STILL UNEXECUTED; its data/early-refusal tests explicitly do not qualify that path.
+The new live_fixture_control body shares product.collect_sample exactly, uses OwnedFixture(observe_exit=True), actual pair/report readers, strict100/1800/100 and2s schedule, progress heartbeat, actual native wrong-expected-path/generation guards, live->exit-note->fullBSD-zombie->ownedreap->ESRCH-absence->cleanfinish bindings, image guards and finalized protocol/report/manifest custody. Optional observe_exit=False preserves previous fixture defaults. It has a real-pipe model with synthetic Mach-O/native packets/report and MODELED Popen/queues/signals; phase/identity/report/protocol readers are NOT stubbed, prepared context IS stubbed in that model. Preparation tests model tool selector/PINS and compiler command results; they execute no C/preprocessing or native tool. They test exclusive collision/path safety, MD closure and header mutation, version/PATH/tool/SDK mutation, retained bytes and modeled owned capture. Do not treat synthetic tool PINS or artifacts as native qualification.
+The full native matrix is INCOMPLETE (wrong-real-parent, mid-window SIGALRM/nonfatal, forced sampler, held-writer/kernel/CLOEXEC/cancellation edge controls); standalone main/fatal hard exit/independent ZIP reader/CLI/workflow and whole-main review are absent. prepare returns internal context with product_attemptedFalse/native_controls_qualifiedFalse. Nothing can accept a product from this partial preparation. All original product300/10,10ms continuous coverage and source/claim boundaries remain. This review must identify real component correctness blockers and distinguish remaining native/full-main gates. All acceptance/interior/CPU/cleanup/speedup/original/adoption/release flags remain false.
+Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+native_controller.py
+check_native_controller.py
+check_native_live_control.py
+native_admission.py
+check_native_admission.py
+controller_io.py
+controller_owner.py
+process_pump.py
+product_controller.py
+provider_binding.py
+fixture_protocol.py
+fixture_checks.py
+identity.py
+sample_status.py
+publication.py

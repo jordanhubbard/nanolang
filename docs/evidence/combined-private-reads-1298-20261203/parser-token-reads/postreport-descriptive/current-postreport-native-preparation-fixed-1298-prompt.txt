@@ -1,0 +1,23 @@
+Re-review the one blocking helper-label finding from current-postreport-native-preparation-1298-review.json and my component corrections. Read PERSONA.md and listed files. Read/Glob/Grep ONLY; no shell, execution, edits, MCP, network, nested agents or delegation. This is PARTIAL SOURCE/DATA review only; no native/whole-main execution approval. I run no local compiler/preprocessor/C helper/product/sampler and have no workflow/CLI.
+The blocker is fixed: command() keeps artifact/directory names but normalizes labels with replace('_','-') and checks the pump regex. The new test runs the COMPLETE build_helpers pipeline through REAL owned_command and OwnedPump label validation using MODELED Popen that writes synthetic output. It asserts all6 actual labels from published manifests; compiler/preprocessor is NEVER executed. Previous lower-level plan models remain. This is meaningful real-label coverage, not only a regex stub.
+Other corrections: prepare attaches last completed/active stage, output and actual restore/partial records to any BaseException; install attaches its own custody and a write-ahead restore intent is published. Actual provider source cohort is validated before exec of the qualified selector. Frozen source/resource guard function bodies are unchanged, while their subprocess dependency is a narrow PinnedCommands adapter for /usr/bin/git,/usr/sbin/sysctl,/usr/bin/vm_stat with <=60s timeouts and no shell/executable override. This closes PATH-redirection and unbounded Git exposure without changing frozen source bytes; dispatch controls are fully mocked (no child launched).
+Observer custody/retention now includes contract/design and approved-review data files, checks their bound hashes, and keeps original admission.json bytes plus a published canonical readback document. A reviewed digest manifest checked BEFORE observer import remains a FUTURE WHOLE-MAIN obligation, not implemented by these runtime snapshots. Wrong expected path/generation checks now run AFTER owner finalization, g receipt is retained, and report.evidence failure is guarded. Header/observer snapshots are checked around every preparatory command and after later phases. GIT_* and NANO_SHADOW_* overrides refuse; OS/job/env identity is stable custody, not attestation.
+IMPORTANT: provider job144958147517/run47308684183 is intentionally the fixed ORIGINAL failed provider; it is NOT the future observer job. Source/tree/archive identity binds that historical provider. The SAME-JOB requirement is for native controls and the ONE product diagnostic inside the NEW observer job, with equal code/tool/OS/SDK context. Requiring provider==observer job would contradict the approved reuse design. Neither old CPU prepare/communicate nor old main is invoked.
+Native tools ld/make/Python/sample remain custody-observed, not independently qualified; interpreter-path/cap/-fuse-ld/--no-default-config and actual SDK behaviour are native gates. Native positive preparation/live-control still UNEXECUTED. Synthetic tool pins and Mach-O reports are model-only. Remaining native matrix (wrong actual parent/default alarm/nonfatal/forced sampler/held writer/kernel/CLOEXEC/cancel), standalone fatal hard-exit main, before-import review binding, independent ZIP reader, CLI/workflow and whole-main review remain ABSENT/INCOMPLETE. No execution approval is requested. Preserve all original300/10,100/1800/100,2s/10ms policy and all acceptance/cost/adoption/release false flags. Identify component blockers; list future/native gates separately. Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-native-preparation-1298-review.json
+guard_commands.py
+native_controller.py
+check_native_controller.py
+check_native_live_control.py
+native_admission.py
+check_native_admission.py
+controller_io.py
+controller_owner.py
+process_pump.py
+product_controller.py
+provider_binding.py
+fixture_protocol.py
+fixture_checks.py
+identity.py
+sample_status.py
+publication.py

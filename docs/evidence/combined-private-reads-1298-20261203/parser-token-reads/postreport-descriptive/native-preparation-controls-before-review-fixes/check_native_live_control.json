@@ -1,0 +1,10 @@
+{
+  "kind": "native_live_control_body_pipe_model",
+  "count": 8,
+  "phase_identity_report_readers_stubbed": false,
+  "prepared_context_stubbed": true,
+  "native_execution": false,
+  "native_live_control_positive_executed": false,
+  "remaining_matrix_qualified": false,
+  "release_accepted": false
+}

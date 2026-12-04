@@ -1,0 +1,207 @@
+{
+  "kind": "native_admission_data_and_early_refusal_controls",
+  "count": 49,
+  "controls": [
+    {
+      "name": "canonical job identity parses as custody data",
+      "passed": true
+    },
+    {
+      "name": "missing GITHUB_ACTIONS refuses",
+      "passed": true
+    },
+    {
+      "name": "missing GITHUB_REPOSITORY refuses",
+      "passed": true
+    },
+    {
+      "name": "missing GITHUB_RUN_ID refuses",
+      "passed": true
+    },
+    {
+      "name": "missing GITHUB_RUN_ATTEMPT refuses",
+      "passed": true
+    },
+    {
+      "name": "missing GITHUB_JOB refuses",
+      "passed": true
+    },
+    {
+      "name": "missing GITHUB_SHA refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ID '0'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ID '0123'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ID '+123'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ID '123\\n'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ID 123",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ID True",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ID '111111111111111111111'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ATTEMPT '0'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ATTEMPT '-1'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ATTEMPT '01'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_RUN_ATTEMPT '1.0'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_SHA 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_SHA 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_SHA 'gggggggggggggggggggggggggggggggggggggggg'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_JOB '1bad'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_JOB 'bad/name'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_JOB 'bad job'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_JOB 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_ACTIONS 'false'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_ACTIONS 'True'",
+      "passed": true
+    },
+    {
+      "name": "invalid GITHUB_REPOSITORY 'other/nanolang'",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_DIR",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_WORK_TREE",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_INDEX_FILE",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_CONFIG_COUNT",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_CONFIG_SYSTEM",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_CONFIG_GLOBAL",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_OBJECT_DIRECTORY",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_ALTERNATE_OBJECT_DIRECTORIES",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses GIT_FUTURE_REDIRECT",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses NANO_SHADOW_TIMEOUT_SECONDS",
+      "passed": true
+    },
+    {
+      "name": "source environment refuses NANO_SHADOW_FUTURE_OVERRIDE",
+      "passed": true
+    },
+    {
+      "name": "canonical source environment admits data identity",
+      "passed": true
+    },
+    {
+      "name": "non-dict environment refuses",
+      "passed": true
+    },
+    {
+      "name": "environment digest independent of mapping insertion order",
+      "passed": true
+    },
+    {
+      "name": "full environment change affects custody digest",
+      "passed": true
+    },
+    {
+      "name": "non-Darwin host refuses before Git or provider access",
+      "passed": true
+    },
+    {
+      "name": "host refusal invokes no Git",
+      "passed": true
+    },
+    {
+      "name": "non-ARM64 host refuses before Git or provider access",
+      "passed": true
+    },
+    {
+      "name": "architecture refusal invokes no Git",
+      "passed": true
+    },
+    {
+      "name": "foreign native root refuses before Git",
+      "passed": true
+    },
+    {
+      "name": "root refusal invokes no Git",
+      "passed": true
+    }
+  ],
+  "native_source_positive_path_executed": false,
+  "native_execution": false,
+  "native_host_attested": false,
+  "provider_restored": false,
+  "release_accepted": false
+}
