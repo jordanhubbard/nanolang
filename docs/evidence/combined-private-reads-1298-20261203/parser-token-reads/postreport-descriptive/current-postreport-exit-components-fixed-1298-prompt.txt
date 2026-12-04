@@ -1,0 +1,26 @@
+Re-review the advisory fixes from current-postreport-exit-components-1298-review.json, then review my exit-window version2 checker and standalone native exit-notice component for issue #1298.
+Use only Read/Glob/Grep. No shell, execution, edits, MCP, nested agents, delegation or network tools.
+This is a source/data component review only. No native execution or workflow installation is requested or approved.
+Read docs/PERSONA.md and the files listed below. Review against the exact approved exit-origin-amendment.md and binding.
+Check schema/types, raw EOF before or after notice, event authenticity limits, deadline arithmetic/live helper edges,
+all 10ms coverage constraints, unchanged 100/1800/100ms helper and original 300s/10s product boundaries,
+retained registration/failed-poll raw data, no retries/fallback, PID reservation and CLOEXEC request semantics.
+Native kqueue calls have not been executed; controls use seams. ExitNotice itself never polls Popen or reaps.
+process_pump.py and controller_owner.py are context only and remain unmodified; hooks, EOF clocks, gating,
+runtime schedule integration, native controls and complete controller are still REQUIRED unfinished work.
+Do not mistake this standalone implementation checkpoint for that integration or full observer approval.
+Identify concrete blockers in these component implementations or controls. No demand for native proof at this source-only checkpoint.
+Distinguish component blockers from required future integration. Return the exact requested structured verdict.
+Read these files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+current-postreport-exit-components-1298-review.json
+exit_window.py
+check_exit_window.py
+exit_notice.py
+check_exit_notice.py
+phase_window.py
+check_phase_window.py
+exit-origin-amendment.md
+exit-origin-design-binding.json
+verify-exit-origin-binding.py
+process_pump.py
+controller_owner.py

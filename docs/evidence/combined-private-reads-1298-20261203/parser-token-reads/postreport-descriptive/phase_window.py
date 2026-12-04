@@ -231,18 +231,10 @@ def live_admission(dispatch_ns, report_ns, now_ns):
     return dispatch_ns + LIVE_CUTOFF_NS
 
 
-def validate_window(rows, window):
-    """I check scheduling only. Native identity, stacks and custody are separate."""
-    require(type(window) is dict and window.get("clock") == "CLOCK_MONOTONIC",
-            "I refuse a foreign observation clock")
-    phases = phase_chain(rows, window.get("parent_pid"), window.get("child_pid"))
+def _observation_budgets(phases, values):
+    pre_start, pre_end, sample_start, sample_end, post_start, post_end = values
     dispatch = stamp(phases["dispatch-start"])
     report = stamp(phases["report-returned"])
-    names = ("pre_start_ns", "pre_end_ns", "sample_start_ns", "sample_end_ns",
-             "post_start_ns", "post_end_ns", "command_terminal_ns", "eof_ns")
-    values = [integer(window.get(name), name) for name in names]
-    require(values == sorted(values), "I refuse reversed observation brackets")
-    pre_start, pre_end, sample_start, sample_end, post_start, post_end, terminal, eof = values
     require(pre_start < pre_end and sample_start < sample_end and post_start < post_end,
             "I refuse an empty observation bracket")
     live_cutoff = live_admission(dispatch, report, sample_start)
@@ -257,11 +249,45 @@ def validate_window(rows, window):
     final_cutoff = stamp(phases["supervisor-status"], "parent_start_") + FINAL_PARENT_CUTOFF_NS
     require(post_end < live_cutoff, "I refuse a window crossing my live cutoff")
     require(post_end < final_cutoff, "I refuse a window crossing my parent cutoff")
-    require(post_end < stamp(phases["supervisor-status"]) <= terminal,
+    require(post_end < stamp(phases["supervisor-status"]),
             "I refuse a window crossing supervision or command terminal")
+
+
+def _late_dispatch(phases, post_end):
     if "dispatch-returned" in phases:
         require(post_end < stamp(phases["dispatch-returned"]),
                 "I refuse a window crossing a late-consumed dispatch return")
+
+
+def validate_product_prefix(rows, window):
+    """I share the unchanged product-phase/sample budgets across data schemas."""
+    require(type(window) is dict and window.get("clock") == "CLOCK_MONOTONIC",
+            "I refuse a foreign observation clock")
+    phases = phase_chain(rows, window.get("parent_pid"), window.get("child_pid"))
+    names = ("pre_start_ns", "pre_end_ns", "sample_start_ns", "sample_end_ns", "post_start_ns", "post_end_ns")
+    values = [integer(window.get(name), name) for name in names]
+    require(values == sorted(values), "I refuse reversed observation brackets")
+    _observation_budgets(phases, values)
+    _late_dispatch(phases, values[-1])
+    return phases
+
+
+def validate_window(rows, window):
+    """I check scheduling only. Native identity, stacks and custody are separate."""
+    require(type(window) is dict and window.get("clock") == "CLOCK_MONOTONIC",
+            "I refuse a foreign observation clock")
+    phases = phase_chain(rows, window.get("parent_pid"), window.get("child_pid"))
+    dispatch = stamp(phases["dispatch-start"])
+    report = stamp(phases["report-returned"])
+    names = ("pre_start_ns", "pre_end_ns", "sample_start_ns", "sample_end_ns",
+             "post_start_ns", "post_end_ns", "command_terminal_ns", "eof_ns")
+    values = [integer(window.get(name), name) for name in names]
+    require(values == sorted(values), "I refuse reversed observation brackets")
+    pre_start, pre_end, sample_start, sample_end, post_start, post_end, terminal, eof = values
+    _observation_budgets(phases, values[:6])
+    require(stamp(phases["supervisor-status"]) <= terminal,
+            "I refuse a window crossing supervision or command terminal")
+    _late_dispatch(phases, post_end)
     require(eof - terminal <= FINAL_DRAIN_NS and
             window.get("stdout_eof") is True and window.get("stderr_eof") is True,
             "I refuse an incomplete or late final drain")

@@ -1,0 +1,43 @@
+{
+  "kind": "exit_origin_binding_controls",
+  "passed": 9,
+  "native_execution": false,
+  "controls": [
+    {
+      "name": "actual approved projection replays",
+      "passed": true
+    },
+    {
+      "name": "exit-origin-amendment.md:append",
+      "passed": true
+    },
+    {
+      "name": "design-with-exit-origin.proposed.md:append",
+      "passed": true
+    },
+    {
+      "name": "design-with-exit-origin.md:append",
+      "passed": true
+    },
+    {
+      "name": "exit-origin-design-binding.json:bool-int",
+      "passed": true
+    },
+    {
+      "name": "exit-origin-design-binding.json:claim",
+      "passed": true
+    },
+    {
+      "name": "current-postreport-exit-amendment-schema-fixed-1298-review.json:verdict",
+      "passed": true
+    },
+    {
+      "name": "current-postreport-exit-amendment-schema-fixed-1298-invocation.json:changed",
+      "passed": true
+    },
+    {
+      "name": "exit-origin-design-binding.json:duplicate",
+      "passed": true
+    }
+  ]
+}

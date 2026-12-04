@@ -1,0 +1,192 @@
+{
+  "kind": "exit_notice_modeled_queue_controls",
+  "passed": 46,
+  "native_execution": false,
+  "descriptive_raw_report_valid": false,
+  "controls": [
+    {
+      "name": "owned registration nonblocking polling raw event and exactly-once close",
+      "passed": true
+    },
+    {
+      "name": "first regular notice retains initial-poll predecessor",
+      "passed": true
+    },
+    {
+      "name": "real event constructor matches retained requests and pinned constants",
+      "passed": true
+    },
+    {
+      "name": "nonempty registration syscall result refuses",
+      "passed": true
+    },
+    {
+      "name": "registration preserves KeyboardInterrupt and refusal",
+      "passed": true
+    },
+    {
+      "name": "registration preserves SystemExit and refusal",
+      "passed": true
+    },
+    {
+      "name": "initial poll preserves KeyboardInterrupt and refusal",
+      "passed": true
+    },
+    {
+      "name": "initial poll preserves SystemExit and refusal",
+      "passed": true
+    },
+    {
+      "name": "regular poll preserves KeyboardInterrupt and refusal",
+      "passed": true
+    },
+    {
+      "name": "regular poll preserves SystemExit and refusal",
+      "passed": true
+    },
+    {
+      "name": "close preserves KeyboardInterrupt and refusal",
+      "passed": true
+    },
+    {
+      "name": "close preserves SystemExit and refusal",
+      "passed": true
+    },
+    {
+      "name": "failed registration cannot retry esrch",
+      "passed": true
+    },
+    {
+      "name": "retained registration exception ProcessLookupError(3, 'absent')",
+      "passed": true
+    },
+    {
+      "name": "failed registration cannot retry failed",
+      "passed": true
+    },
+    {
+      "name": "retained registration exception OSError(22, 'invalid')",
+      "passed": true
+    },
+    {
+      "name": "failed registration cannot retry failed",
+      "passed": true
+    },
+    {
+      "name": "retained registration exception InterruptedError(4, 'interrupted')",
+      "passed": true
+    },
+    {
+      "name": "immediate first poll refuses without origin",
+      "passed": true
+    },
+    {
+      "name": "immediate error first poll refuses without origin",
+      "passed": true
+    },
+    {
+      "name": "refuse platform",
+      "passed": true
+    },
+    {
+      "name": "refuse inheritable",
+      "passed": true
+    },
+    {
+      "name": "refuse constant",
+      "passed": true
+    },
+    {
+      "name": "refuse returncode",
+      "passed": true
+    },
+    {
+      "name": "queue creation failure retains refusal",
+      "passed": true
+    },
+    {
+      "name": "failed regular poll sticky OSError(5, 'read')",
+      "passed": true
+    },
+    {
+      "name": "failed regular poll sticky InterruptedError(4, 'interrupted')",
+      "passed": true
+    },
+    {
+      "name": "foreign event ident 200",
+      "passed": true
+    },
+    {
+      "name": "foreign event filter -4",
+      "passed": true
+    },
+    {
+      "name": "foreign event flags 16384",
+      "passed": true
+    },
+    {
+      "name": "foreign event fflags 0",
+      "passed": true
+    },
+    {
+      "name": "foreign event udata 1",
+      "passed": true
+    },
+    {
+      "name": "foreign event data True",
+      "passed": true
+    },
+    {
+      "name": "foreign event ident True",
+      "passed": true
+    },
+    {
+      "name": "foreign event flags -1",
+      "passed": true
+    },
+    {
+      "name": "foreign event fflags -1",
+      "passed": true
+    },
+    {
+      "name": "same-poll duplicate event",
+      "passed": true
+    },
+    {
+      "name": "later duplicate event",
+      "passed": true
+    },
+    {
+      "name": "external early reap refuses",
+      "passed": true
+    },
+    {
+      "name": "registration cannot repeat",
+      "passed": true
+    },
+    {
+      "name": "closed queue cannot poll",
+      "passed": true
+    },
+    {
+      "name": "close failure retained without retry",
+      "passed": true
+    },
+    {
+      "name": "independent Popen identity foreign object",
+      "passed": true
+    },
+    {
+      "name": "independent Popen identity zero PID",
+      "passed": true
+    },
+    {
+      "name": "independent Popen identity boolean PID",
+      "passed": true
+    },
+    {
+      "name": "independent Popen identity string PID",
+      "passed": true
+    }
+  ]
+}

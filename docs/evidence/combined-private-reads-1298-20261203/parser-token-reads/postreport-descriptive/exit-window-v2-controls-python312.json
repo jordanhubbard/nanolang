@@ -1,0 +1,528 @@
+{
+  "kind": "exit_window_v2_data_controls",
+  "passed": 130,
+  "native_execution": false,
+  "descriptive_raw_report_valid": false,
+  "controls": [
+    {
+      "name": "complete v2 data",
+      "passed": true
+    },
+    {
+      "name": "actual EOF and finalization before notice",
+      "passed": true
+    },
+    {
+      "name": "exact two-second completion inclusive",
+      "passed": true
+    },
+    {
+      "name": "two-second completion plus one refuses",
+      "passed": true
+    },
+    {
+      "name": "exact 10ms final iteration",
+      "passed": true
+    },
+    {
+      "name": "exact 10ms regular poll spacing",
+      "passed": true
+    },
+    {
+      "name": "exact 10ms iteration gap cannot evade regular poll cadence",
+      "passed": true
+    },
+    {
+      "name": "exact 300s reap bound inclusive",
+      "passed": true
+    },
+    {
+      "name": "both raw EOF and processing late reaches explicit raw-zero check",
+      "passed": true
+    },
+    {
+      "name": "on-time raw EOF but late finalizer",
+      "passed": true
+    },
+    {
+      "name": "post cutoff uses actual dispatch rather than notice",
+      "passed": true
+    },
+    {
+      "name": "first regular event cannot bypass actual supervisor stamp",
+      "passed": true
+    },
+    {
+      "name": "first regular event uses initial-poll predecessor",
+      "passed": true
+    },
+    {
+      "name": "extra legacy or unknown window command_terminal_ns",
+      "passed": true
+    },
+    {
+      "name": "extra legacy or unknown window eof_ns",
+      "passed": true
+    },
+    {
+      "name": "extra legacy or unknown window unknown",
+      "passed": true
+    },
+    {
+      "name": "window missing key",
+      "passed": true
+    },
+    {
+      "name": "window extra key",
+      "passed": true
+    },
+    {
+      "name": "window bool is not integer",
+      "passed": true
+    },
+    {
+      "name": "registration missing key",
+      "passed": true
+    },
+    {
+      "name": "registration extra key",
+      "passed": true
+    },
+    {
+      "name": "registration bool is not integer",
+      "passed": true
+    },
+    {
+      "name": "initial poll missing key",
+      "passed": true
+    },
+    {
+      "name": "initial poll extra key",
+      "passed": true
+    },
+    {
+      "name": "initial poll bool is not integer",
+      "passed": true
+    },
+    {
+      "name": "iteration missing key",
+      "passed": true
+    },
+    {
+      "name": "iteration extra key",
+      "passed": true
+    },
+    {
+      "name": "iteration bool is not integer",
+      "passed": true
+    },
+    {
+      "name": "regular poll missing key",
+      "passed": true
+    },
+    {
+      "name": "regular poll extra key",
+      "passed": true
+    },
+    {
+      "name": "regular poll bool is not integer",
+      "passed": true
+    },
+    {
+      "name": "event missing key",
+      "passed": true
+    },
+    {
+      "name": "event extra key",
+      "passed": true
+    },
+    {
+      "name": "event bool is not integer",
+      "passed": true
+    },
+    {
+      "name": "stdout missing key",
+      "passed": true
+    },
+    {
+      "name": "stdout extra key",
+      "passed": true
+    },
+    {
+      "name": "stdout bool is not integer",
+      "passed": true
+    },
+    {
+      "name": "stderr missing key",
+      "passed": true
+    },
+    {
+      "name": "stderr extra key",
+      "passed": true
+    },
+    {
+      "name": "stderr bool is not integer",
+      "passed": true
+    },
+    {
+      "name": "unavailable origin",
+      "passed": true
+    },
+    {
+      "name": "unknown origin",
+      "passed": true
+    },
+    {
+      "name": "forced cleanup",
+      "passed": true
+    },
+    {
+      "name": "incomplete capture",
+      "passed": true
+    },
+    {
+      "name": "nonboolean complete",
+      "passed": true
+    },
+    {
+      "name": "nonboolean cleanup",
+      "passed": true
+    },
+    {
+      "name": "foreign clock",
+      "passed": true
+    },
+    {
+      "name": "same PID",
+      "passed": true
+    },
+    {
+      "name": "registration precedes spawn",
+      "passed": true
+    },
+    {
+      "name": "initial poll precedes registration",
+      "passed": true
+    },
+    {
+      "name": "initial immediate event",
+      "passed": true
+    },
+    {
+      "name": "missing regular notice",
+      "passed": true
+    },
+    {
+      "name": "duplicate notice",
+      "passed": true
+    },
+    {
+      "name": "synthetic notice clock",
+      "passed": true
+    },
+    {
+      "name": "synthetic prior poll",
+      "passed": true
+    },
+    {
+      "name": "missing iterations",
+      "passed": true
+    },
+    {
+      "name": "missing stdout",
+      "passed": true
+    },
+    {
+      "name": "extra pipe",
+      "passed": true
+    },
+    {
+      "name": "missing final coverage",
+      "passed": true
+    },
+    {
+      "name": "missing initial coverage",
+      "passed": true
+    },
+    {
+      "name": "iteration exceeds 10ms",
+      "passed": true
+    },
+    {
+      "name": "interiteration gap exceeds 10ms",
+      "passed": true
+    },
+    {
+      "name": "regular poll spacing exceeds 10ms",
+      "passed": true
+    },
+    {
+      "name": "overlapping iterations",
+      "passed": true
+    },
+    {
+      "name": "reap precedes notice",
+      "passed": true
+    },
+    {
+      "name": "reap exceeds original 300s",
+      "passed": true
+    },
+    {
+      "name": "late-consumed dispatch",
+      "passed": true
+    },
+    {
+      "name": "sample bracket reversed against post",
+      "passed": true
+    },
+    {
+      "name": "registration outcome failed",
+      "passed": true
+    },
+    {
+      "name": "registration outcome esrch",
+      "passed": true
+    },
+    {
+      "name": "registration outcome first_poll_exit",
+      "passed": true
+    },
+    {
+      "name": "registration result_count 1",
+      "passed": true
+    },
+    {
+      "name": "registration errno 3",
+      "passed": true
+    },
+    {
+      "name": "registration queue_cloexec False",
+      "passed": true
+    },
+    {
+      "name": "registration queue_cloexec 1",
+      "passed": true
+    },
+    {
+      "name": "registration requested_filter -4",
+      "passed": true
+    },
+    {
+      "name": "registration requested_flags 20",
+      "passed": true
+    },
+    {
+      "name": "registration requested_fflags 0",
+      "passed": true
+    },
+    {
+      "name": "registration requested_udata 1",
+      "passed": true
+    },
+    {
+      "name": "registration pid 200",
+      "passed": true
+    },
+    {
+      "name": "event ident 200",
+      "passed": true
+    },
+    {
+      "name": "event filter -4",
+      "passed": true
+    },
+    {
+      "name": "event flags 16384",
+      "passed": true
+    },
+    {
+      "name": "event fflags 0",
+      "passed": true
+    },
+    {
+      "name": "event udata 1",
+      "passed": true
+    },
+    {
+      "name": "event data True",
+      "passed": true
+    },
+    {
+      "name": "stdout kind file",
+      "passed": true
+    },
+    {
+      "name": "stdout eof False",
+      "passed": true
+    },
+    {
+      "name": "stdout callback_ok False",
+      "passed": true
+    },
+    {
+      "name": "stdout retention_ok False",
+      "passed": true
+    },
+    {
+      "name": "stdout eof 1",
+      "passed": true
+    },
+    {
+      "name": "stdout callback_ok 1",
+      "passed": true
+    },
+    {
+      "name": "stdout retention_ok 1",
+      "passed": true
+    },
+    {
+      "name": "stdout total_bytes 43",
+      "passed": true
+    },
+    {
+      "name": "stdout retained_bytes -1",
+      "passed": true
+    },
+    {
+      "name": "stdout first_read_zero_ns 111000000000",
+      "passed": true
+    },
+    {
+      "name": "stdout eof_processing_complete_ns 110000000000",
+      "passed": true
+    },
+    {
+      "name": "stdout first_read_zero_ns 113000000000",
+      "passed": true
+    },
+    {
+      "name": "stdout eof_processing_complete_ns 113000000000",
+      "passed": true
+    },
+    {
+      "name": "stderr kind file",
+      "passed": true
+    },
+    {
+      "name": "stderr eof False",
+      "passed": true
+    },
+    {
+      "name": "stderr callback_ok False",
+      "passed": true
+    },
+    {
+      "name": "stderr retention_ok False",
+      "passed": true
+    },
+    {
+      "name": "stderr eof 1",
+      "passed": true
+    },
+    {
+      "name": "stderr callback_ok 1",
+      "passed": true
+    },
+    {
+      "name": "stderr retention_ok 1",
+      "passed": true
+    },
+    {
+      "name": "stderr total_bytes 43",
+      "passed": true
+    },
+    {
+      "name": "stderr retained_bytes -1",
+      "passed": true
+    },
+    {
+      "name": "stderr first_read_zero_ns 111000000000",
+      "passed": true
+    },
+    {
+      "name": "stderr eof_processing_complete_ns 110000000000",
+      "passed": true
+    },
+    {
+      "name": "stderr first_read_zero_ns 113000000000",
+      "passed": true
+    },
+    {
+      "name": "stderr eof_processing_complete_ns 113000000000",
+      "passed": true
+    },
+    {
+      "name": "no-notice absolute runtime deadline",
+      "passed": true
+    },
+    {
+      "name": "relative runtime deadline",
+      "passed": true
+    },
+    {
+      "name": "relative cannot extend original deadline",
+      "passed": true
+    },
+    {
+      "name": "one ns before relative runtime deadline",
+      "passed": true
+    },
+    {
+      "name": "relative runtime deadline pending 2000000020",
+      "passed": true
+    },
+    {
+      "name": "relative runtime deadline pending 2000000021",
+      "passed": true
+    },
+    {
+      "name": "completed pipes may await reap inside absolute budget",
+      "passed": true
+    },
+    {
+      "name": "no-notice pending absolute runtime deadline",
+      "passed": true
+    },
+    {
+      "name": "finished capture at absolute deadline",
+      "passed": true
+    },
+    {
+      "name": "reap pending absolute deadline",
+      "passed": true
+    },
+    {
+      "name": "unavailable notice cannot finish capture at absolute deadline",
+      "passed": true
+    },
+    {
+      "name": "nonboolean runtime state",
+      "passed": true
+    },
+    {
+      "name": "negative runtime clock",
+      "passed": true
+    },
+    {
+      "name": "notice before command",
+      "passed": true
+    },
+    {
+      "name": "runtime notice cannot be in future",
+      "passed": true
+    },
+    {
+      "name": "runtime cannot reap before notice",
+      "passed": true
+    },
+    {
+      "name": "runtime cannot reap with pending stdout",
+      "passed": true
+    },
+    {
+      "name": "runtime cannot reap with pending stderr",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "exit_origin_design_projection_verification",
+  "parent_design_sha256": "5861bcc6b14f8f4e6b3bc46781032e2481492e78638c17006f4b7e10c7a5bc99",
+  "amendment_sha256": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22",
+  "projected_design_sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf",
+  "exact_two_clause_projection_verified": true,
+  "parent_bound_files_unchanged": true,
+  "old_0f_observation_stays_refused": true,
+  "native_execution_approved": false,
+  "descriptive_raw_report_valid": false,
+  "approved_binding_checked": true,
+  "binding_sha256": "3402b297686d40a94d11088eb2d2dabad8d3a58d95494f2af7d0dd17fcab9600"
+}
