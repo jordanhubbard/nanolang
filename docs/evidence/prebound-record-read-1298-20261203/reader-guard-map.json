@@ -1,0 +1,521 @@
+{
+  "assertion_conditions_unchanged_by_message_labels": true,
+  "guards": [
+    {
+      "marker": "READER_GUARD_ba3ea2ec14a5",
+      "condition": "not a.out.exists() and (not a.out.is_symlink())"
+    },
+    {
+      "marker": "READER_GUARD_f436d6c5414f",
+      "condition": "run['id'] == RUN and run['head_sha'] == HEAD and (run['run_attempt'] == 1) and (run['status'] == 'completed') and (run['conclusion'] == 'success')"
+    },
+    {
+      "marker": "READER_GUARD_d2e05ad5ef96",
+      "condition": "len(jobs) == 6 and len(metadata) == 6"
+    },
+    {
+      "marker": "READER_GUARD_9f3fe4604e3b",
+      "condition": "job_document['total_count'] == len(jobs) and artifact_document['total_count'] == len(artifact_document['artifacts'])"
+    },
+    {
+      "marker": "READER_GUARD_976e016afb2a",
+      "condition": "len({row['name'] for row in metadata}) == 6"
+    },
+    {
+      "marker": "READER_GUARD_5092c454ed59",
+      "condition": "len({j['id'] for j in jobs}) == 6"
+    },
+    {
+      "marker": "READER_GUARD_c3e210d54f6d",
+      "condition": "{j['name'] for j in jobs} == {f'My record receivers ({os_name}, {compiler}, {mode})' for os_name, compiler, mode in EXPECTED_PROFILES}"
+    },
+    {
+      "marker": "READER_GUARD_79befa68791c",
+      "condition": "sha(golden_raw) == '8b3a8bd5ebb9c7c3c3121563df205585aea7e5c55c22010840e57908a15d497b'"
+    },
+    {
+      "marker": "READER_GUARD_9ebf4bff9952",
+      "condition": "sha(git('show', HEAD + ':tests/test_prebound_record_read.c')) == golden['source_fixture_sha256']"
+    },
+    {
+      "marker": "READER_GUARD_dc012f4de64d",
+      "condition": "make_old == base_make + b'\\n'"
+    },
+    {
+      "marker": "READER_GUARD_acb86fa84eab",
+      "condition": "all((name in ALLOWED_PATHS or name.startswith('docs/evidence/prebound-record-read-1298-20261203/') for name in changed))"
+    },
+    {
+      "marker": "READER_GUARD_48a53f0774c8",
+      "condition": "keys"
+    },
+    {
+      "marker": "READER_GUARD_88e12960fc1b",
+      "condition": "position == len(raw)"
+    },
+    {
+      "marker": "READER_GUARD_9266212d5c18",
+      "condition": "meta['workflow_run']['id'] == RUN and meta['workflow_run']['head_sha'] == HEAD and (not meta['expired'])"
+    },
+    {
+      "marker": "READER_GUARD_98cace9eda1f",
+      "condition": "(os_name, compiler, mode) in {('ubuntu-latest', c, m) for c in ['gcc', 'clang'] for m in ['normal', 'san']} | {('xcode-27', 'cc', 'normal'), ('xcode-27', 'llvm', 'san')}"
+    },
+    {
+      "marker": "READER_GUARD_4fb6e8144e99",
+      "condition": "profile not in seen"
+    },
+    {
+      "marker": "READER_GUARD_44f0b9567555",
+      "condition": "job['head_sha'] == HEAD and job['run_id'] == RUN and (job['run_attempt'] == 1) and (job['status'] == 'completed') and (job['conclusion'] == 'success')"
+    },
+    {
+      "marker": "READER_GUARD_4365c2cc5971",
+      "condition": "len(raw) == meta['size_in_bytes'] and 'sha256:' + sha(raw) == meta['digest']"
+    },
+    {
+      "marker": "READER_GUARD_e8ad1e983e09",
+      "condition": "set(manifest) == set(files) - {'artifacts.json'}"
+    },
+    {
+      "marker": "READER_GUARD_fbf3287be326",
+      "condition": "result['product'] == HEAD and result['baseline'] == BASE and result['terminal'] and result['passed'] and (result['profile'] == mode)"
+    },
+    {
+      "marker": "READER_GUARD_c6df36f7791a",
+      "condition": "not any((result[n] for n in ['qualification', 'release_accepted', 'measured_benefit_accepted', 'adopted', 'complete_spawned_tool_or_sdk_closure']))"
+    },
+    {
+      "marker": "READER_GUARD_0a3e42109998",
+      "condition": "terminal['passed'] and terminal['terminal'] and (result['guard_errors'] == []) and ('error' not in result)"
+    },
+    {
+      "marker": "READER_GUARD_e7bdd9d0409b",
+      "condition": "boundary['baseline'] == BASE and boundary['candidate'] == HEAD and (boundary['changed'] == changed) and (boundary['allowed'] == sorted(ALLOWED_PATHS))"
+    },
+    {
+      "marker": "READER_GUARD_19491566b727",
+      "condition": "set(sources) == {'baseline', 'candidate', 'disabled'}"
+    },
+    {
+      "marker": "READER_GUARD_b223abfcb649",
+      "condition": "files['fixture.mk'] == MARKER + make_addon and files['disabled.mk'] == b'override CFLAGS += -DNANO_DISABLE_PREBOUND_RECORD_READ\\n'"
+    },
+    {
+      "marker": "READER_GUARD_83522d264619",
+      "condition": "old_index.count(old_release) == 1 and new_index == old_index.replace(old_release, new_release)"
+    },
+    {
+      "marker": "READER_GUARD_12724d3e389f",
+      "condition": "repair == dict(original_sha256=sha(old_index), repaired_sha256=sha(new_index), only_missing_pending_free_added=True, all_original_assertions_preserved=True, issue=1339)"
+    },
+    {
+      "marker": "READER_GUARD_daedd0479868",
+      "condition": "root.is_absolute() and root.name == 'nanolang'"
+    },
+    {
+      "marker": "READER_GUARD_ed8a805df614",
+      "condition": "set(advertised) == {'cc1', 'as', 'ld', 'collect2'}"
+    },
+    {
+      "marker": "READER_GUARD_8f4a55a4b420",
+      "condition": "set(tools) == required_tools and {n.removeprefix('selected-tools/') for n in files if n.startswith('selected-tools/')} == required_tools"
+    },
+    {
+      "marker": "READER_GUARD_b8c38a7bff78",
+      "condition": "tools['compiler']['path'] == result['compiler']"
+    },
+    {
+      "marker": "READER_GUARD_3a2c74bbc173",
+      "condition": "recipe == dict(link=str(out / 'recipe-tools/python3'), target=tools['python3']['path'], sha256=tools['python3']['sha256'])"
+    },
+    {
+      "marker": "READER_GUARD_69c68c8cb1fa",
+      "condition": "environment['CC'] == result['compiler'] and environment['NANO_SHADOW_TIMEOUT_SECONDS'] in [None, '10'] and (environment['NANO_SHADOW_ROOT_ONLY'] is None)"
+    },
+    {
+      "marker": "READER_GUARD_1a15ce1b2d77",
+      "condition": "set(image_rows) == set(image_paths)"
+    },
+    {
+      "marker": "READER_GUARD_9111a3c1ebb9",
+      "condition": "{name: row['retained'] for name, row in image_rows.items()} == image_paths and len(set(image_paths.values())) == len(image_paths)"
+    },
+    {
+      "marker": "READER_GUARD_790d16a41079",
+      "condition": "{n for n in files if n.startswith('images/')} == set(image_paths.values())"
+    },
+    {
+      "marker": "READER_GUARD_da43f173777e",
+      "condition": "overlays['baseline_originals_absent'] and overlays['exclusive_creation'] and (set(overlays['fixtures']) == FIXTURES)"
+    },
+    {
+      "marker": "READER_GUARD_8e46189761f1",
+      "condition": "cold['no_product_objects_reused']"
+    },
+    {
+      "marker": "READER_GUARD_4cdbbe948a68",
+      "condition": "len({c['label'] for c in commands}) == len(commands)"
+    },
+    {
+      "marker": "READER_GUARD_41a52d3d3b08",
+      "condition": "all((c['terminal'] and (not c['timed_out']) for c in commands))"
+    },
+    {
+      "marker": "READER_GUARD_15a575b26737",
+      "condition": "all((c['exit_code'] == 0 for c in commands if c['label'] != 'positive-leak-run'))"
+    },
+    {
+      "marker": "READER_GUARD_344e6afcc764",
+      "condition": "{c['label'] for c in commands} == set(expected_commands)"
+    },
+    {
+      "marker": "READER_GUARD_429a69cb51b6",
+      "condition": "len(runner_temps) == 1"
+    },
+    {
+      "marker": "READER_GUARD_2bb7f605fa8e",
+      "condition": "set(files) == expected_members"
+    },
+    {
+      "marker": "READER_GUARD_a48097ea0ab3",
+      "condition": "controls['candidate_differs_from_disabled'] and controls['production_object_sanitizer_symbols_checked'] and controls['unrelocated_function_bytes_only'] and (controls['baseline_byte_equality_required'] is False)"
+    },
+    {
+      "marker": "READER_GUARD_56f30eb977c9",
+      "condition": "files['candidate-evaluator.bytes'] != files['disabled-evaluator.bytes']"
+    },
+    {
+      "marker": "READER_GUARD_ba001b8740a4",
+      "condition": "data('fixture-results.json') == parsed and result['fixture_case_counts'] == {role: FLAVORS for role in parsed}"
+    },
+    {
+      "marker": "READER_GUARD_5a85e6880c60",
+      "condition": "original['argv'][-len(TARGETS):] == TARGETS"
+    },
+    {
+      "marker": "READER_GUARD_fb3172bff5dc",
+      "condition": "'All eval tests passed!' in output"
+    },
+    {
+      "marker": "READER_GUARD_9301db7f8fe8",
+      "condition": "len(names) == 134 and all(('  Testing ' + name + '...' in output for name in names))"
+    },
+    {
+      "marker": "READER_GUARD_94dc7b011440",
+      "condition": "capture == validated['capture'] and capture['schema'] == 1 and capture['captured_before_execution'] and (capture['shell_argv'][-1] == './tests/test_eval')"
+    },
+    {
+      "marker": "READER_GUARD_5aa6410f5136",
+      "condition": "validated['shell_sha256'] == sha(git('show', HEAD + ':scripts/capture_private_value_shell.py')) == '54db2e475fb74970cc16d10e55a0a94e14c6d72d26410745f9f9ae36b67ef5f7'"
+    },
+    {
+      "marker": "READER_GUARD_45c270a42956",
+      "condition": "capture['sha256'] == sha(files['eval-capture/test_eval']) == sha(files['images/candidate/actual-test-eval']) and capture['bytes'] == len(files['eval-capture/test_eval']) and (capture['source'] == original['cwd'] + '/tests/test_eval')"
+    },
+    {
+      "marker": "READER_GUARD_a95e3049d67c",
+      "condition": "len(header) == 3 and header[1] == b'blob'"
+    },
+    {
+      "marker": "READER_GUARD_f61ffac92718",
+      "condition": "hashlib.sha1(b'blob ' + str(size).encode() + b'\\x00' + body).hexdigest() == header[0].decode()"
+    },
+    {
+      "marker": "READER_GUARD_5991aefe3bc4",
+      "condition": "z.testzip() is None"
+    },
+    {
+      "marker": "READER_GUARD_bae0e77423f6",
+      "condition": "len(z.namelist()) == len(set(z.namelist()))"
+    },
+    {
+      "marker": "READER_GUARD_dcfb4830e0bc",
+      "condition": "all((not Path(n).is_absolute() and '..' not in Path(n).parts and ('\\\\' not in n) for n in z.namelist()))"
+    },
+    {
+      "marker": "READER_GUARD_c28ae459021e",
+      "condition": "all((not info.is_dir() and stat.S_IFMT(info.external_attr >> 16) in [0, stat.S_IFREG] for info in z.infolist()))"
+    },
+    {
+      "marker": "READER_GUARD_d6ef23b9b21c",
+      "condition": "row == dict(size=len(files[name]), sha256=sha(files[name]))"
+    },
+    {
+      "marker": "READER_GUARD_c4cf53e46a4d",
+      "condition": "result[kind + '_match'] and data(kind + '-before.json') == data(kind + '-after.json')"
+    },
+    {
+      "marker": "READER_GUARD_89c1d36056af",
+      "condition": "row['argv'] == [result['compiler'], '-print-prog-name=' + name]"
+    },
+    {
+      "marker": "READER_GUARD_782c70cbd1a5",
+      "condition": "environment[name] == (value if mode == 'san' else None)"
+    },
+    {
+      "marker": "READER_GUARD_2851ff269331",
+      "condition": "'gcc' in compiler_name and 'gcc' in version.lower() if compiler == 'gcc' else 'clang' in compiler_name and 'clang version' in version.lower()"
+    },
+    {
+      "marker": "READER_GUARD_4b54475f2b30",
+      "condition": "files['selected-tools/compiler'][:6] == b'\\x7fELF\\x02\\x01' and struct.unpack_from('<H', files['selected-tools/compiler'], 18)[0] == 62"
+    },
+    {
+      "marker": "READER_GUARD_30ab25cebb7a",
+      "condition": "environment['SDKROOT'] == capture['sdk_root'] and environment['DEVELOPER_DIR'] == capture['developer_dir']"
+    },
+    {
+      "marker": "READER_GUARD_fcd73ade754a",
+      "condition": "tools['sdk-settings']['path'] == str(Path(capture['sdk_root']) / 'SDKSettings.json') and json.loads(files['selected-tools/sdk-settings'])['Version'] == '27.2'"
+    },
+    {
+      "marker": "READER_GUARD_cbdede5d8907",
+      "condition": "compiler_name == 'cc' and version == capture['version'] if compiler == 'cc' else 'clang' in compiler_name and 'clang version' in version.lower() and ('Homebrew' in version)"
+    },
+    {
+      "marker": "READER_GUARD_20122bd61d85",
+      "condition": "set(rows) == expected_keys[revision]"
+    },
+    {
+      "marker": "READER_GUARD_cd4ade25ddec",
+      "condition": "sources['baseline'][name] == row"
+    },
+    {
+      "marker": "READER_GUARD_a585f381145f",
+      "condition": "row['size'] == len(files['selected-tools/' + name]) and row['sha256'] == sha(files['selected-tools/' + name])"
+    },
+    {
+      "marker": "READER_GUARD_d8dfc04eb2f0",
+      "condition": "sha(files[row['retained']]) == row['sha256']"
+    },
+    {
+      "marker": "READER_GUARD_f34529d8036d",
+      "condition": "set(provision) == {'candidate'}"
+    },
+    {
+      "marker": "READER_GUARD_31ae71627868",
+      "condition": "required <= rows.keys() <= provision_allowed"
+    },
+    {
+      "marker": "READER_GUARD_d8337aab6f5a",
+      "condition": "files['provisioned-obj/build_bootstrap/schema.stamp'] == b''"
+    },
+    {
+      "marker": "READER_GUARD_0205a25a4887",
+      "condition": "set(inventory) == {'candidate'}"
+    },
+    {
+      "marker": "READER_GUARD_abee009cf877",
+      "condition": "{n for n, kind in entries.items() if kind == 'file'} == set(rows)"
+    },
+    {
+      "marker": "READER_GUARD_88cd15e85e2d",
+      "condition": "{n for n, kind in entries.items() if kind == 'directory'} <= {'runtime', 'eval', 'build_bootstrap'} and set(entries.values()) <= {'file', 'directory'}"
+    },
+    {
+      "marker": "READER_GUARD_4cb66bf101a0",
+      "condition": "{n.removeprefix('provisioned-obj/') for n in files if n.startswith('provisioned-obj/')} == set(rows)"
+    },
+    {
+      "marker": "READER_GUARD_da024a38086f",
+      "condition": "provision['candidate']['provider'] == {k: v for k, v in data('tools-before.json')['capture-provider'].items() if k != 'path'}"
+    },
+    {
+      "marker": "READER_GUARD_b29d3dda3e04",
+      "condition": "cold['retained_provisioning'] == {}"
+    },
+    {
+      "marker": "READER_GUARD_63579b263505",
+      "condition": "row['argv'] == argv and row['cwd'] == str(cwd) and (row['timeout_seconds'] == timeout)"
+    },
+    {
+      "marker": "READER_GUARD_cc3af74589ac",
+      "condition": "len(admission['disks']) == 3 and admission['disks'][0]['path'] == str(cwd) and (admission['disks'][-1]['path'] == '/tmp')"
+    },
+    {
+      "marker": "READER_GUARD_8f43abc9d434",
+      "condition": "admission['disks'][1]['path'] and Path(admission['disks'][1]['path']).is_absolute()"
+    },
+    {
+      "marker": "READER_GUARD_3edd7c23babb",
+      "condition": "all((disk['free'] >= 20 * 1024 ** 3 and disk['free'] / disk['total'] >= 0.1 for disk in admission['disks'])) and admission['memory']['MemAvailable'] / admission['memory']['MemTotal'] > 0.1"
+    },
+    {
+      "marker": "READER_GUARD_f9100510c20e",
+      "condition": "row['timeout_seconds'] == seconds and row['terminal'] and (not row['timed_out'])"
+    },
+    {
+      "marker": "READER_GUARD_5833f2df0880",
+      "condition": "result['positive_leak_detected']"
+    },
+    {
+      "marker": "READER_GUARD_16d3aede6a6b",
+      "condition": "command('positive-leak-run', 60)['exit_code'] in [1, 23, -6]"
+    },
+    {
+      "marker": "READER_GUARD_1c7d38a9d30b",
+      "condition": "b'LeakSanitizer: detected memory leaks' in files['positive-leak-run.stderr'] and b'Direct leak of 1337 byte(s)' in files['positive-leak-run.stderr']"
+    },
+    {
+      "marker": "READER_GUARD_64b13078a82d",
+      "condition": "parsed[role]['semantic']['normalized_stdout'] == parsed[role]['counts']['normalized_stdout']"
+    },
+    {
+      "marker": "READER_GUARD_2ead3f181cd8",
+      "condition": "parsed[role]['trace']['normalized_stdout'] == parsed[role]['trace_counts']['normalized_stdout']"
+    },
+    {
+      "marker": "READER_GUARD_3cea5a2aae64",
+      "condition": "files[role + '-production-linked-semantic.stdout'].decode().splitlines()[-1] == 'I preserve checked record reads and ordinary copies through production eval.o.'"
+    },
+    {
+      "marker": "READER_GUARD_94e48013289e",
+      "condition": "files[role + '-production-linked-semantic.stderr'] == b''"
+    },
+    {
+      "marker": "READER_GUARD_d69c652a598e",
+      "condition": "sha(files[role + '-evaluator.bytes']) == controls['function_sha256'][role]"
+    },
+    {
+      "marker": "READER_GUARD_be07f310c1c5",
+      "condition": "(b'__asan_' in symbols) == (mode == 'san') and (b'__ubsan_' in symbols) == (mode == 'san')"
+    },
+    {
+      "marker": "READER_GUARD_ebc3fa306f9c",
+      "condition": "len(flags) == 6 and flags == controls['compile_flags'][role]"
+    },
+    {
+      "marker": "READER_GUARD_64495660667d",
+      "condition": "'-UNDEBUG' in flags['test_prebound_record_product']"
+    },
+    {
+      "marker": "READER_GUARD_b979411801c0",
+      "condition": "all((normal(v) == normal(flags['production']) for v in flags.values()))"
+    },
+    {
+      "marker": "READER_GUARD_bbe992df2a49",
+      "condition": "('-DNANO_DISABLE_PREBOUND_RECORD_READ' in flags['production']) == (role == 'disabled')"
+    },
+    {
+      "marker": "READER_GUARD_e451c282ecc8",
+      "condition": "('-O1' in flags['production']) == (mode == 'san') and ('-O3' in flags['production']) == (mode == 'normal')"
+    },
+    {
+      "marker": "READER_GUARD_6de5c6601dbb",
+      "condition": "('-fsanitize=address,undefined' in flags['production']) == (mode == 'san')"
+    },
+    {
+      "marker": "READER_GUARD_bb2d8f118b8e",
+      "condition": "len({parsed[role][flavor]['normalized_stdout'] for role in parsed}) == 1"
+    },
+    {
+      "marker": "READER_GUARD_9fcbbf25dc61",
+      "condition": "c['argv'][-5:] == ['-m', 'unittest', 'tests.test_array_builtin_aliases', 'tests.test_array_declaration_priority', '-v']"
+    },
+    {
+      "marker": "READER_GUARD_fe046ee0aa2a",
+      "condition": "re.search('Ran 11 tests in [^\\\\n]+\\\\n\\\\nOK\\\\s*$', files['original-alias-priority-' + route + '.stderr'].decode())"
+    },
+    {
+      "marker": "READER_GUARD_660622dcc89f",
+      "condition": "namespace['function_bytes'](files['images/' + role + '/eval.o'], darwin) == files[role + '-evaluator.bytes']"
+    },
+    {
+      "marker": "READER_GUARD_01ac591a3a15",
+      "condition": "re.match('^\\\\[TRACE\\\\] \\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2} VAR_READ ', line)"
+    },
+    {
+      "marker": "READER_GUARD_68ab8275d37d",
+      "condition": "Path(row['resolved']).is_absolute() and Path(tools[key]['path']).is_absolute()"
+    },
+    {
+      "marker": "READER_GUARD_af0c17dff579",
+      "condition": "row['resolved'] == advertised_value if Path(advertised_value).is_absolute() else Path(row['resolved']).name == advertised_value"
+    },
+    {
+      "marker": "READER_GUARD_aaf514dc6631",
+      "condition": "tools[key]['path'] == row['resolved'] or (name in ['as', 'ld'] and tools[key]['path'] == tools[name]['path'] and (tools[key]['sha256'] == tools[name]['sha256']) and (tools[key]['size'] == tools[name]['size']))"
+    },
+    {
+      "marker": "READER_GUARD_8a1a9d8fb945",
+      "condition": "tools['capture-' + name]['sha256'] == capture['tools'][name]['sha256'] and tools['capture-' + name]['path'] == capture['tools'][name]['path']"
+    },
+    {
+      "marker": "READER_GUARD_6534317d2ab8",
+      "condition": "row == dict(size=len(body), sha256=sha(body))"
+    },
+    {
+      "marker": "READER_GUARD_7ea2a50c6e65",
+      "condition": "stderr == EXPECTED_STDERR"
+    },
+    {
+      "marker": "READER_GUARD_57c611e32752",
+      "condition": "lines[-1] == 'I preserve my prebound receiver values, flags, traces and wrapper state.'"
+    },
+    {
+      "marker": "READER_GUARD_4a484cb52faf",
+      "condition": "normalized(stdout) == golden[flavor]['normalized_stdout'] and sha(stderr) == golden[flavor]['stderr_sha256']"
+    },
+    {
+      "marker": "READER_GUARD_190ebe48d3c4",
+      "condition": "sum((line.startswith('[TRACE]') for line in stdout.decode().splitlines())) == golden[flavor]['trace_lines'] == (41 if flavor.startswith('trace') else 0)"
+    },
+    {
+      "marker": "READER_GUARD_d7d3e9bad38d",
+      "condition": "len(cases) == total and cases == golden[flavor]['cases'] and (len(rows) == len(cases) + len(counts))"
+    },
+    {
+      "marker": "READER_GUARD_151eef05d2cb",
+      "condition": "(b'__asan_init' in symbols) == (mode == 'san') and (b'__ubsan_' in symbols) == (mode == 'san')"
+    },
+    {
+      "marker": "READER_GUARD_7edc53f9b451",
+      "condition": "'-UNDEBUG' in values and ('-DNANO_INTERPRETER' in values) == flavor.startswith('trace') and (('-DNANO_PREBOUND_DIAGNOSTIC' in values) == ('counts' in flavor))"
+    },
+    {
+      "marker": "READER_GUARD_3da90ab439bc",
+      "condition": "baseline_counts == disabled_counts"
+    },
+    {
+      "marker": "READER_GUARD_368620bc40c4",
+      "condition": "row == ({k: v for k, v in expected.items() if k != 'git_blob'} if name in FIXTURES else expected)"
+    },
+    {
+      "marker": "READER_GUARD_d6d13d6df72c",
+      "condition": "len(counts) == total and [r['lookup_case'] for r in counts] == [r['case'] for r in cases] and (REUSED <= {r['lookup_case'] for r in counts})"
+    },
+    {
+      "marker": "READER_GUARD_9440bf7d31c0",
+      "condition": "counts == expected_counts"
+    },
+    {
+      "marker": "READER_GUARD_e436ec5e1b7f",
+      "condition": "counts == []"
+    },
+    {
+      "marker": "READER_GUARD_88ea183e4de6",
+      "condition": "b'counted_lookup' not in symbols and b'observed_trace' not in symbols"
+    },
+    {
+      "marker": "READER_GUARD_ff6b042476e3",
+      "condition": "'production' not in flags"
+    },
+    {
+      "marker": "READER_GUARD_433f990ad16b",
+      "condition": "name not in flags"
+    },
+    {
+      "marker": "READER_GUARD_e9397aa8e69f",
+      "condition": "candidate == expected"
+    },
+    {
+      "marker": "READER_GUARD_13bee690a6b6",
+      "condition": "row['reuse_enabled'] == int(role == 'candidate')"
+    },
+    {
+      "marker": "READER_GUARD_73a15a772207",
+      "condition": "row['lookups'] == (1 if role == 'candidate' else 2) and row['reads'] == 1"
+    }
+  ]
+}

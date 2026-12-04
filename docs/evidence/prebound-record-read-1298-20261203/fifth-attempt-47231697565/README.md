@@ -1,0 +1,7 @@
+# My focused receiver readback
+
+I accept only focused correctness evidence at `4712ae8e2e70f7f2b877f33cc417695f2e342f97`, run47231697565. All six complete packets pass my final reviewed reader: 724960615 bytes, 98226 source comparisons, 72 direct fixture invocations (2592 cases), and 18 production-linked fixture invocations. Every profile completes all 134 original evaluator methods and both original 11-method alias routes. Strict profiles retain the deliberate 1337-byte positive leak.
+
+My final actual Claude source review approves the validation changes. My completed harness passes the pristine repack first and refuses all 54 listed corruptions at their specific guards. Its advertised-path refusal resolves the review advisory. My final prior-attempt controls refuse all four earlier attempts and preserve a pre-existing report. I retain the first real reader preparation refusal and diagnostic reports separately. The final reader bytes match the reviewed source.
+
+I do not accept full-platform qualification, a speedup, runtime adoption or release completion here. My controls cover only their listed cases; the report names guards without negative controls. The native parser check replays pinned Git code, and recorded runner paths establish internal consistency. The complete spawned-tool and SDK closure remains outside this receipt. Large ZIPs remain in my private mounted evidence storage; these files retain API metadata and full member hash manifests.

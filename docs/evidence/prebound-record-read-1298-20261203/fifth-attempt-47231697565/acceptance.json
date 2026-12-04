@@ -1,0 +1,21 @@
+{
+  "source_head": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "source_review_verdict": "approve",
+  "review_sources_unchanged": true,
+  "reader_sha256": "661a5de80dc5168bec8ab1842e01c7a059a799fd6680001950f08c67a9f56810",
+  "harness_sha256": "dff1fd0fbab046a4abed9befb3070e9e87e0173222d87f1783055a00c1e36fb5",
+  "full_reader_exit_code": 0,
+  "final_reader_matches_review": true,
+  "complete_zip_bytes": 724960615,
+  "source_comparisons": 98226,
+  "positive_repack_controls": 1,
+  "negative_corruption_controls": 54,
+  "prior_attempt_refusals": 4,
+  "preexisting_report_refusals": 1,
+  "advertised_path_advisory_satisfied": true,
+  "original_full_platform_accepted": false,
+  "paired_speedup_accepted": false,
+  "adopted": false,
+  "release_accepted": false,
+  "native_product_execution": false
+}

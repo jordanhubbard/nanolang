@@ -1,0 +1,137 @@
+{
+  "run": 47231697565,
+  "head": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+  "baseline": "92311175f86b78a3c20f1a53af992f15e09556fb",
+  "packets": [
+    {
+      "profile": "xcode-27-llvm-san",
+      "artifact": 15787313189,
+      "job": 144700165315,
+      "zip_bytes": 106968749,
+      "zip_sha256": "dcd0179809ab4d5854f1edf0ee424da1a5556536a748a3f96cabc40f24ef0409",
+      "members": 196,
+      "direct_case_counts_per_role": {
+        "semantic": 27,
+        "counts": 27,
+        "trace": 45,
+        "trace_counts": 45
+      },
+      "production_linked_cases": 3,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "reader_checks_passed": true,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "ubuntu-latest-clang-san",
+      "artifact": 15786179075,
+      "job": 144700165423,
+      "zip_bytes": 149868225,
+      "zip_sha256": "15e4a0a16aeffe73005d10507064d1f6d084fbd31a60594264419c45b941d62a",
+      "members": 200,
+      "direct_case_counts_per_role": {
+        "semantic": 27,
+        "counts": 27,
+        "trace": 45,
+        "trace_counts": 45
+      },
+      "production_linked_cases": 3,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "reader_checks_passed": true,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "xcode-27-cc-normal",
+      "artifact": 15785489232,
+      "job": 144700165113,
+      "zip_bytes": 67553993,
+      "zip_sha256": "c4018d36df5958a3456fdcc3431d1a089edba5831d30548841d6c7ea8a46e2bc",
+      "members": 183,
+      "direct_case_counts_per_role": {
+        "semantic": 27,
+        "counts": 27,
+        "trace": 45,
+        "trace_counts": 45
+      },
+      "production_linked_cases": 3,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "reader_checks_passed": true,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "ubuntu-latest-clang-normal",
+      "artifact": 15785379153,
+      "job": 144700165340,
+      "zip_bytes": 77852699,
+      "zip_sha256": "da0e1274c7a1262c8ab9c653ce59adee6c7996b2f9d454bb5404f451e0d12c97",
+      "members": 191,
+      "direct_case_counts_per_role": {
+        "semantic": 27,
+        "counts": 27,
+        "trace": 45,
+        "trace_counts": 45
+      },
+      "production_linked_cases": 3,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "reader_checks_passed": true,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "ubuntu-latest-gcc-normal",
+      "artifact": 15785274407,
+      "job": 144700165232,
+      "zip_bytes": 123944400,
+      "zip_sha256": "c33d11b045dc7c1d32f65d4e7885044e6e9414d447b4668b4160fa1282c424b0",
+      "members": 193,
+      "direct_case_counts_per_role": {
+        "semantic": 27,
+        "counts": 27,
+        "trace": 45,
+        "trace_counts": 45
+      },
+      "production_linked_cases": 3,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "reader_checks_passed": true,
+      "original_full_platform_accepted": false
+    },
+    {
+      "profile": "ubuntu-latest-gcc-san",
+      "artifact": 15785089793,
+      "job": 144700164790,
+      "zip_bytes": 198772549,
+      "zip_sha256": "68ff588cf75cd4d1f39b3e6b33f5e6b315ddcca95a028746d4d3040cd8d3c637",
+      "members": 202,
+      "direct_case_counts_per_role": {
+        "semantic": 27,
+        "counts": 27,
+        "trace": 45,
+        "trace_counts": 45
+      },
+      "production_linked_cases": 3,
+      "original_eval_methods": 134,
+      "original_alias_methods_per_route": 11,
+      "reader_checks_passed": true,
+      "original_full_platform_accepted": false
+    }
+  ],
+  "complete_zip_bytes": 724960615,
+  "git_source_comparisons": 98226,
+  "full_six_profile_reader_checks_passed": true,
+  "partial_receipts": false,
+  "runner_path_check_scope": "internal consistency of recorded paths, not external runner-layout attestation",
+  "job_to_artifact_binding": "same run/head/attempt and unique profile name; artifact API supplies no job id",
+  "advertised_query_scope": "A failed/unresolved query has no advertised member; as/ld aliases can match guarded PATH tool bytes without remote symlink attestation",
+  "native_parser_check_kind": "pinned-Git data replay; not an independently implemented native parser",
+  "complete_spawned_tool_or_sdk_closure": false,
+  "source_diff_content_scope": "exact Git file identities and allowed names; Make prefix/append invariant also checked; runtime semantics require separate tests",
+  "successful_direct_fixture_invocations": 72,
+  "production_linked_fixture_invocations": 18,
+  "paired_speedup_accepted": false,
+  "adopted": false,
+  "release_accepted": false,
+  "native_product_execution": false
+}

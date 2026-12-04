@@ -1,0 +1,10 @@
+{
+  "reader_sha256": "d77a8d119ef412b94d0d4b3a4866145f38ef93c69782bb73d8e020ed02f084df",
+  "harness_sha256": "dd82ef101500c99a5c98912529f42c1e7863368479e78efe13a2c441280ce526",
+  "source_boundary_allowlist_immutable": true,
+  "clobbered_allowed_name_absent": true,
+  "python_ast_valid": true,
+  "golden_unchanged": true,
+  "native_product_execution": false,
+  "positive_reader_control": false
+}

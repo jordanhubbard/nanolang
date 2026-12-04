@@ -1,0 +1,53 @@
+{
+  "actual_prior_packets": [
+    {
+      "artifact": 15785356864,
+      "advertised_entries_verified": [
+        "as",
+        "ld"
+      ]
+    },
+    {
+      "artifact": 15785852891,
+      "advertised_entries_verified": [
+        "as",
+        "ld"
+      ]
+    },
+    {
+      "artifact": 15785351870,
+      "advertised_entries_verified": [
+        "as",
+        "ld"
+      ]
+    },
+    {
+      "artifact": 15786220904,
+      "advertised_entries_verified": [
+        "as",
+        "ld"
+      ]
+    },
+    {
+      "artifact": 15784449202,
+      "advertised_entries_verified": [
+        "cc1",
+        "as",
+        "ld",
+        "collect2"
+      ]
+    },
+    {
+      "artifact": 15786047642,
+      "advertised_entries_verified": [
+        "cc1",
+        "as",
+        "ld",
+        "collect2"
+      ]
+    }
+  ],
+  "all_six_current_formats_compatible": true,
+  "positive_matrix_reader_control": false,
+  "native_product_execution": false
+}
