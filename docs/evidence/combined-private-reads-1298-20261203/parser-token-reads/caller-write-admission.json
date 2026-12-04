@@ -1,0 +1,8 @@
+{
+  "manifest_sha256": "271f790d623f7db80cb8c7072bde5294d81cc3c2d48a6d28db08336ecb1e56d2",
+  "source_before_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "observed_at": "2026-12-04T09:37:15.139745+00:00",
+  "plan_head": "0904da6ee6e0d81f8e49a5d15c2754f89f5a60c5",
+  "controls": 26,
+  "native_execution": false
+}

@@ -1,0 +1,11 @@
+{
+  "source_before_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "source_after_sha256": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9",
+  "manifest_sha256": "271f790d623f7db80cb8c7072bde5294d81cc3c2d48a6d28db08336ecb1e56d2",
+  "sites": 357,
+  "functions": 52,
+  "inverse_recovers_original_bytes": true,
+  "native_execution": false,
+  "benefit_accepted": false,
+  "release_accepted": false
+}

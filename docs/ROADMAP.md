@@ -19479,3 +19479,5 @@ I retain both original gate failures, artifact identities, commands and scoped l
 - [x] #1298: I retain all four terminal original 0f platform receipts: both cache readers pass (55/53 assertions), while both unchanged bootstrap emitter factories fail; I do not accept the platform gate (`parser-token-reads/original-47286700403/terminal-receipt.json`).
 - [x] #1298: I retain my two losslessly compacted closed control scratch archives and manifests after inode admission refused a data download (`parser-token-reads/closed-control-compaction/`).
 - [x] #1298: I retain an approved caller design review, then enforce its lambda/match refusal and hash-pinned survey requirements with 26 data controls and an exact UTF-8 inverse. My 357-call implementation and hosted gates remain pending.
+
+- [x] #1298: I write only my 357 approved internal parser caller substitutions in 52 functions, retain all 279 shadows and exact UTF-8 inverse, and retain actual implementation review approval plus post-write verification. I correct the review advisory raw-call count to baseline 21 plus 357 equals 378; my hosted gates and benefit remain unaccepted.

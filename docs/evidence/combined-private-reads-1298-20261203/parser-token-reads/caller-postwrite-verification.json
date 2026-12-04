@@ -1,0 +1,17 @@
+{
+  "written_source_sha256": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9",
+  "manifest_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-inverse-dry-run.json",
+  "manifest_sha256": "271f790d623f7db80cb8c7072bde5294d81cc3c2d48a6d28db08336ecb1e56d2",
+  "reviewed_diff_path": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-implementation.diff.txt",
+  "reviewed_diff_sha256": "1f3b6feb71ebc01ac4424a164170a090c652d359e1b9908db6b6aa6fb9601fe7",
+  "source_recovered_byte_exactly": true,
+  "all_279_shadows_and_signatures_preserved": true,
+  "helper_call_occurrences": 378,
+  "residuals": {
+    "dotted": 9,
+    "shadow": 20
+  },
+  "product_diff_only_parser": true,
+  "native_execution": false,
+  "benefit_accepted": false
+}

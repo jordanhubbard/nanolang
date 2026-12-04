@@ -992,24 +992,24 @@ struct NameParseResult {
 }
 
 fn parse_qualified_name(p: Parser) -> NameParseResult {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return NameParseResult { p: p, name: "", ok: false }
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         if (!= tok.token_type (token_identifier)) {
             return NameParseResult { p: p, name: "", ok: false }
         } else {
             let mut name: string = tok.value
             let mut cur: Parser = (parser_advance p)
 
-            while (not (parser_is_at_end cur)) {
-                let td: LexerToken = (parser_current cur)
+            while (not (parser_token_read_at_end cur.tokens cur.position cur.token_count)) {
+                let td: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
                 if (== td.token_type (token_double_colon)) {
                     let p_dc: Parser = (parser_advance cur)
-                    if (parser_is_at_end p_dc) {
+                    if (parser_token_read_at_end p_dc.tokens p_dc.position p_dc.token_count) {
                         return NameParseResult { p: p_dc, name: name, ok: false }
                     } else {
-                        let tid: LexerToken = (parser_current p_dc)
+                        let tid: LexerToken = (parser_token_read_current p_dc.tokens p_dc.position p_dc.token_count)
                         if (!= tid.token_type (token_identifier)) {
                             return NameParseResult { p: p_dc, name: name, ok: false }
                         } else {
@@ -1046,24 +1046,24 @@ shadow parse_qualified_name {
  * position.
  */
 fn parse_call_name(p: Parser) -> NameParseResult {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return NameParseResult { p: p, name: "", ok: false }
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         if (!= tok.token_type (token_identifier)) {
             return NameParseResult { p: p, name: "", ok: false }
         } else {
             let mut name: string = tok.value
             let mut cur: Parser = (parser_advance p)
 
-            while (not (parser_is_at_end cur)) {
-                let td: LexerToken = (parser_current cur)
+            while (not (parser_token_read_at_end cur.tokens cur.position cur.token_count)) {
+                let td: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
                 if (== td.token_type (token_double_colon)) {
                     let p_dc: Parser = (parser_advance cur)
-                    if (parser_is_at_end p_dc) {
+                    if (parser_token_read_at_end p_dc.tokens p_dc.position p_dc.token_count) {
                         return NameParseResult { p: p_dc, name: name, ok: false }
                     } else {
-                        let tid: LexerToken = (parser_current p_dc)
+                        let tid: LexerToken = (parser_token_read_current p_dc.tokens p_dc.position p_dc.token_count)
                         if (!= tid.token_type (token_identifier)) {
                             return NameParseResult { p: p_dc, name: name, ok: false }
                         } else {
@@ -1075,10 +1075,10 @@ fn parse_call_name(p: Parser) -> NameParseResult {
                 } else {
                     if (== td.token_type (token_dot)) {
                         let p_dot: Parser = (parser_advance cur)
-                        if (parser_is_at_end p_dot) {
+                        if (parser_token_read_at_end p_dot.tokens p_dot.position p_dot.token_count) {
                             return NameParseResult { p: p_dot, name: name, ok: false }
                         } else {
-                            let tid: LexerToken = (parser_current p_dot)
+                            let tid: LexerToken = (parser_token_read_current p_dot.tokens p_dot.position p_dot.token_count)
                             if (!= tid.token_type (token_identifier)) {
                                 /* Do not consume tuple index (t.0) or invalid call target */
                                 return NameParseResult { p: cur, name: name, ok: true }
@@ -1160,8 +1160,8 @@ fn parse_row_type_string(p: Parser) -> TypeParseResult {
     let mut cur: Parser = (parser_expect p LexerTokenType.TOKEN_LBRACE)
     let mut text: string = "{"
     let mut names: array<string> = []
-    while (and (not cur.has_error) (== (parser_current cur).token_type LexerTokenType.TOKEN_IDENTIFIER)) {
-        let name: string = (parser_current cur).value
+    while (and (not cur.has_error) (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_IDENTIFIER)) {
+        let name: string = (parser_token_read_current cur.tokens cur.position cur.token_count).value
         let mut prior: int = 0
         while (< prior (array_length names)) {
             if (== name (at names prior)) { return TypeParseResult { p: (parser_with_error cur true), type_name: text, ok: false } }
@@ -1175,11 +1175,11 @@ fn parse_row_type_string(p: Parser) -> TypeParseResult {
         if (not field.ok) { return TypeParseResult { p: (parser_with_error field.p true), type_name: text, ok: false } }
         set text (+ text (+ name (+ ":" field.type_name)))
         set cur field.p
-        if (== (parser_current cur).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
+        if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
     }
-    if (== (parser_current cur).token_type LexerTokenType.TOKEN_BAR) {
+    if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_BAR) {
         set cur (parser_advance cur)
-        let variable: LexerToken = (parser_current cur)
+        let variable: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
         if (!= variable.token_type LexerTokenType.TOKEN_IDENTIFIER) { return TypeParseResult { p: (parser_with_error cur true), type_name: text, ok: false } }
         set text (+ text (+ "|" variable.value))
         set cur (parser_advance cur)
@@ -1206,13 +1206,13 @@ pub fn parser_row_field_types(spelling: string) -> RowTypeFields {
     if (or (not shape.ok) (not (parser_is_at_end shape.p))) { return RowTypeFields { ok: false, types: [] } }
     let mut fields: array<string> = []
     let mut cur: Parser = (parser_advance initial)
-    while (== (parser_current cur).token_type LexerTokenType.TOKEN_IDENTIFIER) {
+    while (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_IDENTIFIER) {
         set cur (parser_expect (parser_advance cur) LexerTokenType.TOKEN_COLON)
         let field: TypeParseResult = (parse_type_string cur)
         if (not field.ok) { return RowTypeFields { ok: false, types: [] } }
         set fields (array_push fields field.type_name)
         set cur field.p
-        if (== (parser_current cur).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
+        if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
     }
     return RowTypeFields { ok: true, types: fields }
 }
@@ -1226,18 +1226,18 @@ shadow parser_row_field_types {
 }
 
 fn parse_type_string(p: Parser) -> TypeParseResult {
-    if (not (parser_is_at_end p)) {
-        let first: LexerToken = (parser_current p)
+    if (not (parser_token_read_at_end p.tokens p.position p.token_count)) {
+        let first: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         if (== first.token_type LexerTokenType.TOKEN_AMPERSAND) {
             (println "I support borrow annotations only on named parameters until ownership lowering lands")
             return TypeParseResult { p: (parser_with_error p true), type_name: "", ok: false }
         }
     }
 
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return TypeParseResult { p: p, type_name: "", ok: false }
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         if (== tok.token_type LexerTokenType.TOKEN_LBRACE) { return (parse_row_type_string p) }
         if (not (is_type_start_token_type tok.token_type)) {
             return TypeParseResult { p: p, type_name: "", ok: false }
@@ -1255,8 +1255,8 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
                 } else {
                     set type_name (+ type_name "(")
                     let mut cur2: Parser = p2
-                    if (not (parser_is_at_end cur2)) {
-                        let maybe_rparen: LexerToken = (parser_current cur2)
+                    if (not (parser_token_read_at_end cur2.tokens cur2.position cur2.token_count)) {
+                        let maybe_rparen: LexerToken = (parser_token_read_current cur2.tokens cur2.position cur2.token_count)
                         if (== maybe_rparen.token_type (token_rparen)) {
                             /* No params */
                             set type_name (+ type_name ")")
@@ -1271,8 +1271,8 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
                             }
 
                             let mut parse_args_done: bool = false
-                            while (and (not (parser_is_at_end cur2)) (not parse_args_done)) {
-                                let tc: LexerToken = (parser_current cur2)
+                            while (and (not (parser_token_read_at_end cur2.tokens cur2.position cur2.token_count)) (not parse_args_done)) {
+                                let tc: LexerToken = (parser_token_read_current cur2.tokens cur2.position cur2.token_count)
                                 if (== tc.token_type (token_comma)) {
                                     set type_name (+ type_name ",")
                                     set cur2 (parser_advance cur2)
@@ -1323,8 +1323,8 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
                     set tcur arg1.p
                 }
 
-                while (not (parser_is_at_end tcur)) {
-                    let tc: LexerToken = (parser_current tcur)
+                while (not (parser_token_read_at_end tcur.tokens tcur.position tcur.token_count)) {
+                    let tc: LexerToken = (parser_token_read_current tcur.tokens tcur.position tcur.token_count)
                     if (== tc.token_type (token_comma)) {
                         set type_name (+ type_name ",")
                         set tcur (parser_advance tcur)
@@ -1364,11 +1364,11 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
 
             # I keep a module qualifier as part of the nominal type spelling.
             let mut qualified: bool = true
-            while (and qualified (not (parser_is_at_end cur))) {
-                if (== (parser_current cur).token_type (token_dot)) {
+            while (and qualified (not (parser_token_read_at_end cur.tokens cur.position cur.token_count))) {
+                if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type (token_dot)) {
                     set cur (parser_advance cur)
-                    if (parser_is_at_end cur) { return TypeParseResult { p: cur, type_name: type_name, ok: false } }
-                    let member: LexerToken = (parser_current cur)
+                    if (parser_token_read_at_end cur.tokens cur.position cur.token_count) { return TypeParseResult { p: cur, type_name: type_name, ok: false } }
+                    let member: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
                     if (!= member.token_type (token_identifier)) { return TypeParseResult { p: cur, type_name: type_name, ok: false } }
                     set type_name (+ type_name (+ "." member.value))
                     set cur (parser_advance cur)
@@ -1379,8 +1379,8 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
             if (== type_name "byte") { set type_name "u8" }
 
             /* Parse optional generic args: NSType<Arg1,Arg2> */
-            if (not (parser_is_at_end cur)) {
-                let tgen: LexerToken = (parser_current cur)
+            if (not (parser_token_read_at_end cur.tokens cur.position cur.token_count)) {
+                let tgen: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
                 if (== tgen.token_type (token_lt)) {
                     set type_name (+ type_name "<")
                     let mut cur2: Parser = (parser_advance cur)
@@ -1393,8 +1393,8 @@ fn parse_type_string(p: Parser) -> TypeParseResult {
                         set cur2 arg1.p
                     }
 
-                    while (not (parser_is_at_end cur2)) {
-                        let tc: LexerToken = (parser_current cur2)
+                    while (not (parser_token_read_at_end cur2.tokens cur2.position cur2.token_count)) {
+                        let tc: LexerToken = (parser_token_read_current cur2.tokens cur2.position cur2.token_count)
                         if (== tc.token_type (token_comma)) {
                             set type_name (+ type_name ",")
                             set cur2 (parser_advance cur2)
@@ -2510,8 +2510,8 @@ fn parse_union_construct(p: Parser, union_name: string, variant_name: string, st
     let mut field_value_types: array<int> = []
     let mut pcur: Parser = p
 
-    while (not (parser_is_at_end pcur)) {
-        let tok: LexerToken = (parser_current pcur)
+    while (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+        let tok: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
         if (== tok.token_type (token_rbrace)) {
             let p1: Parser = (parser_advance pcur)
             return (parser_store_union_construct p1 union_name variant_name field_names field_value_ids field_value_types field_count start_line start_column)
@@ -2533,10 +2533,10 @@ fn parse_union_construct(p: Parser, union_name: string, variant_name: string, st
                         set field_count (+ field_count 1)
                         set pcur p3
 
-                        if (parser_is_at_end pcur) {
+                        if (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count) {
                             return (parser_with_error pcur true)
                         } else {
-                            let tnext: LexerToken = (parser_current pcur)
+                            let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                             if (== tnext.token_type (token_comma)) {
                                 set pcur (parser_advance pcur)
                             } else {
@@ -2568,8 +2568,8 @@ fn parse_record_fields(p: Parser, struct_name: string, start_line: int, start_co
     let mut pcur: Parser = p
     
     /* Parse fields */
-    while (not (parser_is_at_end pcur)) {
-        let tcur: LexerToken = (parser_current pcur)
+    while (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+        let tcur: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
         if (== tcur.token_type (token_rbrace)) {
             /* End of struct literal */
             let p_final: Parser = (parser_advance pcur)
@@ -2581,10 +2581,10 @@ fn parse_record_fields(p: Parser, struct_name: string, start_line: int, start_co
                 let p1: Parser = (parser_advance pcur)  /* consume field name */
                 
                 /* Expect colon */
-                if (parser_is_at_end p1) {
+                if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                     return (parser_with_error p1 true)
                 } else {
-                    let t2: LexerToken = (parser_current p1)
+                    let t2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                     if (== t2.token_type (token_colon)) {
                         let p2: Parser = (parser_advance p1)  /* consume colon */
                         
@@ -2600,7 +2600,7 @@ fn parse_record_fields(p: Parser, struct_name: string, start_line: int, start_co
                             set pcur p3
                             
                             /* Check for comma or rbrace */
-                            let tnext: LexerToken = (parser_current pcur)
+                            let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                             if (== tnext.token_type (token_comma)) {
                                 set pcur (parser_advance pcur)
                             } else {
@@ -2643,14 +2643,14 @@ shadow parse_struct_literal {
 
 # I reserve the impossible field name '..' for one evaluated spread source.
 fn parse_record_spread(p: Parser) -> Parser {
-    let token: LexerToken = (parser_current p)
+    let token: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let mut cur: Parser = (parser_advance (parser_advance (parser_advance p)))
     set cur (parse_expression cur)
     if cur.has_error { return cur }
     let source_id: int = cur.last_expr_node_id
     let source_type: int = cur.last_expr_node_type
-    if (== (parser_current cur).token_type (token_comma)) { set cur (parser_advance cur) }
-    else { if (!= (parser_current cur).token_type (token_rbrace)) { return (parser_with_error cur true) } }
+    if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type (token_comma)) { set cur (parser_advance cur) }
+    else { if (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type (token_rbrace)) { return (parser_with_error cur true) } }
     return (parse_record_fields cur "" token.line token.column [".."] [source_id] [source_type])
 }
 shadow parse_record_spread {
@@ -2666,13 +2666,13 @@ shadow parse_record_spread {
 /* Parse cond expression: (cond ((test) val)+ (else default))
  * Converts to nested if-else during parsing */
 fn parse_cond_expression(p: Parser) -> Parser {
-    let tok: LexerToken = (parser_current p)
+    let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let p1: Parser = (parser_advance p)  /* consume '(' */
     
-    if (parser_is_at_end p1) {
+    if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
         return (parser_with_error p1 true)
     } else {
-        let tok2: LexerToken = (parser_current p1)
+        let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
         /* Verify 'cond' keyword */
         if (or (!= tok2.token_type (token_identifier)) (not (== tok2.value "cond"))) {
             return (parser_with_error p1 true)
@@ -2687,18 +2687,18 @@ fn parse_cond_expression(p: Parser) -> Parser {
 
 /* Helper: Parse cond clauses recursively */
 fn parse_cond_clauses(p: Parser, line: int, column: int) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         if (!= tok.token_type (token_lparen)) {
             return (parser_with_error p true)
         } else {
             let p1: Parser = (parser_advance p)  /* consume '(' */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 /* Check if else clause */
                 if (== tok2.token_type (token_else)) {
                     let p2: Parser = (parser_advance p1)  /* consume 'else' */
@@ -2770,8 +2770,8 @@ shadow parse_cond_clauses {
 fn parser_expect_match_arrow(p: Parser) -> Parser { return (parser_expect p (token_arrow)) }
 
 fn parse_match_guard(p: Parser) -> Parser {
-    if (parser_is_at_end p) { return (parser_with_node p -1 -1) }
-    if (!= (parser_current p).token_type (token_if)) { return (parser_with_node p -1 -1) }
+    if (parser_token_read_at_end p.tokens p.position p.token_count) { return (parser_with_node p -1 -1) }
+    if (!= (parser_token_read_current p.tokens p.position p.token_count).token_type (token_if)) { return (parser_with_node p -1 -1) }
     return (parse_expression (parser_advance p))
 }
 
@@ -2818,22 +2818,22 @@ shadow parser_expect_match_arrow {
 
 # I keep one arm and one guard for the complete alternative group.
 fn parse_match_alternatives(p: Parser) -> NameParseResult {
-    if (parser_is_at_end p) { return NameParseResult { p: (parser_with_error p true), name: "", ok: false } }
-    let first: LexerToken = (parser_current p)
+    if (parser_token_read_at_end p.tokens p.position p.token_count) { return NameParseResult { p: (parser_with_error p true), name: "", ok: false } }
+    let first: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     if (or (!= first.token_type (token_identifier)) (== first.value "_")) {
         return NameParseResult { p: (parser_with_error p true), name: "", ok: false }
     }
     let mut cur: Parser = (parser_advance p)
-    if (!= (parser_current cur).token_type LexerTokenType.TOKEN_BAR) {
+    if (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_BAR) {
         return NameParseResult { p: (parser_with_error cur true), name: "", ok: false }
     }
     let mut pattern: string = (+ "OR:" first.value)
-    while (and (not (parser_is_at_end cur)) (== (parser_current cur).token_type LexerTokenType.TOKEN_BAR)) {
+    while (and (not (parser_token_read_at_end cur.tokens cur.position cur.token_count)) (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_BAR)) {
         set cur (parser_advance cur)
-        if (or (parser_is_at_end cur) (!= (parser_current cur).token_type (token_identifier))) {
+        if (or (parser_token_read_at_end cur.tokens cur.position cur.token_count) (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type (token_identifier))) {
             return NameParseResult { p: (parser_with_error cur true), name: "", ok: false }
         }
-        set pattern (+ pattern (+ ":" (parser_current cur).value))
+        set pattern (+ pattern (+ ":" (parser_token_read_current cur.tokens cur.position cur.token_count).value))
         set cur (parser_advance cur)
     }
     return NameParseResult { p: cur, name: pattern, ok: true }
@@ -2879,7 +2879,7 @@ shadow parser_match_pattern_variants {
 
 /* Parse match expression: match expr { pattern => body, ... } */
 fn parse_match(p: Parser) -> Parser {
-    let tok: LexerToken = (parser_current p)
+    let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let p1: Parser = (parser_advance p)  /* consume 'match' */
     
     /* Parse matched expression */
@@ -2891,10 +2891,10 @@ fn parse_match(p: Parser) -> Parser {
         let scrutinee_type: int = p2.last_expr_node_type
 
         /* Expect lbrace */
-        if (parser_is_at_end p2) {
+        if (parser_token_read_at_end p2.tokens p2.position p2.token_count) {
             return (parser_with_error p2 true)
         } else {
-            let tok3: LexerToken = (parser_current p2)
+            let tok3: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
             if (!= tok3.token_type (token_lbrace)) {
                 return (parser_with_error p2 true)
             } else {
@@ -2907,8 +2907,8 @@ fn parse_match(p: Parser) -> Parser {
                 let mut arm_guard_types: array<int> = []
                 let mut arm_count: int = 0
 
-                while (not (parser_is_at_end pcur)) {
-                    let tcur: LexerToken = (parser_current pcur)
+                while (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+                    let tcur: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                     if (== tcur.token_type (token_rbrace)) {
                         let p_end: Parser = (parser_advance pcur)
                         return (parser_store_match p_end scrutinee_id scrutinee_type arm_variants arm_bindings arm_body_ids arm_body_types arm_guard_ids arm_guard_types arm_count tok.line tok.column)
@@ -2926,10 +2926,10 @@ fn parse_match(p: Parser) -> Parser {
                                 let guard_type: int = pguard.last_expr_node_type
                                 let p1e: Parser = (parser_expect_match_arrow pguard)
                                 if (parser_has_error p1e) { return p1e } else {
-                                    if (parser_is_at_end p1e) {
+                                    if (parser_token_read_at_end p1e.tokens p1e.position p1e.token_count) {
                                         return (parser_with_error p1e true)
                                     } else {
-                                        let tbody: LexerToken = (parser_current p1e)
+                                        let tbody: LexerToken = (parser_token_read_current p1e.tokens p1e.position p1e.token_count)
                                         if (== tbody.token_type (token_lbrace)) {
                                             let pbody: Parser = (parse_block p1e)
                                             if (parser_has_error pbody) {
@@ -2944,8 +2944,8 @@ fn parse_match(p: Parser) -> Parser {
                                                 set arm_count (+ arm_count 1)
                                                 set pcur pbody
 
-                                                if (not (parser_is_at_end pcur)) {
-                                                    let tnext: LexerToken = (parser_current pcur)
+                                                if (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+                                                    let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                                                     if (== tnext.token_type (token_comma)) {
                                                         set pcur (parser_advance pcur)
                                                     } else { (print "") }
@@ -2965,8 +2965,8 @@ fn parse_match(p: Parser) -> Parser {
                                                 set arm_count (+ arm_count 1)
                                                 set pcur pexpr
 
-                                                if (not (parser_is_at_end pcur)) {
-                                                    let tnext: LexerToken = (parser_current pcur)
+                                                if (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+                                                    let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                                                     if (== tnext.token_type (token_comma)) {
                                                         set pcur (parser_advance pcur)
                                                     } else { (print "") }
@@ -2982,10 +2982,10 @@ fn parse_match(p: Parser) -> Parser {
                                 let guard_type: int = pguard.last_expr_node_type
                                 let p1e: Parser = (parser_expect_match_arrow pguard)
                                 if (parser_has_error p1e) { return p1e } else {
-                                    if (parser_is_at_end p1e) {
+                                    if (parser_token_read_at_end p1e.tokens p1e.position p1e.token_count) {
                                         return (parser_with_error p1e true)
                                     } else {
-                                        let tbody: LexerToken = (parser_current p1e)
+                                        let tbody: LexerToken = (parser_token_read_current p1e.tokens p1e.position p1e.token_count)
                                         if (== tbody.token_type (token_lbrace)) {
                                             let pbody: Parser = (parse_block p1e)
                                             if (parser_has_error pbody) {
@@ -3000,8 +3000,8 @@ fn parse_match(p: Parser) -> Parser {
                                                 set arm_count (+ arm_count 1)
                                                 set pcur pbody
 
-                                                if (not (parser_is_at_end pcur)) {
-                                                    let tnext: LexerToken = (parser_current pcur)
+                                                if (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+                                                    let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                                                     if (== tnext.token_type (token_comma)) {
                                                         set pcur (parser_advance pcur)
                                                     } else { (print "") }
@@ -3021,8 +3021,8 @@ fn parse_match(p: Parser) -> Parser {
                                                 set arm_count (+ arm_count 1)
                                                 set pcur pexpr
 
-                                                if (not (parser_is_at_end pcur)) {
-                                                    let tnext: LexerToken = (parser_current pcur)
+                                                if (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+                                                    let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                                                     if (== tnext.token_type (token_comma)) {
                                                         set pcur (parser_advance pcur)
                                                     } else { (print "") }
@@ -3031,7 +3031,7 @@ fn parse_match(p: Parser) -> Parser {
                                         }
                                     }
                                 }
-                            } else if (== (parser_current p1a).token_type LexerTokenType.TOKEN_BAR) {
+                            } else if (== (parser_token_read_current p1a.tokens p1a.position p1a.token_count).token_type LexerTokenType.TOKEN_BAR) {
                                 let alternatives: NameParseResult = (parse_match_alternatives pcur)
                                 if (not alternatives.ok) { return alternatives.p }
                                 let guarded: Parser = (parse_match_guard alternatives.p)
@@ -3040,8 +3040,8 @@ fn parse_match(p: Parser) -> Parser {
                                 let guard_type: int = guarded.last_expr_node_type
                                 let after_arrow: Parser = (parser_expect_match_arrow guarded)
                                 if (parser_has_error after_arrow) { return after_arrow }
-                                if (parser_is_at_end after_arrow) { return (parser_with_error after_arrow true) }
-                                let block_body: bool = (== (parser_current after_arrow).token_type (token_lbrace))
+                                if (parser_token_read_at_end after_arrow.tokens after_arrow.position after_arrow.token_count) { return (parser_with_error after_arrow true) }
+                                let block_body: bool = (== (parser_token_read_current after_arrow.tokens after_arrow.position after_arrow.token_count).token_type (token_lbrace))
                                 let mut body: Parser = after_arrow
                                 if block_body {
                                     set body (parse_block after_arrow)
@@ -3057,15 +3057,15 @@ fn parse_match(p: Parser) -> Parser {
                                 set arm_guard_types (array_push arm_guard_types guard_type)
                                 set arm_count (+ arm_count 1)
                                 set pcur body
-                                if (and (not (parser_is_at_end pcur)) (== (parser_current pcur).token_type (token_comma))) {
+                                if (and (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) (== (parser_token_read_current pcur.tokens pcur.position pcur.token_count).token_type (token_comma))) {
                                     set pcur (parser_advance pcur)
                                 }
                             } else {
                                 /* Normal arm: VariantName(binding) => { body } */
                                 let p1b: Parser = (parser_expect p1a (token_lparen))
                                 if (parser_has_error p1b) { return p1b } else {
-                                    if (parser_is_at_end p1b) { return (parser_with_error p1b true) } else {
-                                        let tbind: LexerToken = (parser_current p1b)
+                                    if (parser_token_read_at_end p1b.tokens p1b.position p1b.token_count) { return (parser_with_error p1b true) } else {
+                                        let tbind: LexerToken = (parser_token_read_current p1b.tokens p1b.position p1b.token_count)
                                         if (and (!= tbind.token_type (token_identifier)) (!= tbind.token_type (token_rparen))) {
                                             return (parser_with_error p1b true)
                                         } else {
@@ -3083,10 +3083,10 @@ fn parse_match(p: Parser) -> Parser {
                                                 let p1e: Parser = (parser_expect_match_arrow pguard)
                                                 if (parser_has_error p1e) { return p1e } else {
                                                     /* Arm body: block (preferred) or expression */
-                                                    if (parser_is_at_end p1e) {
+                                                    if (parser_token_read_at_end p1e.tokens p1e.position p1e.token_count) {
                                                         return (parser_with_error p1e true)
                                                     } else {
-                                                        let tbody: LexerToken = (parser_current p1e)
+                                                        let tbody: LexerToken = (parser_token_read_current p1e.tokens p1e.position p1e.token_count)
                                                         if (== tbody.token_type (token_lbrace)) {
                                                             let pbody: Parser = (parse_block p1e)
                                                             if (parser_has_error pbody) {
@@ -3102,8 +3102,8 @@ fn parse_match(p: Parser) -> Parser {
                                                                 set pcur pbody
 
                                                                 /* Optional comma between arms */
-                                                                if (not (parser_is_at_end pcur)) {
-                                                                    let tnext: LexerToken = (parser_current pcur)
+                                                                if (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+                                                                    let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                                                                     if (== tnext.token_type (token_comma)) {
                                                                         set pcur (parser_advance pcur)
                                                                     } else { (print "") }
@@ -3124,8 +3124,8 @@ fn parse_match(p: Parser) -> Parser {
                                                                 set pcur pexpr
 
                                                                 /* Optional comma between arms */
-                                                                if (not (parser_is_at_end pcur)) {
-                                                                    let tnext: LexerToken = (parser_current pcur)
+                                                                if (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+                                                                    let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                                                                     if (== tnext.token_type (token_comma)) {
                                                                         set pcur (parser_advance pcur)
                                                                     } else { (print "") }
@@ -3176,10 +3176,10 @@ shadow parse_match {
 
 /* Parse primary expression: number, identifier, string, bool, or parenthesized */
 fn parse_primary(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
 
         # I retain the C seed's primary binding and synchronous scalar value.
         if (== tok.token_type LexerTokenType.TOKEN_AWAIT) {
@@ -3193,7 +3193,7 @@ fn parse_primary(p: Parser) -> Parser {
         if (and (== tok.token_type LexerTokenType.TOKEN_IDENTIFIER) (== tok.value "perform")) { return (parse_effect_perform p false) }
         if (and (== tok.token_type LexerTokenType.TOKEN_LPAREN) (== (parser_peek p 1) LexerTokenType.TOKEN_IDENTIFIER)) {
             let operand: Parser = (parser_advance p)
-            if (== (parser_current operand).value "perform") { return (parse_effect_perform operand true) }
+            if (== (parser_token_read_current operand.tokens operand.position operand.token_count).value "perform") { return (parse_effect_perform operand true) }
         }
 
         if (== tok.token_type (token_if)) { return (parse_if_statement p) }
@@ -3214,8 +3214,8 @@ fn parse_primary(p: Parser) -> Parser {
                         if (not concrete.ok) { return (parser_with_error concrete.p true) }
                         let after_dot: Parser = (parser_expect concrete.p (token_dot))
                         if (parser_has_error after_dot) { return after_dot }
-                        if (parser_is_at_end after_dot) { return (parser_with_error after_dot true) }
-                        let variant: LexerToken = (parser_current after_dot)
+                        if (parser_token_read_at_end after_dot.tokens after_dot.position after_dot.token_count) { return (parser_with_error after_dot true) }
+                        let variant: LexerToken = (parser_token_read_current after_dot.tokens after_dot.position after_dot.token_count)
                         if (!= variant.token_type (token_identifier)) { return (parser_with_error after_dot true) }
                         let fields: Parser = (parser_expect (parser_advance after_dot) (token_lbrace))
                         if (parser_has_error fields) { return fields }
@@ -3228,22 +3228,22 @@ fn parse_primary(p: Parser) -> Parser {
         if (== tok.token_type LexerTokenType.TOKEN_AMPERSAND) {
             let mut cur: Parser = (parser_advance p)
             let mut mode: int = 1
-            if (not (parser_is_at_end cur)) {
-                let next: LexerToken = (parser_current cur)
+            if (not (parser_token_read_at_end cur.tokens cur.position cur.token_count)) {
+                let next: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
                 if (== next.token_type (token_mut)) { set mode 2 set cur (parser_advance cur) }
             }
             let named: Parser = (parser_store_identifier cur "<borrow>" tok.line tok.column)
             let function_id: int = named.last_expr_node_id
             let mut operand: Parser = (parse_primary named)
             if (parser_has_error operand) { return operand }
-            while (and (not (parser_is_at_end operand)) (== (parser_current operand).token_type LexerTokenType.TOKEN_DOT)) {
-                let dot: LexerToken = (parser_current operand)
+            while (and (not (parser_token_read_at_end operand.tokens operand.position operand.token_count)) (== (parser_token_read_current operand.tokens operand.position operand.token_count).token_type LexerTokenType.TOKEN_DOT)) {
+                let dot: LexerToken = (parser_token_read_current operand.tokens operand.position operand.token_count)
                 let field_parser: Parser = (parser_advance operand)
-                if (or (parser_is_at_end field_parser) (!= (parser_current field_parser).token_type (token_identifier))) {
+                if (or (parser_token_read_at_end field_parser.tokens field_parser.position field_parser.token_count) (!= (parser_token_read_current field_parser.tokens field_parser.position field_parser.token_count).token_type (token_identifier))) {
                     (println "I require a named record field in a borrowed place")
                     return (parser_with_error field_parser true)
                 }
-                let field: LexerToken = (parser_current field_parser)
+                let field: LexerToken = (parser_token_read_current field_parser.tokens field_parser.position field_parser.token_count)
                 set operand (parser_store_field_access (parser_advance field_parser) operand.last_expr_node_id operand.last_expr_node_type field.value dot.line dot.column)
             }
             let arg_start: int = (list_ASTStmtRef_length operand.call_args)
@@ -3283,8 +3283,8 @@ fn parse_primary(p: Parser) -> Parser {
         /* cond expression: (cond ((test1) val1) ((test2) val2) (else default)) */
         if (== tok.token_type (token_lparen)) {
             let p_lookahead: Parser = (parser_advance p)  /* consume '(' */
-            if (not (parser_is_at_end p_lookahead)) {
-                let tok_next: LexerToken = (parser_current p_lookahead)
+            if (not (parser_token_read_at_end p_lookahead.tokens p_lookahead.position p_lookahead.token_count)) {
+                let tok_next: LexerToken = (parser_token_read_current p_lookahead.tokens p_lookahead.position p_lookahead.token_count)
                 if (and (== tok_next.token_type (token_identifier)) (== tok_next.value "cond")) {
                     /* This is a cond expression */
                     return (parse_cond_expression p)
@@ -3307,8 +3307,8 @@ fn parse_primary(p: Parser) -> Parser {
             let mut pcur: Parser = p1
             
             /* Parse array elements */
-            while (not (parser_is_at_end pcur)) {
-                let tcur: LexerToken = (parser_current pcur)
+            while (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) {
+                let tcur: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                 if (== tcur.token_type (token_rbracket)) {
                     /* End of array */
                     let p2: Parser = (parser_advance pcur)
@@ -3326,7 +3326,7 @@ fn parse_primary(p: Parser) -> Parser {
                         set pcur pelem
                         
                         /* Check for comma */
-                        let tnext: LexerToken = (parser_current pcur)
+                        let tnext: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                         if (== tnext.token_type (token_comma)) {
                             set pcur (parser_advance pcur)
                         } else {
@@ -3359,10 +3359,10 @@ fn parse_primary(p: Parser) -> Parser {
             /* grammar { body } — desugars to (peg2_compile "body") */
             if (== tok.token_type (token_grammar)) {
                 let p1: Parser = (parser_advance p)  /* consume 'grammar' */
-                if (parser_is_at_end p1) {
+                if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                     return (parser_with_error p1 true)
                 } else {
-                    let body_tok: LexerToken = (parser_current p1)
+                    let body_tok: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                     if (!= body_tok.token_type (token_string)) {
                         return (parser_with_error p1 true)
                     } else {
@@ -3405,8 +3405,8 @@ fn parse_primary(p: Parser) -> Parser {
                             let name: string = name_res.name
                             let p_after_name: Parser = name_res.p
 
-                            if (not (parser_is_at_end p_after_name)) {
-                                let tnext: LexerToken = (parser_current p_after_name)
+                            if (not (parser_token_read_at_end p_after_name.tokens p_after_name.position p_after_name.token_count)) {
+                                let tnext: LexerToken = (parser_token_read_current p_after_name.tokens p_after_name.position p_after_name.token_count)
                                 if (and (== tnext.token_type (token_lbrace)) (not (parser_brace_starts_statement p_after_name))) {
                                     /* Struct literal: NSType { field: value, ... } */
                                     /* Only if name looks like a type (starts with uppercase) */
@@ -3432,10 +3432,10 @@ fn parse_primary(p: Parser) -> Parser {
                         if (== tok.token_type (token_lparen)) {
                             let p1: Parser = (parser_advance p)  /* consume '(' */
 
-                            if (parser_is_at_end p1) {
+                            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                                 return (parser_with_error p1 true)
                             } else {
-                                let tok2: LexerToken = (parser_current p1)
+                                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
 
                                 /* Prefix binary operator call: (+ a b), (== a b), (and a b) */
                                 if (is_binary_op tok2.token_type) {
@@ -3450,8 +3450,8 @@ fn parse_primary(p: Parser) -> Parser {
                                         let left_type: int = p_left.last_expr_node_type
 
                                         /* Check for unary operator: (- expr) with only one operand */
-                                        if (not (parser_is_at_end p_left)) {
-                                            let peek_tok: LexerToken = (parser_current p_left)
+                                        if (not (parser_token_read_at_end p_left.tokens p_left.position p_left.token_count)) {
+                                            let peek_tok: LexerToken = (parser_token_read_current p_left.tokens p_left.position p_left.token_count)
                                             if (== peek_tok.token_type (token_rparen)) {
                                                 /* Unary: (- expr) -> (- 0 expr) */
                                                 if (== op_type (token_minus)) {
@@ -3510,8 +3510,8 @@ fn parse_primary(p: Parser) -> Parser {
                                                 let p_after_name: Parser = name_res.p
 
                                                 /* Check if this is actually a tuple literal (identifier followed by comma) */
-                                                if (not (parser_is_at_end p_after_name)) {
-                                                    let tok_peek: LexerToken = (parser_current p_after_name)
+                                                if (not (parser_token_read_at_end p_after_name.tokens p_after_name.position p_after_name.token_count)) {
+                                                    let tok_peek: LexerToken = (parser_token_read_current p_after_name.tokens p_after_name.position p_after_name.token_count)
                                                     if (== tok_peek.token_type (token_comma)) {
                                                         /* Tuple literal: (ident, expr, ...) */
                                                         let p_id: Parser = (parser_store_identifier p_after_name func_name tok2.line tok2.column)
@@ -3522,8 +3522,8 @@ fn parse_primary(p: Parser) -> Parser {
                                                         set elem_types (array_push elem_types p_id.last_expr_node_type)
                                                         let mut ptup: Parser = (parser_advance p_id) /* consume ',' */
 
-                                                        while (not (parser_is_at_end ptup)) {
-                                                            let ttup: LexerToken = (parser_current ptup)
+                                                        while (not (parser_token_read_at_end ptup.tokens ptup.position ptup.token_count)) {
+                                                            let ttup: LexerToken = (parser_token_read_current ptup.tokens ptup.position ptup.token_count)
                                                             if (== ttup.token_type (token_rparen)) {
                                                                 let p_end: Parser = (parser_advance ptup)
                                                                 return (parser_store_tuple_literal p_end elem_ids elem_types elem_count tok.line tok.column)
@@ -3537,7 +3537,7 @@ fn parse_primary(p: Parser) -> Parser {
                                                                     set elem_count (+ elem_count 1)
                                                                     set ptup pelem
 
-                                                                    let tnext: LexerToken = (parser_current ptup)
+                                                                    let tnext: LexerToken = (parser_token_read_current ptup.tokens ptup.position ptup.token_count)
                                                                     if (== tnext.token_type (token_comma)) {
                                                                         set ptup (parser_advance ptup)
                                                                     } else {
@@ -3557,8 +3557,8 @@ fn parse_primary(p: Parser) -> Parser {
                                                 } else { (print "") }
 
                                                 /* Check if this is a struct literal in parentheses: (StructName { field: val }) */
-                                                if (not (parser_is_at_end p_after_name)) {
-                                                    let tok_peek2: LexerToken = (parser_current p_after_name)
+                                                if (not (parser_token_read_at_end p_after_name.tokens p_after_name.position p_after_name.token_count)) {
+                                                    let tok_peek2: LexerToken = (parser_token_read_current p_after_name.tokens p_after_name.position p_after_name.token_count)
                                                     if (== tok_peek2.token_type (token_lbrace)) {
                                                         let first_char: int = (char_at func_name 0)
                                                         if (and (>= first_char 65) (<= first_char 90)) {
@@ -3596,8 +3596,8 @@ fn parse_primary(p: Parser) -> Parser {
                                                 /* Parse arguments until ')' */
                                                 let mut arg_count: int = 0
                                                 let mut pcur: Parser = p2
-                                                while (and (not (parser_is_at_end pcur)) (not (parser_has_error pcur))) {
-                                                    let tcur: LexerToken = (parser_current pcur)
+                                                while (and (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) (not (parser_has_error pcur))) {
+                                                    let tcur: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                                                     if (== tcur.token_type (token_rparen)) {
                                                         let p4: Parser = (parser_advance pcur)
                                                         /* Set arg_start to current end of call_args,
@@ -3639,7 +3639,7 @@ fn parse_primary(p: Parser) -> Parser {
                                                 return p2
                                             } else {
                                                 /* Check for tuple (comma) vs paren expression (rparen) */
-                                                let tok_after: LexerToken = (parser_current p2)
+                                                let tok_after: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
                                                 if (== tok_after.token_type (token_comma)) {
                                                     /* Tuple literal: (expr, expr, ...) */
                                                     let mut elem_ids: array<int> = []
@@ -3649,8 +3649,8 @@ fn parse_primary(p: Parser) -> Parser {
                                                     set elem_types (array_push elem_types p2.last_expr_node_type)
                                                     let mut ptup: Parser = (parser_advance p2) /* consume ',' */
 
-                                                    while (not (parser_is_at_end ptup)) {
-                                                        let ttup: LexerToken = (parser_current ptup)
+                                                    while (not (parser_token_read_at_end ptup.tokens ptup.position ptup.token_count)) {
+                                                        let ttup: LexerToken = (parser_token_read_current ptup.tokens ptup.position ptup.token_count)
                                                         if (== ttup.token_type (token_rparen)) {
                                                             let p_end: Parser = (parser_advance ptup)
                                                             return (parser_store_tuple_literal p_end elem_ids elem_types elem_count tok.line tok.column)
@@ -3664,7 +3664,7 @@ fn parse_primary(p: Parser) -> Parser {
                                                                 set elem_count (+ elem_count 1)
                                                                 set ptup pelem
 
-                                                                let tnext: LexerToken = (parser_current ptup)
+                                                                let tnext: LexerToken = (parser_token_read_current ptup.tokens ptup.position ptup.token_count)
                                                                 if (== tnext.token_type (token_comma)) {
                                                                     set ptup (parser_advance ptup)
                                                                 } else {
@@ -3698,8 +3698,8 @@ fn parse_primary(p: Parser) -> Parser {
                                                         let mut arg_types: array<int> = []
                                                         let mut arg_count: int = 0
                                                         let mut pcur: Parser = p2
-                                                        while (and (not (parser_is_at_end pcur)) (not (parser_has_error pcur))) {
-                                                            let tcur: LexerToken = (parser_current pcur)
+                                                        while (and (not (parser_token_read_at_end pcur.tokens pcur.position pcur.token_count)) (not (parser_has_error pcur))) {
+                                                            let tcur: LexerToken = (parser_token_read_current pcur.tokens pcur.position pcur.token_count)
                                                             if (== tcur.token_type (token_rparen)) {
                                                                 let p4: Parser = (parser_advance pcur)
                                                                 let arg_start: int = (list_ASTStmtRef_length p4.call_args)
@@ -3872,7 +3872,7 @@ fn parse_parenthesized_head(p: Parser) -> Parser {
         if (not (parser_is_at_end name.p)) {
             if (== (parser_current name.p).token_type (token_lbrace)) {
                 if (literal_type_spelling name.name) {
-                    let start: LexerToken = (parser_current p)
+                    let start: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
                     return (parse_named_literal (parser_advance name.p) name.name start.line start.column)
                 }
             }
@@ -3943,10 +3943,10 @@ fn parse_expression_recursive(p: Parser, left_parsed: bool) -> Parser {
     if (parser_has_error p) {
         return p
     } else {
-        if (parser_is_at_end p) {
+        if (parser_token_read_at_end p.tokens p.position p.token_count) {
             return p
         } else {
-            let tok: LexerToken = (parser_current p)
+            let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
             
             if (is_binary_op tok.token_type) {
                 /* Found binary operator - need left side already parsed */
@@ -3991,19 +3991,19 @@ fn parse_expression_recursive(p: Parser, left_parsed: bool) -> Parser {
                     let mut done: bool = false
                     
                     while (not done) {
-                        if (parser_is_at_end p_postfix) {
+                        if (parser_token_read_at_end p_postfix.tokens p_postfix.position p_postfix.token_count) {
                             set done true
                         } else {
-                            let tok_post: LexerToken = (parser_current p_postfix)
+                            let tok_post: LexerToken = (parser_token_read_current p_postfix.tokens p_postfix.position p_postfix.token_count)
                             
                             if (== tok_post.token_type (token_dot)) {
                                 /* Field access: obj.field */
                                 let p_dot: Parser = (parser_advance p_postfix)
                                 
-                                if (parser_is_at_end p_dot) {
+                                if (parser_token_read_at_end p_dot.tokens p_dot.position p_dot.token_count) {
                                     set done true
                                 } else {
-                                    let tok_field: LexerToken = (parser_current p_dot)
+                                    let tok_field: LexerToken = (parser_token_read_current p_dot.tokens p_dot.position p_dot.token_count)
                                     
                                     if (== tok_field.token_type (token_number)) {
                                         /* Tuple index: t.0 */
@@ -4019,8 +4019,8 @@ fn parse_expression_recursive(p: Parser, left_parsed: bool) -> Parser {
                                         
                                         /* Check for union construction: NSType.Variant{...} */
                                         /* Only treat as union construction if object is a type name (starts with uppercase) */
-                                        if (not (parser_is_at_end p_field)) {
-                                            let tok_brace: LexerToken = (parser_current p_field)
+                                        if (not (parser_token_read_at_end p_field.tokens p_field.position p_field.token_count)) {
+                                            let tok_brace: LexerToken = (parser_token_read_current p_field.tokens p_field.position p_field.token_count)
                                             let obj_id: int = p_postfix.last_expr_node_id
                                             let obj_type: int = p_postfix.last_expr_node_type
                                             
@@ -5949,17 +5949,17 @@ shadow parser_mark_owned {
 }
 
 fn parse_owned_pattern(p: Parser, stmts: List<ASTStmtRef>) -> Parser {
-    let start: LexerToken = (parser_current p)
+    let start: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let mut cursor: Parser = (parser_advance p)
     let mut is_mut: bool = false
     if (== (parser_peek cursor 0) (token_mut)) { set is_mut true set cursor (parser_advance cursor) }
-    let type_token: LexerToken = (parser_current cursor)
+    let type_token: LexerToken = (parser_token_read_current cursor.tokens cursor.position cursor.token_count)
     let mut pattern_type: string = type_token.value
     set cursor (parser_advance cursor)
     while (== (parser_peek cursor 0) (token_dot)) {
         set cursor (parser_advance cursor)
         if (!= (parser_peek cursor 0) (token_identifier)) { return (parser_with_error cursor true) }
-        let part: LexerToken = (parser_current cursor)
+        let part: LexerToken = (parser_token_read_current cursor.tokens cursor.position cursor.token_count)
         set pattern_type (+ (+ pattern_type ".") part.value)
         set cursor (parser_advance cursor)
     }
@@ -5967,7 +5967,7 @@ fn parse_owned_pattern(p: Parser, stmts: List<ASTStmtRef>) -> Parser {
     let mut names: array<string> = []
     while (and (not (parser_has_error cursor)) (!= (parser_peek cursor 0) (token_rbrace))) {
         if (!= (parser_peek cursor 0) (token_identifier)) { return (parser_with_error cursor true) }
-        let name: LexerToken = (parser_current cursor)
+        let name: LexerToken = (parser_token_read_current cursor.tokens cursor.position cursor.token_count)
         set names (array_push names name.value)
         set cursor (parser_advance cursor)
         if (!= (parser_peek cursor 0) (token_rbrace)) { set cursor (parser_expect cursor (token_comma)) }
@@ -6025,8 +6025,8 @@ fn parse_block_recursive(p: Parser, stmts: List<ASTStmtRef>, start_line: int, st
         if (parser_starts_owned_pattern cursor) {
             set cursor (parse_owned_pattern cursor stmts)
         } else {
-            if (parser_is_at_end cursor) { return (parser_with_error cursor true) }
-            let tok: LexerToken = (parser_current cursor)
+            if (parser_token_read_at_end cursor.tokens cursor.position cursor.token_count) { return (parser_with_error cursor true) }
+            let tok: LexerToken = (parser_token_read_current cursor.tokens cursor.position cursor.token_count)
 
             if (== tok.token_type (token_rbrace)) {
                 /* End of block */
@@ -6049,8 +6049,8 @@ fn parse_block_recursive(p: Parser, stmts: List<ASTStmtRef>, start_line: int, st
                 /* Check for 'mut' — current token of p_let is first token after 'let' */
                 let mut is_mut: bool = false
                 let mut p_after_let: Parser = p_let
-                if (not (parser_is_at_end p_let)) {
-                    let tok_after_let: LexerToken = (parser_current p_let)
+                if (not (parser_token_read_at_end p_let.tokens p_let.position p_let.token_count)) {
+                    let tok_after_let: LexerToken = (parser_token_read_current p_let.tokens p_let.position p_let.token_count)
                     if (== tok_after_let.token_type (token_mut)) {
                         set is_mut true
                         set p_after_let (parser_advance p_let)
@@ -6078,10 +6078,10 @@ fn parse_block_recursive(p: Parser, stmts: List<ASTStmtRef>, start_line: int, st
 }
 
 fn parse_block(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         if (== tok.token_type (token_lbrace)) {
             let p1: Parser = (parser_advance p)  /* consume '{' */
@@ -6237,8 +6237,8 @@ fn parse_unsafe_block_recursive(p: Parser, stmts: List<ASTStmtRef>, start_line: 
         if (parser_starts_owned_pattern cursor) {
             set cursor (parse_owned_pattern cursor stmts)
         } else {
-            if (parser_is_at_end cursor) { return (parser_with_error cursor true) }
-            let tok: LexerToken = (parser_current cursor)
+            if (parser_token_read_at_end cursor.tokens cursor.position cursor.token_count) { return (parser_with_error cursor true) }
+            let tok: LexerToken = (parser_token_read_current cursor.tokens cursor.position cursor.token_count)
 
             if (== tok.token_type (token_rbrace)) {
                 let closed: Parser = (parser_advance cursor)
@@ -6286,16 +6286,16 @@ shadow parse_unsafe_block_recursive {
 
 /* Parse unsafe block: unsafe { statements } */
 fn parse_unsafe_block(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         if (== tok.token_type (token_unsafe)) {
             let p1: Parser = (parser_advance p)  /* consume 'unsafe' */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 if (== tok2.token_type (token_lbrace)) {
                     let p2: Parser = (parser_advance p1)  /* consume '{' */
                     let stmts: List<ASTStmtRef> = (list_ASTStmtRef_new)
@@ -6320,18 +6320,18 @@ shadow parse_let_body {
 /* Helper: Parse let statement body after 'let' [mut] */
 fn parse_let_body(p: Parser, is_mut: bool, start_line: int, start_column: int) -> Parser {
     /* Parse identifier (variable name) */
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         if (== tok.token_type (token_identifier)) {
             let name: string = tok.value
             let p1: Parser = (parser_advance p)  /* consume identifier */
 
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let peek: LexerToken = (parser_current p1)
+                let peek: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 /* Type-inferred form: let x = expr  (no colon or type) */
                 if (== peek.token_type (token_assign)) {
                     let p4: Parser = (parser_advance p1)  /* consume '=' */
@@ -6399,16 +6399,16 @@ fn parse_tuple_destructure(p: Parser, stmts: List<ASTStmtRef>, is_mut: bool, lin
     let mut p_cur: Parser = p1
     let mut done_names: bool = false
 
-    while (and (not done_names) (not (parser_is_at_end p_cur))) {
-        let tok: LexerToken = (parser_current p_cur)
+    while (and (not done_names) (not (parser_token_read_at_end p_cur.tokens p_cur.position p_cur.token_count))) {
+        let tok: LexerToken = (parser_token_read_current p_cur.tokens p_cur.position p_cur.token_count)
         if (== tok.token_type (token_identifier)) {
             (list_string_push names tok.value)
             set p_cur (parser_advance p_cur)
             /* Check for comma or closing paren */
-            if (parser_is_at_end p_cur) {
+            if (parser_token_read_at_end p_cur.tokens p_cur.position p_cur.token_count) {
                 set done_names true
             } else {
-                let sep: LexerToken = (parser_current p_cur)
+                let sep: LexerToken = (parser_token_read_current p_cur.tokens p_cur.position p_cur.token_count)
                 if (== sep.token_type (token_comma)) {
                     set p_cur (parser_advance p_cur)  /* consume ',' */
                 } else {
@@ -6480,19 +6480,19 @@ shadow parse_tuple_destructure {
 
 /* Parse let statement: let [mut] name: type = expression */
 fn parse_let_statement(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         if (== tok.token_type (token_let)) {
             let p1: Parser = (parser_advance p)  /* consume 'let' */
             
             /* Check for 'mut' */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 
                 if (== tok2.token_type (token_mut)) {
                     /* Has 'mut' keyword */
@@ -6515,10 +6515,10 @@ shadow parse_let_statement {
 
 /* Parse if statement: if (expression) { statements } [else { statements }] */
 fn parse_if_statement(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         if (== tok.token_type (token_if)) {
             let p1: Parser = (parser_advance p)  /* consume 'if' */
@@ -6538,18 +6538,18 @@ fn parse_if_statement(p: Parser) -> Parser {
                     let then_body_id: int = p3.last_expr_node_id
 
                     /* Check for 'else' */
-                    if (parser_is_at_end p3) {
+                    if (parser_token_read_at_end p3.tokens p3.position p3.token_count) {
                         return (parser_store_if p3 condition_id condition_type then_body_id -1 tok.line tok.column)
                     } else {
-                        let tok2: LexerToken = (parser_current p3)
+                        let tok2: LexerToken = (parser_token_read_current p3.tokens p3.position p3.token_count)
                         if (== tok2.token_type (token_else)) {
                             let p4: Parser = (parser_advance p3)  /* consume 'else' */
                             
                             /* Check if this is 'else if' or 'else { block }' */
-                            if (parser_is_at_end p4) {
+                            if (parser_token_read_at_end p4.tokens p4.position p4.token_count) {
                                 return (parser_with_error p4 true)
                             } else {
-                                let tok3: LexerToken = (parser_current p4)
+                                let tok3: LexerToken = (parser_token_read_current p4.tokens p4.position p4.token_count)
                                 let mut p5: Parser = p4
                                 if (== tok3.token_type (token_if)) {
                                     /* else if - parse as if statement, then wrap in a block
@@ -6605,10 +6605,10 @@ shadow parse_if_statement {
 
 /* Parse while statement: while (expression) { statements } */
 fn parse_while_statement(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         if (== tok.token_type (token_while)) {
             let p1: Parser = (parser_advance p)  /* consume 'while' */
@@ -6640,21 +6640,21 @@ shadow parse_while_statement {
 
 /* Parse return statement: return [expression] */
 fn parse_return_statement(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         if (== tok.token_type (token_return)) {
             let p1: Parser = (parser_advance p)  /* consume 'return' */
             
             /* Check if there's an expression */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_store_return p1 -1 -1 tok.line tok.column)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 /* If next token is '}' or end, no expression */
-                if (or (== tok2.token_type (token_rbrace)) (parser_is_at_end p1)) {
+                if (or (== tok2.token_type (token_rbrace)) (parser_token_read_at_end p1.tokens p1.position p1.token_count)) {
                     return (parser_store_return p1 -1 -1 tok.line tok.column)
                 } else {
                     /* Parse expression */
@@ -6680,10 +6680,10 @@ shadow parse_return_statement {
 
 /* Parse assert statement: assert expression */
 fn parse_assert_statement(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         let p1: Parser = (parser_advance p)  /* consume 'assert' */
         let p2: Parser = (parse_expression p1)
         if (parser_has_error p2) {
@@ -6702,27 +6702,27 @@ shadow parse_assert_statement {
 
 /* Parse for statement: for varname in expression { body } */
 fn parse_for_statement(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         if (== tok.token_type (token_for)) {
             let p1: Parser = (parser_advance p)  /* consume 'for' */
             
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 if (== tok2.token_type (token_identifier)) {
                     let var_name: string = tok2.value
                     let p2: Parser = (parser_advance p1)  /* consume identifier */
                     
                     /* Expect 'in' keyword */
-                    if (parser_is_at_end p2) {
+                    if (parser_token_read_at_end p2.tokens p2.position p2.token_count) {
                         return (parser_with_error p2 true)
                     } else {
-                        let tok3: LexerToken = (parser_current p2)
+                        let tok3: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
                         if (== tok3.token_type (token_in)) {
                             let p3: Parser = (parser_advance p2)  /* consume 'in' */
                             
@@ -6896,12 +6896,12 @@ shadow parser_mark_par {
 
 # I preserve the group so typechecking can reject sibling dependencies.
 fn parse_legacy_par(p: Parser) -> Parser {
-    let token: LexerToken = (parser_current p)
+    let token: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let mut cursor: Parser = (parser_advance (parser_advance (parser_advance p)))
     let statements: List<ASTStmtRef> = (list_ASTStmtRef_new)
-    while (!= (parser_current cursor).token_type LexerTokenType.TOKEN_IN) {
-        if (or (parser_has_error cursor) (parser_is_at_end cursor)) { return (parser_with_error cursor true) }
-        let name: LexerToken = (parser_current cursor)
+    while (!= (parser_token_read_current cursor.tokens cursor.position cursor.token_count).token_type LexerTokenType.TOKEN_IN) {
+        if (or (parser_has_error cursor) (parser_token_read_at_end cursor.tokens cursor.position cursor.token_count)) { return (parser_with_error cursor true) }
+        let name: LexerToken = (parser_token_read_current cursor.tokens cursor.position cursor.token_count)
         if (!= name.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cursor true) }
         set cursor (parser_expect (parser_advance cursor) LexerTokenType.TOKEN_ASSIGN)
         if (parser_has_error cursor) { return cursor }
@@ -6958,25 +6958,25 @@ shadow parse_named_function {
 }
 
 fn parse_statement(p: Parser) -> Parser {
-    if (and (== (parser_current p).token_type LexerTokenType.TOKEN_FN) (== (parser_peek p 1) LexerTokenType.TOKEN_IDENTIFIER)) { return (parse_named_function p) }
-    if (and (== (parser_current p).token_type LexerTokenType.TOKEN_IDENTIFIER) (and (== (parser_current p).value "flow") (== (parser_peek p 1) LexerTokenType.TOKEN_LBRACE))) {
+    if (and (== (parser_token_read_current p.tokens p.position p.token_count).token_type LexerTokenType.TOKEN_FN) (== (parser_peek p 1) LexerTokenType.TOKEN_IDENTIFIER)) { return (parse_named_function p) }
+    if (and (== (parser_token_read_current p.tokens p.position p.token_count).token_type LexerTokenType.TOKEN_IDENTIFIER) (and (== (parser_token_read_current p.tokens p.position p.token_count).value "flow") (== (parser_peek p 1) LexerTokenType.TOKEN_LBRACE))) {
         return (parser_mark_passive (parse_block (parser_advance p)) true)
     }
-    if (== (parser_current p).token_type LexerTokenType.TOKEN_PAR) {
+    if (== (parser_token_read_current p.tokens p.position p.token_count).token_type LexerTokenType.TOKEN_PAR) {
         if (and (== (parser_peek p 1) LexerTokenType.TOKEN_MINUS) (== (parser_peek p 2) LexerTokenType.TOKEN_LET)) {
             return (parse_legacy_par p)
         }
         return (parser_mark_par (parse_block (parser_advance p)))
     }
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         # I reserve only the bare statement spelling; prefix calls keep their binding.
         if (and (== tok.token_type LexerTokenType.TOKEN_IDENTIFIER) (or (== tok.value "print") (== tok.value "println"))) {
             let operand: Parser = (parser_advance p)
-            if (parser_is_at_end operand) { return (parser_with_error operand true) }
+            if (parser_token_read_at_end operand.tokens operand.position operand.token_count) { return (parser_with_error operand true) }
             let value: Parser = (parse_expression operand)
             if (parser_has_error value) { return value }
             if (or (<= value.position operand.position) (< value.last_expr_node_id 0)) { return (parser_with_error value true) }
@@ -6996,17 +6996,17 @@ fn parse_statement(p: Parser) -> Parser {
             if (== tok.token_type (token_set)) {
                 /* Parse set statement: set varname expr */
                 let p1: Parser = (parser_advance p)  /* consume 'set' */
-                if (parser_is_at_end p1) {
+                if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                     return (parser_with_error p1 true)
                 } else {
-                    let tok2: LexerToken = (parser_current p1)
+                    let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                     if (== tok2.token_type (token_identifier)) {
                         let var_name: string = tok2.value
                         let mut p2: Parser = (parser_advance p1)  /* consume identifier */
                         let mut field_name: string = ""
-                        if (== (parser_current p2).token_type LexerTokenType.TOKEN_DOT) {
+                        if (== (parser_token_read_current p2.tokens p2.position p2.token_count).token_type LexerTokenType.TOKEN_DOT) {
                             set p2 (parser_advance p2)
-                            let field: LexerToken = (parser_current p2)
+                            let field: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
                             if (!= field.token_type (token_identifier)) { return (parser_with_error p2 true) }
                             set field_name field.value
                             set p2 (parser_advance p2)
@@ -8123,13 +8123,13 @@ struct ParamParseResult {
 
 # I retain the annotation without claiming a runtime reference representation.
 fn parse_parameter_type(p: Parser) -> TypeParseResult {
-    if (parser_is_at_end p) { return (parse_type_string p) }
-    let first: LexerToken = (parser_current p)
+    if (parser_token_read_at_end p.tokens p.position p.token_count) { return (parse_type_string p) }
+    let first: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     if (!= first.token_type LexerTokenType.TOKEN_AMPERSAND) { return (parse_type_string p) }
     let mut cur: Parser = (parser_advance p)
     let mut prefix: string = "&"
-    if (not (parser_is_at_end cur)) {
-        let next: LexerToken = (parser_current cur)
+    if (not (parser_token_read_at_end cur.tokens cur.position cur.token_count)) {
+        let next: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
         if (== next.token_type (token_mut)) {
             set prefix "&mut "
             set cur (parser_advance cur)
@@ -8156,10 +8156,10 @@ fn parse_function_params(p: Parser, param_count: int) -> ParamParseResult {
     if (parser_has_error p) {
         return ParamParseResult { p: p, param_count: param_count }
     } else {
-        if (parser_is_at_end p) {
+        if (parser_token_read_at_end p.tokens p.position p.token_count) {
             return ParamParseResult { p: (parser_with_error p true), param_count: param_count }
         } else {
-            let tok: LexerToken = (parser_current p)
+            let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
 
             if (== tok.token_type (token_rparen)) {
                 /* End of parameters */
@@ -8177,10 +8177,10 @@ fn parse_function_params(p: Parser, param_count: int) -> ParamParseResult {
                     (print "")
                 }
 
-                if (parser_is_at_end cur) {
+                if (parser_token_read_at_end cur.tokens cur.position cur.token_count) {
                     return ParamParseResult { p: (parser_with_error cur true), param_count: param_count }
                 } else {
-                    let tok_name: LexerToken = (parser_current cur)
+                    let tok_name: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
                     if (!= tok_name.token_type (token_identifier)) {
                         return ParamParseResult { p: (parser_with_error cur true), param_count: param_count }
                     } else {
@@ -8203,10 +8203,10 @@ fn parse_function_params(p: Parser, param_count: int) -> ParamParseResult {
                                 if (parser_has_error p4) {
                                     return ParamParseResult { p: p4, param_count: param_count }
                                 } else {
-                                    if (parser_is_at_end p4) {
+                                    if (parser_token_read_at_end p4.tokens p4.position p4.token_count) {
                                         return ParamParseResult { p: (parser_with_error p4 true), param_count: param_count }
                                     } else {
-                                        let tnext: LexerToken = (parser_current p4)
+                                        let tnext: LexerToken = (parser_token_read_current p4.tokens p4.position p4.token_count)
                                         if (== tnext.token_type (token_comma)) {
                                             let p5: Parser = (parser_advance p4)
                                             return (parse_function_params p5 (+ param_count 1))
@@ -8235,10 +8235,10 @@ shadow parse_function_params {
 
 /* Parse extern function declaration: extern fn name(params) -> return_type */
 fn parse_extern_function_definition(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         if (== tok.token_type (token_extern)) {
             let p1: Parser = (parser_advance p)  /* consume 'extern' */
 
@@ -8246,10 +8246,10 @@ fn parse_extern_function_definition(p: Parser) -> Parser {
             if (parser_has_error p2) {
                 return p2
             } else {
-                if (parser_is_at_end p2) {
+                if (parser_token_read_at_end p2.tokens p2.position p2.token_count) {
                     return (parser_with_error p2 true)
                 } else {
-                    let tok2: LexerToken = (parser_current p2)
+                    let tok2: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
                     if (== tok2.token_type (token_identifier)) {
                         let name: string = tok2.value
                         let p3: Parser = (parser_advance p2)  /* consume name */
@@ -8332,19 +8332,19 @@ shadow parse_extern_function_definition {
 
 /* Parse function definition: fn name(params) -> return_type { body } */
 fn parse_function_definition(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         if (== tok.token_type (token_fn)) {
             let p1: Parser = (parser_advance p)  /* consume 'fn' */
             
             /* Parse function name */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 if (== tok2.token_type (token_identifier)) {
                     let name: string = tok2.value
                     let p2: Parser = (parser_advance p1)  /* consume name */
@@ -8383,8 +8383,8 @@ fn parse_function_definition(p: Parser) -> Parser {
                                 let mut p_contract: Parser = p11
                                 let mut precondition_asserts: array<int> = []
 
-                                while (and (not (parser_is_at_end p_contract)) (== (parser_current p_contract).token_type (token_requires))) {
-                                    let req_tok: LexerToken = (parser_current p_contract)
+                                while (and (not (parser_token_read_at_end p_contract.tokens p_contract.position p_contract.token_count)) (== (parser_token_read_current p_contract.tokens p_contract.position p_contract.token_count).token_type (token_requires))) {
+                                    let req_tok: LexerToken = (parser_token_read_current p_contract.tokens p_contract.position p_contract.token_count)
                                     let p_after_kw: Parser = (parser_advance p_contract)
                                     let p_expr: Parser = (parse_expression p_after_kw)
                                     if (parser_has_error p_expr) {
@@ -8402,8 +8402,8 @@ fn parse_function_definition(p: Parser) -> Parser {
                                 /* Parse optional 'ensures' clauses */
                                 let mut postcondition_asserts: array<int> = []
 
-                                while (and (not (parser_is_at_end p_contract)) (== (parser_current p_contract).token_type (token_ensures))) {
-                                    let ens_tok: LexerToken = (parser_current p_contract)
+                                while (and (not (parser_token_read_at_end p_contract.tokens p_contract.position p_contract.token_count)) (== (parser_token_read_current p_contract.tokens p_contract.position p_contract.token_count).token_type (token_ensures))) {
+                                    let ens_tok: LexerToken = (parser_token_read_current p_contract.tokens p_contract.position p_contract.token_count)
                                     let p_after_kw: Parser = (parser_advance p_contract)
                                     let p_expr: Parser = (parse_expression p_after_kw)
                                     if (parser_has_error p_expr) {
@@ -8484,12 +8484,12 @@ fn parse_struct_fields(p: Parser, name: string, is_resource: bool, is_extern: bo
     let mut p_work: Parser = p
     
     /* Parse fields until we hit '}' */
-    while (not (parser_is_at_end p_work)) {
+    while (not (parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)) {
         if (parser_has_error p_work) {
             return p_work
         } else { (print "") }
         
-        let tok: LexerToken = (parser_current p_work)
+        let tok: LexerToken = (parser_token_read_current p_work.tokens p_work.position p_work.token_count)
         
         /* Check for end of struct */
         if (== tok.token_type (token_rbrace)) {
@@ -8523,8 +8523,8 @@ fn parse_struct_fields(p: Parser, name: string, is_resource: bool, is_extern: bo
                     
                     /* Optional comma */
                     let mut p3: Parser = t.p
-                    if (not (parser_is_at_end p3)) {
-                        let tok2: LexerToken = (parser_current p3)
+                    if (not (parser_token_read_at_end p3.tokens p3.position p3.token_count)) {
+                        let tok2: LexerToken = (parser_token_read_current p3.tokens p3.position p3.token_count)
                         if (== tok2.token_type (token_comma)) {
                             set p3 (parser_advance p3)
                         } else { (print "") }
@@ -8553,10 +8553,10 @@ shadow parse_struct_fields {
 
 /* Parse struct definition: [resource] struct Name { fields } */
 fn parse_struct_definition(p: Parser, is_extern: bool) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         let mut p_struct: Parser = p
         let mut is_resource: bool = false
 
@@ -8565,19 +8565,19 @@ fn parse_struct_definition(p: Parser, is_extern: bool) -> Parser {
             set p_struct (parser_advance p)
         } else { (print "") }
 
-        if (parser_is_at_end p_struct) {
+        if (parser_token_read_at_end p_struct.tokens p_struct.position p_struct.token_count) {
             return (parser_with_error p_struct true)
         } else { (print "") }
-        let struct_tok: LexerToken = (parser_current p_struct)
+        let struct_tok: LexerToken = (parser_token_read_current p_struct.tokens p_struct.position p_struct.token_count)
         
         if (== struct_tok.token_type (token_struct)) {
             let p1: Parser = (parser_advance p_struct)  /* consume 'struct' */
             
             /* Parse struct name */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 if (== tok2.token_type (token_identifier)) {
                     let name: string = tok2.value
                     let p2: Parser = (parser_advance p1)  /* consume name */
@@ -8615,10 +8615,10 @@ fn parse_enum_variants(p: Parser, variant_count: int, name: string, start_line: 
     if (parser_has_error p) {
         return p
     } else {
-        if (parser_is_at_end p) {
+        if (parser_token_read_at_end p.tokens p.position p.token_count) {
             return (parser_with_error p true)
         } else {
-            let tok: LexerToken = (parser_current p)
+            let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
             
             if (== tok.token_type (token_rbrace)) {
                 /* End of enum */
@@ -8632,14 +8632,14 @@ fn parse_enum_variants(p: Parser, variant_count: int, name: string, start_line: 
                     /* Check for optional discriminant: = value */
                     let mut p_after_value: Parser = p2
                     let mut value: int = next_value
-                    if (and (not (parser_is_at_end p2)) (== (parser_current p2).token_type (token_assign))) {
+                    if (and (not (parser_token_read_at_end p2.tokens p2.position p2.token_count)) (== (parser_token_read_current p2.tokens p2.position p2.token_count).token_type (token_assign))) {
                         let p3: Parser = (parser_advance p2)  /* consume '=' */
                         
                         /* Expect number */
-                        if (parser_is_at_end p3) {
+                        if (parser_token_read_at_end p3.tokens p3.position p3.token_count) {
                             return (parser_with_error p3 true)
                         } else {
-                            let tok3: LexerToken = (parser_current p3)
+                            let tok3: LexerToken = (parser_token_read_current p3.tokens p3.position p3.token_count)
                             if (== tok3.token_type (token_number)) {
                                 set value (string_to_int tok3.value)
                                 set p_after_value (parser_advance p3)  /* consume number */
@@ -8655,10 +8655,10 @@ fn parse_enum_variants(p: Parser, variant_count: int, name: string, start_line: 
                     let values: array<int> = (array_push variant_values value)
 
                     /* Check for comma or '}' */
-                    if (parser_is_at_end p_after_value) {
+                    if (parser_token_read_at_end p_after_value.tokens p_after_value.position p_after_value.token_count) {
                         return (parser_with_error p_after_value true)
                     } else {
-                        let tok_next: LexerToken = (parser_current p_after_value)
+                        let tok_next: LexerToken = (parser_token_read_current p_after_value.tokens p_after_value.position p_after_value.token_count)
                         if (== tok_next.token_type (token_comma)) {
                             let p_comma: Parser = (parser_advance p_after_value)  /* consume ',' */
                             /* Continue parsing more variants */
@@ -8692,19 +8692,19 @@ shadow parse_enum_variants {
 
 /* Parse enum definition: enum Name { Variant1, Variant2 } */
 fn parse_enum_definition(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         
         if (== tok.token_type (token_enum)) {
             let p1: Parser = (parser_advance p)  /* consume 'enum' */
             
             /* Parse enum name */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 if (== tok2.token_type (token_identifier)) {
                     let name: string = tok2.value
                     let p2: Parser = (parser_advance p1)  /* consume name */
@@ -8736,10 +8736,10 @@ fn parse_union_variants(p: Parser, variant_count: int, name: string, start_line:
     if (parser_has_error p) {
         return p
     } else {
-        if (parser_is_at_end p) {
+        if (parser_token_read_at_end p.tokens p.position p.token_count) {
             return (parser_with_error p true)
         } else {
-            let tok: LexerToken = (parser_current p)
+            let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
 
             if (== tok.token_type (token_rbrace)) {
                 /* End of union */
@@ -8753,10 +8753,10 @@ fn parse_union_variants(p: Parser, variant_count: int, name: string, start_line:
                     let new_variant_names: array<string> = (array_push variant_names vname)
 
                     /* Check for '(' type ')' or '{ field: type }' */
-                    if (parser_is_at_end p2) {
+                    if (parser_token_read_at_end p2.tokens p2.position p2.token_count) {
                         return (parser_with_error p2 true)
                     } else {
-                        let tok2: LexerToken = (parser_current p2)
+                        let tok2: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
                         if (== tok2.token_type (token_lparen)) {
                             let p3: Parser = (parser_advance p2)  /* consume '(' */
 
@@ -8776,10 +8776,10 @@ fn parse_union_variants(p: Parser, variant_count: int, name: string, start_line:
                                         return p5
                                     } else {
                                         /* Check for comma or '}' */
-                                        if (parser_is_at_end p5) {
+                                        if (parser_token_read_at_end p5.tokens p5.position p5.token_count) {
                                             return (parser_with_error p5 true)
                                         } else {
-                                            let tok4: LexerToken = (parser_current p5)
+                                            let tok4: LexerToken = (parser_token_read_current p5.tokens p5.position p5.token_count)
                                             if (== tok4.token_type (token_comma)) {
                                                 let p6: Parser = (parser_advance p5)  /* consume ',' */
                                                 return (parse_union_variants p6 (+ variant_count 1) name start_line start_column new_variant_names new_field_counts new_field_names new_field_types generic_params generic_param_count)
@@ -8798,9 +8798,9 @@ fn parse_union_variants(p: Parser, variant_count: int, name: string, start_line:
                                 let mut ftypes: array<string> = variant_field_types
 
                                 /* Parse field declarations: name: Type [, name: Type ...] */
-                                while (and (not (parser_is_at_end p3)) (!= (parser_current p3).token_type (token_rbrace))) {
+                                while (and (not (parser_token_read_at_end p3.tokens p3.position p3.token_count)) (!= (parser_token_read_current p3.tokens p3.position p3.token_count).token_type (token_rbrace))) {
                                     /* Expect field name (identifier) */
-                                    let ftok: LexerToken = (parser_current p3)
+                                    let ftok: LexerToken = (parser_token_read_current p3.tokens p3.position p3.token_count)
                                     if (!= ftok.token_type (token_identifier)) {
                                         return (parser_with_error p3 true)
                                     } else { (print "") }
@@ -8825,21 +8825,21 @@ fn parse_union_variants(p: Parser, variant_count: int, name: string, start_line:
                                     set field_count (+ field_count 1)
 
                                     /* Optional comma between fields */
-                                    if (and (not (parser_is_at_end p3)) (== (parser_current p3).token_type (token_comma))) {
+                                    if (and (not (parser_token_read_at_end p3.tokens p3.position p3.token_count)) (== (parser_token_read_current p3.tokens p3.position p3.token_count).token_type (token_comma))) {
                                         set p3 (parser_advance p3)
                                     } else { (print "") }
                                 }
 
-                                if (parser_is_at_end p3) {
+                                if (parser_token_read_at_end p3.tokens p3.position p3.token_count) {
                                     return (parser_with_error p3 true)
                                 } else {
                                     let p4: Parser = (parser_advance p3)  /* consume '}' */
                                     let new_field_counts: array<int> = (array_push variant_field_counts field_count)
 
-                                    if (parser_is_at_end p4) {
+                                    if (parser_token_read_at_end p4.tokens p4.position p4.token_count) {
                                         return (parser_with_error p4 true)
                                     } else {
-                                        let tok4: LexerToken = (parser_current p4)
+                                        let tok4: LexerToken = (parser_token_read_current p4.tokens p4.position p4.token_count)
                                         if (== tok4.token_type (token_comma)) {
                                             let p5: Parser = (parser_advance p4)  /* consume ',' */
                                             return (parse_union_variants p5 (+ variant_count 1) name start_line start_column new_variant_names new_field_counts fnames ftypes generic_params generic_param_count)
@@ -8867,19 +8867,19 @@ shadow parse_union_variants {
 
 /* Parse union definition: union Name<T, E> { Variant1(type), Variant2 { field: type } } */
 fn parse_union_definition(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let tok: LexerToken = (parser_current p)
+        let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
 
         if (== tok.token_type (token_union)) {
             let p1: Parser = (parser_advance p)  /* consume 'union' */
 
             /* Parse union name */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok2: LexerToken = (parser_current p1)
+                let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 if (== tok2.token_type (token_identifier)) {
                     let name: string = tok2.value
                     let mut p2: Parser = (parser_advance p1)  /* consume name */
@@ -8887,23 +8887,23 @@ fn parse_union_definition(p: Parser) -> Parser {
                     /* Parse optional generic params: <T, E> */
                     let mut generic_params: array<string> = []
                     let mut generic_param_count: int = 0
-                    if (and (not (parser_is_at_end p2)) (== (parser_current p2).token_type (token_lt))) {
+                    if (and (not (parser_token_read_at_end p2.tokens p2.position p2.token_count)) (== (parser_token_read_current p2.tokens p2.position p2.token_count).token_type (token_lt))) {
                         set p2 (parser_advance p2)  /* consume '<' */
-                        while (and (not (parser_is_at_end p2)) (!= (parser_current p2).token_type (token_gt))) {
-                            let ptok: LexerToken = (parser_current p2)
+                        while (and (not (parser_token_read_at_end p2.tokens p2.position p2.token_count)) (!= (parser_token_read_current p2.tokens p2.position p2.token_count).token_type (token_gt))) {
+                            let ptok: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
                             if (== ptok.token_type (token_identifier)) {
                                 set generic_params (array_push generic_params ptok.value)
                                 set generic_param_count (+ generic_param_count 1)
                                 set p2 (parser_advance p2)  /* consume param name */
                                 /* Optional comma */
-                                if (and (not (parser_is_at_end p2)) (== (parser_current p2).token_type (token_comma))) {
+                                if (and (not (parser_token_read_at_end p2.tokens p2.position p2.token_count)) (== (parser_token_read_current p2.tokens p2.position p2.token_count).token_type (token_comma))) {
                                     set p2 (parser_advance p2)  /* consume ',' */
                                 } else { (print "") }
                             } else {
                                 return (parser_with_error p2 true)
                             }
                         }
-                        if (parser_is_at_end p2) {
+                        if (parser_token_read_at_end p2.tokens p2.position p2.token_count) {
                             return (parser_with_error p2 true)
                         } else {
                             set p2 (parser_advance p2)  /* consume '>' */
@@ -8940,20 +8940,20 @@ shadow parse_union_definition {
 /* Parse import statement: import "path" as name */
 /* Parse import statement: import "path" [as alias] */
 fn parse_import(p: Parser) -> Parser {
-    let start: LexerToken = (parser_current p)
+    let start: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let p1: Parser = (parser_advance p)
-    if (parser_is_at_end p1) { return (parser_with_error p1 true) }
-    let path: LexerToken = (parser_current p1)
+    if (parser_token_read_at_end p1.tokens p1.position p1.token_count) { return (parser_with_error p1 true) }
+    let path: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
     let mut module_path: string = path.value
     if (== path.token_type (token_identifier)) {
         set module_path (+ "modules/" (+ path.value (+ "/" (+ path.value ".nano"))))
     } else if (!= path.token_type (token_string)) { return (parser_with_error p1 true) }
     let mut next: Parser = (parser_advance p1)
     let mut alias: string = ""
-    if (and (not (parser_is_at_end next)) (== (parser_current next).token_type (token_as))) {
+    if (and (not (parser_token_read_at_end next.tokens next.position next.token_count)) (== (parser_token_read_current next.tokens next.position next.token_count).token_type (token_as))) {
         set next (parser_advance next)
-        if (or (parser_is_at_end next) (!= (parser_current next).token_type (token_identifier))) { return (parser_with_error next true) }
-        set alias (parser_current next).value
+        if (or (parser_token_read_at_end next.tokens next.position next.token_count) (!= (parser_token_read_current next.tokens next.position next.token_count).token_type (token_identifier))) { return (parser_with_error next true) }
+        set alias (parser_token_read_current next.tokens next.position next.token_count).value
         set next (parser_advance next)
     }
     return (parser_store_import next module_path alias false false false [] [] 0 start.line start.column)
@@ -8962,25 +8962,25 @@ fn parse_import(p: Parser) -> Parser {
 /* Parse module import: module "path" [as alias] */
 /* Parse unsafe module import: unsafe module "path" [as alias] */
 fn parse_module_import(p: Parser, is_unsafe: bool) -> Parser {
-    let tok: LexerToken = (parser_current p)
+    let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let mut p1: Parser = (parser_advance p)  /* consume 'module' */
 
-    if (parser_is_at_end p1) {
+    if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
         return (parser_with_error p1 true)
     } else {
-        let tok2: LexerToken = (parser_current p1)
+        let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
         if (== tok2.token_type (token_string)) {
             let module_path: string = tok2.value
             let p2: Parser = (parser_advance p1)
 
             /* Optional 'as alias' clause */
-            if (and (not (parser_is_at_end p2)) (== (parser_current p2).token_type (token_as))) {
+            if (and (not (parser_token_read_at_end p2.tokens p2.position p2.token_count)) (== (parser_token_read_current p2.tokens p2.position p2.token_count).token_type (token_as))) {
                 let p3: Parser = (parser_advance p2)
 
-                if (parser_is_at_end p3) {
+                if (parser_token_read_at_end p3.tokens p3.position p3.token_count) {
                     return (parser_with_error p3 true)
                 } else {
-                    let tok4: LexerToken = (parser_current p3)
+                    let tok4: LexerToken = (parser_token_read_current p3.tokens p3.position p3.token_count)
                     if (== tok4.token_type (token_identifier)) {
                         let module_name: string = tok4.value
                         let p4: Parser = (parser_advance p3)
@@ -9013,13 +9013,13 @@ shadow parse_import {
 
 /* Parse from import: from "path" import sym1, sym2, ... */
 fn parse_from_import(p: Parser) -> Parser {
-    let tok: LexerToken = (parser_current p)
+    let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let p1: Parser = (parser_advance p)  /* consume 'from' */
     
-    if (parser_is_at_end p1) {
+    if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
         return (parser_with_error p1 true)
     } else {
-        let tok2: LexerToken = (parser_current p1)
+        let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
         if (and (!= tok2.token_type (token_string)) (!= tok2.token_type (token_identifier))) {
             return (parser_with_error p1 true)
         } else {
@@ -9028,10 +9028,10 @@ fn parse_from_import(p: Parser) -> Parser {
             let p2: Parser = (parser_advance p1)
             
             /* Expect 'import' keyword */
-            if (parser_is_at_end p2) {
+            if (parser_token_read_at_end p2.tokens p2.position p2.token_count) {
                 return (parser_with_error p2 true)
             } else {
-                let tok3: LexerToken = (parser_current p2)
+                let tok3: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
                 let mut p_work: Parser = p2
                 let mut is_wildcard: bool = false
                 let mut symbols: array<string> = []
@@ -9044,8 +9044,8 @@ fn parse_from_import(p: Parser) -> Parser {
                     set p_work (parser_advance p2)
                     
                     let mut done: bool = false
-                    while (and (not (parser_is_at_end p_work)) (not done)) {
-                        let cur_tok: LexerToken = (parser_current p_work)
+                    while (and (not (parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)) (not done)) {
+                        let cur_tok: LexerToken = (parser_token_read_current p_work.tokens p_work.position p_work.token_count)
                         
                         /* Check for identifier or * */
                         if (== cur_tok.token_type (token_star)) {
@@ -9058,12 +9058,12 @@ fn parse_from_import(p: Parser) -> Parser {
                                 let mut alias_name: string = ""
                                 set p_work (parser_advance p_work)
                                 
-                                if (and (not (parser_is_at_end p_work)) (== (parser_current p_work).token_type (token_as))) {
+                                if (and (not (parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)) (== (parser_token_read_current p_work.tokens p_work.position p_work.token_count).token_type (token_as))) {
                                     let p_alias: Parser = (parser_advance p_work)
-                                    if (parser_is_at_end p_alias) {
+                                    if (parser_token_read_at_end p_alias.tokens p_alias.position p_alias.token_count) {
                                         return (parser_with_error p_alias true)
                                     } else {
-                                        let alias_tok: LexerToken = (parser_current p_alias)
+                                        let alias_tok: LexerToken = (parser_token_read_current p_alias.tokens p_alias.position p_alias.token_count)
                                         if (== alias_tok.token_type (token_identifier)) {
                                             set alias_name alias_tok.value
                                             set p_work (parser_advance p_alias)
@@ -9078,7 +9078,7 @@ fn parse_from_import(p: Parser) -> Parser {
                                 set symbol_count (+ symbol_count 1)
                                 
                                 /* Check for comma (more symbols) */
-                                if (and (not (parser_is_at_end p_work)) (== (parser_current p_work).token_type (token_comma))) {
+                                if (and (not (parser_token_read_at_end p_work.tokens p_work.position p_work.token_count)) (== (parser_token_read_current p_work.tokens p_work.position p_work.token_count).token_type (token_comma))) {
                                     set p_work (parser_advance p_work)  /* consume comma */
                                 } else {
                                     set done true
@@ -9109,12 +9109,12 @@ shadow parse_from_import {
 
 /* Parse opaque type: opaque type TypeName */
 fn parse_opaque_type(p: Parser) -> Parser {
-    let tok: LexerToken = (parser_current p)
+    let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let p1: Parser = (parser_advance p)  /* consume 'opaque' */
     let mut p2: Parser = p1
     /* Optional "type" keyword (tokenizes as identifier) */
-    if (not (parser_is_at_end p1)) {
-        let t: LexerToken = (parser_current p1)
+    if (not (parser_token_read_at_end p1.tokens p1.position p1.token_count)) {
+        let t: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
         if (and (== t.token_type (token_identifier)) (== t.value "type")) {
             set p2 (parser_advance p1)
         } else {
@@ -9124,10 +9124,10 @@ fn parse_opaque_type(p: Parser) -> Parser {
         set p2 p1
     }
     
-    if (parser_is_at_end p2) {
+    if (parser_token_read_at_end p2.tokens p2.position p2.token_count) {
         return (parser_with_error p2 true)
     } else {
-        let tok3: LexerToken = (parser_current p2)
+        let tok3: LexerToken = (parser_token_read_current p2.tokens p2.position p2.token_count)
         if (== tok3.token_type (token_identifier)) {
             let type_name: string = tok3.value
             let p3: Parser = (parser_advance p2)
@@ -9144,13 +9144,13 @@ shadow parse_opaque_type {
 
 /* Parse shadow test: shadow target_name { body } */
 fn parse_shadow(p: Parser) -> Parser {
-    let tok: LexerToken = (parser_current p)
+    let tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let p1: Parser = (parser_advance p)  /* consume 'shadow' */
     
-    if (parser_is_at_end p1) {
+    if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
         return (parser_with_error p1 true)
     } else {
-        let tok2: LexerToken = (parser_current p1)
+        let tok2: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
         if (== tok2.token_type (token_identifier)) {
             let target_name: string = tok2.value
             let p2: Parser = (parser_advance p1)
@@ -9207,7 +9207,7 @@ pub fn parser_service_utf8(text: string) -> bool {
 }
 
 fn parse_service_declaration(p: Parser) -> Parser {
-    let start: LexerToken = (parser_current p)
+    let start: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     if (>= (+ p.position 5) p.token_count) { return (parser_with_error p true) }
     let interface_token: LexerToken = (list_LexerToken_get p.tokens (+ p.position 1))
     let catalog_token: LexerToken = (list_LexerToken_get p.tokens (+ p.position 2))
@@ -9294,10 +9294,10 @@ shadow parser_public_use {
 }
 
 fn parse_definition(p: Parser) -> Parser {
-    if (parser_is_at_end p) {
+    if (parser_token_read_at_end p.tokens p.position p.token_count) {
         return (parser_with_error p true)
     } else {
-        let mut tok: LexerToken = (parser_current p)
+        let mut tok: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
         let mut p_work: Parser = p
         let is_pub: bool = (== tok.token_type (token_pub))
         
@@ -9307,10 +9307,10 @@ fn parse_definition(p: Parser) -> Parser {
         /* Handle optional 'pub' modifier */
         if (== tok.token_type (token_pub)) {
             set p_work (parser_advance p_work)
-            if (parser_is_at_end p_work) {
+            if (parser_token_read_at_end p_work.tokens p_work.position p_work.token_count) {
                 return (parser_with_error p_work true)
             } else {
-                set tok (parser_current p_work)
+                set tok (parser_token_read_current p_work.tokens p_work.position p_work.token_count)
             }
         } else {
             (print "")
@@ -9346,10 +9346,10 @@ fn parse_definition(p: Parser) -> Parser {
         /* Handle module declaration: module name */
         if (== tok.token_type LexerTokenType.TOKEN_MODULE) {
             let p1: Parser = (parser_advance p_work)  /* consume 'module' */
-            if (parser_is_at_end p1) {
+            if (parser_token_read_at_end p1.tokens p1.position p1.token_count) {
                 return (parser_with_error p1 true)
             } else {
-                let tok_name: LexerToken = (parser_current p1)
+                let tok_name: LexerToken = (parser_token_read_current p1.tokens p1.position p1.token_count)
                 if (== tok_name.token_type (token_identifier)) {
                     let p2: Parser = (parser_advance p1)  /* consume module name */
                     /* Module declarations are stored but not used yet */
@@ -9366,10 +9366,10 @@ fn parse_definition(p: Parser) -> Parser {
         if (== tok.token_type (token_extern)) {
             /* extern can be followed by fn or struct */
             let p_after_extern: Parser = (parser_advance p_work)
-            if (parser_is_at_end p_after_extern) {
+            if (parser_token_read_at_end p_after_extern.tokens p_after_extern.position p_after_extern.token_count) {
                 return (parser_with_error p_after_extern true)
             } else {
-                let next_tok: LexerToken = (parser_current p_after_extern)
+                let next_tok: LexerToken = (parser_token_read_current p_after_extern.tokens p_after_extern.position p_after_extern.token_count)
                 if (== next_tok.token_type (token_fn)) {
                     return (parse_extern_function_definition p_work)
                 } else {
@@ -9385,10 +9385,10 @@ fn parse_definition(p: Parser) -> Parser {
             if (== tok.token_type (token_pure)) {
                 /* pure fn / pure extern fn - retain the annotation for effect checking */
                 let p_after_pure: Parser = (parser_advance p_work)
-                if (parser_is_at_end p_after_pure) {
+                if (parser_token_read_at_end p_after_pure.tokens p_after_pure.position p_after_pure.token_count) {
                     return (parser_with_error p_after_pure true)
                 } else {
-                    let next_tok: LexerToken = (parser_current p_after_pure)
+                    let next_tok: LexerToken = (parser_token_read_current p_after_pure.tokens p_after_pure.position p_after_pure.token_count)
                     if (== next_tok.token_type (token_fn)) {
                         return (parser_mark_pure (parse_function_definition p_after_pure))
                     } else {
@@ -9491,7 +9491,7 @@ pub fn parse_program(tokens: List<LexerToken>, token_count: int, file_name: stri
     let mut p: Parser = (parser_new tokens token_count file_name)
     
     /* Parse all definitions until end of tokens or error */
-    while (and (not (parser_is_at_end p)) (not (parser_has_error p))) {
+    while (and (not (parser_token_read_at_end p.tokens p.position p.token_count)) (not (parser_has_error p))) {
         let before_pos: int = p.position
         set p (parse_definition p)
 
@@ -10962,9 +10962,9 @@ shadow parser_with_effects {
 
 # I retain effect signatures independently from ordinary callable declarations.
 fn parse_effect_declaration(p: Parser, is_pub: bool) -> Parser {
-    let start: LexerToken = (parser_current p)
+    let start: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let mut cur: Parser = (parser_advance p)
-    let name: LexerToken = (parser_current cur)
+    let name: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
     if (!= name.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cur true) }
     set cur (parser_expect (parser_advance cur) LexerTokenType.TOKEN_LBRACE)
     let mut names: array<string> = []
@@ -10972,17 +10972,17 @@ fn parse_effect_declaration(p: Parser, is_pub: bool) -> Parser {
     let mut starts: array<int> = []
     let mut counts: array<int> = []
     let mut results: array<string> = []
-    while (and (not cur.has_error) (!= (parser_current cur).token_type LexerTokenType.TOKEN_RBRACE)) {
-        let operation: LexerToken = (parser_current cur)
+    while (and (not cur.has_error) (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_RBRACE)) {
+        let operation: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
         if (!= operation.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cur true) }
         set cur (parser_expect (parser_advance cur) LexerTokenType.TOKEN_COLON)
         let first: int = (array_length types)
-        while (and (not cur.has_error) (!= (parser_current cur).token_type LexerTokenType.TOKEN_ARROW)) {
+        while (and (not cur.has_error) (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_ARROW)) {
             let parsed: TypeParseResult = (parse_type_string cur)
             if (not parsed.ok) { return (parser_with_error parsed.p true) }
             set types (array_push types parsed.type_name)
             set cur parsed.p
-            if (== (parser_current cur).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
+            if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
         }
         set cur (parser_expect cur LexerTokenType.TOKEN_ARROW)
         let result: TypeParseResult = (parse_type_string cur)
@@ -10994,7 +10994,7 @@ fn parse_effect_declaration(p: Parser, is_pub: bool) -> Parser {
         set starts (array_push starts first)
         set counts (array_push counts count)
         set results (array_push results result.type_name)
-        if (== (parser_current cur).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
+        if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
     }
     set cur (parser_expect cur LexerTokenType.TOKEN_RBRACE)
     if cur.has_error { return cur }
@@ -11020,27 +11020,27 @@ shadow parse_effect_declaration {
 }
 
 fn parse_effect_perform(p: Parser, prefix: bool) -> Parser {
-    let start: LexerToken = (parser_current p)
+    let start: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let mut cur: Parser = (parser_advance p)
-    let owner_token: LexerToken = (parser_current cur)
+    let owner_token: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
     if (!= owner_token.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cur true) }
     set cur (parser_expect (parser_advance cur) LexerTokenType.TOKEN_DOT)
-    let mut operation: LexerToken = (parser_current cur)
+    let mut operation: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
     if (!= operation.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cur true) }
     set cur (parser_advance cur)
     let mut owner_name: string = owner_token.value
-    while (== (parser_current cur).token_type LexerTokenType.TOKEN_DOT) {
+    while (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_DOT) {
         set owner_name (+ owner_name (+ "." operation.value))
         set cur (parser_advance cur)
-        set operation (parser_current cur)
+        set operation (parser_token_read_current cur.tokens cur.position cur.token_count)
         if (!= operation.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cur true) }
         set cur (parser_advance cur)
     }
-    let parenthesized: bool = (== (parser_current cur).token_type LexerTokenType.TOKEN_LPAREN)
+    let parenthesized: bool = (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_LPAREN)
     if parenthesized { set cur (parser_advance cur) }
     let mut ids: array<int> = []
     let mut kinds: array<int> = []
-    while (and (not cur.has_error) (and (!= (parser_current cur).token_type LexerTokenType.TOKEN_RPAREN) (and (!= (parser_current cur).token_type LexerTokenType.TOKEN_RBRACE) (not (parser_is_at_end cur))))) {
+    while (and (not cur.has_error) (and (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_RPAREN) (and (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_RBRACE) (not (parser_token_read_at_end cur.tokens cur.position cur.token_count))))) {
         let before: int = cur.position
         if (or parenthesized prefix) { set cur (parse_expression cur) }
         else { set cur (parse_primary cur) }
@@ -11048,7 +11048,7 @@ fn parse_effect_perform(p: Parser, prefix: bool) -> Parser {
         set ids (array_push ids cur.last_expr_node_id)
         set kinds (array_push kinds cur.last_expr_node_type)
         if (not (or parenthesized prefix)) { break }
-        if (== (parser_current cur).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
+        if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_COMMA) { set cur (parser_advance cur) }
     }
     if parenthesized { set cur (parser_expect cur LexerTokenType.TOKEN_RPAREN) }
     if prefix { set cur (parser_expect cur LexerTokenType.TOKEN_RPAREN) }
@@ -11073,9 +11073,9 @@ shadow parse_effect_perform {
 }
 
 fn parse_effect_handle(p: Parser) -> Parser {
-    let start: LexerToken = (parser_current p)
+    let start: LexerToken = (parser_token_read_current p.tokens p.position p.token_count)
     let mut cur: Parser = (parser_advance p)
-    if (== (parser_current cur).token_type LexerTokenType.TOKEN_LBRACE) {
+    if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_LBRACE) {
         set cur (parse_block cur)
         set cur (parser_with_node cur ParseNodeType.PNODE_BLOCK cur.last_expr_node_id)
     }
@@ -11090,16 +11090,16 @@ fn parse_effect_handle(p: Parser) -> Parser {
     let mut counts: array<int> = []
     let mut ids: array<int> = []
     let mut kinds: array<int> = []
-    while (and (not cur.has_error) (!= (parser_current cur).token_type LexerTokenType.TOKEN_RBRACE)) {
-        let operation: LexerToken = (parser_current cur)
+    while (and (not cur.has_error) (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_RBRACE)) {
+        let operation: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
         if (!= operation.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cur true) }
         set cur (parser_advance cur)
         let first: int = (array_length parameters)
-        if (== (parser_current cur).token_type LexerTokenType.TOKEN_LPAREN) {
+        if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_LPAREN) {
             set cur (parser_expect (parser_advance cur) LexerTokenType.TOKEN_RPAREN)
         }
-        while (and (not cur.has_error) (!= (parser_current cur).token_type LexerTokenType.TOKEN_ARROW)) {
-            let parameter: LexerToken = (parser_current cur)
+        while (and (not cur.has_error) (!= (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_ARROW)) {
+            let parameter: LexerToken = (parser_token_read_current cur.tokens cur.position cur.token_count)
             if (!= parameter.token_type LexerTokenType.TOKEN_IDENTIFIER) { return (parser_with_error cur true) }
             set parameters (array_push parameters parameter.value)
             set cur (parser_advance cur)
@@ -11107,7 +11107,7 @@ fn parse_effect_handle(p: Parser) -> Parser {
         set starts (array_push starts first)
         set counts (array_push counts (- (array_length parameters) first))
         set cur (parser_expect cur LexerTokenType.TOKEN_ARROW)
-        if (== (parser_current cur).token_type LexerTokenType.TOKEN_LBRACE) {
+        if (== (parser_token_read_current cur.tokens cur.position cur.token_count).token_type LexerTokenType.TOKEN_LBRACE) {
             set cur (parse_block cur)
             set cur (parser_with_node cur ParseNodeType.PNODE_BLOCK cur.last_expr_node_id)
         }

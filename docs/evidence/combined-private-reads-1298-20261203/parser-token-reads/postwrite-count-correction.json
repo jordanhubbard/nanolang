@@ -1,0 +1,11 @@
+{
+  "original_postwrite_verifier_refused": true,
+  "reason": "I preserve the reviewer advisory count mismatch; 359 omits pre-existing helper uses.",
+  "reviewer_advisory_count": 359,
+  "unchanged_qualified_source_raw_calls": 21,
+  "written_source_raw_calls": 378,
+  "exact_added_calls": 357,
+  "scope": "I count all literal helper calls, including unchanged shadows and helper/wrapper bodies.",
+  "product_modified_to_satisfy_count": false,
+  "native_execution": false
+}
