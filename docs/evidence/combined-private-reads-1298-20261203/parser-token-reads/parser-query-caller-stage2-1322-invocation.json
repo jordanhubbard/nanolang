@@ -1,0 +1,37 @@
+{
+  "kind": "parser-query-caller-stage2-1322",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "f678a1ae9d9992cac5687e2e6768889546ff82aa",
+  "started_at": "2026-12-04T10:34:14.526724+00:00",
+  "seconds": 54.7349554990069,
+  "pid": 18529,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "f70b8daa229343af9483965d08616d64f1aeb4edcc2d50d9b23a416fdd520184",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-stage2-workflow.prepared.yml": "d3d463517daf8e5028e61cc2cd46b1e0694cd77d483d1d406bb0c94b9b053a21",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-stage2-preparation.json": "9f95a58d9da48cfa5378c1fba0fb1e6a08bbfb0d2337cf453d2b49cf936bacc1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-original-47308684183/linux-bootstrap-receipt.json": "df503ae5f34196544bce363444cc29b251110047cca5a045980d15f72cc5386c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-original-47308684183/darwin-bootstrap-failure-readback.json": "47f7a677013a4f62a3ba8f6da8933a9a3c14747c94fb9df43e95163cfa3ac865",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-stage2-workflow.prepared.yml": "d3d463517daf8e5028e61cc2cd46b1e0694cd77d483d1d406bb0c94b9b053a21",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-stage2-preparation.json": "9f95a58d9da48cfa5378c1fba0fb1e6a08bbfb0d2337cf453d2b49cf936bacc1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-original-47308684183/linux-bootstrap-receipt.json": "df503ae5f34196544bce363444cc29b251110047cca5a045980d15f72cc5386c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-original-47308684183/darwin-bootstrap-failure-readback.json": "47f7a677013a4f62a3ba8f6da8933a9a3c14747c94fb9df43e95163cfa3ac865",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "sources_unchanged": true
+}

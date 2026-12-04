@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-04T10:35:55.457131+00:00",
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "provider_run": 47308684183,
+  "providers": [
+    {
+      "id": 144958147395,
+      "conclusion": "success",
+      "bootstrap_and_guard_steps_success": true
+    },
+    {
+      "id": 144958147517,
+      "conclusion": "failure",
+      "bootstrap_and_guard_steps_success": true
+    }
+  ],
+  "original_darwin_emitter_failed": true,
+  "provider_condition_scope": "I admit only verified retained Stage2 bootstrap subcomponents, not full job/run success.",
+  "workflow_sha256": "d3d463517daf8e5028e61cc2cd46b1e0694cd77d483d1d406bb0c94b9b053a21",
+  "only_nine_identity_literals": true,
+  "observer_script_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "source_review_approved": true,
+  "accepted": false
+}
