@@ -55,7 +55,7 @@ def observer_paths():
         'sample-status-contract-binding.json','sample-status-contract.md','sample-status-clarifications.md',
         'alarm-control-contract-binding.json','alarm-control-contract.md',
         'control_source_inverse.py','control-integration-source-delta.json','control-integration-source-pins.json',
-        'control-integration-before-native.py.txt','control-integration-plan.md','control-integration-clarifications.md','control-integration-review-fixes.md',
+        'death-sampler.before-forced.py.txt','control-integration-before-native.py.txt','control-integration-plan.md','control-integration-clarifications.md','control-integration-review-fixes.md',
         'check_control_integration.py','check_control_report_data.py','check_native_live_control.py',
         'check_native_identity_controls.py','check_native_alarm_control.py','check_native_forced_control.py',
         'check_held_data.py','check_held_gates.py',

@@ -1,0 +1,11 @@
+Review my control-advisories-plan.md DESIGN before runtime edits. Read docs/PERSONA.md, the final corrected integration review, the exact current source and two model checks, and current inverse/pins mechanics. I propose only adding the missing before-death snapshot to observer_paths (not a final before-import closure claim), four separate forced launch argv0/2/3/4 modeled stored-row mutations after actual modeled spawn, and rotating retained links/bytes/generation/bracket faults over all5wrong-parent and2nonfatal query labels with exact label inventory assertions. Keep all current prior cases, exact reasons, fatal primary/custody/noresult assertions. Refresh only source delta/pins as mechanically necessary and retain all prior reviewed receipt/history bytes in Git; new receipts/reviews get new names. No C/product/owner/launcher/status/death-binder modification. No native execution/build/preprocessing, workflow installation or hosted execution. Source design review only; Read/Glob/Grep exclusively, no shell, no execution, no edits, no network, no MCP, no delegation or nested agents. All55commitments and three#1322paths remain5.1, Puck module_builder ownership remains. Identify concrete design blockers/advisories; no execution approval. Files under docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+control-advisories-plan.md
+current-postreport-control-integration-implementation-fixed-1298-review.json
+native_controller.py
+check_native_identity_controls.py
+check_native_forced_control.py
+check_control_integration.py
+control_source_inverse.py
+control-integration-source-delta.json
+control-integration-source-pins.json
+death-sampler.before-forced.py.txt

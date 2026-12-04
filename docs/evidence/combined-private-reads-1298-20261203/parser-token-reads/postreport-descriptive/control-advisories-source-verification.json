@@ -1,0 +1,178 @@
+{
+  "kind": "actual_Git_control_advisories_source_correspondence",
+  "checked_at": "2026-12-04T23:01:17.642694+00:00",
+  "baseline_commit": "fc4dd1f4835349e99a0c061885cd44cdff8f9746",
+  "baseline_native_Git_blob": "dad946ffdbef3b617e025efcc37a5aba70251d42",
+  "baseline_native_sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+  "current_native_sha256": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+  "whole_file_AST_inverse_verified": true,
+  "operations_count": 19,
+  "operation_hashes_verified": true,
+  "held_tail_sha256": "78bc3b3d7e83a63d33e07b07e8c3e4363be8ab3634af74c34530a3611669bef2",
+  "held_tail_unchanged": true,
+  "unchanged_files": [
+    {
+      "file": "identity.py",
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+      "bytes": 16970,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "controller_io.py",
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+      "bytes": 17088,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "controller_owner.py",
+      "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+      "bytes": 21343,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "process_pump.py",
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+      "bytes": 33006,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "product_controller.py",
+      "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+      "bytes": 24866,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "forced_sampler.py",
+      "sha256": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325",
+      "bytes": 15409,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "death_sampler.py",
+      "sha256": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df",
+      "bytes": 7557,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "sample_status.py",
+      "sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+      "bytes": 9685,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "observer_file.py",
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+      "bytes": 6931,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "fixture_protocol.py",
+      "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+      "bytes": 14818,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "fixture_checks.py",
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+      "bytes": 12980,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "query_identity.c",
+      "sha256": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53",
+      "bytes": 5301,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "owned_fixture.c",
+      "sha256": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+      "bytes": 10200,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "owned_held_writer.c",
+      "sha256": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1",
+      "bytes": 4261,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "held_writer.py",
+      "sha256": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465",
+      "bytes": 23712,
+      "exact_Git_equality": true
+    },
+    {
+      "file": "held_source_checks.py",
+      "sha256": "fcf741d887576bc0ba9ad8dc0fcecf3aa1bf79c09ee6675c819e8b765c83ef55",
+      "bytes": 6715,
+      "exact_Git_equality": true
+    }
+  ],
+  "held_callsite_inverses": [
+    {
+      "file": "check_held_data.py",
+      "before_sha256": "c073cc29036e610ffb6a73525f933b799f4b8b6f8239cb10726b2a46a115b77c",
+      "after_sha256": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90",
+      "only_added_import_and_source_argument_inverse": true
+    },
+    {
+      "file": "check_held_gates.py",
+      "before_sha256": "64d8a70527d56fd46130bf1dfd090ce14d1efbfa58c278fce9a3b9da769527a7",
+      "after_sha256": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853",
+      "only_added_import_and_source_argument_inverse": true
+    }
+  ],
+  "modified_existing_check_count": 6,
+  "modified_checks_unified_diff": "control-advisories-checks-diff.json",
+  "modified_checks_unified_diff_sha256": "4f934ce372b014c7585df41f59dfdf426582979a791cfa86bd0fdc041ec08a0b",
+  "test_file_hashes": {
+    "check_held_data.py": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90",
+    "check_held_gates.py": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853",
+    "check_native_live_control.py": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+    "check_native_identity_controls.py": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+    "check_native_alarm_control.py": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+    "check_native_forced_control.py": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54",
+    "check_control_integration.py": "6325cb9dcf66e817cb261184254bde175fc7f0aa1c2984c06fd62b9143539539",
+    "check_control_report_data.py": "e22698543d7d91a682dc5e0c2a0dc79f8ffcec30378bd744988e269f9ddb5d13"
+  },
+  "death_baseline": {
+    "commit": "d85b90fa6913ddf741f6435dcc3d62db3e708557",
+    "Git_blob": "e8d8b0f5a350e74ef3080a12ad0e5cf17ce195bc",
+    "sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+    "snapshot_Git_equality_verified": true
+  },
+  "product_source_unchanged": true,
+  "puck_source_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "native_execution": false,
+  "C_preprocessing": false,
+  "C_compilation": false,
+  "prior_checkpoint": "c28ff015014a8f5a65e684079975e065da4815f5",
+  "runtime_only_one_inventory_filename_added": true,
+  "all19before_operations_and18unrelated_after_operations_unchanged": true,
+  "prior_test_assertions": [
+    {
+      "file": "check_native_identity_controls.py",
+      "before_sha256": "ced336122c3dc62bbabe9da1cc85a5955f85a5548cab0c90160ce253c4bd501b",
+      "after_sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+      "all_prior_assertion_refusal_and_case_call_ASTs_present": true,
+      "prior_literal_refusal_reasons_unchanged": true
+    },
+    {
+      "file": "check_native_forced_control.py",
+      "before_sha256": "6dcf149840b9880f861deb2ca756b88f10373d399a71dea6ed718d0fe41251d8",
+      "after_sha256": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54",
+      "all_prior_assertion_refusal_and_case_call_ASTs_present": true,
+      "prior_literal_refusal_reasons_unchanged": true
+    },
+    {
+      "file": "check_control_integration.py",
+      "before_sha256": "a8f0d9f52a69a79f77d159c97cd1716a6a0494dfd57e97d33af8dbe108e0f26d",
+      "after_sha256": "6325cb9dcf66e817cb261184254bde175fc7f0aa1c2984c06fd62b9143539539",
+      "all_prior_assertion_refusal_and_case_call_ASTs_present": true,
+      "prior_literal_refusal_reasons_unchanged": null
+    }
+  ],
+  "literal_diffs_sha256": "b2c4797375e4d9defef75a8d3541d4d63e8c1b55d767a0081c74cddf49b38e46",
+  "proof_snapshot_sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+  "historical_integration_receipts_no_longer_describe_working_tree": true
+}

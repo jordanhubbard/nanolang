@@ -20,6 +20,10 @@ g=load('identity_control_packets','check_identity.py')
 r=load('identity_control_image','check_macho_image.py')
 i=load('identity_control_protocol','check_owner_fixture_integration.py')
 results=[]
+QUERY_LABELS={'wrong-parent':('parent-a-pre','parent-b-pre','wrong-parent-query','parent-a-post','parent-b-post'),
+    'nonfatal':('nonfatal-pre','nonfatal-post')}
+MATRIX_FAULTS=('retained-links','retained-bytes','retained-generations','retained-child-generations','retained-bracket')
+retained_matrix=[]
 
 
 def record(name,actual,expected):
@@ -27,7 +31,7 @@ def record(name,actual,expected):
     results.append(dict(name=name,passed=True))
 
 
-def run_case(kind,failure=None):
+def run_case(kind,failure=None,*,fault_label=None):
     old=w.p;w.p=n.capture;oldcap=i.cap;i.cap=n.capture
     try:
         with w.model(pump_type=n.owner.OwnedPump) as m:
@@ -90,7 +94,12 @@ def run_case(kind,failure=None):
             def retained(pump,manifest,entries,query_helper,fixture_argv):
                 if failure is None or not failure.startswith('retained-'):return original_retained(pump,manifest,entries,query_helper,fixture_argv)
                 faults['retained_injected']=True
-                document=copy.deepcopy(manifest);inputs=copy.deepcopy(entries);label=next(iter(inputs));entry=inputs[label]
+                document=copy.deepcopy(manifest);inputs=copy.deepcopy(entries)
+                record('exact retained-query label set '+kind,set(inputs),set(QUERY_LABELS[kind]))
+                record('exact retained-query label count '+kind,len(inputs),len(QUERY_LABELS[kind]))
+                label=next(iter(inputs)) if fault_label is None else fault_label
+                record('requested retained-query fault label exists '+str(label),label in inputs,True)
+                faults['retained_label']=label;entry=inputs[label]
                 row=next(row for row in document['processes'] if row['label']==label);file=row['files']['stdout']
                 path=pump.directory/(label+'.stdout');raw=path.read_bytes()
                 if failure=='retained-links':os.link(path,root/'query-alias')
@@ -117,6 +126,14 @@ def run_case(kind,failure=None):
                 if failure=='retained-outer-end':row['terminal_ns']=entry['context']['outer_end_ns']+1
                 if failure=='retained-generations':
                     parent=list(entry['generations']['parent']);parent[1]+=1;entry['generations']['parent']=tuple(parent)
+                if failure=='retained-child-generations':
+                    child=list(entry['generations']['child']);child[1]+=1;entry['generations']['child']=tuple(child)
+                record('only requested retained-query entry changed '+kind+' '+failure,
+                    {key for key in inputs if inputs[key]!=entries[key]},
+                    {label} if failure in ('retained-generations','retained-child-generations','retained-bracket','retained-helper-bool','retained-context-rc') else set())
+                record('only requested retained manifest row changed '+kind+' '+failure,
+                    {after['label'] for before,after in zip(manifest['processes'],document['processes']) if json.dumps(before,sort_keys=True)!=json.dumps(after,sort_keys=True)},
+                    set() if failure in ('retained-links','retained-generations','retained-child-generations','retained-context-rc') else {label})
                 return original_retained(pump,document,inputs,query_helper,fixture_argv)
 
             def finish(pump,parent,packet):
@@ -169,12 +186,15 @@ def run_case(kind,failure=None):
                     'final-context':'I model identity final-context failure.','changed-context':'changed prepared context across the native identity control',
                     **{name:'changed retained identity-control query bytes' for name in ('retained-links','retained-bytes','retained-path','retained-count','retained-digest','retained-packet-digest','retained-packet-count')},
                     **{name:'changed retained identity-control helper context' for name in ('retained-helper-pid','retained-helper-bool','retained-return-bool','retained-helper-rc','retained-context-rc','retained-outer-start','retained-outer-end')},
-                    'retained-generations':'changed retained identity-control generations','retained-bracket':'out-of-bracket retained identity reads',
+                    'retained-generations':'changed retained identity-control generations','retained-child-generations':'changed retained identity-control generations','retained-bracket':'out-of-bracket retained identity reads',
                     'armed-coverage':'an armed identity notice-only fixture',
                     'policy-kind':'non-default alarm fixture policy' if kind=='wrong-parent' else 'invalid nonfatal fixture policy',
                     'policy-flag':'non-default alarm fixture policy' if kind=='wrong-parent' else 'invalid nonfatal fixture policy'}
                 record('failure has its intended cause '+failure,reasons[failure] in str(error),True)
-                if failure.startswith('retained-'):record('specific retained-evidence fault injected after canonical owner check',faults.get('retained_injected'),True)
+                if failure.startswith('retained-'):
+                    record('specific retained-evidence fault injected after canonical owner check',faults.get('retained_injected'),True)
+                    record('exact retained-query fault label '+kind+' '+failure,faults.get('retained_label'),
+                        QUERY_LABELS[kind][0] if fault_label is None else fault_label)
                 if failure in ('policy-kind','policy-flag'):
                     record('invalid ready starts no commands',all(parent.commands==[] for parent in parents.values()),True)
                     record('invalid ready launches no query',queries,[])
@@ -184,9 +204,11 @@ def run_case(kind,failure=None):
                 record('failure attaches cleanup paths',set(('manifest_path','forensic_path'))<=error.native_control_cleanup.keys(),True)
                 record('failure never reaches post-context gate' if failure not in ('final-context','changed-context') else 'final context failure retains endpoint custody',len(prepared),2 if failure in ('final-context','changed-context') else 1)
                 record('failure has no control result',value,None)
+                if fault_label is not None:retained_matrix.append((kind,fault_label,failure))
                 return
             if error is not None:raise error
             record('both prepared-context gates execute',len(prepared),2)
+            record('positive result retains exact query label set '+kind,set(value['data']['retained_queries']),set(QUERY_LABELS[kind]))
             record('all raw query bytes survive unchanged',all(
                 next(row for row in m.pump.final_manifest['processes'] if row['pid']==pid)['files']['stdout']['sha256']==n.sha(raw)
                 for pid,raw in queries),True)
@@ -229,8 +251,14 @@ def main():
         run_case('wrong-parent',failure)
     for kind in ('wrong-parent','nonfatal'):
         for failure in ('policy-kind','policy-flag'):run_case(kind,failure)
+    expected={(kind,label,failure) for kind,labels in QUERY_LABELS.items() for label in labels for failure in MATRIX_FAULTS}
+    for kind,labels in QUERY_LABELS.items():
+        for label in labels:
+            for failure in MATRIX_FAULTS:run_case(kind,failure,fault_label=label)
+    record('all seven query labels reject every retained-field matrix fault',set(retained_matrix),expected)
+    record('retained-query matrix has no duplicate or missing scenarios',len(retained_matrix),35)
     print(json.dumps(dict(kind='native_identity_control_body_pipe_models',count=len(results),controls=results,
-        prepared_context_stubbed=True,identity_protocol_owner_readers_stubbed=False,real_pipe_IO=True,
+        prepared_context_stubbed=True,identity_protocol_owner_readers_stubbed=False,real_pipe_IO=True,retained_query_fault_matrix=retained_matrix,
         all_Popen_queues_and_signals_modeled=True,isolated_identity_faults_modify_copies_after_canonical_owner_check=True,native_execution=False,native_controls_qualified=False,
         release_accepted=False),indent=2))
 

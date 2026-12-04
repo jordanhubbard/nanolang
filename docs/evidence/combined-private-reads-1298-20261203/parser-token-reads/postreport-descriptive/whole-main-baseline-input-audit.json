@@ -1,0 +1,218 @@
+{
+  "kind": "bounded_literal_before_source_input_inventory",
+  "checked_at": "2026-12-04T23:02:25.753946+00:00",
+  "scope": "I scan literal .py.txt baselines in the current replay suite, runtime file list, source inverse and held source checker. I do not establish a complete transitive import/data closure or before-import validation.",
+  "scanned_source_sha256": {
+    "check_alarm_data.py": "f41d72d70b55daccbde4803ed32135da04a8f6b50edd0fe64c626d83106d3a2b",
+    "check_control_integration.py": "6325cb9dcf66e817cb261184254bde175fc7f0aa1c2984c06fd62b9143539539",
+    "check_control_report_data.py": "e22698543d7d91a682dc5e0c2a0dc79f8ffcec30378bd744988e269f9ddb5d13",
+    "check_controller_io.py": "51e738d615690284c58b62ab3c2270248f961669ac26d0cef0de2bffda2ff3d5",
+    "check_controller_owner.py": "dd482e8bd2c219584d50ba18dba40abb5f9ab988240538082adfc267207bae70",
+    "check_exit_notice.py": "d839f2df4944f29efda2f91b655e4c1a83f4936e9acdf81ac788c6c1e71c1ccb",
+    "check_exit_window.py": "5992e4a561356976be3730363fd02115997dd0f2677c4668d17122ee915db964",
+    "check_finalized_window.py": "c84ae1ed7b5fab85614b2695b7231d7aeef54b86076640390fb694ae6cacfaba",
+    "check_fixture_protocol.py": "7d23feb2e74815ca68d49a282b4b4a52bc34d62430aededb574ccfda5d542912",
+    "check_fixture_states.py": "be18703710a61b4c720c62537447b84fd5109586aa227cf89115ad42e079e768",
+    "check_forced_data.py": "e4eb16ad522b8a5694699229a24bd555e938579fc57c12e274b776b8d5bf2993",
+    "check_forensic_finalization.py": "a326d9cc15807be98c58ff676f4956db948f846eacc22c6ff46486b0dcd22307",
+    "check_held_data.py": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90",
+    "check_held_gates.py": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853",
+    "check_identity.py": "108719a83e3ae69b873d66b497dc2e70da0e670dd45a1558562e5aed31ede610",
+    "check_native_admission.py": "c829dfcb557608f52c30492c5500aece4bb208d4d009f7958a72f19e4e564223",
+    "check_native_alarm_control.py": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+    "check_native_controller.py": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "check_native_forced_control.py": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54",
+    "check_native_held_writer.py": "c4b30d2aa6ce79642f3bdcb8fb7d79c41ccfcd7b3c9a00b9171e257a5b629370",
+    "check_native_identity_controls.py": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+    "check_native_live_control.py": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+    "check_observer_file.py": "274bd6aa84e97d3cbf29d5550b1aa937de3c7e00148e19d647708fb549683c15",
+    "check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "check_phase_window.py": "65ef0fa995f39a700d6a380ab14f30f859cb46c3d9ebdd7452c443d698c3b041",
+    "check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "check_product_controller.py": "ad680e23e6ff1545e29bde6779c6b680eed9f1f4bf3d7d053761845f80881c1d",
+    "check_publication.py": "6f356effd0088493c0bb62d42670f07c61a186c7c765884c27423cb9b5c64487",
+    "check_publication_cancel.py": "21d0ff3d5de2e993d7eee87a3360f86ae96545cd02c5c86fbee8553f553effe5",
+    "check_sample_status.py": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035",
+    "check_teardown_deadline.py": "7927f65c9f729a4896a371ad10e956d523ba1231cd054bddb05bf71293b6dc6c",
+    "check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "control_source_inverse.py": "e1ac6c068ab4626e95c619e40be8eb123343af4f02b09ef58b88790c1074ee48",
+    "controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "death_sampler.py": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df",
+    "detached_identity.py": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692",
+    "exit_notice.py": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+    "exit_window.py": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653",
+    "fixture_checks.py": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8",
+    "fixture_protocol.py": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72",
+    "forced_sampler.py": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325",
+    "guard_commands.py": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+    "held_source_checks.py": "fcf741d887576bc0ba9ad8dc0fcecf3aa1bf79c09ee6675c819e8b765c83ef55",
+    "held_writer.py": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "macho_image.py": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+    "native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+    "native_controller.py": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+    "observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "owned_fixture.c": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+    "owned_held_writer.c": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1",
+    "phase_window.py": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "product_controller.py": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "query_identity.c": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53",
+    "sample_report.py": "6484af99801a226f9584d2a91b178329b13fccfdce932ad8b5ba5afe918a9e85",
+    "sample_status.py": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+    "sampler_custody.py": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4",
+    "verify-exit-origin-binding.py": "de99f51576dc8a6441e340fd2693625f4c27f1e820731e1bca74fff2389cc671"
+  },
+  "declared_input_count": 84,
+  "referenced_baselines": [
+    {
+      "file": "control-integration-before-native.py.txt",
+      "declared": true,
+      "exists": true,
+      "sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
+      "references": [
+        {
+          "file": "check_control_integration.py",
+          "line": 122
+        },
+        {
+          "file": "check_control_integration.py",
+          "line": 248
+        },
+        {
+          "file": "control_source_inverse.py",
+          "line": 33
+        },
+        {
+          "file": "native_controller.py",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "controller-io.before-held.py.txt",
+      "declared": true,
+      "exists": true,
+      "sha256": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81",
+      "references": [
+        {
+          "file": "check_held_data.py",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "death-sampler.before-forced.py.txt",
+      "declared": true,
+      "exists": true,
+      "sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+      "references": [
+        {
+          "file": "check_control_integration.py",
+          "line": 248
+        },
+        {
+          "file": "check_control_integration.py",
+          "line": 249
+        },
+        {
+          "file": "check_control_report_data.py",
+          "line": 34
+        },
+        {
+          "file": "check_forced_data.py",
+          "line": 43
+        },
+        {
+          "file": "native_controller.py",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "fixture-checks.before-alarm.py.txt",
+      "declared": false,
+      "exists": true,
+      "sha256": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46",
+      "references": [
+        {
+          "file": "check_alarm_data.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "file": "identity.before-held.py.txt",
+      "declared": true,
+      "exists": true,
+      "sha256": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7",
+      "references": [
+        {
+          "file": "check_held_data.py",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "native-controller.before-held.py.txt",
+      "declared": true,
+      "exists": true,
+      "sha256": "b14f379290e4dc1ed3b649663a7fbef538f00236d0e11e04096c9b9a0d6f5038",
+      "references": [
+        {
+          "file": "check_held_data.py",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "file": "observer-file.before-alarm.py.txt",
+      "declared": false,
+      "exists": true,
+      "sha256": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659",
+      "references": [
+        {
+          "file": "check_alarm_data.py",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "file": "observer-file.before-forced.py.txt",
+      "declared": false,
+      "exists": true,
+      "sha256": "b4ce636bf7d93785b3f9a3d1fcdabb3760da8e453172572cce10a4bb18f31e38",
+      "references": [
+        {
+          "file": "check_forced_data.py",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "file": "product-controller.before-alarm-launch.py.txt",
+      "declared": false,
+      "exists": true,
+      "sha256": "368567d8b18d850aa5991c5141f6d56ee1e36736d3859116e346e2f362fe9e18",
+      "references": [
+        {
+          "file": "check_alarm_data.py",
+          "line": 39
+        }
+      ]
+    }
+  ],
+  "undeclared_referenced_baselines": [
+    "fixture-checks.before-alarm.py.txt",
+    "observer-file.before-alarm.py.txt",
+    "observer-file.before-forced.py.txt",
+    "product-controller.before-alarm-launch.py.txt"
+  ],
+  "missing_referenced_baselines": [],
+  "native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

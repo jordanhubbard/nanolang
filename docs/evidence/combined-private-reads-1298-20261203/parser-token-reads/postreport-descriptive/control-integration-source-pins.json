@@ -3,14 +3,14 @@
   "baseline_commit": "fc4dd1f4835349e99a0c061885cd44cdff8f9746",
   "baseline_git_blob": "dad946ffdbef3b617e025efcc37a5aba70251d42",
   "before_native_sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d",
-  "after_native_sha256": "bf65243eddb18d675a23ff418f97cf04b6703c8c23ce45306832b05ad2d58d35",
-  "delta_sha256": "10021a8ab762502e79af547ef0051ecb25fa6b0aa92e15fa477f89b3818fadcc",
+  "after_native_sha256": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+  "delta_sha256": "1878112fc7b90ddad5b6429dcc5d6e3b4062aca0a4183152b987e4b3fb8944bf",
   "operations": [
     {
       "name": "observer_paths",
       "node_type": "FunctionDef",
       "before_sha256": "a5fd96cef25771ce99437e249f007a433bdb4bb891c709bbf175b2ed48e3a61b",
-      "after_sha256": "73213c762896f52c366f3853d54aabf9263a489425e1aaea3132fadbc2fe9d00"
+      "after_sha256": "7a328414f40ed059e8f8a2eb4147adc066123763eacf5f76b991a61f1811597d"
     },
     {
       "name": "live_fixture_control",

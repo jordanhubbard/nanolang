@@ -1,0 +1,44 @@
+{
+  "kind": "current-postreport-control-advisories-design-1298",
+  "started_at": "2026-12-04T22:56:42.200609+00:00",
+  "seconds": 144.35285445698537,
+  "pid": 1575630,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "3aee4d9440a5897a74aa5aab369c64158d08505ffd74eab45a7f7c48c335f707",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control-advisories-plan.md": "6ed4b0cd8d0c565aaf7fa74eb22658ab27485013c2faad13a8118b9534d22ed5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-control-integration-implementation-fixed-1298-review.json": "f467198d7bc7f5732aea4d6d838b90d3100d12dea3987c4cd3de60c2b1003b9c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "bf65243eddb18d675a23ff418f97cf04b6703c8c23ce45306832b05ad2d58d35",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_identity_controls.py": "ced336122c3dc62bbabe9da1cc85a5955f85a5548cab0c90160ce253c4bd501b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_forced_control.py": "6dcf149840b9880f861deb2ca756b88f10373d399a71dea6ed718d0fe41251d8",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py": "a8f0d9f52a69a79f77d159c97cd1716a6a0494dfd57e97d33af8dbe108e0f26d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control_source_inverse.py": "e1ac6c068ab4626e95c619e40be8eb123343af4f02b09ef58b88790c1074ee48",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control-integration-source-delta.json": "10021a8ab762502e79af547ef0051ecb25fa6b0aa92e15fa477f89b3818fadcc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control-integration-source-pins.json": "8562012bbbe51dbb3e5bbd0b50aade47cc9e2d3ca605e5aec2ead36d1948498a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/death-sampler.before-forced.py.txt": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control-advisories-plan.md": "6ed4b0cd8d0c565aaf7fa74eb22658ab27485013c2faad13a8118b9534d22ed5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-control-integration-implementation-fixed-1298-review.json": "f467198d7bc7f5732aea4d6d838b90d3100d12dea3987c4cd3de60c2b1003b9c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "bf65243eddb18d675a23ff418f97cf04b6703c8c23ce45306832b05ad2d58d35",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_identity_controls.py": "ced336122c3dc62bbabe9da1cc85a5955f85a5548cab0c90160ce253c4bd501b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_forced_control.py": "6dcf149840b9880f861deb2ca756b88f10373d399a71dea6ed718d0fe41251d8",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py": "a8f0d9f52a69a79f77d159c97cd1716a6a0494dfd57e97d33af8dbe108e0f26d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control_source_inverse.py": "e1ac6c068ab4626e95c619e40be8eb123343af4f02b09ef58b88790c1074ee48",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control-integration-source-delta.json": "10021a8ab762502e79af547ef0051ecb25fa6b0aa92e15fa477f89b3818fadcc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control-integration-source-pins.json": "8562012bbbe51dbb3e5bbd0b50aade47cc9e2d3ca605e5aec2ead36d1948498a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/death-sampler.before-forced.py.txt": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806"
+  },
+  "sources_unchanged": true
+}

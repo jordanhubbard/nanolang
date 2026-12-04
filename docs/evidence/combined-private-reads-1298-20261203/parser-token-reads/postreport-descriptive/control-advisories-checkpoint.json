@@ -1,0 +1,41 @@
+{
+  "kind": "final_control_advisories_endpoint_verification",
+  "checked_at": "2026-12-04T23:05:08.840776+00:00",
+  "prior_checkpoint": "c28ff015014a8f5a65e684079975e065da4815f5",
+  "review_verdict": "approve",
+  "review_bound_files_rechecked": 23,
+  "review_sources_unchanged": true,
+  "source_receipt_independently_reverified": true,
+  "Git_baselines_whole_inverses_and_all_prior_assertions_reverified": true,
+  "actual_c28_to_current_observer_string_constants_added": [
+    "death-sampler.before-forced.py.txt"
+  ],
+  "actual_c28_to_current_observer_string_constants_removed": [],
+  "exactly_one_runtime_filename_added": true,
+  "all_prior_review_receipt_bytes_preserved": true,
+  "replay_runs": 96,
+  "replay_checks": 14022,
+  "suites": 32,
+  "modes": [
+    "Python 3.15.2",
+    "Python 3.12.3",
+    "optimized Python 3.15.2"
+  ],
+  "every_stdout_size_and_digest_rechecked": true,
+  "all_three_mode_outputs_identical": true,
+  "identity_fault_matrix_scenarios": 35,
+  "source_receipt_sha256": "276f9c801b9b45f0e2da93b9c29947c044773d2acbd42a4a27d9b9cd4851de2f",
+  "replay_sha256": "f9fd4cca8742d636ea91446479e6da7045863d0b6ad6178ee56f608ec71b63a2",
+  "review_sha256": "2a6514025da8efbf82068b7c54ec6ffe58421e3e6bfe4b2a8e498b3b4569494d",
+  "native_sha256": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+  "delta_sha256": "1878112fc7b90ddad5b6429dcc5d6e3b4062aca0a4183152b987e4b3fb8944bf",
+  "pins_sha256": "d8eec58bca9f1fc8fb9930f03d8c6e0bd116a605a2bae95f44bbb8ebcc9a8923",
+  "death_snapshot_sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806",
+  "native_execution": false,
+  "C_preprocessing": false,
+  "C_compilation": false,
+  "whole_main_approved": false,
+  "original_gate_passed": false,
+  "adopted": false,
+  "release_accepted": false
+}

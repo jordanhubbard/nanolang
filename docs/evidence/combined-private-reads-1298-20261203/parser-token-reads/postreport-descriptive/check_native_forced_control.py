@@ -115,6 +115,14 @@ def run_case(report_kind='absent',failure=None):
                 value=original_start(*args,**kwargs)
                 if failure=='launch-argv':value[0]['argv'][-1]=str(root/'other-report')
                 if failure=='launch-target':value[0]['argv'][1]='1'
+                launch_fields={'launch-executable':(0,'/usr/bin/other-sample'),'launch-duration':(2,'2'),
+                    'launch-interval':(3,'11'),'launch-option':(4,'-other-file')}
+                if failure in launch_fields:
+                    index,replacement=launch_fields[failure]
+                    record('launch fault targets actual stored row '+failure,value[0] is m.pump.children['sample'],True)
+                    state['launch_argv_before']=list(value[0]['argv'])
+                    value[0]['argv'][index]=replacement
+                    state['launch_argv_after']=list(value[0]['argv']);state['launch_argv_index']=index
                 return value
             original_report=n.files.ForcedReportFile.after_negative_sampler
             original_report_close=n.files.ForcedReportFile.close;original_register=m.pump.selector.register
@@ -228,7 +236,8 @@ def run_case(report_kind='absent',failure=None):
                     'cancel-after-store':'retain owned capture after controller interruption','launch-argv':'forced sampler report argument','sampler-read-failed':'capture',
                     'launch-target':'forced sampler report argument or target','final-manifest-argv':'forced sampler report argument or target',
                     'final-cache-argv':'forced sampler report argument or target','final-record-argv':'forced sampler report argument or target',
-                    'malformed-row':'I model an early unresolved sampler primary.'}
+                    'malformed-row':'I model an early unresolved sampler primary.',
+                    **{name:'forced sampler report argument or target' for name in ('launch-executable','launch-duration','launch-interval','launch-option')}}
                 if reasons[failure] not in str(error):raise RuntimeError((failure,str(error)))
                 record('intended forced failure '+failure,True,True)
                 record('failed forced control emits no authoritative result '+failure,value,None)
@@ -284,6 +293,19 @@ def run_case(report_kind='absent',failure=None):
                     record('single retained argv view fault injected',state.get('argv_fault_applied'),True)
                     record('final argv view mismatch exact refusal',type(error),n.admission.AdmissionRefusal)
                 if failure=='launch-target':record('launch target mismatch exact fatal',type(error),n.ForcedSamplerUnresolved)
+                if failure in ('launch-executable','launch-duration','launch-interval','launch-option'):
+                    record('launch fixed argument mismatch exact fatal '+failure,type(error),n.ForcedSamplerUnresolved)
+                    record('launch fixed argument exact primary type '+failure,type(error.primary),n.admission.AdmissionRefusal)
+                    record('launch fixed argument exact primary reason '+failure,str(error.primary),'I refuse a mismatched forced sampler report argument or target.')
+                    record('exactly one retained argv field changed '+failure,
+                        [index for index,(before,after) in enumerate(zip(state['launch_argv_before'],state['launch_argv_after'])) if before!=after],
+                        [state['launch_argv_index']])
+                    record('actual modeled spawn argv remains fixed '+failure,state['sample'].argv,state['launch_argv_before'])
+                    record('exactly one real modeled sampler spawn '+failure,
+                        sum(proc.argv[0]=='/usr/bin/sample' for proc in state['processes'].values()),1)
+                    record('fatal snapshot retains real stored process '+failure,error.sampler_at_failure['process_stored'],True)
+                    record('fatal snapshot retains real pid '+failure,error.sampler_at_failure['pid'],state['sample'].pid)
+                    record('fatal snapshot retains exact mutated argv '+failure,error.sampler_at_failure['argv'],state['launch_argv_after'])
                 if failure=='sampler-read-failed':
                     record('failed sampler read has exact capture-error primary type',type(error.primary),n.forced_sampler.status.StatusRefusal)
                     record('failed sampler read has specific capture reason','forced sampler capture errors' in str(error.primary),True)
@@ -335,7 +357,8 @@ def main():
     run_case('partial',failure='replaced-report')
     for failure in ('stale-report','extra-capture','second-line','argv-report','final-context','primary-undrained','postkill-primary','postkill-primary-cancel','postkill-primary-report-close','postkill-primary-finish-base','sample-spawn','setup-after-store','cancel-after-store','launch-argv','sampler-read-failed','launch-target','final-manifest-argv','final-cache-argv','final-record-argv','malformed-row'):
         run_case(failure=failure)
-    print(json.dumps(dict(kind='native_forced_sampler_body_pipe_models',count=len(results),controls=results,
+    for failure in ('launch-executable','launch-duration','launch-interval','launch-option'):run_case(failure=failure)
+    print(json.dumps(dict(kind='native_forced_sampler_body_pipe_models' ,count=len(results),controls=results,
         real_pipe_IO=True,all_Popen_packets_queues_signals_timers_modeled=True,prepared_context_stubbed=True,native_execution=False,
         single_endpoint_argv_view_faults_injected_during_guard=True,native_controls_qualified=False,release_accepted=False),indent=2))
 

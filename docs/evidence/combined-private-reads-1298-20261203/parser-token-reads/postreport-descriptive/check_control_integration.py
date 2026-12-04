@@ -121,7 +121,132 @@ def source_correspondence():
     current=(BASE/'native_controller.py').read_text();delta=json.loads((BASE/'control-integration-source-delta.json').read_bytes())
     before=(BASE/'control-integration-before-native.py.txt').read_text()
     check('complete exact source inverse',inverse.restore_native(current)==before)
-    check('all new source proof inputs retained',{'control_source_inverse.py','control-integration-source-delta.json','control-integration-source-pins.json','control-integration-before-native.py.txt'}<={p.name for p in n.observer_paths()})
+    prior_operations=[
+    {
+        "name": "observer_paths",
+        "node_type": "FunctionDef",
+        "before_sha256": "a5fd96cef25771ce99437e249f007a433bdb4bb891c709bbf175b2ed48e3a61b",
+        "after_sha256": "73213c762896f52c366f3853d54aabf9263a489425e1aaea3132fadbc2fe9d00"
+    },
+    {
+        "name": "live_fixture_control",
+        "node_type": "FunctionDef",
+        "before_sha256": "6ea74a3824d47058f8912bb47fbbae066b10fcec80391f4d718e229e0bfb807a",
+        "after_sha256": "8e2c068a2088ef093bb6cc073634acc8a28b811c25afd18d80ca95dafd31490b"
+    },
+    {
+        "name": "ControlUnresolved",
+        "node_type": "ClassDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "608fe9cd8b47f8f7248a8492e45756243219a567404f86026bdb971994886703"
+    },
+    {
+        "name": "LiveSamplerUnresolved",
+        "node_type": "ClassDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "5955f750e0133fdd2ad9276325d96d28b28b77f066f21148835f0dd43eb0a5a4"
+    },
+    {
+        "name": "AlarmSamplerUnresolved",
+        "node_type": "ClassDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "23cfc7fd6f3cc23982b9878b0a0741b3a7c537437409d4b28dcef9ad18d4634b"
+    },
+    {
+        "name": "_control_error_text",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "cab70b31039e5a9c14b28e087ae94c174f4211816bdec54fcc37a0461a65b747"
+    },
+    {
+        "name": "_retain_control_error",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "d84563e8bdf1d5577a60db6997ce8e0a257cb5b19c7c3fa319e3a61b1e4964e0"
+    },
+    {
+        "name": "_sampler_control_error",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "7edd1d300294e8e9748687f66519da5bd97560b742ddc869f61faa15ee2b4d2f"
+    },
+    {
+        "name": "_raise_control_error",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "ea68b5086a272bb73bcdf151acbc96fc2c9e7bde40785d2bf7464a7528f3b859"
+    },
+    {
+        "name": "_control_output",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "9c8395441260bd97c1228eb8cb62acdf355ca3afbb28ea78e18e8ab622ae2157"
+    },
+    {
+        "name": "_created_control_output",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "fe5e772961e8d1341de43aa18e10e660809b1b11152875c215f7972e696fffda"
+    },
+    {
+        "name": "_nonfatal_fixture_policy",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "281ac431d8abc8e9d3788a0d2aa7b0268274c9d28b9d72e37f9d6a3be06ed175"
+    },
+    {
+        "name": "_sampler_report_argv",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "e8483434ae7284f93b40ea7600102ce2d1b9931bb75a31be0a6753fe89dd35d4"
+    },
+    {
+        "name": "_identity_packet_facts",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "f0110cad738c13d393b6b052afeb79899441d4f8a198d2f9e4622b05bc8aa1ba"
+    },
+    {
+        "name": "_identity_retained_queries",
+        "node_type": "FunctionDef",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_sha256": "2f11f058a7b2aecee7cf4c259efef852705922d9d0ae64adbf6b5045e8272e9a"
+    },
+    {
+        "name": "identity_fixture_control",
+        "node_type": "FunctionDef",
+        "before_sha256": "c2640407f47699dacc53bb6a43cab6305ef5a6987f7ed94f9b5562ee17f46b5a",
+        "after_sha256": "d3e0c2fadf23a764c136300b0aa1428d5987b921ede0c46b932fda05fb7a76ef"
+    },
+    {
+        "name": "alarm_fixture_control",
+        "node_type": "FunctionDef",
+        "before_sha256": "a8216489a7012353a6f09636b493571a0d6092a1a9ea3ea78279a0a4daf1c11e",
+        "after_sha256": "d93b1e62cb65afde0e21a3dc9c0ed45f89031cab319f89277027d72c78fa6eed"
+    },
+    {
+        "name": "ForcedSamplerUnresolved",
+        "node_type": "ClassDef",
+        "before_sha256": "ead54dd9f97c8a25e44933b459b1f70df0c86e23162b265e616551c663b5b959",
+        "after_sha256": "fc3012fcb555af3e0073328d1b53047444c6f7292c29b1e245c774ea1ea0d259"
+    },
+    {
+        "name": "forced_fixture_control",
+        "node_type": "FunctionDef",
+        "before_sha256": "49b320d5a86c0400ad32ef496c455841900d1deecca9684181a6fe891776e7a4",
+        "after_sha256": "4507701df9ff90def11eed4ce81fd22f90ad45c646bd1f697302ac5d540d8999"
+    }
+]
+    check('advisory source delta keeps exact baseline identity',(delta['baseline_commit'],delta['baseline_git_blob'],delta['before_sha256'])==('fc4dd1f4835349e99a0c061885cd44cdff8f9746','dad946ffdbef3b617e025efcc37a5aba70251d42','664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d'))
+    check('advisory source delta keeps all19operation names/order',[o['name'] for o in delta['operations']]==[o['name'] for o in prior_operations])
+    for operation,prior in zip(delta['operations'],prior_operations):
+        check('advisory source delta keeps prior kind '+operation['name'],operation['node_type']==prior['node_type'])
+        check('advisory source delta keeps all prior before bytes '+operation['name'],inverse.sha(operation['before'].encode())==prior['before_sha256'])
+        if operation['name']!='observer_paths':
+            check('advisory source delta keeps unrelated after bytes '+operation['name'],inverse.sha(operation['after'].encode())==prior['after_sha256'])
+
+    check('all new source proof inputs retained',{'control_source_inverse.py','control-integration-source-delta.json','control-integration-source-pins.json','control-integration-before-native.py.txt','death-sampler.before-forced.py.txt'}<={p.name for p in n.observer_paths()})
+    check('death-source proof input exists',(BASE/'death-sampler.before-forced.py.txt').is_file())
     refuses('unreviewed current source refuses inverse',lambda:inverse.restore_native(current+'unreviewed=1\n'))
     for name,change in {
         'wrong after digest':lambda v:v.update(after_sha256='0'*64),

@@ -1,0 +1,32 @@
+Review my FINAL control advisory implementation against control-advisories-plan.md and its actual approving restricted design review. Read docs/PERSONA.md. Read/Glob/Grep ONLY: no shell, execution, edits, MCP, network, delegation or nested agents. Source retention only; never grant native/product/helper/C/hosted/workflow/whole-main execution or acceptance. All55commitments and all three#1322paths remain5.1; Puckmodule_builder unchanged.
+
+The sole runtime change from pushed c28ff015014a8f5a65e684079975e065da4815f5 is ONE proof filename death-sampler.before-forced.py.txt added to observer_paths. Nothing else in runtime/C/product changes. Actual Git receipt verifies exact one-string replacement, current native/death/test hashes, exact fc4dd1 AST whole-file inverse, raw held tail unchanged and all19oldbefore/18unrelatedafter operation blocks unchanged. I mechanically refresh delta/pins in place; older control-integration receipts/reviews remain byte-preserved HISTORICAL and no longer describe the working tree. New named receipt/diff JSON binds current bytes, original diffs retained as exact JSON strings/hash. Unit test embeds prior19operation hashes to check names/order/kinds/before and18unrelatedafter. Both complete stored baseline and actual Git object reverified independently. The receipt also compares AST multisets of every old record/check/refuses/run_case call against c28ff1 and requires all present, allowing only stronger proof-input set membership. Every prior literal failure reason remains identical. No old test case/reason/assertion is removed or relaxed.
+
+New forced tests independently mutate stored sampler row argv0,2,3,4 AFTER original modeledPopen. They assert actualrowidentity, exactlyoneelementchanged, originalProcess.argv unchanged, onesamplerPopen, exactForcedSamplerUnresolved and exactAdmissionRefusal primary fulltext, sampler_at_failure process_stored/pid/exactmutatedargv, manifest/cleanup andnoresult. Keep all prior launch/report/target/finalviewcases. argvlengthnegative remainsopen explicitly.
+
+Identity test run_case takes explicit fault_label separately from unchangedfailurebase. Originalfirstlabel cases preserved. New35scenario matrix crosses5faults(links,bytes,PARENTgeneration,CHILDgeneration,bracket) byall5wrong-parent+2nonfatallabels, includingmixed andbothposts. Exactquerylabelsetandcount insidewrapper, explicitrequestedlabelexistence, injectedlabel/entry/typedJSONmanifestmutation attribution, exactoriginalreason/custody/noresult checks. Positivebothbranchesrequireexactretainedlabelset. Finalmatrixsetandcount35proveallcases. One target attempt failed because new attribution expected retained-context-rc to change manifest; that originalfault changescontextonly. I corrected onlynewtestexpected touchedrowset; originalintendedrefusal staysunchanged; rawfailure retainedinmodel-correction.json. TargetedcurrentPython315 tests pass149integration/1407identity/569forced; broad32suite3mode replay is runningseparately. The reviewer must inspect actualcode, not accept these prose claims.
+
+Knownunestablishedsiblings(observer-file.before-forced, before-alarm/before-held and relatedtestinputs) remainwhole-mainclosure obligation, namedinplan. Addingdeathfile is NOT completebeforeimportdigest. Mainfatalhardexit/privateimportidentity/independentreader/sourcebindings/tools/SDK/resources/CLI/workflow andallnativekernel/clock/CLOEXEC/race/cancellation andoriginalemitter/releasegates remainopen. No executionacceptanceflagschange. Identify concrete blockingbugs or neededadvisories, distinguish evidence limits. Filesunder docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+control-advisories-plan.md
+current-postreport-control-advisories-design-1298-review.json
+current-postreport-control-advisories-design-1298-invocation.json
+current-postreport-control-integration-implementation-fixed-1298-review.json
+control-advisories-source-verification.json
+control-advisories-checks-diff.json
+control-advisories-model-correction.json
+native_controller.py
+check_native_identity_controls.py
+check_native_forced_control.py
+check_control_integration.py
+control_source_inverse.py
+control-integration-source-delta.json
+control-integration-source-pins.json
+control-integration-before-native.py.txt
+death-sampler.before-forced.py.txt
+check_control_report_data.py
+check_held_data.py
+check_held_gates.py
+held_source_checks.py
+product_controller.py
+controller_owner.py
+process_pump.py
