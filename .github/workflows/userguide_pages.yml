@@ -75,6 +75,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-identified-x86-20261121/
+            /docs/evidence/gas246-regression-20261121/
+            /docs/evidence/capture-diagnostic-checkpoint-20261121/
+            /docs/evidence/capture-hosted-20261122/
+            /docs/evidence/capture-reap-polling-20261122/
+            /docs/evidence/response-native-fixture-20261122/
+            /docs/evidence/capture-darwin-20261121/
 
       - name: Cache module objects
         uses: actions/cache@v4
@@ -117,6 +130,18 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/userguide/html
+
+      - name: I retain my guide qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: userguide-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            .test_output/userguide-ci/
+            build/userguide/html/
 
       - name: I retain failed user guide capture evidence
         if: failure()

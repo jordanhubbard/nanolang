@@ -1,0 +1,12 @@
+{
+  "command": [
+    "git",
+    "ls-tree",
+    "-rlz",
+    "HEAD"
+  ],
+  "completed": false,
+  "accepted": false,
+  "reason": "I stop an unnecessary whole-history blob-size scan. I need identities for excluded evidence and sizes only for selected inputs.",
+  "native_product_execution": false
+}

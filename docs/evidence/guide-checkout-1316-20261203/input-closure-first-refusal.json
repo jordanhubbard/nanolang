@@ -1,0 +1,25 @@
+{
+  "exit_code": 1,
+  "accepted": false,
+  "guard": "I require every manifest artifact in the selected set and admitted evidence roots.",
+  "first_excluded_artifact": "docs/evidence/capture-diagnostic-checkpoint-20261121/inputs/92c82e600b2819f2fcb179a143aba3a34b7bdc12b9f8d59b1654a14724388324.gz",
+  "initial_roots": [
+    "capture-complete-hosted-20261122",
+    "gas246-identified-x86-20261121",
+    "gas246-regression-20261121"
+  ],
+  "observed_manifest_entries": 1449,
+  "manifest_referenced_roots": [
+    "capture-complete-hosted-20261122",
+    "gas246-identified-x86-20261121",
+    "gas246-regression-20261121",
+    "capture-diagnostic-checkpoint-20261121",
+    "capture-hosted-20261122",
+    "capture-reap-polling-20261122",
+    "response-native-fixture-20261122",
+    "capture-darwin-20261121"
+  ],
+  "correction": "I include all eight manifest-referenced evidence directories without weakening the manifest guard.",
+  "hosted_guide_run_started": false,
+  "native_product_execution": false
+}
