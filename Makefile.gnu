@@ -8992,3 +8992,72 @@ test-release-publication:
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_publication
 
 test-release-gates: test-release-publication
+
+# I qualify my combined private record experiment without changing existing recipes.
+# I validate private Value-array copies without changing existing ownership fixtures.
+.PHONY: test-private-value-copy
+$(OBJ_DIR)/test_private_value_copy: tests/test_private_value_copy.c src/env.c src/eval/value_journal.inc src/eval/record_storage.inc $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) -UNDEBUG -o $@ tests/test_private_value_copy.c $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS) $(LDFLAGS)
+test-private-value-copy: $(OBJ_DIR)/test_private_value_copy
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_private_value_copy
+test-units: test-private-value-copy
+
+# I qualify exact array-operation names without changing original recipes.
+.PHONY: test-builtin-array-operation-filter
+$(OBJ_DIR)/test_builtin_array_filter_counter.o: tests/test_builtin_array_operation_filter.c src/builtins_registry.c src/builtins_registry.h | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -UNDEBUG -DNANO_ARRAY_FILTER_COUNTER_OBJECT -c $< -o $@
+$(OBJ_DIR)/test_builtin_array_operation_filter: tests/test_builtin_array_operation_filter.c $(OBJ_DIR)/builtins_registry.o $(OBJ_DIR)/test_builtin_array_filter_counter.o
+	$(CC) $(CFLAGS) -UNDEBUG -o $@ $^ $(LDFLAGS)
+test-builtin-array-operation-filter: $(OBJ_DIR)/test_builtin_array_operation_filter
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_builtin_array_operation_filter
+test-units: test-builtin-array-operation-filter
+
+# I compare actual receiver reads with counters absent and in separate observers.
+PREBOUND_FIXTURE_FLAGS = -ffp-contract=off -fno-fast-math
+PREBOUND_READ_LINK = $(filter-out $(OBJ_DIR)/eval.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS)
+PREBOUND_READ_TRACE_LINK = $(filter-out $(OBJ_DIR)/tracing.o,$(PREBOUND_READ_LINK)) $(OBJ_DIR)/tracing_enabled_test.o
+.PHONY: test-prebound-record-read
+$(OBJ_DIR)/test_prebound_record_read: tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -o $@ $< $(PREBOUND_READ_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_read_counts: tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_PREBOUND_DIAGNOSTIC -o $@ $< $(PREBOUND_READ_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_read_trace: tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/tracing_enabled_test.o
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_INTERPRETER -o $@ $< $(PREBOUND_READ_TRACE_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_read_trace_counts: tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/tracing_enabled_test.o
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_INTERPRETER -DNANO_PREBOUND_DIAGNOSTIC -o $@ $< $(PREBOUND_READ_TRACE_LINK) $(LDFLAGS)
+test-prebound-record-read: $(OBJ_DIR)/test_prebound_record_read $(OBJ_DIR)/test_prebound_record_read_counts $(OBJ_DIR)/test_prebound_record_read_trace $(OBJ_DIR)/test_prebound_record_read_trace_counts $(OBJ_DIR)/test_prebound_record_product
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_read
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_read_counts
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_read_trace
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_read_trace_counts
+	python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_product
+
+$(OBJ_DIR)/test_prebound_record_product: tests/test_prebound_record_product.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+
+# I add construction, refusal and composed production-object controls.
+COMBINED_ENV_LINK = $(filter-out $(OBJ_DIR)/env.o,$(COMMON_OBJECTS)) $(RUNTIME_OBJECTS)
+$(OBJ_DIR)/test_private_value_copy_supplement: tests/test_private_value_copy_supplement.c tests/test_private_value_copy.c src/env.c src/eval/value_journal.inc src/eval/record_storage.inc $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS)  -UNDEBUG -o $@ $< $(COMBINED_ENV_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_private_value_product: tests/test_private_value_product.c  $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS)  -UNDEBUG -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+$(OBJ_DIR)/test_combined_record_callbacks: tests/test_combined_record_callbacks.c  $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -o $@ $< $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_supplement: tests/test_prebound_record_supplement.c tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG  -o $@ $< $(PREBOUND_READ_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_supplement_counts: tests/test_prebound_record_supplement.c tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_PREBOUND_DIAGNOSTIC -o $@ $< $(PREBOUND_READ_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_supplement_trace: tests/test_prebound_record_supplement.c tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/tracing_enabled_test.o
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_INTERPRETER -o $@ $< $(PREBOUND_READ_TRACE_LINK) $(LDFLAGS)
+$(OBJ_DIR)/test_prebound_record_supplement_trace_counts: tests/test_prebound_record_supplement.c tests/test_prebound_record_read.c src/eval.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/tracing_enabled_test.o
+	$(CC) $(CFLAGS) $(PREBOUND_FIXTURE_FLAGS) -UNDEBUG -DNANO_INTERPRETER -DNANO_PREBOUND_DIAGNOSTIC -o $@ $< $(PREBOUND_READ_TRACE_LINK) $(LDFLAGS)
+
+.PHONY: test-combined-private-records
+test-combined-private-records: $(OBJ_DIR)/test_private_value_copy_supplement $(OBJ_DIR)/test_private_value_product $(OBJ_DIR)/test_combined_record_callbacks $(OBJ_DIR)/test_prebound_record_supplement $(OBJ_DIR)/test_prebound_record_supplement_counts $(OBJ_DIR)/test_prebound_record_supplement_trace $(OBJ_DIR)/test_prebound_record_supplement_trace_counts
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_private_value_copy_supplement
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_private_value_product
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_combined_record_callbacks
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_supplement
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_supplement_counts
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_supplement_trace
+	@python3 -c 'import sys; from tests.native_process import run_captured; r=run_captured([sys.argv[1]],timeout=60); sys.stdout.buffer.write(r.stdout); sys.stderr.buffer.write(r.stderr); sys.exit(r.returncode)' $(OBJ_DIR)/test_prebound_record_supplement_trace_counts

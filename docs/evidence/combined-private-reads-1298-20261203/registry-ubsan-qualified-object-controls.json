@@ -1,0 +1,731 @@
+{
+  "data_only": true,
+  "native_execution": false,
+  "source_run": 47200896572,
+  "source_head": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+  "rows": [
+    {
+      "profile": "ubuntu-latest-gcc-san",
+      "role": "baseline",
+      "archive": 15772888100,
+      "archive_sha256": "110a4f628840bcb7026df1fb484c91f73e2d03478b788566558b9fde6cb1a8b4",
+      "nm_output": "                 U _GLOBAL_OFFSET_TABLE_\n                 U __asan_handle_no_return\n                 U __asan_init\n                 U __asan_register_globals\n                 U __asan_report_load8\n                 U __asan_unregister_globals\n                 U __asan_version_mismatch_check_v8\n                 U __ubsan_handle_add_overflow_abort\n                 U __ubsan_handle_nonnull_arg_abort\n                 U __ubsan_handle_out_of_bounds_abort\n                 U __ubsan_handle_pointer_overflow_abort\n                 U __ubsan_handle_type_mismatch_v1_abort\n                 U strcmp\n",
+      "object_sha256": "d764c809fd07f227dde9e178a793092671348ba390d2f0a2bdbfdec569856aab",
+      "actual_flags": {
+        "actual": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-MMD",
+            "-MP"
+          ]
+        },
+        "normalized": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "ubuntu-latest-gcc-san",
+      "role": "candidate",
+      "archive": 15772888100,
+      "archive_sha256": "110a4f628840bcb7026df1fb484c91f73e2d03478b788566558b9fde6cb1a8b4",
+      "nm_output": "                 U _GLOBAL_OFFSET_TABLE_\n                 U __asan_handle_no_return\n                 U __asan_init\n                 U __asan_register_globals\n                 U __asan_report_load1\n                 U __asan_report_load8\n                 U __asan_unregister_globals\n                 U __asan_version_mismatch_check_v8\n                 U __ubsan_handle_add_overflow_abort\n                 U __ubsan_handle_nonnull_arg_abort\n                 U __ubsan_handle_out_of_bounds_abort\n                 U __ubsan_handle_pointer_overflow_abort\n                 U __ubsan_handle_type_mismatch_v1_abort\n                 U strcmp\n",
+      "object_sha256": "8882d3253b31bbf55bf0ce78dffec008715a396fd75882f0fd05eec9c71c674f",
+      "actual_flags": {
+        "actual": {
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-MMD",
+            "-MP"
+          ],
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ]
+        },
+        "normalized": {
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer"
+          ],
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "ubuntu-latest-gcc-san",
+      "role": "disabled",
+      "archive": 15772888100,
+      "archive_sha256": "110a4f628840bcb7026df1fb484c91f73e2d03478b788566558b9fde6cb1a8b4",
+      "nm_output": "                 U _GLOBAL_OFFSET_TABLE_\n                 U __asan_handle_no_return\n                 U __asan_init\n                 U __asan_register_globals\n                 U __asan_report_load8\n                 U __asan_unregister_globals\n                 U __asan_version_mismatch_check_v8\n                 U __ubsan_handle_add_overflow_abort\n                 U __ubsan_handle_nonnull_arg_abort\n                 U __ubsan_handle_out_of_bounds_abort\n                 U __ubsan_handle_pointer_overflow_abort\n                 U __ubsan_handle_type_mismatch_v1_abort\n                 U strcmp\n",
+      "object_sha256": "3687ee84d53b05d3c039567db7a77253124f6844c58eac20b187cd4247c70445",
+      "actual_flags": {
+        "actual": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+            "-MMD",
+            "-MP"
+          ]
+        },
+        "normalized": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "ubuntu-latest-clang-san",
+      "role": "baseline",
+      "archive": 15772778123,
+      "archive_sha256": "455d104b1281b9f550aa6dcf6f75d7b9e48c90b09497ad5c501f24437c4488b5",
+      "nm_output": "                 U __asan_init\n                 U __asan_register_elf_globals\n                 U __asan_report_load8\n                 U __asan_unregister_elf_globals\n                 U __asan_version_mismatch_check_v8\n                 w __start_asan_globals\n                 w __stop_asan_globals\n                 U __ubsan_handle_nonnull_arg_abort\n                 U __ubsan_handle_type_mismatch_v1_abort\n                 U strcmp\n",
+      "object_sha256": "7d964fabf8013d1c2e9e4f2c58371c49d7bcf0046ba3685406ca56f4517cb886",
+      "actual_flags": {
+        "actual": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-MMD",
+            "-MP"
+          ]
+        },
+        "normalized": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "ubuntu-latest-clang-san",
+      "role": "candidate",
+      "archive": 15772778123,
+      "archive_sha256": "455d104b1281b9f550aa6dcf6f75d7b9e48c90b09497ad5c501f24437c4488b5",
+      "nm_output": "                 U __asan_init\n                 U __asan_register_elf_globals\n                 U __asan_report_load1\n                 U __asan_report_load8\n                 U __asan_unregister_elf_globals\n                 U __asan_version_mismatch_check_v8\n                 w __start_asan_globals\n                 w __stop_asan_globals\n                 U __ubsan_handle_nonnull_arg_abort\n                 U __ubsan_handle_type_mismatch_v1_abort\n                 U strcmp\n",
+      "object_sha256": "d59dd31c00d26c13d51548c05d5c9357c2c6cdb1836a357e9e66030a3d552321",
+      "actual_flags": {
+        "actual": {
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-MMD",
+            "-MP"
+          ],
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ]
+        },
+        "normalized": {
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer"
+          ],
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "ubuntu-latest-clang-san",
+      "role": "disabled",
+      "archive": 15772778123,
+      "archive_sha256": "455d104b1281b9f550aa6dcf6f75d7b9e48c90b09497ad5c501f24437c4488b5",
+      "nm_output": "                 U __asan_init\n                 U __asan_register_elf_globals\n                 U __asan_report_load8\n                 U __asan_unregister_elf_globals\n                 U __asan_version_mismatch_check_v8\n                 w __start_asan_globals\n                 w __stop_asan_globals\n                 U __ubsan_handle_nonnull_arg_abort\n                 U __ubsan_handle_type_mismatch_v1_abort\n                 U strcmp\n",
+      "object_sha256": "38900e01b52ebea368152571a519fcd62fb8acf40c2bf5ff4f64f5834765bbb6",
+      "actual_flags": {
+        "actual": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+            "-MMD",
+            "-MP"
+          ]
+        },
+        "normalized": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "xcode-27-llvm-san",
+      "role": "baseline",
+      "archive": 15772249317,
+      "archive_sha256": "4deb469485590b1abde9aadc054ca15c986891528b1241fbd8d5ce1bdc8ee4ab",
+      "nm_output": "___asan_init\n___asan_register_image_globals\n___asan_report_load8\n___asan_shadow_memory_dynamic_address\n___asan_unregister_image_globals\n___asan_version_mismatch_check_v8\n___cxa_atexit\n___dso_handle\n___ubsan_handle_type_mismatch_v1_abort\n_strcmp\n",
+      "object_sha256": "2f40fe59f48f887f8d57f04ed237e49bed27560efdc3e7967fadf90ef34af9d2",
+      "actual_flags": {
+        "actual": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+            "-MMD",
+            "-MP"
+          ]
+        },
+        "normalized": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "xcode-27-llvm-san",
+      "role": "candidate",
+      "archive": 15772249317,
+      "archive_sha256": "4deb469485590b1abde9aadc054ca15c986891528b1241fbd8d5ce1bdc8ee4ab",
+      "nm_output": "___asan_init\n___asan_register_image_globals\n___asan_report_load1\n___asan_report_load8\n___asan_shadow_memory_dynamic_address\n___asan_unregister_image_globals\n___asan_version_mismatch_check_v8\n___cxa_atexit\n___dso_handle\n___ubsan_handle_type_mismatch_v1_abort\n_strcmp\n",
+      "object_sha256": "ea60d25a3b4bc554049b515a623f6037fae7ff371aaf61adc9761552a330d6f5",
+      "actual_flags": {
+        "actual": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+            "-MMD",
+            "-MP"
+          ]
+        },
+        "normalized": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include"
+          ]
+        }
+      }
+    },
+    {
+      "profile": "xcode-27-llvm-san",
+      "role": "disabled",
+      "archive": 15772249317,
+      "archive_sha256": "4deb469485590b1abde9aadc054ca15c986891528b1241fbd8d5ce1bdc8ee4ab",
+      "nm_output": "___asan_init\n___asan_register_image_globals\n___asan_report_load8\n___asan_shadow_memory_dynamic_address\n___asan_unregister_image_globals\n___asan_version_mismatch_check_v8\n___cxa_atexit\n___dso_handle\n___ubsan_handle_type_mismatch_v1_abort\n_strcmp\n",
+      "object_sha256": "2ad869435ab050efb7ce71913b83758ccbb7678dd4f6540edd58a8f955660abc",
+      "actual_flags": {
+        "actual": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+            "-MMD",
+            "-MP",
+            "-UNDEBUG",
+            "-DNANO_ARRAY_FILTER_COUNTER_OBJECT"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER",
+            "-MMD",
+            "-MP"
+          ]
+        },
+        "normalized": {
+          "tests/test_builtin_array_operation_filter.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+          ],
+          "src/builtins_registry.c": [
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-std=c99",
+            "-g",
+            "-O1",
+            "-fPIC",
+            "-Isrc",
+            "-D_GNU_SOURCE",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-I/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi",
+            "-I/opt/homebrew/Cellar/openssl@4/4.1.0/include",
+            "-DNANO_DISABLE_ARRAY_OPERATION_FILTER"
+          ]
+        }
+      }
+    }
+  ],
+  "all_nine_actual_objects_reference_ubsan": true,
+  "assertion_retained": true,
+  "scope": "I retain the existing per-object UBSan guard based on actual unchanged classifier source/strict flags across all three sanitized compilers. Fresh combined objects must independently pass it; this is no transfer of fresh acceptance."
+}
