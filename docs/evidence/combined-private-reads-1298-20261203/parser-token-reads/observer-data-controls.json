@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "case": "only-reviewed-nano",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "case": "metadata-only",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "case": "extra-runtime",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "extra-nano",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "extra-test",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "extra-make",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "extra-controller",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "generated-ast",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "new-workflow",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "prefix-spoof",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "observer-cannot-change-nano",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "frozen-allowlist-src_nano/parser.nano",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "case": "frozen-allowlist-src_nano/typecheck.nano",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "frozen-allowlist-src_nano/generated/compiler_ast.nano",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "frozen-allowlist-scripts/unknown.py",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "wrong-parent-bytes",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "wrong-reviewed-parser",
+      "accepted": false,
+      "expected": false
+    }
+  ],
+  "all_pass": true,
+  "original125_assertion_asts_preserved": true,
+  "actual_frozen_runtime_fixture_make_asserts_untouched": true,
+  "native_execution": false
+}

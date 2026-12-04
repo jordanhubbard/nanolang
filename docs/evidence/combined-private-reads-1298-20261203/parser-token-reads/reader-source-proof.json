@@ -1,0 +1,10 @@
+{
+  "reader_sha256": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+  "committed_original_reader_sha256": "da1ecf2ed83fb2ce0d50760a65f47633fa3bf88b2e2f93b35c27cb62cb9fbdbe",
+  "original_assertions": 187,
+  "preserved_nonidentity_assertions": 186,
+  "only_replaced_assertion_ast": "Assert(test=BoolOp(op=And(), values=[Compare(left=Name(id='HEAD'), ops=[Eq()], comparators=[Constant(value='6da08eace402a19ebac72a3ea5d5fe3260b1d6a4')]), Compare(left=Name(id='RUN'), ops=[Eq()], comparators=[Constant(value=47266314863)])]), msg=Constant(value='I refuse COMBINED_EXPECTED_IDENTITY.'))",
+  "new_assertions": 12,
+  "source_review_pending": true,
+  "packet_acceptance": false
+}

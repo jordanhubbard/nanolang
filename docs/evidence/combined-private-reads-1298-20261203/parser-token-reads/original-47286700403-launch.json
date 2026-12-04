@@ -1,0 +1,24 @@
+{
+  "product": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "parent": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "branch": "work/5.1-parser-token-read-1298-20261204",
+  "parser_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "workflow_sha256": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+  "workflow_entirely_unchanged": true,
+  "only_product_path_changed": "src_nano/parser.nano",
+  "actual_source_review": "approve",
+  "dispatch_command": [
+    "gh",
+    "workflow",
+    "run",
+    ".github/workflows/c-repair-original-gates.yml",
+    "--repo",
+    "jordanhubbard/nanolang",
+    "--ref",
+    "work/5.1-parser-token-read-1298-20261204"
+  ],
+  "dispatch_exit": 0,
+  "dispatch_attempts": 1,
+  "run": 47286700403,
+  "full_qualification_pending": true
+}

@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-04T07:54:15.154218+00:00",
+  "operation": "I admit collection of my already completed CPU observer archive.",
+  "required_floor": 1000,
+  "admission_refused": true,
+  "native_execution": false,
+  "ci_rerun": false,
+  "plan": "I preserve this refusal and archive only a closed owned control scratch tree after full lossless verification if capacity does not recover.",
+  "refusal_adjacent_free_inode_observation": 473,
+  "subsequent_recheck_free_inodes": 1712,
+  "subsequent_recheck_at": "2026-12-04T07:54:33.409767+00:00",
+  "mounted": true,
+  "required_floor_unchanged": 1000,
+  "capacity_recovered_for_bounded_retry": true,
+  "no_cleanup_or_archiving_performed": true,
+  "global_capacity_fix_claimed": false
+}

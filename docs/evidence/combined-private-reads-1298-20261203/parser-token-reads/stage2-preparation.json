@@ -1,0 +1,51 @@
+{
+  "template": ".github/workflows/current-packed-stage2.yml",
+  "template_sha256": "c8f8b8a837e3ab7321087c2da116d92cb9e79bed9d3dc938560d3a974d3b28b9",
+  "prepared_sha256": "9c5f2caf688c1ad7cfa21ebae4efdca2aaabc8c8c484341522efd1dea928150d",
+  "replacements": [
+    {
+      "before": "name: My genuine Stage2 compound-list qualification",
+      "after": "name: My parser token-read Stage2 compound-list qualification",
+      "count": 1
+    },
+    {
+      "before": "work/5.1-current-packed-copy-1298-20261203",
+      "after": "work/5.1-parser-token-read-1298-20261204",
+      "count": 1
+    },
+    {
+      "before": ".github/workflows/current-packed-stage2.yml",
+      "after": ".github/workflows/parser-token-stage2.yml",
+      "count": 1
+    },
+    {
+      "before": "af4c62e10e2559c49494c393586d046fce39ca8d",
+      "after": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+      "count": 3
+    },
+    {
+      "before": "47043201704",
+      "after": "47286700403",
+      "count": 1
+    },
+    {
+      "before": "144036453853",
+      "after": "144884986932",
+      "count": 1
+    },
+    {
+      "before": "144036454190",
+      "after": "144884986560",
+      "count": 1
+    }
+  ],
+  "original_template_recovered_exactly": true,
+  "observer_script_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "candidate": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "provider_run": 47286700403,
+  "requires_both_terminal_bootstrap_providers_and_fully_verified_archives_before_install": true,
+  "installed": false,
+  "dispatched": false,
+  "original_assertions_cases_deadlines_unchanged": true,
+  "full_1322_accepted": false
+}

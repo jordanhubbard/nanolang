@@ -1,0 +1,41 @@
+{
+  "kind": "parser-token-cpu-refusal-reader-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "91ce8385c16a4a681518acf103caf8efff865681",
+  "started_at": "2026-12-04T08:04:19.426163+00:00",
+  "seconds": 77.82727023999905,
+  "pid": 3095131,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "2d55de3dc8914d2038c89b5b6fdf9fa718bbd4ccb32d8fbea12112900f456196",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-cpu-refusal.py": "b4eacd92ccbae0397835b32024dc9cffe8e37715db12545076c6644985645267",
+    "docs/evidence/combined-private-reads-1298-20261203/read-cpu-body-packet.py": "681a7df24474ba4e75affa248815626952a2bcc95d3738c72996b4bac616e9ec",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-cpu-body-reader.py": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+    "docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-reader-preparation.json": "532bbdece89329f32aeb370e53f6cfecfd18e4105bb9c4a5cc52c3120f78576e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/result.json": "0212edd28aa06cba871b255f9cff8e1570125058c98a16b31d0ae9aef5673282",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/cpu-validation.json": "ed508a2e35014e6551018344fad3248d6c6c2f17cb728a87b6c47de6c83c5a04"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-cpu-refusal.py": "b4eacd92ccbae0397835b32024dc9cffe8e37715db12545076c6644985645267",
+    "docs/evidence/combined-private-reads-1298-20261203/read-cpu-body-packet.py": "681a7df24474ba4e75affa248815626952a2bcc95d3738c72996b4bac616e9ec",
+    "docs/evidence/combined-private-reads-1298-20261203/frozen-cpu-body-reader.py": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+    "docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py": "2fb3a17aa4dc85009c1f200860d121e32e0f6bb55c763b2227e5088323d265a6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-reader-preparation.json": "532bbdece89329f32aeb370e53f6cfecfd18e4105bb9c4a5cc52c3120f78576e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/result.json": "0212edd28aa06cba871b255f9cff8e1570125058c98a16b31d0ae9aef5673282",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/cpu-validation.json": "ed508a2e35014e6551018344fad3248d6c6c2f17cb728a87b6c47de6c83c5a04"
+  },
+  "sources_unchanged": true
+}

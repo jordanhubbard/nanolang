@@ -1,0 +1,21 @@
+{
+  "controller_sha256": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+  "wrapper_sha256": "59798043207b09ed730c488569b5a7c9a5fea42b463ddf5b935b60cb5ee462eb",
+  "workflow_sha256": "8822d74fb419190fe151de3fdf1c61b8d35b9f5a06eb128f32952a16997c6460",
+  "original_workflow_sha256": "c3e5386323a88f1b974bdfb20c8d5236e1fdc755ac192e49f6eb3e47f51253ea",
+  "entire_workflow_recovered_by_explicit_reversal": true,
+  "frozen_controller_assertions_preserved": 125,
+  "one_nano_path_only": true,
+  "recovery_proof": {
+    "old_source_recovered_exactly": true,
+    "original_shadow_bodies_and_order_preserved": true,
+    "added_helper_shadows": 3,
+    "parser_before_sha256": "bc764ad8e215b23d39112e2499a532d1e9f280c67bd05fb71c1cceac9e8b0d1e",
+    "parser_after_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064"
+  },
+  "installed": false,
+  "executed": false,
+  "requires_actual_observer_review": true,
+  "data_controls_pass": 17,
+  "no_native_execution": true
+}

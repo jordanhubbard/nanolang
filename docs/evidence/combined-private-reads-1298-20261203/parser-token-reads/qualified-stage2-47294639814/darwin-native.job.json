@@ -1,0 +1,132 @@
+{
+  "id": 144911069598,
+  "run_id": 47294639814,
+  "workflow_name": "My parser token-read Stage2 compound-list qualification",
+  "head_branch": "work/5.1-parser-token-read-1298-20261204",
+  "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47294639814",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOP5bOts8AAAAhvV9xng",
+  "head_sha": "3d5c9561e9c9e0f0b95c29e4c60819a07442719c",
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144911069598",
+  "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47294639814/job/144911069598",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-04T08:06:20Z",
+  "started_at": "2026-12-04T08:06:22Z",
+  "completed_at": "2026-12-04T08:08:48Z",
+  "name": "My genuine Stage2 compound routes (xcode-27, native)",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-04T08:06:23Z",
+      "completed_at": "2026-12-04T08:06:24Z"
+    },
+    {
+      "name": "Require my hosted worker",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-04T08:06:24Z",
+      "completed_at": "2026-12-04T08:06:24Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-04T08:06:24Z",
+      "completed_at": "2026-12-04T08:06:43Z"
+    },
+    {
+      "name": "Admit my original provisioning floor",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-04T08:06:43Z",
+      "completed_at": "2026-12-04T08:06:44Z"
+    },
+    {
+      "name": "Install my current native prerequisites",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 5,
+      "started_at": "2026-12-04T08:06:44Z",
+      "completed_at": "2026-12-04T08:06:44Z"
+    },
+    {
+      "name": "Install my Darwin prerequisites",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-04T08:06:44Z",
+      "completed_at": "2026-12-04T08:06:54Z"
+    },
+    {
+      "name": "Select my qualified Darwin compiler and SDK",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-04T08:06:54Z",
+      "completed_at": "2026-12-04T08:06:59Z"
+    },
+    {
+      "name": "Select my existing verified capture assembler",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 8,
+      "started_at": "2026-12-04T08:06:59Z",
+      "completed_at": "2026-12-04T08:06:59Z"
+    },
+    {
+      "name": "Retain my exact observer source",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T08:06:59Z",
+      "completed_at": "2026-12-04T08:07:00Z"
+    },
+    {
+      "name": "Qualify my fresh driver with original ordinary limits",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-04T08:07:00Z",
+      "completed_at": "2026-12-04T08:08:33Z"
+    },
+    {
+      "name": "Retain my actual matrix and original refusals",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-04T08:08:33Z",
+      "completed_at": "2026-12-04T08:08:43Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2026-12-04T08:08:43Z",
+      "completed_at": "2026-12-04T08:08:45Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23,
+      "started_at": "2026-12-04T08:08:45Z",
+      "completed_at": "2026-12-04T08:08:47Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144911069598",
+  "labels": [
+    "xcode-27"
+  ],
+  "runner_id": 1000244410,
+  "runner_name": "GitHub Actions 1000244410",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

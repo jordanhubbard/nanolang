@@ -1,0 +1,43 @@
+from pathlib import Path
+import ast,hashlib,json,os,re,stat,struct,subprocess,types,zipfile
+repo=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');root=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-original-run-47286700403')
+os.environ['GIT_NO_REPLACE_OBJECTS']='1'
+product='0f6dd5c800aae08255eb2723ff558d79ebb0ed82';run=47286700403;job_id=144884986932;artifact=15820490186
+job=json.loads(subprocess.check_output(['gh','api',f'repos/jordanhubbard/nanolang/actions/jobs/{job_id}']));(root/'darwin-bootstrap.job.json').write_text(json.dumps(job,indent=2)+'\n')
+metadata,=[m for m in json.loads((root/'artifacts.json').read_bytes())['artifacts'] if m['id']==artifact];(root/'darwin-bootstrap.artifact.json').write_text(json.dumps(metadata,indent=2)+'\n')
+archive=root/(str(artifact)+'.zip');sha=lambda b:hashlib.sha256(b).hexdigest()
+assert archive.stat().st_size==metadata['size_in_bytes']==73707837
+with archive.open('rb') as stream:assert 'sha256:'+hashlib.file_digest(stream,'sha256').hexdigest()==metadata['digest']=='sha256:493e7b7d01a5b6c85155cf87f98a810ca317c56956853ec1e9ae53d25d7e7564'
+with zipfile.ZipFile(archive) as z:
+ names=z.namelist();assert z.testzip() is None and len(names)==len(set(names))
+ assert all(not Path(n).is_absolute() and '..' not in Path(n).parts and '\\' not in n for n in names)
+ assert all(not i.is_dir() and stat.S_IFMT(i.external_attr>>16) in [0,stat.S_IFREG] for i in z.infolist())
+ members={name:dict(size=len(b),sha256=sha(b)) for name in names for b in [z.read(name)]}
+ marker,=[n for n in names if n.endswith('/bin/nanoc_bootstrap.json')];prefix=marker[:-len('bin/nanoc_bootstrap.json')];q=json.loads(z.read(marker));runner_root=Path(q['root']);directory=prefix+'.test_output/c-repair-original-gates/'
+ keys=sorted(set(q['sources'])-{'modules/index.json'});assert len(keys)==1394
+ batch=subprocess.check_output(['git','cat-file','--batch'],cwd=repo,input=''.join(product+':'+n+'\n' for n in keys).encode());offset=0;sources={}
+ for name in keys:
+  end=batch.index(b'\n',offset);header=batch[offset:end].split();assert len(header)==3 and header[1]==b'blob';length=int(header[2]);body=batch[end+1:end+1+length];assert hashlib.sha1(b'blob '+str(length).encode()+b'\0'+body).hexdigest().encode()==header[0];sources[name]=dict(size=length,sha256=sha(body),git_blob=header[0].decode());offset=end+length+2
+ assert offset==len(batch)
+ source=(repo/'scripts/ci_current_emitter_cpu.py').read_bytes();assert sha(source)=='16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a'
+ guard_source=(repo/'scripts/ci_selfhosted_compound_audit.py').read_bytes();assert sha(guard_source)=='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b'
+ guard_nodes=[n for n in ast.parse(guard_source).body if isinstance(n,ast.FunctionDef) and n.name in ['sha','native_image','host_relative']];assert len(guard_nodes)==3
+ guard_scope=dict(hashlib=hashlib,Path=Path,struct=struct);exec(compile(ast.Module(body=guard_nodes,type_ignores=[]),'pinned-provider-data-helpers','exec'),guard_scope)
+ provider,=[n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='provider_bytes']
+ scope=dict(ARTIFACT=artifact,RUN=run,JOB=job_id,PRODUCT=product,ZIP_BYTES=73707837,ZIP_SHA=metadata['digest'].removeprefix('sha256:'),IMAGES={'nanoc_c','nano_virt','nano_vm','nvm2c','nanoisa','nano_aot_runtime.o'},guard=types.SimpleNamespace(**{n:guard_scope[n] for n in ['sha','native_image','host_relative']}),json=json,Path=Path,zipfile=zipfile)
+ exec(compile(ast.Module(body=[provider],type_ignores=[]),'frozen-provider-bytes','exec'),scope)
+ images,hosts,receipt,tree=scope['provider_bytes'](archive,metadata,job,runner_root,sources)
+ assert tree==subprocess.check_output(['git','ls-tree','-r',product],cwd=repo)
+ for step in q['steps']:
+  relative=Path(step['log']).relative_to(runner_root);assert sha(z.read(prefix+str(relative)))==step['log_sha256']
+ for name,digest in q['artifacts'].items():assert sha(z.read(prefix+'bin/'+name))==digest
+ tools=json.loads(z.read(directory+'tools-before.json'));assert tools==json.loads(z.read(directory+'tools-after.json')) and len(tools)==7
+ retained={n:z.read(n) for n in names if n.startswith(directory+'selected-tools/')};assert len(retained)==len(tools)
+ assert sorted((Path(path).name,digest) for path,digest in tools.items())==sorted((Path(n).name.split('-',1)[1],sha(raw)) for n,raw in retained.items())
+ log=z.read(directory+'native-suites.log').decode();assert re.search(r'^Ran 36 tests in [^\n]+\n\nOK(?:\n|$)',log,re.M)
+ assert 'ERROR: setUpClass (__main__.NativeShadowEmitter)' in log and 'I stopped shadow execution after 10 seconds.' in log and re.search(r'^Ran 0 tests in ([0-9.]+)s$',log,re.M)
+ elapsed=float(re.search(r'^Ran 0 tests in ([0-9.]+)s$',log,re.M)[1]);assert 'FAILED (errors=1)' in log
+ diagnostic=json.loads(z.read(directory+'emitter-setup-diagnostic.json'));assert diagnostic['exit_code']==1 and diagnostic['command_timeout'] is False and diagnostic['qualification'] is False and diagnostic['shadow_seconds']==10
+ assert b'I stopped shadow execution after 10 seconds.' in z.read(directory+'emitter-setup-diagnostic.stderr')
+ report=dict(product=product,run=run,job=job_id,artifact=artifact,zip_bytes=archive.stat().st_size,zip_sha256=metadata['digest'].removeprefix('sha256:'),members=len(names),all_member_hashes_and_crc_verified=True,pinned_provider_bytes_checks_passed=True,git_source_comparisons=len(sources),source_tree_exact=True,generated_module_index_verified=True,all17_step_log_hashes_verified=True,bootstrap_artifacts_verified=len(q['artifacts']),retained_production_images_verified=len(images),retained_hosts_verified=len(hosts),selected_tool_copies_verified=len(tools),native_methods_passed=36,emitter_methods_ran=0,emitter_factory_exit=1,shadow_limit_seconds=10,containing_unittest_seconds=elapsed,containing_elapsed_is_not_child_duration=True,frozen_diagnostic=diagnostic,native_execution=False,full_original_cohort_accepted=False,paired_measurement_accepted=False,adopted=False,source_review_for_cpu_approved_separately=True)
+(root/'darwin-bootstrap-members.json').write_text(json.dumps(members,indent=2)+'\n');(root/'darwin-bootstrap-failure-readback.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

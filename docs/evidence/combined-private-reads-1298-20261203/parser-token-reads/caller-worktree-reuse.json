@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-04T09:36:49.718775+00:00",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "previous_head": "eeb4b719a96417de44b85d6773137e54950ab7de",
+  "tracked_and_untracked_clean": true,
+  "ignored_directory_inventory": [
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/__pycache__/",
+    "docs/evidence/compound-list-portable-1322-20261202/__pycache__/",
+    "tests/__pycache__/"
+  ],
+  "remote_heads": [
+    "82c0f4f8097bfe41f4fc64f8f887865a43d85fa4\trefs/heads/main",
+    "ee67213b94c5f0b242aec5b2c84a6454f10a4c88\trefs/heads/work/5.1-combined-private-reads-1298-20261203",
+    "95e13b7962f7daf619a637ac060d21f222baa65c\trefs/heads/work/5.1-current-packed-copy-1298-20261203",
+    "eeb4b719a96417de44b85d6773137e54950ab7de\trefs/heads/work/5.1-parser-token-read-1298-20261204"
+  ],
+  "new_branch_base": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "heavy_fence_claimed": false,
+  "module_builder_edited": false
+}

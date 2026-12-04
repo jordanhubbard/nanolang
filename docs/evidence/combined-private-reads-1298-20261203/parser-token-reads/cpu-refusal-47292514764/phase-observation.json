@@ -1,0 +1,62 @@
+{
+  "events": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 4876,
+      "clock_ok": true,
+      "monotonic_seconds": 220,
+      "monotonic_nanoseconds": 756699000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 4876,
+      "clock_ok": true,
+      "monotonic_seconds": 229,
+      "monotonic_nanoseconds": 184461000,
+      "value": 1150
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 4876,
+      "clock_ok": true,
+      "monotonic_seconds": 229,
+      "monotonic_nanoseconds": 184473000,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 3241,
+      "child_pid": 4876,
+      "clock_ok": true,
+      "monotonic_seconds": 231,
+      "monotonic_nanoseconds": 357270000,
+      "wait_result": 4876,
+      "wait_status": 14,
+      "reaped": true,
+      "signal": 14,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 220,
+      "parent_start_nanoseconds": 756495000
+    }
+  ],
+  "dispatch_to_report_start_ns": 8427762000,
+  "sampler_terminal_seen_after_report_start_ns": 251967000,
+  "report_written_flag": 1,
+  "test_count_field": 1150,
+  "test_count_is_not_a_pass_count": true,
+  "post_report_completion_not_observed": true,
+  "post_report_interval_includes_epilogue_retirement_and_kill_reap_tail": true,
+  "pure_cleanup_cost_inferred": false,
+  "body_cpu_attribution_accepted": false,
+  "paired_speedup_accepted": false
+}

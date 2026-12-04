@@ -1,0 +1,8 @@
+{
+  "preparation_refused": true,
+  "reason": "I entered a truncated expected source SHA; my source preflight refused before analysis or writes.",
+  "wrong_literal": "da61fa4621151d673f81a81c5b57d99a5a95a62d14c1cd4064",
+  "correct_literal": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+  "source_modified": false,
+  "native_execution": false
+}

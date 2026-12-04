@@ -1,0 +1,53 @@
+{
+  "run": 47286700403,
+  "product": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "all_four_terminal": true,
+  "cache_cohorts_accepted": [
+    "linux-cache",
+    "darwin-cache"
+  ],
+  "cache_reader_assertions": {
+    "linux": 55,
+    "darwin": 53
+  },
+  "bootstrap_cohorts_failed": [
+    "linux-bootstrap",
+    "darwin-bootstrap"
+  ],
+  "bootstrap_reason": "I retain my original emitter-factory deadline failure and zero completed emitter methods.",
+  "archives": [
+    {
+      "id": 15824099229,
+      "size": 38195721,
+      "sha256": "a237b6a26752a1727f52204d2c7d0704ebf2df9a6100f11366cd8bc67d98abbb"
+    },
+    {
+      "id": 15821100609,
+      "size": 138124575,
+      "sha256": "b78ca6e8cfac6fde33e9879c5028ba4ff86bf0ec97ae5fb5d8b310d6f8abee14"
+    },
+    {
+      "id": 15820490186,
+      "size": 73707837,
+      "sha256": "493e7b7d01a5b6c85155cf87f98a810ca317c56956853ec1e9ae53d25d7e7564"
+    },
+    {
+      "id": 15819052989,
+      "size": 75546226,
+      "sha256": "81bd6a975a2e3b09a27c9fd57354a22f38f1389802b196efbd6f75f2e7b1a8f6"
+    },
+    {
+      "id": 15818254188,
+      "size": 5675202,
+      "sha256": "108fbca694281f2a81d3d22e12693fdab6a5c5ca8de015939b0004e513722275"
+    },
+    {
+      "id": 15816889608,
+      "size": 5675200,
+      "sha256": "c03a6bbf5e37ae195ef12094ec97524f5b8dccbc2383aedabb29cc8021b3f690"
+    }
+  ],
+  "archive_bytes": 336924761,
+  "accepted_original_platform": false,
+  "accepted_release": false
+}

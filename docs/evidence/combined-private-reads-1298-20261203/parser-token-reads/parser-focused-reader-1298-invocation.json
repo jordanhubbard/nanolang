@@ -1,0 +1,37 @@
+{
+  "kind": "parser-focused-reader-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "e3d953d010535191c3901e432ca7b13258490002",
+  "started_at": "2026-12-04T07:31:10.653106+00:00",
+  "seconds": 25.34017314601806,
+  "pid": 2802376,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "4c16f7347d5286b71c1959449eebd6b12e3e10b19194db2ce8244384236a1ab4",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/read-focused-packets.py": "da1ecf2ed83fb2ce0d50760a65f47633fa3bf88b2e2f93b35c27cb62cb9fbdbe",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify.py": "59798043207b09ed730c488569b5a7c9a5fea42b463ddf5b935b60cb5ee462eb",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/combined-private-reads.yml": "8822d74fb419190fe151de3fdf1c61b8d35b9f5a06eb128f32952a16997c6460",
+    "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/parser-focused-reader.prepared.py": "d037e23d4ea81824672420f94ff0e6c33f21831f485f91b6e960be02a66485d3"
+  },
+  "source_before_sha256": {
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/read-focused-packets.py": "da1ecf2ed83fb2ce0d50760a65f47633fa3bf88b2e2f93b35c27cb62cb9fbdbe",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify.py": "59798043207b09ed730c488569b5a7c9a5fea42b463ddf5b935b60cb5ee462eb",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/.github/workflows/combined-private-reads.yml": "8822d74fb419190fe151de3fdf1c61b8d35b9f5a06eb128f32952a16997c6460",
+    "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/parser-focused-reader.prepared.py": "d037e23d4ea81824672420f94ff0e6c33f21831f485f91b6e960be02a66485d3"
+  },
+  "sources_unchanged": true
+}

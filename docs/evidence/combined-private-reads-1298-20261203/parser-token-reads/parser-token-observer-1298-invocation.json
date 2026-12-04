@@ -1,0 +1,47 @@
+{
+  "kind": "parser-token-observer-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "started_at": "2026-12-04T07:17:30.638269+00:00",
+  "seconds": 66.6317537400173,
+  "pid": 2711383,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "37b687055eda4a4441e5bfb9a2eb28d68b78befffc6ea45a329432bd155b5683",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "src_nano/parser.nano": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify.py": "59798043207b09ed730c488569b5a7c9a5fea42b463ddf5b935b60cb5ee462eb",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/workflow.prepared.yml": "8822d74fb419190fe151de3fdf1c61b8d35b9f5a06eb128f32952a16997c6460",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/workflow-before-parser-admission.yml": "c3e5386323a88f1b974bdfb20c8d5236e1fdc755ac192e49f6eb3e47f51253ea",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/observer-preparation.json": "36a6d32fbbf85addc3247b13de590b474e4f1ef7d53065085e9ef54553b86619",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/observer-data-controls.json": "d7be68a14d18de9014b6457b84b399ca8f13cfddc5e6cb7a4a60e61f4af2af78",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/implementation-admission.json": "e27df71b62000ffa2b8c794b8988005b70f2916beffcb7effda21069a71657a2"
+  },
+  "source_before_sha256": {
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "src_nano/parser.nano": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify.py": "59798043207b09ed730c488569b5a7c9a5fea42b463ddf5b935b60cb5ee462eb",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/workflow.prepared.yml": "8822d74fb419190fe151de3fdf1c61b8d35b9f5a06eb128f32952a16997c6460",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/workflow-before-parser-admission.yml": "c3e5386323a88f1b974bdfb20c8d5236e1fdc755ac192e49f6eb3e47f51253ea",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/observer-preparation.json": "36a6d32fbbf85addc3247b13de590b474e4f1ef7d53065085e9ef54553b86619",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/observer-data-controls.json": "d7be68a14d18de9014b6457b84b399ca8f13cfddc5e6cb7a4a60e61f4af2af78",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/implementation-admission.json": "e27df71b62000ffa2b8c794b8988005b70f2916beffcb7effda21069a71657a2"
+  },
+  "sources_unchanged": true
+}

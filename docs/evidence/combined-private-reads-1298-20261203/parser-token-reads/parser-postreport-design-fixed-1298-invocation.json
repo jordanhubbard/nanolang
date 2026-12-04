@@ -1,0 +1,45 @@
+{
+  "kind": "parser-postreport-design-fixed-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "96a1c278e5e95f7d74cee309bbd453ff3d4a4b90",
+  "started_at": "2026-12-04T08:26:10.551337+00:00",
+  "seconds": 27.367601957987063,
+  "pid": 3245853,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "146a7c707991d795d451e6bd6358a256282a17e8680db312955848567405c12a",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/post-report-proposal.md": "0cef3861d45ef5d7494b3d7763d20e643eedebd23868d7092255e337a9e872a2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/receipt.json": "3e91018b2dfa0d33ff1adff48ae3d249469987d9c24522dd9faadd361850453e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/phase-observation.json": "1c5607e281c16e5ada786a9dbd615197ee138ce88da7552f31e30411a977be96",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/cpu-workers.json": "121c1aab4c2b67912b852396ab7ca30f3e3c2cd21ef4018be4ebfa3aafa5e670",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/post-report-proposal.md": "0cef3861d45ef5d7494b3d7763d20e643eedebd23868d7092255e337a9e872a2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/receipt.json": "3e91018b2dfa0d33ff1adff48ae3d249469987d9c24522dd9faadd361850453e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/phase-observation.json": "1c5607e281c16e5ada786a9dbd615197ee138ce88da7552f31e30411a977be96",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/cpu-refusal-47292514764/cpu-workers.json": "121c1aab4c2b67912b852396ab7ca30f3e3c2cd21ef4018be4ebfa3aafa5e670",
+    "scripts/ci_darwin_emitter_cpu.py": "439e59026346a6f5df75f0f90320960c7bda50833414d4bb062dc6429dbb07b5",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2"
+  },
+  "sources_unchanged": true
+}

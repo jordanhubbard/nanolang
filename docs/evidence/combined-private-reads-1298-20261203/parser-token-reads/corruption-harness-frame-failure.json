@@ -1,0 +1,13 @@
+{
+  "case": "parser-admission-missing",
+  "reproduced_as_source_data_only": true,
+  "expected_old_last_frame": 126,
+  "actual_reader_frames": [
+    126,
+    123
+  ],
+  "exception_type": "KeyError",
+  "missing_member": "parser-admission.json",
+  "native_execution": false,
+  "old_harness_would_falsely_reject_expected_refusal": true
+}

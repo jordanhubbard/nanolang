@@ -1,0 +1,11 @@
+{
+  "artifact": 15818781921,
+  "zip_bytes": 88799328,
+  "sha256": "sha256:ce01b027cde913aaeddf13416a8d30b3d172438e61bc989d0045d6f9c3b1412f",
+  "crc_checked_all_members": true,
+  "parser_admission_matches_exact_reader_projection": true,
+  "selected_member_hashes_checked": true,
+  "full_member_and_matrix_acceptance": false,
+  "adopted": false,
+  "native_execution": false
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "parser-query-callers-design-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "96a1c278e5e95f7d74cee309bbd453ff3d4a4b90",
+  "started_at": "2026-12-04T08:47:07.104793+00:00",
+  "seconds": 68.71004560199799,
+  "pid": 3430250,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "2bf0450164761db18c9474b900a22314c4b639c6b999646258dec76539e13ec0",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-callers-proposal.md": "a55905aafa0bea288e7844eb33bacd2ae782fa7bf677f461469521fa0e847916",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-caller-survey.json": "02d2303e1a381b9d6f1209e43a4161c6d8dda8ff4bc29eac94cfeeb3cb4557fc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-qualified-before-callers.nano.txt": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/survey-parser-query-callers.py": "76c6d11bfea12fafc1c3d8323bcfd6f70971f56d0e25c00fb882516323867458",
+    "src_nano/parser.nano": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-callers-proposal.md": "a55905aafa0bea288e7844eb33bacd2ae782fa7bf677f461469521fa0e847916",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-query-caller-survey.json": "02d2303e1a381b9d6f1209e43a4161c6d8dda8ff4bc29eac94cfeeb3cb4557fc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/parser-qualified-before-callers.nano.txt": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/survey-parser-query-callers.py": "76c6d11bfea12fafc1c3d8323bcfd6f70971f56d0e25c00fb882516323867458",
+    "src_nano/parser.nano": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2"
+  },
+  "sources_unchanged": true
+}

@@ -1,0 +1,18 @@
+{
+  "reader_sha256": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+  "final_review": "parser-focused-reader-hardened-1298",
+  "verdict": "approve",
+  "first_review_insufficient_context_retained": true,
+  "original_assertions": 187,
+  "original_nonidentity_assertions_preserved": 186,
+  "pinned_controller_assertions": 125,
+  "parser_source_and_wrapper_checks_executed_as_data_only": true,
+  "partial_source_controls_are_not_full_packet_controls": true,
+  "full_archive_collection_pending": true,
+  "full_packet_acceptance": false,
+  "invoke_without_optimization": true,
+  "python_ignore_environment_flag": "-E",
+  "prepared_stage2_workflow_not_installed": true,
+  "release_accepted": false,
+  "adopted": false
+}
