@@ -1,0 +1,41 @@
+{
+  "kind": "parser-query-callers-controller-final-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "45f4bfb74cffa500d76d668d36230d236e7690ef",
+  "started_at": "2026-12-04T09:45:12.120027+00:00",
+  "seconds": 82.6652649579919,
+  "pid": 3846396,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "843233ad237199be3f9957ebda59612305a523b8e209c7ef1e29e2cca1600930",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    ".github/workflows/combined-private-reads.yml": "941ca52293cd9d7c2cc139dfcd8624ad633e4ddd6878128fdb069a2ddfffabca",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify-callers.py": "24ca5f490332714bb52e8ec062e3f5e93d4da8ec3e0a3000f32f77130cdeada4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-controller-data-admission.json": "c5e83d5efb672480927ea2ccf364544cd30f2a632da7d5074f7babbf10d76d09",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-shallow-admission.json": "921d1f5d35e1a37b6b80cb10f6c222ab0c56912b119c37d9de9a098acc58a835",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/check-caller-shallow-admission.py": "3963b4a1e856dcadeaee1ec543dea6520003eec3c2093ca6fce9d0a72ed04f19",
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "src_nano/parser.nano": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9"
+  },
+  "source_before_sha256": {
+    ".github/workflows/combined-private-reads.yml": "941ca52293cd9d7c2cc139dfcd8624ad633e4ddd6878128fdb069a2ddfffabca",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify-callers.py": "24ca5f490332714bb52e8ec062e3f5e93d4da8ec3e0a3000f32f77130cdeada4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-controller-data-admission.json": "c5e83d5efb672480927ea2ccf364544cd30f2a632da7d5074f7babbf10d76d09",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-shallow-admission.json": "921d1f5d35e1a37b6b80cb10f6c222ab0c56912b119c37d9de9a098acc58a835",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/check-caller-shallow-admission.py": "3963b4a1e856dcadeaee1ec543dea6520003eec3c2093ca6fce9d0a72ed04f19",
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "src_nano/parser.nano": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9"
+  },
+  "sources_unchanged": true
+}

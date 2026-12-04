@@ -1,0 +1,20 @@
+{
+  "observer": "45f4bfb74cffa500d76d668d36230d236e7690ef",
+  "shallow_view": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/caller-shallow-data-0151k071",
+  "visible_commit_count": 3,
+  "objects_shared_read_only": true,
+  "all_admission_git_revisions_restricted_to_three_visible_commits": true,
+  "old_fourth_ancestor_access_explicitly_refused": true,
+  "source_admission_reached_frozen_exec": true,
+  "frozen_controller_not_executed": true,
+  "native_execution": false,
+  "negative_controls": [
+    "wrong-before",
+    "wrong-after",
+    "foreign-product",
+    "foreign-observer",
+    "unavailable-ancestor-refused"
+  ],
+  "original_fourth_ancestor_excluded_from_walk": true,
+  "wrapper_sha256": "24ca5f490332714bb52e8ec062e3f5e93d4da8ec3e0a3000f32f77130cdeada4"
+}

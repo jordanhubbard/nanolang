@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-12-04T09:43:57.291487+00:00",
+  "run": 47308684183,
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "url": "https://github.com/jordanhubbard/nanolang/actions/runs/47308684183",
+  "workflow_unchanged": true,
+  "workflow_sha256": "a09176e45effe138892ea2a9b5b4d8cbf66f8368c534b2236100f107c674a7db",
+  "jobs": [
+    {
+      "id": 144958146761,
+      "name": "C repair original gates (xcode-27, cache)",
+      "status": "in_progress",
+      "conclusion": ""
+    },
+    {
+      "id": 144958147318,
+      "name": "C repair original gates (ubuntu-latest, cache)",
+      "status": "in_progress",
+      "conclusion": ""
+    },
+    {
+      "id": 144958147395,
+      "name": "C repair original gates (ubuntu-latest, bootstrap)",
+      "status": "in_progress",
+      "conclusion": ""
+    },
+    {
+      "id": 144958147517,
+      "name": "C repair original gates (xcode-27, bootstrap)",
+      "status": "in_progress",
+      "conclusion": ""
+    }
+  ],
+  "acceptance": false
+}

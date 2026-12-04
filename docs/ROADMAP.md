@@ -19481,3 +19481,6 @@ I retain both original gate failures, artifact identities, commands and scoped l
 - [x] #1298: I retain an approved caller design review, then enforce its lambda/match refusal and hash-pinned survey requirements with 26 data controls and an exact UTF-8 inverse. My 357-call implementation and hosted gates remain pending.
 
 - [x] #1298: I write only my 357 approved internal parser caller substitutions in 52 functions, retain all 279 shadows and exact UTF-8 inverse, and retain actual implementation review approval plus post-write verification. I correct the review advisory raw-call count to baseline 21 plus 357 equals 378; my hosted gates and benefit remain unaccepted.
+
+- [x] #1298: I retain the two pre-launch controller review refusals, remove fourth-ancestor and historical-parser-blob dependencies, pass the restricted three-commit source-only admission and five refusal controls, and obtain final actual source-review approval. My fresh six-profile campaign remains pending; see `parser-token-reads/caller-controller-review-notes.md`.
+- [ ] #1298: I verify native token-stream correspondence, per-function typed AST/capacity and generated-C ownership/copy cost with a strict no-benefit rejection rule, then the sanitized boundary corpus. I do not infer these results from C controls or unchanged original platform jobs.

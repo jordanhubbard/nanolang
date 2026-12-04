@@ -1,0 +1,37 @@
+{
+  "kind": "parser-query-callers-controller-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "started_at": "2026-12-04T09:40:08.536404+00:00",
+  "seconds": 48.25712504898547,
+  "pid": 3811200,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "741f28ed2596a94121d30559bd2cbc7049e6d2196a0d9fed346b86f0d8ca12e4",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    ".github/workflows/combined-private-reads.yml": "941ca52293cd9d7c2cc139dfcd8624ad633e4ddd6878128fdb069a2ddfffabca",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify-callers.py": "7867d9ccd035cc6d052ed8a272e226acd7245b3841fc9526957ed0952452e469",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-controller-data-admission.json": "30ed72a75d255410c592d3e574feec4932e690e79f4b9d292e343ed400027847",
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "src_nano/parser.nano": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9"
+  },
+  "source_before_sha256": {
+    ".github/workflows/combined-private-reads.yml": "941ca52293cd9d7c2cc139dfcd8624ad633e4ddd6878128fdb069a2ddfffabca",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify-callers.py": "7867d9ccd035cc6d052ed8a272e226acd7245b3841fc9526957ed0952452e469",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-controller-data-admission.json": "30ed72a75d255410c592d3e574feec4932e690e79f4b9d292e343ed400027847",
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "src_nano/parser.nano": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9"
+  },
+  "sources_unchanged": true
+}

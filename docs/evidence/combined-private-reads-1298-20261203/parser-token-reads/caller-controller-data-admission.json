@@ -1,0 +1,30 @@
+{
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "parent": "0904da6ee6e0d81f8e49a5d15c2754f89f5a60c5",
+  "proof": {
+    "old_source_recovered_exactly": true,
+    "all_279_original_shadow_bodies_and_order_preserved": true,
+    "caller_replacements": 357,
+    "caller_functions": 52,
+    "manifest_sha256": "271f790d623f7db80cb8c7072bde5294d81cc3c2d48a6d28db08336ecb1e56d2",
+    "parser_before_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "parser_after_sha256": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9"
+  },
+  "frozen_assertions": 125,
+  "negative_controls": [
+    "wrong-before",
+    "wrong-after",
+    "foreign-product",
+    "foreign-observer"
+  ],
+  "native_execution": false,
+  "workflow_sha256": "941ca52293cd9d7c2cc139dfcd8624ad633e4ddd6878128fdb069a2ddfffabca",
+  "wrapper_sha256": "24ca5f490332714bb52e8ec062e3f5e93d4da8ec3e0a3000f32f77130cdeada4",
+  "ancestor_dependency": "I bind my reviewed diff to PARENT and SOURCE_PRODUCT, both within the existing three-commit checkout.",
+  "no_historical_parser_blob_reads": true,
+  "parent_parser_bound_by_git_tree_oid": true,
+  "before_copy_bound_by_sha256": true,
+  "reviewed_diff_artifact_bound_by_sha256": true,
+  "review_binds_wrapper_and_workflow_bytes": true,
+  "final_observer_identity_requires_external_API": true
+}
