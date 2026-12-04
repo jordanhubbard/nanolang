@@ -1,0 +1,10 @@
+RECORD_ARRAY_VM_CC="cc" RECORD_ARRAY_VM_CFLAGS="-Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE -I'/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/ffi' -I/opt/homebrew/Cellar/openssl@4/4.1.0/include" python3 -m unittest -f -v tests.test_record_map_string_heap
+test_string_heap (tests.test_record_map_string_heap.RecordMapStringHeap.test_string_heap) ... I retain heap artifacts at /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/nano-record-map-string-heap-mbi_tm7g
+I checked 543 STRING-value heap assertions; no VM dispatch or admission.
+
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.085s
+
+OK

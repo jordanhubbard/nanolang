@@ -1,0 +1,77 @@
+[
+  {
+    "label": "default",
+    "argv": [
+      "clang",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-E",
+      "-dM",
+      "src/nanovm/value.c"
+    ],
+    "returncode": 0,
+    "posix": "200809L"
+  },
+  {
+    "label": "selected",
+    "argv": [
+      "clang",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-E",
+      "-dM",
+      "-D_POSIX_C_SOURCE=202405L",
+      "src/nanovm/value.c"
+    ],
+    "returncode": 0,
+    "posix": "202405L"
+  },
+  {
+    "label": "header-before",
+    "argv": [
+      "clang",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-E",
+      "-dM",
+      "-D_DEFAULT_SOURCE",
+      "-DRA_ALLOC_WRAP",
+      "-include",
+      "tests/nanoisa/record_array_alloc.h",
+      "-x",
+      "c",
+      "/dev/null"
+    ],
+    "returncode": 0,
+    "posix": "202405L"
+  },
+  {
+    "label": "header-after",
+    "argv": [
+      "clang",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Isrc",
+      "-E",
+      "-dM",
+      "-D_DEFAULT_SOURCE",
+      "-DRA_ALLOC_WRAP",
+      "-include",
+      "tests/nanoisa/record_array_alloc.h",
+      "src/nanovm/value.c"
+    ],
+    "returncode": 0,
+    "posix": "202405L"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "header_before": null,
+  "expected_after": "200809L",
+  "linux_202405_header_path_exercised": false,
+  "libc_version": null,
+  "probes_are_preprocessing_only": true
+}

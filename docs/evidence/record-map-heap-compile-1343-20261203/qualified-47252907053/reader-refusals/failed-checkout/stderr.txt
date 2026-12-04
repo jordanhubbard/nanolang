@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py", line 327, in <module>
+    result = read(args)
+             ^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py", line 90, in read
+    check(len({row['name'] for row in job['steps']}) == len(job['steps']) and all(row['status'] == 'completed' and row['conclusion'] == ('skipped' if row['name'] in excluded else 'success') for row in job['steps']), 'I require every step successful except exactly the opposite-platform pair.')
+  File "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py", line 36, in check
+    raise AssertionError(reason)
+AssertionError: I require every step successful except exactly the opposite-platform pair.

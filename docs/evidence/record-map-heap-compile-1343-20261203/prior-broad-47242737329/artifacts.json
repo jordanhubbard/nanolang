@@ -1,0 +1,85 @@
+{
+  "total_count": 4,
+  "artifacts": [
+    {
+      "id": 15793245669,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc5MzI0NTY2OQ==",
+      "name": "string-builtin-operands-gcc-9a4af6f58cf0c12ae0a5612db312996b2ef3a646",
+      "size_in_bytes": 35139780,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15793245669",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15793245669/zip",
+      "expired": false,
+      "digest": "sha256:70ca34cbbcccaeda96b4c3f5ca6190706932ce02bb184a727161fab0c74dfcc8",
+      "created_at": "2026-12-04T01:35:31Z",
+      "updated_at": "2026-12-04T01:35:31Z",
+      "expires_at": "2027-03-04T01:21:14Z",
+      "workflow_run": {
+        "id": 47242737329,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+        "head_sha": "9a4af6f58cf0c12ae0a5612db312996b2ef3a646"
+      }
+    },
+    {
+      "id": 15793167640,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc5MzE2NzY0MA==",
+      "name": "source-attempt-metadata-gcc-9a4af6f58cf0c12ae0a5612db312996b2ef3a646",
+      "size_in_bytes": 16838,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15793167640",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15793167640/zip",
+      "expired": false,
+      "digest": "sha256:125b3e33b6bbba8494337e5a7f7a2d0138f35175647180f19461d3e506d1def6",
+      "created_at": "2026-12-04T01:34:55Z",
+      "updated_at": "2026-12-04T01:34:55Z",
+      "expires_at": "2027-01-03T01:34:54Z",
+      "workflow_run": {
+        "id": 47242737329,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+        "head_sha": "9a4af6f58cf0c12ae0a5612db312996b2ef3a646"
+      }
+    },
+    {
+      "id": 15793055923,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc5MzA1NTkyMw==",
+      "name": "string-builtin-operands-clang-9a4af6f58cf0c12ae0a5612db312996b2ef3a646",
+      "size_in_bytes": 51328053,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15793055923",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15793055923/zip",
+      "expired": false,
+      "digest": "sha256:6699340d80e12dda141fffd623cea246afeb4ac02ab4f051a776acbaddcf3a84",
+      "created_at": "2026-12-04T01:30:20Z",
+      "updated_at": "2026-12-04T01:30:20Z",
+      "expires_at": "2027-03-04T01:21:14Z",
+      "workflow_run": {
+        "id": 47242737329,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+        "head_sha": "9a4af6f58cf0c12ae0a5612db312996b2ef3a646"
+      }
+    },
+    {
+      "id": 15792956224,
+      "node_id": "MDg6QXJ0aWZhY3QxNTc5Mjk1NjIyNA==",
+      "name": "source-attempt-metadata-clang-9a4af6f58cf0c12ae0a5612db312996b2ef3a646",
+      "size_in_bytes": 16837,
+      "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15792956224",
+      "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15792956224/zip",
+      "expired": false,
+      "digest": "sha256:8009ff4c4578ec52d7b547ffbcf99197b4da98211ae6089b35763969a48a2612",
+      "created_at": "2026-12-04T01:29:51Z",
+      "updated_at": "2026-12-04T01:29:51Z",
+      "expires_at": "2027-01-03T01:29:50Z",
+      "workflow_run": {
+        "id": 47242737329,
+        "repository_id": 1066847926,
+        "head_repository_id": 1066847926,
+        "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+        "head_sha": "9a4af6f58cf0c12ae0a5612db312996b2ef3a646"
+      }
+    }
+  ]
+}

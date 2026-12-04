@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+    "--role",
+    "clang",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802989665.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802989665-metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/clang-job.json",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/clang-readback.json"
+  ],
+  "exit_code": 0,
+  "seconds": 0.46480208399589173,
+  "reader_sha256": "b8f1e2de2dbbdbaca79152a718c987f75ddc9567763ffb23529b55e19bd02d86",
+  "native_execution": false
+}

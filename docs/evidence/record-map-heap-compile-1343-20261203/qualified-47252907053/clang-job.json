@@ -1,0 +1,204 @@
+{
+  "id": 144772879701,
+  "run_id": 47252907053,
+  "workflow_name": "My corrected VM feature macro and original fixture controls",
+  "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+  "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47252907053",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOP5bOts8AAAAhtSLVVQ",
+  "head_sha": "675bce594d77ca485ab47c5f7c30b751bb4c919b",
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144772879701",
+  "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47252907053/job/144772879701",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-04T02:36:34Z",
+  "started_at": "2026-12-04T02:36:36Z",
+  "completed_at": "2026-12-04T02:43:18Z",
+  "name": "My original VM and fixture controls (ubuntu-latest, clang)",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-04T02:36:37Z",
+      "completed_at": "2026-12-04T02:36:37Z"
+    },
+    {
+      "name": "Require my hosted worker",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-04T02:36:37Z",
+      "completed_at": "2026-12-04T02:36:37Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-04T02:36:37Z",
+      "completed_at": "2026-12-04T02:36:51Z"
+    },
+    {
+      "name": "Install my original Linux prerequisites",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-04T02:36:51Z",
+      "completed_at": "2026-12-04T02:40:49Z"
+    },
+    {
+      "name": "Select my original verified capture assembler",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-04T02:40:49Z",
+      "completed_at": "2026-12-04T02:41:23Z"
+    },
+    {
+      "name": "Install my original Darwin prerequisites",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 6,
+      "started_at": "2026-12-04T02:41:23Z",
+      "completed_at": "2026-12-04T02:41:23Z"
+    },
+    {
+      "name": "Select my original Darwin compiler and SDK",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 7,
+      "started_at": "2026-12-04T02:41:23Z",
+      "completed_at": "2026-12-04T02:41:23Z"
+    },
+    {
+      "name": "Bind my exact original source and compiler",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-04T02:41:23Z",
+      "completed_at": "2026-12-04T02:41:24Z"
+    },
+    {
+      "name": "Execute the three unchanged original heap tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T02:41:24Z",
+      "completed_at": "2026-12-04T02:41:27Z"
+    },
+    {
+      "name": "Observe my original default and selected feature macros",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-04T02:41:27Z",
+      "completed_at": "2026-12-04T02:41:27Z"
+    },
+    {
+      "name": "Execute my original test-env-symbol-index",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-04T02:41:27Z",
+      "completed_at": "2026-12-04T02:42:29Z"
+    },
+    {
+      "name": "Execute my original test-eval",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-04T02:42:29Z",
+      "completed_at": "2026-12-04T02:42:33Z"
+    },
+    {
+      "name": "Execute my original test-eval-record-fields-sanitizers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-04T02:42:33Z",
+      "completed_at": "2026-12-04T02:42:39Z"
+    },
+    {
+      "name": "Execute my original test-eval-bstring-sanitizers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-12-04T02:42:39Z",
+      "completed_at": "2026-12-04T02:42:42Z"
+    },
+    {
+      "name": "Execute my original test-nanovm",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-04T02:42:42Z",
+      "completed_at": "2026-12-04T02:43:06Z"
+    },
+    {
+      "name": "Execute my original test-record-map-heap",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-04T02:43:06Z",
+      "completed_at": "2026-12-04T02:43:07Z"
+    },
+    {
+      "name": "Execute my original test-record-map-string-heap",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-04T02:43:07Z",
+      "completed_at": "2026-12-04T02:43:08Z"
+    },
+    {
+      "name": "Execute my original test-record-map-ordinary-heap",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-04T02:43:08Z",
+      "completed_at": "2026-12-04T02:43:09Z"
+    },
+    {
+      "name": "Preserve my original temporary compiler evidence and source guards",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-04T02:43:09Z",
+      "completed_at": "2026-12-04T02:43:10Z"
+    },
+    {
+      "name": "Retain my complete fixture controls and any refusal",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-04T02:43:10Z",
+      "completed_at": "2026-12-04T02:43:16Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 40,
+      "started_at": "2026-12-04T02:43:16Z",
+      "completed_at": "2026-12-04T02:43:16Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 41,
+      "started_at": "2026-12-04T02:43:16Z",
+      "completed_at": "2026-12-04T02:43:16Z"
+    }
+  ],
+  "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144772879701",
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "runner_id": 1000243926,
+  "runner_name": "GitHub Actions 1000243926",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}
