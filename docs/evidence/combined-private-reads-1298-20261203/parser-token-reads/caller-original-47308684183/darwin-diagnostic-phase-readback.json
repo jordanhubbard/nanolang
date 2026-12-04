@@ -1,0 +1,69 @@
+{
+  "source": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "diagnostic_stderr_sha256": "0bed586fd58d27bf89d599dcec8d99edd04d348f027d2667850f49b462f93c7e",
+  "diagnostic_stderr_bytes": 430036,
+  "traced_shadow_starts": 1150,
+  "traced_shadow_completions": 1150,
+  "all_traced_failures_zero": true,
+  "raw_phases": [
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "dispatch-start",
+      "pid": 75054,
+      "clock_ok": true,
+      "monotonic_seconds": 2383,
+      "monotonic_nanoseconds": 28899000,
+      "value": 10
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-start",
+      "pid": 75054,
+      "clock_ok": true,
+      "monotonic_seconds": 2390,
+      "monotonic_nanoseconds": 826846000,
+      "value": 1150
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "report-returned",
+      "pid": 75054,
+      "clock_ok": true,
+      "monotonic_seconds": 2390,
+      "monotonic_nanoseconds": 826849000,
+      "value": 1
+    },
+    {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 71573,
+      "child_pid": 75054,
+      "clock_ok": true,
+      "monotonic_seconds": 2393,
+      "monotonic_nanoseconds": 449098000,
+      "wait_result": 75054,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 2383,
+      "parent_start_nanoseconds": 27852000
+    }
+  ],
+  "report_value_is_test_count_not_pass_flag": true,
+  "report_return_value_is_report_write_status": true,
+  "parent_start_to_report_ns": 7798994000,
+  "report_to_supervisor_observation_ns": 2622252000,
+  "no_dispatch_return_or_completion": true,
+  "deadline_seconds": 10,
+  "child_completed": false,
+  "post_report_cpu_attribution_accepted": false,
+  "cleanup_wall_time_accepted": false,
+  "emitter_factory_passed": false,
+  "native_execution": false
+}

@@ -1,0 +1,46 @@
+{
+  "before_reader_sha256": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+  "after_reader_sha256": "47aaa6fa2b9105973fb178b93fa694c92fb9cd97411e23123e21f52c9a5f9547",
+  "identity_substitutions": [
+    {
+      "before": "e3d953d010535191c3901e432ca7b13258490002",
+      "after": "766c9c6534ece8baae4f1a6ea03940c74be142eb",
+      "count": 1
+    },
+    {
+      "before": "47288653456",
+      "after": "47309771804",
+      "count": 1
+    },
+    {
+      "before": "8822d74fb419190fe151de3fdf1c61b8d35b9f5a06eb128f32952a16997c6460",
+      "after": "941ca52293cd9d7c2cc139dfcd8624ad633e4ddd6878128fdb069a2ddfffabca",
+      "count": 1
+    },
+    {
+      "before": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "after": "0904da6ee6e0d81f8e49a5d15c2754f89f5a60c5",
+      "count": 1
+    },
+    {
+      "before": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+      "after": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+      "count": 1
+    },
+    {
+      "before": "parser-token-reads/qualify.py",
+      "after": "parser-token-reads/qualify-callers.py",
+      "count": 1
+    },
+    {
+      "before": "59798043207b09ed730c488569b5a7c9a5fea42b463ddf5b935b60cb5ee462eb",
+      "after": "24ca5f490332714bb52e8ec062e3f5e93d4da8ec3e0a3000f32f77130cdeada4",
+      "count": 1
+    }
+  ],
+  "all_198_retargeted_assertion_ASTs_preserved": true,
+  "added_assertions": 1,
+  "manifest_read_from_pinned_git_not_working_tree": true,
+  "native_execution": false,
+  "cohort_accepted": false
+}

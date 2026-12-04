@@ -1,0 +1,25 @@
+{
+  "original_sha256": "2d00d8f1e779683ab177e04e4cce9b5ec03682497a3331f35633e58b67fc41f7",
+  "retargeted_sha256": "d543eb84c072650b659ca7658dc6bd9ccd5dfc8fb14b1e1a63a81270560c35ac",
+  "only_four_single_identity_replacements": [
+    [
+      "read-parser-focused-packets.py",
+      "read-parser-caller-focused-packets.py"
+    ],
+    [
+      "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+      "47aaa6fa2b9105973fb178b93fa694c92fb9cd97411e23123e21f52c9a5f9547"
+    ],
+    [
+      "e3d953d010535191c3901e432ca7b13258490002",
+      "766c9c6534ece8baae4f1a6ea03940c74be142eb"
+    ],
+    [
+      "47288653456",
+      "47309771804"
+    ]
+  ],
+  "all_46_control_bodies_unchanged": true,
+  "not_yet_run": true,
+  "native_execution": false
+}

@@ -1,0 +1,189 @@
+{
+  "header_sha256": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+  "enum_names": [
+    "AST_NUMBER",
+    "AST_FLOAT",
+    "AST_STRING",
+    "AST_BOOL",
+    "AST_IDENTIFIER",
+    "AST_PREFIX_OP",
+    "AST_CALL",
+    "AST_MODULE_QUALIFIED_CALL",
+    "AST_ARRAY_LITERAL",
+    "AST_LET",
+    "AST_SET",
+    "AST_IF",
+    "AST_COND",
+    "AST_WHILE",
+    "AST_FOR",
+    "AST_RETURN",
+    "AST_BREAK",
+    "AST_CONTINUE",
+    "AST_BLOCK",
+    "AST_FUNCTION",
+    "AST_SHADOW",
+    "AST_PROGRAM",
+    "AST_PRINT",
+    "AST_ASSERT",
+    "AST_STRUCT_DEF",
+    "AST_STRUCT_LITERAL",
+    "AST_FIELD_ACCESS",
+    "AST_ENUM_DEF",
+    "AST_UNION_DEF",
+    "AST_UNION_CONSTRUCT",
+    "AST_MATCH",
+    "AST_IMPORT",
+    "AST_MODULE_DECL",
+    "AST_OPAQUE_TYPE",
+    "AST_TUPLE_LITERAL",
+    "AST_TUPLE_INDEX",
+    "AST_QUALIFIED_NAME",
+    "AST_UNSAFE_BLOCK",
+    "AST_TRY_OP",
+    "AST_PAR_BLOCK",
+    "AST_EFFECT_DECL",
+    "AST_HANDLE_EXPR",
+    "AST_PAR_LET",
+    "AST_EFFECT_HANDLER",
+    "AST_EFFECT_OP",
+    "AST_ASYNC_FN",
+    "AST_AWAIT",
+    "AST_SERVICE_DECL"
+  ],
+  "kind_count": 48,
+  "owned_AST_children": {
+    "AST_NUMBER": [],
+    "AST_FLOAT": [],
+    "AST_STRING": [],
+    "AST_BOOL": [],
+    "AST_IDENTIFIER": [],
+    "AST_PREFIX_OP": [
+      "prefix_op.args[0:arg_count]"
+    ],
+    "AST_CALL": [
+      "call.func_expr",
+      "call.args[0:arg_count]"
+    ],
+    "AST_MODULE_QUALIFIED_CALL": [
+      "module_qualified_call.args[0:arg_count]"
+    ],
+    "AST_ARRAY_LITERAL": [
+      "array_literal.elements[0:element_count]"
+    ],
+    "AST_LET": [
+      "let.value"
+    ],
+    "AST_SET": [
+      "set.value"
+    ],
+    "AST_IF": [
+      "if_stmt.condition",
+      "if_stmt.then_branch",
+      "if_stmt.else_branch"
+    ],
+    "AST_COND": [
+      "cond_expr.conditions[0:clause_count]",
+      "cond_expr.values[0:clause_count]",
+      "cond_expr.else_value"
+    ],
+    "AST_WHILE": [
+      "while_stmt.condition",
+      "while_stmt.body"
+    ],
+    "AST_FOR": [
+      "for_stmt.range_expr",
+      "for_stmt.body"
+    ],
+    "AST_RETURN": [
+      "return_stmt.value"
+    ],
+    "AST_BREAK": [],
+    "AST_CONTINUE": [],
+    "AST_BLOCK": [
+      "block.statements[0:count]"
+    ],
+    "AST_FUNCTION": [
+      "function.body"
+    ],
+    "AST_SHADOW": [
+      "shadow.body"
+    ],
+    "AST_PROGRAM": [
+      "program.items[0:count]"
+    ],
+    "AST_PRINT": [
+      "print.expr"
+    ],
+    "AST_ASSERT": [
+      "assert.condition"
+    ],
+    "AST_STRUCT_DEF": [],
+    "AST_STRUCT_LITERAL": [
+      "struct_literal.field_values[0:field_count]",
+      "struct_literal.spread_source"
+    ],
+    "AST_FIELD_ACCESS": [
+      "field_access.object"
+    ],
+    "AST_ENUM_DEF": [],
+    "AST_UNION_DEF": [],
+    "AST_UNION_CONSTRUCT": [
+      "union_construct.field_values[0:field_count]"
+    ],
+    "AST_MATCH": [
+      "match_expr.expr",
+      "match_expr.arm_bodies[0:arm_count]",
+      "match_expr.guard_exprs[0:arm_count]"
+    ],
+    "AST_IMPORT": [],
+    "AST_MODULE_DECL": [],
+    "AST_OPAQUE_TYPE": [],
+    "AST_TUPLE_LITERAL": [
+      "tuple_literal.elements[0:element_count]"
+    ],
+    "AST_TUPLE_INDEX": [
+      "tuple_index.tuple"
+    ],
+    "AST_QUALIFIED_NAME": [],
+    "AST_UNSAFE_BLOCK": [
+      "unsafe_block.statements[0:count]"
+    ],
+    "AST_TRY_OP": [
+      "try_op.operand"
+    ],
+    "AST_PAR_BLOCK": [
+      "par_block.bindings[0:count]"
+    ],
+    "AST_EFFECT_DECL": [],
+    "AST_HANDLE_EXPR": [
+      "handle_expr.body",
+      "handle_expr.handler_bodies[0:handler_count]"
+    ],
+    "AST_PAR_LET": [
+      "par_let.values[0:count]",
+      "par_let.body"
+    ],
+    "AST_EFFECT_HANDLER": [
+      "effect_handler.body",
+      "effect_handler.handler_bodies[0:handler_count]"
+    ],
+    "AST_EFFECT_OP": [
+      "effect_op.args[0:arg_count]"
+    ],
+    "AST_ASYNC_FN": [
+      "async_fn.function"
+    ],
+    "AST_AWAIT": [
+      "await_expr.expr"
+    ],
+    "AST_SERVICE_DECL": []
+  },
+  "secondary_borrowed_links_not_traversed": [
+    "lambda_definition",
+    "checked_global",
+    "affine_use_owner"
+  ],
+  "all_non_AST_metadata_not_traversed": true,
+  "policy": "I count each owned pointer once; a gray revisit is a cycle refusal, a black revisit is an explicitly recorded shared alias. Borrowed secondary links are recorded separately and never recursively owned.",
+  "null_policy": "I skip NULL scalar/individual children. I refuse negative counts and NULL arrays with positive counts, except match_expr.guard_exprs may be NULL for all-null guards."
+}

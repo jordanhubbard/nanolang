@@ -1,0 +1,9 @@
+{
+  "original_sha256": "39a8e8cd0022b48d1c5e56745d633cbc5368c0c32b2327d275a14bd0f0e86822",
+  "reader_sha256": "c669954ecd7e8db5e124409adfd5ba4c62f7e27100efd117ae0d5ffb843cfde3",
+  "only_product_run_and_four_job_identities_changed": true,
+  "all_wrapper_assertion_ASTs_unchanged": true,
+  "frozen_reader_sha256": "daa881d001b02298ffe04b10cccd0e086937c43eb90ffa8a5bb057a2a7dd3fc8",
+  "native_execution": false,
+  "accepted": false
+}

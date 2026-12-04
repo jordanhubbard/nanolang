@@ -1,0 +1,24 @@
+{
+  "reader_sha256": "47aaa6fa2b9105973fb178b93fa694c92fb9cd97411e23123e21f52c9a5f9547",
+  "all_198_retargeted_assertion_AST_multiset_preserved": true,
+  "one_added_path_assertion": true,
+  "manifest_from_observer_git_sha256": "271f790d623f7db80cb8c7072bde5294d81cc3c2d48a6d28db08336ecb1e56d2",
+  "facade_positive": true,
+  "facade_refusals": [
+    "sibling",
+    "dot-dot"
+  ],
+  "inverse_recovery": {
+    "old_source_recovered_exactly": true,
+    "all_279_original_shadow_bodies_and_order_preserved": true,
+    "caller_replacements": 357,
+    "caller_functions": 52,
+    "manifest_sha256": "271f790d623f7db80cb8c7072bde5294d81cc3c2d48a6d28db08336ecb1e56d2",
+    "parser_before_sha256": "da61fa4621151d673f81a81c5b57d99a5a4c9a19dc91ba5a95a62d14c1cd4064",
+    "parser_after_sha256": "0f66d2ae8afc0e0bdfc04a2100fec7548a3f2bac7941e21cc790e65601e641e9"
+  },
+  "frozen_controller_assertions": 125,
+  "native_execution": false,
+  "packet_data_read": false,
+  "accepted": false
+}

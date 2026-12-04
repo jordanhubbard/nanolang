@@ -1,0 +1,146 @@
+{
+  "controls": [
+    {
+      "case": "source-hash-typechecker.c",
+      "passed": true
+    },
+    {
+      "case": "source-hash-main.c",
+      "passed": true
+    },
+    {
+      "case": "plain-link-preserves-order",
+      "passed": true
+    },
+    {
+      "case": "missing-main",
+      "passed": true
+    },
+    {
+      "case": "duplicate-checker",
+      "passed": true
+    },
+    {
+      "case": "reordered-libraries",
+      "passed": true
+    },
+    {
+      "case": "coverage-sideproduct",
+      "passed": true
+    },
+    {
+      "case": "__asan_init",
+      "passed": true
+    },
+    {
+      "case": "__ubsan_handle_add_overflow",
+      "passed": true
+    },
+    {
+      "case": "___tsan_init",
+      "passed": true
+    },
+    {
+      "case": "__msan_memcpy",
+      "passed": true
+    },
+    {
+      "case": "__gcov_flush",
+      "passed": true
+    },
+    {
+      "case": "__llvm_profile_runtime",
+      "passed": true
+    },
+    {
+      "case": "-fsanitize=address",
+      "passed": true
+    },
+    {
+      "case": "--coverage",
+      "passed": true
+    },
+    {
+      "case": "-fprofile-arcs",
+      "passed": true
+    },
+    {
+      "case": "-fcoverage-mapping",
+      "passed": true
+    },
+    {
+      "case": "-lgcov",
+      "passed": true
+    },
+    {
+      "case": "-pg",
+      "passed": true
+    },
+    {
+      "case": "-p",
+      "passed": true
+    },
+    {
+      "case": "-fcondition-coverage",
+      "passed": true
+    },
+    {
+      "case": "-lclang_rt.asan",
+      "passed": true
+    },
+    {
+      "case": "unparsed-symbol-text",
+      "passed": true
+    },
+    {
+      "case": "joined-profile-flags",
+      "passed": true
+    },
+    {
+      "case": "unparsed-flag-text",
+      "passed": true
+    },
+    {
+      "case": "native-header-and-48-kind-table",
+      "passed": true
+    },
+    {
+      "case": "exact-compile-flag-delta-observed_main",
+      "passed": true
+    },
+    {
+      "case": "exact-compile-flag-delta-observed_typechecker",
+      "passed": true
+    },
+    {
+      "case": "exact-compile-flag-delta-observer_log",
+      "passed": true
+    },
+    {
+      "case": "exact-compile-flag-delta-observer_main",
+      "passed": true
+    },
+    {
+      "case": "optimized-python-refused",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "source_inverse": {
+    "src/typechecker.c": {
+      "before_sha256": "cc41255f4174113980f661c243563e520693122d53ac4fc6a260109c00dcc5ef",
+      "after_sha256": "df28640c73498428f2878cd3892b76610514031b42e05b007fc9abd68db7a6b0",
+      "insertions": 2,
+      "exact_inverse": true
+    },
+    "src/main.c": {
+      "before_sha256": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+      "after_sha256": "17043510f7d498fd7d300cd0771df3318d05cfa84a2e35159261b5c61cfed9e3",
+      "insertions": 1,
+      "exact_inverse": true
+    }
+  },
+  "native_execution": false,
+  "link_inputs_are_synthetic_not_actual_Make_capture": true,
+  "implementation_complete": false
+}

@@ -1,0 +1,20 @@
+{
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "files": {
+    "src/typechecker.c": {
+      "before_sha256": "cc41255f4174113980f661c243563e520693122d53ac4fc6a260109c00dcc5ef",
+      "after_sha256": "df28640c73498428f2878cd3892b76610514031b42e05b007fc9abd68db7a6b0",
+      "insertions": 2,
+      "exact_inverse": true
+    },
+    "src/main.c": {
+      "before_sha256": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+      "after_sha256": "17043510f7d498fd7d300cd0771df3318d05cfa84a2e35159261b5c61cfed9e3",
+      "insertions": 1,
+      "exact_inverse": true
+    }
+  },
+  "source_recovery": true,
+  "product_sources_written": false,
+  "native_execution": false
+}

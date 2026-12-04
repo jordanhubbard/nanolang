@@ -1,0 +1,6 @@
+{
+  "phase": "I refuse an exact hook anchor before writing any source copy.",
+  "reason": "I initially expected spaces on an empty line; the pinned source has an empty line without spaces.",
+  "product_modified": false,
+  "native_execution": false
+}

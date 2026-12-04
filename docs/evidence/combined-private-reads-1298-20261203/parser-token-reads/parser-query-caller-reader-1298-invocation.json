@@ -1,0 +1,35 @@
+{
+  "kind": "parser-query-caller-reader-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "766c9c6534ece8baae4f1a6ea03940c74be142eb",
+  "started_at": "2026-12-04T09:52:20.633021+00:00",
+  "seconds": 48.66250535601284,
+  "pid": 3888130,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "972cdf663ac0dec7a1466ec4509d0a17f49e2ab310e205acb4997c2fe0965c1b",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-caller-focused-packets.py": "47aaa6fa2b9105973fb178b93fa694c92fb9cd97411e23123e21f52c9a5f9547",
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-focused-packets.py": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-reader-source-proof.json": "21d2f146caf40bea37adc04a50a52de71cd676925906597d9b6c45bdf04b400e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify-callers.py": "24ca5f490332714bb52e8ec062e3f5e93d4da8ec3e0a3000f32f77130cdeada4"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-caller-focused-packets.py": "47aaa6fa2b9105973fb178b93fa694c92fb9cd97411e23123e21f52c9a5f9547",
+    "docs/evidence/combined-private-reads-1298-20261203/read-parser-focused-packets.py": "7ce5cec20a50c3c3635dfef5f5df11735b7d2fb36b9ccae6cb5d97687c4f02f3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-reader-source-proof.json": "21d2f146caf40bea37adc04a50a52de71cd676925906597d9b6c45bdf04b400e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/qualify-callers.py": "24ca5f490332714bb52e8ec062e3f5e93d4da8ec3e0a3000f32f77130cdeada4"
+  },
+  "sources_unchanged": true
+}

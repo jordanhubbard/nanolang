@@ -1,0 +1,144 @@
+{
+  "controls": [
+    {
+      "case": "empty",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "escaped-nul",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "unknown-escape",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "utf8",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "quote",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "trailing-raw-slash",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "null-distinct",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "eof-empty",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "short-raw",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "wrong-decoded-size",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "truncated-raw",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "truncated-decoded",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "null-decoded",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "null-raw-nonzero",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "bad-hex",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "nul-in-raw",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "bool-index",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "negative-kind",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "decoded-nul-in-non-string",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "empty-lexical-result-refused",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "missing-eof",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "early-eof",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "native-token-kind-header",
+      "expected_refusal": false,
+      "passed": true
+    },
+    {
+      "case": "native-header-TOKEN_EOF",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "native-header-TOKEN_STRING",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "native-header-ast_kinds",
+      "expected_refusal": true,
+      "passed": true
+    },
+    {
+      "case": "native-header-tokens",
+      "expected_refusal": true,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "controls_are_synthetic_data": true,
+  "native_execution": false,
+  "native_source_correspondence_accepted": false,
+  "reader_sha256": "835d5f2d1ca3bcb16c13aa4c0fc819e824f6e4cb39db5d33b43827f73da5760a"
+}

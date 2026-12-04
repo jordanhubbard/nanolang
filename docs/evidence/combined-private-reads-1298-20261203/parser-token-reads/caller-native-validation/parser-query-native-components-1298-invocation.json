@@ -1,0 +1,53 @@
+{
+  "kind": "parser-query-native-components-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+  "head": "766c9c6534ece8baae4f1a6ea03940c74be142eb",
+  "started_at": "2026-12-04T10:11:01.760638+00:00",
+  "seconds": 133.81953617098043,
+  "pid": 4055075,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "583c257ce0b07f7b4d29a576e2851b73a7839ff2c78574efd6d90264b3ba54a6",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/observer_main.c": "ed334dd39d7ce4157b6efac27cda6c1f5a0cecd0fb987adb9fd4f2da74de94cf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/observer_log.c": "34504dd2a8bea2a86e169aae34d2eb14a902b87fa84be536b9321f9ff62c7a9e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/observer_log.h": "c457354840d423d8328120c905f889571e9dd33290563919631648ec16c60114",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/prepare_observer_sources.py": "ff840c1b93c4e1f75e49e255eb3d78e19b27d3146a956290c32c6c4e055577d1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/copy-and-link-data-controls.json": "814bc3651225d4c25f803efe99649db47416f01025bf0abf2a7bb8ba14dd942c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/source-copy-receipt.json": "03ceb05fa807ecec421f317f963f5f8d25186b959de0a73f23b9ace83739eb24",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/implementation-status.md": "4d260d8edfcd441acdf8fcf3b441d509c87063a2a37523187076f5320a8624ee",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/design.md": "ba198080070e7f75a0dfe17ab8a4401c43dfa756dd1d2c9031f249cb9c8a4a62",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/ast-kind-table.json": "02930279d60e17433f432da85a0f78415beec98e912d1620f168c4e80a87bbe6",
+    "src/typechecker.c": "cc41255f4174113980f661c243563e520693122d53ac4fc6a260109c00dcc5ef",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/lexer.c": "1ce754d298bf62c4475f489ede37c7f09dcef09928efbe6cba1e2ac861919645"
+  },
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/observer_main.c": "ed334dd39d7ce4157b6efac27cda6c1f5a0cecd0fb987adb9fd4f2da74de94cf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/observer_log.c": "34504dd2a8bea2a86e169aae34d2eb14a902b87fa84be536b9321f9ff62c7a9e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/observer_log.h": "c457354840d423d8328120c905f889571e9dd33290563919631648ec16c60114",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/prepare_observer_sources.py": "ff840c1b93c4e1f75e49e255eb3d78e19b27d3146a956290c32c6c4e055577d1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/copy-and-link-data-controls.json": "814bc3651225d4c25f803efe99649db47416f01025bf0abf2a7bb8ba14dd942c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/source-copy-receipt.json": "03ceb05fa807ecec421f317f963f5f8d25186b959de0a73f23b9ace83739eb24",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/implementation-status.md": "4d260d8edfcd441acdf8fcf3b441d509c87063a2a37523187076f5320a8624ee",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/design.md": "ba198080070e7f75a0dfe17ab8a4401c43dfa756dd1d2c9031f249cb9c8a4a62",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/caller-native-validation/ast-kind-table.json": "02930279d60e17433f432da85a0f78415beec98e912d1620f168c4e80a87bbe6",
+    "src/typechecker.c": "cc41255f4174113980f661c243563e520693122d53ac4fc6a260109c00dcc5ef",
+    "src/main.c": "b8591f236f4b1a5ebb8d43446a9ec22176bd586df9b2d8f297f02e040d32a760",
+    "src/nanolang.h": "fe72542be22382bf998306514d18ce0ab5abfc277fa019d723bfedfaa9f618c1",
+    "src/lexer.c": "1ce754d298bf62c4475f489ede37c7f09dcef09928efbe6cba1e2ac861919645"
+  },
+  "sources_unchanged": true
+}

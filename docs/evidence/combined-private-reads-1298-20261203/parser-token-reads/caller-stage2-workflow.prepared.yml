@@ -1,0 +1,88 @@
+name: My parser query-caller Stage2 compound-list qualification
+on:
+  push:
+    branches: [work/5.1-parser-query-callers-1298-20261204]
+    paths:
+      - '.github/workflows/parser-caller-stage2.yml'
+      - 'scripts/ci_selfhosted_compound_audit.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  selfhosted:
+    strategy:
+      fail-fast: false
+      matrix:
+        driver: [raw, native]
+        os: [ubuntu-latest, xcode-27]
+    name: My genuine Stage2 compound routes (${{ matrix.os }}, ${{ matrix.driver }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/capture-complete-hosted-20261122/
+            /docs/evidence/gas246-regression-20261121/
+            /docs/evidence/gas246-identified-x86-20261121/
+      - name: Admit my original provisioning floor
+        run: |
+          python3 - <<'PY'
+          import os,shutil,tempfile
+          from pathlib import Path
+          for path in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
+              usage=shutil.disk_usage(path)
+              assert usage.free>=20*1024**3 and usage.free/usage.total>=.10
+          PY
+      - name: Install my current native prerequisites
+        if: runner.os == 'Linux'
+        timeout-minutes: 20
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
+      - name: Install my Darwin prerequisites
+        if: runner.os == 'macOS'
+        timeout-minutes: 20
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Select my qualified Darwin compiler and SDK
+        if: runner.os == 'macOS'
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Select my existing verified capture assembler
+        if: runner.os == 'Linux'
+        timeout-minutes: 90
+        uses: ./.github/actions/setup-capture-assembler
+      - name: Retain my exact observer source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OBSERVER_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p .test_output/selfhosted-compound-audit
+          gh api "repos/jordanhubbard/nanolang/contents/scripts/ci_selfhosted_compound_audit.py?ref=$OBSERVER_SHA" > .test_output/selfhosted-compound-audit/observer-api.json
+          python3 - <<'PY'
+          import base64,hashlib,json
+          from pathlib import Path
+          root=Path('.test_output/selfhosted-compound-audit')
+          data=json.loads((root/'observer-api.json').read_text())
+          raw=base64.b64decode(data['content'])
+          assert len(raw)==data['size']
+          assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==data['sha']
+          (root/'observer.py').write_bytes(raw)
+          PY
+      - name: Qualify my fresh driver with original ordinary limits
+        timeout-minutes: 85
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -u .test_output/selfhosted-compound-audit/observer.py --observer '${{ github.sha }}' --candidate '9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3' --retained-stage2 --provider-run 47308684183 --provider-job ${{ matrix.os == 'xcode-27' && '144958147517' || '144958147395' }} ${{ matrix.driver == 'native' && '--native-driver' || '' }}
+      - name: Retain my actual matrix and original refusals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selfhosted-compound-stage2-${{ matrix.os }}-${{ matrix.driver }}-9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3-${{ github.sha }}
+          path: .test_output/selfhosted-compound-audit/
+          if-no-files-found: error
+          retention-days: 14

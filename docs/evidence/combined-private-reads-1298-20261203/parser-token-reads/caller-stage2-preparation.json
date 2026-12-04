@@ -1,0 +1,49 @@
+{
+  "template_sha256": "9c5f2caf688c1ad7cfa21ebae4efdca2aaabc8c8c484341522efd1dea928150d",
+  "prepared_sha256": "d3d463517daf8e5028e61cc2cd46b1e0694cd77d483d1d406bb0c94b9b053a21",
+  "replacements": [
+    {
+      "before": "My parser token-read Stage2",
+      "after": "My parser query-caller Stage2",
+      "count": 1
+    },
+    {
+      "before": "work/5.1-parser-token-read-1298-20261204",
+      "after": "work/5.1-parser-query-callers-1298-20261204",
+      "count": 1
+    },
+    {
+      "before": "parser-token-stage2.yml",
+      "after": "parser-caller-stage2.yml",
+      "count": 1
+    },
+    {
+      "before": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+      "after": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+      "count": 3
+    },
+    {
+      "before": "47286700403",
+      "after": "47308684183",
+      "count": 1
+    },
+    {
+      "before": "144884986932",
+      "after": "144958147517",
+      "count": 1
+    },
+    {
+      "before": "144884986560",
+      "after": "144958147395",
+      "count": 1
+    }
+  ],
+  "observer_script_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "provider_run": 47308684183,
+  "requires_both_bootstrap_provider_packets_verified_before_install": true,
+  "installed": false,
+  "dispatched": false,
+  "native_execution": false,
+  "accepted": false
+}
