@@ -1,0 +1,9 @@
+# My final reader scope
+
+Both actual reader reviews approve experimental use,not packet acceptance. My final reader stays byte-identical to the approved da1ecf2ed83fb2ce0d50760a65f47633fa3bf88b2e2f93b35c27cb62cb9fbdbe snapshot. I retain the follow-up advisories rather than silently changing the reviewed code.
+
+My extra-capsule admission enforces the capture-assembler-names-Linux-X64-<12hex> namespace and at most four extras;it does not pin the four observed suffixes. Each actual accepted capsule's complete provider identity,name,ZIP digest,size,CRC and member digest records remain in the report. Capsule contents are retained as byte/digest evidence only;this does not accept their internal controls or tie them semantically to a particular qualification profile. Qualification still requires its six exact distinct profile packets and their independently checked tool/provision/source evidence. The enclosing receipt records complete API totals and the full artifact ID/name list,which the reader asserts but does not copy into its top-level report.
+
+I use an existing report directory outside the input download tree. The reader itself requires the parent to exist and uses exclusive output creation but does not enforce that outside-tree placement. This is an operational choice,not an additional reader guard. Its native object parsing remains pinned reviewed-Git Python data replay,not an independent parser. The original advertised-tool alias condition remains unchanged;fresh data must satisfy it without guessed remote symlink facts. Child route environments are bound to the pinned controller's actual source,not separately serialized process-environment records.
+
+Fresh full positive and specific corruption checks remain required. I do not normalize stderr or trace counts to accept a packet. No native code runs in the reader. Original platform,1322,matched valid-factory,all55,Puck,security and publication contracts remain separate.

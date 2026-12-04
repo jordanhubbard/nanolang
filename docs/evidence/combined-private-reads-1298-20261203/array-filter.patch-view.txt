@@ -1,0 +1,26 @@
+diff --git a/src/builtins_registry.c b/src/builtins_registry.c
+index 0d35ccd7ae8..cdd2eb55db1 100644
+--- a/src/builtins_registry.c
++++ b/src/builtins_registry.c
+@@ -283,7 +283,21 @@ const char *builtin_array_operation(const char *name) {
+
+ /* I recognize the three higher-order operations and their source aliases. */
+ bool builtin_is_array_operation(const char *name) {
++#define NANO_ARRAY_OPERATION_FILTER 1
++#ifndef NANO_DISABLE_ARRAY_OPERATION_FILTER
++    if (!name) return false;
++    /* I keep these exact spellings in sync with builtin_array_operation. */
++    switch ((unsigned char)name[0]) {
++        case 'a': return !strcmp(name, "array_map") ||
++                         !strcmp(name, "array_filter") || !strcmp(name, "array_fold");
++        case 'f': return !strcmp(name, "filter");
++        case 'm': return !strcmp(name, "map");
++        case 'r': return !strcmp(name, "reduce");
++        default: return false;
++    }
++#else
+     const char *operation = builtin_array_operation(name);
+     return operation && (!strcmp(operation, "map") || !strcmp(operation, "filter") ||
+                          !strcmp(operation, "reduce"));
++#endif
+ }

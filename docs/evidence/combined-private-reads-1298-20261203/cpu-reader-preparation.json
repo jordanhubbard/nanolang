@@ -1,0 +1,60 @@
+{
+  "wrapper_sha256": "681a7df24474ba4e75affa248815626952a2bcc95d3738c72996b4bac616e9ec",
+  "template_wrapper_sha256": "577ba920bb0a5b4942d4ef41fda7ca944b6f8187b6af346b16ccced740f2eec0",
+  "reverse_exact": true,
+  "changes": [
+    [
+      "receiver identities",
+      "combined identities"
+    ],
+    [
+      "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+      "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4"
+    ],
+    [
+      "710239efc8486ca48a2ed3c0335dddf3dedce5af",
+      "6dc3532691a26c2277db92b64146c5bf92b6548a"
+    ],
+    [
+      "47255687757",
+      "47277107648"
+    ],
+    [
+      "144782276722",
+      "144853424226"
+    ],
+    [
+      "9eb27f27c13a3cf968229ee780fc286a81527d3946793c14b3bd62ef2db26622",
+      "c4f30c07fc3bc93658d0d14c5bb5441529e602137e8b9dc89cd07f620427fc09"
+    ],
+    [
+      "prebound-record-cpu-",
+      "combined-private-cpu-"
+    ],
+    [
+      "ci_prebound_record_cpu.py",
+      "ci_combined_private_cpu.py"
+    ],
+    [
+      "73694814",
+      "73698936"
+    ],
+    [
+      "15791961309",
+      "15812373275"
+    ],
+    [
+      "47238331254",
+      "47270684471"
+    ],
+    [
+      "144723078375",
+      "144832280349"
+    ]
+  ],
+  "frozen_source_sha256": "9bb563d29e5c6294cada8d3b9f6e475b9407f9ba1265591ef89d3c8e82ca2564",
+  "frozen_assertions": 81,
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "observation_run": 47277107648,
+  "acceptance_pending": true
+}

@@ -1,0 +1,72 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "run": 47270684471,
+  "all_four_terminal": true,
+  "cohort_conclusions": {
+    "C repair original gates (ubuntu-latest, bootstrap)": "failure",
+    "C repair original gates (xcode-27, cache)": "success",
+    "C repair original gates (ubuntu-latest, cache)": "success",
+    "C repair original gates (xcode-27, bootstrap)": "failure"
+  },
+  "core_zip_bytes": 325542748,
+  "core_members": 6320,
+  "additional_capsules_custody_only": true,
+  "total_zip_bytes": 336893146,
+  "total_members": 6360,
+  "archives": [
+    {
+      "id": 15815859387,
+      "name": "c-repair-original-xcode-27-cache-6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "bytes": 38189663,
+      "sha256": "c5362b7bc3728033195041985b0f9a3f31752d5ab613c911b2f88b4ec77de723",
+      "members": 164
+    },
+    {
+      "id": 15814280195,
+      "name": "c-repair-original-ubuntu-latest-bootstrap-6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "bytes": 138114245,
+      "sha256": "0518b996dacb6d18a904e415cac59316d07d327e7fa24dd21ac633356f5efc61",
+      "members": 4065
+    },
+    {
+      "id": 15812954369,
+      "name": "c-repair-original-ubuntu-latest-cache-6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "bytes": 75539904,
+      "sha256": "f9f8f539aaaa00b417652757cc2f99cb320e1371ecd68193f983405d48f807d6",
+      "members": 179
+    },
+    {
+      "id": 15812373275,
+      "name": "c-repair-original-xcode-27-bootstrap-6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+      "bytes": 73698936,
+      "sha256": "c4f30c07fc3bc93658d0d14c5bb5441529e602137e8b9dc89cd07f620427fc09",
+      "members": 1912
+    },
+    {
+      "id": 15811331963,
+      "name": "capture-assembler-original-gates-Linux-X64-6e985e3cabf4",
+      "bytes": 5675199,
+      "sha256": "1b916c8d3cffde8d75a1425599e36e4d99d2b3579d4f334b39aee9a9c0d9c34a",
+      "members": 20
+    },
+    {
+      "id": 15811304212,
+      "name": "capture-assembler-original-gates-Linux-X64-309d1ba337e3",
+      "bytes": 5675199,
+      "sha256": "d49b2e1bfb63127ee5e39a27ff34574df0f11907a30565bec60532d8fb10907c",
+      "members": 20
+    }
+  ],
+  "linux_cache_frozen_assertions": 55,
+  "darwin_cache_frozen_assertions": 53,
+  "cache_cohorts_accepted": true,
+  "bootstrap_subcomponents_verified": true,
+  "both_bootstrap_native_methods_passed": 36,
+  "both_emitter_factories_exit": 1,
+  "both_emitter_methods_ran": 0,
+  "original_shadow_seconds": 10,
+  "accepted_full_original_platform": false,
+  "accepted_speedup": false,
+  "adopted": false,
+  "accepted_release": false
+}

@@ -1,0 +1,1019 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "observer": "6dc3532691a26c2277db92b64146c5bf92b6548a",
+  "archive_sha256": "15ae9f1ce91ce7a5f29f41fb19470953b7af6b3a7894336a25e82981509051f4",
+  "nanoc_c_sha256": "b5ada117242aa308ec318fdde70dacb0fd26d2ad429d933e0e2f6a2741f44fff",
+  "cpu_counter_samples": 704,
+  "usable_cpu_counter_samples": 703,
+  "cpu_observed_wall_seconds": 8.990835,
+  "cpu_observed_user_seconds": 4.757579541,
+  "cpu_observed_system_seconds": 3.075099916,
+  "apple_callgraph_root_samples": 576,
+  "parsed_callgraph_nodes": 30938,
+  "root_threads": [
+    "Thread_50822   DispatchQueue_1: com.apple.main-thread  (serial)"
+  ],
+  "exclusive_frame_counts": {
+    "_platform_memmove (in libsystem_platform.dylib)": 88,
+    "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 51,
+    "_xzm_xzone_malloc_freelist_outlined (in libsystem_malloc.dylib)": 47,
+    "eval_expression_impl (in nanoc_c)": 41,
+    "create_struct_owned_impl (in nanoc_c)": 40,
+    "symbol_lookup (in nanoc_c)": 35,
+    "journal_new_handle (in nanoc_c)": 29,
+    "_platform_strlen (in libsystem_platform.dylib)": 23,
+    "_xzm_xzone_thread_cache_fill_and_malloc (in libsystem_malloc.dylib)": 16,
+    "env_journal_record_storage (in nanoc_c)": 14,
+    "env_get_function_at (in nanoc_c)": 14,
+    "function_named (in nanoc_c)": 12,
+    "eval_expression_with_record_origin (in nanoc_c)": 12,
+    "DYLD-STUB$$_platform_strcmp (in libsystem_platform.dylib)": 10,
+    "eval_evaluated_call (in nanoc_c)": 10,
+    "eval_record_field_value (in nanoc_c)": 9,
+    "_xzm_xzone_malloc_tiny (in libsystem_malloc.dylib)": 8,
+    "eval_statement_impl (in nanoc_c)": 8,
+    "_xzm_malloc_tc (in libsystem_malloc.dylib)": 7,
+    "_xzm_free_tc (in libsystem_malloc.dylib)": 7,
+    "eval_call (in nanoc_c)": 7,
+    "struct_carrier_layout_source (in nanoc_c)": 7,
+    "DYLD-STUB$$strcmp (in nanoc_c)": 5,
+    "gc_alloc (in nanoc_c)": 5,
+    "env_define_var_impl (in nanoc_c)": 5,
+    "env_get_var_visible_at (in nanoc_c)": 5,
+    "DYLD-STUB$$strlen (in nanoc_c)": 4,
+    "eval_prebound_record_receiver (in nanoc_c)": 4,
+    "function_import_binding (in nanoc_c)": 3,
+    "_free (in libsystem_malloc.dylib)": 3,
+    "env_define_evaluated_runtime_var_with_record_origin (in nanoc_c)": 3,
+    "__open (in libsystem_kernel.dylib)": 3,
+    "DYLD-STUB$$malloc (in nanoc_c)": 2,
+    "xzm_segment_group_alloc_chunk (in libsystem_malloc.dylib)": 2,
+    "_malloc_zone_malloc (in libsystem_malloc.dylib)": 2,
+    "env_get_struct (in nanoc_c)": 2,
+    "struct_carrier_initialize (in nanoc_c)": 2,
+    "_xzm_segment_group_find_and_allocate_chunk (in libsystem_malloc.dylib)": 2,
+    "symbol_index_sync (in nanoc_c)": 2,
+    "env_carrier_track_string (in nanoc_c)": 2,
+    "env_define_runtime_var (in nanoc_c)": 1,
+    "__vfprintf (in libsystem_c.dylib)": 1,
+    "journal_resource (in nanoc_c)": 1,
+    "eval_discard_callable_values (in nanoc_c)": 1,
+    "_platform_strncpy (in libsystem_platform.dylib)": 1,
+    "eval_borrowed_value (in nanoc_c)": 1,
+    "env_carrier_borrow_string (in nanoc_c)": 1,
+    "env_carrier_track (in nanoc_c)": 1,
+    "env_get_enum (in nanoc_c)": 1,
+    "env_carrier_enabled (in nanoc_c)": 1,
+    "eval_bind_fresh_record_argument (in nanoc_c)": 1,
+    "free (in libsystem_malloc.dylib)": 1,
+    "env_define_string_copy (in nanoc_c)": 1,
+    "_pthread_mutex_lock_init_slow (in libsystem_pthread.dylib)": 1,
+    "_xzm_chunk_list_pop (in libsystem_malloc.dylib)": 1,
+    "create_string (in nanoc_c)": 1,
+    "strdup (in libsystem_c.dylib)": 1,
+    "xzm_malloc_zone_malloc_type_malloc_tc (in libsystem_malloc.dylib)": 1,
+    "builtin_array_length (in nanoc_c)": 1,
+    "eval_define_runtime_var (in nanoc_c)": 1,
+    "localeconv_l (in libsystem_c.dylib)": 1,
+    "env_set_binding_impl (in nanoc_c)": 1,
+    "dup (in libsystem_kernel.dylib)": 1,
+    "close (in libsystem_kernel.dylib)": 1,
+    "eval_statement (in nanoc_c)": 1
+  },
+  "nearest_program_frame_counts": {
+    "create_struct_owned_impl  (in nanoc_c) + 720  [0x1022f57d4]": 84,
+    "create_struct_owned_impl  (in nanoc_c) + 476  [0x1022f56e0]": 27,
+    "symbol_lookup  (in nanoc_c) + 236  [0x1022f37d4]": 17,
+    "create_struct_owned_impl  (in nanoc_c) + 376  [0x1022f567c]": 13,
+    "struct_carrier_layout_source  (in nanoc_c) + 184  [0x1022fa90c]": 12,
+    "create_struct_owned_impl  (in nanoc_c) + 364  [0x1022f5670]": 12,
+    "allocate_struct_carrier  (in nanoc_c) + 84  [0x1022f5280]": 11,
+    "eval_call  (in nanoc_c) + 1496  [0x102303204]": 11,
+    "env_journal_record_storage  (in nanoc_c) + 816  [0x1022ed788]": 10,
+    "eval_record_field_value  (in nanoc_c) + 108  [0x10230489c]": 9,
+    "gc_alloc  (in nanoc_c) + 288  [0x1024834b0]": 9,
+    "symbol_lookup  (in nanoc_c) + 272  [0x1022f37f8]": 8,
+    "allocate_struct_carrier  (in nanoc_c) + 72  [0x1022f5274]": 7,
+    "journal_new_handle  (in nanoc_c) + 672,628,...  [0x1022fa33c,0x1022fa310,...]": 5,
+    "env_journal_record_storage  (in nanoc_c) + 572  [0x1022ed694]": 5,
+    "eval_expression_impl  (in nanoc_c) + 76  [0x1022fed58]": 5,
+    "eval_expression_impl  (in nanoc_c) + 5348  [0x1023001f0]": 5,
+    "env_journal_record_storage  (in nanoc_c) + 744  [0x1022ed740]": 5,
+    "gc_alloc  (in nanoc_c) + 332  [0x1024834dc]": 4,
+    "journal_new_handle  (in nanoc_c) + 228  [0x1022fa180]": 4,
+    "symbol_lookup  (in nanoc_c) + 228  [0x1022f37cc]": 4,
+    "journal_new_handle  (in nanoc_c) + 152  [0x1022fa134]": 4,
+    "eval_expression_impl  (in nanoc_c) + 5312  [0x1023001cc]": 4,
+    "DYLD-STUB$$strlen  (in nanoc_c) + 4  [0x102586770]": 4,
+    "env_get_function_at  (in nanoc_c) + 600  [0x1022f4cf4]": 4,
+    "symbol_lookup  (in nanoc_c) + 156  [0x1022f3784]": 4,
+    "env_define_var_impl  (in nanoc_c) + 408  [0x1022f3074]": 4,
+    "eval_record_field_value  (in nanoc_c) + 72  [0x102304878]": 4,
+    "env_define_var_impl  (in nanoc_c) + 460  [0x1022f30a8]": 4,
+    "env_get_var_visible_at  (in nanoc_c) + 132  [0x1022f3efc]": 4,
+    "eval_call  (in nanoc_c) + 1472  [0x1023031ec]": 4,
+    "eval_evaluated_call  (in nanoc_c) + 22400  [0x10230bf54]": 4,
+    "DYLD-STUB$$strcmp  (in nanoc_c) + 4  [0x102586734]": 3,
+    "env_get_function_at  (in nanoc_c) + 640  [0x1022f4d1c]": 3,
+    "create_struct_owned_impl  (in nanoc_c) + 940  [0x1022f58b0]": 3,
+    "env_get_enum  (in nanoc_c) + 692  [0x1022f6760]": 3,
+    "env_get_function_at  (in nanoc_c) + 624  [0x1022f4d0c]": 3,
+    "eval_record_field_value  (in nanoc_c) + 100  [0x102304894]": 3,
+    "struct_carrier_layout_source  (in nanoc_c) + 156  [0x1022fa8f0]": 3,
+    "eval_expression_impl  (in nanoc_c) + 4644  [0x1022fff30]": 3,
+    "env_define_var_impl  (in nanoc_c) + 732  [0x1022f31b8]": 3,
+    "env_get_struct  (in nanoc_c) + 320  [0x1022f6210]": 3,
+    "journal_new_handle  (in nanoc_c) + 988  [0x1022fa478]": 3,
+    "function_named  (in nanoc_c) + 976  [0x1022ec898]": 3,
+    "eval_expression_impl  (in nanoc_c) + 9800  [0x102301354]": 3,
+    "journal_new_handle  (in nanoc_c) + 672,608  [0x1022fa33c,0x1022fa2fc]": 3,
+    "run_shadow_tests_scope  (in nanoc_c) + 928  [0x1022fafe0]": 3,
+    "symbol_lookup  (in nanoc_c) + 256  [0x1022f37e8]": 2,
+    "symbol_lookup  (in nanoc_c) + 268  [0x1022f37f4]": 2,
+    "eval_expression_impl  (in nanoc_c) + 5340  [0x1023001e8]": 2,
+    "function_named  (in nanoc_c) + 1468  [0x1022eca84]": 2,
+    "eval_expression_impl  (in nanoc_c) + 4300  [0x1022ffdd8]": 2,
+    "eval_expression_impl  (in nanoc_c) + 64  [0x1022fed4c]": 2,
+    "symbol_lookup  (in nanoc_c) + 344  [0x1022f3840]": 2,
+    "symbol_lookup  (in nanoc_c) + 332  [0x1022f3834]": 2,
+    "DYLD-STUB$$malloc  (in nanoc_c) + 4  [0x1025862d8]": 2,
+    "journal_new_handle  (in nanoc_c) + 1008  [0x1022fa48c]": 2,
+    "struct_carrier_initialize  (in nanoc_c) + 192  [0x1022f5384]": 2,
+    "eval_expression_impl  (in nanoc_c) + 1588  [0x1022ff340]": 2,
+    "create_struct_owned_impl  (in nanoc_c) + 352  [0x1022f5664]": 2,
+    "journal_new_handle  (in nanoc_c) + 356  [0x1022fa200]": 2,
+    "eval_expression_with_record_origin  (in nanoc_c) + 124  [0x1022fe7cc]": 2,
+    "function_named  (in nanoc_c) + 1484  [0x1022eca94]": 2,
+    "eval_expression_impl  (in nanoc_c) + 1280  [0x1022ff20c]": 2,
+    "symbol_lookup  (in nanoc_c) + 76  [0x1022f3734]": 2,
+    "eval_expression_impl  (in nanoc_c) + 92  [0x1022fed68]": 2,
+    "env_get_struct  (in nanoc_c) + 292  [0x1022f61f4]": 2,
+    "env_get_function_at  (in nanoc_c) + 632  [0x1022f4d14]": 2,
+    "struct_carrier_initialize  (in nanoc_c) + 216  [0x1022f539c]": 2,
+    "eval_expression_with_record_origin  (in nanoc_c) + 20  [0x1022fe764]": 2,
+    "create_string  (in nanoc_c) + 44  [0x1022f33d0]": 2,
+    "gc_alloc  (in nanoc_c) + 440  [0x102483548]": 2,
+    "function_named  (in nanoc_c) + 1464  [0x1022eca80]": 2,
+    "gc_release  (in nanoc_c) + 276  [0x1024837c8]": 2,
+    "symbol_lookup  (in nanoc_c) + 108  [0x1022f3754]": 2,
+    "eval_expression_with_record_origin  (in nanoc_c) + 336  [0x1022fe8a0]": 2,
+    "symbol_lookup  (in nanoc_c) + 100  [0x1022f374c]": 2,
+    "env_carrier_track_string  (in nanoc_c) + 0  [0x102316c78]": 2,
+    "eval_statement_impl  (in nanoc_c) + 40  [0x1022fcb20]": 2,
+    "symbol_lookup  (in nanoc_c) + 240  [0x1022f37d8]": 2,
+    "DYLD-STUB$$strcmp  (in nanoc_c) + 0  [0x102586730]": 2,
+    "create_struct_owned_impl  (in nanoc_c) + 1040  [0x1022f5914]": 2,
+    "env_journal_record_storage  (in nanoc_c) + 2416  [0x1022eddc8]": 2,
+    "print_value  (in nanoc_c) + 1044  [0x1022fc5d0]": 2,
+    "env_journal_record_storage  (in nanoc_c) + 596  [0x1022ed6ac]": 2,
+    "eval_statement_impl  (in nanoc_c) + 104  [0x1022fcb60]": 2,
+    "struct_carrier_layout_source  (in nanoc_c) + 196  [0x1022fa918]": 2,
+    "eval_expression_with_record_origin  (in nanoc_c) + 176  [0x1022fe800]": 2,
+    "journal_new_handle  (in nanoc_c) + 1000  [0x1022fa484]": 2,
+    "env_define_evaluated_runtime_var_with_record_origin  (in nanoc_c) + 60  [0x1022f34cc]": 2,
+    "journal_new_handle  (in nanoc_c) + 144  [0x1022fa12c]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 1184  [0x1022f59a4]": 1,
+    "eval_call  (in nanoc_c) + 728  [0x102302f04]": 1,
+    "journal_new_handle  (in nanoc_c) + 1004  [0x1022fa488]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 216  [0x1022f55dc]": 1,
+    "eval_call  (in nanoc_c) + 1512  [0x102303214]": 1,
+    "eval_record_field_value  (in nanoc_c) + 88  [0x102304888]": 1,
+    "eval_expression_impl  (in nanoc_c) + 8224  [0x102300d2c]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 10068  [0x102308f28]": 1,
+    "eval_expression_impl  (in nanoc_c) + 15060  [0x1023027e0]": 1,
+    "gc_alloc  (in nanoc_c) + 336  [0x1024834e0]": 1,
+    "eval_expression_impl  (in nanoc_c) + 4516  [0x1022ffeb0]": 1,
+    "eval_prebound_record_receiver  (in nanoc_c) + 284  [0x10230481c]": 1,
+    "create_string  (in nanoc_c) + 72  [0x1022f33ec]": 1,
+    "eval_call  (in nanoc_c) + 1484  [0x1023031f8]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 636  [0x1022f5780]": 1,
+    "env_define_runtime_var  (in nanoc_c) + 0  [0x1022f341c]": 1,
+    "create_array  (in nanoc_c) + 140  [0x1022f5214]": 1,
+    "env_journal_record_storage  (in nanoc_c) + 652  [0x1022ed6e4]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 8288  [0x102308834]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 15072  [0x10230a2b4]": 1,
+    "journal_resource  (in nanoc_c) + 292  [0x1022ee448]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 692  [0x102306a88]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 968  [0x1022f58cc]": 1,
+    "eval_expression_impl  (in nanoc_c) + 5284  [0x1023001b0]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 22308  [0x10230bef8]": 1,
+    "eval_expression_impl  (in nanoc_c) + 6136  [0x102300504]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 864  [0x1022f5864]": 1,
+    "function_import_binding  (in nanoc_c) + 272  [0x1022ecdfc]": 1,
+    "eval_prebound_record_receiver  (in nanoc_c) + 232  [0x1023047e8]": 1,
+    "env_define_var_impl  (in nanoc_c) + 800  [0x1022f31fc]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 856  [0x102306b2c]": 1,
+    "struct_carrier_layout_source  (in nanoc_c) + 300  [0x1022fa980]": 1,
+    "env_journal_record_storage  (in nanoc_c) + 1064  [0x1022ed880]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 1108  [0x1022f5958]": 1,
+    "eval_expression_impl  (in nanoc_c) + 104  [0x1022fed74]": 1,
+    "eval_discard_callable_values  (in nanoc_c) + 48  [0x102303cc0]": 1,
+    "eval_expression_impl  (in nanoc_c) + 5024  [0x1023000ac]": 1,
+    "eval_statement_impl  (in nanoc_c) + 212  [0x1022fcbcc]": 1,
+    "eval_expression_impl  (in nanoc_c) + 1080  [0x1022ff144]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 8308  [0x102308848]": 1,
+    "eval_borrowed_value  (in nanoc_c) + 168  [0x102302c20]": 1,
+    "function_named  (in nanoc_c) + 1532  [0x1022ecac4]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 976  [0x1022f58d4]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 22320  [0x10230bf04]": 1,
+    "env_carrier_borrow_string  (in nanoc_c) + 4  [0x102316d94]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 22340  [0x10230bf18]": 1,
+    "eval_expression_impl  (in nanoc_c) + 9788  [0x102301348]": 1,
+    "env_carrier_track  (in nanoc_c) + 0  [0x102317b4c]": 1,
+    "env_get_enum  (in nanoc_c) + 664  [0x1022f6744]": 1,
+    "eval_call  (in nanoc_c) + 568  [0x102302e64]": 1,
+    "struct_carrier_layout_source  (in nanoc_c) + 148  [0x1022fa8e8]": 1,
+    "eval_expression_impl  (in nanoc_c) + 60  [0x1022fed48]": 1,
+    "env_journal_record_storage  (in nanoc_c) + 2124  [0x1022edca4]": 1,
+    "eval_expression_with_record_origin  (in nanoc_c) + 144  [0x1022fe7e0]": 1,
+    "symbol_lookup  (in nanoc_c) + 0  [0x1022f36e8]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 908  [0x102306b60]": 1,
+    "symbol_index_sync  (in nanoc_c) + 20  [0x1022f41dc]": 1,
+    "eval_expression_impl  (in nanoc_c) + 8448  [0x102300e0c]": 1,
+    "env_carrier_enabled  (in nanoc_c) + 28  [0x102316530]": 1,
+    "env_define_string_copy  (in nanoc_c) + 72  [0x1022f3330]": 1,
+    "eval_bind_fresh_record_argument  (in nanoc_c) + 28  [0x10231118c]": 1,
+    "symbol_lookup  (in nanoc_c) + 88  [0x1022f3740]": 1,
+    "env_transfer_shadow_graph  (in nanoc_c) + 144  [0x1022eeed8]": 1,
+    "function_named  (in nanoc_c) + 936  [0x1022ec870]": 1,
+    "env_define_var_impl  (in nanoc_c) + 120  [0x1022f2f54]": 1,
+    "symbol_lookup  (in nanoc_c) + 204  [0x1022f37b4]": 1,
+    "eval_call  (in nanoc_c) + 3396  [0x102303970]": 1,
+    "env_define_string_copy  (in nanoc_c) + 116  [0x1022f335c]": 1,
+    "eval_expression_with_record_origin  (in nanoc_c) + 0  [0x1022fe750]": 1,
+    "symbol_lookup  (in nanoc_c) + 352  [0x1022f3848]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 22328  [0x10230bf0c]": 1,
+    "eval_expression_impl  (in nanoc_c) + 52  [0x1022fed40]": 1,
+    "symbol_lookup  (in nanoc_c) + 40  [0x1022f3710]": 1,
+    "env_get_function_at  (in nanoc_c) + 664  [0x1022f4d34]": 1,
+    "eval_expression_impl  (in nanoc_c) + 9768  [0x102301334]": 1,
+    "symbol_index_sync  (in nanoc_c) + 688  [0x1022f4478]": 1,
+    "safe_strncpy  (in nanoc_c) + 68  [0x102306564]": 1,
+    "struct_carrier_layout_source  (in nanoc_c) + 0  [0x1022fa854]": 1,
+    "eval_prebound_record_receiver  (in nanoc_c) + 48  [0x102304730]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 1012  [0x1022f58f8]": 1,
+    "journal_new_handle  (in nanoc_c) + 100  [0x1022fa100]": 1,
+    "eval_expression_impl  (in nanoc_c) + 14136  [0x102302444]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 1184  [0x102306c74]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 10092  [0x102308f40]": 1,
+    "gc_alloc  (in nanoc_c) + 704  [0x102483650]": 1,
+    "create_string  (in nanoc_c) + 36  [0x1022f33c8]": 1,
+    "function_import_binding  (in nanoc_c) + 48  [0x1022ecd1c]": 1,
+    "function_import_binding  (in nanoc_c) + 216  [0x1022ecdc4]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 1312  [0x1022f5a24]": 1,
+    "eval_statement_impl  (in nanoc_c) + 6564  [0x1022fe49c]": 1,
+    "symbol_lookup  (in nanoc_c) + 504  [0x1022f38e0]": 1,
+    "eval_statement_impl  (in nanoc_c) + 656  [0x1022fcd88]": 1,
+    "symbol_lookup  (in nanoc_c) + 508  [0x1022f38e4]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 1124  [0x102306c38]": 1,
+    "eval_expression_impl  (in nanoc_c) + 9960  [0x1023013f4]": 1,
+    "eval_expression_with_record_origin  (in nanoc_c) + 152  [0x1022fe7e8]": 1,
+    "eval_expression_impl  (in nanoc_c) + 8472  [0x102300e24]": 1,
+    "function_named  (in nanoc_c) + 1412  [0x1022eca4c]": 1,
+    "env_get_function_at  (in nanoc_c) + 636  [0x1022f4d18]": 1,
+    "env_get_function_at  (in nanoc_c) + 380  [0x1022f4c18]": 1,
+    "env_get_var_visible_at  (in nanoc_c) + 44  [0x1022f3ea4]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 21160  [0x10230ba7c]": 1,
+    "eval_expression_impl  (in nanoc_c) + 660  [0x1022fefa0]": 1,
+    "eval_statement_impl  (in nanoc_c) + 980  [0x1022fcecc]": 1,
+    "builtin_array_length  (in nanoc_c) + 0  [0x10230cc48]": 1,
+    "eval_define_runtime_var  (in nanoc_c) + 72  [0x1022fe998]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 656  [0x102306a64]": 1,
+    "eval_expression_with_record_origin  (in nanoc_c) + 96  [0x1022fe7b0]": 1,
+    "eval_expression_impl  (in nanoc_c) + 8436  [0x102300e00]": 1,
+    "eval_expression_impl  (in nanoc_c) + 4632  [0x1022fff24]": 1,
+    "env_define_evaluated_runtime_var_with_record_origin  (in nanoc_c) + 128  [0x1022f3510]": 1,
+    "env_get_struct  (in nanoc_c) + 340  [0x1022f6224]": 1,
+    "gc_alloc  (in nanoc_c) + 680  [0x102483638]": 1,
+    "function_named  (in nanoc_c) + 1536  [0x1022ecac8]": 1,
+    "journal_new_handle  (in nanoc_c) + 204  [0x1022fa168]": 1,
+    "eval_prebound_record_receiver  (in nanoc_c) + 12  [0x10230470c]": 1,
+    "eval_record_field_value  (in nanoc_c) + 52  [0x102304864]": 1,
+    "struct_carrier_initialize  (in nanoc_c) + 64  [0x1022f5304]": 1,
+    "env_set_binding_impl  (in nanoc_c) + 476  [0x1022f46c8]": 1,
+    "function_named  (in nanoc_c) + 1328  [0x1022ec9f8]": 1,
+    "env_journal_record_storage  (in nanoc_c) + 2408  [0x1022eddc0]": 1,
+    "eval_evaluated_call  (in nanoc_c) + 21500  [0x10230bbd0]": 1,
+    "eval_expression_impl  (in nanoc_c) + 9796  [0x102301350]": 1,
+    "env_journal_record_storage  (in nanoc_c) + 2400  [0x1022eddb8]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 48  [0x1022f5534]": 1,
+    "create_struct_owned_impl  (in nanoc_c) + 284  [0x1022f5620]": 1,
+    "run_shadow_tests_scope  (in nanoc_c) + 908  [0x1022fafcc]": 1,
+    "run_shadow_tests_scope  (in nanoc_c) + 1420  [0x1022fb1cc]": 1,
+    "eval_expression_impl  (in nanoc_c) + 4  [0x1022fed10]": 1,
+    "symbol_lookup  (in nanoc_c) + 68  [0x1022f372c]": 1,
+    "eval_expression_impl  (in nanoc_c) + 736  [0x1022fefec]": 1,
+    "symbol_lookup  (in nanoc_c) + 356  [0x1022f384c]": 1,
+    "eval_statement  (in nanoc_c) + 136  [0x1022fb930]": 1
+  },
+  "apple_collapsed_leaf_summary_matches": true,
+  "nearest_program_leaf_counts": {
+    "journal_new_handle  (in nanoc_c) + 672,628,...  [0x1022fa33c,0x1022fa310,...]": {
+      "journal_new_handle (in nanoc_c)": 5
+    },
+    "gc_alloc  (in nanoc_c) + 332  [0x1024834dc]": {
+      "_xzm_malloc_tc (in libsystem_malloc.dylib)": 2,
+      "_xzm_chunk_list_pop (in libsystem_malloc.dylib)": 1,
+      "xzm_malloc_zone_malloc_type_malloc_tc (in libsystem_malloc.dylib)": 1
+    },
+    "journal_new_handle  (in nanoc_c) + 228  [0x1022fa180]": {
+      "journal_new_handle (in nanoc_c)": 4
+    },
+    "env_journal_record_storage  (in nanoc_c) + 816  [0x1022ed788]": {
+      "_xzm_xzone_malloc_freelist_outlined (in libsystem_malloc.dylib)": 7,
+      "xzm_segment_group_alloc_chunk (in libsystem_malloc.dylib)": 1,
+      "_xzm_xzone_malloc_tiny (in libsystem_malloc.dylib)": 1,
+      "_xzm_segment_group_find_and_allocate_chunk (in libsystem_malloc.dylib)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 720  [0x1022f57d4]": {
+      "_platform_memmove (in libsystem_platform.dylib)": 83,
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 476  [0x1022f56e0]": {
+      "create_struct_owned_impl (in nanoc_c)": 27
+    },
+    "symbol_lookup  (in nanoc_c) + 272  [0x1022f37f8]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 5,
+      "symbol_lookup (in nanoc_c)": 3
+    },
+    "env_journal_record_storage  (in nanoc_c) + 572  [0x1022ed694]": {
+      "env_journal_record_storage (in nanoc_c)": 5
+    },
+    "DYLD-STUB$$strcmp  (in nanoc_c) + 4  [0x102586734]": {
+      "DYLD-STUB$$strcmp (in nanoc_c)": 3
+    },
+    "symbol_lookup  (in nanoc_c) + 236  [0x1022f37d4]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 13,
+      "DYLD-STUB$$_platform_strcmp (in libsystem_platform.dylib)": 4
+    },
+    "symbol_lookup  (in nanoc_c) + 256  [0x1022f37e8]": {
+      "symbol_lookup (in nanoc_c)": 2
+    },
+    "struct_carrier_layout_source  (in nanoc_c) + 184  [0x1022fa90c]": {
+      "_platform_strlen (in libsystem_platform.dylib)": 12
+    },
+    "symbol_lookup  (in nanoc_c) + 268  [0x1022f37f4]": {
+      "symbol_lookup (in nanoc_c)": 2
+    },
+    "journal_new_handle  (in nanoc_c) + 144  [0x1022fa12c]": {
+      "journal_new_handle (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 76  [0x1022fed58]": {
+      "eval_expression_impl (in nanoc_c)": 5
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 376  [0x1022f567c]": {
+      "_xzm_xzone_malloc_freelist_outlined (in libsystem_malloc.dylib)": 12,
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 1184  [0x1022f59a4]": {
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 5340  [0x1023001e8]": {
+      "eval_expression_impl (in nanoc_c)": 2
+    },
+    "symbol_lookup  (in nanoc_c) + 228  [0x1022f37cc]": {
+      "symbol_lookup (in nanoc_c)": 4
+    },
+    "function_named  (in nanoc_c) + 1468  [0x1022eca84]": {
+      "function_named (in nanoc_c)": 2
+    },
+    "eval_call  (in nanoc_c) + 728  [0x102302f04]": {
+      "_xzm_free_tc (in libsystem_malloc.dylib)": 1
+    },
+    "allocate_struct_carrier  (in nanoc_c) + 84  [0x1022f5280]": {
+      "_xzm_xzone_malloc_freelist_outlined (in libsystem_malloc.dylib)": 10,
+      "_xzm_xzone_malloc_tiny (in libsystem_malloc.dylib)": 1
+    },
+    "eval_call  (in nanoc_c) + 1496  [0x102303204]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 10,
+      "DYLD-STUB$$_platform_strcmp (in libsystem_platform.dylib)": 1
+    },
+    "journal_new_handle  (in nanoc_c) + 152  [0x1022fa134]": {
+      "journal_new_handle (in nanoc_c)": 4
+    },
+    "eval_record_field_value  (in nanoc_c) + 108  [0x10230489c]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 9
+    },
+    "eval_expression_impl  (in nanoc_c) + 5312  [0x1023001cc]": {
+      "eval_expression_impl (in nanoc_c)": 4
+    },
+    "journal_new_handle  (in nanoc_c) + 1004  [0x1022fa488]": {
+      "journal_new_handle (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 4300  [0x1022ffdd8]": {
+      "eval_expression_impl (in nanoc_c)": 2
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 216  [0x1022f55dc]": {
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "gc_alloc  (in nanoc_c) + 288  [0x1024834b0]": {
+      "_xzm_xzone_thread_cache_fill_and_malloc (in libsystem_malloc.dylib)": 8,
+      "_xzm_malloc_tc (in libsystem_malloc.dylib)": 1
+    },
+    "eval_call  (in nanoc_c) + 1512  [0x102303214]": {
+      "eval_call (in nanoc_c)": 1
+    },
+    "eval_record_field_value  (in nanoc_c) + 88  [0x102304888]": {
+      "eval_record_field_value (in nanoc_c)": 1
+    },
+    "DYLD-STUB$$strlen  (in nanoc_c) + 4  [0x102586770]": {
+      "DYLD-STUB$$strlen (in nanoc_c)": 4
+    },
+    "env_get_function_at  (in nanoc_c) + 600  [0x1022f4cf4]": {
+      "env_get_function_at (in nanoc_c)": 4
+    },
+    "eval_expression_impl  (in nanoc_c) + 64  [0x1022fed4c]": {
+      "eval_expression_impl (in nanoc_c)": 2
+    },
+    "eval_expression_impl  (in nanoc_c) + 8224  [0x102300d2c]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 10068  [0x102308f28]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 15060  [0x1023027e0]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "gc_alloc  (in nanoc_c) + 336  [0x1024834e0]": {
+      "gc_alloc (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 4516  [0x1022ffeb0]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_prebound_record_receiver  (in nanoc_c) + 284  [0x10230481c]": {
+      "eval_prebound_record_receiver (in nanoc_c)": 1
+    },
+    "env_get_function_at  (in nanoc_c) + 640  [0x1022f4d1c]": {
+      "env_get_function_at (in nanoc_c)": 3
+    },
+    "eval_expression_impl  (in nanoc_c) + 5348  [0x1023001f0]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 4,
+      "DYLD-STUB$$_platform_strcmp (in libsystem_platform.dylib)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 344  [0x1022f3840]": {
+      "symbol_lookup (in nanoc_c)": 2
+    },
+    "symbol_lookup  (in nanoc_c) + 332  [0x1022f3834]": {
+      "symbol_lookup (in nanoc_c)": 2
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 940  [0x1022f58b0]": {
+      "create_struct_owned_impl (in nanoc_c)": 3
+    },
+    "symbol_lookup  (in nanoc_c) + 156  [0x1022f3784]": {
+      "symbol_lookup (in nanoc_c)": 4
+    },
+    "create_string  (in nanoc_c) + 72  [0x1022f33ec]": {
+      "_platform_memmove (in libsystem_platform.dylib)": 1
+    },
+    "allocate_struct_carrier  (in nanoc_c) + 72  [0x1022f5274]": {
+      "_xzm_xzone_malloc_freelist_outlined (in libsystem_malloc.dylib)": 5,
+      "_xzm_xzone_thread_cache_fill_and_malloc (in libsystem_malloc.dylib)": 2
+    },
+    "env_get_enum  (in nanoc_c) + 692  [0x1022f6760]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 2,
+      "DYLD-STUB$$_platform_strcmp (in libsystem_platform.dylib)": 1
+    },
+    "env_define_var_impl  (in nanoc_c) + 408  [0x1022f3074]": {
+      "_xzm_malloc_tc (in libsystem_malloc.dylib)": 2,
+      "strdup (in libsystem_c.dylib)": 1,
+      "_platform_strlen (in libsystem_platform.dylib)": 1
+    },
+    "eval_record_field_value  (in nanoc_c) + 72  [0x102304878]": {
+      "eval_record_field_value (in nanoc_c)": 4
+    },
+    "DYLD-STUB$$malloc  (in nanoc_c) + 4  [0x1025862d8]": {
+      "DYLD-STUB$$malloc (in nanoc_c)": 2
+    },
+    "journal_new_handle  (in nanoc_c) + 1008  [0x1022fa48c]": {
+      "journal_new_handle (in nanoc_c)": 2
+    },
+    "eval_call  (in nanoc_c) + 1484  [0x1023031f8]": {
+      "eval_call (in nanoc_c)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 636  [0x1022f5780]": {
+      "_xzm_xzone_thread_cache_fill_and_malloc (in libsystem_malloc.dylib)": 1
+    },
+    "env_define_runtime_var  (in nanoc_c) + 0  [0x1022f341c]": {
+      "env_define_runtime_var (in nanoc_c)": 1
+    },
+    "create_array  (in nanoc_c) + 140  [0x1022f5214]": {
+      "_xzm_xzone_malloc_tiny (in libsystem_malloc.dylib)": 1
+    },
+    "struct_carrier_initialize  (in nanoc_c) + 192  [0x1022f5384]": {
+      "_platform_strlen (in libsystem_platform.dylib)": 2
+    },
+    "env_get_function_at  (in nanoc_c) + 624  [0x1022f4d0c]": {
+      "env_get_function_at (in nanoc_c)": 3
+    },
+    "env_journal_record_storage  (in nanoc_c) + 652  [0x1022ed6e4]": {
+      "env_journal_record_storage (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 8288  [0x102308834]": {
+      "_malloc_zone_malloc (in libsystem_malloc.dylib)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 15072  [0x10230a2b4]": {
+      "__vfprintf (in libsystem_c.dylib)": 1
+    },
+    "journal_resource  (in nanoc_c) + 292  [0x1022ee448]": {
+      "journal_resource (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 692  [0x102306a88]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 968  [0x1022f58cc]": {
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 5284  [0x1023001b0]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 22308  [0x10230bef8]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 6136  [0x102300504]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 1588  [0x1022ff340]": {
+      "eval_expression_impl (in nanoc_c)": 2
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 864  [0x1022f5864]": {
+      "_platform_memmove (in libsystem_platform.dylib)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 352  [0x1022f5664]": {
+      "_malloc_zone_malloc (in libsystem_malloc.dylib)": 1,
+      "_xzm_xzone_thread_cache_fill_and_malloc (in libsystem_malloc.dylib)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 364  [0x1022f5670]": {
+      "_xzm_xzone_malloc_freelist_outlined (in libsystem_malloc.dylib)": 9,
+      "_xzm_xzone_thread_cache_fill_and_malloc (in libsystem_malloc.dylib)": 2,
+      "_xzm_segment_group_find_and_allocate_chunk (in libsystem_malloc.dylib)": 1
+    },
+    "function_import_binding  (in nanoc_c) + 272  [0x1022ecdfc]": {
+      "function_import_binding (in nanoc_c)": 1
+    },
+    "eval_prebound_record_receiver  (in nanoc_c) + 232  [0x1023047e8]": {
+      "eval_prebound_record_receiver (in nanoc_c)": 1
+    },
+    "env_define_var_impl  (in nanoc_c) + 800  [0x1022f31fc]": {
+      "env_define_var_impl (in nanoc_c)": 1
+    },
+    "journal_new_handle  (in nanoc_c) + 356  [0x1022fa200]": {
+      "journal_new_handle (in nanoc_c)": 2
+    },
+    "eval_record_field_value  (in nanoc_c) + 100  [0x102304894]": {
+      "eval_record_field_value (in nanoc_c)": 3
+    },
+    "eval_expression_with_record_origin  (in nanoc_c) + 124  [0x1022fe7cc]": {
+      "eval_expression_with_record_origin (in nanoc_c)": 2
+    },
+    "struct_carrier_layout_source  (in nanoc_c) + 156  [0x1022fa8f0]": {
+      "struct_carrier_layout_source (in nanoc_c)": 3
+    },
+    "eval_evaluated_call  (in nanoc_c) + 856  [0x102306b2c]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 4644  [0x1022fff30]": {
+      "_xzm_xzone_malloc_tiny (in libsystem_malloc.dylib)": 3
+    },
+    "struct_carrier_layout_source  (in nanoc_c) + 300  [0x1022fa980]": {
+      "_platform_strlen (in libsystem_platform.dylib)": 1
+    },
+    "env_journal_record_storage  (in nanoc_c) + 1064  [0x1022ed880]": {
+      "env_journal_record_storage (in nanoc_c)": 1
+    },
+    "function_named  (in nanoc_c) + 1484  [0x1022eca94]": {
+      "function_named (in nanoc_c)": 2
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 1108  [0x1022f5958]": {
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 1280  [0x1022ff20c]": {
+      "_xzm_malloc_tc (in libsystem_malloc.dylib)": 1,
+      "_xzm_xzone_thread_cache_fill_and_malloc (in libsystem_malloc.dylib)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 104  [0x1022fed74]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_discard_callable_values  (in nanoc_c) + 48  [0x102303cc0]": {
+      "eval_discard_callable_values (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 76  [0x1022f3734]": {
+      "symbol_lookup (in nanoc_c)": 2
+    },
+    "env_define_var_impl  (in nanoc_c) + 460  [0x1022f30a8]": {
+      "_platform_strlen (in libsystem_platform.dylib)": 2,
+      "_xzm_xzone_thread_cache_fill_and_malloc (in libsystem_malloc.dylib)": 1,
+      "_xzm_malloc_tc (in libsystem_malloc.dylib)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 5024  [0x1023000ac]": {
+      "_free (in libsystem_malloc.dylib)": 1
+    },
+    "eval_statement_impl  (in nanoc_c) + 212  [0x1022fcbcc]": {
+      "eval_statement_impl (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 1080  [0x1022ff144]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 8308  [0x102308848]": {
+      "_platform_strncpy (in libsystem_platform.dylib)": 1
+    },
+    "env_define_var_impl  (in nanoc_c) + 732  [0x1022f31b8]": {
+      "env_define_var_impl (in nanoc_c)": 3
+    },
+    "env_get_struct  (in nanoc_c) + 320  [0x1022f6210]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 3
+    },
+    "eval_borrowed_value  (in nanoc_c) + 168  [0x102302c20]": {
+      "eval_borrowed_value (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 92  [0x1022fed68]": {
+      "eval_expression_impl (in nanoc_c)": 2
+    },
+    "env_get_struct  (in nanoc_c) + 292  [0x1022f61f4]": {
+      "env_get_struct (in nanoc_c)": 2
+    },
+    "function_named  (in nanoc_c) + 1532  [0x1022ecac4]": {
+      "DYLD-STUB$$_platform_strcmp (in libsystem_platform.dylib)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 976  [0x1022f58d4]": {
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 22320  [0x10230bf04]": {
+      "_xzm_free_tc (in libsystem_malloc.dylib)": 1
+    },
+    "env_carrier_borrow_string  (in nanoc_c) + 4  [0x102316d94]": {
+      "env_carrier_borrow_string (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 22340  [0x10230bf18]": {
+      "_free (in libsystem_malloc.dylib)": 1
+    },
+    "journal_new_handle  (in nanoc_c) + 988  [0x1022fa478]": {
+      "journal_new_handle (in nanoc_c)": 3
+    },
+    "env_get_function_at  (in nanoc_c) + 632  [0x1022f4d14]": {
+      "env_get_function_at (in nanoc_c)": 2
+    },
+    "eval_expression_impl  (in nanoc_c) + 9788  [0x102301348]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "env_carrier_track  (in nanoc_c) + 0  [0x102317b4c]": {
+      "env_carrier_track (in nanoc_c)": 1
+    },
+    "env_get_enum  (in nanoc_c) + 664  [0x1022f6744]": {
+      "env_get_enum (in nanoc_c)": 1
+    },
+    "eval_call  (in nanoc_c) + 568  [0x102302e64]": {
+      "eval_call (in nanoc_c)": 1
+    },
+    "struct_carrier_layout_source  (in nanoc_c) + 148  [0x1022fa8e8]": {
+      "struct_carrier_layout_source (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 60  [0x1022fed48]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "env_journal_record_storage  (in nanoc_c) + 2124  [0x1022edca4]": {
+      "env_journal_record_storage (in nanoc_c)": 1
+    },
+    "env_get_var_visible_at  (in nanoc_c) + 132  [0x1022f3efc]": {
+      "env_get_var_visible_at (in nanoc_c)": 4
+    },
+    "eval_expression_with_record_origin  (in nanoc_c) + 144  [0x1022fe7e0]": {
+      "eval_expression_with_record_origin (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 0  [0x1022f36e8]": {
+      "symbol_lookup (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 908  [0x102306b60]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "struct_carrier_initialize  (in nanoc_c) + 216  [0x1022f539c]": {
+      "struct_carrier_initialize (in nanoc_c)": 2
+    },
+    "function_named  (in nanoc_c) + 976  [0x1022ec898]": {
+      "function_named (in nanoc_c)": 3
+    },
+    "symbol_index_sync  (in nanoc_c) + 20  [0x1022f41dc]": {
+      "symbol_index_sync (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 8448  [0x102300e0c]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "env_carrier_enabled  (in nanoc_c) + 28  [0x102316530]": {
+      "env_carrier_enabled (in nanoc_c)": 1
+    },
+    "eval_expression_with_record_origin  (in nanoc_c) + 20  [0x1022fe764]": {
+      "eval_expression_with_record_origin (in nanoc_c)": 2
+    },
+    "create_string  (in nanoc_c) + 44  [0x1022f33d0]": {
+      "_platform_strlen (in libsystem_platform.dylib)": 2
+    },
+    "eval_call  (in nanoc_c) + 1472  [0x1023031ec]": {
+      "eval_call (in nanoc_c)": 4
+    },
+    "gc_alloc  (in nanoc_c) + 440  [0x102483548]": {
+      "gc_alloc (in nanoc_c)": 2
+    },
+    "function_named  (in nanoc_c) + 1464  [0x1022eca80]": {
+      "function_named (in nanoc_c)": 1,
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 1
+    },
+    "env_define_string_copy  (in nanoc_c) + 72  [0x1022f3330]": {
+      "_platform_strlen (in libsystem_platform.dylib)": 1
+    },
+    "eval_bind_fresh_record_argument  (in nanoc_c) + 28  [0x10231118c]": {
+      "eval_bind_fresh_record_argument (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 88  [0x1022f3740]": {
+      "symbol_lookup (in nanoc_c)": 1
+    },
+    "gc_release  (in nanoc_c) + 276  [0x1024837c8]": {
+      "_xzm_free_tc (in libsystem_malloc.dylib)": 1,
+      "_free (in libsystem_malloc.dylib)": 1
+    },
+    "env_transfer_shadow_graph  (in nanoc_c) + 144  [0x1022eeed8]": {
+      "_xzm_xzone_malloc_tiny (in libsystem_malloc.dylib)": 1
+    },
+    "function_named  (in nanoc_c) + 936  [0x1022ec870]": {
+      "function_named (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 108  [0x1022f3754]": {
+      "symbol_lookup (in nanoc_c)": 2
+    },
+    "eval_evaluated_call  (in nanoc_c) + 22400  [0x10230bf54]": {
+      "_xzm_free_tc (in libsystem_malloc.dylib)": 4
+    },
+    "env_define_var_impl  (in nanoc_c) + 120  [0x1022f2f54]": {
+      "env_define_var_impl (in nanoc_c)": 1
+    },
+    "eval_expression_with_record_origin  (in nanoc_c) + 336  [0x1022fe8a0]": {
+      "eval_expression_with_record_origin (in nanoc_c)": 2
+    },
+    "symbol_lookup  (in nanoc_c) + 204  [0x1022f37b4]": {
+      "symbol_lookup (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 100  [0x1022f374c]": {
+      "symbol_lookup (in nanoc_c)": 2
+    },
+    "eval_call  (in nanoc_c) + 3396  [0x102303970]": {
+      "free (in libsystem_malloc.dylib)": 1
+    },
+    "env_carrier_track_string  (in nanoc_c) + 0  [0x102316c78]": {
+      "env_carrier_track_string (in nanoc_c)": 2
+    },
+    "eval_statement_impl  (in nanoc_c) + 40  [0x1022fcb20]": {
+      "eval_statement_impl (in nanoc_c)": 2
+    },
+    "env_define_string_copy  (in nanoc_c) + 116  [0x1022f335c]": {
+      "env_define_string_copy (in nanoc_c)": 1
+    },
+    "eval_expression_with_record_origin  (in nanoc_c) + 0  [0x1022fe750]": {
+      "eval_expression_with_record_origin (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 352  [0x1022f3848]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 22328  [0x10230bf0c]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 52  [0x1022fed40]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 40  [0x1022f3710]": {
+      "symbol_lookup (in nanoc_c)": 1
+    },
+    "env_get_function_at  (in nanoc_c) + 664  [0x1022f4d34]": {
+      "DYLD-STUB$$_platform_strcmp (in libsystem_platform.dylib)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 9768  [0x102301334]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 240  [0x1022f37d8]": {
+      "symbol_lookup (in nanoc_c)": 2
+    },
+    "symbol_index_sync  (in nanoc_c) + 688  [0x1022f4478]": {
+      "symbol_index_sync (in nanoc_c)": 1
+    },
+    "env_journal_record_storage  (in nanoc_c) + 744  [0x1022ed740]": {
+      "_xzm_xzone_malloc_freelist_outlined (in libsystem_malloc.dylib)": 4,
+      "xzm_segment_group_alloc_chunk (in libsystem_malloc.dylib)": 1
+    },
+    "safe_strncpy  (in nanoc_c) + 68  [0x102306564]": {
+      "_platform_memmove (in libsystem_platform.dylib)": 1
+    },
+    "DYLD-STUB$$strcmp  (in nanoc_c) + 0  [0x102586730]": {
+      "DYLD-STUB$$strcmp (in nanoc_c)": 2
+    },
+    "struct_carrier_layout_source  (in nanoc_c) + 0  [0x1022fa854]": {
+      "struct_carrier_layout_source (in nanoc_c)": 1
+    },
+    "eval_prebound_record_receiver  (in nanoc_c) + 48  [0x102304730]": {
+      "eval_prebound_record_receiver (in nanoc_c)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 1012  [0x1022f58f8]": {
+      "_platform_strlen (in libsystem_platform.dylib)": 1
+    },
+    "journal_new_handle  (in nanoc_c) + 100  [0x1022fa100]": {
+      "journal_new_handle (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 9800  [0x102301354]": {
+      "eval_expression_impl (in nanoc_c)": 3
+    },
+    "eval_expression_impl  (in nanoc_c) + 14136  [0x102302444]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 1184  [0x102306c74]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 1040  [0x1022f5914]": {
+      "_platform_memmove (in libsystem_platform.dylib)": 2
+    },
+    "env_journal_record_storage  (in nanoc_c) + 2416  [0x1022eddc8]": {
+      "env_journal_record_storage (in nanoc_c)": 2
+    },
+    "print_value  (in nanoc_c) + 1044  [0x1022fc5d0]": {
+      "_pthread_mutex_lock_init_slow (in libsystem_pthread.dylib)": 1,
+      "localeconv_l (in libsystem_c.dylib)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 10092  [0x102308f40]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "gc_alloc  (in nanoc_c) + 704  [0x102483650]": {
+      "gc_alloc (in nanoc_c)": 1
+    },
+    "create_string  (in nanoc_c) + 36  [0x1022f33c8]": {
+      "create_string (in nanoc_c)": 1
+    },
+    "function_import_binding  (in nanoc_c) + 48  [0x1022ecd1c]": {
+      "function_import_binding (in nanoc_c)": 1
+    },
+    "function_import_binding  (in nanoc_c) + 216  [0x1022ecdc4]": {
+      "function_import_binding (in nanoc_c)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 1312  [0x1022f5a24]": {
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "eval_statement_impl  (in nanoc_c) + 6564  [0x1022fe49c]": {
+      "eval_statement_impl (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 504  [0x1022f38e0]": {
+      "symbol_lookup (in nanoc_c)": 1
+    },
+    "env_journal_record_storage  (in nanoc_c) + 596  [0x1022ed6ac]": {
+      "env_journal_record_storage (in nanoc_c)": 2
+    },
+    "eval_statement_impl  (in nanoc_c) + 656  [0x1022fcd88]": {
+      "eval_statement_impl (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 508  [0x1022f38e4]": {
+      "symbol_lookup (in nanoc_c)": 1
+    },
+    "eval_statement_impl  (in nanoc_c) + 104  [0x1022fcb60]": {
+      "eval_statement_impl (in nanoc_c)": 2
+    },
+    "eval_evaluated_call  (in nanoc_c) + 1124  [0x102306c38]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 9960  [0x1023013f4]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_expression_with_record_origin  (in nanoc_c) + 152  [0x1022fe7e8]": {
+      "eval_expression_with_record_origin (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 8472  [0x102300e24]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "function_named  (in nanoc_c) + 1412  [0x1022eca4c]": {
+      "function_named (in nanoc_c)": 1
+    },
+    "env_get_function_at  (in nanoc_c) + 636  [0x1022f4d18]": {
+      "env_get_function_at (in nanoc_c)": 1
+    },
+    "env_get_function_at  (in nanoc_c) + 380  [0x1022f4c18]": {
+      "env_get_function_at (in nanoc_c)": 1
+    },
+    "env_get_var_visible_at  (in nanoc_c) + 44  [0x1022f3ea4]": {
+      "env_get_var_visible_at (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 21160  [0x10230ba7c]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "struct_carrier_layout_source  (in nanoc_c) + 196  [0x1022fa918]": {
+      "struct_carrier_layout_source (in nanoc_c)": 2
+    },
+    "eval_expression_impl  (in nanoc_c) + 660  [0x1022fefa0]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_statement_impl  (in nanoc_c) + 980  [0x1022fcecc]": {
+      "eval_statement_impl (in nanoc_c)": 1
+    },
+    "builtin_array_length  (in nanoc_c) + 0  [0x10230cc48]": {
+      "builtin_array_length (in nanoc_c)": 1
+    },
+    "eval_define_runtime_var  (in nanoc_c) + 72  [0x1022fe998]": {
+      "eval_define_runtime_var (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 656  [0x102306a64]": {
+      "DYLD-STUB$$_platform_strcmp (in libsystem_platform.dylib)": 1
+    },
+    "eval_expression_with_record_origin  (in nanoc_c) + 96  [0x1022fe7b0]": {
+      "eval_expression_with_record_origin (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 8436  [0x102300e00]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 4632  [0x1022fff24]": {
+      "_xzm_xzone_malloc_tiny (in libsystem_malloc.dylib)": 1
+    },
+    "env_define_evaluated_runtime_var_with_record_origin  (in nanoc_c) + 128  [0x1022f3510]": {
+      "env_define_evaluated_runtime_var_with_record_origin (in nanoc_c)": 1
+    },
+    "env_get_struct  (in nanoc_c) + 340  [0x1022f6224]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 1
+    },
+    "gc_alloc  (in nanoc_c) + 680  [0x102483638]": {
+      "gc_alloc (in nanoc_c)": 1
+    },
+    "function_named  (in nanoc_c) + 1536  [0x1022ecac8]": {
+      "function_named (in nanoc_c)": 1
+    },
+    "journal_new_handle  (in nanoc_c) + 204  [0x1022fa168]": {
+      "journal_new_handle (in nanoc_c)": 1
+    },
+    "eval_prebound_record_receiver  (in nanoc_c) + 12  [0x10230470c]": {
+      "eval_prebound_record_receiver (in nanoc_c)": 1
+    },
+    "eval_record_field_value  (in nanoc_c) + 52  [0x102304864]": {
+      "eval_record_field_value (in nanoc_c)": 1
+    },
+    "struct_carrier_initialize  (in nanoc_c) + 64  [0x1022f5304]": {
+      "_platform_strlen (in libsystem_platform.dylib)": 1
+    },
+    "eval_expression_with_record_origin  (in nanoc_c) + 176  [0x1022fe800]": {
+      "eval_expression_with_record_origin (in nanoc_c)": 2
+    },
+    "journal_new_handle  (in nanoc_c) + 1000  [0x1022fa484]": {
+      "journal_new_handle (in nanoc_c)": 2
+    },
+    "env_define_evaluated_runtime_var_with_record_origin  (in nanoc_c) + 60  [0x1022f34cc]": {
+      "env_define_evaluated_runtime_var_with_record_origin (in nanoc_c)": 2
+    },
+    "env_set_binding_impl  (in nanoc_c) + 476  [0x1022f46c8]": {
+      "env_set_binding_impl (in nanoc_c)": 1
+    },
+    "function_named  (in nanoc_c) + 1328  [0x1022ec9f8]": {
+      "function_named (in nanoc_c)": 1
+    },
+    "env_journal_record_storage  (in nanoc_c) + 2408  [0x1022eddc0]": {
+      "env_journal_record_storage (in nanoc_c)": 1
+    },
+    "eval_evaluated_call  (in nanoc_c) + 21500  [0x10230bbd0]": {
+      "eval_evaluated_call (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 9796  [0x102301350]": {
+      "_platform_strcmp$VARIANT$Base (in libsystem_platform.dylib)": 1
+    },
+    "env_journal_record_storage  (in nanoc_c) + 2400  [0x1022eddb8]": {
+      "env_journal_record_storage (in nanoc_c)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 48  [0x1022f5534]": {
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "create_struct_owned_impl  (in nanoc_c) + 284  [0x1022f5620]": {
+      "create_struct_owned_impl (in nanoc_c)": 1
+    },
+    "journal_new_handle  (in nanoc_c) + 672,608  [0x1022fa33c,0x1022fa2fc]": {
+      "journal_new_handle (in nanoc_c)": 3
+    },
+    "run_shadow_tests_scope  (in nanoc_c) + 928  [0x1022fafe0]": {
+      "__open (in libsystem_kernel.dylib)": 3
+    },
+    "run_shadow_tests_scope  (in nanoc_c) + 908  [0x1022fafcc]": {
+      "dup (in libsystem_kernel.dylib)": 1
+    },
+    "run_shadow_tests_scope  (in nanoc_c) + 1420  [0x1022fb1cc]": {
+      "close (in libsystem_kernel.dylib)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 4  [0x1022fed10]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 68  [0x1022f372c]": {
+      "symbol_lookup (in nanoc_c)": 1
+    },
+    "eval_expression_impl  (in nanoc_c) + 736  [0x1022fefec]": {
+      "eval_expression_impl (in nanoc_c)": 1
+    },
+    "symbol_lookup  (in nanoc_c) + 356  [0x1022f384c]": {
+      "symbol_lookup (in nanoc_c)": 1
+    },
+    "eval_statement  (in nanoc_c) + 136  [0x1022fb930]": {
+      "eval_statement (in nanoc_c)": 1
+    }
+  },
+  "program_mapped_samples": 576,
+  "unmapped_samples": 0,
+  "method": "I subtract each node's immediate-child counts from its inclusive count and require nonnegative exclusive counts and exact root conservation. I attribute each exclusive sample to its nearest retained nanoc_c ancestor frame when present.",
+  "limits": "CPU counter observations and Apple callgraph counts are different data streams with different windows. Counts are sampled attribution, not elapsed cost, a byte distribution, or paired speedup. I infer no post-report cleanup or untraced phase.",
+  "accepted_speedup": false,
+  "accepted_original_emitter": false,
+  "accepted_release": false,
+  "native_execution": false
+}

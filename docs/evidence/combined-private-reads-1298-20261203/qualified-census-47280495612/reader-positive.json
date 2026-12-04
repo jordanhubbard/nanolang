@@ -1,0 +1,1294 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "observer": "b8cecb66be79dad89d25afa03fb301941776a5cd",
+  "run": 47280495612,
+  "job": 144864636361,
+  "platform": "darwin",
+  "artifact": 15816205778,
+  "zip_bytes": 63882994,
+  "zip_sha256": "d89e3393ac26a815f46d33df2231d745d9ccaac1e8365636f7726edf0d2901ba",
+  "members": 122,
+  "git_sources": 5465,
+  "selected_tools": 11,
+  "images": 21,
+  "commands": 15,
+  "census": {
+    "supervisor": {
+      "event": "cseed-shadow-phase",
+      "phase": "supervisor-status",
+      "pid": 12158,
+      "child_pid": 15166,
+      "clock_ok": true,
+      "monotonic_seconds": 573,
+      "monotonic_nanoseconds": 996721000,
+      "wait_result": 15166,
+      "wait_status": 9,
+      "reaped": true,
+      "signal": 9,
+      "exit_code": -1,
+      "parent_timeout": true,
+      "clock_failure": false,
+      "completed": false,
+      "deadline_seconds": 10,
+      "parent_start_clock_ok": true,
+      "parent_start_seconds": 563,
+      "parent_start_nanoseconds": 480675000
+    },
+    "command_exit_code": 1,
+    "packed-characters": {
+      "bins": [
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 27,
+          "tail": false,
+          "count": 224
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 29,
+          "tail": false,
+          "count": 6155
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 36,
+          "tail": false,
+          "count": 29
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 37,
+          "tail": false,
+          "count": 2
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 38,
+          "tail": false,
+          "count": 251
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 40,
+          "tail": false,
+          "count": 693
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 46,
+          "tail": false,
+          "count": 65
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 48,
+          "tail": false,
+          "count": 15
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 49,
+          "tail": false,
+          "count": 972
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 50,
+          "tail": false,
+          "count": 288
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 52,
+          "tail": false,
+          "count": 309247
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 53,
+          "tail": false,
+          "count": 21243
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 55,
+          "tail": false,
+          "count": 287
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 56,
+          "tail": false,
+          "count": 256
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 57,
+          "tail": false,
+          "count": 100
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 58,
+          "tail": false,
+          "count": 3767
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 59,
+          "tail": false,
+          "count": 19
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 61,
+          "tail": false,
+          "count": 5
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 64,
+          "tail": false,
+          "count": 20
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 66,
+          "tail": false,
+          "count": 6
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 67,
+          "tail": false,
+          "count": 478
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 70,
+          "tail": false,
+          "count": 148
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 71,
+          "tail": false,
+          "count": 2247
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 73,
+          "tail": false,
+          "count": 97
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 75,
+          "tail": false,
+          "count": 105
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 78,
+          "tail": false,
+          "count": 397
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 79,
+          "tail": false,
+          "count": 325
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 81,
+          "tail": false,
+          "count": 3761
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 85,
+          "tail": false,
+          "count": 9529
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 86,
+          "tail": false,
+          "count": 10925
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 87,
+          "tail": false,
+          "count": 3
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 91,
+          "tail": false,
+          "count": 12
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 94,
+          "tail": false,
+          "count": 19
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 97,
+          "tail": false,
+          "count": 185
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 99,
+          "tail": false,
+          "count": 175
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 100,
+          "tail": false,
+          "count": 57
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 107,
+          "tail": false,
+          "count": 6201
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 109,
+          "tail": false,
+          "count": 226
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 112,
+          "tail": false,
+          "count": 2346
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 120,
+          "tail": false,
+          "count": 3
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 121,
+          "tail": false,
+          "count": 6218
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 122,
+          "tail": false,
+          "count": 58
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 123,
+          "tail": false,
+          "count": 2
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 127,
+          "tail": false,
+          "count": 103
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 139,
+          "tail": false,
+          "count": 56
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 140,
+          "tail": false,
+          "count": 16
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 146,
+          "tail": false,
+          "count": 2502
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 149,
+          "tail": false,
+          "count": 6154
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 151,
+          "tail": false,
+          "count": 1
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 152,
+          "tail": false,
+          "count": 7
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 155,
+          "tail": false,
+          "count": 10
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 160,
+          "tail": false,
+          "count": 3864
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 167,
+          "tail": false,
+          "count": 320
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 243,
+          "tail": false,
+          "count": 6
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "packed-characters",
+          "bytes": 1007,
+          "tail": false,
+          "count": 609571
+        }
+      ],
+      "observations": 1009771,
+      "exact_bytes": 637654770,
+      "larger_span_observations": 0
+    },
+    "ordinary-characters": {
+      "bins": [
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 27,
+          "tail": false,
+          "count": 450
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 29,
+          "tail": false,
+          "count": 10256
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 36,
+          "tail": false,
+          "count": 2863
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 37,
+          "tail": false,
+          "count": 162
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 38,
+          "tail": false,
+          "count": 3066
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 40,
+          "tail": false,
+          "count": 458
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 46,
+          "tail": false,
+          "count": 47
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 48,
+          "tail": false,
+          "count": 28
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 49,
+          "tail": false,
+          "count": 2911
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 50,
+          "tail": false,
+          "count": 562
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 52,
+          "tail": false,
+          "count": 161529
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 53,
+          "tail": false,
+          "count": 39880
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 55,
+          "tail": false,
+          "count": 655
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 56,
+          "tail": false,
+          "count": 307
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 57,
+          "tail": false,
+          "count": 2854
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 58,
+          "tail": false,
+          "count": 8296
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 59,
+          "tail": false,
+          "count": 51
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 60,
+          "tail": false,
+          "count": 219
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 61,
+          "tail": false,
+          "count": 16
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 64,
+          "tail": false,
+          "count": 53
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 66,
+          "tail": false,
+          "count": 21
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 67,
+          "tail": false,
+          "count": 1054
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 70,
+          "tail": false,
+          "count": 201
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 71,
+          "tail": false,
+          "count": 3842
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 73,
+          "tail": false,
+          "count": 188
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 75,
+          "tail": false,
+          "count": 237
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 78,
+          "tail": false,
+          "count": 1064
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 79,
+          "tail": false,
+          "count": 582
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 81,
+          "tail": false,
+          "count": 514
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 85,
+          "tail": false,
+          "count": 3599
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 86,
+          "tail": false,
+          "count": 13710
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 87,
+          "tail": false,
+          "count": 16
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 91,
+          "tail": false,
+          "count": 32
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 94,
+          "tail": false,
+          "count": 63
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 97,
+          "tail": false,
+          "count": 401
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 99,
+          "tail": false,
+          "count": 553
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 100,
+          "tail": false,
+          "count": 91
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 107,
+          "tail": false,
+          "count": 7995
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 109,
+          "tail": false,
+          "count": 614
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 112,
+          "tail": false,
+          "count": 3179
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 120,
+          "tail": false,
+          "count": 13
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 121,
+          "tail": false,
+          "count": 21085
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 122,
+          "tail": false,
+          "count": 190
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 123,
+          "tail": false,
+          "count": 12
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 127,
+          "tail": false,
+          "count": 163
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 139,
+          "tail": false,
+          "count": 135
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 140,
+          "tail": false,
+          "count": 33
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 146,
+          "tail": false,
+          "count": 5588
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 149,
+          "tail": false,
+          "count": 7166
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 151,
+          "tail": false,
+          "count": 5
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 152,
+          "tail": false,
+          "count": 32
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 155,
+          "tail": false,
+          "count": 32
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 160,
+          "tail": false,
+          "count": 3464
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 167,
+          "tail": false,
+          "count": 282
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 243,
+          "tail": false,
+          "count": 20
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "ordinary-characters",
+          "bytes": 1007,
+          "tail": false,
+          "count": 156384
+        }
+      ],
+      "observations": 467223,
+      "exact_bytes": 177996410,
+      "larger_span_observations": 0
+    },
+    "private-requested": {
+      "bins": [
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 107,
+          "tail": false,
+          "count": 224
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 109,
+          "tail": false,
+          "count": 6155
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 130,
+          "tail": false,
+          "count": 1
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 138,
+          "tail": false,
+          "count": 970
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 160,
+          "tail": false,
+          "count": 693
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 170,
+          "tail": false,
+          "count": 287
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 173,
+          "tail": false,
+          "count": 5278
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 175,
+          "tail": false,
+          "count": 287
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 178,
+          "tail": false,
+          "count": 2797
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 190,
+          "tail": false,
+          "count": 148
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 195,
+          "tail": false,
+          "count": 105
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 196,
+          "tail": false,
+          "count": 29
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 197,
+          "tail": false,
+          "count": 2
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 198,
+          "tail": false,
+          "count": 251
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 206,
+          "tail": false,
+          "count": 65
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 208,
+          "tail": false,
+          "count": 15
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 213,
+          "tail": false,
+          "count": 15965
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 216,
+          "tail": false,
+          "count": 7
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 247,
+          "tail": false,
+          "count": 3
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 249,
+          "tail": false,
+          "count": 972
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 252,
+          "tail": false,
+          "count": 309247
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 256,
+          "tail": false,
+          "count": 249
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 257,
+          "tail": false,
+          "count": 100
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 259,
+          "tail": false,
+          "count": 31
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 281,
+          "tail": false,
+          "count": 3761
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 299,
+          "tail": false,
+          "count": 163
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 300,
+          "tail": false,
+          "count": 57
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 301,
+          "tail": false,
+          "count": 5
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 307,
+          "tail": false,
+          "count": 478
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 318,
+          "tail": false,
+          "count": 6
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 319,
+          "tail": false,
+          "count": 325
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 321,
+          "tail": false,
+          "count": 3957
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 344,
+          "tail": false,
+          "count": 20
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 346,
+          "tail": false,
+          "count": 6
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 351,
+          "tail": false,
+          "count": 2247
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 352,
+          "tail": false,
+          "count": 2346
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 353,
+          "tail": false,
+          "count": 97
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 358,
+          "tail": false,
+          "count": 32
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 366,
+          "tail": false,
+          "count": 10925
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 371,
+          "tail": false,
+          "count": 12
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 374,
+          "tail": false,
+          "count": 19
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 377,
+          "tail": false,
+          "count": 185
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 405,
+          "tail": false,
+          "count": 9529
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 429,
+          "tail": false,
+          "count": 226
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 438,
+          "tail": false,
+          "count": 359
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 441,
+          "tail": false,
+          "count": 2261
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 443,
+          "tail": false,
+          "count": 2
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 459,
+          "tail": false,
+          "count": 56
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 480,
+          "tail": false,
+          "count": 3
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 482,
+          "tail": false,
+          "count": 58
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 507,
+          "tail": false,
+          "count": 6201
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 527,
+          "tail": false,
+          "count": 103
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 551,
+          "tail": false,
+          "count": 1
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 580,
+          "tail": false,
+          "count": 16
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 595,
+          "tail": false,
+          "count": 10
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 600,
+          "tail": false,
+          "count": 3864
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 632,
+          "tail": false,
+          "count": 7
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 666,
+          "tail": false,
+          "count": 2502
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 669,
+          "tail": false,
+          "count": 6154
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 687,
+          "tail": false,
+          "count": 320
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 963,
+          "tail": false,
+          "count": 6
+        },
+        {
+          "event": "copy-census-size",
+          "kind": "private-requested",
+          "bytes": 4207,
+          "tail": false,
+          "count": 609571
+        }
+      ],
+      "observations": 1009771,
+      "exact_bytes": 2673816330,
+      "larger_span_observations": 0
+    },
+    "fields": {
+      "event": "copy-census-fields",
+      "raw": 56433667,
+      "string": 1249117,
+      "function": 0,
+      "struct": 42805
+    }
+  },
+  "retained_control_build_refusal": false,
+  "retained_sdk_macro_refusal": false,
+  "retained_leak_runtime_refusal": false,
+  "retained_positive_leak_refusal": false,
+  "positive_probe_image_features": {
+    "asan": true,
+    "ubsan": false
+  },
+  "accepted_counter_controls": true,
+  "accepted_census": true,
+  "accepted_original_emitter": false,
+  "accepted_speedup": false,
+  "accepted_physical_memory_or_faults": false,
+  "complete_executed_host_or_sdk_closure": false,
+  "accepted_release": false,
+  "native_execution": false
+}

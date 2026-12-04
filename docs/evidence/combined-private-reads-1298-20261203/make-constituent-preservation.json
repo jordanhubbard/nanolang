@@ -1,0 +1,27 @@
+{
+  "data_only": true,
+  "native_compile_or_execution": false,
+  "original_constituent_make_suffixes": [
+    {
+      "source": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+      "bytes": 771,
+      "sha256": "c808fa5da47fdffb4c9e248b4830f76de84f5970daac20bcc793bb99e2fcde15",
+      "occurs_verbatim_once": true
+    },
+    {
+      "source": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+      "bytes": 949,
+      "sha256": "a7fcf05fcb0863257f56e0cc602c935ea589f39ef3ba338c1518c6e9683d36fd",
+      "occurs_verbatim_once": true
+    },
+    {
+      "source": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+      "bytes": 3156,
+      "sha256": "fca976e2262d5273f86438f8bc5c7ba820e6b15395f1f0d7e7c9c01dba960f49",
+      "occurs_verbatim_once": true
+    }
+  ],
+  "original_controller_assertions": 78,
+  "combined_controller_assertions": 123,
+  "assertion_counts_do_not_establish_semantic_preservation": true
+}

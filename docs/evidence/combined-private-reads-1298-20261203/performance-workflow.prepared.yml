@@ -1,0 +1,82 @@
+name: My paired combined factory measurement
+on:
+  push:
+    branches: [work/5.1-combined-private-reads-1298-20261203]
+    paths:
+      - '.github/workflows/combined-private-pair.yml'
+      - 'scripts/ci_combined_private_pair.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixtures:
+    name: My combined enabled and disabled C-seed factory (Darwin arm64)
+    runs-on: xcode-27
+    timeout-minutes: 100
+    steps:
+      - name: Require my hosted worker
+        run: test '${{ runner.environment }}' = github-hosted
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 6da08eace402a19ebac72a3ea5d5fe3260b1d6a4
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: 6da08eace402a19ebac72a3ea5d5fe3260b1d6a4
+          path: .test_output/combined-pair-disabled
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Admit my original storage floor
+        run: |
+          python3 - <<'PY'
+          import os,shutil,tempfile
+          for path in ['.',tempfile.gettempdir(),os.environ['RUNNER_TEMP']]:
+              usage=shutil.disk_usage(path)
+              assert usage.free>=20*1024**3 and usage.free/usage.total>=.10
+          PY
+      - name: Install my Darwin prerequisites
+        timeout-minutes: 20
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Select my qualified compiler and SDK
+        run: python3 scripts/ci_select_capture_clang.py
+      - name: Retain my exact fixture controller
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OBSERVER_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p .test_output/combined-private-pair
+          python3 - <<'PY'
+          import base64,hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path('.test_output/combined-private-pair')
+          for path,revision,target in [
+              ('scripts/ci_combined_private_pair.py',os.environ['OBSERVER_SHA'],'observer.py'),
+              ('scripts/ci_selfhosted_compound_audit.py',os.environ['OBSERVER_SHA'],'ci_selfhosted_compound_audit.py'),
+              ('scripts/ci_private_value_pair.py','360f83ecb33d946668f9d1916e7b2a0b5aa2c4b3','frozen-private-value-pair.py')]:
+              raw_api=subprocess.check_output(['gh','api','repos/jordanhubbard/nanolang/contents/'+path+'?ref='+revision])
+              (root/(target+'.api.json')).write_bytes(raw_api)
+              row=json.loads(raw_api)
+              assert row['path']==path and row['type']=='file'
+              raw=base64.b64decode(row['content']);assert len(raw)==row['size']
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==row['sha']
+              (root/target).write_bytes(raw)
+          PY
+      - name: Measure my predeclared factory samples once
+        timeout-minutes: 65
+        run: python3 -u .test_output/combined-private-pair/observer.py --observer '${{ github.sha }}'
+      - name: Retain my paired samples and any refusal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: combined-private-pair-6da08eace402a19ebac72a3ea5d5fe3260b1d6a4-${{ github.sha }}-${{ github.run_attempt }}
+          path: .test_output/combined-private-pair/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

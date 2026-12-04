@@ -1,0 +1,20 @@
+{
+  "template_revision": "360f83ecb33d946668f9d1916e7b2a0b5aa2c4b3",
+  "template_path": ".github/workflows/private-value-pair.yml",
+  "template_sha256": "468cd127eaf98a9f7d0ae90de4e6c1eb998105141042f8b4c9a262fe1c5ee1b7",
+  "prepared_sha256": "d2c7247f242fd7bceac9db97f956412840662050913956d92867c1d90435fcd0",
+  "exact_template_recovered_after_identity_and_controller_fetch_selection": true,
+  "installed": false,
+  "dispatched": false,
+  "candidate": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "factory_order": [
+    "enabled",
+    "disabled",
+    "disabled",
+    "enabled",
+    "enabled",
+    "disabled"
+  ],
+  "factory_command_unchanged": true,
+  "all_original_timeouts_unchanged": true
+}

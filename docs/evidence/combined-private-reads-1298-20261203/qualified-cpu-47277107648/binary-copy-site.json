@@ -1,0 +1,58 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "seed_sha256": "b5ada117242aa308ec318fdde70dacb0fd26d2ad429d933e0e2f6a2741f44fff",
+  "apple_samples": 576,
+  "memmove_exclusive_samples": 88,
+  "packed_name_copy_memmove_samples": 83,
+  "packed_name_copy_all_nearest_samples": 84,
+  "frame": "create_struct_owned_impl  (in nanoc_c) + 720  [0x1022f57d4]",
+  "preferred_text_base": "0x100000000",
+  "runtime_image_base": "0x1022cc000",
+  "slide": "0x22cc000",
+  "symbol": "0x100029504",
+  "runtime_return": "0x1022f57d4",
+  "unslid_return": "0x1000297d4",
+  "call": "0x1000297d0",
+  "import_stub": "0x1002ba2f8",
+  "import_symbol": "_memcpy",
+  "source_sha256": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+  "source_operation": "memcpy(names, source->struct_name, layout.names - pointers);",
+  "commands": [
+    [
+      "/usr/local/bin/llvm-nm",
+      "--numeric-sort",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-cpu-run-47277107648/binary-attribution/nanoc_c"
+    ],
+    [
+      "/usr/local/bin/llvm-objdump",
+      "--disassemble-symbols=_create_struct_owned_impl",
+      "--no-show-raw-insn",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-cpu-run-47277107648/binary-attribution/nanoc_c"
+    ],
+    [
+      "/usr/local/bin/llvm-objdump",
+      "--macho",
+      "--indirect-symbols",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-cpu-run-47277107648/binary-attribution/nanoc_c"
+    ]
+  ],
+  "read_only_tools": {
+    "/usr/local/bin/llvm-nm": {
+      "sha256": "38a98f50a5472c1fe442d8b831f8ef21a86795b0b695b12bff85b9f18b104ac8",
+      "version": "llvm-nm, compatible with GNU nm\nLLVM (http://llvm.org/):\n  LLVM version 23.0.0git\n  Optimized build.\n"
+    },
+    "/usr/local/bin/llvm-objdump": {
+      "sha256": "16fde61378edc71d2754d6d94b66e78b47cf5e78c126e44fc3fd13dc614b552f",
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 23.0.0git\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    }
+  },
+  "output_hashes": {
+    "nm.txt": "f407f15d2aedd93a644ca365d4589315d2d46bbab5f051133477e04051ff4d63",
+    "create_struct_owned_impl.asm": "95e52df4549fbe4b6d89c56b8af786e0397342350670679c69097ae685802111",
+    "indirect-symbols.txt": "2c6a8595544716dcc73f10cc26555deeec51cdb33f64f5bf5e883cacfe0863ea"
+  },
+  "initial_count_refusal": "I first assumed all84 nearest-ancestor samples were memmove. My equality assertion refused:83 are memmove and1 is the program frame itself. I retain their separation.",
+  "limits": "I bind sampled locations only. These are not copy bytes, elapsed copy cost, allocation counts, transferred older-source distributions or paired speedup.",
+  "accepted_speedup": false,
+  "native_product_execution": false
+}

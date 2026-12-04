@@ -1,0 +1,33 @@
+{
+  "terminal": true,
+  "data_only": true,
+  "native_compile_or_execution": false,
+  "controller_ast_parsed": true,
+  "workflow_yaml_parsed": true,
+  "six_profiles_preserved": true,
+  "baseline_make_prefix_identical": true,
+  "original_fixtures": {
+    "tests/test_prebound_record_read.c": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab",
+    "tests/test_builtin_array_operation_filter.c": "b8355b483bfc8715c34690de53435a72b472ead44fef1959778025a24a9a3579",
+    "tests/test_prebound_record_product.c": "e08e0f1efab9a5d05b9eaa6f80475c492f84f0073a2ec57985d2e7ea26f40563",
+    "tests/test_private_value_copy.c": "46dd7a269cc10f9a94b66132102f5f7a9d8b8bb79791752971605fc598b8e61a"
+  },
+  "synthetic_elf_reader_checked": true,
+  "synthetic_macho_reader_checked": true,
+  "reader_refusals": [
+    {
+      "case": "empty",
+      "error": "AssertionError"
+    },
+    {
+      "case": "wrong-architecture",
+      "error": "AssertionError"
+    },
+    {
+      "case": "truncated-section-table",
+      "error": "AssertionError"
+    }
+  ],
+  "qualified": false,
+  "initial_control_refusal": "I retained the x86-64 reader architecture guard; my local /usr/bin/true is ARM64 and was refused. Synthetic format controls then used the intended x86-64 ELF and ARM64 Mach-O headers."
+}

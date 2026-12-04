@@ -1,0 +1,39 @@
+{
+  "baseline": "95e13b7962f7daf619a637ac060d21f222baa65c",
+  "runtime_proposals": {
+    "private-values": {
+      "revision": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+      "path": "src/env.c",
+      "baseline_sha256": "f10eb9c839a577314029bab5b10e5ea399c7a01bbeb7970680741bd44835e38f",
+      "proposed_sha256": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+      "patch_sha256": "b82f034ac189bd6b254208cfedd5bc07d35a284588140f3a11125bb179cd17a8",
+      "authoritative_patch": "docs/evidence/combined-private-reads-1298-20261203/private-values.patch.json",
+      "review_view": "docs/evidence/combined-private-reads-1298-20261203/private-values.patch-view.txt",
+      "review_view_trailing_whitespace_only_removed": true
+    },
+    "array-filter": {
+      "revision": "42237bb7d07f61c79949d6271f1eaaf72418d000",
+      "path": "src/builtins_registry.c",
+      "baseline_sha256": "bc14b5350ef68ba2263a3942b5d37e18391beb673ac5012086ed573de15f02d8",
+      "proposed_sha256": "f24341226d10b33610399967adc0860384ba8e538b2faff5cc38a6051c25dfdd",
+      "patch_sha256": "9d202971b615529da15f48041f04e8d5e4be70709f9cd26ecf6402bcff6ed6fb",
+      "authoritative_patch": "docs/evidence/combined-private-reads-1298-20261203/array-filter.patch.json",
+      "review_view": "docs/evidence/combined-private-reads-1298-20261203/array-filter.patch-view.txt",
+      "review_view_trailing_whitespace_only_removed": true
+    },
+    "prebound-receiver": {
+      "revision": "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+      "path": "src/eval.c",
+      "baseline_sha256": "b492fcd3ba10273ca04bd83db19d343c7a7284bda0418f3c2dd10e5e87724538",
+      "proposed_sha256": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245",
+      "patch_sha256": "c9564e293f2d0c84482176e24c60abeedfd66d941026690f7b60adef27ab3c8f",
+      "authoritative_patch": "docs/evidence/combined-private-reads-1298-20261203/prebound-receiver.patch.json",
+      "review_view": "docs/evidence/combined-private-reads-1298-20261203/prebound-receiver.patch-view.txt",
+      "review_view_trailing_whitespace_only_removed": true
+    }
+  },
+  "selected_paths_disjoint": true,
+  "runtime_edits_applied": false,
+  "puck_module_builder_unchanged": true,
+  "all55_preserved": true
+}

@@ -1,0 +1,20 @@
+{
+  "id": 15816205778,
+  "node_id": "MDg6QXJ0aWZhY3QxNTgxNjIwNTc3OA==",
+  "name": "combined-copy-census-xcode-27-6da08eace402a19ebac72a3ea5d5fe3260b1d6a4-b8cecb66be79dad89d25afa03fb301941776a5cd",
+  "size_in_bytes": 63882994,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15816205778",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15816205778/zip",
+  "expired": false,
+  "digest": "sha256:d89e3393ac26a815f46d33df2231d745d9ccaac1e8365636f7726edf0d2901ba",
+  "created_at": "2026-12-04T06:23:27Z",
+  "updated_at": "2026-12-04T06:23:27Z",
+  "expires_at": "2026-12-18T06:23:21Z",
+  "workflow_run": {
+    "id": 47280495612,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "work/5.1-combined-private-reads-1298-20261203",
+    "head_sha": "b8cecb66be79dad89d25afa03fb301941776a5cd"
+  }
+}

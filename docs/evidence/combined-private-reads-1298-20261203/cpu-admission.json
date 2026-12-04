@@ -1,0 +1,13 @@
+{
+  "product": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "review_verdict": "approve",
+  "review_template_access_limitation_disclosed": true,
+  "owner_reversed_both_files_byte_identically": true,
+  "wrapper_sha256": "e13f02f2b7604d9dee9dc2f4e6d8d86d5650e0f514956f639d415b3528318eb9",
+  "installed_workflow_sha256": "5133025ad34c3f4d8a3a0c6369ce076c6be68827dc733fca6d8e1c1c4c9f3982",
+  "actual_source_review_unchanged": true,
+  "one_hosted_diagnostic_allowed": true,
+  "original_factory_gate_failed": true,
+  "paired_measurement_held": true,
+  "release_accepted": false
+}

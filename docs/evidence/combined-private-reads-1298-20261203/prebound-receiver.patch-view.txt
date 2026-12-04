@@ -1,0 +1,49 @@
+diff --git a/src/eval.c b/src/eval.c
+index 20077e8bbdd..9088a6b5aff 100644
+--- a/src/eval.c
++++ b/src/eval.c
+@@ -1165,6 +1165,28 @@ static Value eval_borrowed_value(Value value) {
+     return value.type == VAL_FUNCTION ? copy_array_callable(value) : value;
+ }
+
++#ifndef NANO_DISABLE_PREBOUND_RECORD_READ
++#define NANO_PREBOUND_RECORD_READ 1
++/* I reuse only a selected plain record receiver; my caller excludes array_push. */
++static Value eval_prebound_record_receiver(ASTNode *expr, Environment *env, Symbol *sym) {
++    (void)expr; /* I use this location only when tracing is compiled in. */
++    g_owned_string_result = NULL;
++    Environment *saved_owner = g_value_owner;
++    if (g_value_owner) g_value_owner = env;
++#ifdef TRACING_ENABLED
++    const char *scope = (g_tracing_config.call_stack_size > 0) ?
++        g_tracing_config.call_stack[g_tracing_config.call_stack_size - 1] : NULL;
++    trace_var_read(expr->as.identifier, sym->value, expr->line, expr->column, scope);
++#else
++    trace_var_read(expr->as.identifier, sym->value, expr->line, expr->column, NULL);
++#endif
++    Value value = eval_borrowed_value(sym->value);
++    if (value.type != VAL_STRING || value.as.string_val != g_owned_string_result) g_owned_string_result = NULL;
++    g_value_owner = saved_owner;
++    return value;
++}
++#endif
++
+ /* I snapshot scalar payloads without changing aggregate reference identity.
+  * STRING identifiers retain their existing binding-alias rules. */
+ static Value eval_copy_projected_value(Value value) {
+@@ -6345,7 +6367,14 @@ static Value eval_expression_impl(ASTNode *expr, Environment *env, bool *record_
+
+             /* Regular struct field access */
+             /* Evaluate field access: point.x */
+-            Value obj = eval_expression(expr->as.field_access.object, env);
++            Value obj;
++#ifndef NANO_DISABLE_PREBOUND_RECORD_READ
++            if (live_record && !env_carrier_scopes_enabled(env) && !g_carrier_environment &&
++                strcmp(receiver->as.identifier, "array_push") != 0)
++                obj = eval_prebound_record_receiver(receiver, env, binding);
++            else
++#endif
++                obj = eval_expression(expr->as.field_access.object, env);
+             if (obj.is_return) return obj;
+
+             if (obj.type != VAL_STRUCT) {

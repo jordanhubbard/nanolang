@@ -1,0 +1,12 @@
+{
+  "exit_code": 1,
+  "refusal": "unchanged completed-job success guard",
+  "frozen_source_sha256": "daa881d001b02298ffe04b10cccd0e086937c43eb90ffa8a5bb057a2a7dd3fc8",
+  "frozen_source_line": 43,
+  "frozen_guard": "assert job['status'] == 'completed' and job['conclusion'] == 'success'",
+  "report_created": false,
+  "stderr_sha256": "18726879facd7c542a7bd2330c8400e28bb86d8929e7b824775b0de9e52b9bc4",
+  "assertions_relaxed": false,
+  "full_platform_accepted": false,
+  "initial_diagnostic_check": "I first expected source text in the virtual-file traceback; Python supplies only its filename and line number. I bind that line to the frozen source instead."
+}

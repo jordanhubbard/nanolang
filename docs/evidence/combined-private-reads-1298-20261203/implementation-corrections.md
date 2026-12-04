@@ -1,0 +1,11 @@
+# My pre-execution corrections
+
+My first actual implementation review requests changes for the new callback fixture: dotted record-field calls parse as module-qualified calls. I now read each function field into a typed callable local, then invoke that local. My seven functions/seven shadows, expected values and final output are unchanged. This is a fixture correction; I change no parser or runtime behavior.
+
+Separately, before any native execution, I identify my mixed-value fixtures lending stack ARRAY storage into environment-owned runtime graphs. Existing free_environment/env_reclaim_static_arrays reclaims reachable static-array headers/data. I now allocate each array with public create_array, retain its shared identity/data assertions and let unchanged alias-aware teardown retire it once. The borrowed UNION view remains alive on the caller stack through teardown. I retain the original draft review and my own finding; neither establishes runtime acceptance.
+
+I accept the capture-shell admission advisory additively: before original aggregate execution I check the actual capture script is a regular non-symlink file with its original pinned digest, and write capture-shell-admission.json. The original post-execution digest and capture assertions remain unchanged.
+
+I resolve the registry UBSan advisory using actual qualified evidence, without weakening its guard. My complete retained classifier packets at42237bb7/run47200896572 contain real __asan_ and __ubsan_ undefined references in all nine baseline/candidate/disabled registry objects across genuine GCC/Linux,Clang/Linux and strict Darwin profiles. I hash complete ZIPs, verify CRCs and retain each object's actual nm output, object digest and compile flags in registry-ubsan-qualified-object-controls.json. The classifier source and strict flags match this selected snapshot. Fresh combined objects must independently satisfy the original per-object guard; historical evidence supplies no fresh acceptance.
+
+I require actual corrected source review before any hosted execution, then complete fresh six-profile packets and an independently reviewed full reader. Original platform,1322,valid-factory performance,all55,Puck and security contracts remain.

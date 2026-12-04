@@ -1,0 +1,68 @@
+{
+  "ten_specific_controls_pass": true,
+  "controls": [
+    {
+      "case": "abbreviated-extra-output",
+      "returncode": 1,
+      "expected_guard": "I require each exact full option once.",
+      "unexpected_report": false,
+      "stderr_sha256": "df425b7e2524fa0bf75b4f04022aff58c602ceb3948b46d770b999993fa636c2"
+    },
+    {
+      "case": "abbreviated-platform",
+      "returncode": 1,
+      "expected_guard": "I require each exact full option once.",
+      "unexpected_report": false,
+      "stderr_sha256": "df425b7e2524fa0bf75b4f04022aff58c602ceb3948b46d770b999993fa636c2"
+    },
+    {
+      "case": "equals-output",
+      "returncode": 1,
+      "expected_guard": "I require each exact full option once.",
+      "unexpected_report": false,
+      "stderr_sha256": "df425b7e2524fa0bf75b4f04022aff58c602ceb3948b46d770b999993fa636c2"
+    },
+    {
+      "case": "duplicate-output",
+      "returncode": 1,
+      "expected_guard": "I require each exact full option once.",
+      "unexpected_report": false,
+      "stderr_sha256": "df425b7e2524fa0bf75b4f04022aff58c602ceb3948b46d770b999993fa636c2"
+    },
+    {
+      "case": "unknown-option",
+      "returncode": 1,
+      "expected_guard": "I require each exact full option once.",
+      "unexpected_report": false,
+      "stderr_sha256": "df425b7e2524fa0bf75b4f04022aff58c602ceb3948b46d770b999993fa636c2"
+    },
+    {
+      "case": "existing-report",
+      "returncode": 1,
+      "expected_guard": "I refuse an existing Stage2 report.",
+      "unexpected_report": false,
+      "stderr_sha256": "ebdf59d703854e060463e0e08a735be667ccfca4baa232018c19f4242b0fdfca"
+    },
+    {
+      "case": "dangling-symlink",
+      "returncode": 1,
+      "expected_guard": "I refuse an existing Stage2 report.",
+      "unexpected_report": false,
+      "stderr_sha256": "ebdf59d703854e060463e0e08a735be667ccfca4baa232018c19f4242b0fdfca"
+    },
+    {
+      "case": "late-existing-file",
+      "exclusive_publication_refused_overwrite": true
+    },
+    {
+      "case": "late-dangling-symlink",
+      "exclusive_publication_refused_overwrite": true
+    },
+    {
+      "case": "single-exclusive-publication",
+      "exclusive_publication_refused_overwrite": true
+    }
+  ],
+  "product_execution": false,
+  "frozen_assertions_unchanged": true
+}

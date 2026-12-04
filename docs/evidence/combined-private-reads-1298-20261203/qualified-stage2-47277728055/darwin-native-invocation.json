@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "python3",
+    "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203/docs/evidence/combined-private-reads-1298-20261203/read-stage2-packet.py",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-stage2-run-47277728055/15813949685.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-stage2-run-47277728055/15813949685-metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-stage2-run-47277728055/144855481489-job.json",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-stage2-run-47277728055/accepted-readbacks/darwin-native/report.json",
+    "--head",
+    "e7aa2fef54f3bbf05ef42425ff07150dd19eb9ba",
+    "--run",
+    "47277728055",
+    "--role",
+    "native",
+    "--stage2-product",
+    "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+    "--platform",
+    "darwin",
+    "--provider-run",
+    "47270684471",
+    "--provider-job",
+    "144832280349",
+    "--provider-archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-original-run-47270684471/15812373275.zip"
+  ],
+  "environment": {
+    "GIT_NO_REPLACE_OBJECTS": "1"
+  },
+  "fresh_empty_output_directory": true,
+  "runtime_tests_make_exactly_equal_product": true,
+  "replace_refs_absent": true
+}

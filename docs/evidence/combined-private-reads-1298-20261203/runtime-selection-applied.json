@@ -1,0 +1,13 @@
+{
+  "baseline": "95e13b7962f7daf619a637ac060d21f222baa65c",
+  "selected_file_sha256": {
+    "src/env.c": "24e2235c1165586ac924341c3959b550db53802362e667feae3e217e61582bb2",
+    "src/builtins_registry.c": "f24341226d10b33610399967adc0860384ba8e538b2faff5cc38a6051c25dfdd",
+    "src/eval.c": "559826bd6e9acfbe65242da00c1e846c9e44a54b6bbe5a92084f9437d59d3245"
+  },
+  "only_three_runtime_paths_changed": true,
+  "vm_posix_guard_preserved": true,
+  "puck_module_builder_preserved": true,
+  "native_execution": false,
+  "qualified": false
+}

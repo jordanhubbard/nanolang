@@ -2198,6 +2198,7 @@ StructValue *allocate_struct_carrier(const char *name, char **fields, int field_
     return record;
 }
 #define NANO_PACKED_RECORD_COPY 1
+#define NANO_PRIVATE_VALUE_COPY 1
 static void struct_carrier_initialize_packed(StructValue *record, char *storage, Value *values,
         const StructValue *source, StructCarrierLayout layout) {
     size_t pointers = (size_t)source->field_count * sizeof(char *);
@@ -2253,6 +2254,14 @@ static Value create_struct_owned_impl(Environment *owner, const char *struct_nam
     RecordStorageBlock *slot = NULL;
     v.as.struct_val = private_storage ? allocate_binding_struct(owner, struct_name, field_names, field_count, &slot, metadata_source) :
         allocate_struct_carrier(struct_name, field_names, field_count);
+    bool copied_values = false;
+#ifndef NANO_DISABLE_PRIVATE_VALUE_COPY
+    if (slot && field_count > 0) {
+        memcpy(v.as.struct_val->field_values, field_values,
+            (size_t)field_count * sizeof *field_values);
+        copied_values = true;
+    }
+#endif
     for (int i = 0; i < field_count; i++) {
         if (field_values[i].type == VAL_STRING) {
             const char *src = field_values[i].as.string_val ? field_values[i].as.string_val : "";
@@ -2266,7 +2275,7 @@ static Value create_struct_owned_impl(Environment *owner, const char *struct_nam
             StructValue *nested = field_values[i].as.struct_val;
             v.as.struct_val->field_values[i] = create_struct_owned_impl(owner, nested->struct_name,
                 nested->field_names, nested->field_values, nested->field_count, private_storage, nested);
-        } else {
+        } else if (!copied_values) {
             v.as.struct_val->field_values[i] = field_values[i];
         }
     }

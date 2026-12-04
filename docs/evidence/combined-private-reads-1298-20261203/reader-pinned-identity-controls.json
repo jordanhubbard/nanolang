@@ -1,0 +1,58 @@
+{
+  "data_only": true,
+  "native_compile_or_execution": false,
+  "reader_sha256": "da1ecf2ed83fb2ce0d50760a65f47633fa3bf88b2e2f93b35c27cb62cb9fbdbe",
+  "checks": [
+    {
+      "case": "run",
+      "refused_at": "READER_GUARD_f436d6c5414f",
+      "report_absent": true
+    },
+    {
+      "case": "head",
+      "refused_at": "READER_GUARD_f436d6c5414f",
+      "report_absent": true
+    },
+    {
+      "case": "attempt",
+      "refused_at": "READER_GUARD_f436d6c5414f",
+      "report_absent": true
+    },
+    {
+      "case": "status",
+      "refused_at": "READER_GUARD_f436d6c5414f",
+      "report_absent": true
+    },
+    {
+      "case": "conclusion",
+      "refused_at": "READER_GUARD_f436d6c5414f",
+      "report_absent": true
+    },
+    {
+      "case": "workflow",
+      "refused_at": "COMBINED_WORKFLOW_BINDING",
+      "report_absent": true
+    },
+    {
+      "case": "repository",
+      "refused_at": "COMBINED_WORKFLOW_BINDING",
+      "report_absent": true
+    },
+    {
+      "case": "head-repository",
+      "refused_at": "COMBINED_WORKFLOW_BINDING",
+      "report_absent": true
+    },
+    {
+      "case": "event",
+      "refused_at": "COMBINED_WORKFLOW_BINDING",
+      "report_absent": true
+    },
+    {
+      "case": "existing-report",
+      "refused_at": "READER_GUARD_ba3ea2ec14a5",
+      "original_unchanged": true
+    }
+  ],
+  "positive_full_packet_acceptance": false
+}

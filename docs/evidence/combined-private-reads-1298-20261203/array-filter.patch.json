@@ -1,0 +1,6 @@
+{
+  "encoding": "utf-8",
+  "bytes": 1158,
+  "sha256": "9d202971b615529da15f48041f04e8d5e4be70709f9cd26ecf6402bcff6ed6fb",
+  "text": "diff --git a/src/builtins_registry.c b/src/builtins_registry.c\nindex 0d35ccd7ae8..cdd2eb55db1 100644\n--- a/src/builtins_registry.c\n+++ b/src/builtins_registry.c\n@@ -283,7 +283,21 @@ const char *builtin_array_operation(const char *name) {\n \n /* I recognize the three higher-order operations and their source aliases. */\n bool builtin_is_array_operation(const char *name) {\n+#define NANO_ARRAY_OPERATION_FILTER 1\n+#ifndef NANO_DISABLE_ARRAY_OPERATION_FILTER\n+    if (!name) return false;\n+    /* I keep these exact spellings in sync with builtin_array_operation. */\n+    switch ((unsigned char)name[0]) {\n+        case 'a': return !strcmp(name, \"array_map\") ||\n+                         !strcmp(name, \"array_filter\") || !strcmp(name, \"array_fold\");\n+        case 'f': return !strcmp(name, \"filter\");\n+        case 'm': return !strcmp(name, \"map\");\n+        case 'r': return !strcmp(name, \"reduce\");\n+        default: return false;\n+    }\n+#else\n     const char *operation = builtin_array_operation(name);\n     return operation && (!strcmp(operation, \"map\") || !strcmp(operation, \"filter\") ||\n                          !strcmp(operation, \"reduce\"));\n+#endif\n }\n"
+}

@@ -1,0 +1,16 @@
+{
+  "found_before_native_execution": true,
+  "files": [
+    "tests/test_private_value_copy_supplement.c",
+    "tests/test_private_value_product.c"
+  ],
+  "finding": "My draft passes stack-backed Array headers/data into records retained as runtime bindings. free_environment invokes env_reclaim_static_arrays, which reaches these arrays and frees their data/header. This is a fixture lifetime error,not a demonstrated runtime regression.",
+  "source_paths": [
+    "src/env.c:env_reclaim_static_arrays",
+    "src/env.c:env_release_value_arrays",
+    "src/env.c:env_release_array"
+  ],
+  "correction": "I will use create_array heap storage,retain pointer-identity/value assertions and let the existing environment alias-aware reclaimer retire it once. No production change.",
+  "native_execution": false,
+  "review_of_original_draft_still_running": true
+}

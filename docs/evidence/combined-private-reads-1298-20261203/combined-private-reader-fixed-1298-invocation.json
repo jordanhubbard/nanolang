@@ -1,0 +1,47 @@
+{
+  "kind": "combined-private-reader-fixed-1298",
+  "cwd": "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+  "head": "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4",
+  "started_at": "2026-12-04T04:35:00.438526+00:00",
+  "seconds": 74.33881540398579,
+  "pid": 1502643,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "a992841d897700a7fae00bf4610cbd4c98029ca6314c86a1b33b9b43ba56587c",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    ".github/workflows/combined-private-reads.yml": "c3e5386323a88f1b974bdfb20c8d5236e1fdc755ac192e49f6eb3e47f51253ea",
+    "docs/evidence/combined-private-reads-1298-20261203/read-focused-packets.py": "da1ecf2ed83fb2ce0d50760a65f47633fa3bf88b2e2f93b35c27cb62cb9fbdbe",
+    "docs/evidence/combined-private-reads-1298-20261203/baseline-direct-golden.json": "8b3a8bd5ebb9c7c3c3121563df205585aea7e5c55c22010840e57908a15d497b",
+    "docs/evidence/combined-private-reads-1298-20261203/reader-advisory-corrections.md": "f8d21facc00c64ed7d5a44aa024ea33c1123ae911ff210c59bb08074161f4ea9",
+    "docs/evidence/combined-private-reads-1298-20261203/reader-pinned-identity-controls.json": "eb82e013571557f57f2410f966b32c792de9597fa9c00918c84182ef5897c005",
+    "docs/evidence/combined-private-reads-1298-20261203/first-reviewed-reader-snapshot.json": "d0f4b6d00e0f576413267885affd81c06d213f36bffa849af74940b9e5757251",
+    "docs/evidence/combined-private-reads-1298-20261203/combined-private-reader-1298-review.json": "8f21e4710e73fabbdc627721e60cb15de8ac6f428d37a53fe695fdfa23f6bfbd"
+  },
+  "source_before_sha256": {
+    "scripts/ci_combined_private_reads.py": "3ad9a4ae81dac29ce2898ce304108fbb871e9d6b5e7aac1e98249aaaaeff8f3a",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+    "Makefile.gnu": "2e369204816cda278bf1dfe0c95e7bdb592e5c9ed1f31fe54557f2e2fe1116c5",
+    ".github/workflows/combined-private-reads.yml": "c3e5386323a88f1b974bdfb20c8d5236e1fdc755ac192e49f6eb3e47f51253ea",
+    "docs/evidence/combined-private-reads-1298-20261203/read-focused-packets.py": "da1ecf2ed83fb2ce0d50760a65f47633fa3bf88b2e2f93b35c27cb62cb9fbdbe",
+    "docs/evidence/combined-private-reads-1298-20261203/baseline-direct-golden.json": "8b3a8bd5ebb9c7c3c3121563df205585aea7e5c55c22010840e57908a15d497b",
+    "docs/evidence/combined-private-reads-1298-20261203/reader-advisory-corrections.md": "f8d21facc00c64ed7d5a44aa024ea33c1123ae911ff210c59bb08074161f4ea9",
+    "docs/evidence/combined-private-reads-1298-20261203/reader-pinned-identity-controls.json": "eb82e013571557f57f2410f966b32c792de9597fa9c00918c84182ef5897c005",
+    "docs/evidence/combined-private-reads-1298-20261203/first-reviewed-reader-snapshot.json": "d0f4b6d00e0f576413267885affd81c06d213f36bffa849af74940b9e5757251",
+    "docs/evidence/combined-private-reads-1298-20261203/combined-private-reader-1298-review.json": "8f21e4710e73fabbdc627721e60cb15de8ac6f428d37a53fe695fdfa23f6bfbd"
+  },
+  "sources_unchanged": true
+}

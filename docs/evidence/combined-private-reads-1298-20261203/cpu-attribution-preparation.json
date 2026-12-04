@@ -1,0 +1,20 @@
+{
+  "changes": [
+    [
+      "83286688",
+      "83260563"
+    ],
+    [
+      "1c21414557bf2a51b1f1e34f4181e4f96b92fb862c059ea95fa9ccfcd948db50",
+      "15ae9f1ce91ce7a5f29f41fb19470953b7af6b3a7894336a25e82981509051f4"
+    ],
+    [
+      "4712ae8e2e70f7f2b877f33cc417695f2e342f97",
+      "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4"
+    ]
+  ],
+  "whole_original_reverse_exact": true,
+  "source_sha256": "67379ad6446b34c087bb7c2fd9b358d8325ea0f0c0d976fde06d6420cb92aaea",
+  "template_sha256": "cbc3c44a9950f7f533f06efe7695a69d9c38fecdb0f2c9b324bbfb2a8038d8b0",
+  "accepted_speedup": false
+}

@@ -1,0 +1,1492 @@
+{
+  "source_fixture_sha256": "00eec6c0415023adb9e5b9564df1b9ae0e701d582954e83320fe31cf1a9e70ab",
+  "source_run": 47222851886,
+  "source_head": "eb7bb6645a1b469ff1f85ac7f7012c9ef93a7d09",
+  "crosschecked_archives": [
+    {
+      "id": 15782342429,
+      "sha256": "174e98c87375fc80c31c1b731aab9f601ac17bb8e28b8f3c979f842ea163ce1a"
+    },
+    {
+      "id": 15782177845,
+      "sha256": "2e051a1ae5341f14c64b2d35e728b1a25eeeccec9853b25566caf661c70e2544"
+    }
+  ],
+  "baseline_direct_fixtures": {
+    "semantic": {
+      "cases": [
+        {
+          "case": "plain-number",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "null-owner",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "symbol-vector-growth",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "new-shadow-binding",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "located-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-global",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 1
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 1
+        },
+        {
+          "case": "owned-string-field",
+          "type": 3,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "copied-callable-field",
+          "type": 9,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "record-field",
+          "type": 6,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "nested-projection",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "declared-array-push-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "wrong-receiver",
+          "type": 12,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-function-fallback",
+          "type": 12,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "imported-enum-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "imported-literal-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "literal-receiver-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        }
+      ],
+      "counts": [],
+      "normalized_stdout": "{\"case\":\"plain-number\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"null-owner\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"symbol-vector-growth\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"new-shadow-binding\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"located-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"checked-global\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":1}\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":1}\n{\"case\":\"owned-string-field\",\"type\":3,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"copied-callable-field\",\"type\":9,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"record-field\",\"type\":6,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"nested-projection\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"declared-array-push-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"wrong-receiver\",\"type\":12,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"checked-function-fallback\",\"type\":12,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"imported-enum-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"imported-literal-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"literal-receiver-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\nI preserve my prebound receiver values, flags, traces and wrapper state.",
+      "stderr_sha256": "26c2850e8f25b2c87571d31aec072c60dff7e743696a52a55c19e796ac636dc4",
+      "trace_lines": 0
+    },
+    "counts": {
+      "cases": [
+        {
+          "case": "plain-number",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "null-owner",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "symbol-vector-growth",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "new-shadow-binding",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "located-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-global",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 1
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 1
+        },
+        {
+          "case": "owned-string-field",
+          "type": 3,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "copied-callable-field",
+          "type": 9,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "record-field",
+          "type": 6,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "nested-projection",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "declared-array-push-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "wrong-receiver",
+          "type": 12,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-function-fallback",
+          "type": 12,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "imported-enum-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "imported-literal-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "literal-receiver-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        }
+      ],
+      "counts": [
+        {
+          "lookup_case": "plain-number",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "null-owner",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "symbol-vector-growth",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "new-shadow-binding",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "located-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "checked-global",
+          "lookups": 0,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "owned-string-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "copied-callable-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "record-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "nested-projection",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "declared-array-push-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "wrong-receiver",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "checked-function-fallback",
+          "lookups": 0,
+          "reads": 0,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "imported-enum-fallback",
+          "lookups": 1,
+          "reads": 0,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "imported-literal-fallback",
+          "lookups": 1,
+          "reads": 0,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "literal-receiver-fallback",
+          "lookups": 0,
+          "reads": 0,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "carrier-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "carrier-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "carrier-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        }
+      ],
+      "normalized_stdout": "{\"case\":\"plain-number\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"null-owner\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"symbol-vector-growth\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"new-shadow-binding\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"located-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"checked-global\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":1}\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":1}\n{\"case\":\"owned-string-field\",\"type\":3,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"copied-callable-field\",\"type\":9,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"record-field\",\"type\":6,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"nested-projection\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"declared-array-push-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"wrong-receiver\",\"type\":12,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"checked-function-fallback\",\"type\":12,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"imported-enum-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"imported-literal-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"literal-receiver-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\nI preserve my prebound receiver values, flags, traces and wrapper state.",
+      "stderr_sha256": "26c2850e8f25b2c87571d31aec072c60dff7e743696a52a55c19e796ac636dc4",
+      "trace_lines": 0
+    },
+    "trace": {
+      "cases": [
+        {
+          "case": "plain-number",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "null-owner",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "symbol-vector-growth",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "new-shadow-binding",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "located-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-global",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 1
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 1
+        },
+        {
+          "case": "owned-string-field",
+          "type": 3,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "copied-callable-field",
+          "type": 9,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "record-field",
+          "type": 6,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "nested-projection",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "declared-array-push-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "wrong-receiver",
+          "type": 12,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-function-fallback",
+          "type": 12,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "imported-enum-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "imported-literal-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "literal-receiver-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "plain-number",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "null-owner",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "symbol-vector-growth",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "new-shadow-binding",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "located-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-global",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 1
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 1
+        },
+        {
+          "case": "owned-string-field",
+          "type": 3,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "copied-callable-field",
+          "type": 9,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "record-field",
+          "type": 6,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "nested-projection",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        }
+      ],
+      "counts": [],
+      "normalized_stdout": "[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"plain-number\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"null-owner\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"symbol-vector-growth\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"new-shadow-binding\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"located-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"checked-global\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":1}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":1}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"owned-string-field\",\"type\":3,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"copied-callable-field\",\"type\":9,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"record-field\",\"type\":6,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"nested-projection\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ array_push:91:13\n  variable: \"array_push\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"declared-array-push-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ scalar:91:13\n  variable: \"scalar\"\n  value: 8\n  scope: \"read_scope\"\n\n{\"case\":\"wrong-receiver\",\"type\":12,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"checked-function-fallback\",\"type\":12,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"imported-enum-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"imported-literal-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"literal-receiver-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"plain-number\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"null-owner\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"symbol-vector-growth\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"new-shadow-binding\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"located-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"checked-global\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":1}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":1}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"owned-string-field\",\"type\":3,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"copied-callable-field\",\"type\":9,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"record-field\",\"type\":6,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"nested-projection\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\nI preserve my prebound receiver values, flags, traces and wrapper state.",
+      "stderr_sha256": "26c2850e8f25b2c87571d31aec072c60dff7e743696a52a55c19e796ac636dc4",
+      "trace_lines": 41
+    },
+    "trace_counts": {
+      "cases": [
+        {
+          "case": "plain-number",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "null-owner",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "symbol-vector-growth",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "new-shadow-binding",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "located-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-global",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 1
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 1
+        },
+        {
+          "case": "owned-string-field",
+          "type": 3,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "copied-callable-field",
+          "type": 9,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "record-field",
+          "type": 6,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "nested-projection",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "declared-array-push-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "wrong-receiver",
+          "type": 12,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-function-fallback",
+          "type": 12,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "imported-enum-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "imported-literal-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "literal-receiver-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "carrier-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "plain-number",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "null-owner",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "symbol-vector-growth",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "new-shadow-binding",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "located-fallback",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "checked-global",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 0,
+          "continue": 1
+        },
+        {
+          "case": "receiver-flags",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "receiver-flags",
+          "type": 6,
+          "return": 1,
+          "break": 1,
+          "continue": 1
+        },
+        {
+          "case": "owned-string-field",
+          "type": 3,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "copied-callable-field",
+          "type": 9,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "record-field",
+          "type": 6,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        },
+        {
+          "case": "nested-projection",
+          "type": 0,
+          "return": 0,
+          "break": 0,
+          "continue": 0
+        }
+      ],
+      "counts": [
+        {
+          "lookup_case": "plain-number",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "null-owner",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "symbol-vector-growth",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "new-shadow-binding",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "located-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "checked-global",
+          "lookups": 0,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "owned-string-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "copied-callable-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "record-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "nested-projection",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "declared-array-push-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "wrong-receiver",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "checked-function-fallback",
+          "lookups": 0,
+          "reads": 0,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "imported-enum-fallback",
+          "lookups": 1,
+          "reads": 0,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "imported-literal-fallback",
+          "lookups": 1,
+          "reads": 0,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "literal-receiver-fallback",
+          "lookups": 0,
+          "reads": 0,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "carrier-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "carrier-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "carrier-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "plain-number",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "null-owner",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "symbol-vector-growth",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "new-shadow-binding",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "located-fallback",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "checked-global",
+          "lookups": 0,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "receiver-flags",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "owned-string-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "copied-callable-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "record-field",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        },
+        {
+          "lookup_case": "nested-projection",
+          "lookups": 2,
+          "reads": 1,
+          "reuse_enabled": 0
+        }
+      ],
+      "normalized_stdout": "[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"plain-number\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"null-owner\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"symbol-vector-growth\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"new-shadow-binding\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"located-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"checked-global\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":1}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":1}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"owned-string-field\",\"type\":3,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"copied-callable-field\",\"type\":9,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"record-field\",\"type\":6,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"nested-projection\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ array_push:91:13\n  variable: \"array_push\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"declared-array-push-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ scalar:91:13\n  variable: \"scalar\"\n  value: 8\n  scope: \"read_scope\"\n\n{\"case\":\"wrong-receiver\",\"type\":12,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"checked-function-fallback\",\"type\":12,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"imported-enum-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"imported-literal-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n{\"case\":\"literal-receiver-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"read_scope\"\n\n{\"case\":\"carrier-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"plain-number\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"null-owner\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"symbol-vector-growth\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"new-shadow-binding\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"located-fallback\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"checked-global\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":0,\"continue\":1}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"receiver-flags\",\"type\":6,\"return\":1,\"break\":1,\"continue\":1}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"owned-string-field\",\"type\":3,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"copied-callable-field\",\"type\":9,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"record-field\",\"type\":6,\"return\":0,\"break\":0,\"continue\":0}\n[TRACE] CLOCK VAR_READ receiver:91:13\n  variable: \"receiver\"\n  value: (unknown)\n  scope: \"(global)\"\n\n{\"case\":\"nested-projection\",\"type\":0,\"return\":0,\"break\":0,\"continue\":0}\nI preserve my prebound receiver values, flags, traces and wrapper state.",
+      "stderr_sha256": "26c2850e8f25b2c87571d31aec072c60dff7e743696a52a55c19e796ac636dc4",
+      "trace_lines": 41
+    }
+  },
+  "candidate_qualification": false
+}

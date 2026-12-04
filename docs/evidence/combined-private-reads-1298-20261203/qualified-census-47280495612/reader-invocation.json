@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "python3",
+    "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203/docs/evidence/combined-private-reads-1298-20261203/read-combined-census.py",
+    "--archive",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-census-run-47280495612/15816205778.zip",
+    "--metadata",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-census-run-47280495612/metadata.json",
+    "--job",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-census-run-47280495612/job.json",
+    "--repo",
+    "/home/jkh/.worktrees/nanolang/combined-private-reads-1298-20261203",
+    "--out",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/combined-census-run-47280495612/reader-positive.json",
+    "--observer",
+    "b8cecb66be79dad89d25afa03fb301941776a5cd",
+    "--run",
+    "47280495612",
+    "--job-id",
+    "144864636361",
+    "--platform",
+    "darwin",
+    "--product",
+    "6da08eace402a19ebac72a3ea5d5fe3260b1d6a4"
+  ],
+  "environment": {
+    "GIT_NO_REPLACE_OBJECTS": "1"
+  },
+  "source_review": "approve",
+  "frozen_assertions": 140,
+  "exact_current_wrapper_hash_verified": true,
+  "publisher_git_pin_verified": true,
+  "reader_git_pin_verified": true,
+  "identity_base_byte_reversal_verified": true,
+  "review_hash_advisory_interpretation": "I compare current wrapper to its preparation hash,and the reversed identity base to the distinct frozen receiver wrapper."
+}
