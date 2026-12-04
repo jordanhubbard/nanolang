@@ -1,0 +1,112 @@
+{
+  "observer": "3c910b2d4112a923ba109fd25df77b00c9f59fdb",
+  "product": "9a4af6f58cf0c12ae0a5612db312996b2ef3a646",
+  "source_match": true,
+  "tools_match": true,
+  "all_three_original_prefixes_present": true,
+  "actual_provider_statuses": {
+    "heap-roots/nano-record-map-heap-qq2v0xk1": {
+      "statuses": {
+        "heap": 0,
+        "heap_cycles": 0,
+        "value": 1
+      },
+      "compiler_stderr": "src/nanovm/value.c:5:9: error: \u2018_POSIX_C_SOURCE\u2019 redefined [-Werror]\n    5 | #define _POSIX_C_SOURCE 200809L  /* For strdup() */\n      |         ^~~~~~~~~~~~~~~\nIn file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,\n                 from /usr/include/stdlib.h:26,\n                 from ./tests/nanoisa/record_array_alloc.h:3,\n                 from <command-line>:\n/usr/include/features.h:319:10: note: this is the location of the previous definition\n  319 | # define _POSIX_C_SOURCE        202405L\n      |          ^~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+      "selection": {
+        "cc": [
+          "cc"
+        ],
+        "flags": [
+          "-std=c11",
+          "-D_DEFAULT_SOURCE",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME",
+          "-DNANO_RECORD_MAP_PRIVATE_HEAP",
+          "-Isrc"
+        ],
+        "providers": [
+          "src/nanovm/heap.c",
+          "src/nanovm/heap_cycles.c",
+          "src/nanovm/value.c",
+          "src/nanoisa/isa.c"
+        ]
+      }
+    },
+    "heap-roots/nano-record-map-ordinary-heap-4z56c5vj": {
+      "statuses": {
+        "heap": 0,
+        "heap_cycles": 0,
+        "value": 1
+      },
+      "compiler_stderr": "src/nanovm/value.c:5:9: error: \u2018_POSIX_C_SOURCE\u2019 redefined [-Werror]\n    5 | #define _POSIX_C_SOURCE 200809L  /* For strdup() */\n      |         ^~~~~~~~~~~~~~~\nIn file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,\n                 from /usr/include/stdlib.h:26,\n                 from ./tests/nanoisa/record_array_alloc.h:3,\n                 from <command-line>:\n/usr/include/features.h:319:10: note: this is the location of the previous definition\n  319 | # define _POSIX_C_SOURCE        202405L\n      |          ^~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+      "selection": {
+        "cc": [
+          "cc"
+        ],
+        "flags": [
+          "-std=c11",
+          "-D_DEFAULT_SOURCE",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-DNANO_RECORD_MAP_PRIVATE_RUNTIME",
+          "-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME",
+          "-DNANO_RECORD_MAP_PRIVATE_HEAP",
+          "-Isrc"
+        ],
+        "providers": [
+          "src/nanovm/heap.c",
+          "src/nanovm/heap_cycles.c",
+          "src/nanovm/value.c",
+          "src/nanoisa/isa.c"
+        ]
+      }
+    },
+    "heap-roots/nano-record-map-string-heap-84k75qk1": {
+      "statuses": {
+        "heap": 0,
+        "heap_cycles": 0,
+        "value": 1
+      },
+      "compiler_stderr": "src/nanovm/value.c:5:9: error: \u2018_POSIX_C_SOURCE\u2019 redefined [-Werror]\n    5 | #define _POSIX_C_SOURCE 200809L  /* For strdup() */\n      |         ^~~~~~~~~~~~~~~\nIn file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,\n                 from /usr/include/stdlib.h:26,\n                 from ./tests/nanoisa/record_array_alloc.h:3,\n                 from <command-line>:\n/usr/include/features.h:319:10: note: this is the location of the previous definition\n  319 | # define _POSIX_C_SOURCE        202405L\n      |          ^~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+      "selection": {
+        "cc": [
+          "cc"
+        ],
+        "flags": [
+          "-std=c11",
+          "-D_DEFAULT_SOURCE",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-DNANO_RECORD_MAP_PRIVATE_RUNTIME",
+          "-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME",
+          "-DNANO_RECORD_MAP_PRIVATE_HEAP",
+          "-Isrc"
+        ],
+        "providers": [
+          "src/nanovm/heap.c",
+          "src/nanovm/heap_cycles.c",
+          "src/nanovm/value.c",
+          "src/nanoisa/isa.c"
+        ]
+      }
+    }
+  },
+  "earlier_first_provider_claim_corrected": true,
+  "diagnosis": "I observe the value.c default redefining the already selected POSIX feature macro; the two earlier providers compile.",
+  "qualification": false,
+  "release_accepted": false,
+  "compiler": "x86_64-linux-gnu-gcc-15 (Ubuntu 15.2.0-16ubuntu1) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "compiler_argv": [
+    "cc"
+  ]
+}

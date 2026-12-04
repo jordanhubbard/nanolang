@@ -1,0 +1,10 @@
+clang -Wall -Wextra -Werror -std=c99 -g -O3 -ftree-vectorize -fPIC -Isrc -D_GNU_SOURCE  -UNDEBUG -ffunction-sections -fdata-sections -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+	tests/test_eval_record_fields.c src/env.c src/eval/carrier_runtime.c src/runtime/gc.c src/runtime/dyn_array.c src/runtime/gc_struct.c src/runtime/nl_string.c src/utf8.c \
+	-o obj/test_eval_record_fields -Xlinker --gc-sections -lm -lcrypto -lffi
+ASAN_OPTIONS=detect_leaks=1 obj/test_eval_record_fields
+I require a checked integer at a byte record field.
+I require a checked integer at a byte record field.
+Error: Struct 'Identity' has no field 'absent'
+Error: Struct 'Identity' has no field ''
+I perform 2000 actual record lookups with 2000 exact-name comparisons.
+I retain ordered record lookup, byte context/refusals and owned STRING reads.

@@ -1,0 +1,11 @@
+{
+  "head": "f41f3f5f1c",
+  "workflow": ".github/workflows/string-builtin-operands.yml",
+  "linux_run": 47238776747,
+  "darwin_run": 47238779161,
+  "pr": 1340,
+  "workflow_changed": false,
+  "normal_index_coverage_only": true,
+  "strict_fixture_evidence_accepted_by_reference": "22aa58b7f5c/run47231697565",
+  "accepted": false
+}

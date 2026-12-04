@@ -1,0 +1,7 @@
+{
+  "header_before": "202405L",
+  "expected_after": "202405L",
+  "linux_202405_header_path_exercised": true,
+  "libc_version": "glibc 2.43",
+  "probes_are_preprocessing_only": true
+}

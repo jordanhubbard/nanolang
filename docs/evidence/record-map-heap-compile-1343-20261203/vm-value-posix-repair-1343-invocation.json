@@ -1,0 +1,47 @@
+{
+  "kind": "vm-value-posix-repair-1343",
+  "cwd": "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+  "head": "9f1be15efefb505fca448040f898103ff5f3eb84",
+  "started_at": "2026-12-04T02:21:06.625285+00:00",
+  "seconds": 125.1669110369985,
+  "pid": 496408,
+  "exit_code": 0,
+  "timed_out": false,
+  "prompt_sha256": "2a9690656f00d29012fdb379f02ed31a55ca88669b21d17612a162aceaa1be82",
+  "schema_sha256": "12ebab12e14f161522eb92298a9b96c1657833416c23f9f390abb9bf76d84cc8",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "reviewed_source_sha256": {
+    "src/nanovm/value.c": "1213a823c61439c2950260d71a205bed7707130f456efbd24a01669d3175e8af",
+    ".github/workflows/record-map-heap-controls.yml": "ca64b8e68655ac6820c2770587ebe2badab14f1cf292a96a56c06e6b090af94f",
+    "Makefile.gnu": "48394968b0fb67c76e047015b7ba01d487d59e6470c811c9ab672e2727230f37",
+    "tests/test_record_map_heap.py": "ab8964dfaaaba9e9003d7db4aa3851e6421eecc762febde3efe7f4e040de2f00",
+    "tests/test_record_map_string_heap.py": "4821939748343250011b7148f9ddb2e65cf746de23725939717888717cb1c593",
+    "tests/test_record_map_ordinary_heap.py": "6df0e28363d5c796272971b6e231030583ab49812a344e4a251d9f0a4b8facac",
+    "tests/test_file_cyclic.py": "8b99083c1c339b7f572e429265ca07e12dd4677939d440c2da2a95c695b3c273",
+    "docs/evidence/record-map-heap-compile-1343-20261203/repair-proposal.md": "5dacc9dc98ef20bcb656c86f9601bc50a43ebeaf557c9c3ce93769648ae47eae",
+    "docs/evidence/record-map-heap-compile-1343-20261203/repair-source-controls.json": "702d5439ef77da6e4f08e3427c6c4e9387c9eeac75a7b7146cc98a6ccaf7d407",
+    "docs/evidence/record-map-heap-compile-1343-20261203/controls-workflow-source.json": "e03707baea46e089aea2ff5748d11526dd858a3643aa91ff5f38b178fa31fd34"
+  },
+  "source_before_sha256": {
+    "src/nanovm/value.c": "1213a823c61439c2950260d71a205bed7707130f456efbd24a01669d3175e8af",
+    ".github/workflows/record-map-heap-controls.yml": "ca64b8e68655ac6820c2770587ebe2badab14f1cf292a96a56c06e6b090af94f",
+    "Makefile.gnu": "48394968b0fb67c76e047015b7ba01d487d59e6470c811c9ab672e2727230f37",
+    "tests/test_record_map_heap.py": "ab8964dfaaaba9e9003d7db4aa3851e6421eecc762febde3efe7f4e040de2f00",
+    "tests/test_record_map_string_heap.py": "4821939748343250011b7148f9ddb2e65cf746de23725939717888717cb1c593",
+    "tests/test_record_map_ordinary_heap.py": "6df0e28363d5c796272971b6e231030583ab49812a344e4a251d9f0a4b8facac",
+    "tests/test_file_cyclic.py": "8b99083c1c339b7f572e429265ca07e12dd4677939d440c2da2a95c695b3c273",
+    "docs/evidence/record-map-heap-compile-1343-20261203/repair-proposal.md": "5dacc9dc98ef20bcb656c86f9601bc50a43ebeaf557c9c3ce93769648ae47eae",
+    "docs/evidence/record-map-heap-compile-1343-20261203/repair-source-controls.json": "702d5439ef77da6e4f08e3427c6c4e9387c9eeac75a7b7146cc98a6ccaf7d407",
+    "docs/evidence/record-map-heap-compile-1343-20261203/controls-workflow-source.json": "e03707baea46e089aea2ff5748d11526dd858a3643aa91ff5f38b178fa31fd34"
+  },
+  "sources_unchanged": true
+}

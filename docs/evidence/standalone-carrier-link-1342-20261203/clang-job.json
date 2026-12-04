@@ -1,0 +1,27 @@
+{
+  "id": 144724647279,
+  "run_id": 47238776747,
+  "workflow_name": "Cached string builtin operand diagnosis",
+  "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+  "run_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/runs/47238776747",
+  "run_attempt": 1,
+  "node_id": "CR_kwDOP5bOts8AAAAhskLdbw",
+  "head_sha": "f41f3f5f1c89685912de6041b40111c82d01acca",
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/jobs/144724647279",
+  "html_url": "https://github.com/jordanhubbard/nanolang/actions/runs/47238776747/job/144724647279",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-04T00:48:57Z",
+  "started_at": "2026-12-04T00:48:59Z",
+  "completed_at": "2026-12-04T01:02:20Z",
+  "name": "Seed string operands, VM and C AOT (clang)",
+  "steps": [],
+  "check_run_url": "https://api.github.com/repos/jordanhubbard/nanolang/check-runs/144724647279",
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "runner_id": 1000243704,
+  "runner_name": "GitHub Actions 1000243704",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions"
+}

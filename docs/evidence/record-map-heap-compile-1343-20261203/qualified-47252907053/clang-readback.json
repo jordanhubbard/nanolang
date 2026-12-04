@@ -1,0 +1,1101 @@
+{
+  "accepted_component": true,
+  "accepted_release": false,
+  "accepted_full_platform": false,
+  "source": "675bce594d77ca485ab47c5f7c30b751bb4c919b",
+  "run": 47252907053,
+  "role": "clang",
+  "job": 144772879701,
+  "artifact": 15802989665,
+  "run_attempt": 1,
+  "step_statuses": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Require my hosted worker",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install my original Linux prerequisites",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Select my original verified capture assembler",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install my original Darwin prerequisites",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Select my original Darwin compiler and SDK",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Bind my exact original source and compiler",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute the three unchanged original heap tests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Observe my original default and selected feature macros",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute my original test-env-symbol-index",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute my original test-eval",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute my original test-eval-record-fields-sanitizers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute my original test-eval-bstring-sanitizers",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute my original test-nanovm",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute my original test-record-map-heap",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute my original test-record-map-string-heap",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Execute my original test-record-map-ordinary-heap",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Preserve my original temporary compiler evidence and source guards",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Retain my complete fixture controls and any refusal",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "vm_passed_and_total": 569591,
+  "heap_assertions": {
+    "/tmp/nano-record-map-heap-8aiidbcd": 10318,
+    "/tmp/nano-record-map-heap-bho9aio3": 10318,
+    "/tmp/nano-record-map-string-heap-cdfpfd2p": 543,
+    "/tmp/nano-record-map-string-heap-v5_xwkzs": 543,
+    "/tmp/nano-record-map-ordinary-heap-gphljf0w": 4445,
+    "/tmp/nano-record-map-ordinary-heap-q_fjue9_": 4445
+  },
+  "debug_companions": {
+    "/tmp/nano-record-map-heap-8aiidbcd": [],
+    "/tmp/nano-record-map-heap-bho9aio3": [],
+    "/tmp/nano-record-map-string-heap-cdfpfd2p": [],
+    "/tmp/nano-record-map-string-heap-v5_xwkzs": [],
+    "/tmp/nano-record-map-ordinary-heap-gphljf0w": [],
+    "/tmp/nano-record-map-ordinary-heap-q_fjue9_": []
+  },
+  "debug_companions_identity_only": true,
+  "required_hosted_workspace_assumption": "/home/runner/work/nanolang/nanolang",
+  "zip_bytes": 9615741,
+  "zip_members": 237,
+  "zip_sha256": "sha256:4cb78c01ce4ecce283e3b7598cf4eb58c022e51db10637ec0a865db4e5af8b9e",
+  "member_manifest": {
+    "after.json": {
+      "bytes": 376466,
+      "sha256": "de95eb2f96a456a86630ddf115fc81c6441bd5673291f6046ad45d76aeb3f056"
+    },
+    "before.json": {
+      "bytes": 379095,
+      "sha256": "8bea23f6189b58858d702b9eb1554274c4b817664e155af8c1066a73a9dfbc0e"
+    },
+    "default.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "default.stdout": {
+      "bytes": 32551,
+      "sha256": "f6b30e47be8425fde3d33c79e8cbd7aa85c4ccef91a69c11dda204eb8fa8036e"
+    },
+    "executed-workflow.yml": {
+      "bytes": 15177,
+      "sha256": "1cac762ff199159cffd81293d893a2bb2fe20ff8bf4a3b4b5c72105756b650f6"
+    },
+    "feature-probe-summary.json": {
+      "bytes": 183,
+      "sha256": "5ece16cbb4addc1ed3793fc0e4c3a4e68c313ea8d07a5436993e70b02ddd3b95"
+    },
+    "feature-probes.json": {
+      "bytes": 1280,
+      "sha256": "9576445864f99e21ae92e66562d4669100d815601166481c625b103dacf45b9c"
+    },
+    "header-after.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "header-after.stdout": {
+      "bytes": 37024,
+      "sha256": "edab1f337dfd444c82158ba7e0c0d8100c830a8586f8cf1b5148afc829eb633a"
+    },
+    "header-before.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "header-before.stdout": {
+      "bytes": 29440,
+      "sha256": "935fb3c3295f58175304d7876aa06a624fd007f965ab2e154ba34b542f1cc5b3"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/harness-build-command.txt": {
+      "bytes": 509,
+      "sha256": "5c73a0d053d6a9baf521f40b99d3ace556a1393bbdcdcc8a69c0e869fb1568e4"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/harness-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/harness-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/harness-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap": {
+      "bytes": 222096,
+      "sha256": "35c082a31cd1c52634539fc84ec3677df56b23c2bc7e29681932c9e26b9e102e"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-build-command.txt": {
+      "bytes": 375,
+      "sha256": "5420b54fc060f702a4a0336e673089ba1f0f6a3ae0a6d9fe0aaf2715c50c6644"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-run-command.txt": {
+      "bytes": 40,
+      "sha256": "4aae51da438f40a346fde7627c342be22c9240d3fa3282a9fbd38c6de8f9b49b"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-run-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-run-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-whitebox.c": {
+      "bytes": 170,
+      "sha256": "8352e5902fb425baf8fb3460147988f497150b9f99dfd68ef0287a9137671fa7"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap.o": {
+      "bytes": 128720,
+      "sha256": "07e69c961a5448a2670ebc5a5ed17abd2461226a242b89672c5f65c7df62c900"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap-run-stdout.log": {
+      "bytes": 238,
+      "sha256": "74a15ed317cdf9f9ed331d2fe12c0df21a93435876bc718f88d184770d9f4c28"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap_cycles-build-command.txt": {
+      "bytes": 356,
+      "sha256": "65da301237ff1ef5011d014f379b8f97970044217e18e722d441ebc61a1db403"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap_cycles-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap_cycles-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap_cycles-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/heap_cycles.o": {
+      "bytes": 37328,
+      "sha256": "6bdfc272ae07fd919c2495b9f2fc1704846e2b5f61ed2a5c512017b2cbd03500"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/isa-build-command.txt": {
+      "bytes": 341,
+      "sha256": "5beea7f745eeaf04bb3afb92e726b8801ffc3bf1adf16f2588c1e7255bf7a13c"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/isa-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/isa-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/isa-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/selection.json": {
+      "bytes": 526,
+      "sha256": "da9ee3b0ded6f70e82c4a7e2620e37c7b54840d2e71e7b92cb11dfef119d8d2e"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/isa.o": {
+      "bytes": 50136,
+      "sha256": "1c976d31a55dfc068b4642dd58899bb62e858d867316be731d9efbc013b2f03f"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/value-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/value-build-command.txt": {
+      "bytes": 344,
+      "sha256": "c41eed28b4bbbe00b68f3d5894bbd2a20e1357dc2b55e37bb67f43f35068c54e"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/value-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/value-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-8aiidbcd/value.o": {
+      "bytes": 28192,
+      "sha256": "82f71d24d95946cde97e5d924ff83e89f1155e93f2231828300bb505bfa5a85a"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/harness-build-command.txt": {
+      "bytes": 428,
+      "sha256": "8e74081eb81a6e5e8bf164c728f3672e373caca6986524a840babafc01ad76be"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/harness-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/harness-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/harness-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap": {
+      "bytes": 222104,
+      "sha256": "a69cb6e5cd4a7e8c8c68b27804a86be21a5505b37a06f06c454f124d7689821f"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-build-command.txt": {
+      "bytes": 294,
+      "sha256": "e5199756b11891ec60145a5520f4f7e85a0b3d1ccba0d08a574ad5af313f1a93"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-run-command.txt": {
+      "bytes": 40,
+      "sha256": "99be441b23b93458fb2a8141845387a882407d14e08d739ee7d484d780402a7b"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-run-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-run-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-run-stdout.log": {
+      "bytes": 238,
+      "sha256": "74a15ed317cdf9f9ed331d2fe12c0df21a93435876bc718f88d184770d9f4c28"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap-whitebox.c": {
+      "bytes": 170,
+      "sha256": "8352e5902fb425baf8fb3460147988f497150b9f99dfd68ef0287a9137671fa7"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap.o": {
+      "bytes": 128720,
+      "sha256": "80294983684416a66a5261740028bf880b56092da18caee2b233ae3d00a9dd8c"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap_cycles-build-command.txt": {
+      "bytes": 275,
+      "sha256": "10744ab0256f651f0368ecc983e12c8c13f0b1467a8f76e2de234a539411ba0c"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap_cycles-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap_cycles-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap_cycles-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/heap_cycles.o": {
+      "bytes": 37328,
+      "sha256": "6bdfc272ae07fd919c2495b9f2fc1704846e2b5f61ed2a5c512017b2cbd03500"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/isa-build-command.txt": {
+      "bytes": 260,
+      "sha256": "ec82f0bd48e885126153186dedb12cde140f475e5bbaed5579590eb5f11b1602"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/isa-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/isa-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/isa-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/isa.o": {
+      "bytes": 50136,
+      "sha256": "1c976d31a55dfc068b4642dd58899bb62e858d867316be731d9efbc013b2f03f"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/selection.json": {
+      "bytes": 375,
+      "sha256": "8e6b066af2304d060d2d7f17ecbb39c59551553ffeba48f2d4a9f46ecc8b9673"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/value-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/value-build-command.txt": {
+      "bytes": 263,
+      "sha256": "80373548d3a0d367f3be821a9285446bd032abe43346a75f57477a377eaf927d"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/value-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/value.o": {
+      "bytes": 28192,
+      "sha256": "82f71d24d95946cde97e5d924ff83e89f1155e93f2231828300bb505bfa5a85a"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/harness-build-command.txt": {
+      "bytes": 597,
+      "sha256": "49201eba3da6744fe5f64477f5509b8fe0182107e3464dea3bb839e194ea8997"
+    },
+    "heap-roots/nano-record-map-heap-bho9aio3/value-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/harness-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/harness-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/harness-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap": {
+      "bytes": 222376,
+      "sha256": "3f2d945fec68d7b9b777185ef24a26e0c9d7c7ca0384c0402a98a7c5af2796f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-build-command.txt": {
+      "bytes": 427,
+      "sha256": "bc73e5c57136ecbf19971f588f596cff3a55112a3715ec6502cb554a912f80de"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-run-command.txt": {
+      "bytes": 49,
+      "sha256": "189e1651bf8d9d617b427877a77bc58d9b03db641eba8fe60ca5c374452dbb43"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-run-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-run-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-run-stdout.log": {
+      "bytes": 70,
+      "sha256": "f6a0359b9837ebe7ed58dc380d94753a7bfb9e0587c97fd36f683ffff6480ab9"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap-whitebox.c": {
+      "bytes": 170,
+      "sha256": "8352e5902fb425baf8fb3460147988f497150b9f99dfd68ef0287a9137671fa7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap.o": {
+      "bytes": 133160,
+      "sha256": "1903615ab6bef1c220ba68a2c552abde78451d7312edf729586ca5f8b6990444"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap_cycles-build-command.txt": {
+      "bytes": 399,
+      "sha256": "829d622a31ee379576edfd3bb5162027d5ce3b10c061282d4cf221f20720d43d"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap_cycles-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap_cycles-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap_cycles-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/heap_cycles.o": {
+      "bytes": 37328,
+      "sha256": "6bdfc272ae07fd919c2495b9f2fc1704846e2b5f61ed2a5c512017b2cbd03500"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/isa-build-command.txt": {
+      "bytes": 384,
+      "sha256": "94682f210130d825b94e5f07c96427f91ef4899ec9dc319d53c07b2ce3fbb879"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/isa-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/isa-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/isa-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/isa.o": {
+      "bytes": 50136,
+      "sha256": "1c976d31a55dfc068b4642dd58899bb62e858d867316be731d9efbc013b2f03f"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/selection.json": {
+      "bytes": 567,
+      "sha256": "a463407d855daee3d6573c28a8818ceda3ce037b1d4ac53cb1179c16aac1877f"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/value-build-command.txt": {
+      "bytes": 387,
+      "sha256": "06662f7087af1b3242a17a6bd357877a314d6079a4b3723cffe58295c8d8df6b"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/value-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/value-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/value-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-gphljf0w/value.o": {
+      "bytes": 28192,
+      "sha256": "82f71d24d95946cde97e5d924ff83e89f1155e93f2231828300bb505bfa5a85a"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/harness-build-command.txt": {
+      "bytes": 516,
+      "sha256": "6a8f13c96d14d6b4c1e2d486428abc4e108fcae8983af98e6381a72fd610c273"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/harness-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/harness-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/harness-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-build-command.txt": {
+      "bytes": 346,
+      "sha256": "239d931bfce9bec8017465d8dcdadde5be71c0959076066b023e2e1f3c377b03"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap": {
+      "bytes": 222384,
+      "sha256": "5ce6b0abd921a0a176a44d813050c28fa676d14fdb888424bb15c7695ae76110"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-run-command.txt": {
+      "bytes": 49,
+      "sha256": "5f17189821577d0c065fbc3b0b351038f3776c791411ab07ae7e9526380f8c75"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-run-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-run-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-run-stdout.log": {
+      "bytes": 70,
+      "sha256": "f6a0359b9837ebe7ed58dc380d94753a7bfb9e0587c97fd36f683ffff6480ab9"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap-whitebox.c": {
+      "bytes": 170,
+      "sha256": "8352e5902fb425baf8fb3460147988f497150b9f99dfd68ef0287a9137671fa7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap.o": {
+      "bytes": 133160,
+      "sha256": "7471c19f7a20df57897c288e56d1516e64bc133c8e4c575687e9b2daee89ca7d"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap_cycles-build-command.txt": {
+      "bytes": 318,
+      "sha256": "a827757b6fa17eed500fae588373864ce3eadf2a00a92beb692c5efb9c7d3832"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap_cycles-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap_cycles-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap_cycles-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/heap_cycles.o": {
+      "bytes": 37328,
+      "sha256": "6bdfc272ae07fd919c2495b9f2fc1704846e2b5f61ed2a5c512017b2cbd03500"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/isa-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/isa-build-command.txt": {
+      "bytes": 303,
+      "sha256": "53c92524e494960b322ede767306648ed623ed3bcb3ca8a01e00fb4f66a4e2a0"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/isa-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/isa-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/selection.json": {
+      "bytes": 416,
+      "sha256": "f0173767aa2f82ef192b09ea2be71ba8e8de610a56a7c2f9c2ddbf78500b3f35"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/isa.o": {
+      "bytes": 50136,
+      "sha256": "1c976d31a55dfc068b4642dd58899bb62e858d867316be731d9efbc013b2f03f"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/value-build-command.txt": {
+      "bytes": 306,
+      "sha256": "913983ad85edad909c76d3920f270a2425ea20f8dc0ff363cfd6bae5ab31bd1f"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/value-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/value-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/value-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-ordinary-heap-q_fjue9_/value.o": {
+      "bytes": 28192,
+      "sha256": "82f71d24d95946cde97e5d924ff83e89f1155e93f2231828300bb505bfa5a85a"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/harness-build-command.txt": {
+      "bytes": 585,
+      "sha256": "9cab935a0f47a34a28729d6e4f878e167f6aeee28bc88ee37d92057294d7b26e"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/harness-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/harness-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/harness-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap": {
+      "bytes": 228376,
+      "sha256": "4c0347c2af3088d0aede345083492984d58ef4e81de3c7b27ca72f6474c05641"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-build-command.txt": {
+      "bytes": 423,
+      "sha256": "0dd554fb11be03c6696de8bbcd19232a4a20ce82fed279cdc1aa698c5f6b96b0"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-run-command.txt": {
+      "bytes": 47,
+      "sha256": "ca929f7385ab46518438e722c0cc7c925d6c03e629e1504f39ce044e6c7a346c"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-run-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-run-stdout.log": {
+      "bytes": 73,
+      "sha256": "ad79ac05a03735c9d156a4e8c983bfc357a1c26cb57794dcb1262229783d699d"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-run-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap-whitebox.c": {
+      "bytes": 170,
+      "sha256": "8352e5902fb425baf8fb3460147988f497150b9f99dfd68ef0287a9137671fa7"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap.o": {
+      "bytes": 133152,
+      "sha256": "e369a0d2f58aa51428d65a32a9808c9751fa7cd4d6b335e6910ccaf614ea7bc4"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap_cycles-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap_cycles-build-command.txt": {
+      "bytes": 397,
+      "sha256": "9142a921cc8d0396c817d6c1f3fe0cee949b273fb800b210e173726de285e954"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap_cycles-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap_cycles-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/isa-build-command.txt": {
+      "bytes": 382,
+      "sha256": "84a4925b49e1c8185da295322a045a5fb7f0b2295a636128435abdeab817663f"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/heap_cycles.o": {
+      "bytes": 37328,
+      "sha256": "6bdfc272ae07fd919c2495b9f2fc1704846e2b5f61ed2a5c512017b2cbd03500"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/isa-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/isa-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/isa-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/isa.o": {
+      "bytes": 50136,
+      "sha256": "1c976d31a55dfc068b4642dd58899bb62e858d867316be731d9efbc013b2f03f"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/selection.json": {
+      "bytes": 567,
+      "sha256": "a463407d855daee3d6573c28a8818ceda3ce037b1d4ac53cb1179c16aac1877f"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/value-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/value-build-command.txt": {
+      "bytes": 385,
+      "sha256": "1aa929ae8f59cfb37b0b2e5bb519e14eefac01c6a499ecfeb6583d4781f72334"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/value-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/value-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-cdfpfd2p/value.o": {
+      "bytes": 28192,
+      "sha256": "82f71d24d95946cde97e5d924ff83e89f1155e93f2231828300bb505bfa5a85a"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/harness-build-command.txt": {
+      "bytes": 504,
+      "sha256": "5f9dbed763fa135d63ea6b615c3dc7abcf2fdb459517056d302aeb9da3d4447a"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/harness-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/harness-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/harness-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap": {
+      "bytes": 228384,
+      "sha256": "da9b4776b5e91f484d67ad8d29410706dbd36bffa9a20317a140a92e45569059"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-build-command.txt": {
+      "bytes": 342,
+      "sha256": "203635e2fe24f26acc0e90a0d62af552e77e15b57db8945b7ce5af9b5c88a706"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-run-command.txt": {
+      "bytes": 47,
+      "sha256": "921dcf068750ba8d00fba386ab28ca444ffca5666030232f430e4d26c6047a26"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-run-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-run-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-run-stdout.log": {
+      "bytes": 73,
+      "sha256": "ad79ac05a03735c9d156a4e8c983bfc357a1c26cb57794dcb1262229783d699d"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap-whitebox.c": {
+      "bytes": 170,
+      "sha256": "8352e5902fb425baf8fb3460147988f497150b9f99dfd68ef0287a9137671fa7"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap.o": {
+      "bytes": 133152,
+      "sha256": "b2801cd059e25043972914aa6d4c18a0993ee9d78c0a22810041b1b88fd4ec20"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap_cycles-build-command.txt": {
+      "bytes": 316,
+      "sha256": "0ffd6b256e205b8830060a839a50d51a9a711bf877a11c63f1b824d3b43d10c2"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap_cycles-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap_cycles-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap_cycles-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/heap_cycles.o": {
+      "bytes": 37328,
+      "sha256": "6bdfc272ae07fd919c2495b9f2fc1704846e2b5f61ed2a5c512017b2cbd03500"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/isa-build-command.txt": {
+      "bytes": 301,
+      "sha256": "68da62f787abd0fedd217ceee2509e46f3b6d25de9e0ce4e021f1dd7206ab03d"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/isa-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/isa-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/isa-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/isa.o": {
+      "bytes": 50136,
+      "sha256": "1c976d31a55dfc068b4642dd58899bb62e858d867316be731d9efbc013b2f03f"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/selection.json": {
+      "bytes": 416,
+      "sha256": "f0173767aa2f82ef192b09ea2be71ba8e8de610a56a7c2f9c2ddbf78500b3f35"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/value-build-command.txt": {
+      "bytes": 304,
+      "sha256": "67e150a26c0154c95659e8e65450405ad87233a3eaee75584740d90cef809523"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/value-build-status.json": {
+      "bytes": 181,
+      "sha256": "c1d2fe7712e97c4bfe9f203f46a10b4163de79a5feddac0a6e0003b00cd613f7"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/value-build-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/value-build-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "heap-roots/nano-record-map-string-heap-v5_xwkzs/value.o": {
+      "bytes": 28192,
+      "sha256": "82f71d24d95946cde97e5d924ff83e89f1155e93f2231828300bb505bfa5a85a"
+    },
+    "images/test_env_symbol_index": {
+      "bytes": 14116440,
+      "sha256": "816da532dbe704988ca5ce6ffefb00fc0f523942689bc99fad36ea4436938a5a"
+    },
+    "images/test_env_symbol_index.nm": {
+      "bytes": 107723,
+      "sha256": "3e69b8c62b2c2726ad261990f44668a43e353d6d0ca25b9095695d283cc51bcd"
+    },
+    "images/test_env_symbol_index.nm.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "images/test_eval_bstring": {
+      "bytes": 10989808,
+      "sha256": "e115974633be73eb2d2c956229365606da6f34f6076ab4a100c48c1054bd8208"
+    },
+    "images/test_eval_bstring.nm": {
+      "bytes": 300069,
+      "sha256": "b886c6b19b56fb99f67987c90c0d2ee8ed8ea4e952fef039334ca7aa7b8948a7"
+    },
+    "images/test_eval_bstring.nm.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "images/test_eval_record_fields": {
+      "bytes": 11060680,
+      "sha256": "a7608089e16321c287f9d9b15e94c22025c0e1135ccc6c3b1a53d026eafff08e"
+    },
+    "images/test_eval_record_fields.nm": {
+      "bytes": 300017,
+      "sha256": "30c5f0af0de16e3bddc2669beb92a832754c044bc6fb5c871269d3a444bf10b0"
+    },
+    "images/test_eval_record_fields.nm.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "images/value.o": {
+      "bytes": 29360,
+      "sha256": "3c351074740b037245c992213ca06779b5a57f92b8d823cf9ed9865a5ef2fa60"
+    },
+    "images/value.o.nm": {
+      "bytes": 1417,
+      "sha256": "a8177891c916a711fcb009eaf1fc98a8e898e9d88bc94a6dda5ebc3b745560ba"
+    },
+    "images/value.o.nm.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "linux-capture-identity.json": {
+      "bytes": 134,
+      "sha256": "f0decd5ee0cbde1f5674c9407120f46066b2ae9b3b2ec8e109b1b778a87c5718"
+    },
+    "linux-capture.json": {
+      "bytes": 2522,
+      "sha256": "90befa03f51c126cc746f530606c64a29aedb26e5a8013c3c54f2c1fa101c362"
+    },
+    "provisioned-obj/build_bootstrap/schema.stamp": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original-fixtures.log": {
+      "bytes": 68338,
+      "sha256": "cf214e4af6393a171f5a0738c0b1d6b0b535756e75fcbe21430125876821795d"
+    },
+    "provisioned-obj/cJSON.d": {
+      "bytes": 50,
+      "sha256": "c38b50b6016ebdd81cff96430270ba9f15734037d05c62793355eee2a0aa8e86"
+    },
+    "provisioned-obj/cJSON.o": {
+      "bytes": 122296,
+      "sha256": "6383c2b23578150e22ed46f9ab55a8c047a1b2590f5723eb6fc7bccb9004525e"
+    },
+    "provisioned-obj/runtime/ffi_loader.d": {
+      "bytes": 169,
+      "sha256": "9d16921121cb51a5df9e9898caa44b0e32bbf66d065ae35add25db972a5ac5b8"
+    },
+    "provisioned-obj/runtime/ffi_loader.o": {
+      "bytes": 39880,
+      "sha256": "cea5ae430aebb40147642d5bb3ee04363922b7ae151ad91b7065d5daebef04df"
+    },
+    "provisioned-obj/runtime/module_build_dir.d": {
+      "bytes": 130,
+      "sha256": "df9cae03db827b466b5b2889de4f97e700c0fad60f8b148c5e661bd0b2f39d8d"
+    },
+    "provisioned-obj/runtime/module_build_dir.o": {
+      "bytes": 13496,
+      "sha256": "f99ef801105ab95d8c2b50dc7e3b3bc41f1dd8add38c80346307142ba06226d0"
+    },
+    "provisioned-obj/test_module_generation_probe": {
+      "bytes": 714312,
+      "sha256": "29ef6c4f4c3185739281e7523552ad9a0722ba08fde1536922292c7446db986f"
+    },
+    "provisioned-obj/utf8.d": {
+      "bytes": 46,
+      "sha256": "49cf37489a7db0853ed5aa7c61395c5461f766474d809140f0734242ab4ddb02"
+    },
+    "provisioned-objects.json": {
+      "bytes": 1305,
+      "sha256": "a370e93662f388697dd99ab6241794e798bb0c1df91419d315675965bc8a92ba"
+    },
+    "provisioned-obj/utf8.o": {
+      "bytes": 14400,
+      "sha256": "b425d8f6958887259cbae571b9357ddf16e0260bce3a60de7c048f76dd7735c8"
+    },
+    "selected-tools/cc": {
+      "bytes": 139968,
+      "sha256": "78e9dd2ccc9e88859b3a29109a44bfab00e3d6cb70f00f3daae063eed3d05251"
+    },
+    "selected-tools/nm": {
+      "bytes": 48712,
+      "sha256": "dcff0833163565369df70c02d2c6f90f16795da819c5b50783c2982b3873c644"
+    },
+    "selected-tools/python3": {
+      "bytes": 7468968,
+      "sha256": "be9a2a5eada8c89c1c399fdfb8397179e877c20d8db0739c802f726d4d0e69fd"
+    },
+    "selected.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "selected.stdout": {
+      "bytes": 32577,
+      "sha256": "7e8001d263b08be6e6b1e5a1d96c90c95b5c8a6a9f8af9c4953e326f579b05a8"
+    },
+    "test-env-symbol-index.log": {
+      "bytes": 23281,
+      "sha256": "006468fec2f8519c37b4e29aa16e2a76aeee0d42bd88f161ce9069e99e578b94"
+    },
+    "test-eval-record-fields-sanitizers.log": {
+      "bytes": 857,
+      "sha256": "62b0f62fab6e3b9cc72375da3f03192c2f114300f5953d40393be61eb779ec3d"
+    },
+    "test-eval-bstring-sanitizers.log": {
+      "bytes": 978,
+      "sha256": "efdb7e391d588bba1ac55cc83e8e58248d9f1b2e78942e509ec50d4d46600b80"
+    },
+    "test-eval.log": {
+      "bytes": 14374,
+      "sha256": "5bda00d55b882b1e9989dc76c3c8ba8c2c28857212edbc71c42147b5fb912cfa"
+    },
+    "test-nanovm.log": {
+      "bytes": 27106,
+      "sha256": "ba48f7208d872bfb38746241dad00b1ee96be22fef2fd09c2d34d97cedc0c0f8"
+    },
+    "test-record-map-heap.log": {
+      "bytes": 671,
+      "sha256": "71a9cfd1cc5c2fd28f68eabc021902924c93f622ef3646969afee53774a4eb18"
+    },
+    "test-record-map-ordinary-heap.log": {
+      "bytes": 540,
+      "sha256": "2669db8f7af2141fcb8d6792871a6f54580bbdf213322a4d34b18d3a6710ca98"
+    },
+    "test-record-map-string-heap.log": {
+      "bytes": 531,
+      "sha256": "5e87a9cc3c9f438f4f1a17d05edf18dc359d62184ac5c8a0b85c3d075e082d49"
+    },
+    "tests.log": {
+      "bytes": 972,
+      "sha256": "be384fd5fbf9680fa226e8cf3148bb08a170b41fd3e8017c8bde384d2028581e"
+    }
+  },
+  "source_hashes_compared": 3384,
+  "heap_modes": 6,
+  "supervised_commands": 36,
+  "linux_202405_header_path_exercised": true,
+  "darwin_standalone_leak_check_enabled": null,
+  "complete_tool_or_sdk_closure": false
+}

@@ -1,0 +1,668 @@
+{
+  "reader_sha256": "b8f1e2de2dbbdbaca79152a718c987f75ddc9567763ffb23529b55e19bd02d86",
+  "official_archive_sha256": "f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+  "specific_negative_cases": 23,
+  "cases": [
+    {
+      "case": "wrong-head",
+      "exit_code": 1,
+      "specific_refusal": "I require my exact product head.",
+      "changed_members": {},
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802464566.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-head/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-head/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-head/report.json"
+      ],
+      "archive_sha256": "f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "wrong-role",
+      "exit_code": 1,
+      "specific_refusal": "I require my successful original job and attempt.",
+      "changed_members": {},
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802464566.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-role/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-role/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-role/report.json"
+      ],
+      "archive_sha256": "f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "failed-job",
+      "exit_code": 1,
+      "specific_refusal": "I require my successful original job and attempt.",
+      "changed_members": {},
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802464566.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-job/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-job/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-job/report.json"
+      ],
+      "archive_sha256": "f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "missing-step",
+      "exit_code": 1,
+      "specific_refusal": "I require successful step: Execute my original test-nanovm",
+      "changed_members": {},
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802464566.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-step/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-step/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-step/report.json"
+      ],
+      "archive_sha256": "f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "incomplete-api-size",
+      "exit_code": 1,
+      "specific_refusal": "I require my complete API-bound archive.",
+      "changed_members": {},
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802464566.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/incomplete-api-size/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/incomplete-api-size/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/incomplete-api-size/report.json"
+      ],
+      "archive_sha256": "f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "wrong-workflow",
+      "exit_code": 1,
+      "specific_refusal": "I require my executed reviewed workflow and product.",
+      "changed_members": {
+        "executed-workflow.yml": {
+          "sha256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1",
+          "bytes": 8
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-workflow/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-workflow/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-workflow/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-workflow/report.json"
+      ],
+      "archive_sha256": "1df9856d61cee83bcace6fb7b7ad6a6400a2326e28d411ae17f08f479747e929",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "wrong-source",
+      "exit_code": 1,
+      "specific_refusal": "I require all Git-bound source hashes.",
+      "changed_members": {
+        "before.json": {
+          "sha256": "882ace49ca8b8253fb67fed97073f5f17e6a2f21926339d08975d21b979565d1",
+          "bytes": 379241
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-source/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-source/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-source/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-source/report.json"
+      ],
+      "archive_sha256": "b345d45698ef120400d3300b19002687634e516518c718c54761e480a78ba6be",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "wrong-tool",
+      "exit_code": 1,
+      "specific_refusal": "I require retained selected tool bytes: cc",
+      "changed_members": {
+        "selected-tools/cc": {
+          "sha256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1",
+          "bytes": 8
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-tool/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-tool/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-tool/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-tool/report.json"
+      ],
+      "archive_sha256": "bc51d3baddc3b8689d545983588cd1bd75cdcec0e155bd6d48d063632e7be8f7",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "missing-mode",
+      "exit_code": 1,
+      "specific_refusal": "I require six distinct original heap invocations.",
+      "changed_members": {
+        "after.json": {
+          "sha256": "c33a1a4ebe9e0091fb2141e324d30e03115fb0b2059115a2445a5c1b21eae323",
+          "bytes": 376417
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-mode/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-mode/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-mode/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-mode/report.json"
+      ],
+      "archive_sha256": "748cdead0bf90103b469aec41f3027656d48a38301bf9c797dc9ffadf7c84f5a",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "failed-supervision",
+      "exit_code": 1,
+      "specific_refusal": "I require original successful supervised commands.",
+      "changed_members": {
+        "heap-roots/nano-record-map-heap-g6e26wf6/value-build-status.json": {
+          "sha256": "67c6ba62bd2c0c9a3158aa9aaab077a2368f8cc21ef302a0a859dbab6e0efd4b",
+          "bytes": 180
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-supervision/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-supervision/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-supervision/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-supervision/report.json"
+      ],
+      "archive_sha256": "ffb4ae5a0bc26910561580e64e8e45779264f82d0ad4d852224818b52340fc27",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "wrong-native-architecture",
+      "exit_code": 1,
+      "specific_refusal": "I require x86-64 and the expected native file type.",
+      "changed_members": {
+        "heap-roots/nano-record-map-heap-g6e26wf6/heap": {
+          "sha256": "baa463b0036faba05e63bc89243f5aad23990d51a86f222e6735f0baa54c9b66",
+          "bytes": 253744
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-native-architecture/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-native-architecture/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-native-architecture/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-native-architecture/report.json"
+      ],
+      "archive_sha256": "52ed1b85b4a04bdeaefff3e34c7533ec187b15f0369c17407ee1c64eef135ad7",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "missing-heap-marker",
+      "exit_code": 1,
+      "specific_refusal": "I require the original completed heap assertion marker.",
+      "changed_members": {
+        "heap-roots/nano-record-map-heap-g6e26wf6/heap-run-stdout.log": {
+          "sha256": "1ec4eec845c028395ca7dc6a8b9dae39264b6e6366a6e1a9519276a7759a73d4",
+          "bytes": 24
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-heap-marker/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-heap-marker/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-heap-marker/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-heap-marker/report.json"
+      ],
+      "archive_sha256": "11783fc13841b6a5d370415aeb42e4947330b30de70c150da4bd5091dd09ffb6",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "false-forced-header-flag",
+      "exit_code": 1,
+      "specific_refusal": "I require an honest forced-header reproduction flag.",
+      "changed_members": {
+        "feature-probe-summary.json": {
+          "sha256": "e863695b3d5dd7c2003fc3008ba7e252a0d377698e689850ee6eff02758b5dae",
+          "bytes": 184
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/false-forced-header-flag/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/false-forced-header-flag/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/false-forced-header-flag/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/false-forced-header-flag/report.json"
+      ],
+      "archive_sha256": "a0db3e4e8b4f9428a96e84271484f789ae38fafb53c545d1300c1990a293a6d5",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "missing-vm-summary",
+      "exit_code": 1,
+      "specific_refusal": "I require original fixture completion: test-nanovm",
+      "changed_members": {
+        "test-nanovm.log": {
+          "sha256": "3f336ceaf4f0e525316cc839df6e1b1f7ff6d337e3eb2fc4a575653d2fd2b78b",
+          "bytes": 7
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-vm-summary/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-vm-summary/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-vm-summary/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-vm-summary/report.json"
+      ],
+      "archive_sha256": "660447fc80072670d8fcc01d3a44ca67118c582230604380a5d3a51c979ad909",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "failed-vm-summary",
+      "exit_code": 1,
+      "specific_refusal": "I require the actual VM zero-failure summary.",
+      "changed_members": {
+        "test-nanovm.log": {
+          "sha256": "b2a8f0573856ba713a840935bac3640df8fa58aebda3d10b0a4c71516e61a8b1",
+          "bytes": 55
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-vm-summary/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-vm-summary/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-vm-summary/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-vm-summary/report.json"
+      ],
+      "archive_sha256": "7dd6c084e3870db2cb9531cff2190c95dcaaa5ebc60d703784eb4573317e54ec",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "failed-capture",
+      "exit_code": 1,
+      "specific_refusal": "I require a successful settings-preserving capture selection.",
+      "changed_members": {
+        "before.json": {
+          "sha256": "893e0aedf25aa64f031db8db728029d086d30bd800721409408d7f9eb6684c3f",
+          "bytes": 379293
+        },
+        "linux-capture.json": {
+          "sha256": "e0bad98ef9cb2840694a628e31aca07bd36b77696a41a610c306554a287bb2f8",
+          "bytes": 2578
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-capture/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-capture/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-capture/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-capture/report.json"
+      ],
+      "archive_sha256": "8fc362d9a1902e6c2810e439f208e9a62d8a2a260a016d5e7433468bca384591",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "failed-checkout",
+      "exit_code": 1,
+      "specific_refusal": "I require every step successful except exactly the opposite-platform pair.",
+      "changed_members": {},
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802464566.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-checkout/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-checkout/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/failed-checkout/report.json"
+      ],
+      "archive_sha256": "f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "wrong-compiler-family",
+      "exit_code": 1,
+      "specific_refusal": "I require the recorded compiler family for my role.",
+      "changed_members": {
+        "before.json": {
+          "sha256": "02e53da3dcaca129257a6f84ec7722ad41e26bf5acd40b46b0fd2231dd22b896",
+          "bytes": 378995
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-compiler-family/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-compiler-family/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-compiler-family/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/wrong-compiler-family/report.json"
+      ],
+      "archive_sha256": "a5811b807ff99e7fffb7a6082e3996e9eac4450c8419b4a89c8b503fc89e3ef6",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "zero-heap-assertions",
+      "exit_code": 1,
+      "specific_refusal": "I require my exact positive fixture assertion count.",
+      "changed_members": {
+        "heap-roots/nano-record-map-heap-g6e26wf6/heap-run-stdout.log": {
+          "sha256": "ad9af9e8600eb0726df7902fe3b33179429792328c80cb2bd42cbe3040a51290",
+          "bytes": 234
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/zero-heap-assertions/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/zero-heap-assertions/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/zero-heap-assertions/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/zero-heap-assertions/report.json"
+      ],
+      "archive_sha256": "72ec7a156a641b69f81bae7406f87ec7da42137fff087e906d402c1c2d7009dd",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "missing-direct-summary",
+      "exit_code": 1,
+      "specific_refusal": "I require all three direct unittest cases.",
+      "changed_members": {
+        "tests.log": {
+          "sha256": "0a89833a527957a865a1cbfc54def4a306c18ce1d74636e34aee20c7711efd47",
+          "bytes": 30
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-direct-summary/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-direct-summary/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-direct-summary/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/missing-direct-summary/report.json"
+      ],
+      "archive_sha256": "dadcdb15f761fb5a606d348eb6d02e7164c1fefd4f36d50e0180e89198287ec7",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "unknown-root-file",
+      "exit_code": 1,
+      "specific_refusal": "I require exact original root files and identified Darwin debug companions.",
+      "changed_members": {
+        "heap-roots/nano-record-map-heap-g6e26wf6/unexpected.o": {
+          "sha256": "70b64395f5827213e9dcd85ac6f7ed1034cffa52693cf23954b64db2c6f34461",
+          "bytes": 23
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/unknown-root-file/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/unknown-root-file/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/unknown-root-file/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/unknown-root-file/report.json"
+      ],
+      "archive_sha256": "b54775096c7f698e7e8d2041597392b9cd43a3d3ef744880767e0a072969bbc6",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "undefined-carrier-predicate",
+      "exit_code": 1,
+      "specific_refusal": "I require the production carrier predicate source and retained symbol.",
+      "changed_members": {
+        "images/test_eval_record_fields.nm": {
+          "sha256": "1b26ff71fb5c8b873c89362735cc82a33337631ef9408a51da141dd15be23755",
+          "bytes": 8947
+        }
+      },
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/undefined-carrier-predicate/changed.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/undefined-carrier-predicate/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/undefined-carrier-predicate/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/undefined-carrier-predicate/report.json"
+      ],
+      "archive_sha256": "e9fa930ca874738bdd3f4ff56878f3191e6a0b484640ed73a63eebc4169f1420",
+      "report_withheld_or_preserved": true
+    },
+    {
+      "case": "existing-report",
+      "exit_code": 1,
+      "specific_refusal": "I refuse an existing report.",
+      "changed_members": {},
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203/docs/evidence/record-map-heap-compile-1343-20261203/read-controls.py",
+        "--role",
+        "gcc",
+        "--repo",
+        "/home/jkh/.worktrees/nanolang/symbol-index-reclaim-1339-20261203",
+        "--archive",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-run-47252907053/15802464566.zip",
+        "--metadata",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/existing-report/metadata.json",
+        "--job",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/existing-report/job.json",
+        "--out",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/tmp/approved-claude-reviews-20261203/vm-heap-controls-reader-refusals/existing-report/report.json"
+      ],
+      "archive_sha256": "f019602cadb11c3492250af6a24184cd791bb8cb901c43ce1305225627720f39",
+      "report_withheld_or_preserved": true
+    }
+  ],
+  "native_execution": false,
+  "original_archive_and_reader_unchanged": true
+}

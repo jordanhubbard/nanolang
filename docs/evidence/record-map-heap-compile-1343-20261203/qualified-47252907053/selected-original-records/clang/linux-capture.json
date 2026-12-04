@@ -1,0 +1,40 @@
+{
+  "scope": "I verify and select a source-backed CI assembler. Original native capture, source and guide gates remain required after selection.",
+  "compiler_before": {
+    "configured": "clang",
+    "origin": "CC",
+    "path": "/usr/lib/llvm-21/bin/clang",
+    "sha256": "78e9dd2ccc9e88859b3a29109a44bfab00e3d6cb70f00f3daae063eed3d05251"
+  },
+  "original_assembler": {
+    "path": "/usr/bin/x86_64-linux-gnu-as",
+    "sha256": "47d12c68eeb3eaec0d3f64a1621ac78aac45cca34fe25acf05687535111277e3",
+    "version": "GNU assembler (GNU Binutils for Ubuntu) 2.46\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.\n"
+  },
+  "probe_sha256": "29ef6c4f4c3185739281e7523552ad9a0722ba08fde1536922292c7446db986f",
+  "capture_source_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "profile_origin": {
+    "producer_run": 45009129801,
+    "manifest": "docs/evidence/capture-complete-hosted-20261122/manifest.json",
+    "manifest_sha256": "1e9c5d0da4b187f976607d487fcf8c6cdec203516060ac4d88c7817a6878c489",
+    "scope": "I reuse the exact qualified native/source/GAS/witness bytes; I rebuild or rerun no producer."
+  },
+  "selection": "I select the separately identified source-fixed GNU profile.",
+  "selected_assembler": {
+    "path": "/home/runner/work/_temp/nanolang-capture-selected-r1/as",
+    "sha256": "7e9edb4b7fc0c7ce97fbcdd4ecb63e3eb1c1663e2452cd32ce0249110b253bf5",
+    "version": "GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-pc-linux-gnu'.\n",
+    "source_sha256": "d75a94f4d73e7a4086f7513e67e439e8fcdcbb726ffe63f4661744e6256b2cf2",
+    "fixed_source_sha256": "6ffe0ed82d02c8f92198b4c2b5200a8093b7eea0a07a96bf951eecabf021b036",
+    "gas_cases": 2095,
+    "gas_expected_passes": 2091
+  },
+  "compiler_after": {
+    "configured": "clang",
+    "origin": "CC",
+    "path": "/usr/lib/llvm-21/bin/clang",
+    "sha256": "78e9dd2ccc9e88859b3a29109a44bfab00e3d6cb70f00f3daae063eed3d05251"
+  },
+  "settings_unchanged": true,
+  "environment_changed": true
+}

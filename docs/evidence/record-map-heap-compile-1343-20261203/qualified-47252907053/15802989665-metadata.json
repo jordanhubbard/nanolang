@@ -1,0 +1,20 @@
+{
+  "id": 15802989665,
+  "node_id": "MDg6QXJ0aWZhY3QxNTgwMjk4OTY2NQ==",
+  "name": "record-map-heap-controls-ubuntu-latest-clang-675bce594d77ca485ab47c5f7c30b751bb4c919b",
+  "size_in_bytes": 9615741,
+  "url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15802989665",
+  "archive_download_url": "https://api.github.com/repos/jordanhubbard/nanolang/actions/artifacts/15802989665/zip",
+  "expired": false,
+  "digest": "sha256:4cb78c01ce4ecce283e3b7598cf4eb58c022e51db10637ec0a865db4e5af8b9e",
+  "created_at": "2026-12-04T02:43:16Z",
+  "updated_at": "2026-12-04T02:43:16Z",
+  "expires_at": "2026-12-18T02:43:10Z",
+  "workflow_run": {
+    "id": 47252907053,
+    "repository_id": 1066847926,
+    "head_repository_id": 1066847926,
+    "head_branch": "fix/5.1-symbol-index-reclaim-1339-20261203",
+    "head_sha": "675bce594d77ca485ab47c5f7c30b751bb4c919b"
+  }
+}

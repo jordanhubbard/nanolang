@@ -1,0 +1,41 @@
+{
+  "run": 47242737329,
+  "source": "9a4af6f58cf0c12ae0a5612db312996b2ef3a646",
+  "archives": [
+    {
+      "id": 15793245669,
+      "bytes": 35139780,
+      "sha256": "sha256:70ca34cbbcccaeda96b4c3f5ca6190706932ce02bb184a727161fab0c74dfcc8",
+      "members": 914,
+      "accepted_whole_job": false
+    },
+    {
+      "id": 15793167640,
+      "bytes": 16838,
+      "sha256": "sha256:125b3e33b6bbba8494337e5a7f7a2d0138f35175647180f19461d3e506d1def6",
+      "members": 6,
+      "accepted_whole_job": false
+    },
+    {
+      "id": 15793055923,
+      "bytes": 51328053,
+      "sha256": "sha256:6699340d80e12dda141fffd623cea246afeb4ac02ab4f051a776acbaddcf3a84",
+      "members": 914,
+      "accepted_whole_job": false
+    },
+    {
+      "id": 15792956224,
+      "bytes": 16837,
+      "sha256": "sha256:8009ff4c4578ec52d7b547ffbcf99197b4da98211ae6089b35763969a48a2612",
+      "members": 6,
+      "accepted_whole_job": false
+    }
+  ],
+  "bytes": 86501508,
+  "members": 1840,
+  "full_archive_verification": true,
+  "whole_broad_jobs_accepted": false,
+  "darwin_failed_run": 47242740200,
+  "darwin_original_artifacts_present": false,
+  "qualification": false
+}

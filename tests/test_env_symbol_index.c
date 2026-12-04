@@ -269,6 +269,7 @@ static void check_record_carriers(void) {
     items[1]->field_values[0] = create_string("legacy");
     EnvArrayReclaim reclaim = {0};
     env_release_array(&reclaim, array.as.array_val);
+    free(reclaim.pending);
     free(reclaim.freed);
     GCStats after = gc_get_stats();
     assert(after.current_usage == before.current_usage && after.num_objects == before.num_objects);
