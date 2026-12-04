@@ -1,0 +1,23 @@
+{
+  "candidate": "0f6dd5c800aae08255eb2723ff558d79ebb0ed82",
+  "provider_run": 47286700403,
+  "linux_provider_job": 144884986560,
+  "darwin_provider_job": 144884986932,
+  "both_provider_jobs_terminal": true,
+  "both_provider_bootstrap_steps_success": true,
+  "both_provider_source_tool_guard_steps_success": true,
+  "both_full_archives_custody_and_bootstrap_subcomponents_verified": true,
+  "combined_provider_archive_bytes": 211832412,
+  "combined_provider_members": 5977,
+  "source_review": "parser-qualification-readers-final-1298",
+  "prepared_workflow_sha256": "9c5f2caf688c1ad7cfa21ebae4efdca2aaabc8c8c484341522efd1dea928150d",
+  "installed_byte_identically": true,
+  "observer_script_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "frozen_observer_unchanged": true,
+  "provider_condition_scope": "I require terminal bootstrap provider jobs, not completion of unrelated cache jobs in the same run. My frozen predecessor guard checks those individual jobs; their emitter failures remain failures.",
+  "original_full_platform_accepted": false,
+  "paired_speedup_accepted": false,
+  "adopted": false,
+  "full_1322_accepted": false,
+  "dispatched": false
+}
