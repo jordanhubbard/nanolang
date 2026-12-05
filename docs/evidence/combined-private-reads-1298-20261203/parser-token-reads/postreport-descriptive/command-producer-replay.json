@@ -1,0 +1,124 @@
+{
+  "kind": "helper_command_producer_four_mode_source_data_controls",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_producer.py"
+      ],
+      "exit_code": 0,
+      "count": 2550,
+      "seconds": 2.625745507015381,
+      "stdout": "command-producer-315.stdout.json",
+      "stderr": "command-producer-315.stderr.txt",
+      "stdout_sha256": "974409cbaa57a68b0462c0f05c3bda13e4732f0e753af0603b261afc8eb2c3a0"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_producer.py"
+      ],
+      "exit_code": 0,
+      "count": 2550,
+      "seconds": 2.380550053989282,
+      "stdout": "command-producer-312.stdout.json",
+      "stderr": "command-producer-312.stderr.txt",
+      "stdout_sha256": "974409cbaa57a68b0462c0f05c3bda13e4732f0e753af0603b261afc8eb2c3a0"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_producer.py"
+      ],
+      "exit_code": 0,
+      "count": 2550,
+      "seconds": 2.8092398489825428,
+      "stdout": "command-producer-315-opt.stdout.json",
+      "stderr": "command-producer-315-opt.stderr.txt",
+      "stdout_sha256": "974409cbaa57a68b0462c0f05c3bda13e4732f0e753af0603b261afc8eb2c3a0"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_producer.py"
+      ],
+      "exit_code": 0,
+      "count": 2550,
+      "seconds": 2.411850571981631,
+      "stdout": "command-producer-312-opt.stdout.json",
+      "stderr": "command-producer-312-opt.stderr.txt",
+      "stdout_sha256": "974409cbaa57a68b0462c0f05c3bda13e4732f0e753af0603b261afc8eb2c3a0"
+    }
+  ],
+  "total_checks": 10200,
+  "source_before_sha256": {
+    "native_controller.py": "cf1b2939c6d2963a25aba01508e65a9236aae45c2d72d8fd4ad1f04f9a07ab9b",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "command-producer-before.native_controller.py.txt": "c937fe3dba8a967468171f5610230699bb2a0ebe7734508b844d3d7282e54300",
+    "command-producer-delta.json": "47649dd4adf97fb3eae38d1cbf32c1a951ccb7a56af5cef4e9e75f2f6caaabe0",
+    "check_command_producer.py": "2a393757821e7ceb20539f82e213c9ac5e97a23180b5e66ae84fd0913bdeece0",
+    "command-producer-capture-model.py.txt": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+    "reader_helper_capture.py": "0582c70c29716fd1a66dc436d17543243319fa8b18b28744518134f320b99d7f",
+    "reader_inputs.py": "394cc0d2bc0fd81d11d24f804897c39896c10689358da0bfbeb042979931dca9",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545"
+  },
+  "source_after_sha256": {
+    "native_controller.py": "cf1b2939c6d2963a25aba01508e65a9236aae45c2d72d8fd4ad1f04f9a07ab9b",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "command-producer-before.native_controller.py.txt": "c937fe3dba8a967468171f5610230699bb2a0ebe7734508b844d3d7282e54300",
+    "command-producer-delta.json": "47649dd4adf97fb3eae38d1cbf32c1a951ccb7a56af5cef4e9e75f2f6caaabe0",
+    "check_command_producer.py": "2a393757821e7ceb20539f82e213c9ac5e97a23180b5e66ae84fd0913bdeece0",
+    "command-producer-capture-model.py.txt": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+    "reader_helper_capture.py": "0582c70c29716fd1a66dc436d17543243319fa8b18b28744518134f320b99d7f",
+    "reader_inputs.py": "394cc0d2bc0fd81d11d24f804897c39896c10689358da0bfbeb042979931dca9",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545"
+  },
+  "sources_unchanged": true,
+  "actual_producer_ASTs_with_modeled_IO": true,
+  "actual_pump_serializer_methods_with_modeled_IO": true,
+  "full_controller_import_executed": false,
+  "actual_owner_or_Popen_constructed": false,
+  "actual_descriptors_created": false,
+  "temporary_FD_models_created": false,
+  "strict_reader_successor_integrated": false,
+  "ten_command_reader_integrated": false,
+  "actual_toolchain_or_image_return_shape_qualified": false,
+  "native_execution": false,
+  "release_accepted": false
+}

@@ -1,0 +1,48 @@
+"""I construct capture bytes with trusted source methods and entirely modeled IO."""
+import ast,copy,hashlib,io,json,types
+from pathlib import Path
+B=Path(__file__).resolve().parent
+RAW=(B/'process_pump.py').read_bytes();TREE=ast.parse(RAW);PUMP=next(n for n in TREE.body if isinstance(n,ast.ClassDef) and n.name=='Pump');METHODS={n.name:n for n in PUMP.body if isinstance(n,ast.FunctionDef)}
+SPAWN=METHODS['spawn'];ROW=next(n for n in SPAWN.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='row' for t in n.targets));UPDATE=next(n for n in SPAWN.body if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Attribute) and isinstance(n.value.func.value,ast.Name) and n.value.func.value.id=='row' and n.value.func.attr=='update');CHANNEL=next(n for n in ast.walk(SPAWN) if isinstance(n,ast.Assign) and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Name) and n.value.func.id=='dict' and any(k.arg=='retention_limit' for k in n.value.keywords))
+OWNER_RAW=(B/'controller_owner.py').read_bytes();OWNER=next(n for n in ast.parse(OWNER_RAW).body if isinstance(n,ast.ClassDef) and n.name=='OwnedPump');OWNER_METHODS={n.name:n for n in OWNER.body if isinstance(n,ast.FunctionDef)};FINAL=next(n for n in ast.walk(OWNER_METHODS['close']) if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Subscript) and isinstance(n.targets[0].slice,ast.Constant) and n.targets[0].slice.value=='finalization_complete' and isinstance(n.value,ast.Constant) and n.value.value is True)
+def model(stdout=b'',stderr=b'',*,label='compiler-version',argv=('/Compiler/clang','--version'),cwd='/source',capture='/prepared/helpers/compiler-version/capture',pid=101,clock_start=100):
+ clock=[clock_start]
+ def now():clock[0]+=1;return clock[0]
+ class Pipe:
+  def __init__(self,body):self.body=body;self.offset=0;self.closed=False
+  def fileno(self):return self
+  def close(self):self.closed=True
+ class Output:
+  def __init__(self):self.body=bytearray();self.closed=False
+  def write(self,body):self.body.extend(body);return len(body)
+  def close(self):self.closed=True
+ def read_pipe(pipe,size):body=pipe.body[pipe.offset:pipe.offset+size];pipe.offset+=len(body);return body
+ output={name:Output() for name in ('stdout','stderr')}
+ class DataPath:
+  def __init__(self,path):self.path=path
+  def __truediv__(self,name):return DataPath(self.path+'/'+name)
+  def __str__(self):return self.path
+  def open(self,mode):
+   if mode!='rb':raise RuntimeError('I forbid modeled filesystem writes.')
+   return io.BytesIO(output[self.path.rsplit('.',1)[1]].body)
+  def stat(self):return types.SimpleNamespace(st_size=len(output[self.path.rsplit('.',1)[1]].body))
+ class Selector:
+  def select(self,timeout):return [(types.SimpleNamespace(data=(label,name)),0) for name in ('stdout','stderr')]
+  def unregister(self,stream):return None
+  def close(self):return None
+ ns=dict(now_ns=now,read_pipe=read_pipe,copy=copy,hashlib=hashlib,json=json,Path=DataPath)
+ names=('_error','_callback','_close_channel','_drain','_observe_exit','_tick','done','capture_complete','exit_evidence','close')
+ exec(compile(ast.Module(body=[METHODS[n] for n in names],type_ignores=[]),'<trusted-capture-methods-with-modeled-IO>','exec'),ns)
+ cls=type('CaptureDataModel',(),{n:ns[n] for n in names});pump=cls();pump.directory=DataPath(capture);pump.selector=Selector();pump.memory_limit=8*1024**2;pump.ticks=[]
+ env=dict(ns,label=label,argv=argv,cwd=cwd,start_new_session=True,callbacks=None,end_callbacks=None,observe_exit=False,reap_after_finalizers=False)
+ exec(compile(ast.Module(body=[ROW,UPDATE],type_ignores=[]),'<trusted-spawn-row-construction>','exec'),env);row=env['row'];row.update(pid=pid,spawn_returned_ns=now(),process=types.SimpleNamespace(stdout=Pipe(stdout),stderr=Pipe(stderr),stdin=None,poll=lambda:0));row['outputs']=output
+ for channel in ('stdout','stderr'):
+  env.update(channel=channel,limits={'stdout':8*1024**2,'stderr':8*1024**2});exec(compile(ast.Module(body=[CHANNEL],type_ignores=[]),'<trusted-channel-construction>','exec'),env);row['channels'][channel].update(registered=True,nonblocking=True)
+ pump.children={label:row}
+ while not pump.done(label):pump._tick(0)
+ manifest=pump.close()
+ fake_owner=types.SimpleNamespace(_pending_signal=None,_pending_stamp=None,_signal_clock_failure=False,_pending_count=0,_initial_dispositions={'1':'SIG_DFL','2':'default_int_handler','15':'SIG_DFL'},_initial_mask=[])
+ exec(compile(ast.Module(body=[OWNER_METHODS['_owner_evidence']],type_ignores=[]),'<trusted-owner-evidence-construction>','exec'),ns);manifest['controller_owner']=ns['_owner_evidence'](fake_owner,[])
+ exec(compile(ast.Module(body=[FINAL],type_ignores=[]),'<trusted-finalization-assignment>','exec'),dict(ns,manifest=manifest))
+ return (json.dumps(manifest,indent=2)+'\n').encode(),stdout,stderr,label,tuple(argv),cwd,capture,60
+SOURCE_HASHES={'process_pump.py':hashlib.sha256(RAW).hexdigest(),'controller_owner.py':hashlib.sha256(OWNER_RAW).hexdigest()}

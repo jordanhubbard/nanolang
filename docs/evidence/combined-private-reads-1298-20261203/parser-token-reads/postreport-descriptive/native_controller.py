@@ -34,6 +34,7 @@ held_writer=load('native_held_writer','held_writer.py')
 dependency_words=load('native_dependency_words','helper_dependencies.py')
 build_argv=load('native_helper_build_argv','helper_build_argv.py')
 command_deadline=load('native_helper_command_deadline','helper_command_deadline.py')
+capture_policy=load('native_helper_capture_policy','helper_capture_policy.py')
 owner=product.ownership
 io=owner.io
 capture=io.capture
@@ -44,7 +45,7 @@ NS=1_000_000_000
 MAX_FILE=1024*1024*1024
 MAX_HELPER_DEPENDENCIES=512
 MAX_RESOLUTION_RECEIPT=32*1024*1024
-RUNTIME_FILES=('helper_command_deadline.py','helper_build_argv.py','helper_dependencies.py','held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
+RUNTIME_FILES=('helper_capture_policy.py','helper_command_deadline.py','helper_build_argv.py','helper_dependencies.py','held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
  'controller_owner.py','controller_io.py','process_pump.py','exit_notice.py','exit_window.py','phase_window.py',
  'identity.py','fixture_protocol.py','fixture_checks.py','sample_report.py','macho_image.py','sample_status.py',
  'observer_file.py','publication.py','verify-exit-origin-binding.py','query_identity.c','owned_fixture.c')
@@ -330,66 +331,215 @@ class Toolchain:
                     record=copy.deepcopy(self.record),complete_executed_host_closure=False,native_execution_approved=False)
 
 
-def owned_command(directory,label,argv,*,cwd,environment,seconds=60):
-    """I run preparatory commands only on the reviewed hosted path, never a shell."""
-    require(type(seconds) is int and 0<seconds<=60,'an invalid preparatory command deadline')
-    pump=owner.OwnedPump(Path(directory)/'capture',memory_limit=8*1024*1024);row=None;primary=None;manifest=None
+def command_environment(toolchain):
+    env={name:toolchain.environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL') if name in toolchain.environment}
+    require(all(type(value) is str and '\0' not in value for value in env.values()),'an invalid helper command environment')
+    return env
+
+
+def command_environment_sha(toolchain):
+    return sha(json.dumps(command_environment(toolchain),sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())
+
+
+def stream_snapshot(path):
+    """I retain bounded regular stream bytes, including an empty stream."""
+    descriptor=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
     try:
-        row=pump.spawn(label,argv,cwd=cwd,env=environment,
-                       retention_limits=dict(stdout=8*1024*1024,stderr=8*1024*1024))
+        before=files.identity(os.fstat(descriptor))
+        require(stat.S_ISREG(before['mode']) and 0<=before['size']<=capture_policy.MAX_STREAM,'an invalid captured stream')
+        chunks=[];left=before['size']+1
+        while left:
+            chunk=os.read(descriptor,min(left,65536))
+            if not chunk:break
+            chunks.append(chunk);left-=len(chunk)
+        raw=b''.join(chunks)
+        require(len(raw)==before['size'] and files.identity(os.fstat(descriptor))==before,'changed captured stream bytes or metadata')
+        return raw,dict(before,path=str(path),sha256=sha(raw))
+    finally:files.close_descriptor(descriptor)
+
+
+def publication_failure_metadata(storage):
+    """I export bounded publication facts without raw error messages or values."""
+    if type(storage) is not dict:return None
+    result={};omitted=False
+    for key in ('path','published','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode'):
+        value=storage.get(key)
+        if value is None or type(value) is bool or (type(value) is int and -(2**127)<=value<2**127) or (type(value) is str and len(value)<=8192):result[key]=value
+        else:result[key]=None;omitted=True
+    result.update(error_present=storage.get('error') is not None,temporary_cleanup_failed=storage.get('temporary_cleanup_error') is not None,
+        post_publication_stat_failed=storage.get('post_publication_stat_error') is not None,metadata_fields_omitted=omitted)
+    return result
+
+
+def construction_failure_metadata(value):
+    """I project provided owner-construction facts without restoration messages."""
+    if type(value) is not dict:return None
+    result={}
+    for key in ('cancellation_signals_deferred','interrupted','first_signal','first_signal_monotonic_ns','signal_clock_failure','signal_count','finalization_complete','native_ownership_controls_not_checked'):
+        item=value.get(key)
+        if item is None or type(item) is bool or (type(item) is int and -(2**127)<=item<2**127):result[key]=item
+    errors=value.get('handler_restoration_errors')
+    result['restoration_error_count']=len(errors) if type(errors) is list and len(errors)<=128 else None
+    dispositions=value.get('initial_dispositions')
+    result['initial_dispositions']=(dict(dispositions) if type(dispositions) is dict and len(dispositions)<=128 and
+        all(type(key) is str and key.isascii() and key.isdecimal() and len(key)<=3 and type(item) is str and
+            item in ('SIG_DFL','SIG_IGN_restored_by_Popen','default_int_handler') for key,item in dispositions.items()) else None)
+    mask=value.get('initial_mask')
+    result['initial_mask']=list(mask) if type(mask) is list and len(mask)<=128 and all(type(item) is int and 0<item<=128 for item in mask) else None
+    return result
+
+
+def command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage):
+    commands={};resources={}
+    for key in capture_policy.COMMAND_KEYS:
+        if key not in command_attempts:continue
+        attempt=command_attempts[key];owned=attempt.get('owner',{})
+        commands[key]=dict(stage=attempt.get('stage'),directory=attempt.get('directory'),owner_stage=owned.get('stage'),
+            owner_finalized=owned.get('owner_finalized') is True,owner_construction_failed=owned.get('construction_failed') is True,
+            construction_metadata_present=owned.get('construction_metadata_present') is True,
+            construction_metadata=construction_failure_metadata(owned.get('construction_metadata')),
+            owner_metadata_failed=owned.get('metadata_failed') is True,
+            owner_manifest_storage=publication_failure_metadata(owned.get('owner_manifest_storage')),
+            receipt_storage=publication_failure_metadata(command_storage.get(key)))
+    for group,_ in capture_policy.GROUPS:
+        if group in resource_attempts:resources[group]=dict(stage=resource_attempts[group].get('stage'),receipt_storage=publication_failure_metadata(resource_storage.get(group)))
+    return dict(commands=commands,resources=resources,command_attempted_keys=sorted(commands),
+        command_receipt_attempted_keys=sorted(key for key in capture_policy.COMMAND_KEYS if key in command_storage),
+        command_receipt_published_keys=sorted(key for key in capture_policy.COMMAND_KEYS if type(command_storage.get(key)) is dict and command_storage[key].get('published') is True),
+        owner_manifest_published_keys=sorted(key for key,slot in commands.items() if type(slot['owner_manifest_storage']) is dict and slot['owner_manifest_storage'].get('published') is True),
+        resource_attempted_keys=sorted(resources),resource_receipt_attempted_keys=sorted(group for group,_ in capture_policy.GROUPS if group in resource_storage),
+        resource_receipt_published_keys=sorted(group for group,_ in capture_policy.GROUPS if type(resource_storage.get(group)) is dict and resource_storage[group].get('published') is True))
+
+
+def helper_commands_public(toolchain,command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts):
+    maps=(command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts)
+    require(all(type(value) is dict for value in maps) and len({id(value) for value in maps})==6,'invalid helper command ledgers')
+    keys=set(capture_policy.COMMAND_KEYS);groups={group for group,_ in capture_policy.GROUPS}
+    require(all(set(value)==keys for value in maps[:3]) and all(set(value)==groups for value in maps[3:]),'incomplete helper command custody')
+    require(all(command_attempts[key].get('stage')=='complete' for key in keys) and all(resource_attempts[group].get('stage')=='complete' for group in groups),'incomplete helper command outcomes')
+    environment_digest=command_environment_sha(toolchain)
+    require(all(command_values[key]['receipt']['environment_sha256']==environment_digest for key in keys),'different original helper command environments')
+    return dict(environment_sha256=environment_digest,commands=copy.deepcopy(command_storage),resources=copy.deepcopy(resource_storage))
+
+
+def owned_command(directory,label,argv,*,cwd,environment,custody,seconds=60):
+    """I retain caller-owned attempt metadata even when no result returns."""
+    require(type(seconds) is int and 0<seconds<=60,'an invalid preparatory command deadline')
+    require(type(custody) is dict and not custody,'a reused preparatory owner custody slot')
+    custody.update(stage='constructing-owner',owner_finalized=False,owner_manifest_storage=None)
+    try:pump=owner.OwnedPump(Path(directory)/'capture',memory_limit=capture_policy.MAX_STREAM)
+    except BaseException as error:
+        custody.update(construction_failed=True,construction_metadata_present=hasattr(error,'controller_owner_failure'),
+            construction_metadata=getattr(error,'controller_owner_failure',None))
+        raise
+    row=None;primary=None;manifest=None;completion=None
+    try:
+        custody['stage']='capturing'
+        row=pump.spawn(label,argv,cwd=cwd,env=environment,stdin_pipe=False,start_new_session=True,observe_exit=False,reap_after_finalizers=False,
+            retention_limits=dict(stdout=capture_policy.MAX_STREAM,stderr=capture_policy.MAX_STREAM))
         require(pump.wait_until(label,row['spawn_start_ns']+seconds*NS),'an expired preparatory command')
-        require(pump.capture_complete(label) and row['returncode']==0 and not row['callback_errors'],
-                'a failed preparatory command')
-        command_deadline.verify(row['spawn_start_ns'],row['spawn_returned_ns'],row['terminal_ns'],
-            row['channels']['stdout']['eof_processing_complete_ns'],
-            row['channels']['stderr']['eof_processing_complete_ns'],seconds)
+        require(pump.capture_complete(label) and row['returncode']==0 and not row['callback_errors'],'a failed preparatory command')
+        completion=command_deadline.verify(row['spawn_start_ns'],row['spawn_returned_ns'],row['terminal_ns'],
+            row['channels']['stdout']['eof_processing_complete_ns'],row['channels']['stderr']['eof_processing_complete_ns'],seconds)
     except BaseException as error:primary=error
     packet=dict(manifest_path=str(Path(directory)/'manifest.json'),forensic_path=str(Path(directory)/'forensic.json'))
+    custody['stage']='finalizing-owner'
     try:manifest=product.finish_owned(pump,None,packet)
     except BaseException as error:
+        if primary is None or not isinstance(error,Exception):primary=error
+    try:custody.update(owner_finalized=pump._owner_closed,owner_manifest_storage=pump.final_manifest_storage)
+    except BaseException as error:
+        custody['metadata_failed']=True
         if primary is None or not isinstance(error,Exception):primary=error
     if not pump._owner_closed:primary=owner.UnclosedOwnership(pump,primary)
     elif pump._pending_signal is not None:primary=owner.ControllerInterrupted(pump._pending_signal,manifest=pump.final_manifest)
     if primary is not None:
         primary.preparation_packet=packet
         raise primary
-    require(not any(packet.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
-            'recorded preparatory cleanup/finalization errors')
-    require(all(len(row['buffers'][name])==row['channels'][name]['total_bytes'] for name in ('stdout','stderr')),
-            'truncated preparatory memory capture')
+    custody['stage']='checking-capture'
+    require(not any(packet.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),'recorded preparatory cleanup/finalization errors')
+    require(type(manifest) is dict and type(manifest.get('processes')) is list and len(manifest['processes'])==1,'an invalid preparatory owner manifest')
+    ticks=manifest['ticks'];require(type(ticks) is list and 2<=len(ticks)<=capture_policy.MAX_TICKS and len(ticks)%2==0,'an excessive or partial preparatory tick journal')
+    require(all(proc['capture_complete'] and not proc['forced_actions'] and not proc['callback_errors'] for proc in manifest['processes']),'unclean preparatory owner capture')
+    storage=custody['owner_manifest_storage']
+    require(type(storage) is dict and type(storage.get('bytes')) is int and 0<storage['bytes']<=capture_policy.MAX_MANIFEST,'an oversized preparatory owner manifest')
+    proc=manifest['processes'][0]
+    require(proc['label']==label and proc['argv']==list(argv) and proc['cwd']==str(cwd),'changed preparatory command identity')
+    require(command_deadline.verify(proc['spawn_start_ns'],proc['spawn_returned_ns'],proc['terminal_ns'],
+        proc['channels']['stdout']['eof_processing_complete_ns'],proc['channels']['stderr']['eof_processing_complete_ns'],seconds)==completion,'changed preparatory completion observations')
+    streams={}
+    for name in ('stdout','stderr'):
+        raw=bytes(row['buffers'][name]);file=proc['files'][name]
+        require(len(raw)==row['channels'][name]['total_bytes']==file['bytes'] and len(raw)<=capture_policy.MAX_STREAM and
+            file['sha256']==sha(raw) and file['path']==str(Path(directory)/'capture'/(label+'.'+name)),'changed or oversized preparatory stream custody')
+        streams[name]=raw
     io.check_owner_manifest(pump,manifest,require_published=True)
-    publication.readback(manifest,Path(directory)/'manifest.json',pump.final_manifest_storage)
-    return dict(stdout=bytes(row['buffers']['stdout']),stderr=bytes(row['buffers']['stderr']),
-                manifest=manifest,storage=pump.final_manifest_storage)
+    publication.readback(manifest,Path(directory)/'manifest.json',storage,limit=capture_policy.MAX_MANIFEST)
+    custody['stage']='returned'
+    return dict(stdout=streams['stdout'],stderr=streams['stderr'],manifest=manifest,storage=storage,wait_completion=completion)
 
 
-def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_values,resolution_storage):
+def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_values,resolution_storage,command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts):
     """I call no compiler until the future whole-controller entry point admits it."""
     require(names in (('query_identity','owned_fixture'),('owned_held_writer',)),'an unknown native helper plan')
     require(type(resolution_values) is dict and type(resolution_storage) is dict and
             resolution_values is not resolution_storage,'invalid helper resolution ledgers')
+    maps=(resolution_values,resolution_storage,command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts)
+    require(all(type(value) is dict for value in maps) and len({id(value) for value in maps})==8,'invalid helper command ledgers')
+    group='held-helper' if names==('owned_held_writer',) else 'helpers'
     output=Path(output);output.mkdir(mode=0o700,exist_ok=False)
-    env={name:toolchain.environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL') if name in toolchain.environment}
+    env=command_environment(toolchain)
+    environment_digest=sha(json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())
     require(type(observer) is dict and bool(observer),'missing reviewed observer source custody')
     def command(name,argv):
-        require(snapshots([Path(path) for path in observer])==observer,'changed observer source before native preparation command')
-        toolchain.verify()
-        directory=output/name;directory.mkdir(mode=0o700)
-        label=name.replace('_','-')
+        key=group+':'+name
+        require(key in capture_policy.COMMAND_KEYS and key not in command_values and key not in command_storage and key not in command_attempts,'a duplicate or foreign helper command')
+        directory=output/name;entry={};attempt=dict(stage='observer-before',directory=str(directory),owner={})
+        command_values[key]=entry;command_attempts[key]=attempt
+        require(command_environment_sha(toolchain)==environment_digest,'changed original helper command environment')
+        entry['observer_before']=snapshots([Path(path) for path in observer])
+        require(entry['observer_before']==observer,'changed observer source before native preparation command')
+        attempt['stage']='tools-before';entry['tools_before']=toolchain.verify()
+        directory.mkdir(mode=0o700);label=name.replace('_','-')
         require(re.fullmatch(r'[a-z0-9][a-z0-9-]{0,79}',label) is not None,'an invalid preparation command label')
-        result=owned_command(directory,label,argv,cwd=source.root,environment=env)
-        require(snapshots([Path(path) for path in observer])==observer,'changed observer source during native preparation command')
-        toolchain.verify()
+        attempt['stage']='owned-command'
+        result=owned_command(directory,label,argv,cwd=source.root,environment=env,custody=attempt['owner'],seconds=60)
+        entry['outcome']=result;attempt['stage']='observer-after'
+        entry['observer_after']=snapshots([Path(path) for path in observer])
+        require(entry['observer_after']==observer,'changed observer source during native preparation command')
+        attempt['stage']='tools-after';entry['tools_after']=toolchain.verify()
+        require(command_environment_sha(toolchain)==environment_digest,'changed helper command environment during capture')
+        proc=result['manifest']['processes'][0]
+        value=dict(kind='preparatory_command_capture',version=1,key=key,argv=list(argv),cwd=str(source.root),
+            environment_sha256=environment_digest,declared_spawn_policy=dict(stdin_pipe=False,start_new_session=True,observe_exit=False,reap_after_finalizers=False,close_fds=True,restore_signals=True),
+            wait_completion=dict(deadline_ns=result['wait_completion'][0],completion_ns=result['wait_completion'][1]),
+            owner_manifest=copy.deepcopy(result['storage']),stdout=copy.deepcopy(proc['files']['stdout']),stderr=copy.deepcopy(proc['files']['stderr']),
+            observer_before=entry['observer_before'],observer_after=entry['observer_after'],tools_before=entry['tools_before'],tools_after=entry['tools_after'],caller_returned=True)
+        entry['receipt']=value;command_storage[key]={};attempt['stage']='publishing-receipt'
+        publication.publish(value,directory/'command.json',command_storage[key],limit=capture_policy.MAX_COMMAND_RECEIPT)
+        publication.readback(value,directory/'command.json',command_storage[key],limit=capture_policy.MAX_COMMAND_RECEIPT)
+        attempt['stage']='complete'
         return result
     version=command('compiler-version',[str(toolchain.compiler),'--version'])
     require(version['stdout']==toolchain.record['version'].encode(),'a changed actual compiler version report')
     resources=command('compiler-resources',[str(toolchain.compiler),'-print-resource-dir'])
-    raw=resources['stdout'];require(raw.endswith(b'\n') and raw.count(b'\n')==1,'an ambiguous compiler resource directory')
-    resource=Path(os.fsdecode(raw[:-1])).resolve(strict=True)
+    require(group not in resource_values and group not in resource_storage and group not in resource_attempts,'a duplicate compiler resource slot')
+    raw=resources['stdout'];resource_values[group]=dict(raw_stdout=raw);resource_attempts[group]=dict(stage='decoding-resource')
+    require(raw.endswith(b'\n') and raw.count(b'\n')==1,'an ambiguous compiler resource directory')
+    decoded=raw[:-1].decode('utf-8');dependency_words.raw_path(decoded)
+    resource_values[group]['raw_decoded']=decoded;resource_attempts[group]['stage']='resolving-resource'
+    resource=Path(decoded).resolve(strict=True)
     require(toolchain.compiler.parent.parent/'lib/clang' in resource.parents,'a foreign compiler resource directory')
     dependency_words.canonical_path(str(resource));dependency_words.canonical_path(str(toolchain.sdk))
     require(str(toolchain.sdk)==toolchain.record['sdk_resolved'],'changed helper SDK resolution')
     toolchain.resource=resource
+    resource_value=dict(kind='compiler_resource_resolution',version=1,group=group,command_key=group+':compiler-resources',
+        command_receipt_sha256=command_storage[group+':compiler-resources']['sha256'],raw_bytes=len(raw),raw_sha256=sha(raw),raw_decoded=decoded,
+        canonical_resource=str(resource),compiler_resource_parent=str(toolchain.compiler.parent.parent/'lib/clang'))
+    resource_values[group]['receipt']=resource_value;resource_storage[group]={};resource_attempts[group]['stage']='publishing-resource'
+    publication.publish(resource_value,output/'compiler-resource-resolution.json',resource_storage[group],limit=capture_policy.MAX_RESOURCE_RECEIPT)
+    publication.readback(resource_value,output/'compiler-resource-resolution.json',resource_storage[group],limit=capture_policy.MAX_RESOURCE_RECEIPT)
+    resource_attempts[group]['stage']='complete'
     result={}
     for name in names:
         path=(BASE/(name+'.c')).resolve(strict=True);before_source=files.snapshot(path,1024*1024)[1]
@@ -415,7 +565,7 @@ def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_value
             resolution_values=resolution_values,resolution_storage=resolution_storage)
         require(after_paths==dependencies and snapshots(after_paths)==before,'changed helper header/source closure')
         require(files.snapshot(path,1024*1024)[1]==before_source,'changed helper source while building')
-        image,metadata=files.snapshot(target,MAX_FILE,executable=True)
+        image,metadata=files.snapshot(target,capture_policy.MAX_HELPER_IMAGE,executable=True)
         product.reports.macho.image_metadata(image)
         result[name]=dict(path=str(target),image=metadata,source=before_source,dependencies=before,
                           preprocess_dep_sha256=sha(before_raw),compile_dep_sha256=sha(after_raw),argv=argv,
@@ -424,14 +574,14 @@ def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_value
     return result
 
 
-def build_helpers(source,toolchain,output,*,observer,resolution_values,resolution_storage):
+def build_helpers(source,toolchain,output,*,observer,resolution_values,resolution_storage,command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts):
     return _build_helpers_for(source,toolchain,output,observer=observer,names=('query_identity','owned_fixture'),
-        resolution_values=resolution_values,resolution_storage=resolution_storage)
+        resolution_values=resolution_values,resolution_storage=resolution_storage,command_values=command_values,command_storage=command_storage,command_attempts=command_attempts,resource_values=resource_values,resource_storage=resource_storage,resource_attempts=resource_attempts)
 
 
-def build_held_writer(source,toolchain,output,*,observer,resolution_values,resolution_storage):
+def build_held_writer(source,toolchain,output,*,observer,resolution_values,resolution_storage,command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts):
     return _build_helpers_for(source,toolchain,output,observer=observer,names=('owned_held_writer',),
-        resolution_values=resolution_values,resolution_storage=resolution_storage)
+        resolution_values=resolution_values,resolution_storage=resolution_storage,command_values=command_values,command_storage=command_storage,command_attempts=command_attempts,resource_values=resource_values,resource_storage=resource_storage,resource_attempts=resource_attempts)
 
 
 def retain_inputs(source,toolchain,payload,helpers,observer,output,*,resource_raw):
@@ -484,6 +634,7 @@ def prepare(*,archive,metadata,job,output):
     """
     completed=None;active='source-admission';restored=None
     helper_resolution_values={};helper_resolution_storage={}
+    command_values={};command_storage={};command_attempts={};resource_values={};resource_storage={};resource_attempts={}
     try:
         active='source-admission'
         source=admission.SourceAdmission(admission.ROOT,dict(os.environ))
@@ -507,9 +658,9 @@ def prepare(*,archive,metadata,job,output):
         source.unchanged();toolchain.verify()
         completed='provider-restoration';active='helper-build'
         helpers=build_helpers(source,toolchain,output/'helpers',observer=observer,
-            resolution_values=helper_resolution_values,resolution_storage=helper_resolution_storage)
+            resolution_values=helper_resolution_values,resolution_storage=helper_resolution_storage,command_values=command_values,command_storage=command_storage,command_attempts=command_attempts,resource_values=resource_values,resource_storage=resource_storage,resource_attempts=resource_attempts)
         helpers.update(build_held_writer(source,toolchain,output/'held-helper',observer=observer,
-            resolution_values=helper_resolution_values,resolution_storage=helper_resolution_storage))
+            resolution_values=helper_resolution_values,resolution_storage=helper_resolution_storage,command_values=command_values,command_storage=command_storage,command_attempts=command_attempts,resource_values=resource_values,resource_storage=resource_storage,resource_attempts=resource_attempts))
         source.unchanged();toolchain.verify();restored.verify()
         completed='helper-build';active='retaining-inputs'
         require(files.snapshot(output/'admission.json',1024*1024)[1]==admission_metadata,'changed resource admission custody')
@@ -521,6 +672,8 @@ def prepare(*,archive,metadata,job,output):
         completed='retaining-inputs'
         return dict(source=source,toolchain=toolchain,provider=payload,restored=restored,helpers=helpers,observer=observer,retained=retained,
                     helper_resolution_values=helper_resolution_values,helper_resolution_storage=helper_resolution_storage,
+                    command_values=command_values,command_storage=command_storage,command_attempts=command_attempts,resource_values=resource_values,resource_storage=resource_storage,resource_attempts=resource_attempts,
+                    helper_commands=helper_commands_public(toolchain,command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts),
                     native_controls_qualified=False,product_attempted=False,native_execution_approved=False)
 
     except BaseException as error:
@@ -531,6 +684,7 @@ def prepare(*,archive,metadata,job,output):
             helper_resolution_attempted_keys=sorted(helper_resolution_storage),
             helper_resolution_published_keys=sorted(key for key,slot in helper_resolution_storage.items()
                 if slot.get('published') is True),
+            command_capture=command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage),
             full_entry_point_must_not_continue=True)
         raise
 
@@ -576,11 +730,30 @@ def prepared_unchanged(context):
                     allowed_roots=(sdk,resource),dependencies=tuple(sorted(row['dependencies'])))==value,
                     'changed original helper resolution value')
             publication.readback(value,path,storage[key],limit=MAX_RESOLUTION_RECEIPT)
-        _,metadata=files.snapshot(row['path'],MAX_FILE,executable=True)
+        _,metadata=files.snapshot(row['path'],capture_policy.MAX_HELPER_IMAGE,executable=True)
         require(metadata==row['image'],'changed prepared native helper custody')
         require(snapshots([Path(path) for path in row['dependencies']])==row['dependencies'],'changed prepared helper header/source closure')
+    helper_commands=helper_commands_public(context['toolchain'],context['command_values'],context['command_storage'],context['command_attempts'],context['resource_values'],context['resource_storage'],context['resource_attempts'])
+    require(helper_commands==context['helper_commands'],'changed public helper command references')
+    tools=context['toolchain'].verify()
+    for key in capture_policy.COMMAND_KEYS:
+        group,name=key.split(':');directory=root/group/name;entry=context['command_values'][key];value=entry['receipt'];outcome=entry['outcome']
+        require(value['environment_sha256']==helper_commands['environment_sha256'] and value['observer_before']==value['observer_after']==context['observer'] and value['tools_before']==value['tools_after']==tools,'changed original command observations')
+        require(value['owner_manifest']==outcome['storage'],'changed original owner storage reference')
+        publication.readback(outcome['manifest'],directory/'manifest.json',outcome['storage'],limit=capture_policy.MAX_MANIFEST)
+        for channel in ('stdout','stderr'):
+            raw,metadata=stream_snapshot(directory/'capture'/(name.replace('_','-')+'.'+channel))
+            require(raw==outcome[channel] and value[channel]==outcome['manifest']['processes'][0]['files'][channel] and
+                value[channel]==dict(path=metadata['path'],bytes=len(raw),sha256=sha(raw)),'changed original command stream')
+        publication.readback(value,directory/'command.json',context['command_storage'][key],limit=capture_policy.MAX_COMMAND_RECEIPT)
+    for group,group_names in capture_policy.GROUPS:
+        entry=context['resource_values'][group];value=entry['receipt'];raw=context['command_values'][group+':compiler-resources']['outcome']['stdout']
+        require(entry['raw_stdout']==raw and value['raw_bytes']==len(raw) and value['raw_sha256']==sha(raw) and value['raw_decoded']==entry['raw_decoded']==raw[:-1].decode('utf-8') and
+            value['command_receipt_sha256']==context['command_storage'][group+':compiler-resources']['sha256'] and
+            all(context['helpers'][name]['compiler_resource_root']==value['canonical_resource'] for name in group_names),'changed original resource resolution')
+        publication.readback(value,root/group/'compiler-resource-resolution.json',context['resource_storage'][group],limit=capture_policy.MAX_RESOURCE_RECEIPT)
     return dict(source=context['source'].evidence(),retained_inputs=context['retained']['files'].verify(),observer=copy.deepcopy(context['observer']),tools=context['toolchain'].verify(),
-                restored=context['restored'].verify(),helpers=copy.deepcopy(context['helpers']))
+                restored=context['restored'].verify(),helpers=copy.deepcopy(context['helpers']),helper_commands=copy.deepcopy(helper_commands))
 
 
 def expected_refusal(action,message):

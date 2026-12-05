@@ -1,0 +1,24 @@
+{
+  "kind": "observed_source_model_correction_summaries",
+  "full_original_stderr_logs_preserved": false,
+  "records": [
+    {
+      "observed": "KeyError: helper_commands at the public projection assertion",
+      "cause": "prepared_unchanged checked but omitted the new public block from its return",
+      "correction": "I return a deep copy of helper_commands; I retain the original asserting control."
+    },
+    {
+      "observed": "TypeError joining None to the direct owner-model check name",
+      "cause": "new direct boundary model lacked its command key",
+      "correction": "I initialize the modeled current key before owner construction."
+    },
+    {
+      "observed": "independent clock-only derivative assertion refused",
+      "cause": "readback expected the wrong original model signature and clock initializer",
+      "correction": "I compare the exact pid=101 and clock=[100] source replacements; no producer change."
+    }
+  ],
+  "original_producer_archive": "command-producer-before.native_controller.py.txt",
+  "reversible_delta": "command-producer-delta.json",
+  "historical_reader_or_product_assertions_changed": false
+}
