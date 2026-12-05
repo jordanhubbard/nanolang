@@ -1,0 +1,15 @@
+[
+  "docs/PERSONA.md",
+  "docs/ROADMAP.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-plan.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-design-clarifications.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-design-1298-review.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-before.native_controller.py.txt",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-delta.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-source-pins.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-original-countermodels.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_parent_custody.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_producer_hardening.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py"
+]

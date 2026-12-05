@@ -740,15 +740,24 @@ def prepare(*,archive,metadata,job,output):
                     native_controls_qualified=False,product_attempted=False,native_execution_approved=False)
 
     except BaseException as error:
-        error.native_preparation_custody=dict(output=str(output),last_completed_stage=completed,active_stage=active,
-            restored=None if restored is None else restored.evidence(),
-            nested_restoration=getattr(error,'native_restoration_custody',None),product_attempted=False,
-            helper_resolution_storage=copy.deepcopy(helper_resolution_storage),
-            helper_resolution_attempted_keys=sorted(helper_resolution_storage),
-            helper_resolution_published_keys=sorted(key for key,slot in helper_resolution_storage.items()
-                if slot.get('published') is True),
-            command_capture=safe_command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage),
-            full_entry_point_must_not_continue=True)
+        try:
+            error.native_preparation_custody=dict(output=str(output),last_completed_stage=completed,active_stage=active,
+                restored=None if restored is None else restored.evidence(),
+                nested_restoration=getattr(error,'native_restoration_custody',None),product_attempted=False,
+                helper_resolution_storage=copy.deepcopy(helper_resolution_storage),
+                helper_resolution_attempted_keys=sorted(helper_resolution_storage),
+                helper_resolution_published_keys=sorted(key for key,slot in helper_resolution_storage.items()
+                    if slot.get('published') is True),
+                command_capture=safe_command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage),
+                full_entry_point_must_not_continue=True)
+        except BaseException:
+            try:
+                error.native_preparation_custody={
+                    'preparation_custody_projection_failed':True,
+                    'product_attempted':False,
+                    'full_entry_point_must_not_continue':True}
+            except BaseException:
+                pass
         raise
 
 

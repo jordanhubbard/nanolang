@@ -1,0 +1,6 @@
+{
+  "before_sha256": "310dee103242edc75e96c5c44b0ed769b845e948809052d845e1b61586080f31",
+  "after_sha256": "25950d3b962cfbee5ffa0bf9095abfc8b7188f33630bbca13d097b4362fa4f24",
+  "before": "- [ ] Under #1298 I preserve my original preparation primary",
+  "after": "- [ ] Under #1298 I preserve my first four passing parent-custody model runs, correct only hash-seed-dependent assertion report ordering, then require actual focused review and byte-identical four-mode replay/readback without changing an assertion or product limit.\n- [ ] Under #1298 I preserve my original preparation primary"
+}

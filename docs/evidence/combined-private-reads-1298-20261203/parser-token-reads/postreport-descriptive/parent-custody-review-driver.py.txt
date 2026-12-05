@@ -1,0 +1,15 @@
+import datetime,hashlib,json,os,signal,subprocess,sys,time
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+kind=sys.argv[1];prompt=(B/(kind+'-prompt.txt')).read_text();names=json.loads((B/(kind+'-inputs.json')).read_bytes())
+def pins():return {name:hashlib.sha256((R/name).read_bytes()).hexdigest() for name in names}
+before=pins();started=datetime.datetime.now(datetime.timezone.utc).isoformat();start=time.monotonic()
+schema={'type':'object','properties':{'verdict':{'type':'string','enum':['approve','reject']},'scope':{'type':'string'},'findings':{'type':'array','items':{'type':'object','properties':{'severity':{'type':'string'},'file':{'type':'string'},'problem':{'type':'string'},'requested_change':{'type':'string'}},'required':['severity','file','problem','requested_change']}},'remaining_native_gates':{'type':'array','items':{'type':'string'}}},'required':['verdict','scope','findings','remaining_native_gates']}
+argv=['claude','-p',prompt,'--tools','Read,Glob,Grep','--allowedTools','Read,Glob,Grep','--permission-mode','dontAsk','--strict-mcp-config','--mcp-config','{"mcpServers":{}}','--no-session-persistence','--output-format','json','--json-schema',json.dumps(schema)]
+with (B/(kind+'-review.json')).open('w') as out,(B/(kind+'-stderr.txt')).open('w') as err:
+ p=subprocess.Popen(argv,stdout=out,stderr=err,start_new_session=True);timed_out=False
+ try:code=p.wait(timeout=900)
+ except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);code=p.wait();timed_out=True
+after=pins();record=dict(kind=kind,started_at=started,seconds=time.monotonic()-start,pid=p.pid,exit_code=code,timed_out=timed_out,tools=['Read','Glob','Grep'],restricted=True,mcp_servers=[],nested_agents_allowed=False,source_edits_allowed=False,prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),source_before_sha256=before,source_after_sha256=after,sources_unchanged=before==after)
+(B/(kind+'-invocation.json')).write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps({key:record[key] for key in ('kind','exit_code','timed_out','seconds','sources_unchanged')}))

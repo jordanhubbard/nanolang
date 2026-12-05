@@ -1,0 +1,21 @@
+{
+  "kind": "original_prepare_reporting_error_countermodels",
+  "source_sha256": "526b377f822d39bdd0b5165bfaf5e6be0ab10df450bbefe60c1b39d757408205",
+  "cases": [
+    {
+      "case": "output-conversion",
+      "original_primary_preserved": false,
+      "reporting_error_replaced_primary": true,
+      "error_type": "OSError"
+    },
+    {
+      "case": "deepcopy",
+      "original_primary_preserved": false,
+      "reporting_error_replaced_primary": true,
+      "error_type": "OSError"
+    }
+  ],
+  "actual_owner_or_Popen": false,
+  "native_execution": false,
+  "release_accepted": false
+}

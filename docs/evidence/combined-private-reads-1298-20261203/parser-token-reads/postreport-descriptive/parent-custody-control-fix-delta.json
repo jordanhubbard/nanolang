@@ -1,0 +1,65 @@
+{
+  "archive": "parent-custody-before-map-fix.py.txt",
+  "before_sha256": "abe9af0647f6c0db0f428581d7fff31cf524d510443e85bf670e0ff936835697",
+  "after_sha256": "023c95e7430429c9a29eb11a945dfb823f6d733de2d145ad0075b98db4769321",
+  "operations": [
+    {
+      "start": 40,
+      "end": 42,
+      "before": [
+        "delta = json.loads((B / 'parent-custody-delta.json').read_bytes())\n"
+      ],
+      "after": [
+        "delta_raw = (B / 'parent-custody-delta.json').read_bytes()\n",
+        "delta = json.loads(delta_raw)\n"
+      ]
+    },
+    {
+      "start": 63,
+      "end": 72,
+      "before": [],
+      "after": [
+        "fallback_guard = guard.handlers[0].body[0]\n",
+        "for label, value in (('reporting', guard), ('fallback', fallback_guard)):\n",
+        "    check('exact BaseException guard shape ' + label, isinstance(value, ast.Try) and len(value.body) == len(value.handlers) == 1 and\n",
+        "          not value.orelse and not value.finalbody and isinstance(value.handlers[0].type, ast.Name) and value.handlers[0].type.id == 'BaseException' and value.handlers[0].name is None)\n",
+        "check('fallback exception body only suppresses reporting', len(fallback_guard.handlers[0].body) == 1 and isinstance(fallback_guard.handlers[0].body[0], ast.Pass))\n",
+        "fallback_ast = ast.parse(\"{'preparation_custody_projection_failed':True,'product_attempted':False,'full_entry_point_must_not_continue':True}\", mode='eval').body\n",
+        "check('exact data-free literal fallback AST', isinstance(fallback_guard.body[0], ast.Assign) and\n",
+        "      ast.dump(fallback_guard.body[0].value, include_attributes=False) == ast.dump(fallback_ast, include_attributes=False) and\n",
+        "      ast.dump(fallback_guard.body[0].targets[0], include_attributes=False) == ast.dump(guard.body[0].targets[0], include_attributes=False))\n"
+      ]
+    },
+    {
+      "start": 77,
+      "end": 81,
+      "before": [],
+      "after": [
+        "puck_path = B.parents[4] / 'src/module_builder.c'\n",
+        "puck_raw = puck_path.read_bytes()\n",
+        "check('seal exact Puck source before historical execution', sha(puck_raw) == 'bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')\n",
+        "read_map[str(puck_path)] = puck_raw\n"
+      ]
+    },
+    {
+      "start": 215,
+      "end": 216,
+      "before": [
+        "        if armed[0]:\n"
+      ],
+      "after": [
+        "        if armed[0] and sys._getframe(1).f_code is ns['prepare'].__code__:\n"
+      ]
+    },
+    {
+      "start": 297,
+      "end": 298,
+      "before": [
+        "                     source_sha256=sha(current), source_pins_sha256=PIN_SHA, actual_current_prepare_AST=True,\n"
+      ],
+      "after": [
+        "                     source_sha256=sha(current), delta_sha256=sha(delta_raw), source_pins_sha256=PIN_SHA, puck_sha256=sha(puck_raw), actual_current_prepare_AST=True,\n"
+      ]
+    }
+  ]
+}

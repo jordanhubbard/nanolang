@@ -1,0 +1,20 @@
+import hashlib,json,os,signal,subprocess,time
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';kind='parent-custody-report-order-1298'
+v=json.loads((B/(kind+'-invocation.json')).read_bytes());review=json.loads((B/(kind+'-review.json')).read_bytes())['structured_output']
+if review['verdict']!='approve' or any(f['severity'] in ('blocker','blocking') for f in review['findings']) or not v['sources_unchanged']:raise RuntimeError('I require actual source approval.')
+for path,digest in v['source_after_sha256'].items():
+ if hashlib.sha256((R/path).read_bytes()).hexdigest()!=digest:raise RuntimeError('I refuse changed approved source '+path)
+names=list(json.loads((B/'parent-custody-source-pins.json').read_bytes())['files'])+['parent-custody-source-pins.json','native_controller.py','check_parent_custody.py','parent-custody-delta.json']
+def pins():return {n:hashlib.sha256((B/n).read_bytes()).hexdigest() for n in names}
+before=pins();runs=[]
+for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+ argv=[python,'-I','-S','-B']+(['-O'] if opt else [])+[str(B/'check_parent_custody.py')];out='parent-custody-'+label+'.stdout.json';err='parent-custody-'+label+'.stderr.txt';start=time.monotonic();timed_out=False
+ with (B/out).open('wb') as stdout,(B/err).open('wb') as stderr:
+  p=subprocess.Popen(argv,stdout=stdout,stderr=stderr,start_new_session=True)
+  try:code=p.wait(timeout=120)
+  except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);code=p.wait();timed_out=True
+ raw=(B/out).read_bytes();value=json.loads(raw) if code==0 else {};row=dict(label=label,argv=argv,exit_code=code,timed_out=timed_out,seconds=time.monotonic()-start,stdout=out,stderr=err,stdout_sha256=hashlib.sha256(raw).hexdigest(),count=value.get('count',0));runs.append(row);after=pins()
+ record=dict(kind='parent_custody_four_mode_source_model_replay',runs=runs,total_checks=sum(r['count'] for r in runs),source_before_sha256=before,source_after_sha256=after,sources_unchanged=before==after,actual_FD_qualification=False,native_execution=False,release_accepted=False)
+ (B/'parent-custody-replay.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(row),flush=True)
+ if code or timed_out or before!=after:raise SystemExit(1)

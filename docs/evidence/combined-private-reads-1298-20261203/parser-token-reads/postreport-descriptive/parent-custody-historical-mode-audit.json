@@ -1,0 +1,32 @@
+{
+  "kind": "historical_output_mode_invariance_data_audit",
+  "base_commit": "99b1741b878dd643dea7e171098fd3b75ad21fcb",
+  "rows": [
+    {
+      "label": "315",
+      "stdout": "producer-hardening-315.stdout.json",
+      "sha256": "2bafee52c7ca63982a8b9eeba7dff3fee6441bcb611def9a97715e4e9a263a50",
+      "checks": 2714
+    },
+    {
+      "label": "312",
+      "stdout": "producer-hardening-312.stdout.json",
+      "sha256": "2bafee52c7ca63982a8b9eeba7dff3fee6441bcb611def9a97715e4e9a263a50",
+      "checks": 2714
+    },
+    {
+      "label": "315-opt",
+      "stdout": "producer-hardening-315-opt.stdout.json",
+      "sha256": "2bafee52c7ca63982a8b9eeba7dff3fee6441bcb611def9a97715e4e9a263a50",
+      "checks": 2714
+    },
+    {
+      "label": "312-opt",
+      "stdout": "producer-hardening-312-opt.stdout.json",
+      "sha256": "2bafee52c7ca63982a8b9eeba7dff3fee6441bcb611def9a97715e4e9a263a50",
+      "checks": 2714
+    }
+  ],
+  "all_outputs_identical": true,
+  "artifact_code_executed": false
+}

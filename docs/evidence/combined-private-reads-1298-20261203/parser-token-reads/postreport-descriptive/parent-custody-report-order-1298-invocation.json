@@ -1,0 +1,37 @@
+{
+  "kind": "parent-custody-report-order-1298",
+  "started_at": "2026-12-05T17:18:41.597982+00:00",
+  "seconds": 32.16705289099991,
+  "pid": 1635453,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "1a96a3555484442b5f6d9198135108e94646cdbd183c3ca57a88e858da792fdb",
+  "source_before_sha256": {
+    "docs/ROADMAP.md": "25950d3b962cfbee5ffa0bf9095abfc8b7188f33630bbca13d097b4362fa4f24",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_parent_custody.py": "2cec4e4908df90832475b0566fe2488a5a424fc6e8f5bb823ed89b4d4acb0af9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "53bab8ed9425eb8511ecd442a96f5c5aea2ee7b7456e92bfc335dccbdef35e2a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-before-order-fix.py.txt": "023c95e7430429c9a29eb11a945dfb823f6d733de2d145ad0075b98db4769321",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-order-delta.json": "602f0a6b1e6c2d909ae3a89eee79ce337c247acc05c2df6ff90ed62512f2b6ac",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-order-followup.md": "d4df62d3a2376b2be6f6e441cbc15a0c0db7dce5db2f23be0d8dd01d4550b02b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-implementation-revised-1298-review.json": "30d182b1385108cb48b478a37fe02d6399c3b6df7447e9bf94f9639845e81683"
+  },
+  "source_after_sha256": {
+    "docs/ROADMAP.md": "25950d3b962cfbee5ffa0bf9095abfc8b7188f33630bbca13d097b4362fa4f24",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_parent_custody.py": "2cec4e4908df90832475b0566fe2488a5a424fc6e8f5bb823ed89b4d4acb0af9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "53bab8ed9425eb8511ecd442a96f5c5aea2ee7b7456e92bfc335dccbdef35e2a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-before-order-fix.py.txt": "023c95e7430429c9a29eb11a945dfb823f6d733de2d145ad0075b98db4769321",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-order-delta.json": "602f0a6b1e6c2d909ae3a89eee79ce337c247acc05c2df6ff90ed62512f2b6ac",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-order-followup.md": "d4df62d3a2376b2be6f6e441cbc15a0c0db7dce5db2f23be0d8dd01d4550b02b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/parent-custody-implementation-revised-1298-review.json": "30d182b1385108cb48b478a37fe02d6399c3b6df7447e9bf94f9639845e81683"
+  },
+  "sources_unchanged": true
+}

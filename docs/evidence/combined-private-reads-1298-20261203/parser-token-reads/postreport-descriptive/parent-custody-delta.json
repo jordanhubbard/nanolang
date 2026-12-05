@@ -1,0 +1,12 @@
+{
+  "base_commit": "99b1741b878dd643dea7e171098fd3b75ad21fcb",
+  "archive": "parent-custody-before.native_controller.py.txt",
+  "before_sha256": "526b377f822d39bdd0b5165bfaf5e6be0ab10df450bbefe60c1b39d757408205",
+  "after_sha256": "53bab8ed9425eb8511ecd442a96f5c5aea2ee7b7456e92bfc335dccbdef35e2a",
+  "replacements": [
+    {
+      "before": "        error.native_preparation_custody=dict(output=str(output),last_completed_stage=completed,active_stage=active,\n            restored=None if restored is None else restored.evidence(),\n            nested_restoration=getattr(error,'native_restoration_custody',None),product_attempted=False,\n            helper_resolution_storage=copy.deepcopy(helper_resolution_storage),\n            helper_resolution_attempted_keys=sorted(helper_resolution_storage),\n            helper_resolution_published_keys=sorted(key for key,slot in helper_resolution_storage.items()\n                if slot.get('published') is True),\n            command_capture=safe_command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage),\n            full_entry_point_must_not_continue=True)",
+      "after": "        try:\n            error.native_preparation_custody=dict(output=str(output),last_completed_stage=completed,active_stage=active,\n                restored=None if restored is None else restored.evidence(),\n                nested_restoration=getattr(error,'native_restoration_custody',None),product_attempted=False,\n                helper_resolution_storage=copy.deepcopy(helper_resolution_storage),\n                helper_resolution_attempted_keys=sorted(helper_resolution_storage),\n                helper_resolution_published_keys=sorted(key for key,slot in helper_resolution_storage.items()\n                    if slot.get('published') is True),\n                command_capture=safe_command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage),\n                full_entry_point_must_not_continue=True)\n        except BaseException:\n            try:\n                error.native_preparation_custody={\n                    'preparation_custody_projection_failed':True,\n                    'product_attempted':False,\n                    'full_entry_point_must_not_continue':True}\n            except BaseException:\n                pass"
+    }
+  ]
+}
