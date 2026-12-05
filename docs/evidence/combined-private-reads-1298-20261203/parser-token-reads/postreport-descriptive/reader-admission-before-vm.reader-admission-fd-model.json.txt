@@ -1,0 +1,32 @@
+{
+  "kind": "real_local_restoredfiles_and_differential_resource_models",
+  "root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-admission-fd-model-1298-20261205",
+  "original_provider_zip_bytes": 73993603,
+  "original_provider_zip_sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+  "actual_local_RestoredFiles_install_verify_executed": true,
+  "restored_member_count": 13,
+  "restored_member_bytes": 52644168,
+  "executable_files_never_run": true,
+  "private_model_source_root": "/dev/shm/admission-host-vcvcjlt_/source",
+  "private_model_policy_sha256": "1a0d9594e83a9f5bfeb9b2f809da4bd917697ac75fcd29defe9fc624aec72995",
+  "generator_sha256": "440d2e2c70590aeae64bc406d57e5282e02acaabaf21bd59d6054e6e0b74a39e",
+  "frozen_memory_function_sha256": "96e9b17072c99dffbe9db729368d7c233212fd7e424962cc3ffd766c1a2bc496",
+  "frozen_memory_parser_AST_preserved": true,
+  "producer_generator_optimized": false,
+  "native_product_or_helper_execution": false,
+  "release_accepted": false,
+  "files": {
+    "intent.json": {
+      "bytes": 2979,
+      "sha256": "5cd9596eb6ec820a6d8a2b09a81cdf9fd205a94a8b50d2f765424e882bbf55af"
+    },
+    "policy.json": {
+      "bytes": 3284,
+      "sha256": "1a0d9594e83a9f5bfeb9b2f809da4bd917697ac75fcd29defe9fc624aec72995"
+    },
+    "restored.json": {
+      "bytes": 11633,
+      "sha256": "649dfdb4ba77854609691f3bde014e335b6f6734eb96b2547d77732afa49a751"
+    }
+  }
+}

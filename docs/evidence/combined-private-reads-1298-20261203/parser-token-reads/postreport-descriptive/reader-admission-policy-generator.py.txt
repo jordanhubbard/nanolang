@@ -1,0 +1,38 @@
+import hashlib,io,json,os,zipfile
+from pathlib import Path
+B=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+ROOT='/Users/runner/work/nanolang/nanolang';PRODUCT='9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3';ZIP_SHA='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+raw=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183/15830416017.zip').read_bytes()
+if len(raw)!=73993603 or sha(raw)!=ZIP_SHA:raise RuntimeError('I refuse changed original provider bytes.')
+entries=[]
+with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+ markers=[n for n in archive.namelist() if n.endswith('/bin/nanoc_bootstrap.json')]
+ if len(markers)!=1:raise RuntimeError('I refuse ambiguous bootstrap data.')
+ prefix=markers[0][:-len('bin/nanoc_bootstrap.json')];bootstrap=json.loads(archive.read(markers[0]))
+ if bootstrap['root']!=ROOT:raise RuntimeError('I refuse foreign source root.')
+ gates=prefix+'.test_output/c-repair-original-gates/'
+ images=json.loads(archive.read(gates+'images-before.json'))
+ if images!=json.loads(archive.read(gates+'images-after.json')) or set(images)!={'nanoc_c','nano_virt','nano_vm','nvm2c','nanoisa','nano_aot_runtime.o'}:raise RuntimeError('I refuse changed image cohort.')
+ for name,digest in sorted(images.items()):
+  path='bin/'+name;value=archive.read(prefix+path)
+  if sha(value)!=digest:raise RuntimeError('I refuse changed original image.')
+  entries.append(dict(path=path,bytes=len(value),sha256=digest,mode=0o700))
+ hosts={name[len(ROOT)+1:]:digest for name,digest in bootstrap['hosts'].items() if name.startswith(ROOT+'/')}
+ if len(hosts)!=len(bootstrap['hosts']) or len(hosts)!=6:raise RuntimeError('I refuse changed host cohort.')
+ for path,digest in sorted(hosts.items()):
+  parts=path.split('/')
+  if any(p in ('','.','..') for p in parts):raise RuntimeError('I refuse noncanonical host data names.')
+  value=archive.read(prefix+path)
+  if sha(value)!=digest:raise RuntimeError('I refuse changed original host.')
+  entries.append(dict(path=path,bytes=len(value),sha256=digest,mode=0o600))
+ path='modules/index.json';value=archive.read(prefix+path);digest=sha(value)
+ if len(value)!=63328 or digest!=bootstrap['sources'][path]:raise RuntimeError('I refuse changed generated index.')
+ entries.append(dict(path=path,bytes=len(value),sha256=digest,mode=0o600))
+policy=dict(kind='original_provider_restoration_plan',product=PRODUCT,source_root=ROOT,provider_run=47308684183,provider_job=144958147517,provider_artifact=15830416017,provider_zip_bytes=len(raw),provider_zip_sha256=ZIP_SHA,entries=entries)
+encoded=(json.dumps(policy,sort_keys=True,separators=(',',':'))+'\n').encode()
+(B/'reader-admission-restore-policy.json').write_bytes(encoded)
+(B/'reader-admission-policy-generator.py.txt').write_bytes(Path(__file__).read_bytes())
+receipt=dict(kind='original_provider_restore_policy_generation',policy_sha256=sha(encoded),policy_bytes=len(encoded),entries=len(entries),source_bytes=sum(row['bytes'] for row in entries),provider_zip_sha256=sha(raw),generator_sha256=sha(Path(__file__).read_bytes()),all_member_bytes_rehashed=True,artifact_code_executed=False,native_execution=False,release_accepted=False)
+(B/'reader-admission-policy-generation.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt))

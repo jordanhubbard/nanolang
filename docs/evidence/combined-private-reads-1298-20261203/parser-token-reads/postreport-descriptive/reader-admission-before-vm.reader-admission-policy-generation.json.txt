@@ -1,0 +1,13 @@
+{
+  "kind": "original_provider_restore_policy_generation",
+  "policy_sha256": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59",
+  "policy_bytes": 2695,
+  "entries": 13,
+  "source_bytes": 52644168,
+  "provider_zip_sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3",
+  "generator_sha256": "a44037173ec487790b705c9319a21bb9cc843ffcf4ac63363e606e2936c072e1",
+  "all_member_bytes_rehashed": true,
+  "artifact_code_executed": false,
+  "native_execution": false,
+  "release_accepted": false
+}

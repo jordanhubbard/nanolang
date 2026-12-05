@@ -1,0 +1,28 @@
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+ROOT=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+BASE=ROOT/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+NAMES=['reader_admission.py','check_reader_admission.py','reader_roots.py','reader_source.py','reader_tree.py','reader-admission-restore-policy.json',
+       'reader-admission-model.json','reader-admission-fd-model.json','reader-admission-vm-corpus.json']
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def hashes():return {name:sha((BASE/name).read_bytes()) for name in NAMES}
+before=hashes();runs=[];first=None;result=None
+for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),
+                         ('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+    if os.statvfs(BASE).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+    argv=[python,'-I','-S','-B']+(['-O'] if opt else [])+[str(BASE/'check_reader_admission.py')]
+    started=time.monotonic();process=subprocess.run(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
+    stem='reader-admission-'+label
+    (BASE/(stem+'.stdout.json')).write_bytes(process.stdout);(BASE/(stem+'.stderr.txt')).write_bytes(process.stderr)
+    if process.returncode or process.stderr:raise RuntimeError((label,process.returncode,process.stderr[-3000:].decode(errors='replace')))
+    data=json.loads(process.stdout);current=(data['restoration'],data['resources'])
+    if data['count']!=len(data['controls']) or not all(c['passed'] is True for c in data['controls']):raise RuntimeError('I lose admission controls.')
+    if first is not None and (first!=data['controls'] or result!=current):raise RuntimeError('I change results across modes.')
+    first=data['controls'];result=current
+    runs.append(dict(label=label,argv=argv,exit_code=0,count=data['count'],seconds=time.monotonic()-started,
+        stdout=stem+'.stdout.json',stderr=stem+'.stderr.txt',stdout_sha256=sha(process.stdout),stderr_bytes=0));print(label,data['count'],flush=True)
+if before!=hashes():raise RuntimeError('I change sources.')
+value=dict(kind='reported_admission_reader_source_data_replay',runs=runs,total_checks=sum(row['count'] for row in runs),source_sha256=before,sources_unchanged=True,
+    all_four_control_arrays_equal=True,all_four_result_pairs_equal=True,source_identity_and_resource_observations_modeled=True,
+    actual_local_producer_restoredfiles_FDs_used=True,native_product_or_helper_execution=False,independent_full_reader_checked=False,release_accepted=False)
+(BASE/'reader-admission-replay.json').write_text(json.dumps(value,indent=2)+'\n');(BASE/'reader-admission-replay-driver.py.txt').write_bytes(Path(__file__).read_bytes());print('TOTAL',value['total_checks'])

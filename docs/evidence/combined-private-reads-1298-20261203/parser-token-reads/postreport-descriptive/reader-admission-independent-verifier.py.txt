@@ -1,0 +1,136 @@
+"""I independently read back my admission checkpoint without native execution."""
+import ast
+from dataclasses import asdict
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import types
+import zipfile
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+EXPECTED_PER_MODE=408
+EXPECTED_TOTAL=1632
+checks=[]
+def need(name,value):
+ if not value:raise RuntimeError('I fail independent readback: '+name)
+ checks.append(name)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def read(n):return json.loads((B/n).read_bytes())
+need('unoptimized verifier',__debug__ and not sys.flags.optimize)
+need('free evidence inodes',os.statvfs(B).f_favail>1000)
+archive_index=read('reader-admission-before-vm-index.json')
+for n,row in archive_index.items():need('archived '+n,sha((B/row['path']).read_bytes())==row['sha256'])
+replay=read('reader-admission-replay.json');proof=read('reader-admission-source-verification.json')
+need('four mode total',len(replay['runs'])==4 and replay['total_checks']==EXPECTED_TOTAL)
+for n,digest in replay['source_sha256'].items():need('current source '+n,sha((B/n).read_bytes())==digest==proof['source_sha256'][n])
+outputs=[]
+for run in replay['runs']:
+ raw=(B/run['stdout']).read_bytes();out=json.loads(raw);outputs.append(out)
+ need('run '+run['label'],run['exit_code']==0 and run['count']==out['count']==len(out['controls'])==EXPECTED_PER_MODE and all(x['passed'] is True for x in out['controls']))
+ need('stdout hash '+run['label'],sha(raw)==run['stdout_sha256'])
+ need('empty stderr '+run['label'],(B/run['stderr']).read_bytes()==b'' and run['stderr_bytes']==0)
+ for key in ('native_product_or_helper_execution','independent_full_reader_checked','release_accepted'):need('unqualified '+run['label']+key,out[key] is False)
+ for which in ('restoration','resources'):
+  need('result flags '+run['label']+which,all(v is False for k,v in out[which].items() if type(v) is bool and k!='reported_policy_relations_match') and out[which]['reported_policy_relations_match'] is True)
+need('four identical outputs',all(x==outputs[0] for x in outputs))
+for kind in ('design','implementation','vm-implementation'):
+ stem='current-postreport-reader-admission-'+kind+'-1298'
+ inv=read(stem+'-invocation.json');review=read(stem+'-review.json')
+ need('restricted terminal approval '+kind,inv['exit_code']==0 and not inv['timed_out'] and inv['restricted'] and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and not inv['nested_agents_allowed'] and not inv['source_edits_allowed'] and review['structured_output']['verdict']=='approve' and not review['is_error'])
+ need('unchanged review inputs '+kind,inv['sources_unchanged'] and inv['source_before_sha256']==inv['source_after_sha256'])
+ need('prompt hash '+kind,sha((B/(stem+'-prompt.txt')).read_bytes())==inv['prompt_sha256'])
+ for n,digest in inv['source_before_sha256'].items():
+  path=R/n
+  if sha(path.read_bytes())!=digest:
+   old=archive_index.get(path.name)
+   need('historical review input '+kind+n,kind!='vm-implementation' and old is not None and old['sha256']==digest)
+  else:need('review input '+kind+n,True)
+policy_raw=(B/'reader-admission-restore-policy.json').read_bytes();policy=json.loads(policy_raw)
+need('policy pin',sha(policy_raw)=='713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59')
+zip_raw=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183/15830416017.zip').read_bytes()
+need('original ZIP pin',len(zip_raw)==73993603 and sha(zip_raw)=='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3')
+with zipfile.ZipFile(io.BytesIO(zip_raw)) as provider:
+ markers=[x for x in provider.namelist() if x.endswith('/bin/nanoc_bootstrap.json')];need('unique bootstrap marker',len(markers)==1)
+ prefix=markers[0][:-len('bin/nanoc_bootstrap.json')];bootstrap=json.loads(provider.read(markers[0]))
+ gates=prefix+'.test_output/c-repair-original-gates/'
+ before=json.loads(provider.read(gates+'images-before.json'));after=json.loads(provider.read(gates+'images-after.json'))
+ need('six unchanged images',before==after and set(before)=={'nanoc_c','nano_virt','nano_vm','nvm2c','nanoisa','nano_aot_runtime.o'})
+ names=['bin/'+n for n in sorted(before)]
+ need('original source root',bootstrap['root']==policy['source_root']=='/Users/runner/work/nanolang/nanolang')
+ hosts={n[len(policy['source_root'])+1:]:h for n,h in bootstrap['hosts'].items() if n.startswith(policy['source_root']+'/')}
+ need('six original hosts',len(hosts)==len(bootstrap['hosts'])==6)
+ names+=sorted(hosts);names+=['modules/index.json'];entries=[]
+ for i,n in enumerate(names):
+  member=provider.read(prefix+n);digest=sha(member)
+  expected=before[n[4:]] if i<6 else hosts[n] if i<12 else bootstrap['sources'][n]
+  need('original member hash '+n,digest==expected)
+  entries.append(dict(path=n,bytes=len(member),sha256=digest,mode=0o700 if i<6 else 0o600))
+ need('exact thirteen entry policy',entries==policy['entries'] and len(entries)==13 and sum(x['bytes'] for x in entries)==52644168)
+expected=dict(kind='original_provider_restoration_plan',product='9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3',source_root=bootstrap['root'],provider_run=47308684183,provider_job=144958147517,provider_artifact=15830416017,provider_zip_bytes=len(zip_raw),provider_zip_sha256=sha(zip_raw),entries=entries)
+need('complete independent policy',expected==policy)
+model=read('reader-admission-model.json');fdmodel=read('reader-admission-fd-model.json')
+for marker,gen in ((model,'model'),(fdmodel,'extra-model')):
+ need('generator hash '+gen,sha((B/('reader-admission-'+gen+'-generator.py.txt')).read_bytes())==marker['generator_sha256'])
+ root=Path(marker['root'])
+ need('exact model inventory '+gen,{str(x.relative_to(root)) for x in root.rglob('*') if x.is_file()}==set(marker['files']))
+ for n,row in marker['files'].items():
+  raw=(root/n).read_bytes();need('model file '+gen+n,len(raw)==row['bytes'] and sha(raw)==row['sha256'])
+frozen_raw=(R/'scripts/ci_selfhosted_compound_audit.py').read_bytes();need('frozen script',sha(frozen_raw)==model['frozen_source_sha256'])
+frozen_ast=ast.parse(frozen_raw);nodes={n.name:n for n in frozen_ast.body if isinstance(n,ast.FunctionDef)}
+for n,digest in model['frozen_function_source_sha256'].items():need('frozen function '+n,sha(ast.get_source_segment(frozen_raw.decode(),nodes[n]).encode())==digest)
+need('frozen resource assertions preserved',sum(isinstance(n,ast.Assert) for n in ast.walk(nodes['admission']))==2)
+def load(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+for name in ('reader_git_tree','reader_source','reader_roots','reader_admission'):m=load(name,B/(name+'.py'))
+t=load('admission_endpoint_tree',B/'reader_tree.py')
+with t.Tree(model['root']) as owner:
+ owner.index();restoration=asdict(m.verify_restore(owner.read('intent.json',m.MAX_JSON),owner.read('restored.json',m.MAX_JSON),policy_raw))
+ resources=asdict(m.verify_resources(owner.read('resource-original.json',m.MAX_JSON),owner.read('resource-normalized.json',m.MAX_JSON),tuple(owner.read('resources/'+n+'.json',m.MAX_JSON) for n in m.LABELS)))
+ owner.verify()
+need('Tree closed before publication',owner._closed and owner._root_fd is None)
+need('actual Tree result readback',restoration==outputs[0]['restoration'] and json.loads(json.dumps(resources))==outputs[0]['resources'])
+for n in ('reader-admission-vm-corpus.json','reader-admission-vm-corpus-v2.json'):
+ corpus=read(n);need('frozen corpus function pin '+n,corpus['function_source_sha256']==model['frozen_function_source_sha256']['memory_admission'])
+ for case in corpus['cases']:
+  def output(argv,**kwargs):
+   need('only modeled frozen command',argv in (['sysctl','-n','hw.memsize'],['vm_stat']))
+   return str(64*1024**3)+'\n' if argv==['sysctl','-n','hw.memsize'] else case['text']
+  space=dict(sys=types.SimpleNamespace(platform='darwin'),Path=Path,re=re,subprocess=types.SimpleNamespace(check_output=output))
+  exec(compile(ast.Module(body=[nodes['memory_admission']],type_ignores=[]),'frozen-recorded-data-readback','exec',optimize=0),space)
+  value=None;error=None
+  try:value=space['memory_admission']()
+  except Exception as exc:error=type(exc).__name__
+  need('live Python frozen model '+case['name'],error==case.get('frozen_exception') and (value is None or (value['page_size'],value['MemAvailable'])==(case['frozen_page_size'],case['frozen_available'])))
+  try:strict=m._vmstat(case['text']);accepted=True
+  except m._Invalid:accepted=False
+  need('strict corpus '+case['name'],accepted is case['strict_expected'])
+source=(B/'reader_admission.py').read_text()
+def mutant(name,needle,replacement):
+ need('unique mutant '+name,source.count(needle)==1)
+ mod=types.ModuleType('endpoint_mutant_'+name);sys.modules[mod.__name__]=mod
+ exec(compile(source.replace(needle,replacement),'<authored-endpoint-mutant>','exec'),mod.__dict__)
+ return mod
+cross=read('reader-admission-vm-corpus-v2.json')['cases'][0]['text']
+row_guard="if line.startswith('Pages '):_need(re.fullmatch(r'Pages [^:\\r\\n]+:[ \\t]+[0-9]{1,39}\\.[ \\t]*',line) is not None)"
+a=mutant('all_pages_row',row_guard,"if line.startswith('Pages '):pass")
+need('cross line guard mutant exposed',a._vmstat(cross)==(16384,13107200000))
+b=mutant('single_page_size',"_need(raw.count('page size of')==1)","_need(True)")
+second=next(x['text'] for x in read('reader-admission-vm-corpus.json')['cases'] if x['name']=='second_page_size')
+need('page size count mutant exposed',b._vmstat(second)==(16384,13107200000))
+leading=read('reader-admission-vm-corpus.json')['cases'][0]['text'].replace('of 16384','of 016384')
+try:m._vmstat(leading);accepted=True
+except m._Invalid:accepted=False
+need('leading zero intentionally narrowed',not accepted)
+need('Puck source unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+tracked=subprocess.check_output(['git','diff','--name-only','793419d96e1906a56b2a05e684dd8e0c0d857517'],cwd=R,text=True).splitlines()
+need('tracked scope unchanged',tracked==['docs/ROADMAP.md'])
+receipt=dict(kind='independent_reported_admission_endpoint_readback',checks=len(checks),controls=checks,per_mode=EXPECTED_PER_MODE,total_matrix_checks=EXPECTED_TOTAL,original_zip_members_rehashed=13,restoration_bytes=52644168,resource_documents=9,frozen_python_model_cases_rechecked=15,extra_guard_mutants_exposed=2,reader_source_sha256=sha((B/'reader_admission.py').read_bytes()),checker_sha256=sha((B/'check_reader_admission.py').read_bytes()),verifier_sha256=sha(Path(__file__).read_bytes()),native_product_or_helper_execution=False,full_preparation_semantics_checked=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
+(B/'reader-admission-independent-readback.json').write_text(json.dumps(receipt,indent=2)+'\n')
+(B/'reader-admission-independent-verifier.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps({k:v for k,v in receipt.items() if k!='controls'}))

@@ -1,0 +1,51 @@
+{
+  "kind": "frozen_vm_parser_differential_model_corpus",
+  "source_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "function_source_sha256": "96e9b17072c99dffbe9db729368d7c233212fd7e424962cc3ffd766c1a2bc496",
+  "cases": [
+    {
+      "name": "canonical",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_page_size": 16384,
+      "frozen_available": 13107200000,
+      "strict_expected": true
+    },
+    {
+      "name": "number_next_line",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:\n300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_page_size": 16384,
+      "frozen_available": 13107200000,
+      "strict_expected": false
+    },
+    {
+      "name": "duplicate_counter",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\nPages free: 300001.\n",
+      "frozen_page_size": 16384,
+      "frozen_available": 13107216384,
+      "strict_expected": false
+    },
+    {
+      "name": "second_page_size",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\nOther page size of 4096 bytes.\n",
+      "frozen_page_size": 16384,
+      "frozen_available": 13107200000,
+      "strict_expected": false
+    },
+    {
+      "name": "misleading_first_page_size",
+      "text": "Other page size of 4096 bytes.\nMach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_page_size": 4096,
+      "frozen_available": 3276800000,
+      "strict_expected": false
+    },
+    {
+      "name": "trailing_target_junk",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 300000. extra\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_page_size": 16384,
+      "frozen_available": 13107200000,
+      "strict_expected": false
+    }
+  ],
+  "commands_modeled": true,
+  "native_execution": false
+}

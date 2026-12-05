@@ -1,0 +1,20 @@
+import ast,hashlib,json,re,sys,types
+from pathlib import Path
+if not __debug__ or sys.flags.optimize:raise RuntimeError('I require an unoptimized frozen-parser model generator.')
+B=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+raw=(R/'scripts/ci_selfhosted_compound_audit.py').read_bytes();expected='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b'
+if hashlib.sha256(raw).hexdigest()!=expected:raise RuntimeError('I refuse changed frozen source.')
+node=next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name=='memory_admission')
+base=json.loads((B/'reader-admission-vm-corpus.json').read_bytes())['cases'][0]['text'];cases=[('unknown_pages_cross_line',base.replace('Pages free:','Pages unknown\nPages free:',1))]
+for name,sep in [('vertical_tab','\v'),('form_feed','\f'),('file_sep','\x1c'),('group_sep','\x1d'),('record_sep','\x1e'),('next_line','\x85'),('unicode_line','\u2028'),('unicode_paragraph','\u2029')]:cases.append((name,base.replace('Pages free:','Other'+sep+'Pages free:',1)))
+results=[]
+for name,text in cases:
+ def output(argv,**kwargs):return str(64*1024**3)+'\n' if argv==['sysctl','-n','hw.memsize'] else text
+ space=dict(sys=types.SimpleNamespace(platform='darwin'),Path=Path,re=re,subprocess=types.SimpleNamespace(check_output=output))
+ exec(compile(ast.Module(body=[node],type_ignores=[]),'trusted-frozen-crossline-corpus','exec',optimize=0),space)
+ value=None;error=None
+ try:value=space['memory_admission']()
+ except Exception as exc:error=type(exc).__name__
+ results.append(dict(name=name,text=text,frozen_exception=error,frozen_page_size=None if value is None else value['page_size'],frozen_available=None if value is None else value['MemAvailable'],strict_expected=False))
+record=dict(kind='frozen_vm_crossline_and_separator_counterexamples',cases=results,frozen_source_sha256=expected,function_source_sha256=hashlib.sha256(ast.get_source_segment(raw.decode(),node).encode()).hexdigest(),generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),commands_modeled=True,generator_optimized=False,native_execution=False,release_accepted=False)
+(B/'reader-admission-vm-corpus-v2.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-admission-vm-corpus-v2-generator.py.txt').write_bytes(Path(__file__).read_bytes());print('frozen outcomes',[(x['name'],x['frozen_exception']) for x in results])

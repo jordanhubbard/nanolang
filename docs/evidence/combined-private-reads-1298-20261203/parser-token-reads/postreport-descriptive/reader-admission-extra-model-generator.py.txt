@@ -1,0 +1,44 @@
+import ast,copy,hashlib,importlib.util,io,json,os,sys,tempfile,types,zipfile
+from pathlib import Path
+if not __debug__ or sys.flags.optimize:raise RuntimeError('I require an unoptimized producer-model generator.')
+B=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');REPO=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+TARGET=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-admission-fd-model-1298-20261205')
+if TARGET.exists() or not os.path.ismount('/dev/shm'):raise RuntimeError('I require new model storage and private tmpfs.')
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+policy=json.loads((B/'reader-admission-restore-policy.json').read_bytes());provider=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183/15830416017.zip').read_bytes()
+if len(provider)!=73993603 or sha(provider)!=policy['provider_zip_sha256']:raise RuntimeError('I refuse changed provider bytes.')
+with zipfile.ZipFile(io.BytesIO(provider)) as archive:
+ marker=next(n for n in archive.namelist() if n.endswith('/bin/nanoc_bootstrap.json'));prefix=marker[:-len('bin/nanoc_bootstrap.json')]
+ bodies={row['path']:archive.read(prefix+row['path']) for row in policy['entries']}
+spec=importlib.util.spec_from_file_location('admission_fd_producer',B/'native_controller.py');native=importlib.util.module_from_spec(spec);spec.loader.exec_module(native)
+TARGET.mkdir(mode=0o700)
+with tempfile.TemporaryDirectory(prefix='admission-host-',dir='/dev/shm') as directory:
+ host=Path(directory)/'source';host.mkdir(mode=0o700);entries=[(row['path'],bodies[row['path']],row['mode']) for row in policy['entries']]
+ restored=native.RestoredFiles(host,entries);intent=restored.evidence();result=restored.install();model_policy=copy.deepcopy(policy);model_policy['source_root']=str(host)
+ for name,value in [('intent.json',intent),('restored.json',result),('policy.json',model_policy)]:
+  (TARGET/name).write_text(json.dumps(value,indent=2)+'\n');(TARGET/name).chmod(0o600)
+ raw_policy=(TARGET/'policy.json').read_bytes()
+original=(REPO/'scripts/ci_selfhosted_compound_audit.py').read_bytes()
+if sha(original)!='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b':raise RuntimeError('I refuse changed frozen function source.')
+node=next(n for n in ast.parse(original).body if isinstance(n,ast.FunctionDef) and n.name=='memory_admission')
+namespace=dict(sys=types.SimpleNamespace(platform='darwin'),re=__import__('re'),Path=Path)
+base='Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n'
+variants=[('canonical',base,True),('number_next_line',base.replace('Pages free: 300000.','Pages free:\n300000.'),False),
+ ('duplicate_counter',base+'Pages free: 300001.\n',False),('second_page_size',base+'Other page size of 4096 bytes.\n',False),
+ ('misleading_first_page_size','Other page size of 4096 bytes.\n'+base,False),('trailing_target_junk',base.replace('Pages free: 300000.','Pages free: 300000. extra'),False)]
+corpus=[]
+for name,text,strict in variants:
+ def output(argv,**kwargs):
+  if argv==['sysctl','-n','hw.memsize']:return str(64*1024**3)+'\n'
+  if argv==['vm_stat']:return text
+  raise RuntimeError('I refuse unmodeled frozen command.')
+ namespace['subprocess']=types.SimpleNamespace(check_output=output)
+ exec(compile(ast.Module(body=[node],type_ignores=[]),'trusted-frozen-vm-parser','exec',optimize=0),namespace)
+ value=namespace['memory_admission']();corpus.append(dict(name=name,text=text,frozen_page_size=value['page_size'],frozen_available=value['MemAvailable'],strict_expected=strict))
+source=ast.get_source_segment(original.decode(),node).encode()
+(B/'reader-admission-vm-corpus.json').write_text(json.dumps(dict(kind='frozen_vm_parser_differential_model_corpus',source_sha256=sha(original),function_source_sha256=sha(source),cases=corpus,commands_modeled=True,native_execution=False),indent=2)+'\n')
+record=dict(kind='real_local_restoredfiles_and_differential_resource_models',root=str(TARGET),original_provider_zip_bytes=len(provider),original_provider_zip_sha256=sha(provider),actual_local_RestoredFiles_install_verify_executed=True,
+ restored_member_count=13,restored_member_bytes=sum(row['bytes'] for row in policy['entries']),executable_files_never_run=True,private_model_source_root=model_policy['source_root'],private_model_policy_sha256=sha(raw_policy),
+ generator_sha256=sha(Path(__file__).read_bytes()),frozen_memory_function_sha256=sha(source),frozen_memory_parser_AST_preserved=True,producer_generator_optimized=False,native_product_or_helper_execution=False,release_accepted=False,
+ files={p.name:dict(bytes=p.stat().st_size,sha256=sha(p.read_bytes())) for p in sorted(TARGET.iterdir())})
+(B/'reader-admission-fd-model.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-admission-extra-model-generator.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps({k:v for k,v in record.items() if k!='files'}))

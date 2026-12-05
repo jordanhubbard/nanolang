@@ -1,0 +1,25 @@
+{
+  "kind": "reported_admission_reader_source_scope",
+  "anchor": "793419d96e1906a56b2a05e684dd8e0c0d857517",
+  "existing_tracked_changes": [
+    "docs/ROADMAP.md"
+  ],
+  "all_existing_reader_producer_native_c_unchanged": true,
+  "source_sha256": {
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "check_reader_admission.py": "11cfbdfdf67fbce7b732ab299a313e4990227788e0f03c4b0661322d92222b9c",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "reader-admission-restore-policy.json": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59",
+    "reader-admission-model.json": "92c057c3316c0a57a286256706fa916d4f5a49b54f3b43a25dc711f5e1800850",
+    "reader-admission-fd-model.json": "4d42e0f46fd90072c6e68c1c6215782747f1553a50c15f08875c2fafeafca214",
+    "reader-admission-vm-corpus.json": "78e20314ece7c763c3b925be26b97a3e6fee4278c48764f93d429ce20ca6e36c",
+    "reader-admission-vm-corpus-v2.json": "2b9d8c98e6a5101637ea08aac0046110f9f916055289781b1c94d688090baef8"
+  },
+  "protected_puck_source_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "native_execution": false,
+  "full_preparation_semantics_checked": false,
+  "release_accepted": false,
+  "pre_vm_reader_sha256": "43767f4feae1c44214b1bca8089c82c942407f4445f8cbccd7f3578b5085dd87"
+}

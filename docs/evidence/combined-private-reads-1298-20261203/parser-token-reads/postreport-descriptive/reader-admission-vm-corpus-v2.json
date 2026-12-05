@@ -1,0 +1,84 @@
+{
+  "kind": "frozen_vm_crossline_and_separator_counterexamples",
+  "cases": [
+    {
+      "name": "unknown_pages_cross_line",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages unknown\nPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    },
+    {
+      "name": "vertical_tab",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nOther\u000bPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    },
+    {
+      "name": "form_feed",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nOther\fPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    },
+    {
+      "name": "file_sep",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nOther\u001cPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    },
+    {
+      "name": "group_sep",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nOther\u001dPages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    },
+    {
+      "name": "record_sep",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nOther\u001ePages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    },
+    {
+      "name": "next_line",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nOther\u0085Pages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    },
+    {
+      "name": "unicode_line",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nOther\u2028Pages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    },
+    {
+      "name": "unicode_paragraph",
+      "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nOther\u2029Pages free: 300000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+      "frozen_exception": "KeyError",
+      "frozen_page_size": null,
+      "frozen_available": null,
+      "strict_expected": false
+    }
+  ],
+  "frozen_source_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "function_source_sha256": "96e9b17072c99dffbe9db729368d7c233212fd7e424962cc3ffd766c1a2bc496",
+  "generator_sha256": "f12a3732ff311a8f6f9060c6f08af90db7f77ceb040707ad0ea13bed5bce7764",
+  "commands_modeled": true,
+  "generator_optimized": false,
+  "native_execution": false,
+  "release_accepted": false
+}

@@ -1,0 +1,1422 @@
+{
+  "kind": "reported_admission_source_data_controls",
+  "count": 341,
+  "controls": [
+    {
+      "name": "restore named IO calls zero",
+      "passed": true
+    },
+    {
+      "name": "original policy thirteen entries and bytes",
+      "passed": true
+    },
+    {
+      "name": "restore frozen slots",
+      "passed": true
+    },
+    {
+      "name": "restore flag reported_policy_relations_match",
+      "passed": true
+    },
+    {
+      "name": "restore flag source_host_contents_checked",
+      "passed": true
+    },
+    {
+      "name": "restore flag source_uid_checked",
+      "passed": true
+    },
+    {
+      "name": "restore flag host_attestation_checked",
+      "passed": true
+    },
+    {
+      "name": "restore flag full_preparation_semantics_checked",
+      "passed": true
+    },
+    {
+      "name": "restore flag full_artifact_reference_closure_checked",
+      "passed": true
+    },
+    {
+      "name": "restore flag trusted_outcome_checked",
+      "passed": true
+    },
+    {
+      "name": "restore flag independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "restore flag whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "restore flag native_execution",
+      "passed": true
+    },
+    {
+      "name": "restore flag release_accepted",
+      "passed": true
+    },
+    {
+      "name": "restore input type0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "restore input type0 refusal",
+      "passed": true
+    },
+    {
+      "name": "restore input type0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "restore input type1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "restore input type1 refusal",
+      "passed": true
+    },
+    {
+      "name": "restore input type1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "restore input type2 paired pass",
+      "passed": true
+    },
+    {
+      "name": "restore input type2 refusal",
+      "passed": true
+    },
+    {
+      "name": "restore input type2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong policy byte pin paired pass",
+      "passed": true
+    },
+    {
+      "name": "wrong policy byte pin refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong policy byte pin fixed error",
+      "passed": true
+    },
+    {
+      "name": "intent complete paired pass",
+      "passed": true
+    },
+    {
+      "name": "intent complete refusal",
+      "passed": true
+    },
+    {
+      "name": "intent complete fixed error",
+      "passed": true
+    },
+    {
+      "name": "intent root paired pass",
+      "passed": true
+    },
+    {
+      "name": "intent root refusal",
+      "passed": true
+    },
+    {
+      "name": "intent root fixed error",
+      "passed": true
+    },
+    {
+      "name": "intent nonempty initial files paired pass",
+      "passed": true
+    },
+    {
+      "name": "intent nonempty initial files refusal",
+      "passed": true
+    },
+    {
+      "name": "intent nonempty initial files fixed error",
+      "passed": true
+    },
+    {
+      "name": "intent plan order paired pass",
+      "passed": true
+    },
+    {
+      "name": "intent plan order refusal",
+      "passed": true
+    },
+    {
+      "name": "intent plan order fixed error",
+      "passed": true
+    },
+    {
+      "name": "intent duplicate plan path paired pass",
+      "passed": true
+    },
+    {
+      "name": "intent duplicate plan path refusal",
+      "passed": true
+    },
+    {
+      "name": "intent duplicate plan path fixed error",
+      "passed": true
+    },
+    {
+      "name": "intent extra field paired pass",
+      "passed": true
+    },
+    {
+      "name": "intent extra field refusal",
+      "passed": true
+    },
+    {
+      "name": "intent extra field fixed error",
+      "passed": true
+    },
+    {
+      "name": "restored root complete paired pass",
+      "passed": true
+    },
+    {
+      "name": "restored root complete refusal",
+      "passed": true
+    },
+    {
+      "name": "restored root complete fixed error",
+      "passed": true
+    },
+    {
+      "name": "restored root source_host_identity_only paired pass",
+      "passed": true
+    },
+    {
+      "name": "restored root source_host_identity_only refusal",
+      "passed": true
+    },
+    {
+      "name": "restored root source_host_identity_only fixed error",
+      "passed": true
+    },
+    {
+      "name": "restored root native_execution_approved paired pass",
+      "passed": true
+    },
+    {
+      "name": "restored root native_execution_approved refusal",
+      "passed": true
+    },
+    {
+      "name": "restored root native_execution_approved fixed error",
+      "passed": true
+    },
+    {
+      "name": "restored root extra paired pass",
+      "passed": true
+    },
+    {
+      "name": "restored root extra refusal",
+      "passed": true
+    },
+    {
+      "name": "restored root extra fixed error",
+      "passed": true
+    },
+    {
+      "name": "file map missing paired pass",
+      "passed": true
+    },
+    {
+      "name": "file map missing refusal",
+      "passed": true
+    },
+    {
+      "name": "file map missing fixed error",
+      "passed": true
+    },
+    {
+      "name": "file map extra paired pass",
+      "passed": true
+    },
+    {
+      "name": "file map extra refusal",
+      "passed": true
+    },
+    {
+      "name": "file map extra fixed error",
+      "passed": true
+    },
+    {
+      "name": "record path0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record path0 refusal",
+      "passed": true
+    },
+    {
+      "name": "record path0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record device0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record device0 refusal",
+      "passed": true
+    },
+    {
+      "name": "record device0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record inode0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record inode0 refusal",
+      "passed": true
+    },
+    {
+      "name": "record inode0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record inode1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record inode1 refusal",
+      "passed": true
+    },
+    {
+      "name": "record inode1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record expected_bytes0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record expected_bytes0 refusal",
+      "passed": true
+    },
+    {
+      "name": "record expected_bytes0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record expected_bytes1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record expected_bytes1 refusal",
+      "passed": true
+    },
+    {
+      "name": "record expected_bytes1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record expected_sha2560 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record expected_sha2560 refusal",
+      "passed": true
+    },
+    {
+      "name": "record expected_sha2560 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record mode0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record mode0 refusal",
+      "passed": true
+    },
+    {
+      "name": "record mode0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record mode1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record mode1 refusal",
+      "passed": true
+    },
+    {
+      "name": "record mode1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record complete0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record complete0 refusal",
+      "passed": true
+    },
+    {
+      "name": "record complete0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record complete1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record complete1 refusal",
+      "passed": true
+    },
+    {
+      "name": "record complete1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record written_bytes0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record written_bytes0 refusal",
+      "passed": true
+    },
+    {
+      "name": "record written_bytes0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record written_bytes1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record written_bytes1 refusal",
+      "passed": true
+    },
+    {
+      "name": "record written_bytes1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "record extra0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "record extra0 refusal",
+      "passed": true
+    },
+    {
+      "name": "record extra0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata device0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata device0 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata device0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata inode0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata inode0 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata inode0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata size0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata size0 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata size0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata links0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata links0 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata links0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata links1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata links1 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata links1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata mode0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata mode0 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata mode0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata path0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata path0 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata path0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata sha2560 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata sha2560 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata sha2560 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata mtime_ns0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata mtime_ns0 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata mtime_ns0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata mtime_ns1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata mtime_ns1 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata mtime_ns1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "metadata st_uid0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "metadata st_uid0 refusal",
+      "passed": true
+    },
+    {
+      "name": "metadata st_uid0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "duplicate live source identities paired pass",
+      "passed": true
+    },
+    {
+      "name": "duplicate live source identities refusal",
+      "passed": true
+    },
+    {
+      "name": "duplicate live source identities fixed error",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate restore key paired pass",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate restore key refusal",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate restore key fixed error",
+      "passed": true
+    },
+    {
+      "name": "actual local producer FD records bind under explicit model policy",
+      "passed": true
+    },
+    {
+      "name": "resources named IO calls zero",
+      "passed": true
+    },
+    {
+      "name": "resources frozen slots",
+      "passed": true
+    },
+    {
+      "name": "resources flag reported_policy_relations_match",
+      "passed": true
+    },
+    {
+      "name": "resources flag resource_observation_authenticated",
+      "passed": true
+    },
+    {
+      "name": "resources flag memtotal_observation_authenticated",
+      "passed": true
+    },
+    {
+      "name": "resources flag free_inode_observation_checked",
+      "passed": true
+    },
+    {
+      "name": "resources flag host_attestation_checked",
+      "passed": true
+    },
+    {
+      "name": "resources flag full_preparation_semantics_checked",
+      "passed": true
+    },
+    {
+      "name": "resources flag full_artifact_reference_closure_checked",
+      "passed": true
+    },
+    {
+      "name": "resources flag trusted_outcome_checked",
+      "passed": true
+    },
+    {
+      "name": "resources flag independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "resources flag whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "resources flag native_execution",
+      "passed": true
+    },
+    {
+      "name": "resources flag release_accepted",
+      "passed": true
+    },
+    {
+      "name": "all nine resource documents counted",
+      "passed": true
+    },
+    {
+      "name": "resource input type0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "resource input type0 refusal",
+      "passed": true
+    },
+    {
+      "name": "resource input type0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "resource input type1 paired pass",
+      "passed": true
+    },
+    {
+      "name": "resource input type1 refusal",
+      "passed": true
+    },
+    {
+      "name": "resource input type1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "resource input type2 paired pass",
+      "passed": true
+    },
+    {
+      "name": "resource input type2 refusal",
+      "passed": true
+    },
+    {
+      "name": "resource input type2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "refresh list is not tuple paired pass",
+      "passed": true
+    },
+    {
+      "name": "refresh list is not tuple refusal",
+      "passed": true
+    },
+    {
+      "name": "refresh list is not tuple fixed error",
+      "passed": true
+    },
+    {
+      "name": "refresh missing paired pass",
+      "passed": true
+    },
+    {
+      "name": "refresh missing refusal",
+      "passed": true
+    },
+    {
+      "name": "refresh missing fixed error",
+      "passed": true
+    },
+    {
+      "name": "resource root extra paired pass",
+      "passed": true
+    },
+    {
+      "name": "resource root extra refusal",
+      "passed": true
+    },
+    {
+      "name": "resource root extra fixed error",
+      "passed": true
+    },
+    {
+      "name": "resource root disks paired pass",
+      "passed": true
+    },
+    {
+      "name": "resource root disks refusal",
+      "passed": true
+    },
+    {
+      "name": "resource root disks fixed error",
+      "passed": true
+    },
+    {
+      "name": "resource root memory paired pass",
+      "passed": true
+    },
+    {
+      "name": "resource root memory refusal",
+      "passed": true
+    },
+    {
+      "name": "resource root memory fixed error",
+      "passed": true
+    },
+    {
+      "name": "disk free21474836479 paired pass",
+      "passed": true
+    },
+    {
+      "name": "disk free21474836479 refusal",
+      "passed": true
+    },
+    {
+      "name": "disk free21474836479 fixed error",
+      "passed": true
+    },
+    {
+      "name": "disk total0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "disk total0 refusal",
+      "passed": true
+    },
+    {
+      "name": "disk total0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "disk freeTrue paired pass",
+      "passed": true
+    },
+    {
+      "name": "disk freeTrue refusal",
+      "passed": true
+    },
+    {
+      "name": "disk freeTrue fixed error",
+      "passed": true
+    },
+    {
+      "name": "disk free1.0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "disk free1.0 refusal",
+      "passed": true
+    },
+    {
+      "name": "disk free1.0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "disk path/foreign paired pass",
+      "passed": true
+    },
+    {
+      "name": "disk path/foreign refusal",
+      "passed": true
+    },
+    {
+      "name": "disk path/foreign fixed error",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical 'relative' paired pass",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical 'relative' refusal",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical 'relative' fixed error",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad/../path' paired pass",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad/../path' refusal",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad/../path' fixed error",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad//path' paired pass",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad//path' refusal",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad//path' fixed error",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad/./path' paired pass",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad/./path' refusal",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad/./path' fixed error",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/trailing/' paired pass",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/trailing/' refusal",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/trailing/' fixed error",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad\\x00path' paired pass",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad\\x00path' refusal",
+      "passed": true
+    },
+    {
+      "name": "temporary noncanonical '/bad\\x00path' fixed error",
+      "passed": true
+    },
+    {
+      "name": "absolute temp names use POSIX not artifact charset",
+      "passed": true
+    },
+    {
+      "name": "cross-refresh temporary path paired pass",
+      "passed": true
+    },
+    {
+      "name": "cross-refresh temporary path refusal",
+      "passed": true
+    },
+    {
+      "name": "cross-refresh temporary path fixed error",
+      "passed": true
+    },
+    {
+      "name": "normalization values differ paired pass",
+      "passed": true
+    },
+    {
+      "name": "normalization values differ refusal",
+      "passed": true
+    },
+    {
+      "name": "normalization values differ fixed error",
+      "passed": true
+    },
+    {
+      "name": "memory MemTotal0 paired pass",
+      "passed": true
+    },
+    {
+      "name": "memory MemTotal0 refusal",
+      "passed": true
+    },
+    {
+      "name": "memory MemTotal0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "memory MemAvailable13107200001 paired pass",
+      "passed": true
+    },
+    {
+      "name": "memory MemAvailable13107200001 refusal",
+      "passed": true
+    },
+    {
+      "name": "memory MemAvailable13107200001 fixed error",
+      "passed": true
+    },
+    {
+      "name": "memory page_size4096 paired pass",
+      "passed": true
+    },
+    {
+      "name": "memory page_size4096 refusal",
+      "passed": true
+    },
+    {
+      "name": "memory page_size4096 fixed error",
+      "passed": true
+    },
+    {
+      "name": "memory page_sizeTrue paired pass",
+      "passed": true
+    },
+    {
+      "name": "memory page_sizeTrue refusal",
+      "passed": true
+    },
+    {
+      "name": "memory page_sizeTrue fixed error",
+      "passed": true
+    },
+    {
+      "name": "memory vm_statbad paired pass",
+      "passed": true
+    },
+    {
+      "name": "memory vm_statbad refusal",
+      "passed": true
+    },
+    {
+      "name": "memory vm_statbad fixed error",
+      "passed": true
+    },
+    {
+      "name": "differential strict value canonical",
+      "passed": true
+    },
+    {
+      "name": "strict never differs from frozen when admitted canonical",
+      "passed": true
+    },
+    {
+      "name": "differential strict refusal number_next_line",
+      "passed": true
+    },
+    {
+      "name": "strict never differs from frozen when admitted number_next_line",
+      "passed": true
+    },
+    {
+      "name": "differential strict refusal duplicate_counter",
+      "passed": true
+    },
+    {
+      "name": "strict never differs from frozen when admitted duplicate_counter",
+      "passed": true
+    },
+    {
+      "name": "differential strict refusal second_page_size",
+      "passed": true
+    },
+    {
+      "name": "strict never differs from frozen when admitted second_page_size",
+      "passed": true
+    },
+    {
+      "name": "differential strict refusal misleading_first_page_size",
+      "passed": true
+    },
+    {
+      "name": "strict never differs from frozen when admitted misleading_first_page_size",
+      "passed": true
+    },
+    {
+      "name": "differential strict refusal trailing_target_junk",
+      "passed": true
+    },
+    {
+      "name": "strict never differs from frozen when admitted trailing_target_junk",
+      "passed": true
+    },
+    {
+      "name": "disk exact ten percent is inclusive",
+      "passed": true
+    },
+    {
+      "name": "memory exact ten percent is strict paired pass",
+      "passed": true
+    },
+    {
+      "name": "memory exact ten percent is strict refusal",
+      "passed": true
+    },
+    {
+      "name": "memory exact ten percent is strict fixed error",
+      "passed": true
+    },
+    {
+      "name": "disk boundary only integer predicate fails",
+      "passed": true
+    },
+    {
+      "name": "integer-only disk boundary paired pass",
+      "passed": true
+    },
+    {
+      "name": "integer-only disk boundary refusal",
+      "passed": true
+    },
+    {
+      "name": "integer-only disk boundary fixed error",
+      "passed": true
+    },
+    {
+      "name": "memory boundary only float predicate fails",
+      "passed": true
+    },
+    {
+      "name": "float-only memory boundary paired pass",
+      "passed": true
+    },
+    {
+      "name": "float-only memory boundary refusal",
+      "passed": true
+    },
+    {
+      "name": "float-only memory boundary fixed error",
+      "passed": true
+    },
+    {
+      "name": "single authored admission guard0",
+      "passed": true
+    },
+    {
+      "name": "disabled intent guard exposes order",
+      "passed": true
+    },
+    {
+      "name": "single authored admission guard1",
+      "passed": true
+    },
+    {
+      "name": "disabled metadata guard exposes digest",
+      "passed": true
+    },
+    {
+      "name": "single authored admission guard2",
+      "passed": true
+    },
+    {
+      "name": "disabled integer threshold exposes disk rounding",
+      "passed": true
+    },
+    {
+      "name": "single authored admission guard3",
+      "passed": true
+    },
+    {
+      "name": "disabled float threshold exposes producer boundary",
+      "passed": true
+    },
+    {
+      "name": "single authored admission guard4",
+      "passed": true
+    },
+    {
+      "name": "disabled page arithmetic exposes contradiction",
+      "passed": true
+    },
+    {
+      "name": "single authored admission guard5",
+      "passed": true
+    },
+    {
+      "name": "disabled normalization exposes mismatch",
+      "passed": true
+    },
+    {
+      "name": "duplicate identical vm counter paired pass",
+      "passed": true
+    },
+    {
+      "name": "duplicate identical vm counter refusal",
+      "passed": true
+    },
+    {
+      "name": "duplicate identical vm counter fixed error",
+      "passed": true
+    },
+    {
+      "name": "single authored admission guard6",
+      "passed": true
+    },
+    {
+      "name": "disabled counter uniqueness exposes duplicate",
+      "passed": true
+    },
+    {
+      "name": "ordinary fixed admission error UnicodeError refusal",
+      "passed": true
+    },
+    {
+      "name": "ordinary fixed admission error UnicodeError fixed error",
+      "passed": true
+    },
+    {
+      "name": "ordinary fixed admission error RecursionError refusal",
+      "passed": true
+    },
+    {
+      "name": "ordinary fixed admission error RecursionError fixed error",
+      "passed": true
+    },
+    {
+      "name": "ordinary fixed admission error ValueError refusal",
+      "passed": true
+    },
+    {
+      "name": "ordinary fixed admission error ValueError fixed error",
+      "passed": true
+    },
+    {
+      "name": "admission interrupt identity KeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "name": "admission interrupt identity SystemExit",
+      "passed": true
+    },
+    {
+      "name": "restore JSON cap exact",
+      "passed": true
+    },
+    {
+      "name": "restore JSON cap over refusal",
+      "passed": true
+    },
+    {
+      "name": "restore JSON cap over fixed error",
+      "passed": true
+    },
+    {
+      "name": "restore member cap exact",
+      "passed": true
+    },
+    {
+      "name": "restore member cap over refusal",
+      "passed": true
+    },
+    {
+      "name": "restore member cap over fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_JSON4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MAX_FILE4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid admission cap MIN_DISK_FREE4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "admission parser paired shape",
+      "passed": true
+    },
+    {
+      "name": "isolated admission JSON refusal refusal",
+      "passed": true
+    },
+    {
+      "name": "admission parser paired shape",
+      "passed": true
+    },
+    {
+      "name": "isolated admission JSON refusal refusal",
+      "passed": true
+    },
+    {
+      "name": "admission parser paired shape",
+      "passed": true
+    },
+    {
+      "name": "isolated admission JSON refusal refusal",
+      "passed": true
+    },
+    {
+      "name": "admission parser paired shape",
+      "passed": true
+    },
+    {
+      "name": "isolated admission JSON refusal refusal",
+      "passed": true
+    },
+    {
+      "name": "admission parser paired shape",
+      "passed": true
+    },
+    {
+      "name": "isolated admission JSON refusal refusal",
+      "passed": true
+    },
+    {
+      "name": "admission payload not formatted refusal",
+      "passed": true
+    },
+    {
+      "name": "admission payload not formatted fixed error",
+      "passed": true
+    },
+    {
+      "name": "admission secret absent from message",
+      "passed": true
+    },
+    {
+      "name": "admission actual Tree closes before result",
+      "passed": true
+    },
+    {
+      "name": "admission FD mutation refusal",
+      "passed": true
+    },
+    {
+      "name": "admission no outside result after mutation",
+      "passed": true
+    },
+    {
+      "name": "admission FD close refusal",
+      "passed": true
+    },
+    {
+      "name": "admission no outside result after close",
+      "passed": true
+    }
+  ],
+  "restoration": {
+    "records": 13,
+    "reported_bytes": 52644168,
+    "policy_sha256": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59",
+    "intent_sha256": "1f93e65f2a8006c9bf2aa08564ef47589de027ba0fc6541b6279497d06a67e78",
+    "restored_sha256": "b6d0f63e6e50e879b7a7b00bf0fce5f9edeb22d13a3642eeda1d6a46f155a1b1",
+    "reported_policy_relations_match": true,
+    "source_host_contents_checked": false,
+    "source_uid_checked": false,
+    "host_attestation_checked": false,
+    "full_preparation_semantics_checked": false,
+    "full_artifact_reference_closure_checked": false,
+    "trusted_outcome_checked": false,
+    "independent_full_reader_checked": false,
+    "whole_main_approved": false,
+    "native_execution": false,
+    "release_accepted": false
+  },
+  "resources": {
+    "documents": 9,
+    "refreshes": 7,
+    "claimed_runner_temp": "/Users/runner/work/_temp",
+    "raw_sha256": [
+      "30db215514308c300105b1c4cc38b1f17ce376e40dcf09e0e5bad1d554201b35",
+      "30db215514308c300105b1c4cc38b1f17ce376e40dcf09e0e5bad1d554201b35",
+      "7746bb2f0dcc56776f1b975a1801f2fbd5a812eb8a7cdd128c1fe32efce68a5a",
+      "b8da67890fae2e371b1aa6c116ec44d8b4bba5f3e638a6b7433fe5cc15d6724d",
+      "3c6349c169e09b412ffdc0754958e8147c5c0cd997f22446a318b5309ed53b3e",
+      "2992b950dc3718aa149f0c97bfd3d745648fa07411278b42ec6cc46142fd2df0",
+      "c89df537886ea70927fa0f8023b17a9421357cd9c6dea4776bf6ba4d1630bd88",
+      "4f674dae860bb12bd16bbdf110fe9838c0e26f7084ed6da5b899386bd1cf0908",
+      "93f6133d19fed3b1ede3c8c2c3fe4e4155eb2d583423e5e28b0c25bc73eee1db"
+    ],
+    "reported_policy_relations_match": true,
+    "resource_observation_authenticated": false,
+    "memtotal_observation_authenticated": false,
+    "free_inode_observation_checked": false,
+    "host_attestation_checked": false,
+    "full_preparation_semantics_checked": false,
+    "full_artifact_reference_closure_checked": false,
+    "trusted_outcome_checked": false,
+    "independent_full_reader_checked": false,
+    "whole_main_approved": false,
+    "native_execution": false,
+    "release_accepted": false
+  },
+  "reported_source_metadata_modeled": true,
+  "frozen_resource_commands_and_disks_modeled": true,
+  "actual_local_producer_restoredfiles_FDs_used": true,
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

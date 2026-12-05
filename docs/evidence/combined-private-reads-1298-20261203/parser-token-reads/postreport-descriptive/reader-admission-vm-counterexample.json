@@ -1,0 +1,13 @@
+{
+  "kind": "vmstat_frozen_compatibility_counterexample",
+  "reader_source_sha256": "43767f4feae1c44214b1bca8089c82c942407f4445f8cbccd7f3578b5085dd87",
+  "text": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages unknown\nPages free: 300000.\nPages active: 1000000.\nPages inactive: 400000.\nPages speculative: 100000.\n",
+  "strict_current_value": [
+    16384,
+    13107200000
+  ],
+  "frozen_exception": "KeyError",
+  "problem": "I accept a malformed unknown Pages line that makes the frozen cross-line regex swallow the required Pages free key.",
+  "native_execution": false,
+  "release_accepted": false
+}

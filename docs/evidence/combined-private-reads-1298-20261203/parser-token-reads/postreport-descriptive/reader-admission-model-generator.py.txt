@@ -1,0 +1,60 @@
+import ast,hashlib,importlib.util,io,json,os,re,shutil,stat,sys,tempfile,types,zipfile
+from pathlib import Path
+B=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+REPO=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+TARGET=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-admission-model-1298-20261205')
+if TARGET.exists():raise RuntimeError('I refuse to overwrite my admission model.')
+if not os.path.ismount('/dev/shm') or os.statvfs(B).f_favail<=1000:raise RuntimeError('I require bounded model storage.')
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def load(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);return module
+policy=json.loads((B/'reader-admission-restore-policy.json').read_bytes());source=policy['source_root']
+provider=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183/15830416017.zip').read_bytes()
+if sha(provider)!=policy['provider_zip_sha256']:raise RuntimeError('I refuse changed provider bytes.')
+with zipfile.ZipFile(io.BytesIO(provider)) as packed:
+ marker=next(name for name in packed.namelist() if name.endswith('/bin/nanoc_bootstrap.json'));prefix=marker[:-len('bin/nanoc_bootstrap.json')]
+ bodies={row['path']:packed.read(prefix+row['path']) for row in policy['entries']}
+controller=load('admission_model_native_producer',B/'native_controller.py')
+publication=load('admission_model_publication',B/'publication.py')
+restored=controller.RestoredFiles.__new__(controller.RestoredFiles);restored.root=Path(source);restored.entries=[(row['path'],bodies[row['path']],row['mode']) for row in policy['entries']];restored.records={};restored.complete=False
+intent=restored.evidence()
+for number,row in enumerate(policy['entries']):
+ path=source+'/'+row['path'];metadata=dict(device=97,inode=1000+number,size=row['bytes'],links=1,mode=stat.S_IFREG|row['mode'],mtime_ns=17,ctime_ns=19,path=path,sha256=row['sha256'])
+ restored.records[row['path']]=dict(path=path,device=97,inode=1000+number,expected_bytes=row['bytes'],expected_sha256=row['sha256'],mode=row['mode'],complete=True,written_bytes=row['bytes'],metadata=metadata)
+restored.complete=True
+report=dict(kind='exclusive_restored_file_custody',complete=True,files=restored.evidence()['files'],source_host_identity_only=True,native_execution_approved=False)
+original=(REPO/'scripts/ci_selfhosted_compound_audit.py').read_bytes()
+if sha(original)!='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b':raise RuntimeError('I refuse changed frozen resource source.')
+tree=ast.parse(original);names={'save','memory_admission','admission'};functions=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in names]
+if len(functions)!=3:raise RuntimeError('I refuse ambiguous frozen resource functions.')
+state=dict(number=0,commands=[],disks=[])
+def vm_stat():
+ return 'Mach Virtual Memory Statistics: (page size of 16384 bytes)\n'+''.join(name+': '+str(count)+'.\n' for name,count in [('Pages free',300000+state['number']),('Pages active',1000000),('Pages inactive',400000),('Pages speculative',100000)])
+def output(argv,**kwargs):
+ state['commands'].append(dict(argv=argv,kwargs=kwargs))
+ if kwargs!=dict(text=True,timeout=30):raise RuntimeError('I alter frozen resource command options.')
+ if argv==['sysctl','-n','hw.memsize']:return str(64*1024**3)+'\n'
+ if argv==['vm_stat']:return vm_stat()
+ raise RuntimeError('I forbid any other resource command.')
+def usage(path):
+ state['disks'].append(str(path));total=200*1024**3;free=(50+state['number'])*1024**3
+ return types.SimpleNamespace(total=total,free=free,used=total-free)
+namespace=dict(json=json,Path=Path,sys=types.SimpleNamespace(platform='darwin'),os=types.SimpleNamespace(environ={'RUNNER_TEMP':'/Users/runner/work/_temp'}),subprocess=types.SimpleNamespace(check_output=output),shutil=types.SimpleNamespace(disk_usage=usage),re=re)
+exec(compile(ast.Module(body=functions,type_ignores=[]),'trusted-frozen-resource-model','exec',optimize=0),namespace)
+with tempfile.TemporaryDirectory(prefix='admission-model-',dir='/dev/shm') as directory:
+ root=Path(directory);(root/'resources').mkdir();(root/'intent.json').write_text(json.dumps(intent,indent=2)+'\n');(root/'restored.json').write_text(json.dumps(report,indent=2)+'\n')
+ for number,label in enumerate(('original','live','wrong-parent','nonfatal','alarm','forced','held-writer','product')):
+  state['number']=number;out=root/('generated-'+label);out.mkdir();namespace['admission'](Path(source),out)
+  raw=(out/'admission.json').read_bytes()
+  if number==0:
+   (root/'resource-original.json').write_bytes(raw);storage={};value=json.loads(raw);publication.publish(value,root/'resource-normalized.json',storage);publication.readback(value,root/'resource-normalized.json',storage)
+  else:(root/'resources'/(label+'.json')).write_bytes(raw)
+  shutil.rmtree(out)
+ for item in root.rglob('*'):
+  if item.is_file():item.chmod(0o600)
+ shutil.copytree(root,TARGET)
+record=dict(kind='restoration_and_frozen_resource_function_models',root=str(TARGET),reported_source_identities_modeled=True,actual_pure_restored_evidence_called=True,actual_frozen_resource_functions_called=True,resource_commands_and_disks_modeled=True,native_execution=False,release_accepted=False,
+ policy_sha256=sha((B/'reader-admission-restore-policy.json').read_bytes()),generator_sha256=sha(Path(__file__).read_bytes()),frozen_source_sha256=sha(original),
+ frozen_function_source_sha256={node.name:sha(ast.get_source_segment(original.decode(),node).encode()) for node in functions},commands=state['commands'],disk_queries=state['disks'],
+ files={str(path.relative_to(TARGET)):dict(bytes=path.stat().st_size,sha256=sha(path.read_bytes())) for path in sorted(TARGET.rglob('*')) if path.is_file()})
+(B/'reader-admission-model.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-admission-model-generator.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps({k:v for k,v in record.items() if k not in ('commands','disk_queries','files','frozen_function_source_sha256')}))

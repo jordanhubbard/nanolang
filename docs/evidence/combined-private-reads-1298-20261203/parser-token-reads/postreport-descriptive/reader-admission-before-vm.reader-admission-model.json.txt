@@ -1,0 +1,252 @@
+{
+  "kind": "restoration_and_frozen_resource_function_models",
+  "root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-admission-model-1298-20261205",
+  "reported_source_identities_modeled": true,
+  "actual_pure_restored_evidence_called": true,
+  "actual_frozen_resource_functions_called": true,
+  "resource_commands_and_disks_modeled": true,
+  "native_execution": false,
+  "release_accepted": false,
+  "policy_sha256": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59",
+  "generator_sha256": "900ba7ddd4dd6bd358b649012d79b301b01cd13fa3546282bc377799f0a28737",
+  "frozen_source_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "frozen_function_source_sha256": {
+    "save": "85e3acda9d19e681bfacef3e6b6e02398f74d0cd5c1c8612e8aa8e1d498041ad",
+    "memory_admission": "96e9b17072c99dffbe9db729368d7c233212fd7e424962cc3ffd766c1a2bc496",
+    "admission": "a69ac6aaa6913adba6bbe62be60f95302be0977a97c9a188f4dc6ca1dd811c25"
+  },
+  "commands": [
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "vm_stat"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "vm_stat"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "vm_stat"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "vm_stat"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "vm_stat"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "vm_stat"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "vm_stat"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    },
+    {
+      "argv": [
+        "vm_stat"
+      ],
+      "kwargs": {
+        "text": true,
+        "timeout": 30
+      }
+    }
+  ],
+  "disk_queries": [
+    "/Users/runner/work/nanolang/nanolang",
+    "/Users/runner/work/_temp",
+    "/tmp",
+    "/Users/runner/work/nanolang/nanolang",
+    "/Users/runner/work/_temp",
+    "/tmp",
+    "/Users/runner/work/nanolang/nanolang",
+    "/Users/runner/work/_temp",
+    "/tmp",
+    "/Users/runner/work/nanolang/nanolang",
+    "/Users/runner/work/_temp",
+    "/tmp",
+    "/Users/runner/work/nanolang/nanolang",
+    "/Users/runner/work/_temp",
+    "/tmp",
+    "/Users/runner/work/nanolang/nanolang",
+    "/Users/runner/work/_temp",
+    "/tmp",
+    "/Users/runner/work/nanolang/nanolang",
+    "/Users/runner/work/_temp",
+    "/tmp",
+    "/Users/runner/work/nanolang/nanolang",
+    "/Users/runner/work/_temp",
+    "/tmp"
+  ],
+  "files": {
+    "intent.json": {
+      "bytes": 2976,
+      "sha256": "1f93e65f2a8006c9bf2aa08564ef47589de027ba0fc6541b6279497d06a67e78"
+    },
+    "resource-normalized.json": {
+      "bytes": 623,
+      "sha256": "30db215514308c300105b1c4cc38b1f17ce376e40dcf09e0e5bad1d554201b35"
+    },
+    "resource-original.json": {
+      "bytes": 623,
+      "sha256": "30db215514308c300105b1c4cc38b1f17ce376e40dcf09e0e5bad1d554201b35"
+    },
+    "resources/alarm.json": {
+      "bytes": 623,
+      "sha256": "2992b950dc3718aa149f0c97bfd3d745648fa07411278b42ec6cc46142fd2df0"
+    },
+    "resources/forced.json": {
+      "bytes": 623,
+      "sha256": "c89df537886ea70927fa0f8023b17a9421357cd9c6dea4776bf6ba4d1630bd88"
+    },
+    "resources/held-writer.json": {
+      "bytes": 623,
+      "sha256": "4f674dae860bb12bd16bbdf110fe9838c0e26f7084ed6da5b899386bd1cf0908"
+    },
+    "resources/live.json": {
+      "bytes": 623,
+      "sha256": "7746bb2f0dcc56776f1b975a1801f2fbd5a812eb8a7cdd128c1fe32efce68a5a"
+    },
+    "resources/nonfatal.json": {
+      "bytes": 623,
+      "sha256": "3c6349c169e09b412ffdc0754958e8147c5c0cd997f22446a318b5309ed53b3e"
+    },
+    "resources/product.json": {
+      "bytes": 623,
+      "sha256": "93f6133d19fed3b1ede3c8c2c3fe4e4155eb2d583423e5e28b0c25bc73eee1db"
+    },
+    "resources/wrong-parent.json": {
+      "bytes": 623,
+      "sha256": "b8da67890fae2e371b1aa6c116ec44d8b4bba5f3e638a6b7433fe5cc15d6724d"
+    },
+    "restored.json": {
+      "bytes": 11035,
+      "sha256": "b6d0f63e6e50e879b7a7b00bf0fce5f9edeb22d13a3642eeda1d6a46f155a1b1"
+    }
+  }
+}
