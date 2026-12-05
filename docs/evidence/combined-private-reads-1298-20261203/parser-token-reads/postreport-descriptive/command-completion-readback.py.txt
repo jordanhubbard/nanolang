@@ -1,0 +1,78 @@
+"""I independently bind fixed argument source, review and actual replay records."""
+import ast,hashlib,importlib.util,json,os,subprocess,sys,types
+from pathlib import Path,PurePosixPath
+B=Path(__file__).resolve().parent;R=B.parents[4];checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,ok):
+ if not ok:raise RuntimeError('I refuse helper argv readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+check('free evidence inodes',os.statvfs(B).f_favail>1000);script_sha=sha(Path(__file__).read_bytes());r=read('command-completion-replay.json');outputs=[]
+check('four exact modes',[(x['label'],x['argv'][0],'-O' in x['argv']) for x in r['runs']]==[('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)])
+for run in r['runs']:
+ raw=(B/run['stdout']).read_bytes();out=json.loads(raw);outputs.append(out);reg=out['unchanged_regression']
+ check('mode custody '+run['label'],sha(raw)==run['stdout_sha256'] and run['exit_code']==0 and (B/run['stderr']).read_bytes()==b'' and run['argv'][1:4]==['-I','-S','-B'] and run['argv'][-1]==str(B/'check_command_completion.py'))
+ check('641direct controls '+run['label'],out['count']==run['count']==len(out['checks'])==641 and all(x['passed'] is True for x in out['checks']))
+ check('917unchanged regression controls '+run['label'],reg['count']==len(reg['checks'])==917 and all(x['passed'] is True for x in reg['checks']) and out['regression_checker_sha256']==sha((B/'check_resolution_caller.py').read_bytes()))
+ check('both actual pure producer variants '+run['label'],reg['actual_pure_compositions']==2 and [x['producer_python_version'] for x in reg['results']]==['3.15.2','3.12.3'] and all(x['original_provider_conclusion']=='failure' and x['helper_resolution_documents']==6 for x in reg['results']))
+ check('native and FD boundaries '+run['label'],all(out[k] is False and reg[k] is False for k in ('temporary_FD_models_created','full_controller_import_executed','native_execution','release_accepted')))
+check('four complete outputs identical',all(x==outputs[0] for x in outputs));check('direct control sum',r['total_checks']==2564==sum(x['count'] for x in outputs))
+for name,digest in r['source_sha256'].items():check('replayed input unchanged '+name,sha((B/name).read_bytes())==digest)
+prefix='current-postreport-command-completion-1298';inv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')['structured_output']
+check('actual restricted review',inv['exit_code']==0 and inv['timed_out'] is False and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+check('actual source/control approval',review['verdict']=='approve' and not any(x['severity']=='blocking' for x in review['findings']))
+check('prompt custody',sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256']);check('review source snapshots equal',inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256'])
+for name,digest in inv['source_before_sha256'].items():check('reviewed input unchanged '+name,sha((R/name).read_bytes())==digest)
+delta=read('command-completion-delta.json');current=(B/'native_controller.py').read_bytes();before=(B/delta['archive']).read_bytes();original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/'native_controller.py').relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+check('Git original source epochs',before==original and sha(before)==delta['before_sha256'] and sha(current)==delta['after_sha256']);check('kernel source hash',sha((B/'helper_command_deadline.py').read_bytes())==delta['kernel_sha256']);inverse=current.decode()
+for row in reversed(delta['replacements']):check('unique inverse',inverse.count(row['after'])==1);inverse=inverse.replace(row['after'],row['before'])
+check('whole native source inverse',inverse.encode()==before)
+defs={n.name:n for n in ast.parse(current).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+for n in ast.parse(before).body:
+ if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name!='owned_command':check('other AST unchanged '+n.name,ast.dump(n,include_attributes=False)==ast.dump(defs[n.name],include_attributes=False))
+audit=read('command-capture-audit.json')
+check('exact ten fixed command captures',audit['command_count']==len(audit['command_instances'])==10 and audit['raw_stream_files']==20 and audit['owner_manifests']==10 and len({x['manifest'] for x in audit['command_instances']})==10)
+for name,digest in audit['source_sha256'].items():check('audit original epoch '+name,sha(before if name=='native_controller.py' else (B/name).read_bytes())==digest)
+check('source audit modeled overrun only',audit['original_wait_returned_success_after_budget'] is True and audit['modeled_completion_ns']==audit['modeled_wait_deadline_ns']+1 and audit['source_host_or_native_operation_executed'] is False and audit['actual_FD_models_executed'] is False)
+spec=importlib.util.spec_from_file_location('independent_completion_kernel',B/'helper_command_deadline.py');k=importlib.util.module_from_spec(spec);spec.loader.exec_module(k)
+for seconds in (1,7,60):
+ end=2_000_000_000+seconds*10**9;check('independent exact boundary '+str(seconds),k.verify(2_000_000_000,3_000_000_000,end,end,end,seconds)==(end,end))
+ for position in range(3):
+  times=[end,end,end];times[position]+=1;caught=None
+  try:k.verify(2_000_000_000,3_000_000_000,*times,seconds)
+  except k.CommandDeadlineRefusal as e:caught=e
+  check('independent one-over refusal '+str(seconds)+'/'+str(position),caught is not None and caught.args==('I refuse my preparatory command completion deadline.',))
+# I separately execute the actual wait method with an independent late-tick model.
+pump_ast=ast.parse((B/'process_pump.py').read_bytes());pump_class=next(n for n in pump_ast.body if isinstance(n,ast.ClassDef) and n.name=='Pump');wait=next(n for n in pump_class.body if isinstance(n,ast.FunctionDef) and n.name=='wait_until');clock=[0]
+class LateTick:
+ def __init__(self):self.finished=False
+ def done(self,label):return self.finished
+ def tick(self,seconds):clock[0]=10**9+1;self.finished=True
+ns={'now_ns':lambda:clock[0]};exec(compile(ast.Module(body=[wait],type_ignores=[]),'<independent-actual-wait-data-model>','exec'),ns);check('independent actual old wait overrun',ns['wait_until'](LateTick(),'x',10**9) is True and clock[0]>10**9)
+# I execute the corrected caller with separate minimal owner/publication models.
+state={'late':False,'finalized':0,'readbacks':0}
+class Pump:
+ def __init__(self,*args,**kwargs):self._owner_closed=True;self._pending_signal=None;self.final_manifest_storage={}
+ def spawn(self,*args,**kwargs):return dict(spawn_start_ns=2*10**9,spawn_returned_ns=3*10**9,terminal_ns=62*10**9,returncode=0,callback_errors=[],buffers={'stdout':b'','stderr':b''},channels={name:dict(total_bytes=0,eof_processing_complete_ns=None if state.get('none') else 62*10**9+int(state['late'])) for name in ('stdout','stderr')})
+ def wait_until(self,*args):return True
+ def capture_complete(self,*args):return True
+def finish(*args):state['finalized']+=1;return dict(processes=[])
+def rb(*args,**kwargs):state['readbacks']+=1
+def require(value,why):
+ if not value:raise RuntimeError(why)
+ns=dict(Path=PurePosixPath,require=require,NS=10**9,command_deadline=k,owner=types.SimpleNamespace(OwnedPump=Pump),product=types.SimpleNamespace(finish_owned=finish),publication=types.SimpleNamespace(readback=rb),io=types.SimpleNamespace(check_owner_manifest=lambda *a,**kw:None));exec(compile(ast.Module(body=[defs['owned_command']],type_ignores=[]),'<independent-corrected-caller-model>','exec'),ns)
+check('independent caller exact boundary succeeds',ns['owned_command']('/model','x',['/compiler'],cwd='/model',environment={})['stdout']==b'' and state['finalized']==1 and state['readbacks']==1)
+state['late']=True;caught=None
+try:ns['owned_command']('/model','x',['/compiler'],cwd='/model',environment={})
+except k.CommandDeadlineRefusal as e:caught=e
+check('independent caller late EOF finalizes without success',caught is not None and hasattr(caught,'preparation_packet') and state['finalized']==2 and state['readbacks']==1)
+state.update(late=False,none=True);caught=None
+try:ns['owned_command']('/model','x',['/compiler'],cwd='/model',environment={})
+except k.CommandDeadlineRefusal as e:caught=e
+check('independent None EOF refuses and finalizes',caught is not None and state['finalized']==3 and state['readbacks']==1)
+eof_audit=read('command-completion-eof-audit.json');check('EOF source invariant custody',eof_audit['source_sha256']==sha((B/'process_pump.py').read_bytes()) and eof_audit['unique_literal_EOF_close_call'] is True and eof_audit['first_zero_assigned_before_EOF_close'] is True)
+for name in ('process_pump.py','controller_owner.py','controller_io.py','helper_build_argv.py','reader_inputs.py','reader_preparation.py','reader_helper_resolutions.py','reader_dependency_resolution.py','check_resolution_caller.py'):
+ original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/name).relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout;check('existing source/test unchanged '+name,original==(B/name).read_bytes())
+check('Puck unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc');check('readback script stable',sha(Path(__file__).read_bytes())==script_sha)
+record=dict(kind='independent_preparatory_completion_readback',count=len(checks),checks=checks,readback_script_sha256=script_sha,replay_sha256=sha((B/'command-completion-replay.json').read_bytes()),review_sha256=sha((B/(prefix+'-review.json')).read_bytes()),direct_controls=2564,nested_unchanged_composition_controls=3668,temporary_FD_models_created=False,full_controller_import_executed=False,native_execution=False,release_accepted=False)
+(B/'command-completion-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))

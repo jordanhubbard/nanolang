@@ -1,0 +1,21 @@
+"""I audit source schemas and a modeled wait boundary; I execute no command."""
+from pathlib import Path
+import ast,hashlib,json,os
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inodes.')
+sources={n:(B/n).read_bytes() for n in ('native_controller.py','process_pump.py','controller_owner.py','controller_io.py','reader_roots.py','helper_build_argv.py')};trees={n:ast.parse(v) for n,v in sources.items()}
+def method(tree,owner,name):return next(n for n in next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name==owner).body if isinstance(n,ast.FunctionDef) and n.name==name)
+wait=method(trees['process_pump.py'],'Pump','wait_until');now=[10_000_000_000]
+class Model:
+ def __init__(self):self.finished=False
+ def done(self,label):return self.finished
+ def tick(self,seconds):now[0]=70_000_000_001;self.finished=True
+ns={'now_ns':lambda:now[0]};exec(compile(ast.Module(body=[wait],type_ignores=[]),'<trusted-wait-until-with-modeled-clock>','exec'),ns);accepted=ns['wait_until'](Model(),'compiler',70_000_000_000)
+if not accepted or now[0]!=70_000_000_001:raise RuntimeError('I lost the source counterexample.')
+def keywords(node):return [kw.arg for kw in node.keywords]
+close=method(trees['process_pump.py'],'Pump','close');manifest=next(n.value for n in close.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='manifest' for t in n.targets));spawn=method(trees['process_pump.py'],'Pump','spawn');channel=next(n.value for n in ast.walk(spawn) if isinstance(n,ast.Assign) and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Name) and n.value.func.id=='dict' and 'retention_limit' in keywords(n.value));owner_evidence=method(trees['controller_owner.py'],'OwnedPump','_owner_evidence').body[-1].value
+commands=[]
+for folder,names in [('helpers',('query_identity','owned_fixture')),('held-helper',('owned_held_writer',))]:
+ for name in ('compiler-version','compiler-resources',*[item for helper in names for item in (helper+'-dependencies',helper+'-build')]):commands.append(dict(folder=folder,directory=name,label=name.replace('_','-'),manifest='fixed-preparation/'+folder+'/'+name+'/manifest.json',stdout='fixed-preparation/'+folder+'/'+name+'/capture/'+name.replace('_','-')+'.stdout',stderr='fixed-preparation/'+folder+'/'+name+'/capture/'+name.replace('_','-')+'.stderr'))
+record=dict(kind='preparatory_command_source_schema_audit',base_commit='a16e611993102fec3f2c81088a88aa442b361291',source_sha256={n:hashlib.sha256(v).hexdigest() for n,v in sources.items()},command_instances=commands,command_count=len(commands),raw_stream_files=20,owner_manifests=10,base_manifest_keys=keywords(manifest),channel_keys=keywords(channel),controller_owner_keys=keywords(owner_evidence),wait_until_source=ast.get_source_segment(sources['process_pump.py'].decode(),wait),modeled_wait_deadline_ns=70_000_000_000,modeled_completion_ns=now[0],original_wait_returned_success_after_budget=accepted,source_host_or_native_operation_executed=False,actual_FD_models_executed=False,release_accepted=False)
+(B/'command-capture-audit.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k not in ('source_sha256','wait_until_source','command_instances')}))

@@ -1,0 +1,21 @@
+{
+  "base_commit": "a16e611993102fec3f2c81088a88aa442b361291",
+  "archive": "command-completion-before.native_controller.py.txt",
+  "before_sha256": "26eb63372422e3207787c8106dd247cb3752207282be4ee516d38ba834e43d8b",
+  "after_sha256": "c937fe3dba8a967468171f5610230699bb2a0ebe7734508b844d3d7282e54300",
+  "kernel_sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+  "replacements": [
+    {
+      "before": "build_argv=load('native_helper_build_argv','helper_build_argv.py')",
+      "after": "build_argv=load('native_helper_build_argv','helper_build_argv.py')\ncommand_deadline=load('native_helper_command_deadline','helper_command_deadline.py')"
+    },
+    {
+      "before": "RUNTIME_FILES=('helper_build_argv.py'",
+      "after": "RUNTIME_FILES=('helper_command_deadline.py','helper_build_argv.py'"
+    },
+    {
+      "before": "                'a failed preparatory command')\n",
+      "after": "                'a failed preparatory command')\n        command_deadline.verify(row['spawn_start_ns'],row['spawn_returned_ns'],row['terminal_ns'],\n            row['channels']['stdout']['eof_processing_complete_ns'],\n            row['channels']['stderr']['eof_processing_complete_ns'],seconds)\n"
+    }
+  ]
+}

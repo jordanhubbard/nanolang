@@ -33,6 +33,7 @@ forced_sampler=load('native_forced_sampler','forced_sampler.py')
 held_writer=load('native_held_writer','held_writer.py')
 dependency_words=load('native_dependency_words','helper_dependencies.py')
 build_argv=load('native_helper_build_argv','helper_build_argv.py')
+command_deadline=load('native_helper_command_deadline','helper_command_deadline.py')
 owner=product.ownership
 io=owner.io
 capture=io.capture
@@ -43,7 +44,7 @@ NS=1_000_000_000
 MAX_FILE=1024*1024*1024
 MAX_HELPER_DEPENDENCIES=512
 MAX_RESOLUTION_RECEIPT=32*1024*1024
-RUNTIME_FILES=('helper_build_argv.py','helper_dependencies.py','held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
+RUNTIME_FILES=('helper_command_deadline.py','helper_build_argv.py','helper_dependencies.py','held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
  'controller_owner.py','controller_io.py','process_pump.py','exit_notice.py','exit_window.py','phase_window.py',
  'identity.py','fixture_protocol.py','fixture_checks.py','sample_report.py','macho_image.py','sample_status.py',
  'observer_file.py','publication.py','verify-exit-origin-binding.py','query_identity.c','owned_fixture.c')
@@ -339,6 +340,9 @@ def owned_command(directory,label,argv,*,cwd,environment,seconds=60):
         require(pump.wait_until(label,row['spawn_start_ns']+seconds*NS),'an expired preparatory command')
         require(pump.capture_complete(label) and row['returncode']==0 and not row['callback_errors'],
                 'a failed preparatory command')
+        command_deadline.verify(row['spawn_start_ns'],row['spawn_returned_ns'],row['terminal_ns'],
+            row['channels']['stdout']['eof_processing_complete_ns'],
+            row['channels']['stderr']['eof_processing_complete_ns'],seconds)
     except BaseException as error:primary=error
     packet=dict(manifest_path=str(Path(directory)/'manifest.json'),forensic_path=str(Path(directory)/'forensic.json'))
     try:manifest=product.finish_owned(pump,None,packet)

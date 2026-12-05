@@ -1,0 +1,141 @@
+{
+  "kind": "preparatory_command_source_schema_audit",
+  "base_commit": "a16e611993102fec3f2c81088a88aa442b361291",
+  "source_sha256": {
+    "native_controller.py": "26eb63372422e3207787c8106dd247cb3752207282be4ee516d38ba834e43d8b",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+  },
+  "command_instances": [
+    {
+      "folder": "helpers",
+      "directory": "compiler-version",
+      "label": "compiler-version",
+      "manifest": "fixed-preparation/helpers/compiler-version/manifest.json",
+      "stdout": "fixed-preparation/helpers/compiler-version/capture/compiler-version.stdout",
+      "stderr": "fixed-preparation/helpers/compiler-version/capture/compiler-version.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "compiler-resources",
+      "label": "compiler-resources",
+      "manifest": "fixed-preparation/helpers/compiler-resources/manifest.json",
+      "stdout": "fixed-preparation/helpers/compiler-resources/capture/compiler-resources.stdout",
+      "stderr": "fixed-preparation/helpers/compiler-resources/capture/compiler-resources.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "query_identity-dependencies",
+      "label": "query-identity-dependencies",
+      "manifest": "fixed-preparation/helpers/query_identity-dependencies/manifest.json",
+      "stdout": "fixed-preparation/helpers/query_identity-dependencies/capture/query-identity-dependencies.stdout",
+      "stderr": "fixed-preparation/helpers/query_identity-dependencies/capture/query-identity-dependencies.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "query_identity-build",
+      "label": "query-identity-build",
+      "manifest": "fixed-preparation/helpers/query_identity-build/manifest.json",
+      "stdout": "fixed-preparation/helpers/query_identity-build/capture/query-identity-build.stdout",
+      "stderr": "fixed-preparation/helpers/query_identity-build/capture/query-identity-build.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "owned_fixture-dependencies",
+      "label": "owned-fixture-dependencies",
+      "manifest": "fixed-preparation/helpers/owned_fixture-dependencies/manifest.json",
+      "stdout": "fixed-preparation/helpers/owned_fixture-dependencies/capture/owned-fixture-dependencies.stdout",
+      "stderr": "fixed-preparation/helpers/owned_fixture-dependencies/capture/owned-fixture-dependencies.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "owned_fixture-build",
+      "label": "owned-fixture-build",
+      "manifest": "fixed-preparation/helpers/owned_fixture-build/manifest.json",
+      "stdout": "fixed-preparation/helpers/owned_fixture-build/capture/owned-fixture-build.stdout",
+      "stderr": "fixed-preparation/helpers/owned_fixture-build/capture/owned-fixture-build.stderr"
+    },
+    {
+      "folder": "held-helper",
+      "directory": "compiler-version",
+      "label": "compiler-version",
+      "manifest": "fixed-preparation/held-helper/compiler-version/manifest.json",
+      "stdout": "fixed-preparation/held-helper/compiler-version/capture/compiler-version.stdout",
+      "stderr": "fixed-preparation/held-helper/compiler-version/capture/compiler-version.stderr"
+    },
+    {
+      "folder": "held-helper",
+      "directory": "compiler-resources",
+      "label": "compiler-resources",
+      "manifest": "fixed-preparation/held-helper/compiler-resources/manifest.json",
+      "stdout": "fixed-preparation/held-helper/compiler-resources/capture/compiler-resources.stdout",
+      "stderr": "fixed-preparation/held-helper/compiler-resources/capture/compiler-resources.stderr"
+    },
+    {
+      "folder": "held-helper",
+      "directory": "owned_held_writer-dependencies",
+      "label": "owned-held-writer-dependencies",
+      "manifest": "fixed-preparation/held-helper/owned_held_writer-dependencies/manifest.json",
+      "stdout": "fixed-preparation/held-helper/owned_held_writer-dependencies/capture/owned-held-writer-dependencies.stdout",
+      "stderr": "fixed-preparation/held-helper/owned_held_writer-dependencies/capture/owned-held-writer-dependencies.stderr"
+    },
+    {
+      "folder": "held-helper",
+      "directory": "owned_held_writer-build",
+      "label": "owned-held-writer-build",
+      "manifest": "fixed-preparation/held-helper/owned_held_writer-build/manifest.json",
+      "stdout": "fixed-preparation/held-helper/owned_held_writer-build/capture/owned-held-writer-build.stdout",
+      "stderr": "fixed-preparation/held-helper/owned_held_writer-build/capture/owned-held-writer-build.stderr"
+    }
+  ],
+  "command_count": 10,
+  "raw_stream_files": 20,
+  "owner_manifests": 10,
+  "base_manifest_keys": [
+    "kind",
+    "clock",
+    "processes",
+    "ticks",
+    "memory_prefix_limit",
+    "callback_memory_bounded_by_pump",
+    "descriptive_only",
+    "acceptance"
+  ],
+  "channel_keys": [
+    "registered",
+    "nonblocking",
+    "end",
+    "end_ns",
+    "retention_valid",
+    "retained_bytes",
+    "total_bytes",
+    "memory_truncated",
+    "first_read_zero_ns",
+    "eof_processing_complete_ns",
+    "retention_limit",
+    "limit_exceeded"
+  ],
+  "controller_owner_keys": [
+    "cancellation_signals_deferred",
+    "interrupted",
+    "first_signal",
+    "first_signal_monotonic_ns",
+    "signal_clock_failure",
+    "signal_count",
+    "handler_restoration_errors",
+    "initial_dispositions",
+    "initial_mask",
+    "finalization_complete",
+    "native_ownership_controls_not_checked"
+  ],
+  "wait_until_source": "def wait_until(self,label,deadline_ns):\n        if type(deadline_ns) is not int: raise ValueError(\"I require a CLOCK_MONOTONIC deadline.\")\n        while not self.done(label):\n            left=deadline_ns-now_ns()\n            if left<=0: return False\n            self.tick(min(.002,left/1_000_000_000))\n        return True",
+  "modeled_wait_deadline_ns": 70000000000,
+  "modeled_completion_ns": 70000000001,
+  "original_wait_returned_success_after_budget": true,
+  "source_host_or_native_operation_executed": false,
+  "actual_FD_models_executed": false,
+  "release_accepted": false
+}

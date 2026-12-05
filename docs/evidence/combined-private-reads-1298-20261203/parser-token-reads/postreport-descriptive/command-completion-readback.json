@@ -1,0 +1,591 @@
+{
+  "kind": "independent_preparatory_completion_readback",
+  "count": 144,
+  "checks": [
+    {
+      "name": "free evidence inodes",
+      "passed": true
+    },
+    {
+      "name": "four exact modes",
+      "passed": true
+    },
+    {
+      "name": "mode custody 315",
+      "passed": true
+    },
+    {
+      "name": "641direct controls 315",
+      "passed": true
+    },
+    {
+      "name": "917unchanged regression controls 315",
+      "passed": true
+    },
+    {
+      "name": "both actual pure producer variants 315",
+      "passed": true
+    },
+    {
+      "name": "native and FD boundaries 315",
+      "passed": true
+    },
+    {
+      "name": "mode custody 312",
+      "passed": true
+    },
+    {
+      "name": "641direct controls 312",
+      "passed": true
+    },
+    {
+      "name": "917unchanged regression controls 312",
+      "passed": true
+    },
+    {
+      "name": "both actual pure producer variants 312",
+      "passed": true
+    },
+    {
+      "name": "native and FD boundaries 312",
+      "passed": true
+    },
+    {
+      "name": "mode custody 315-opt",
+      "passed": true
+    },
+    {
+      "name": "641direct controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "917unchanged regression controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "both actual pure producer variants 315-opt",
+      "passed": true
+    },
+    {
+      "name": "native and FD boundaries 315-opt",
+      "passed": true
+    },
+    {
+      "name": "mode custody 312-opt",
+      "passed": true
+    },
+    {
+      "name": "641direct controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "917unchanged regression controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "both actual pure producer variants 312-opt",
+      "passed": true
+    },
+    {
+      "name": "native and FD boundaries 312-opt",
+      "passed": true
+    },
+    {
+      "name": "four complete outputs identical",
+      "passed": true
+    },
+    {
+      "name": "direct control sum",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper_command_deadline.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_helper_resolutions.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_git_tree.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_provider.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged check_command_completion.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged check_resolution_caller.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged command-completion-delta.json",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged command-completion-before.native_controller.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged command-completion-plan.md",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged command-capture-audit.json",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged command-capture-audit.py.txt",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review",
+      "passed": true
+    },
+    {
+      "name": "actual source/control approval",
+      "passed": true
+    },
+    {
+      "name": "prompt custody",
+      "passed": true
+    },
+    {
+      "name": "review source snapshots equal",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_command_deadline.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-completion-delta.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-completion-before.native_controller.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-completion-plan.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-capture-audit.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-capture-audit.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_completion.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_resolution_caller.py",
+      "passed": true
+    },
+    {
+      "name": "Git original source epochs",
+      "passed": true
+    },
+    {
+      "name": "kernel source hash",
+      "passed": true
+    },
+    {
+      "name": "unique inverse",
+      "passed": true
+    },
+    {
+      "name": "unique inverse",
+      "passed": true
+    },
+    {
+      "name": "unique inverse",
+      "passed": true
+    },
+    {
+      "name": "whole native source inverse",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged load",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged sha",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged observer_paths",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged local_path",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged RestoredFiles",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged provider_entries",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged dependency_resolution",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged dep_paths",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged helper_resolution_value",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged publish_helper_resolution",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged snapshots",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged Toolchain",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _build_helpers_for",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged build_helpers",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged build_held_writer",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged retain_inputs",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged prepare",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged prepared_unchanged",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged expected_refusal",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged ControlUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged LiveSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged AlarmSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _control_error_text",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _retain_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _sampler_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _raise_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _control_output",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _created_control_output",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _nonfatal_fixture_policy",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _sampler_report_argv",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _identity_packet_facts",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _identity_retained_queries",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged default_alarm_policy",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged ForcedSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged HeldWriterUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "exact ten fixed command captures",
+      "passed": true
+    },
+    {
+      "name": "audit original epoch native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "audit original epoch process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "audit original epoch controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "audit original epoch controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "audit original epoch reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "audit original epoch helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "source audit modeled overrun only",
+      "passed": true
+    },
+    {
+      "name": "independent exact boundary 1",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 1/0",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 1/1",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 1/2",
+      "passed": true
+    },
+    {
+      "name": "independent exact boundary 7",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 7/0",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 7/1",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 7/2",
+      "passed": true
+    },
+    {
+      "name": "independent exact boundary 60",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 60/0",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 60/1",
+      "passed": true
+    },
+    {
+      "name": "independent one-over refusal 60/2",
+      "passed": true
+    },
+    {
+      "name": "independent actual old wait overrun",
+      "passed": true
+    },
+    {
+      "name": "independent caller exact boundary succeeds",
+      "passed": true
+    },
+    {
+      "name": "independent caller late EOF finalizes without success",
+      "passed": true
+    },
+    {
+      "name": "independent None EOF refuses and finalizes",
+      "passed": true
+    },
+    {
+      "name": "EOF source invariant custody",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_helper_resolutions.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged check_resolution_caller.py",
+      "passed": true
+    },
+    {
+      "name": "Puck unchanged",
+      "passed": true
+    },
+    {
+      "name": "readback script stable",
+      "passed": true
+    }
+  ],
+  "readback_script_sha256": "79d775e0f9e9d7a5d99c209443377d455f3c448c4574915e043cedee96bc2be0",
+  "replay_sha256": "1ef330284ccb1f6b0e46d416916227c4eb05179338dc19685d1bc985ac4fbebe",
+  "review_sha256": "0eb13193625ab49e3516947c929c027c2a812a7d1617d71b8891c5a0fae26ff0",
+  "direct_controls": 2564,
+  "nested_unchanged_composition_controls": 3668,
+  "temporary_FD_models_created": false,
+  "full_controller_import_executed": false,
+  "native_execution": false,
+  "release_accepted": false
+}

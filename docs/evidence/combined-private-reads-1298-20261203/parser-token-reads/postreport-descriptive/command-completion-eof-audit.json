@@ -1,0 +1,12 @@
+{
+  "kind": "clean_EOF_processing_source_invariant",
+  "source_sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+  "unique_literal_EOF_close_call": true,
+  "first_zero_assigned_before_EOF_close": true,
+  "drain_EOF_branch": "if not chunk:\n            state['first_read_zero_ns']=now_ns()\n            self._close_channel(row, channel, \"eof\")\n            return",
+  "close_channel_source": "def _close_channel(self, row, channel, end):\n        state = row[\"channels\"][channel]\n        if state[\"end\"] is not None:\n            return\n        stream = getattr(row[\"process\"], channel)\n        try: self.selector.unregister(stream)\n        except KeyError: pass\n        except (OSError, ValueError) as error: self._error(row, channel, \"unregister\", error)\n        state[\"registered\"] = False\n        try: stream.close()\n        except OSError as error: self._error(row, channel, \"stream-close\", error)\n        try: row[\"outputs\"][channel].close()\n        except OSError as error:\n            state[\"retention_valid\"] = False\n            self._error(row, channel, \"output-close\", error)\n        state[\"end\"], state[\"end_ns\"] = end, now_ns()\n        if end == \"eof\":\n            row[channel+\"_eof_ns\"] = state[\"end_ns\"]\n            self._callback(row, channel, None, eof=True)\n            if (state['first_read_zero_ns'] is not None and state['retention_valid'] and\n                    state['retained_bytes']==state['total_bytes'] and\n                    not any(error.get('channel')==channel for error in row['io_errors']+row['callback_errors'])):\n                state['eof_processing_complete_ns']=now_ns()",
+  "None_EOF_completion_refused_by_design": true,
+  "real_pump_execution": false,
+  "native_execution": false,
+  "release_accepted": false
+}
