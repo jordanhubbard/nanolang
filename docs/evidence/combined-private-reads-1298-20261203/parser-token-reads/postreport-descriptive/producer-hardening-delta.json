@@ -1,0 +1,49 @@
+{
+  "base_commit": "fa7a2d7e8e3caefffa30694a187728322cbfa6b3",
+  "archive": "producer-hardening-before.native_controller.py.txt",
+  "before_sha256": "cf1b2939c6d2963a25aba01508e65a9236aae45c2d72d8fd4ad1f04f9a07ab9b",
+  "after_sha256": "526b377f822d39bdd0b5165bfaf5e6be0ab10df450bbefe60c1b39d757408205",
+  "replacements": [
+    {
+      "before": "def command_environment_sha(toolchain):\n    return sha(json.dumps(command_environment(toolchain),sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())",
+      "after": "def command_environment_digest(environment):\n    require(type(environment) is dict and set(environment)<=set(('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')) and\n        all(type(value) is str and '\\0' not in value for value in environment.values()),'an invalid passed helper environment')\n    return sha(json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())\n\n\ndef command_environment_sha(toolchain):\n    return command_environment_digest(command_environment(toolchain))"
+    },
+    {
+      "before": "def command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage):",
+      "after": "def bounded_command_failure_text(value):\n    return value if type(value) is str and len(value)<=8192 else None\n\n\ndef command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage):"
+    },
+    {
+      "before": "commands[key]=dict(stage=attempt.get('stage'),directory=attempt.get('directory'),owner_stage=owned.get('stage'),",
+      "after": "commands[key]=dict(stage=bounded_command_failure_text(attempt.get('stage')),directory=bounded_command_failure_text(attempt.get('directory')),\n            directory_metadata_omitted=bounded_command_failure_text(attempt.get('directory')) is None,owner_stage=bounded_command_failure_text(owned.get('stage')),"
+    },
+    {
+      "before": "resources[group]=dict(stage=resource_attempts[group].get('stage'),receipt_storage=publication_failure_metadata(resource_storage.get(group)))",
+      "after": "resources[group]=dict(stage=bounded_command_failure_text(resource_attempts[group].get('stage')),receipt_storage=publication_failure_metadata(resource_storage.get(group)))"
+    },
+    {
+      "before": "def helper_commands_public(toolchain,command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts):",
+      "after": "def safe_command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage):\n    \"\"\"I preserve the already active preparation error across this projection.\"\"\"\n    try:\n        value=command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage)\n        require(type(value) is dict,'an invalid command failure projection')\n        value['projection_failed']=False\n        return value\n    except BaseException:return dict(projection_failed=True)\n\n\ndef completed_capture_reference(value,limit):\n    keys=('path','published','error','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode')\n    require(type(value) is dict and set(value)==set(keys),'an incomplete completed capture reference')\n    require(value['published'] is True and value['error'] is None and value['temporary_removed'] is True and\n        type(value['nlink']) is int and value['nlink']==1,'an unclean completed capture reference')\n    require(type(limit) is int and limit>0 and type(value['bytes']) is int and 0<value['bytes']<=limit and\n        all(type(value[name]) is int and 0<=value[name]<(1<<127) for name in ('device','inode')) and value['inode']>0,\n        'invalid completed capture reference numbers')\n    require(all(type(value[name]) is str and 0<len(value[name])<=8192 for name in ('path','temporary_path')) and\n        type(value['sha256']) is str and re.fullmatch(r'[0-9a-f]{64}',value['sha256']) is not None,\n        'invalid completed capture reference text')\n\n\ndef completed_command_entries(command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts):\n    observations=('observer_before','tools_before','observer_after','tools_after')\n    for key in capture_policy.COMMAND_KEYS:\n        entry=command_values[key];attempt=command_attempts[key]\n        require(type(entry) is dict and set(entry)==set((*observations,'outcome','receipt')) and\n            type(attempt) is dict and set(attempt)=={'stage','directory','owner'} and attempt['stage']=='complete',\n            'incomplete completed command entries')\n        outcome=entry['outcome'];owned=attempt['owner'];value=entry['receipt']\n        require(type(outcome) is dict and set(outcome)=={'stdout','stderr','manifest','storage','wait_completion'} and\n            type(owned) is dict and set(owned)=={'stage','owner_finalized','owner_manifest_storage'} and\n            owned['stage']=='returned' and owned['owner_finalized'] is True,'incomplete completed command outcome')\n        require(type(value) is dict and all(value.get(name) is entry[name] for name in observations) and\n            owned['owner_manifest_storage'] is outcome['storage'] and value['owner_manifest']==outcome['storage'],\n            'changed original completed command objects')\n        wait=outcome['wait_completion']\n        require(type(wait) is tuple and len(wait)==2 and all(type(stamp) is int for stamp in wait) and\n            value['wait_completion']==dict(deadline_ns=wait[0],completion_ns=wait[1]),'changed completed wait observations')\n        completed_capture_reference(outcome['storage'],capture_policy.MAX_MANIFEST)\n        completed_capture_reference(command_storage[key],capture_policy.MAX_COMMAND_RECEIPT)\n    for group,_ in capture_policy.GROUPS:\n        entry=resource_values[group];attempt=resource_attempts[group]\n        require(type(entry) is dict and set(entry)=={'raw_stdout','raw_decoded','receipt'} and type(attempt) is dict and\n            set(attempt)=={'stage'} and attempt['stage']=='complete','incomplete completed resource entries')\n        completed_capture_reference(resource_storage[group],capture_policy.MAX_RESOURCE_RECEIPT)\n\n\ndef helper_commands_public(toolchain,command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts):"
+    },
+    {
+      "before": "    environment_digest=command_environment_sha(toolchain)\n    require(all(command_values[key]",
+      "after": "    completed_command_entries(command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts)\n    environment_digest=command_environment_sha(toolchain)\n    require(all(command_values[key]"
+    },
+    {
+      "before": "environment_digest=sha(json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode())",
+      "after": "environment_digest=command_environment_digest(env)"
+    },
+    {
+      "before": "        attempt['stage']='owned-command'\n        result=owned_command",
+      "after": "        require(command_environment_digest(env)==environment_digest,'changed passed helper environment before capture')\n        attempt['stage']='owned-command'\n        result=owned_command"
+    },
+    {
+      "before": "        entry['outcome']=result;attempt['stage']='observer-after'\n        entry['observer_after']",
+      "after": "        entry['outcome']=result;attempt['stage']='observer-after'\n        require(command_environment_digest(env)==environment_digest,'changed passed helper environment during capture')\n        entry['observer_after']"
+    },
+    {
+      "before": "command_capture=command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage),",
+      "after": "command_capture=safe_command_failure_custody(command_attempts,command_storage,resource_attempts,resource_storage),"
+    }
+  ],
+  "policy_sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
+}

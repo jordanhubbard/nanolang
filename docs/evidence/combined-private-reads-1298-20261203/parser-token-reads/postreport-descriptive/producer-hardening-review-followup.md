@@ -1,0 +1,13 @@
+# My producer hardening review boundaries
+
+My actual restricted implementation review approves these four safeguards with no blocker. It reads the contract and new source/control code, but not the actual design/prior producer approval JSONs or current reader/composition code. I obtain focused conformance review for that missing context before completing this step; I preserve its original report without rewriting it.
+
+The command projection guard preserves the active primary error, even if projection raises a second KeyboardInterrupt/SystemExit. That second interrupt is not substituted for the original error. The already failed preparation never resumes or launches a product. This guard does not cover restored.evidence(), nested restoration extraction, resolution-storage deepcopy or other old custody construction in prepare's except handler. I keep those older frontiers explicitly open before whole-main acceptance.
+
+Directory/stage limits are8192 characters, not bytes. JSON escaping can expand each character; the finite character cap still bounds the projection. No environment value, error string or raw stream is exported. Missing inner receipt fields may cause ordinary KeyError rather than my own refusal type; neither authorizes continuation.
+
+Passed-environment rehashing validates the dictionary's endpoints immediately before owned_command and after retaining its returned outcome. It cannot exclude a mutation restored before the postcheck or authenticate actual child state. The transient-restored control remains accepted and explicitly unclaimed. Exact private key sets/original-object and clean-publication relationships hold by source construction and modeled checks, not actual owner/Popen/host return-shape qualification.
+
+Current strict inputs, full ten-command caller and preparation composition were already implemented and separately reviewed at547f/c912/fa7a; their bytes stay unchanged here. The inherited producer harness still records its own lack of integration with those strict data APIs because it uses modeled Source/Toolchain/root/image shapes. That harness-specific False is not a claim those repository modules are absent. Actual producer-to-reader/FD compatibility, complete import/package/main, native/security/release remain open.
+
+Four isolated post-freeze modes pass2714checks each /10856 total. Independent readback must bind the actual source/old Git archive/full inverse, unchanged definitions/constants/receipt constructors, all replay and approval/prompt hashes and public shape. All55commitments33/20/1/1/allthree#1322current5.1/original9d/provider/limits/Puck and8192shm floor(no fallback,current4096) remain.
