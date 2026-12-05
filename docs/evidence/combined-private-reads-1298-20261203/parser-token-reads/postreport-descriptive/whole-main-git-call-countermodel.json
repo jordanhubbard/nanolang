@@ -1,0 +1,21 @@
+{
+  "kind": "source_only_cross_module_Git_signature_and_return_contract",
+  "real_signature": "(directory, label, argv, *, cwd, environment, custody, seconds=60)",
+  "original_bind_refusal": "missing a required argument: 'custody'",
+  "producer_return_keys": [
+    "stdout",
+    "stderr",
+    "manifest",
+    "storage",
+    "wait_completion"
+  ],
+  "old_caller_keys": [
+    "manifest",
+    "stderr",
+    "stdout",
+    "storage"
+  ],
+  "schemas_match": false,
+  "native_execution": false,
+  "whole_main_approved": false
+}

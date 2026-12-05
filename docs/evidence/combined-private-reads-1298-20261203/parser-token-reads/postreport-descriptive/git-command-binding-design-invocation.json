@@ -1,0 +1,49 @@
+{
+  "kind": "git-command-binding-design",
+  "started_at": "2026-12-05T18:32:50.845761+00:00",
+  "seconds": 37.5889989999996,
+  "pid": 3886652,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "8cbe64468d4aa8ab46a18690a846d74ce4619399d1642352d565c8f2792a9931",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/git-command-binding-plan.md": "024eadf64ab5ddd2f7b915619229f60a4b297bb32e44616c0797cfe11a54fa4a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-source-design-review.json": "1507cc0d4e10db4175f7905309231d02b97eaff46e2d0d07db0c9e51990aeb93",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-source-design-invocation.json": "b15c37e09ab9041268037dcec453d5e7e8520a782d672ec7b1eca1158da96986",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-git-call-countermodel.json": "dc54ba8c71951d0bb8e68514f88a642a5aa7f52f8f49994aeed4d1fddd808599",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py": "c9a9478bf0be5918ac67a30c6564ea21830a5c1ce12690b46c66ed90b23beb51",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "1bbe4e39ea183a7fe248bad23caef122bef66969edad8d1444ac6319bb586347",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py": "f842921b98d9f8f21eb2280e066f584238198def965d424b824204ddf3ff2a3f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-producer-capture-model.py.txt": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py": "60bd1c577774f2983c613682d48594d7f6bb59ce3dd4ae55ba76cafe3e479139",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/git-command-binding-plan.md": "024eadf64ab5ddd2f7b915619229f60a4b297bb32e44616c0797cfe11a54fa4a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-source-design-review.json": "1507cc0d4e10db4175f7905309231d02b97eaff46e2d0d07db0c9e51990aeb93",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-source-design-invocation.json": "b15c37e09ab9041268037dcec453d5e7e8520a782d672ec7b1eca1158da96986",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-git-call-countermodel.json": "dc54ba8c71951d0bb8e68514f88a642a5aa7f52f8f49994aeed4d1fddd808599",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py": "c9a9478bf0be5918ac67a30c6564ea21830a5c1ce12690b46c66ed90b23beb51",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "1bbe4e39ea183a7fe248bad23caef122bef66969edad8d1444ac6319bb586347",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py": "f842921b98d9f8f21eb2280e066f584238198def965d424b824204ddf3ff2a3f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-producer-capture-model.py.txt": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py": "60bd1c577774f2983c613682d48594d7f6bb59ce3dd4ae55ba76cafe3e479139",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+  },
+  "sources_unchanged": true
+}

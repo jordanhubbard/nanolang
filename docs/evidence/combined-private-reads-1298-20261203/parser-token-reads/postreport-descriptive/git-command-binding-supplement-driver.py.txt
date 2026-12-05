@@ -1,0 +1,22 @@
+import ast,copy,hashlib,json,sys
+from pathlib import Path
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+raw=(B/'check_git_command_binding.py').read_bytes();record=json.loads((B/'git-command-binding-implementation-revised-invocation.json').read_bytes());key=next(n for n in record['source_after_sha256']if n.endswith('/check_git_command_binding.py'))
+if hashlib.sha256(raw).hexdigest()!=record['source_after_sha256'][key]:raise RuntimeError('I require the approved budget checker bytes.')
+tree=ast.parse(raw);helper=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='budgets_match');ns={'ast':ast}
+exec(compile(ast.Module(body=[helper],type_ignores=[]),'approved-budget-predicate-source-only','exec',dont_inherit=True,optimize=0),ns)
+query=next(n for n in ast.walk(ast.parse((B/'main_git_context.py').read_bytes()))if isinstance(n,ast.FunctionDef)and n.name=='_query');rows=[]
+for value in (59,61):
+ mutant=copy.deepcopy(query)
+ for call in ast.walk(mutant):
+  if isinstance(call,ast.Call)and ast.unparse(call.func)=='deadline.verify':call.args[-1]=ast.Constant(value=value)
+ accepted=ns['budgets_match'](mutant)
+ if accepted:raise RuntimeError('I refuse an untested helper-budget drift.')
+ rows.append(dict(helper_budget=value,budget_predicate_accepts=False))
+# I reread every successful report rather than changing the approved verifier.
+outputs=[]
+for row in json.loads((B/'git-command-binding-replay.json').read_bytes())['runs']:
+ result=json.loads((B/row['stdout']).read_bytes());sync={m['case']for m in result['query_mutations']if m['synchronized_publication']}
+ if sync!={'stale manifest','owner incomplete'}or 'disabled independent deadline admits coherent stale-row countermodel'not in result['passed']:raise RuntimeError('I require the intended independent deadline evidence.')
+ outputs.append(dict(mode=row['mode'],synchronized_cases=sorted(sync),disabled_deadline_countermodel_present=True))
+print(json.dumps(dict(kind='additional_pure_budget_and_result_readback_controls',runtime=dict(python_version='.'.join(map(str,sys.version_info[:3])),optimized=sys.flags.optimize,isolated=sys.flags.isolated),helper_budget_mutants=rows,readback_modes=outputs,native_execution=False,whole_main_approved=False),sort_keys=True,indent=2))

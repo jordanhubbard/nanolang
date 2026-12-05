@@ -1,0 +1,64 @@
+{
+  "kind": "source_only_startup_versus_reader_version_countermodels",
+  "scope": "I compare the literal startup >=3.11 condition and unchanged reader PRODUCERS keys; I execute no entry/provider/native code and report no actual failed native run.",
+  "source_sha256": {
+    "observer_entry.py": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "reader_provider.py": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4"
+  },
+  "reader_producers": {
+    "3.12.3": "1c24cec60a91c2cbac450755e0ccb53a4d235078186393b01cd0d8435b8dbd6c",
+    "3.15.2": "5eb41efc2501c41378ce09cd986d2ff57a9beab8836f15c34c23a2bf4f7eb57b"
+  },
+  "rows": [
+    {
+      "version": "3.10.9",
+      "entry_version_lower_bound_accepts": false,
+      "reader_version_key_accepts": false
+    },
+    {
+      "version": "3.11.0",
+      "entry_version_lower_bound_accepts": true,
+      "reader_version_key_accepts": false
+    },
+    {
+      "version": "3.12.3",
+      "entry_version_lower_bound_accepts": true,
+      "reader_version_key_accepts": true
+    },
+    {
+      "version": "3.12.4",
+      "entry_version_lower_bound_accepts": true,
+      "reader_version_key_accepts": false
+    },
+    {
+      "version": "3.14.7",
+      "entry_version_lower_bound_accepts": true,
+      "reader_version_key_accepts": false
+    },
+    {
+      "version": "3.15.2",
+      "entry_version_lower_bound_accepts": true,
+      "reader_version_key_accepts": true
+    },
+    {
+      "version": "3.15.3",
+      "entry_version_lower_bound_accepts": true,
+      "reader_version_key_accepts": false
+    },
+    {
+      "version": "3.16.0",
+      "entry_version_lower_bound_accepts": true,
+      "reader_version_key_accepts": false
+    },
+    {
+      "version": "3.15.2a1",
+      "entry_version_lower_bound_accepts": true,
+      "reader_version_key_accepts": false
+    }
+  ],
+  "provider_custody_expression": "sys.version.split()[0]",
+  "whole_main_approved": false,
+  "native_execution": false,
+  "release_accepted": false
+}

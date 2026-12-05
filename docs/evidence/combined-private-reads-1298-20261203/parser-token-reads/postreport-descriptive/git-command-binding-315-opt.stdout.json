@@ -1,0 +1,1687 @@
+{
+  "api_bindings": [
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 33,
+      "expression": "self.context._core.files.close_descriptor",
+      "line": 112,
+      "qualified": "close_descriptor",
+      "signature": "(descriptor)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 34,
+      "expression": "self.context._core.files.close_descriptor",
+      "line": 114,
+      "qualified": "close_descriptor",
+      "signature": "(descriptor)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "main_git_context.py",
+      "column": 12,
+      "expression": "self.context._core.publication.readback",
+      "line": 131,
+      "qualified": "readback",
+      "signature": "(value, path, storage, *, limit=None)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 29,
+      "expression": "self.context._core.files.identity",
+      "line": 136,
+      "qualified": "identity",
+      "signature": "(status)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 24,
+      "expression": "self.context._core.files.read_descriptor",
+      "line": 137,
+      "qualified": "read_descriptor",
+      "signature": "(descriptor, expected, limit)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 24,
+      "expression": "self.context._core.files.close_descriptor",
+      "line": 140,
+      "qualified": "close_descriptor",
+      "signature": "(descriptor)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 33,
+      "expression": "self.context._core.files.close_descriptor",
+      "line": 151,
+      "qualified": "close_descriptor",
+      "signature": "(descriptor)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "main_git_context.py",
+      "column": 8,
+      "expression": "self._bundle.require_active",
+      "line": 163,
+      "qualified": "VerifiedBundle.require_active",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "main_git_context.py",
+      "column": 22,
+      "expression": "self._bundle.verify_disk",
+      "line": 187,
+      "qualified": "VerifiedBundle.verify_disk",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_admission.py",
+      "caller": "main_git_context.py",
+      "column": 12,
+      "expression": "self._core.admission.admitted_environment",
+      "line": 188,
+      "qualified": "admitted_environment",
+      "signature": "(environment)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_admission.py",
+      "caller": "main_git_context.py",
+      "column": 72,
+      "expression": "self._core.admission.host_identity",
+      "line": 188,
+      "qualified": "host_identity",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "product_controller.py",
+      "caller": "main_git_context.py",
+      "column": 13,
+      "expression": "self._core.product.tool_snapshot",
+      "line": 193,
+      "qualified": "tool_snapshot",
+      "signature": "(path)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 20,
+      "expression": "self._core.files.read_descriptor",
+      "line": 214,
+      "qualified": "read_descriptor",
+      "signature": "(descriptor, expected, limit)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 64,
+      "expression": "self._core.files.identity",
+      "line": 214,
+      "qualified": "identity",
+      "signature": "(status)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "main_git_context.py",
+      "column": 16,
+      "expression": "self._core.files.close_descriptor",
+      "line": 220,
+      "qualified": "close_descriptor",
+      "signature": "(descriptor)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "main_git_context.py",
+      "column": 19,
+      "expression": "self._core.owned_command",
+      "line": 226,
+      "qualified": "owned_command",
+      "signature": "(directory, label, argv, *, cwd, environment, custody, seconds=60)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "helper_command_deadline.py",
+      "caller": "main_git_context.py",
+      "column": 20,
+      "expression": "deadline.verify",
+      "line": 248,
+      "qualified": "verify",
+      "signature": "(start_ns, spawn_returned_ns, terminal_ns, stdout_complete_ns, stderr_complete_ns, seconds)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "main_git_context.py",
+      "column": 12,
+      "expression": "self._core.publication.readback",
+      "line": 255,
+      "qualified": "readback",
+      "signature": "(value, path, storage, *, limit=None)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "native_controller.py",
+      "column": 15,
+      "expression": "owned_command",
+      "line": 574,
+      "qualified": "owned_command",
+      "signature": "(directory, label, argv, *, cwd, environment, custody, seconds=60)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "observer_run.py",
+      "column": 8,
+      "expression": "self._bundle.require_active",
+      "line": 50,
+      "qualified": "VerifiedBundle.require_active",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "observer_run.py",
+      "column": 19,
+      "expression": "self._bundle.call_owned_stage",
+      "line": 60,
+      "qualified": "VerifiedBundle.call_owned_stage",
+      "signature": "(action)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "observer_run.py",
+      "column": 8,
+      "expression": "self._bundle.verify_disk",
+      "line": 69,
+      "qualified": "VerifiedBundle.verify_disk",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "observer_run.py",
+      "column": 17,
+      "expression": "self._bundle.verified_bytes",
+      "line": 90,
+      "qualified": "VerifiedBundle.verified_bytes",
+      "signature": "(name)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 21,
+      "expression": "self._core.local_path",
+      "line": 117,
+      "qualified": "local_path",
+      "signature": "(root, relative)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "main_git_context.py",
+      "caller": "observer_run.py",
+      "column": 35,
+      "expression": "self._git.verify",
+      "line": 157,
+      "qualified": "GitContext.verify",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 55,
+      "expression": "self._core.prepared_unchanged",
+      "line": 160,
+      "qualified": "prepared_unchanged",
+      "signature": "(context)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "observer_run.py",
+      "column": 8,
+      "expression": "self._core.publication.publish",
+      "line": 174,
+      "qualified": "publish",
+      "signature": "(value, path, storage, *, limit=None)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "observer_run.py",
+      "column": 8,
+      "expression": "self._core.publication.readback",
+      "line": 175,
+      "qualified": "readback",
+      "signature": "(value, path, storage, *, limit=None)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "observer_run.py",
+      "column": 23,
+      "expression": "self._bundle.verify_disk",
+      "line": 181,
+      "qualified": "VerifiedBundle.verify_disk",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 23,
+      "expression": "self._core.RestoredFiles",
+      "line": 185,
+      "qualified": "RestoredFiles.__init__",
+      "signature": "(root, entries)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 62,
+      "expression": "self._retained.install",
+      "line": 185,
+      "qualified": "RestoredFiles.install",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "observer_run.py",
+      "column": 8,
+      "expression": "self._core.publication.publish",
+      "line": 187,
+      "qualified": "publish",
+      "signature": "(value, path, storage, *, limit=None)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "observer_run.py",
+      "column": 33,
+      "expression": "self._bundle.verify_disk",
+      "line": 191,
+      "qualified": "VerifiedBundle.verify_disk",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 60,
+      "expression": "self._retained.verify",
+      "line": 191,
+      "qualified": "RestoredFiles.verify",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "observer_run.py",
+      "column": 8,
+      "expression": "self._core.publication.readback",
+      "line": 192,
+      "qualified": "readback",
+      "signature": "(value, path, storage, *, limit=None)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "observer_run.py",
+      "column": 25,
+      "expression": "self._core.files.snapshot",
+      "line": 203,
+      "qualified": "snapshot",
+      "signature": "(path, limit, *, executable=False)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "observer_run.py",
+      "column": 24,
+      "expression": "self._core.files.snapshot",
+      "line": 210,
+      "qualified": "snapshot",
+      "signature": "(path, limit, *, executable=False)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "@scripts/ci_selfhosted_compound_audit.py",
+      "caller": "observer_run.py",
+      "column": 8,
+      "expression": "self._context['source'].binding.guard.admission",
+      "line": 230,
+      "qualified": "admission",
+      "signature": "(root, out)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "observer_run.py",
+      "column": 53,
+      "expression": "self._core.files.snapshot",
+      "line": 231,
+      "qualified": "snapshot",
+      "signature": "(path, limit, *, executable=False)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "observer_run.py",
+      "column": 12,
+      "expression": "self._core.publication.readback",
+      "line": 270,
+      "qualified": "readback",
+      "signature": "(value, path, storage, *, limit=None)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_file.py",
+      "caller": "observer_run.py",
+      "column": 24,
+      "expression": "self._core.files.snapshot",
+      "line": 272,
+      "qualified": "snapshot",
+      "signature": "(path, limit, *, executable=False)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "observer_bootstrap.py",
+      "caller": "observer_run.py",
+      "column": 47,
+      "expression": "self._bundle.load",
+      "line": 278,
+      "qualified": "VerifiedBundle.load",
+      "signature": "(alias, name='<source-default>')"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "main_git_context.py",
+      "caller": "observer_run.py",
+      "column": 51,
+      "expression": "module.GitContext",
+      "line": 279,
+      "qualified": "GitContext.__init__",
+      "signature": "(bundle, core)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "main_git_context.py",
+      "caller": "observer_run.py",
+      "column": 81,
+      "expression": "self._git.evidence",
+      "line": 280,
+      "qualified": "GitContext.evidence",
+      "signature": "()"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 20,
+      "expression": "self._core.prepare",
+      "line": 282,
+      "qualified": "prepare",
+      "signature": "(*, archive, metadata, job, output)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 36,
+      "expression": "n.live_fixture_control",
+      "line": 294,
+      "qualified": "live_fixture_control",
+      "signature": "(context, output)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 44,
+      "expression": "n.identity_fixture_control",
+      "line": 295,
+      "qualified": "identity_fixture_control",
+      "signature": "(context, output, *, kind)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 40,
+      "expression": "n.identity_fixture_control",
+      "line": 296,
+      "qualified": "identity_fixture_control",
+      "signature": "(context, output, *, kind)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 37,
+      "expression": "n.alarm_fixture_control",
+      "line": 297,
+      "qualified": "alarm_fixture_control",
+      "signature": "(context, output)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 38,
+      "expression": "n.forced_fixture_control",
+      "line": 298,
+      "qualified": "forced_fixture_control",
+      "signature": "(context, output)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "native_controller.py",
+      "caller": "observer_run.py",
+      "column": 43,
+      "expression": "n.held_writer_control",
+      "line": 299,
+      "qualified": "held_writer_control",
+      "signature": "(context, output)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "product_controller.py",
+      "caller": "observer_run.py",
+      "column": 44,
+      "expression": "n.product.capture_product",
+      "line": 303,
+      "qualified": "capture_product",
+      "signature": "(*, root, output, expected_image, query_executable, environment)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "observer_run.py",
+      "column": 12,
+      "expression": "n.publication.publish",
+      "line": 328,
+      "qualified": "publish",
+      "signature": "(value, path, storage, *, limit=None)"
+    },
+    {
+      "bind_refusal": null,
+      "callee": "publication.py",
+      "caller": "observer_run.py",
+      "column": 12,
+      "expression": "n.publication.readback",
+      "line": 329,
+      "qualified": "readback",
+      "signature": "(value, path, storage, *, limit=None)"
+    }
+  ],
+  "bound_count": 54,
+  "checks": 452,
+  "fixed_flow_models": [
+    {
+      "case": "original",
+      "stages": [
+        "manifest",
+        "layout",
+        "git-module",
+        "git-context"
+      ]
+    },
+    {
+      "case": "bad-completion",
+      "stages": [
+        "manifest",
+        "layout",
+        "git-module",
+        "git-context"
+      ]
+    },
+    {
+      "case": "current",
+      "stages": [
+        "manifest",
+        "layout",
+        "git-module",
+        "git-context",
+        "git-evidence",
+        "prepare"
+      ]
+    }
+  ],
+  "kind": "current_Git_command_source_binding_controls",
+  "known_historical_refusals": [
+    {
+      "bind_refusal": "missing a required argument: 'custody'",
+      "file": "check_native_controller.py",
+      "line": 280,
+      "passing": false
+    },
+    {
+      "bind_refusal": "missing a required argument: 'custody'",
+      "file": "check_native_controller.py",
+      "line": 282,
+      "passing": false
+    }
+  ],
+  "native_execution": false,
+  "observer_imported": false,
+  "old_manifest_policy_unchanged_historical": true,
+  "open_findings": [
+    "owner-closure-tracking",
+    "fatal-exit-contract",
+    "verified-bytes-and-archive-routing",
+    "pre-import-trust",
+    "exact-return-shapes",
+    "Git-configuration-execution",
+    "outer-exit-and-publication",
+    "producer-Python-policy",
+    "actual-host-FD-native-security-release"
+  ],
+  "original_refusals": [
+    {
+      "bind_refusal": "missing a required argument: 'custody'",
+      "callee": "native_controller.py",
+      "caller": "main_git_context.py",
+      "column": 19,
+      "expression": "self._core.owned_command",
+      "line": 225,
+      "qualified": "owned_command",
+      "signature": "(directory, label, argv, *, cwd, environment, custody, seconds=60)"
+    }
+  ],
+  "passed": [
+    "sealed @scripts/ci_selfhosted_compound_audit.py",
+    "sealed alarm-control-contract-binding.json",
+    "sealed alarm-control-contract.md",
+    "sealed check_control_integration.py",
+    "sealed check_control_report_data.py",
+    "sealed check_held_data.py",
+    "sealed check_held_gates.py",
+    "sealed check_main_git_context.py",
+    "sealed check_native_alarm_control.py",
+    "sealed check_native_controller.py",
+    "sealed check_native_forced_control.py",
+    "sealed check_native_identity_controls.py",
+    "sealed check_native_live_control.py",
+    "sealed command-producer-capture-model.py.txt",
+    "sealed control-integration-before-native.py.txt",
+    "sealed control-integration-clarifications.md",
+    "sealed control-integration-plan.md",
+    "sealed control-integration-review-fixes.md",
+    "sealed control-integration-source-delta.json",
+    "sealed control-integration-source-pins.json",
+    "sealed control_source_inverse.py",
+    "sealed controller-io.before-held.py.txt",
+    "sealed controller_io.py",
+    "sealed controller_owner.py",
+    "sealed current-postreport-alarm-control-design-fixed-1298-invocation.json",
+    "sealed current-postreport-alarm-control-design-fixed-1298-review.json",
+    "sealed current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+    "sealed current-postreport-exit-amendment-schema-fixed-1298-review.json",
+    "sealed current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+    "sealed current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+    "sealed current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+    "sealed current-postreport-forced-sampler-design-fixed-1298-review.json",
+    "sealed current-postreport-held-writer-design-fixed-1298-invocation.json",
+    "sealed current-postreport-held-writer-design-fixed-1298-review.json",
+    "sealed current-postreport-held-writer-tick-design-1298-invocation.json",
+    "sealed current-postreport-held-writer-tick-design-1298-review.json",
+    "sealed current-postreport-sample-identity-final-design-1298-review.json",
+    "sealed current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+    "sealed current-postreport-sample-status-design-schema-fixed-1298-review.json",
+    "sealed death-sampler.before-forced.py.txt",
+    "sealed death_sampler.py",
+    "sealed design-with-exit-origin.md",
+    "sealed design-with-exit-origin.proposed.md",
+    "sealed design.md",
+    "sealed detached_identity.py",
+    "sealed exit-origin-amendment.md",
+    "sealed exit-origin-design-binding.json",
+    "sealed exit-origin-design-binding.proposed.json",
+    "sealed exit-origin-design-projection.json",
+    "sealed exit_notice.py",
+    "sealed exit_window.py",
+    "sealed fixture-checks.before-alarm.py.txt",
+    "sealed fixture_checks.py",
+    "sealed fixture_protocol.py",
+    "sealed forced-sampler-contract-binding.json",
+    "sealed forced-sampler-contract.before-close-fix.md",
+    "sealed forced-sampler-contract.md",
+    "sealed forced_sampler.py",
+    "sealed git-binding-before.check_main_git_context.py.txt",
+    "sealed git-binding-before.main_git_context.py.txt",
+    "sealed git-command-binding-design-invocation.json",
+    "sealed git-command-binding-design-review.json",
+    "sealed git-command-binding-plan-before-conditions.md.txt",
+    "sealed git-command-binding-plan.md",
+    "sealed git-command-binding-review-fixes.md",
+    "sealed git-command-binding-source-delta.json",
+    "sealed guard_commands.py",
+    "sealed held-pre-source-pins.json",
+    "sealed held-writer-clarifications.md",
+    "sealed held-writer-contract-binding.json",
+    "sealed held-writer-contract.md",
+    "sealed held-writer-tick-clarification.md",
+    "sealed held_writer.py",
+    "sealed helper_build_argv.py",
+    "sealed helper_capture_policy.py",
+    "sealed helper_command_deadline.py",
+    "sealed helper_dependencies.py",
+    "sealed identity.before-held.py.txt",
+    "sealed identity.py",
+    "sealed macho_image.py",
+    "sealed main_git_context.py",
+    "sealed native-controller.before-held.py.txt",
+    "sealed native_admission.py",
+    "sealed native_controller.py",
+    "sealed observer-file.before-alarm.py.txt",
+    "sealed observer-file.before-forced.py.txt",
+    "sealed observer_bootstrap.py",
+    "sealed observer_entry.py",
+    "sealed observer_file.py",
+    "sealed observer_run.py",
+    "sealed owned_fixture.c",
+    "sealed owned_held_writer.c",
+    "sealed phase_window.py",
+    "sealed process_pump.py",
+    "sealed product-controller.before-alarm-launch.py.txt",
+    "sealed product_controller.py",
+    "sealed provider_binding.py",
+    "sealed publication.py",
+    "sealed query_identity.c",
+    "sealed sample-identity-amendment.md",
+    "sealed sample-identity-design-binding.json",
+    "sealed sample-status-clarifications.md",
+    "sealed sample-status-contract-binding.json",
+    "sealed sample-status-contract.md",
+    "sealed sample_report.py",
+    "sealed sample_status.py",
+    "sealed sampler_custody.py",
+    "sealed verify-exit-origin-binding.py",
+    "sealed whole-main-git-call-countermodel.json",
+    "nonvacuous current cross-module calls",
+    "exact original missing custody countermodel",
+    "unresolved API self._core.unknown_api",
+    "unresolved API unresolved.target",
+    "current exact five return keys",
+    "query schema equals real return AST",
+    "constant result reads subset GitContext._query",
+    "constant result reads subset _build_helpers_for",
+    "constant result reads subset completed_command_entries",
+    "constant result reads subset _build_helpers_for",
+    "constant result reads subset _build_helpers_for",
+    "duplicate source API keyword",
+    "all five query reads bind real keys",
+    "literal sixty-second caller and helper budgets",
+    "budget AST mutation 59",
+    "budget AST mutation 61",
+    "budget AST mutation None",
+    "actual native command caller bound",
+    "known historical missing custody callers remain unqualified",
+    "Runner exact source signature",
+    "Runner forwards same private slot",
+    "nonliteral/multi-return schema 130",
+    "nonliteral/multi-return schema 131",
+    "signature mutation 132",
+    "signature mutation 133",
+    "old query actual callee signature fails",
+    "old missing custody never constructs owner",
+    "fresh private slot 136",
+    "model readback 137",
+    "custody-only leaves old schema refused",
+    "old schema precise refusal",
+    "fresh private slot 140",
+    "model readback 141",
+    "model readback 142",
+    "fresh private slot 143",
+    "model readback 144",
+    "model readback 145",
+    "nominal repeated query 146",
+    "result is fixed private projection 147",
+    "fresh private slot 148",
+    "model readback 149",
+    "model readback 150",
+    "fresh private slot 151",
+    "model readback 152",
+    "model readback 153",
+    "nominal repeated query 154",
+    "result is fixed private projection 155",
+    "fresh private slot 156",
+    "model readback 157",
+    "query mutation missing completion",
+    "exact original query guard missing completion",
+    "failed private context missing completion",
+    "failed context cannot continue missing completion",
+    "fresh private slot 162",
+    "model readback 163",
+    "query mutation legacy extra result",
+    "exact original query guard legacy extra result",
+    "failed private context legacy extra result",
+    "failed context cannot continue legacy extra result",
+    "fresh private slot 168",
+    "model readback 169",
+    "query mutation tuple list",
+    "exact original query guard tuple list",
+    "failed private context tuple list",
+    "failed context cannot continue tuple list",
+    "fresh private slot 174",
+    "model readback 175",
+    "query mutation tuple bool",
+    "exact original query guard tuple bool",
+    "failed private context tuple bool",
+    "failed context cannot continue tuple bool",
+    "fresh private slot 180",
+    "model readback 181",
+    "query mutation tuple short",
+    "exact original query guard tuple short",
+    "failed private context tuple short",
+    "failed context cannot continue tuple short",
+    "fresh private slot 186",
+    "model readback 187",
+    "query mutation tuple long",
+    "exact original query guard tuple long",
+    "failed private context tuple long",
+    "failed context cannot continue tuple long",
+    "fresh private slot 192",
+    "model readback 193",
+    "query mutation tuple float",
+    "exact original query guard tuple float",
+    "failed private context tuple float",
+    "failed context cannot continue tuple float",
+    "fresh private slot 198",
+    "model readback 199",
+    "query mutation tuple int subclass",
+    "exact original query guard tuple int subclass",
+    "failed private context tuple int subclass",
+    "failed context cannot continue tuple int subclass",
+    "fresh private slot 204",
+    "model readback 205",
+    "query mutation tuple subclass",
+    "exact original query guard tuple subclass",
+    "failed private context tuple subclass",
+    "failed context cannot continue tuple subclass",
+    "fresh private slot 210",
+    "model readback 211",
+    "query mutation stale completion",
+    "exact original query guard stale completion",
+    "failed private context stale completion",
+    "failed context cannot continue stale completion",
+    "fresh private slot 216",
+    "model readback 217",
+    "query mutation stale manifest",
+    "exact original query guard stale manifest",
+    "failed private context stale manifest",
+    "failed context cannot continue stale manifest",
+    "fresh private slot 222",
+    "model readback 223",
+    "query mutation extra custody",
+    "exact original query guard extra custody",
+    "failed private context extra custody",
+    "failed context cannot continue extra custody",
+    "fresh private slot 228",
+    "model readback 229",
+    "query mutation missing stage",
+    "exact original query guard missing stage",
+    "failed private context missing stage",
+    "failed context cannot continue missing stage",
+    "fresh private slot 234",
+    "model readback 235",
+    "query mutation missing finalized",
+    "exact original query guard missing finalized",
+    "failed private context missing finalized",
+    "failed context cannot continue missing finalized",
+    "fresh private slot 240",
+    "model readback 241",
+    "query mutation missing storage",
+    "exact original query guard missing storage",
+    "failed private context missing storage",
+    "failed context cannot continue missing storage",
+    "fresh private slot 246",
+    "model readback 247",
+    "query mutation wrong stage",
+    "exact original query guard wrong stage",
+    "failed private context wrong stage",
+    "failed context cannot continue wrong stage",
+    "fresh private slot 252",
+    "model readback 253",
+    "query mutation stage subclass",
+    "exact original query guard stage subclass",
+    "failed private context stage subclass",
+    "failed context cannot continue stage subclass",
+    "fresh private slot 258",
+    "model readback 259",
+    "query mutation unfinalized custody",
+    "exact original query guard unfinalized custody",
+    "failed private context unfinalized custody",
+    "failed context cannot continue unfinalized custody",
+    "fresh private slot 264",
+    "model readback 265",
+    "query mutation truthy custody",
+    "exact original query guard truthy custody",
+    "failed private context truthy custody",
+    "failed context cannot continue truthy custody",
+    "fresh private slot 270",
+    "model readback 271",
+    "query mutation copied storage",
+    "exact original query guard copied storage",
+    "failed private context copied storage",
+    "failed context cannot continue copied storage",
+    "fresh private slot 276",
+    "model readback 277",
+    "query mutation owner incomplete",
+    "exact original query guard owner incomplete",
+    "failed private context owner incomplete",
+    "failed context cannot continue owner incomplete",
+    "fresh private slot 282",
+    "model readback 283",
+    "query mutation dirty stderr",
+    "exact original query guard dirty stderr",
+    "failed private context dirty stderr",
+    "failed context cannot continue dirty stderr",
+    "unique independent deadline guard disabled",
+    "fresh private slot 289",
+    "model readback 290",
+    "model readback 291",
+    "disabled independent deadline admits coherent stale-row countermodel",
+    "non-dict source-mutant custody rejected by producer",
+    "non-dict source-mutant precise reason",
+    "fresh private slot 295",
+    "model readback 296",
+    "deadline record missing",
+    "deadline exact original guard missing",
+    "deadline refuses before seal missing",
+    "fresh private slot 300",
+    "model readback 301",
+    "deadline record duplicate",
+    "deadline exact original guard duplicate",
+    "deadline refuses before seal duplicate",
+    "fresh private slot 305",
+    "model readback 306",
+    "deadline record unexecuted",
+    "deadline exact original guard unexecuted",
+    "deadline refuses before seal unexecuted",
+    "fresh private slot 310",
+    "model readback 311",
+    "deadline record foreign",
+    "deadline exact original guard foreign",
+    "deadline refuses before seal foreign",
+    "fresh private slot 315",
+    "model readback 316",
+    "deadline record subclass",
+    "deadline exact original guard subclass",
+    "deadline refuses before seal subclass",
+    "fresh private slot 320",
+    "model readback 321",
+    "deadline record same-source-distinct",
+    "deadline exact original guard same-source-distinct",
+    "deadline refuses before seal same-source-distinct",
+    "fresh private slot 325",
+    "model readback 326",
+    "deadline record core-record-differ",
+    "deadline exact original guard core-record-differ",
+    "deadline refuses before seal core-record-differ",
+    "fresh private slot 330",
+    "ordinary command refusal wrapped privately",
+    "original private primary retained",
+    "fresh private slot 333",
+    "strong command error interrupt",
+    "strong error not wrapped interrupt",
+    "fresh private slot 336",
+    "strong command error unclosed",
+    "strong error not wrapped unclosed",
+    "fixed flow refuses early original",
+    "no later fixed-flow action original",
+    "fresh private slot 341",
+    "model readback 342",
+    "fixed flow refuses early bad-completion",
+    "no later fixed-flow action bad-completion",
+    "fresh private slot 345",
+    "model readback 346",
+    "model readback 347",
+    "fixed flow reaches preparation current",
+    "no later fixed-flow action current",
+    "full source inverse main_git_context.py",
+    "full source inverse check_main_git_context.py",
+    "all other AST and assertions unchanged main_git_context.py",
+    "all other AST and assertions unchanged check_main_git_context.py",
+    "other package bytes unchanged alarm-control-contract-binding.json",
+    "other package bytes unchanged alarm-control-contract.md",
+    "other package bytes unchanged check_control_integration.py",
+    "other package bytes unchanged check_control_report_data.py",
+    "other package bytes unchanged check_held_data.py",
+    "other package bytes unchanged check_held_gates.py",
+    "other package bytes unchanged check_native_alarm_control.py",
+    "other package bytes unchanged check_native_forced_control.py",
+    "other package bytes unchanged check_native_identity_controls.py",
+    "other package bytes unchanged check_native_live_control.py",
+    "other package bytes unchanged control-integration-before-native.py.txt",
+    "other package bytes unchanged control-integration-clarifications.md",
+    "other package bytes unchanged control-integration-plan.md",
+    "other package bytes unchanged control-integration-review-fixes.md",
+    "other package bytes unchanged control-integration-source-delta.json",
+    "other package bytes unchanged control-integration-source-pins.json",
+    "other package bytes unchanged control_source_inverse.py",
+    "other package bytes unchanged controller-io.before-held.py.txt",
+    "other package bytes unchanged controller_io.py",
+    "other package bytes unchanged controller_owner.py",
+    "other package bytes unchanged current-postreport-alarm-control-design-fixed-1298-invocation.json",
+    "other package bytes unchanged current-postreport-alarm-control-design-fixed-1298-review.json",
+    "other package bytes unchanged current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+    "other package bytes unchanged current-postreport-exit-amendment-schema-fixed-1298-review.json",
+    "other package bytes unchanged current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+    "other package bytes unchanged current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+    "other package bytes unchanged current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+    "other package bytes unchanged current-postreport-forced-sampler-design-fixed-1298-review.json",
+    "other package bytes unchanged current-postreport-held-writer-design-fixed-1298-invocation.json",
+    "other package bytes unchanged current-postreport-held-writer-design-fixed-1298-review.json",
+    "other package bytes unchanged current-postreport-held-writer-tick-design-1298-invocation.json",
+    "other package bytes unchanged current-postreport-held-writer-tick-design-1298-review.json",
+    "other package bytes unchanged current-postreport-sample-identity-final-design-1298-review.json",
+    "other package bytes unchanged current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+    "other package bytes unchanged current-postreport-sample-status-design-schema-fixed-1298-review.json",
+    "other package bytes unchanged death-sampler.before-forced.py.txt",
+    "other package bytes unchanged death_sampler.py",
+    "other package bytes unchanged design-with-exit-origin.md",
+    "other package bytes unchanged design-with-exit-origin.proposed.md",
+    "other package bytes unchanged design.md",
+    "other package bytes unchanged detached_identity.py",
+    "other package bytes unchanged exit-origin-amendment.md",
+    "other package bytes unchanged exit-origin-design-binding.json",
+    "other package bytes unchanged exit-origin-design-binding.proposed.json",
+    "other package bytes unchanged exit-origin-design-projection.json",
+    "other package bytes unchanged exit_notice.py",
+    "other package bytes unchanged exit_window.py",
+    "other package bytes unchanged fixture-checks.before-alarm.py.txt",
+    "other package bytes unchanged fixture_checks.py",
+    "other package bytes unchanged fixture_protocol.py",
+    "other package bytes unchanged forced-sampler-contract-binding.json",
+    "other package bytes unchanged forced-sampler-contract.before-close-fix.md",
+    "other package bytes unchanged forced-sampler-contract.md",
+    "other package bytes unchanged forced_sampler.py",
+    "other package bytes unchanged guard_commands.py",
+    "other package bytes unchanged held-pre-source-pins.json",
+    "other package bytes unchanged held-writer-clarifications.md",
+    "other package bytes unchanged held-writer-contract-binding.json",
+    "other package bytes unchanged held-writer-contract.md",
+    "other package bytes unchanged held-writer-tick-clarification.md",
+    "other package bytes unchanged held_writer.py",
+    "other package bytes unchanged helper_build_argv.py",
+    "other package bytes unchanged helper_capture_policy.py",
+    "other package bytes unchanged helper_command_deadline.py",
+    "other package bytes unchanged helper_dependencies.py",
+    "other package bytes unchanged identity.before-held.py.txt",
+    "other package bytes unchanged identity.py",
+    "other package bytes unchanged macho_image.py",
+    "other package bytes unchanged native-controller.before-held.py.txt",
+    "other package bytes unchanged native_admission.py",
+    "other package bytes unchanged native_controller.py",
+    "other package bytes unchanged observer-file.before-alarm.py.txt",
+    "other package bytes unchanged observer-file.before-forced.py.txt",
+    "other package bytes unchanged observer_bootstrap.py",
+    "other package bytes unchanged observer_entry.py",
+    "other package bytes unchanged observer_file.py",
+    "other package bytes unchanged observer_run.py",
+    "other package bytes unchanged owned_fixture.c",
+    "other package bytes unchanged owned_held_writer.c",
+    "other package bytes unchanged phase_window.py",
+    "other package bytes unchanged process_pump.py",
+    "other package bytes unchanged product-controller.before-alarm-launch.py.txt",
+    "other package bytes unchanged product_controller.py",
+    "other package bytes unchanged provider_binding.py",
+    "other package bytes unchanged publication.py",
+    "other package bytes unchanged query_identity.c",
+    "other package bytes unchanged sample-identity-amendment.md",
+    "other package bytes unchanged sample-identity-design-binding.json",
+    "other package bytes unchanged sample-status-clarifications.md",
+    "other package bytes unchanged sample-status-contract-binding.json",
+    "other package bytes unchanged sample-status-contract.md",
+    "other package bytes unchanged sample_report.py",
+    "other package bytes unchanged sample_status.py",
+    "other package bytes unchanged sampler_custody.py",
+    "other package bytes unchanged verify-exit-origin-binding.py",
+    "same six admitted execution sites",
+    "successor fixed caps",
+    "Puck unchanged"
+  ],
+  "per_file_counts": {
+    "main_git_context.py": 18,
+    "native_controller.py": 1,
+    "observer_run.py": 35
+  },
+  "query_mutations": [
+    {
+      "case": "missing completion",
+      "expected_primary": "I refuse a different private Git command result.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "legacy extra result",
+      "expected_primary": "I refuse a different private Git command result.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "tuple list",
+      "expected_primary": "I refuse an invalid private Git command completion.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "tuple bool",
+      "expected_primary": "I refuse an invalid private Git command completion.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "tuple short",
+      "expected_primary": "I refuse an invalid private Git command completion.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "tuple long",
+      "expected_primary": "I refuse an invalid private Git command completion.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "tuple float",
+      "expected_primary": "I refuse an invalid private Git command completion.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "tuple int subclass",
+      "expected_primary": "I refuse an invalid private Git command completion.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "tuple subclass",
+      "expected_primary": "I refuse an invalid private Git command completion.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "stale completion",
+      "expected_primary": "I refuse changed private Git command completion.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "stale manifest",
+      "expected_primary": "I refuse changed private Git command completion.",
+      "synchronized_publication": true
+    },
+    {
+      "case": "extra custody",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "missing stage",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "missing finalized",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "missing storage",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "wrong stage",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "stage subclass",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "unfinalized custody",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "truthy custody",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "copied storage",
+      "expected_primary": "I refuse unfinished private Git caller custody.",
+      "synchronized_publication": false
+    },
+    {
+      "case": "owner incomplete",
+      "expected_primary": "I refuse unfinished private Git command ownership.",
+      "synchronized_publication": true
+    },
+    {
+      "case": "dirty stderr",
+      "expected_primary": "I refuse nonempty Git configuration stderr.",
+      "synchronized_publication": false
+    }
+  ],
+  "refused_count": 0,
+  "release_accepted": false,
+  "result_keys": [
+    "stdout",
+    "stderr",
+    "manifest",
+    "storage",
+    "wait_completion"
+  ],
+  "result_reads": [
+    {
+      "file": "main_git_context.py",
+      "keys": [
+        "manifest",
+        "stderr",
+        "stdout",
+        "storage",
+        "wait_completion"
+      ],
+      "qualified": "GitContext._query",
+      "variable": "result"
+    },
+    {
+      "file": "native_controller.py",
+      "keys": [
+        "manifest",
+        "storage",
+        "wait_completion"
+      ],
+      "qualified": "_build_helpers_for",
+      "variable": "result"
+    },
+    {
+      "file": "native_controller.py",
+      "keys": [
+        "storage",
+        "wait_completion"
+      ],
+      "qualified": "completed_command_entries",
+      "variable": "outcome"
+    },
+    {
+      "file": "native_controller.py",
+      "keys": [
+        "stdout"
+      ],
+      "qualified": "_build_helpers_for",
+      "variable": "version"
+    },
+    {
+      "file": "native_controller.py",
+      "keys": [
+        "stdout"
+      ],
+      "qualified": "_build_helpers_for",
+      "variable": "resources"
+    }
+  ],
+  "scope": "static-source-only",
+  "successor_manifest": {
+    "authority": "static-source-only",
+    "manifest": {
+      "entry": "native_controller.py",
+      "files": {
+        "alarm-control-contract-binding.json": {
+          "bytes": 618,
+          "sha256": "d6d13c50ff0fe823de862a3eb7b1802bf6d33e96d5be71125073c75c00e695bf"
+        },
+        "alarm-control-contract.md": {
+          "bytes": 9822,
+          "sha256": "8f0f0a2011dfbdcecc44fbbaa5488fe50ff23a5c34e023d106ebeb22b9857925"
+        },
+        "check_control_integration.py": {
+          "bytes": 19086,
+          "sha256": "3848200ceade45857ca3adce35be98324486659c749f444235065601584f4334"
+        },
+        "check_control_report_data.py": {
+          "bytes": 6749,
+          "sha256": "e22698543d7d91a682dc5e0c2a0dc79f8ffcec30378bd744988e269f9ddb5d13"
+        },
+        "check_held_data.py": {
+          "bytes": 13678,
+          "sha256": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90"
+        },
+        "check_held_gates.py": {
+          "bytes": 10083,
+          "sha256": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853"
+        },
+        "check_native_alarm_control.py": {
+          "bytes": 22039,
+          "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+        },
+        "check_native_forced_control.py": {
+          "bytes": 32494,
+          "sha256": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54"
+        },
+        "check_native_identity_controls.py": {
+          "bytes": 22915,
+          "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e"
+        },
+        "check_native_live_control.py": {
+          "bytes": 12002,
+          "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+        },
+        "control-integration-before-native.py.txt": {
+          "bytes": 74840,
+          "sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d"
+        },
+        "control-integration-clarifications.md": {
+          "bytes": 2789,
+          "sha256": "1846495fee338a30ba275f3bd0d0ad44515039eee6c8fdf01db455ee74fdf86f"
+        },
+        "control-integration-plan.md": {
+          "bytes": 5229,
+          "sha256": "44e50bcc6737392dd6228ed9d53b560c2b1bbf77adc0f9dc4b57b2990a202d59"
+        },
+        "control-integration-review-fixes.md": {
+          "bytes": 2932,
+          "sha256": "4d6851c4dbe9a6f3f5775e1dac3c5ceb2cf7d1d0f4ef1585c8703a8e04eed9f6"
+        },
+        "control-integration-source-delta.json": {
+          "bytes": 106203,
+          "sha256": "0a3d6aba923580d52cad6ec68b32a9f8bf39134a78fc589bc4bd5adf69efa710"
+        },
+        "control-integration-source-pins.json": {
+          "bytes": 5849,
+          "sha256": "9aef26c3bfb17fdd42a6fcfdde4b6c37b285f44fb034dc7f0741ef70133c737d"
+        },
+        "control_source_inverse.py": {
+          "bytes": 3158,
+          "sha256": "e1ac6c068ab4626e95c619e40be8eb123343af4f02b09ef58b88790c1074ee48"
+        },
+        "controller-io.before-held.py.txt": {
+          "bytes": 16124,
+          "sha256": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81"
+        },
+        "controller_io.py": {
+          "bytes": 17088,
+          "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed"
+        },
+        "controller_owner.py": {
+          "bytes": 21343,
+          "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545"
+        },
+        "current-postreport-alarm-control-design-fixed-1298-invocation.json": {
+          "bytes": 5652,
+          "sha256": "1b6281d51d4ef54b118815d18be817d1f8b3815f84630bc79257e40e6ad29a21"
+        },
+        "current-postreport-alarm-control-design-fixed-1298-review.json": {
+          "bytes": 14740,
+          "sha256": "59ff39ac6371510402c5807c4fad98e42035dc24a276dec8239db5576ceccdb5"
+        },
+        "current-postreport-exit-amendment-schema-fixed-1298-invocation.json": {
+          "bytes": 5139,
+          "sha256": "017d63d909644327134ed571de9e8a1c8f901cfee62b622fe05b93bb7011b8b5"
+        },
+        "current-postreport-exit-amendment-schema-fixed-1298-review.json": {
+          "bytes": 14165,
+          "sha256": "933ffefc712f5ead9628eae6d6e66d52ecab32d12640661686474ffb6e233d66"
+        },
+        "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json": {
+          "bytes": 8425,
+          "sha256": "0c43f6cd2d29a9c9413d21e6e701547bbe77fd7c9fc8792ec492d6ac6f9b7955"
+        },
+        "current-postreport-forced-sampler-design-close-fixed-1298-review.json": {
+          "bytes": 8814,
+          "sha256": "12ab2c066ee0e53549a5d2559a336c19506190e740a0847058079712f6afe4a2"
+        },
+        "current-postreport-forced-sampler-design-fixed-1298-invocation.json": {
+          "bytes": 7530,
+          "sha256": "399491d25774a25cc89014d710726bfbe71f3e38766dbbd2d2c75487567b390c"
+        },
+        "current-postreport-forced-sampler-design-fixed-1298-review.json": {
+          "bytes": 12347,
+          "sha256": "dc54bf28a0505cb08f4441126cdfd77705407f693f3f484b1238e4722945a39c"
+        },
+        "current-postreport-held-writer-design-fixed-1298-invocation.json": {
+          "bytes": 6690,
+          "sha256": "b6cd7d53a847879d3fda9c606bb8932b839cd420c1ef922ed22c5422c7c08c68"
+        },
+        "current-postreport-held-writer-design-fixed-1298-review.json": {
+          "bytes": 16491,
+          "sha256": "8fb0bc5f7da8afb4a1d61f8c088d7cd1580e5807b352af1000699a6af39b1f63"
+        },
+        "current-postreport-held-writer-tick-design-1298-invocation.json": {
+          "bytes": 3341,
+          "sha256": "6657a2da0d9a075d05bfa6ae99c334f5cea64b5704dce35cf83f51d82bee4b53"
+        },
+        "current-postreport-held-writer-tick-design-1298-review.json": {
+          "bytes": 9220,
+          "sha256": "129778ae643d08b95b3b77d15099b6aada77cd81bc1ae54b3955a7b206158f6d"
+        },
+        "current-postreport-sample-identity-final-design-1298-review.json": {
+          "bytes": 11111,
+          "sha256": "2334ff0d7cb677afa286d6eae395cf12265e87af48d0ba1c4aa97d93d6af5a5e"
+        },
+        "current-postreport-sample-status-design-schema-fixed-1298-invocation.json": {
+          "bytes": 4781,
+          "sha256": "7db4a6cc9403a5f90f79872f72926d9b37b567f84859f526c6d135ace383b79b"
+        },
+        "current-postreport-sample-status-design-schema-fixed-1298-review.json": {
+          "bytes": 7605,
+          "sha256": "9d09f98296800f54949982d78f310c672e121ecf1bfbc11320730d173f516a67"
+        },
+        "death-sampler.before-forced.py.txt": {
+          "bytes": 8797,
+          "sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806"
+        },
+        "death_sampler.py": {
+          "bytes": 7557,
+          "sha256": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df"
+        },
+        "design-with-exit-origin.md": {
+          "bytes": 18261,
+          "sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf"
+        },
+        "design-with-exit-origin.proposed.md": {
+          "bytes": 18261,
+          "sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf"
+        },
+        "design.md": {
+          "bytes": 17852,
+          "sha256": "5861bcc6b14f8f4e6b3bc46781032e2481492e78638c17006f4b7e10c7a5bc99"
+        },
+        "detached_identity.py": {
+          "bytes": 5710,
+          "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692"
+        },
+        "exit-origin-amendment.md": {
+          "bytes": 12176,
+          "sha256": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22"
+        },
+        "exit-origin-design-binding.json": {
+          "bytes": 4118,
+          "sha256": "3402b297686d40a94d11088eb2d2dabad8d3a58d95494f2af7d0dd17fcab9600"
+        },
+        "exit-origin-design-binding.proposed.json": {
+          "bytes": 3588,
+          "sha256": "7958b8ec061d9670a393cedea8ff0b9ee46828bee490490a4f83cc403a8dcd59"
+        },
+        "exit-origin-design-projection.json": {
+          "bytes": 2186,
+          "sha256": "95b00d071aa364c32cbb57a0e0fe1283bc51c99ecd4cc91701e6f44549171d02"
+        },
+        "exit_notice.py": {
+          "bytes": 6994,
+          "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef"
+        },
+        "exit_window.py": {
+          "bytes": 10183,
+          "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
+        },
+        "fixture-checks.before-alarm.py.txt": {
+          "bytes": 10001,
+          "sha256": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46"
+        },
+        "fixture_checks.py": {
+          "bytes": 12980,
+          "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
+        },
+        "fixture_protocol.py": {
+          "bytes": 14818,
+          "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72"
+        },
+        "forced-sampler-contract-binding.json": {
+          "bytes": 1035,
+          "sha256": "e48476233e8b5b79125e6c10f5c05ab511b273a279474c7bd4b4e5d53f55ae35"
+        },
+        "forced-sampler-contract.before-close-fix.md": {
+          "bytes": 13907,
+          "sha256": "a13c8a05e4305100aafbd11f1b57f85237f0d4340a48c12845a1239a5048c045"
+        },
+        "forced-sampler-contract.md": {
+          "bytes": 15304,
+          "sha256": "130657e853c6e08d458859b5d836039e37ac9789adb006e9756e5ebdb47122fb"
+        },
+        "forced_sampler.py": {
+          "bytes": 15409,
+          "sha256": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325"
+        },
+        "guard_commands.py": {
+          "bytes": 961,
+          "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98"
+        },
+        "held-pre-source-pins.json": {
+          "bytes": 1254,
+          "sha256": "494f0f7904efa23abe288710a7de929394092cc3c162d7101baa22a681d70321"
+        },
+        "held-writer-clarifications.md": {
+          "bytes": 2046,
+          "sha256": "75923292c78b61cb37fb7fb6030c1b7e53d255a8389913db7235352ad7e71797"
+        },
+        "held-writer-contract-binding.json": {
+          "bytes": 1690,
+          "sha256": "35b81c9abe4de8b1b94e823389dee7e3e801f78c4f2b60ad0b66f392e0c12456"
+        },
+        "held-writer-contract.md": {
+          "bytes": 16679,
+          "sha256": "4411a340da6842410f75d2f0c4d2aa7307ac216426181d967beadb27a591652d"
+        },
+        "held-writer-tick-clarification.md": {
+          "bytes": 2151,
+          "sha256": "aa7f9794035353a33dfabab648a54b0020b630bc29369ee14ba7c9c1c4c1f8b9"
+        },
+        "held_writer.py": {
+          "bytes": 23712,
+          "sha256": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465"
+        },
+        "helper_build_argv.py": {
+          "bytes": 1847,
+          "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+        },
+        "helper_capture_policy.py": {
+          "bytes": 526,
+          "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
+        },
+        "helper_command_deadline.py": {
+          "bytes": 1006,
+          "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a"
+        },
+        "helper_dependencies.py": {
+          "bytes": 2482,
+          "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9"
+        },
+        "identity.before-held.py.txt": {
+          "bytes": 16337,
+          "sha256": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7"
+        },
+        "identity.py": {
+          "bytes": 16970,
+          "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+        },
+        "macho_image.py": {
+          "bytes": 5087,
+          "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f"
+        },
+        "main_git_context.py": {
+          "bytes": 19063,
+          "sha256": "0c1be165a24206173fd9eda3abe69ad2b219e5bd04c03bcb83e3336cccdba5de"
+        },
+        "native-controller.before-held.py.txt": {
+          "bytes": 61924,
+          "sha256": "b14f379290e4dc1ed3b649663a7fbef538f00236d0e11e04096c9b9a0d6f5038"
+        },
+        "native_admission.py": {
+          "bytes": 6274,
+          "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327"
+        },
+        "native_controller.py": {
+          "bytes": 115506,
+          "sha256": "1bbe4e39ea183a7fe248bad23caef122bef66969edad8d1444ac6319bb586347"
+        },
+        "observer-file.before-alarm.py.txt": {
+          "bytes": 4199,
+          "sha256": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659"
+        },
+        "observer-file.before-forced.py.txt": {
+          "bytes": 5630,
+          "sha256": "b4ce636bf7d93785b3f9a3d1fcdabb3760da8e453172572cce10a4bb18f31e38"
+        },
+        "observer_bootstrap.py": {
+          "bytes": 20507,
+          "sha256": "f842921b98d9f8f21eb2280e066f584238198def965d424b824204ddf3ff2a3f"
+        },
+        "observer_entry.py": {
+          "bytes": 19568,
+          "sha256": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64"
+        },
+        "observer_file.py": {
+          "bytes": 6931,
+          "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e"
+        },
+        "observer_run.py": {
+          "bytes": 23192,
+          "sha256": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b"
+        },
+        "owned_fixture.c": {
+          "bytes": 10200,
+          "sha256": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667"
+        },
+        "owned_held_writer.c": {
+          "bytes": 4261,
+          "sha256": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1"
+        },
+        "phase_window.py": {
+          "bytes": 15568,
+          "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+        },
+        "process_pump.py": {
+          "bytes": 33006,
+          "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+        },
+        "product-controller.before-alarm-launch.py.txt": {
+          "bytes": 24449,
+          "sha256": "368567d8b18d850aa5991c5141f6d56ee1e36736d3859116e346e2f362fe9e18"
+        },
+        "product_controller.py": {
+          "bytes": 24866,
+          "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104"
+        },
+        "provider_binding.py": {
+          "bytes": 5950,
+          "sha256": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a"
+        },
+        "publication.py": {
+          "bytes": 5348,
+          "sha256": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71"
+        },
+        "query_identity.c": {
+          "bytes": 5301,
+          "sha256": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53"
+        },
+        "sample-identity-amendment.md": {
+          "bytes": 10275,
+          "sha256": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622"
+        },
+        "sample-identity-design-binding.json": {
+          "bytes": 1952,
+          "sha256": "83f0c12fcb439c52ffd64053092f89bee82c048d9b5a2dacc856132ef45db6e3"
+        },
+        "sample-status-clarifications.md": {
+          "bytes": 545,
+          "sha256": "aebbd08708e5ec1e14175c0e05b4ed0d807f86c99a0be33fd17b430780e052b7"
+        },
+        "sample-status-contract-binding.json": {
+          "bytes": 734,
+          "sha256": "a755775701371b3e3ca45dae95e76062cf8a2696341a83a8f1b70c4cffe765f7"
+        },
+        "sample-status-contract.md": {
+          "bytes": 9553,
+          "sha256": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc"
+        },
+        "sample_report.py": {
+          "bytes": 16793,
+          "sha256": "6484af99801a226f9584d2a91b178329b13fccfdce932ad8b5ba5afe918a9e85"
+        },
+        "sample_status.py": {
+          "bytes": 9685,
+          "sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0"
+        },
+        "sampler_custody.py": {
+          "bytes": 1809,
+          "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+        },
+        "verify-exit-origin-binding.py": {
+          "bytes": 7304,
+          "sha256": "de99f51576dc8a6441e340fd2693625f4c27f1e820731e1bca74fff2389cc671"
+        }
+      },
+      "python_files": [
+        "controller_io.py",
+        "controller_owner.py",
+        "death_sampler.py",
+        "detached_identity.py",
+        "exit_notice.py",
+        "exit_window.py",
+        "fixture_checks.py",
+        "fixture_protocol.py",
+        "forced_sampler.py",
+        "guard_commands.py",
+        "held_writer.py",
+        "helper_build_argv.py",
+        "helper_capture_policy.py",
+        "helper_command_deadline.py",
+        "helper_dependencies.py",
+        "identity.py",
+        "macho_image.py",
+        "main_git_context.py",
+        "native_admission.py",
+        "native_controller.py",
+        "observer_file.py",
+        "observer_run.py",
+        "phase_window.py",
+        "process_pump.py",
+        "product_controller.py",
+        "provider_binding.py",
+        "publication.py",
+        "sample_report.py",
+        "sample_status.py",
+        "sampler_custody.py",
+        "verify-exit-origin-binding.py"
+      ],
+      "schema": 1
+    },
+    "old_manifest_policy_unchanged_historical": true,
+    "open_findings": [
+      "owner-closure-tracking",
+      "fatal-exit-contract",
+      "verified-bytes-and-archive-routing",
+      "pre-import-trust",
+      "exact-return-shapes",
+      "Git-configuration-execution",
+      "outer-exit-and-publication",
+      "producer-Python-policy",
+      "actual-host-FD-native-security-release"
+    ]
+  },
+  "whole_main_approved": false
+}

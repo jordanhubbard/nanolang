@@ -1,0 +1,54 @@
+{
+  "helper_budget_mutants": [
+    {
+      "budget_predicate_accepts": false,
+      "helper_budget": 59
+    },
+    {
+      "budget_predicate_accepts": false,
+      "helper_budget": 61
+    }
+  ],
+  "kind": "additional_pure_budget_and_result_readback_controls",
+  "native_execution": false,
+  "readback_modes": [
+    {
+      "disabled_deadline_countermodel_present": true,
+      "mode": "315",
+      "synchronized_cases": [
+        "owner incomplete",
+        "stale manifest"
+      ]
+    },
+    {
+      "disabled_deadline_countermodel_present": true,
+      "mode": "315-opt",
+      "synchronized_cases": [
+        "owner incomplete",
+        "stale manifest"
+      ]
+    },
+    {
+      "disabled_deadline_countermodel_present": true,
+      "mode": "312",
+      "synchronized_cases": [
+        "owner incomplete",
+        "stale manifest"
+      ]
+    },
+    {
+      "disabled_deadline_countermodel_present": true,
+      "mode": "312-opt",
+      "synchronized_cases": [
+        "owner incomplete",
+        "stale manifest"
+      ]
+    }
+  ],
+  "runtime": {
+    "isolated": 1,
+    "optimized": 0,
+    "python_version": "3.12.3"
+  },
+  "whole_main_approved": false
+}

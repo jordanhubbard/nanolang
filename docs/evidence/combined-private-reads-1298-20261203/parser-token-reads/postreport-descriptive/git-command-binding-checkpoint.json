@@ -1,0 +1,45 @@
+{
+  "kind": "current_Git_binding_source_checkpoint",
+  "parent": "471ddae74d80c08d7f404c661fefedd542fe2e38",
+  "modes": 4,
+  "checks_per_mode": 452,
+  "repeated_observations": 1808,
+  "stdout_sha256": "42caf6e4e12f5f8b4e8b28fe4c5aee2ff73b5226c398245a6c56a393f99c4ce9",
+  "bound_count": 54,
+  "per_file_counts": {
+    "main_git_context.py": 18,
+    "native_controller.py": 1,
+    "observer_run.py": 35
+  },
+  "current_refusals": 0,
+  "known_historical_refusals": [
+    {
+      "bind_refusal": "missing a required argument: 'custody'",
+      "file": "check_native_controller.py",
+      "line": 280,
+      "passing": false
+    },
+    {
+      "bind_refusal": "missing a required argument: 'custody'",
+      "file": "check_native_controller.py",
+      "line": 282,
+      "passing": false
+    }
+  ],
+  "independent_readback_checks": 941,
+  "successor_manifest_sha256": "922b65bbb550db9c7335584c9649d854d03b7fc52d81fd6f6f49467a7b91f83e",
+  "open_findings": [
+    "owner-closure-tracking",
+    "fatal-exit-contract",
+    "verified-bytes-and-archive-routing",
+    "pre-import-trust",
+    "exact-return-shapes",
+    "Git-configuration-execution",
+    "outer-exit-and-publication",
+    "producer-Python-policy",
+    "actual-host-FD-native-security-release"
+  ],
+  "native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

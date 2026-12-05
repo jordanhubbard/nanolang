@@ -1,0 +1,20 @@
+import datetime,hashlib,json,subprocess,time
+from pathlib import Path
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+runs=[]
+for label,python,optimized in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312','/usr/bin/python3.12',False),('312-opt','/usr/bin/python3.12',True)]:
+ flags=['-I','-S','-B']+(['-O']if optimized else [])
+ version=subprocess.check_output([python,*flags,'-c','import sys; print(".".join(map(str,sys.version_info[:3])))'],text=True).strip()
+ out=B/('git-command-binding-'+label+'.stdout.json');err=B/('git-command-binding-'+label+'.stderr.txt');start=time.monotonic()
+ with out.open('wb') as stdout,err.open('wb') as stderr:
+  process=subprocess.Popen([python,*flags,str(B/'check_git_command_binding.py')],stdout=stdout,stderr=stderr)
+  try:code=process.wait(timeout=120)
+  except subprocess.TimeoutExpired:process.kill();process.wait();raise
+ row=dict(mode=label,python=python,python_version=version,optimized=optimized,argv=[python,*flags,str(B/'check_git_command_binding.py')],seconds=time.monotonic()-start,exit_code=code,stdout=out.name,stderr=err.name,stdout_sha256=hashlib.sha256(out.read_bytes()).hexdigest())
+ if code==0:
+  value=json.loads(out.read_bytes());row.update(checks=value['checks'],bound_count=value['bound_count'],refused_count=value['refused_count'])
+  (B/'git-command-binding-successor-manifest.json').write_text(json.dumps(value['successor_manifest'],sort_keys=True,indent=2)+'\n')
+  (B/'git-command-binding-successor-bootstrap-manifest.json').write_text(json.dumps(value['successor_manifest']['manifest'],sort_keys=True,indent=2)+'\n')
+ runs.append(row);(B/'git-command-binding-replay.json').write_text(json.dumps(dict(kind='isolated_Git_binding_source_model_replay',runs=runs,native_execution=False,whole_main_approved=False),indent=2)+'\n')
+ print(json.dumps(row),flush=True)
+ if code:raise SystemExit(code)

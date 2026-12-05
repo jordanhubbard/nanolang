@@ -1,0 +1,93 @@
+{
+  "kind": "isolated_Git_binding_source_model_replay",
+  "runs": [
+    {
+      "mode": "315",
+      "python": "/home/linuxbrew/.linuxbrew/bin/python3.15",
+      "python_version": "3.15.2",
+      "optimized": false,
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_git_command_binding.py"
+      ],
+      "seconds": 2.4690491920009663,
+      "exit_code": 0,
+      "stdout": "git-command-binding-315.stdout.json",
+      "stderr": "git-command-binding-315.stderr.txt",
+      "stdout_sha256": "42caf6e4e12f5f8b4e8b28fe4c5aee2ff73b5226c398245a6c56a393f99c4ce9",
+      "checks": 452,
+      "bound_count": 54,
+      "refused_count": 0
+    },
+    {
+      "mode": "315-opt",
+      "python": "/home/linuxbrew/.linuxbrew/bin/python3.15",
+      "python_version": "3.15.2",
+      "optimized": true,
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_git_command_binding.py"
+      ],
+      "seconds": 2.318906689000869,
+      "exit_code": 0,
+      "stdout": "git-command-binding-315-opt.stdout.json",
+      "stderr": "git-command-binding-315-opt.stderr.txt",
+      "stdout_sha256": "42caf6e4e12f5f8b4e8b28fe4c5aee2ff73b5226c398245a6c56a393f99c4ce9",
+      "checks": 452,
+      "bound_count": 54,
+      "refused_count": 0
+    },
+    {
+      "mode": "312",
+      "python": "/usr/bin/python3.12",
+      "python_version": "3.12.3",
+      "optimized": false,
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_git_command_binding.py"
+      ],
+      "seconds": 1.918303102000209,
+      "exit_code": 0,
+      "stdout": "git-command-binding-312.stdout.json",
+      "stderr": "git-command-binding-312.stderr.txt",
+      "stdout_sha256": "42caf6e4e12f5f8b4e8b28fe4c5aee2ff73b5226c398245a6c56a393f99c4ce9",
+      "checks": 452,
+      "bound_count": 54,
+      "refused_count": 0
+    },
+    {
+      "mode": "312-opt",
+      "python": "/usr/bin/python3.12",
+      "python_version": "3.12.3",
+      "optimized": true,
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_git_command_binding.py"
+      ],
+      "seconds": 2.1182796210014203,
+      "exit_code": 0,
+      "stdout": "git-command-binding-312-opt.stdout.json",
+      "stderr": "git-command-binding-312-opt.stderr.txt",
+      "stdout_sha256": "42caf6e4e12f5f8b4e8b28fe4c5aee2ff73b5226c398245a6c56a393f99c4ce9",
+      "checks": 452,
+      "bound_count": 54,
+      "refused_count": 0
+    }
+  ],
+  "native_execution": false,
+  "whole_main_approved": false
+}

@@ -222,9 +222,20 @@ class GitContext:
     def _query(self,facts,environment):
         capture=_Capture(self,self._private_parent)
         try:
-            result=self._core.owned_command(capture.path,'git-config',list(ARGV),cwd=self._root,environment=environment,seconds=60)
+            custody={}
+            result=self._core.owned_command(capture.path,'git-config',list(ARGV),cwd=self._root,environment=environment,custody=custody,seconds=60)
             capture.check()
-            require(type(result) is dict and set(result)=={'stdout','stderr','manifest','storage'},'a different private Git command result')
+            require(type(result) is dict and set(result)=={'stdout','stderr','manifest','storage','wait_completion'},'a different private Git command result')
+            require(set(custody)=={'stage','owner_finalized','owner_manifest_storage'} and
+                type(custody['stage']) is str and custody['stage']=='returned' and custody['owner_finalized'] is True and
+                custody['owner_manifest_storage'] is result['storage'],'unfinished private Git caller custody')
+            completion=result['wait_completion']
+            require(type(completion) is tuple and len(completion)==2 and all(type(value) is int for value in completion),
+                'an invalid private Git command completion')
+            records=[row for row in self._bundle._modules if row['file']=='helper_command_deadline.py' and row['executed'] is True]
+            require(len(records)==1 and type(records[0]['module']) is types.ModuleType and
+                records[0]['module'] is self._core.command_deadline,'a foreign or ambiguous private Git deadline helper')
+            deadline=records[0]['module']
             require(type(result['stdout']) is bytes and type(result['stderr']) is bytes and result['stderr']==b'','nonempty Git configuration stderr')
             manifest=result['manifest'];owner=manifest['controller_owner'];rows=manifest['processes']
             require(owner['finalization_complete'] is True and owner['interrupted'] is False and owner['first_signal'] is None and
@@ -233,6 +244,10 @@ class GitContext:
                 and type(rows[0]['returncode']) is int and rows[0]['returncode']==0 and rows[0]['capture_complete'] is True and
                 not rows[0]['forced_actions'] and not rows[0]['io_errors'] and not rows[0]['callback_errors'] and rows[0]['setup_error'] is None,
                 'a dirty private Git process')
+            row=rows[0]
+            require(deadline.verify(row['spawn_start_ns'],row['spawn_returned_ns'],row['terminal_ns'],
+                row['channels']['stdout']['eof_processing_complete_ns'],row['channels']['stderr']['eof_processing_complete_ns'],60)==completion,
+                'changed private Git command completion')
             for channel in ('stdout','stderr'):
                 raw=result[channel];file=rows[0]['files'][channel]
                 require(file['bytes']==len(raw) and file['sha256']==hashlib.sha256(raw).hexdigest(),

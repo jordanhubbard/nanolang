@@ -1,0 +1,8 @@
+{
+  "checks": 941,
+  "kind": "Git_command_binding_source_evidence_readback",
+  "native_execution": false,
+  "passed": true,
+  "release_accepted": false,
+  "whole_main_approved": false
+}

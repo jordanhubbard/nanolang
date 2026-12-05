@@ -45,7 +45,7 @@ def raw_records(path,scope=b'global',value=SECRET):
 
 class Runner:
     def __init__(self,core,raw):self.core=core;self.raw=raw;self.calls=[];self.paths=[];self.after=None;self.failure=None;self.last_model=None
-    def __call__(self,directory,label,argv,*,cwd,environment,seconds):
+    def __call__(self,directory,label,argv,*,cwd,environment,custody,seconds=60):
         core=self.core;self.calls.append((label,list(argv),cwd,dict(environment),seconds));self.paths.append(Path(directory))
         if self.failure is not None:raise self.failure
         body=self.raw(len(self.calls)) if callable(self.raw) else self.raw
@@ -74,7 +74,7 @@ class Runner:
                     return tick(timeout)
                 with patch.object(core.owner,'OwnedPump',make),patch.object(core.capture.subprocess,'Popen',Process),\
                      patch.object(model.pump,'tick',advance),patch.object(model.pump.selector,'select',lambda delay:selector(0)):
-                    try:value=original_command(directory,label,argv,cwd=cwd,environment=environment,seconds=seconds)
+                    try:value=original_command(directory,label,argv,cwd=cwd,environment=environment,custody=custody,seconds=seconds)
                     finally:model.finalized=model.pump._owner_closed
                 if self.after is not None:self.after(Path(directory),value,len(self.calls))
                 return value

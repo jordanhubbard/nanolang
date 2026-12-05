@@ -1,0 +1,92 @@
+from pathlib import Path
+import ast,json,hashlib
+b=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';p=b/'check_git_command_binding.py';s=p.read_text()
+a=s.index('    deadline_calls=[',s.index('def main():'));z=s.index('    runner=',a)
+s=s[:a]+'''    check('literal sixty-second caller and helper budgets',budgets_match(query))
+    for value in (59,61,None):
+        mutant=copy.deepcopy(query)
+        for call in ast.walk(mutant):
+            if isinstance(call,ast.Call) and ast.unparse(call.func)=='self._core.owned_command':
+                call.keywords=[k for k in call.keywords if k.arg!='seconds']+([] if value is None else [ast.keyword(arg='seconds',value=ast.Constant(value=value))])
+        check('budget AST mutation '+str(value),not budgets_match(mutant))
+    native_rows=[row for row in rows if row['caller']=='native_controller.py']
+    check('actual native command caller bound',len(native_rows)==1 and native_rows[0]['expression']=='owned_command' and native_rows[0]['bind_refusal'] is None)
+    historical=[]
+    for call in ast.walk(ast.parse(source('check_native_controller.py'))):
+        if isinstance(call,ast.Call) and ast.unparse(call.func)=='n.owned_command':
+            try:signature(real).bind(*[None for unused in call.args],**{k.arg:None for k in call.keywords})
+            except TypeError as error:historical.append(dict(file='check_native_controller.py',line=call.lineno,bind_refusal=str(error),passing=False))
+    check('known historical missing custody callers remain unqualified',len(historical)==2 and all("'custody'" in row['bind_refusal'] for row in historical))
+''' +s[z:]
+a=s.index('    mutations=[');z=s.index('    failure=OSError',a)
+s=s[:a]+'''    class Stage(str):pass
+    class Stamp(int):pass
+    class Pair(tuple):pass
+    schema='a different private Git command result'
+    custody_reason='unfinished private Git caller custody'
+    completion_reason='an invalid private Git command completion'
+    changed_reason='changed private Git command completion'
+    mutations=[('missing completion',lambda v,c:v.pop('wait_completion'),schema,False),
+        ('legacy extra result',lambda v,c:v.update(extra=1),schema,False),
+        ('tuple list',lambda v,c:v.update(wait_completion=list(v['wait_completion'])),completion_reason,False),
+        ('tuple bool',lambda v,c:v.update(wait_completion=(True,v['wait_completion'][1])),completion_reason,False),
+        ('tuple short',lambda v,c:v.update(wait_completion=(v['wait_completion'][0],)),completion_reason,False),
+        ('tuple long',lambda v,c:v.update(wait_completion=(*v['wait_completion'],1)),completion_reason,False),
+        ('tuple float',lambda v,c:v.update(wait_completion=(float(v['wait_completion'][0]),v['wait_completion'][1])),completion_reason,False),
+        ('tuple int subclass',lambda v,c:v.update(wait_completion=(Stamp(v['wait_completion'][0]),v['wait_completion'][1])),completion_reason,False),
+        ('tuple subclass',lambda v,c:v.update(wait_completion=Pair(v['wait_completion'])),completion_reason,False),
+        ('stale completion',lambda v,c:v.update(wait_completion=(v['wait_completion'][0],v['wait_completion'][1]+1)),changed_reason,False),
+        ('stale manifest',lambda v,c:v['manifest']['processes'][0].update(terminal_ns=v['wait_completion'][1]+1),changed_reason,True),
+        ('extra custody',lambda v,c:c.update(metadata_failed=True),custody_reason,False),
+        ('missing stage',lambda v,c:c.pop('stage'),custody_reason,False),
+        ('missing finalized',lambda v,c:c.pop('owner_finalized'),custody_reason,False),
+        ('missing storage',lambda v,c:c.pop('owner_manifest_storage'),custody_reason,False),
+        ('wrong stage',lambda v,c:c.update(stage='checking-capture'),custody_reason,False),
+        ('stage subclass',lambda v,c:c.update(stage=Stage('returned')),custody_reason,False),
+        ('unfinalized custody',lambda v,c:c.update(owner_finalized=False),custody_reason,False),
+        ('truthy custody',lambda v,c:c.update(owner_finalized=1),custody_reason,False),
+        ('copied storage',lambda v,c:c.update(owner_manifest_storage=copy.deepcopy(v['storage'])),custody_reason,False),
+        ('owner incomplete',lambda v,c:v['manifest']['controller_owner'].update(finalization_complete=False),'unfinished private Git command ownership',True),
+        ('dirty stderr',lambda v,c:v.update(stderr=b'PRIVATE_MODEL_ONLY'),'nonempty Git configuration stderr',False)]
+    mutation_reports=[]
+    for label,mutation,reason,sync in mutations:
+        m=model(raws['main_git_context.py'],capture_model,deadline,mutate=mutation,sync_store=sync)
+        refuse('query mutation '+label,m.run,m.ns['GitContextRefusal'])
+        check('exact original query guard '+label,type(m.context._failure_pair[1]) is m.ns['GitContextRefusal'] and str(m.context._failure_pair[1])=='I refuse '+reason+'.')
+        check('failed private context '+label,m.context._failed and m.captures[0].closes==1 and m.captures[0].seal is None)
+        mutation_reports.append(dict(case=label,expected_primary='I refuse '+reason+'.',synchronized_publication=sync))
+        refuse('failed context cannot continue '+label,m.run,m.ns['GitContextRefusal'])
+    # I delete just the independent deadline guard in a source mutant. The
+    # changed row/storage are coherent, so all retained guards then accept it.
+    independent=next(n for n in query.body if isinstance(n,ast.Try)).body
+    statement=next(n for n in independent if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Name) and n.value.func.id=='require' and any(isinstance(x,ast.Attribute) and isinstance(x.value,ast.Name) and x.value.id=='deadline' for x in ast.walk(n)))
+    segment=ast.get_source_segment(raws['main_git_context.py'].decode(),statement)
+    mutant=raws['main_git_context.py'].replace(('            '+segment+'\\n').encode(),b'',1)
+    check('unique independent deadline guard disabled',mutant!=raws['main_git_context.py'])
+    change_row=next(item[1] for item in mutations if item[0]=='stale manifest')
+    m=model(mutant,capture_model,deadline,mutate=change_row,sync_store=True);m.run()
+    check('disabled independent deadline admits coherent stale-row countermodel',m.captures[0].seal is not None and not m.context._failed)
+    malformed=raws['main_git_context.py'].replace(b'            custody={}\\n',b'            custody=[]\\n',1)
+    m=model(malformed,capture_model,deadline)
+    # I bypass the instrumentation's literal-dict assertion for this impossible
+    # caller-source mutant; the real producer AST itself rejects the list.
+    m.context._core.owned_command=m.native['owned_command']
+    refuse('non-dict source-mutant custody rejected by producer',m.run,m.ns['GitContextRefusal'])
+    check('non-dict source-mutant precise reason',str(m.context._failure_pair[1])=='I refuse a reused preparatory owner custody slot.' and m.events==['capture','close'])
+    class DerivedModule(types.ModuleType):pass
+    def derived(rows,core):
+        module=DerivedModule('same-source-subclass');module.__dict__.update(deadline.__dict__);rows[-1]['module']=module;core.command_deadline=module
+    def equal_source(rows,core):
+        module=types.ModuleType('same-source-distinct');module.__dict__.update(deadline.__dict__);rows[-1]['module']=module
+    def changed_core(rows,core):
+        module=types.ModuleType('same-source-core');module.__dict__.update(deadline.__dict__);core.command_deadline=module
+    for label,edit in (('missing',lambda rows,core:rows.pop()),('duplicate',lambda rows,core:rows.append(rows[-1])),('unexecuted',lambda rows,core:rows[-1].update(executed=False)),('foreign',lambda rows,core:rows[-1].update(module=types.ModuleType('foreign'))),('subclass',derived),('same-source-distinct',equal_source),('core-record-differ',changed_core)):
+        m=model(raws['main_git_context.py'],capture_model,deadline,helper_records=edit)
+        refuse('deadline record '+label,m.run,m.ns['GitContextRefusal'])
+        check('deadline exact original guard '+label,str(m.context._failure_pair[1])=='I refuse a foreign or ambiguous private Git deadline helper.')
+        check('deadline refuses before seal '+label,m.captures[0].seal is None and m.captures[0].closes==1)
+''' +s[z:]
+s=s.replace("result_keys=keys,result_reads=result_reads,fixed_flow_models=flows,successor_manifest=manifest,scope='static-source-only',", "bound_count=len(rows),refused_count=0,per_file_counts={file:sum(row['caller']==file for row in rows) for file in ('observer_run.py','main_git_context.py','native_controller.py')},\n        known_historical_refusals=historical,query_mutations=mutation_reports,open_findings=list(OPEN_FINDINGS),\n        result_keys=keys,result_reads=result_reads,fixed_flow_models=flows,successor_manifest=manifest,scope='static-source-only',")
+p.write_text(s);ast.parse(s)
+# Add the stale historical tests to the same explicit issue/roadmap ledger.
+p=Path.cwd()/'docs/ROADMAP.md';s=p.read_text();needle='- [ ] Under #1298 I refuse unsupported producer Python versions';i=s.index(needle);s=s[:i]+'- [ ] Under #1298 I adapt the two remaining historical check_native_controller owned_command calls to the current custody contract under their own reviewed fixture update; I retain them as explicit known refusals rather than claiming the old FD harness passes current source.\n'+s[i:];p.write_text(s)
