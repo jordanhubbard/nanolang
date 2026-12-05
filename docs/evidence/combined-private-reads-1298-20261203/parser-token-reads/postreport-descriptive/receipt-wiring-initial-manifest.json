@@ -1,0 +1,82 @@
+[
+  {
+    "original": "native_controller.py",
+    "archive": "receipt-wiring-initial.native_controller.py",
+    "sha256": "e09bbcd739f590bda05161eb5e55cdb6cc79939923f216b92719f79407bae428"
+  },
+  {
+    "original": "check_receipt_wiring.py",
+    "archive": "receipt-wiring-initial.check_receipt_wiring.py",
+    "sha256": "cee669899624e9acac3b742bbad20b3077e36786cb4c8aa3cd4fb4fbf286d82f"
+  },
+  {
+    "original": "receipt-wiring-delta.json",
+    "archive": "receipt-wiring-initial.receipt-wiring-delta.json",
+    "sha256": "b22f108ea91a3f4cbbdfdb2811b23fcb94eb7c652a3d562f346a44f1566aa0b1"
+  },
+  {
+    "original": "receipt-wiring-replay.json",
+    "archive": "receipt-wiring-initial.receipt-wiring-replay.json",
+    "sha256": "2a01470005c5ca09d5ec8369368a831a99c110ad25af2ca126097c81dee44dff"
+  },
+  {
+    "original": "receipt-wiring-315-opt.stdout.json",
+    "archive": "receipt-wiring-initial.receipt-wiring-315-opt.stdout.json",
+    "sha256": "d5f9fdd2fc2f4a3b376f7bceb137f9ac9bbc4c479847c94467bd9474e5ff7e11"
+  },
+  {
+    "original": "receipt-wiring-315-opt.stderr.txt",
+    "archive": "receipt-wiring-initial.receipt-wiring-315-opt.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": "receipt-wiring-312-opt.stdout.json",
+    "archive": "receipt-wiring-initial.receipt-wiring-312-opt.stdout.json",
+    "sha256": "d5f9fdd2fc2f4a3b376f7bceb137f9ac9bbc4c479847c94467bd9474e5ff7e11"
+  },
+  {
+    "original": "receipt-wiring-315.stderr.txt",
+    "archive": "receipt-wiring-initial.receipt-wiring-315.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": "receipt-wiring-312.stdout.json",
+    "archive": "receipt-wiring-initial.receipt-wiring-312.stdout.json",
+    "sha256": "d5f9fdd2fc2f4a3b376f7bceb137f9ac9bbc4c479847c94467bd9474e5ff7e11"
+  },
+  {
+    "original": "receipt-wiring-315.stdout.json",
+    "archive": "receipt-wiring-initial.receipt-wiring-315.stdout.json",
+    "sha256": "d5f9fdd2fc2f4a3b376f7bceb137f9ac9bbc4c479847c94467bd9474e5ff7e11"
+  },
+  {
+    "original": "receipt-wiring-312-opt.stderr.txt",
+    "archive": "receipt-wiring-initial.receipt-wiring-312-opt.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": "receipt-wiring-312.stderr.txt",
+    "archive": "receipt-wiring-initial.receipt-wiring-312.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": "current-postreport-receipt-wiring-1298-invocation.json",
+    "archive": "receipt-wiring-initial.current-postreport-receipt-wiring-1298-invocation.json",
+    "sha256": "85cc4b642d2d93f607950c96c84de479933489e8b84972b7a1154ef59bf66a41"
+  },
+  {
+    "original": "current-postreport-receipt-wiring-1298-stderr.txt",
+    "archive": "receipt-wiring-initial.current-postreport-receipt-wiring-1298-stderr.txt",
+    "sha256": "1996b75d43b7aca212ef9e60d32be18a38592190a2001370bfe5d31a6e1fd2f8"
+  },
+  {
+    "original": "current-postreport-receipt-wiring-1298-prompt.txt",
+    "archive": "receipt-wiring-initial.current-postreport-receipt-wiring-1298-prompt.txt",
+    "sha256": "ec7903feb4919506c788fd83bfcfc59814a2edd1ec24d06bde4d69515133f783"
+  },
+  {
+    "original": "current-postreport-receipt-wiring-1298-review.json",
+    "archive": "receipt-wiring-initial.current-postreport-receipt-wiring-1298-review.json",
+    "sha256": "95bf44f59d3494df5cb98a1757df81f4e5876986cae17c68dae8dce34306c468"
+  }
+]

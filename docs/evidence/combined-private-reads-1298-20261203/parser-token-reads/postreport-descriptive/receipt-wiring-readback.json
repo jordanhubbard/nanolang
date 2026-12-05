@@ -1,0 +1,764 @@
+{
+  "kind": "independent_producer_receipt_wiring_readback",
+  "count": 177,
+  "checks": [
+    {
+      "name": "free evidence inodes",
+      "passed": true
+    },
+    {
+      "name": "four actual isolated modes",
+      "passed": true
+    },
+    {
+      "name": "mode output 315",
+      "passed": true
+    },
+    {
+      "name": "mode invocation 315",
+      "passed": true
+    },
+    {
+      "name": "all controls 315",
+      "passed": true
+    },
+    {
+      "name": "model boundary 315",
+      "passed": true
+    },
+    {
+      "name": "mode output 312",
+      "passed": true
+    },
+    {
+      "name": "mode invocation 312",
+      "passed": true
+    },
+    {
+      "name": "all controls 312",
+      "passed": true
+    },
+    {
+      "name": "model boundary 312",
+      "passed": true
+    },
+    {
+      "name": "mode output 315-opt",
+      "passed": true
+    },
+    {
+      "name": "mode invocation 315-opt",
+      "passed": true
+    },
+    {
+      "name": "all controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "model boundary 315-opt",
+      "passed": true
+    },
+    {
+      "name": "mode output 312-opt",
+      "passed": true
+    },
+    {
+      "name": "mode invocation 312-opt",
+      "passed": true
+    },
+    {
+      "name": "all controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "model boundary 312-opt",
+      "passed": true
+    },
+    {
+      "name": "four outputs identical",
+      "passed": true
+    },
+    {
+      "name": "exact total controls",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged check_receipt_wiring.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged receipt-wiring-delta.json",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged receipt-wiring-before.native_controller.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged receipt-wiring-plan.md",
+      "passed": true
+    },
+    {
+      "name": "actual restricted source review",
+      "passed": true
+    },
+    {
+      "name": "actual scoped approval",
+      "passed": true
+    },
+    {
+      "name": "actual prompt hash",
+      "passed": true
+    },
+    {
+      "name": "review source snapshots equal",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-before.native_controller.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-delta.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-plan.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-replay.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-315.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-core-checkpoint.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-review-followup.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed source unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-initial-manifest.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive check_receipt_wiring.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-delta.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-replay.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-315-opt.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-315-opt.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-312-opt.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-315.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-312.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-315.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-312-opt.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive receipt-wiring-312.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive current-postreport-receipt-wiring-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive current-postreport-receipt-wiring-1298-stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive current-postreport-receipt-wiring-1298-prompt.txt",
+      "passed": true
+    },
+    {
+      "name": "initial epoch archive current-postreport-receipt-wiring-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "initial review source custody",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved receipt-wiring-before.native_controller.py.txt",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved receipt-wiring-delta.json",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved receipt-wiring-plan.md",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved check_receipt_wiring.py",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved receipt-wiring-replay.json",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved receipt-wiring-315.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved publication.py",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "initial reviewed input preserved dependency-core-checkpoint.md",
+      "passed": true
+    },
+    {
+      "name": "original Git producer bytes",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 0",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 1",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 2",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 3",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 4",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 5",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 6",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 7",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 8",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 9",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 10",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 11",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 12",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 13",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 14",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 15",
+      "passed": true
+    },
+    {
+      "name": "whole-file inverse",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged load",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged sha",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged observer_paths",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged local_path",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged RestoredFiles",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged provider_entries",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged dependency_resolution",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged snapshots",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged Toolchain",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged owned_command",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged retain_inputs",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged expected_refusal",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged ControlUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged LiveSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged AlarmSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _control_error_text",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _retain_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _sampler_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _raise_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _control_output",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _created_control_output",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _nonfatal_fixture_policy",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _sampler_report_argv",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _identity_packet_facts",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged _identity_retained_queries",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged default_alarm_policy",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged ForcedSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged HeldWriterUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "wrapper execution AST unchanged",
+      "passed": true
+    },
+    {
+      "name": "independent original registration query_identity:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent fixed path/cap query_identity:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent same objects readback query_identity:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent public copy query_identity:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent receipt-body relation query_identity:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent original registration query_identity:compile",
+      "passed": true
+    },
+    {
+      "name": "independent fixed path/cap query_identity:compile",
+      "passed": true
+    },
+    {
+      "name": "independent same objects readback query_identity:compile",
+      "passed": true
+    },
+    {
+      "name": "independent public copy query_identity:compile",
+      "passed": true
+    },
+    {
+      "name": "independent receipt-body relation query_identity:compile",
+      "passed": true
+    },
+    {
+      "name": "independent original registration owned_fixture:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent fixed path/cap owned_fixture:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent same objects readback owned_fixture:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent public copy owned_fixture:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent receipt-body relation owned_fixture:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent original registration owned_fixture:compile",
+      "passed": true
+    },
+    {
+      "name": "independent fixed path/cap owned_fixture:compile",
+      "passed": true
+    },
+    {
+      "name": "independent same objects readback owned_fixture:compile",
+      "passed": true
+    },
+    {
+      "name": "independent public copy owned_fixture:compile",
+      "passed": true
+    },
+    {
+      "name": "independent receipt-body relation owned_fixture:compile",
+      "passed": true
+    },
+    {
+      "name": "independent original registration owned_held_writer:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent fixed path/cap owned_held_writer:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent same objects readback owned_held_writer:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent public copy owned_held_writer:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent receipt-body relation owned_held_writer:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent original registration owned_held_writer:compile",
+      "passed": true
+    },
+    {
+      "name": "independent fixed path/cap owned_held_writer:compile",
+      "passed": true
+    },
+    {
+      "name": "independent same objects readback owned_held_writer:compile",
+      "passed": true
+    },
+    {
+      "name": "independent public copy owned_held_writer:compile",
+      "passed": true
+    },
+    {
+      "name": "independent receipt-body relation owned_held_writer:compile",
+      "passed": true
+    },
+    {
+      "name": "failed original registration publishOSError",
+      "passed": true
+    },
+    {
+      "name": "independent failure identity/custody publishOSError",
+      "passed": true
+    },
+    {
+      "name": "failed original registration publishKeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "name": "independent failure identity/custody publishKeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "name": "failed original registration publishSystemExit",
+      "passed": true
+    },
+    {
+      "name": "independent failure identity/custody publishSystemExit",
+      "passed": true
+    },
+    {
+      "name": "failed original registration readbackOSError",
+      "passed": true
+    },
+    {
+      "name": "independent failure identity/custody readbackOSError",
+      "passed": true
+    },
+    {
+      "name": "failed original registration readbackKeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "name": "independent failure identity/custody readbackKeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "name": "failed original registration readbackSystemExit",
+      "passed": true
+    },
+    {
+      "name": "independent failure identity/custody readbackSystemExit",
+      "passed": true
+    },
+    {
+      "name": "existing module/test unchanged helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "existing module/test unchanged reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "existing module/test unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "existing module/test unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "existing module/test unchanged publication.py",
+      "passed": true
+    },
+    {
+      "name": "existing module/test unchanged check_native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "existing module/test unchanged check_dependency_core.py",
+      "passed": true
+    },
+    {
+      "name": "Puck source unchanged",
+      "passed": true
+    },
+    {
+      "name": "readback source stable",
+      "passed": true
+    }
+  ],
+  "corpus": [
+    {
+      "helper": "query_identity",
+      "stage": "preprocess",
+      "raw_sha256": "43e53090e31ff3d1baf44fa85c0b51a38cc721b587f8e47fc5f3cec64495283f",
+      "receipt_sha256": "c1a038aded6de530098ac424eb02608ba97d2c9efaa2ba2d9fb42bbc1bdc267e"
+    },
+    {
+      "helper": "query_identity",
+      "stage": "compile",
+      "raw_sha256": "43e53090e31ff3d1baf44fa85c0b51a38cc721b587f8e47fc5f3cec64495283f",
+      "receipt_sha256": "3d5abeaa19f5ac32519d9e0bd3fcd94107b4bb244481676f4cabdaf121cf886c"
+    },
+    {
+      "helper": "owned_fixture",
+      "stage": "preprocess",
+      "raw_sha256": "43e53090e31ff3d1baf44fa85c0b51a38cc721b587f8e47fc5f3cec64495283f",
+      "receipt_sha256": "8491f42aa596cbb4c79111e46ea9161abc1f9bef4fb3971949c05972306073a3"
+    },
+    {
+      "helper": "owned_fixture",
+      "stage": "compile",
+      "raw_sha256": "43e53090e31ff3d1baf44fa85c0b51a38cc721b587f8e47fc5f3cec64495283f",
+      "receipt_sha256": "7e2e2635d42a7496a187a8bed1b7c41b3dfc4e8b9c6f4cb5abfbb9138231002c"
+    },
+    {
+      "helper": "owned_held_writer",
+      "stage": "preprocess",
+      "raw_sha256": "43e53090e31ff3d1baf44fa85c0b51a38cc721b587f8e47fc5f3cec64495283f",
+      "receipt_sha256": "c930c64f74932a1251bdf21f17568823aa1ed6441e823961449ff12ce3a44f5d"
+    },
+    {
+      "helper": "owned_held_writer",
+      "stage": "compile",
+      "raw_sha256": "43e53090e31ff3d1baf44fa85c0b51a38cc721b587f8e47fc5f3cec64495283f",
+      "receipt_sha256": "3b629d5bcdfb3083823abf43ec22da26ac05522af5da3811c9bf71294cc3c09f"
+    }
+  ],
+  "readback_script_sha256": "d3c0627058e9f89af9ee38b3ad26bf764b59777b105402e9248b3d2b1bf5758b",
+  "review_sha256": "77cbc2fd52badf5e2822a5d6f7e5f5b21f83979678a9c600d1e959e0ff531f9e",
+  "replay_sha256": "062b82711b5a503be869df1904d8dcb193159b42f8caaf19e101c477491802be",
+  "publication_modeled": true,
+  "source_host_resolution_modeled": true,
+  "full_controller_import_executed": false,
+  "temporary_FD_models_created": false,
+  "composition_optimized_modes_accepted": false,
+  "strict_prepared_reader_schema_integrated": false,
+  "full_reader_caller_integrated": false,
+  "native_execution": false,
+  "release_accepted": false
+}

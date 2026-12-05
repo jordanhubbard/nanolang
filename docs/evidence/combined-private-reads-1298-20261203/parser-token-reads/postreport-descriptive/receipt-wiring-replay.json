@@ -1,0 +1,92 @@
+{
+  "kind": "producer_receipt_wiring_four_mode_data_models",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py"
+      ],
+      "exit_code": 0,
+      "count": 734,
+      "seconds": 0.3662049720005598,
+      "stdout": "receipt-wiring-315.stdout.json",
+      "stderr": "receipt-wiring-315.stderr.txt",
+      "stdout_sha256": "68ae87c7528f84400358f149e3d07e475885bc51e07762c216d39049c0d0a26b"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py"
+      ],
+      "exit_code": 0,
+      "count": 734,
+      "seconds": 0.332518645998789,
+      "stdout": "receipt-wiring-312.stdout.json",
+      "stderr": "receipt-wiring-312.stderr.txt",
+      "stdout_sha256": "68ae87c7528f84400358f149e3d07e475885bc51e07762c216d39049c0d0a26b"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py"
+      ],
+      "exit_code": 0,
+      "count": 734,
+      "seconds": 0.3494276260025799,
+      "stdout": "receipt-wiring-315-opt.stdout.json",
+      "stderr": "receipt-wiring-315-opt.stderr.txt",
+      "stdout_sha256": "68ae87c7528f84400358f149e3d07e475885bc51e07762c216d39049c0d0a26b"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py"
+      ],
+      "exit_code": 0,
+      "count": 734,
+      "seconds": 0.406975126999896,
+      "stdout": "receipt-wiring-312-opt.stdout.json",
+      "stderr": "receipt-wiring-312-opt.stderr.txt",
+      "stdout_sha256": "68ae87c7528f84400358f149e3d07e475885bc51e07762c216d39049c0d0a26b"
+    }
+  ],
+  "total_checks": 2936,
+  "source_sha256": {
+    "native_controller.py": "a0d9385261378f080637606b55e028420c6a029255912e710c7ae5728c9c0f3c",
+    "helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "check_receipt_wiring.py": "5827ecfd5a47fde0536ae31ab7d01b26ce7bae57f56172ce24e046ce9c906bc0",
+    "receipt-wiring-delta.json": "e80d27167d49bdeb67acf91722a1e5970d34d3c095d884e2ae011af3e84e2628",
+    "receipt-wiring-before.native_controller.py.txt": "9555dffa89fa6a86cc84afabc1a0eea1e48d7482ded0e209903826ca2f8d4817",
+    "receipt-wiring-plan.md": "f6616e046c7a118cc30c663ddf3131cf77b375c4a13e15c32c271759a5dfd5df"
+  },
+  "sources_unchanged": true,
+  "all_four_normalized_outputs_equal": true,
+  "source_host_resolution_modeled": true,
+  "full_controller_import_executed": false,
+  "receipt_publication_source_wired": true,
+  "publication_modeled": true,
+  "full_caller_integrated": false,
+  "temporary_FD_models_created": false,
+  "composition_optimized_modes_accepted": false,
+  "native_execution": false,
+  "release_accepted": false
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "current-postreport-receipt-wiring-1298",
+  "started_at": "2026-12-05T08:20:17.528955+00:00",
+  "seconds": 83.1328218629933,
+  "pid": 545346,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "1c0d3c75c60ce15bb5133dd102611ea4343c04c83c532f1d420078b9c961701c",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "a0d9385261378f080637606b55e028420c6a029255912e710c7ae5728c9c0f3c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-before.native_controller.py.txt": "9555dffa89fa6a86cc84afabc1a0eea1e48d7482ded0e209903826ca2f8d4817",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-delta.json": "e80d27167d49bdeb67acf91722a1e5970d34d3c095d884e2ae011af3e84e2628",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-plan.md": "f6616e046c7a118cc30c663ddf3131cf77b375c4a13e15c32c271759a5dfd5df",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py": "5827ecfd5a47fde0536ae31ab7d01b26ce7bae57f56172ce24e046ce9c906bc0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-replay.json": "062b82711b5a503be869df1904d8dcb193159b42f8caaf19e101c477491802be",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-315.stdout.json": "68ae87c7528f84400358f149e3d07e475885bc51e07762c216d39049c0d0a26b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md": "7d917db147b0f57583e026bf248528c5225afc3cedaa298b549e6dc5ab02294c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-core-checkpoint.md": "480f51ce7208444ad898e48f1471b996de425684271a99e5c6fb6475253c6390",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-review-followup.md": "6c35c59c8ecdfb0be7119c1a14c5b50e73c823819e86e7de54aef35116408eeb",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-initial-manifest.json": "dbf99906b8013638c45ae0ad1020312f9b755d4a18dce01182d7187817bc79ba"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "a0d9385261378f080637606b55e028420c6a029255912e710c7ae5728c9c0f3c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-before.native_controller.py.txt": "9555dffa89fa6a86cc84afabc1a0eea1e48d7482ded0e209903826ca2f8d4817",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-delta.json": "e80d27167d49bdeb67acf91722a1e5970d34d3c095d884e2ae011af3e84e2628",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-plan.md": "f6616e046c7a118cc30c663ddf3131cf77b375c4a13e15c32c271759a5dfd5df",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py": "5827ecfd5a47fde0536ae31ab7d01b26ce7bae57f56172ce24e046ce9c906bc0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-replay.json": "062b82711b5a503be869df1904d8dcb193159b42f8caaf19e101c477491802be",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-315.stdout.json": "68ae87c7528f84400358f149e3d07e475885bc51e07762c216d39049c0d0a26b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md": "7d917db147b0f57583e026bf248528c5225afc3cedaa298b549e6dc5ab02294c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-core-checkpoint.md": "480f51ce7208444ad898e48f1471b996de425684271a99e5c6fb6475253c6390",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-review-followup.md": "6c35c59c8ecdfb0be7119c1a14c5b50e73c823819e86e7de54aef35116408eeb",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-initial-manifest.json": "dbf99906b8013638c45ae0ad1020312f9b755d4a18dce01182d7187817bc79ba"
+  },
+  "sources_unchanged": true
+}

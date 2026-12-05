@@ -1,0 +1,93 @@
+"""I independently check source custody and the producer publication boundary."""
+import ast,copy,hashlib,importlib.util,json,os,subprocess,sys,types
+from pathlib import Path,PurePosixPath
+B=Path(__file__).resolve().parent;R=B.parents[4];checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,ok):
+ if not ok:raise RuntimeError('I refuse receipt wiring readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+def load(name):
+ spec=importlib.util.spec_from_file_location(name,B/(name+'.py'));m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+check('free evidence inodes',os.statvfs(B).f_favail>1000)
+script_sha=sha(Path(__file__).read_bytes());replay=read('receipt-wiring-replay.json');outputs=[]
+expected=[('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]
+check('four actual isolated modes',[(x['label'],x['argv'][0],'-O' in x['argv']) for x in replay['runs']]==expected)
+for row in replay['runs']:
+ out=(B/row['stdout']).read_bytes();value=json.loads(out);outputs.append(value)
+ check('mode output '+row['label'],sha(out)==row['stdout_sha256'] and (B/row['stderr']).read_bytes()==b'' and row['exit_code']==0)
+ check('mode invocation '+row['label'],row['argv'][1:4]==['-I','-S','-B'] and row['argv'][-1]==str(B/'check_receipt_wiring.py'))
+ check('all controls '+row['label'],value['count']==row['count']==len(value['checks']) and all(x['passed'] is True for x in value['checks']))
+ check('model boundary '+row['label'],value['source_host_resolution_modeled'] is True and value['publication_modeled'] is True and all(value[k] is False for k in ('full_controller_import_executed','temporary_FD_models_created','composition_optimized_modes_accepted','strict_prepared_reader_schema_integrated','full_reader_caller_integrated','native_execution','release_accepted')))
+check('four outputs identical',all(x==outputs[0] for x in outputs))
+check('exact total controls',sum(x['count'] for x in outputs)==replay['total_checks'])
+for name,digest in replay['source_sha256'].items():check('replayed source unchanged '+name,sha((B/name).read_bytes())==digest)
+prefix='current-postreport-receipt-wiring-1298';inv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')['structured_output']
+check('actual restricted source review',inv['exit_code']==0 and inv['timed_out'] is False and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+check('actual scoped approval',review['verdict']=='approve' and not any(x['severity']=='blocking' for x in review['findings']))
+check('actual prompt hash',sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256'])
+check('review source snapshots equal',inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256'])
+for name,digest in inv['source_before_sha256'].items():check('reviewed source unchanged '+name,sha((R/name).read_bytes())==digest)
+manifest=read('receipt-wiring-initial-manifest.json');archived={entry['original']:entry for entry in manifest}
+for entry in manifest:check('initial epoch archive '+entry['original'],sha((B/entry['archive']).read_bytes())==entry['sha256'])
+initial=read(archived[prefix+'-invocation.json']['archive'])
+check('initial review source custody',initial['sources_unchanged'] is True and initial['source_before_sha256']==initial['source_after_sha256'])
+for path,digest in initial['source_before_sha256'].items():
+ name=Path(path).name;data=(B/archived[name]['archive']).read_bytes() if name in archived else (R/path).read_bytes()
+ check('initial reviewed input preserved '+name,sha(data)==digest)
+delta=read('receipt-wiring-delta.json');raw=(B/'native_controller.py').read_bytes();before=(B/delta['archive']).read_bytes()
+original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/'native_controller.py').relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+check('original Git producer bytes',before==original and sha(before)==delta['before_sha256'] and sha(raw)==delta['after_sha256'])
+inverse=raw.decode()
+for i,row in enumerate(reversed(delta['replacements'])):check('unique inverse '+str(i),inverse.count(row['after'])==1);inverse=inverse.replace(row['after'],row['before'])
+check('whole-file inverse',inverse.encode()==before)
+defs={n.name:n for n in ast.parse(raw).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+for n in ast.parse(before).body:
+ if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name not in ('dep_paths','_build_helpers_for','build_helpers','build_held_writer','prepare','prepared_unchanged'):
+  check('other AST unchanged '+n.name,ast.dump(n,include_attributes=False)==ast.dump(defs[n.name],include_attributes=False))
+old_wrapper=next(n for n in ast.parse(before).body if isinstance(n,ast.FunctionDef) and n.name=='dep_paths')
+check('wrapper execution AST unchanged',ast.dump(ast.Module(body=old_wrapper.body[1:],type_ignores=[]),include_attributes=False)==ast.dump(ast.Module(body=defs['dep_paths'].body[1:],type_ignores=[]),include_attributes=False))
+w=load('helper_dependencies');reader=load('reader_dependency_resolution')
+class Refusal(RuntimeError):pass
+def require(ok,reason):
+ if not ok:raise Refusal(reason)
+ns=dict(require=require,Path=PurePosixPath,dependency_words=w,sha=sha,copy=copy,MAX_HELPER_DEPENDENCIES=512,MAX_RESOLUTION_RECEIPT=32*1024*1024)
+exec(compile(ast.Module(body=[defs['helper_resolution_value'],defs['publish_helper_resolution']],type_ignores=[]),'<independent-trusted-receipt-publication-model>','exec'),ns)
+values={};slots={};calls=[];corpus=[]
+# I supply independent synthetic resolution pairs, not the checker's modeled filesystem.
+for helper in ('query_identity','owned_fixture','owned_held_writer'):
+ for stage,suffix in [('preprocess','before'),('compile','after')]:
+  key=helper+':'+stage;source='/O/'+helper+'.c';tokens=('/O/./source-alias.c','/S//one.h','/R/é.h');rows=tuple(zip(tokens,(source,'/S/one.h','/R/two.h')));raw_dep=('owned-helper: '+' '.join(tokens)+'\n').encode();deps=tuple(sorted(x[1] for x in rows));folder=PurePosixPath('/P')/('held-helper' if helper=='owned_held_writer' else 'helpers');expected=folder/(helper+'.'+suffix+'.resolution.json')
+  def publish(value,path,slot,*,limit):
+   check('independent original registration '+key,values[key] is value and slots[key] is slot)
+   check('independent fixed path/cap '+key,path==expected and limit==33554432)
+   body=(json.dumps(value,indent=2)+'\n').encode();slot.update(path=str(path),published=True,error=None,temporary_path=str(folder/'.owned-capture-independent'),temporary_removed=True,nlink=1,bytes=len(body),sha256=sha(body),device=21,inode=len(slots));calls.append(('publish',key,value,slot,body))
+  def readback(value,path,slot,*,limit):
+   check('independent same objects readback '+key,value is values[key] and slot is slots[key] and path==expected and limit==33554432);calls.append(('readback',key))
+  ns['publication']=types.SimpleNamespace(publish=publish,readback=readback)
+  ref=ns['publish_helper_resolution'](raw_dep,rows,helper=helper,stage=stage,source=source,allowed_roots=('/S','/R'),dependencies=deps,output=folder,resolution_values=values,resolution_storage=slots)
+  check('independent public copy '+key,ref==slots[key] and ref is not slots[key])
+  result=reader.verify(raw_dep,calls[-2][4],helper,stage,source,'/S','/R',deps)
+  check('independent receipt-body relation '+key,result.reported_token_path_relations_match is True and all(getattr(result,k) is False for k in ('prepared_caller_binding_checked','artifact_inventory_checked','source_host_authenticated','alias_resolution_authenticated','publication_caller_outcome_checked','native_execution','release_accepted')))
+  corpus.append(dict(helper=helper,stage=stage,raw_sha256=sha(raw_dep),receipt_sha256=sha(calls[-2][4])))
+# I inject exceptions into the actual publication call after confirming registration.
+for phase in ('publish','readback'):
+ for sentinel in (OSError('private'),KeyboardInterrupt('private'),SystemExit(73)):
+  v={};s={};observed=[]
+  def pub(value,path,slot,*,limit):
+   observed.append('publish');check('failed original registration '+phase+type(sentinel).__name__,v['query_identity:preprocess'] is value and s['query_identity:preprocess'] is slot)
+   slot['published']=False
+   if phase=='publish':raise sentinel
+   slot['published']=True
+  def rb(*args,**kwargs):observed.append('readback');raise sentinel
+  ns['publication']=types.SimpleNamespace(publish=pub,readback=rb);caught=None
+  try:ns['publish_helper_resolution'](b'owned-helper: /O/a.c\n',(('/O/a.c','/O/a.c'),),helper='query_identity',stage='preprocess',source='/O/a.c',allowed_roots=('/S','/R'),dependencies=('/O/a.c',),output=PurePosixPath('/P/helpers'),resolution_values=v,resolution_storage=s)
+  except BaseException as e:caught=e
+  check('independent failure identity/custody '+phase+type(sentinel).__name__,caught is sentinel and len(s)==len(v)==1 and s['query_identity:preprocess']['published']==(phase=='readback') and observed==(['publish'] if phase=='publish' else ['publish','readback']))
+for name in ('helper_dependencies.py','reader_dependency_resolution.py','reader_inputs.py','reader_preparation.py','publication.py','check_native_controller.py','check_dependency_core.py'):
+ original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/name).relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+ check('existing module/test unchanged '+name,original==(B/name).read_bytes())
+check('Puck source unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+check('readback source stable',script_sha==sha(Path(__file__).read_bytes()))
+record=dict(kind='independent_producer_receipt_wiring_readback',count=len(checks),checks=checks,corpus=corpus,readback_script_sha256=script_sha,review_sha256=sha((B/(prefix+'-review.json')).read_bytes()),replay_sha256=sha((B/'receipt-wiring-replay.json').read_bytes()),publication_modeled=True,source_host_resolution_modeled=True,full_controller_import_executed=False,temporary_FD_models_created=False,composition_optimized_modes_accepted=False,strict_prepared_reader_schema_integrated=False,full_reader_caller_integrated=False,native_execution=False,release_accepted=False)
+(B/'receipt-wiring-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k not in ('checks','corpus')}))

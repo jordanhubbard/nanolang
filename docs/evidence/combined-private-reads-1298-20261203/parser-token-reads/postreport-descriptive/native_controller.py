@@ -41,6 +41,7 @@ require=admission.require
 NS=1_000_000_000
 MAX_FILE=1024*1024*1024
 MAX_HELPER_DEPENDENCIES=512
+MAX_RESOLUTION_RECEIPT=32*1024*1024
 RUNTIME_FILES=('helper_dependencies.py','held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
  'controller_owner.py','controller_io.py','process_pump.py','exit_notice.py','exit_window.py','phase_window.py',
  'identity.py','fixture_protocol.py','fixture_checks.py','sample_report.py','macho_image.py','sample_status.py',
@@ -198,8 +199,49 @@ def dependency_resolution(raw,*,source,allowed_roots):
 
 
 def dep_paths(raw,*,source,allowed_roots):
-    """I preserve my Path-list API while the builder's receipt wiring stays pending."""
+    """I preserve my Path-list API; my builder retains receipt rows through the core."""
     return dependency_resolution(raw,source=source,allowed_roots=allowed_roots)[0]
+
+
+def helper_resolution_value(raw,rows,*,helper,stage,source,allowed_roots,dependencies):
+    """I describe already observed resolutions; I never resolve a path here."""
+    require(helper in ('query_identity','owned_fixture','owned_held_writer') and
+            stage in ('preprocess','compile'),'an unknown helper resolution role')
+    require(type(rows) is tuple and all(type(row) is tuple and len(row)==2 and
+            all(type(value) is str for value in row) for row in rows),'invalid helper resolution rows')
+    require(type(allowed_roots) is tuple and len(allowed_roots)==2,'invalid helper resolution roots')
+    for path in (source,*allowed_roots):dependency_words.canonical_path(path)
+    names=dependency_words.tokenize(raw)
+    require(tuple(names)==tuple(row[0] for row in rows),'changed helper dependency words')
+    canonical=[]
+    for word,resolved in rows:
+        dependency_words.raw_path(word);dependency_words.canonical_path(resolved)
+        require(resolved==source or any(dependency_words.beneath(resolved,root) for root in allowed_roots),
+                'a reported helper dependency outside its roots')
+        canonical.append(resolved)
+    require(type(dependencies) is tuple and len(dependencies)<=MAX_HELPER_DEPENDENCIES and
+            dependencies==tuple(sorted(set(canonical))) and source in dependencies,
+            'changed helper resolution dependency keys')
+    return dict(kind='helper_dependency_resolution',version=1,stage=stage,helper=helper,
+        raw_bytes=len(raw),raw_sha256=sha(raw),source=source,allowed_roots=list(allowed_roots),
+        tokens=[dict(raw=word,resolved=resolved) for word,resolved in rows])
+
+
+def publish_helper_resolution(raw,rows,*,helper,stage,source,allowed_roots,dependencies,output,
+                              resolution_values,resolution_storage):
+    """I retain the original value and attempted storage before publication."""
+    require(type(resolution_values) is dict and type(resolution_storage) is dict and
+            resolution_values is not resolution_storage,'invalid helper resolution ledgers')
+    key=helper+':'+stage
+    require(key not in resolution_values and key not in resolution_storage,'a duplicate helper resolution slot')
+    value=helper_resolution_value(raw,rows,helper=helper,stage=stage,source=source,
+        allowed_roots=allowed_roots,dependencies=dependencies)
+    suffix='before' if stage=='preprocess' else 'after'
+    path=Path(output)/(helper+'.'+suffix+'.resolution.json')
+    storage={};resolution_values[key]=value;resolution_storage[key]=storage
+    publication.publish(value,path,storage,limit=MAX_RESOLUTION_RECEIPT)
+    publication.readback(value,path,storage,limit=MAX_RESOLUTION_RECEIPT)
+    return copy.deepcopy(storage)
 
 
 def snapshots(paths):
@@ -316,9 +358,11 @@ def owned_command(directory,label,argv,*,cwd,environment,seconds=60):
                 manifest=manifest,storage=pump.final_manifest_storage)
 
 
-def _build_helpers_for(source,toolchain,output,*,observer,names):
+def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_values,resolution_storage):
     """I call no compiler until the future whole-controller entry point admits it."""
     require(names in (('query_identity','owned_fixture'),('owned_held_writer',)),'an unknown native helper plan')
+    require(type(resolution_values) is dict and type(resolution_storage) is dict and
+            resolution_values is not resolution_storage,'invalid helper resolution ledgers')
     output=Path(output);output.mkdir(mode=0o700,exist_ok=False)
     env={name:toolchain.environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL') if name in toolchain.environment}
     require(type(observer) is dict and bool(observer),'missing reviewed observer source custody')
@@ -338,6 +382,8 @@ def _build_helpers_for(source,toolchain,output,*,observer,names):
     raw=resources['stdout'];require(raw.endswith(b'\n') and raw.count(b'\n')==1,'an ambiguous compiler resource directory')
     resource=Path(os.fsdecode(raw[:-1])).resolve(strict=True)
     require(toolchain.compiler.parent.parent/'lib/clang' in resource.parents,'a foreign compiler resource directory')
+    dependency_words.canonical_path(str(resource));dependency_words.canonical_path(str(toolchain.sdk))
+    require(str(toolchain.sdk)==toolchain.record['sdk_resolved'],'changed helper SDK resolution')
     toolchain.resource=resource
     result={}
     for name in names:
@@ -349,30 +395,41 @@ def _build_helpers_for(source,toolchain,output,*,observer,names):
         require(not any(os.path.lexists(p) for p in (target,before_dep,after_dep)),'stale helper build outputs')
         command(name+'-dependencies',[str(toolchain.compiler),*flags,'-M','-MF',str(before_dep),'-MT','owned-helper',str(path)])
         before_raw=files.snapshot(before_dep,8*1024*1024)[0]
-        dependencies=dep_paths(before_raw,source=path,allowed_roots=[toolchain.sdk,resource])
+        dependencies,before_rows=dependency_resolution(before_raw,source=path,allowed_roots=[toolchain.sdk,resource])
+        before_ref=publish_helper_resolution(before_raw,before_rows,helper=name,stage='preprocess',
+            source=str(path),allowed_roots=(str(toolchain.sdk),str(resource)),
+            dependencies=tuple(sorted(map(str,dependencies))),output=output,
+            resolution_values=resolution_values,resolution_storage=resolution_storage)
         before=snapshots(dependencies)
         argv=[str(toolchain.compiler),*flags,'-MD','-MF',str(after_dep),'-MT','owned-helper',
               '-fuse-ld='+str(toolchain.linker),str(path),'-o',str(target)]
         if name=='query_identity':argv.append('-lproc')
         command(name+'-build',argv)
         after_raw=files.snapshot(after_dep,8*1024*1024)[0]
-        after_paths=dep_paths(after_raw,source=path,allowed_roots=[toolchain.sdk,resource])
+        after_paths,after_rows=dependency_resolution(after_raw,source=path,allowed_roots=[toolchain.sdk,resource])
+        after_ref=publish_helper_resolution(after_raw,after_rows,helper=name,stage='compile',
+            source=str(path),allowed_roots=(str(toolchain.sdk),str(resource)),
+            dependencies=tuple(sorted(map(str,after_paths))),output=output,
+            resolution_values=resolution_values,resolution_storage=resolution_storage)
         require(after_paths==dependencies and snapshots(after_paths)==before,'changed helper header/source closure')
         require(files.snapshot(path,1024*1024)[1]==before_source,'changed helper source while building')
         image,metadata=files.snapshot(target,MAX_FILE,executable=True)
         product.reports.macho.image_metadata(image)
         result[name]=dict(path=str(target),image=metadata,source=before_source,dependencies=before,
-                          preprocess_dep_sha256=sha(before_raw),compile_dep_sha256=sha(after_raw),argv=argv)
+                          preprocess_dep_sha256=sha(before_raw),compile_dep_sha256=sha(after_raw),argv=argv,
+                          compiler_resource_root=str(resource),dependency_resolution=dict(preprocess=before_ref,compile=after_ref))
         toolchain.verify()
     return result
 
 
-def build_helpers(source,toolchain,output,*,observer):
-    return _build_helpers_for(source,toolchain,output,observer=observer,names=('query_identity','owned_fixture'))
+def build_helpers(source,toolchain,output,*,observer,resolution_values,resolution_storage):
+    return _build_helpers_for(source,toolchain,output,observer=observer,names=('query_identity','owned_fixture'),
+        resolution_values=resolution_values,resolution_storage=resolution_storage)
 
 
-def build_held_writer(source,toolchain,output,*,observer):
-    return _build_helpers_for(source,toolchain,output,observer=observer,names=('owned_held_writer',))
+def build_held_writer(source,toolchain,output,*,observer,resolution_values,resolution_storage):
+    return _build_helpers_for(source,toolchain,output,observer=observer,names=('owned_held_writer',),
+        resolution_values=resolution_values,resolution_storage=resolution_storage)
 
 
 def retain_inputs(source,toolchain,payload,helpers,observer,output,*,resource_raw):
@@ -424,6 +481,7 @@ def prepare(*,archive,metadata,job,output):
     this positive native path. I never launch the original product here.
     """
     completed=None;active='source-admission';restored=None
+    helper_resolution_values={};helper_resolution_storage={}
     try:
         active='source-admission'
         source=admission.SourceAdmission(admission.ROOT,dict(os.environ))
@@ -446,8 +504,10 @@ def prepare(*,archive,metadata,job,output):
         restored.install()
         source.unchanged();toolchain.verify()
         completed='provider-restoration';active='helper-build'
-        helpers=build_helpers(source,toolchain,output/'helpers',observer=observer)
-        helpers.update(build_held_writer(source,toolchain,output/'held-helper',observer=observer))
+        helpers=build_helpers(source,toolchain,output/'helpers',observer=observer,
+            resolution_values=helper_resolution_values,resolution_storage=helper_resolution_storage)
+        helpers.update(build_held_writer(source,toolchain,output/'held-helper',observer=observer,
+            resolution_values=helper_resolution_values,resolution_storage=helper_resolution_storage))
         source.unchanged();toolchain.verify();restored.verify()
         completed='helper-build';active='retaining-inputs'
         require(files.snapshot(output/'admission.json',1024*1024)[1]==admission_metadata,'changed resource admission custody')
@@ -458,12 +518,17 @@ def prepare(*,archive,metadata,job,output):
         retained['documents']['resource-admission']=admission_value;retained['storage']['resource-admission']=admission_storage
         completed='retaining-inputs'
         return dict(source=source,toolchain=toolchain,provider=payload,restored=restored,helpers=helpers,observer=observer,retained=retained,
+                    helper_resolution_values=helper_resolution_values,helper_resolution_storage=helper_resolution_storage,
                     native_controls_qualified=False,product_attempted=False,native_execution_approved=False)
 
     except BaseException as error:
         error.native_preparation_custody=dict(output=str(output),last_completed_stage=completed,active_stage=active,
             restored=None if restored is None else restored.evidence(),
             nested_restoration=getattr(error,'native_restoration_custody',None),product_attempted=False,
+            helper_resolution_storage=copy.deepcopy(helper_resolution_storage),
+            helper_resolution_attempted_keys=sorted(helper_resolution_storage),
+            helper_resolution_published_keys=sorted(key for key,slot in helper_resolution_storage.items()
+                if slot.get('published') is True),
             full_entry_point_must_not_continue=True)
         raise
 
@@ -475,7 +540,37 @@ def prepared_unchanged(context):
         publication.readback(value,Path(retained['root'])/(name+'.json'),retained['storage'][name])
     product.reports._contract();product.exit_binding.verify();product.status.verify_binding()
     require(snapshots(observer_paths())==context['observer'],'changed observer source/binding code custody')
-    for row in context['helpers'].values():
+    helpers=context['helpers'];values=context['helper_resolution_values'];storage=context['helper_resolution_storage']
+    names=('query_identity','owned_fixture','owned_held_writer');stages=('preprocess','compile')
+    expected={name+':'+stage for name in names for stage in stages}
+    require(type(helpers) is dict and set(helpers)==set(names) and type(values) is dict and
+            type(storage) is dict and values is not storage and set(values)==set(storage)==expected,
+            'incomplete prepared helper resolution custody')
+    root=Path(retained['root']).parent;sdk=str(context['toolchain'].sdk)
+    require(sdk==context['toolchain'].record['sdk_resolved'],'changed prepared SDK resolution')
+    for name,row in helpers.items():
+        folder=root/('held-helper' if name=='owned_held_writer' else 'helpers')
+        require(row['path']==str(folder/name),'changed prepared helper output path')
+        resource=row['compiler_resource_root'];dependency_words.canonical_path(resource)
+        require(context['toolchain'].compiler.parent.parent/'lib/clang' in Path(resource).parents,
+                'changed prepared compiler resource root')
+        argv=row['argv']
+        for flag,operand in (('-isysroot',sdk),('-resource-dir',resource)):
+            require(type(argv) is list and argv.count(flag)==1 and argv.index(flag)+1<len(argv) and
+                    argv[argv.index(flag)+1]==operand,'changed prepared helper root argv')
+        refs=row['dependency_resolution']
+        require(type(refs) is dict and set(refs)==set(stages),'incomplete helper resolution references')
+        for stage,suffix in (('preprocess','before'),('compile','after')):
+            key=name+':'+stage;path=folder/(name+'.'+suffix+'.resolution.json')
+            require(refs[stage]==storage[key],'changed helper resolution publication reference')
+            raw=files.snapshot(folder/(name+'.'+suffix+'.d'),8*1024*1024)[0]
+            require(sha(raw)==row[stage+'_dep_sha256'],'changed prepared raw helper dependency rule')
+            value=values[key]
+            rows=tuple((token['raw'],token['resolved']) for token in value['tokens'])
+            require(helper_resolution_value(raw,rows,helper=name,stage=stage,source=row['source']['path'],
+                    allowed_roots=(sdk,resource),dependencies=tuple(sorted(row['dependencies'])))==value,
+                    'changed original helper resolution value')
+            publication.readback(value,path,storage[key],limit=MAX_RESOLUTION_RECEIPT)
         _,metadata=files.snapshot(row['path'],MAX_FILE,executable=True)
         require(metadata==row['image'],'changed prepared native helper custody')
         require(snapshots([Path(path) for path in row['dependencies']])==row['dependencies'],'changed prepared helper header/source closure')

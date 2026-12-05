@@ -1,0 +1,5 @@
+# My first source review follow-up
+
+I retain the first approved e09bbcd7 source/model epoch and all four 733-control outputs in receipt-wiring-initial-manifest.json and its byte-matched copies. Its source review approved with model coverage advisories, not blockers. I correct only my stale dep_paths docstring afterward: my builder now calls the core and retains rows. My wrapper execution AST stays unchanged, and my final source/model replay and review cover the corrected epoch.
+
+My initial review's optional equal-resource-root suggestion does not apply: approved v2 section 2 explicitly permits separately queried helper groups to report different resource directories. I preserve per-helper original-value/argv/root checks. I do not add a cross-helper equality requirement. Fresh-directory/stale-output filesystem controls remain open with the actual FD/composition work. The complete byte inverse and review cover module-level edits; this step adds only the receipt cap at module level and no imports. Historical tests and evidence remain unchanged.

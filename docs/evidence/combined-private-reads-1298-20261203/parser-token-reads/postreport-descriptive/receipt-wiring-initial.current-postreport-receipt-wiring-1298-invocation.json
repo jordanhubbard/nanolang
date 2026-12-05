@@ -1,0 +1,48 @@
+{
+  "kind": "current-postreport-receipt-wiring-1298",
+  "started_at": "2026-12-05T08:18:32.140334+00:00",
+  "seconds": 44.87708190700505,
+  "pid": 484898,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "ec7903feb4919506c788fd83bfcfc59814a2edd1ec24d06bde4d69515133f783",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "e09bbcd739f590bda05161eb5e55cdb6cc79939923f216b92719f79407bae428",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-before.native_controller.py.txt": "9555dffa89fa6a86cc84afabc1a0eea1e48d7482ded0e209903826ca2f8d4817",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-delta.json": "b22f108ea91a3f4cbbdfdb2811b23fcb94eb7c652a3d562f346a44f1566aa0b1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-plan.md": "f6616e046c7a118cc30c663ddf3131cf77b375c4a13e15c32c271759a5dfd5df",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py": "cee669899624e9acac3b742bbad20b3077e36786cb4c8aa3cd4fb4fbf286d82f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-replay.json": "2a01470005c5ca09d5ec8369368a831a99c110ad25af2ca126097c81dee44dff",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-315.stdout.json": "d5f9fdd2fc2f4a3b376f7bceb137f9ac9bbc4c479847c94467bd9474e5ff7e11",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md": "7d917db147b0f57583e026bf248528c5225afc3cedaa298b549e6dc5ab02294c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-core-checkpoint.md": "480f51ce7208444ad898e48f1471b996de425684271a99e5c6fb6475253c6390"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "e09bbcd739f590bda05161eb5e55cdb6cc79939923f216b92719f79407bae428",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-before.native_controller.py.txt": "9555dffa89fa6a86cc84afabc1a0eea1e48d7482ded0e209903826ca2f8d4817",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-delta.json": "b22f108ea91a3f4cbbdfdb2811b23fcb94eb7c652a3d562f346a44f1566aa0b1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-plan.md": "f6616e046c7a118cc30c663ddf3131cf77b375c4a13e15c32c271759a5dfd5df",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_wiring.py": "cee669899624e9acac3b742bbad20b3077e36786cb4c8aa3cd4fb4fbf286d82f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-replay.json": "2a01470005c5ca09d5ec8369368a831a99c110ad25af2ca126097c81dee44dff",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-315.stdout.json": "d5f9fdd2fc2f4a3b376f7bceb137f9ac9bbc4c479847c94467bd9474e5ff7e11",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md": "7d917db147b0f57583e026bf248528c5225afc3cedaa298b549e6dc5ab02294c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-core-checkpoint.md": "480f51ce7208444ad898e48f1471b996de425684271a99e5c6fb6475253c6390"
+  },
+  "sources_unchanged": true
+}
