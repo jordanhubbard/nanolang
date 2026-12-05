@@ -1,0 +1,125 @@
+{
+  "base_commit": "ef22e3f963cf90274e31c5c2d5ec8cbde55e9b92",
+  "files": {
+    "reader_git_tree.py": {
+      "bytes": 6621,
+      "sha256": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093"
+    },
+    "reader_source.py": {
+      "bytes": 8538,
+      "sha256": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40"
+    },
+    "reader_roots.py": {
+      "bytes": 16803,
+      "sha256": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c"
+    },
+    "reader_admission.py": {
+      "bytes": 9477,
+      "sha256": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e"
+    },
+    "helper_build_argv.py": {
+      "bytes": 1847,
+      "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+    },
+    "helper_capture_policy.py": {
+      "bytes": 526,
+      "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
+    },
+    "reader_inputs.py": {
+      "bytes": 21939,
+      "sha256": "0d50d81098a93a36502bb8ddb3bffde3b10dfae30c68c3f4c2b332f8d9d99ef5"
+    },
+    "reader_provider.py": {
+      "bytes": 16932,
+      "sha256": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4"
+    },
+    "helper_dependencies.py": {
+      "bytes": 2482,
+      "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9"
+    },
+    "reader_dependency_resolution.py": {
+      "bytes": 6142,
+      "sha256": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64"
+    },
+    "reader_helper_resolutions.py": {
+      "bytes": 4781,
+      "sha256": "9d6adbfd3c266e0d2e84696a77076c30e96691ea21ef268ef4af9317468eb474"
+    },
+    "helper_command_deadline.py": {
+      "bytes": 1006,
+      "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a"
+    },
+    "reader_helper_capture.py": {
+      "bytes": 8924,
+      "sha256": "0582c70c29716fd1a66dc436d17543243319fa8b18b28744518134f320b99d7f"
+    },
+    "macho_image.py": {
+      "bytes": 5087,
+      "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f"
+    },
+    "reader_helper_commands.py": {
+      "bytes": 13491,
+      "sha256": "85dc53237f8e83b9fcfed48b553e96c559ea8a121b1d5b1873a72ac807487af9"
+    },
+    "reader_preparation.py": {
+      "bytes": 12449,
+      "sha256": "5d07863aea03e78fcc1f6c55bda641611e3d931f630b7cab2fbfb645e8802fc2"
+    },
+    "helper_caller_model.py": {
+      "bytes": 11452,
+      "sha256": "288415640a6a7f3986838e20a2b27d950c66a79d3faa7b33d270d76ba22a0276"
+    },
+    "reader_tree.py": {
+      "bytes": 12314,
+      "sha256": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b"
+    },
+    "identity.py": {
+      "bytes": 16970,
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    "phase_window.py": {
+      "bytes": 15568,
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    "process_pump.py": {
+      "bytes": 33006,
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+    },
+    "controller_owner.py": {
+      "bytes": 21343,
+      "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545"
+    },
+    "command-producer-capture-model.py.txt": {
+      "bytes": 4997,
+      "sha256": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502"
+    },
+    "reader-original-product.commit.txt": {
+      "bytes": 282,
+      "sha256": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4"
+    },
+    "reader-source-catalog.json": {
+      "bytes": 1079624,
+      "sha256": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a"
+    },
+    "reader-source-provider-sources.json": {
+      "bytes": 138835,
+      "sha256": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182"
+    },
+    "reader-admission-restore-policy.json": {
+      "bytes": 2695,
+      "sha256": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59"
+    },
+    "reader-preparation-model.json": {
+      "bytes": 27512,
+      "sha256": "7f57ca0cd80519fba1785e9e4f58e36a9ed91d0c947634041a58bc02c8594530"
+    },
+    "reader-preparation-provenance.json": {
+      "bytes": 99692,
+      "sha256": "14afb1f65678c6a8d0c419149247895ee103c8f2cab1a86da746c3c7c04044f6"
+    }
+  },
+  "fixture_roots": [
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-preparation-model-1298-20261205",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-preparation-model-312-1298-20261205"
+  ]
+}

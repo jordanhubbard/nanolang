@@ -1,0 +1,202 @@
+{
+  "kind": "current_schema_tree_fd_four_mode_replay",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_current_tree_fd.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 84.22098307800115,
+      "stdout": "current-tree-fd-315.stdout.json",
+      "stderr": "current-tree-fd-315.stderr.txt",
+      "stdout_sha256": "bed20a80ce81f8cf271947885902773f746b90b5c8c487377446b76e869413c0",
+      "count": 2310,
+      "interpreter": {
+        "version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]",
+        "optimize": 0,
+        "executable": "/home/linuxbrew/.linuxbrew/bin/python3.15"
+      },
+      "harness_sha256": "cea30cbd95cbeb44853ed544a0a2f3f5df54e567f2ac2111b1c4b2454e660e5c",
+      "fixture_preflight": {
+        "volume_is_mountpoint": true,
+        "required_uid": 1000,
+        "require_nlink": 1,
+        "ancestor_symlinks_allowed": false,
+        "mountpoint_check_only": true,
+        "fixture_locations_independently_proved_on_volume": false
+      }
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_current_tree_fd.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 76.32201158599855,
+      "stdout": "current-tree-fd-312.stdout.json",
+      "stderr": "current-tree-fd-312.stderr.txt",
+      "stdout_sha256": "03a6c226a7dddb1097c5eac313c05286a9fabc25df989542f1b32bef2f6defb5",
+      "count": 2310,
+      "interpreter": {
+        "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "optimize": 0,
+        "executable": "/bin/python3.12"
+      },
+      "harness_sha256": "cea30cbd95cbeb44853ed544a0a2f3f5df54e567f2ac2111b1c4b2454e660e5c",
+      "fixture_preflight": {
+        "volume_is_mountpoint": true,
+        "required_uid": 1000,
+        "require_nlink": 1,
+        "ancestor_symlinks_allowed": false,
+        "mountpoint_check_only": true,
+        "fixture_locations_independently_proved_on_volume": false
+      }
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_current_tree_fd.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 67.30501228000139,
+      "stdout": "current-tree-fd-315-opt.stdout.json",
+      "stderr": "current-tree-fd-315-opt.stderr.txt",
+      "stdout_sha256": "8303ee6872e4a18c52df478d1006bd59f6997d0850ab0b7410dd63c61791f6c4",
+      "count": 2310,
+      "interpreter": {
+        "version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]",
+        "optimize": 1,
+        "executable": "/home/linuxbrew/.linuxbrew/bin/python3.15"
+      },
+      "harness_sha256": "cea30cbd95cbeb44853ed544a0a2f3f5df54e567f2ac2111b1c4b2454e660e5c",
+      "fixture_preflight": {
+        "volume_is_mountpoint": true,
+        "required_uid": 1000,
+        "require_nlink": 1,
+        "ancestor_symlinks_allowed": false,
+        "mountpoint_check_only": true,
+        "fixture_locations_independently_proved_on_volume": false
+      }
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_current_tree_fd.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 78.05540436199954,
+      "stdout": "current-tree-fd-312-opt.stdout.json",
+      "stderr": "current-tree-fd-312-opt.stderr.txt",
+      "stdout_sha256": "a6e0e338d0ab807a8b84d35e3ff33fcccf57899685181ddd37623dc33ab96262",
+      "count": 2310,
+      "interpreter": {
+        "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "optimize": 1,
+        "executable": "/bin/python3.12"
+      },
+      "harness_sha256": "cea30cbd95cbeb44853ed544a0a2f3f5df54e567f2ac2111b1c4b2454e660e5c",
+      "fixture_preflight": {
+        "volume_is_mountpoint": true,
+        "required_uid": 1000,
+        "require_nlink": 1,
+        "ancestor_symlinks_allowed": false,
+        "mountpoint_check_only": true,
+        "fixture_locations_independently_proved_on_volume": false
+      }
+    }
+  ],
+  "total_checks": 9240,
+  "source_before_sha256": {
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "reader_inputs.py": "0d50d81098a93a36502bb8ddb3bffde3b10dfae30c68c3f4c2b332f8d9d99ef5",
+    "reader_provider.py": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4",
+    "helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "reader_helper_resolutions.py": "9d6adbfd3c266e0d2e84696a77076c30e96691ea21ef268ef4af9317468eb474",
+    "helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "reader_helper_capture.py": "0582c70c29716fd1a66dc436d17543243319fa8b18b28744518134f320b99d7f",
+    "macho_image.py": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+    "reader_helper_commands.py": "85dc53237f8e83b9fcfed48b553e96c559ea8a121b1d5b1873a72ac807487af9",
+    "reader_preparation.py": "5d07863aea03e78fcc1f6c55bda641611e3d931f630b7cab2fbfb645e8802fc2",
+    "helper_caller_model.py": "288415640a6a7f3986838e20a2b27d950c66a79d3faa7b33d270d76ba22a0276",
+    "reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "phase_window.py": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "command-producer-capture-model.py.txt": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+    "reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4",
+    "reader-source-catalog.json": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+    "reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "reader-admission-restore-policy.json": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59",
+    "reader-preparation-model.json": "7f57ca0cd80519fba1785e9e4f58e36a9ed91d0c947634041a58bc02c8594530",
+    "reader-preparation-provenance.json": "14afb1f65678c6a8d0c419149247895ee103c8f2cab1a86da746c3c7c04044f6",
+    "current-tree-fd-source-pins.json": "60bfe56109e4528d7c7082ddc0ddc94364bbf3892d2bb22e35dfc0ac163128c1",
+    "check_current_tree_fd.py": "cea30cbd95cbeb44853ed544a0a2f3f5df54e567f2ac2111b1c4b2454e660e5c"
+  },
+  "source_after_sha256": {
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "reader_inputs.py": "0d50d81098a93a36502bb8ddb3bffde3b10dfae30c68c3f4c2b332f8d9d99ef5",
+    "reader_provider.py": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4",
+    "helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "reader_helper_resolutions.py": "9d6adbfd3c266e0d2e84696a77076c30e96691ea21ef268ef4af9317468eb474",
+    "helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "reader_helper_capture.py": "0582c70c29716fd1a66dc436d17543243319fa8b18b28744518134f320b99d7f",
+    "macho_image.py": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f",
+    "reader_helper_commands.py": "85dc53237f8e83b9fcfed48b553e96c559ea8a121b1d5b1873a72ac807487af9",
+    "reader_preparation.py": "5d07863aea03e78fcc1f6c55bda641611e3d931f630b7cab2fbfb645e8802fc2",
+    "helper_caller_model.py": "288415640a6a7f3986838e20a2b27d950c66a79d3faa7b33d270d76ba22a0276",
+    "reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "identity.py": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00",
+    "phase_window.py": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "command-producer-capture-model.py.txt": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+    "reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4",
+    "reader-source-catalog.json": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+    "reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "reader-admission-restore-policy.json": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59",
+    "reader-preparation-model.json": "7f57ca0cd80519fba1785e9e4f58e36a9ed91d0c947634041a58bc02c8594530",
+    "reader-preparation-provenance.json": "14afb1f65678c6a8d0c419149247895ee103c8f2cab1a86da746c3c7c04044f6",
+    "current-tree-fd-source-pins.json": "60bfe56109e4528d7c7082ddc0ddc94364bbf3892d2bb22e35dfc0ac163128c1",
+    "check_current_tree_fd.py": "cea30cbd95cbeb44853ed544a0a2f3f5df54e567f2ac2111b1c4b2454e660e5c"
+  },
+  "sources_unchanged": true,
+  "actual_producer_FD_qualification": false,
+  "native_execution": false,
+  "release_accepted": false
+}

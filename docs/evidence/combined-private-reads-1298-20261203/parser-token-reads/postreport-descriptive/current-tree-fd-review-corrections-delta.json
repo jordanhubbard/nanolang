@@ -1,0 +1,574 @@
+{
+  "archive": "current-tree-fd-before-review-corrections.py.txt",
+  "before_sha256": "3c62d9d9c9012d036e50b3a78dced7df434ee0a1b2c06418940cf734168f66bf",
+  "after_sha256": "cea30cbd95cbeb44853ed544a0a2f3f5df54e567f2ac2111b1c4b2454e660e5c",
+  "operations": [
+    {
+      "before_start": 2,
+      "before_end": 2,
+      "after_start": 2,
+      "after_end": 3,
+      "before_lines": [],
+      "after_lines": [
+        "import dataclasses\n"
+      ]
+    },
+    {
+      "before_start": 24,
+      "before_end": 25,
+      "after_start": 25,
+      "after_end": 28,
+      "before_lines": [
+        "    pass\n"
+      ],
+      "after_lines": [
+        "    def __init__(self, reason):\n",
+        "        self.reason = reason\n",
+        "        super().__init__('I refuse my FD harness setup: ' + reason)\n"
+      ]
+    },
+    {
+      "before_start": 29,
+      "before_end": 30,
+      "after_start": 32,
+      "after_end": 33,
+      "before_lines": [
+        "        raise SetupRefusal('I refuse my FD harness setup: ' + name)\n"
+      ],
+      "after_lines": [
+        "        raise SetupRefusal(name)\n"
+      ]
+    },
+    {
+      "before_start": 69,
+      "before_end": 70,
+      "after_start": 72,
+      "after_end": 74,
+      "before_lines": [
+        "                os.close(fd)\n"
+      ],
+      "after_lines": [
+        "                previous, fd = fd, child\n",
+        "                os.close(previous)\n"
+      ]
+    },
+    {
+      "before_start": 71,
+      "before_end": 72,
+      "after_start": 75,
+      "after_end": 75,
+      "before_lines": [
+        "                os.close(child)\n"
+      ],
+      "after_lines": []
+    },
+    {
+      "before_start": 73,
+      "before_end": 74,
+      "after_start": 76,
+      "after_end": 76,
+      "before_lines": [
+        "            fd = child\n"
+      ],
+      "after_lines": []
+    },
+    {
+      "before_start": 87,
+      "before_end": 88,
+      "after_start": 89,
+      "after_end": 91,
+      "before_lines": [
+        "                os.close(parent)\n"
+      ],
+      "after_lines": [
+        "                previous, parent = parent, child\n",
+        "                os.close(previous)\n"
+      ]
+    },
+    {
+      "before_start": 89,
+      "before_end": 90,
+      "after_start": 92,
+      "after_end": 92,
+      "before_lines": [
+        "                os.close(child)\n"
+      ],
+      "after_lines": []
+    },
+    {
+      "before_start": 91,
+      "before_end": 92,
+      "after_start": 93,
+      "after_end": 93,
+      "before_lines": [
+        "            parent = child\n"
+      ],
+      "after_lines": []
+    },
+    {
+      "before_start": 95,
+      "before_end": 97,
+      "after_start": 96,
+      "after_end": 100,
+      "before_lines": [
+        "            need(stat.S_ISREG(before.st_mode) and before.st_uid == os.geteuid() and\n",
+        "                 before.st_nlink == 1 and before.st_size == row['bytes'] <= CAP, 'fixture metadata')\n"
+      ],
+      "after_lines": [
+        "            need(stat.S_ISREG(before.st_mode), 'fixture-regular-file')\n",
+        "            need(before.st_uid == os.geteuid(), 'fixture-owner')\n",
+        "            need(before.st_nlink == 1, 'fixture-links')\n",
+        "            need(before.st_size == row['bytes'] <= CAP, 'fixture-size')\n"
+      ]
+    },
+    {
+      "before_start": 129,
+      "before_end": 130,
+      "after_start": 132,
+      "after_end": 133,
+      "before_lines": [
+        "    need(total <= CAP, 'raw cap')\n"
+      ],
+      "after_lines": [
+        "    raw_cap(total)\n"
+      ]
+    },
+    {
+      "before_start": 133,
+      "before_end": 133,
+      "after_start": 136,
+      "after_end": 140,
+      "before_lines": [],
+      "after_lines": [
+        "\n",
+        "\n",
+        "def raw_cap(total):\n",
+        "    need(type(total) is int and 0 <= total <= CAP, 'raw cap')\n"
+      ]
+    },
+    {
+      "before_start": 146,
+      "before_end": 147,
+      "after_start": 153,
+      "after_end": 155,
+      "before_lines": [
+        "    need(available_bytes >= spec['required_bytes'] and available_inodes >= spec['required_inodes'], 'capacity')\n"
+      ],
+      "after_lines": [
+        "    need(available_bytes >= spec['required_bytes'], 'capacity-bytes')\n",
+        "    need(available_inodes >= spec['required_inodes'], 'capacity-inodes')\n"
+      ]
+    },
+    {
+      "before_start": 150,
+      "before_end": 151,
+      "after_start": 158,
+      "after_end": 159,
+      "before_lines": [
+        "    need(os.statvfs(B).f_favail > 1000, 'evidence inodes')\n"
+      ],
+      "after_lines": [
+        "    need(os.statvfs(B).f_favail > 1000, 'evidence-inodes')\n"
+      ]
+    },
+    {
+      "before_start": 208,
+      "before_end": 209,
+      "after_start": 216,
+      "after_end": 217,
+      "before_lines": [
+        "                raise SetupRefusal('I refuse my FD harness setup: storage write') from None\n"
+      ],
+      "after_lines": [
+        "                raise SetupRefusal('storage-write') from None\n"
+      ]
+    },
+    {
+      "before_start": 218,
+      "before_end": 219,
+      "after_start": 226,
+      "after_end": 227,
+      "before_lines": [
+        "need(sys.flags.isolated == 1 and sys.dont_write_bytecode, 'isolated no-bytecode Python')\n"
+      ],
+      "after_lines": [
+        "need(sys.flags.isolated == 1 and sys.flags.no_site == 1 and sys.dont_write_bytecode, 'isolated no-site no-bytecode Python')\n"
+      ]
+    },
+    {
+      "before_start": 220,
+      "before_end": 220,
+      "after_start": 228,
+      "after_end": 229,
+      "before_lines": [],
+      "after_lines": [
+        "need(os.path.ismount('/home/jkh/.local/share/fleet-migration/puck-volume'), 'fixture-volume-mountpoint')\n"
+      ]
+    },
+    {
+      "before_start": 238,
+      "before_end": 239,
+      "after_start": 247,
+      "after_end": 251,
+      "before_lines": [
+        "        read_map[absolute] = fixture_bytes(fixture['root'], path, row)\n"
+      ],
+      "after_lines": [
+        "        try:\n",
+        "            read_map[absolute] = fixture_bytes(fixture['root'], path, row)\n",
+        "        except OSError:\n",
+        "            raise SetupRefusal('fixture-open-or-read') from None\n"
+      ]
+    },
+    {
+      "before_start": 290,
+      "before_end": 290,
+      "after_start": 302,
+      "after_end": 303,
+      "before_lines": [],
+      "after_lines": [
+        "ORIGINAL_WRITE, ORIGINAL_STATVFS, ORIGINAL_TEMPORARY = os.write, os.statvfs, tempfile.TemporaryDirectory\n"
+      ]
+    },
+    {
+      "before_start": 294,
+      "before_end": 294,
+      "after_start": 307,
+      "after_end": 313,
+      "before_lines": [],
+      "after_lines": [
+        "\n",
+        "\n",
+        "def adapters_restored():\n",
+        "    return (os.close is ORIGINAL_CLOSE and t.Tree.__enter__ is ORIGINAL_ENTER and os.write is ORIGINAL_WRITE and\n",
+        "            os.statvfs is ORIGINAL_STATVFS and tempfile.TemporaryDirectory is ORIGINAL_TEMPORARY and\n",
+        "            Path.read_bytes is original_read and importlib.util.spec_from_file_location is original_spec)\n"
+      ]
+    },
+    {
+      "before_start": 370,
+      "before_end": 371,
+      "after_start": 389,
+      "after_end": 391,
+      "before_lines": [
+        "        check('full positive unmocked result ' + label, error is None and published == [expected])\n"
+      ],
+      "after_lines": [
+        "        check('full positive unmocked result ' + label + ' failure=' + (type(error).__name__ if error is not None else 'none') +\n",
+        "              ' phase=' + phase[0], error is None and published == [expected])\n"
+      ]
+    },
+    {
+      "before_start": 378,
+      "before_end": 379,
+      "after_start": 398,
+      "after_end": 401,
+      "before_lines": [
+        "    record = dict(case=label, positive_baseline=label.split('/')[0], phase=phase, error_type=type(error).__name__, failed=owner._failed,\n"
+      ],
+      "after_lines": [
+        "    baseline = 'small positive closed' if label.startswith('small/') else 'full positive unmocked result ' + label.split('/')[0] + ' failure=none phase=publication'\n",
+        "    check('fault has prior exact positive baseline ' + label, any(row['name'] == baseline and row['passed'] is True for row in checks))\n",
+        "    record = dict(case=label, positive_baseline=baseline, phase=phase, error_type=type(error).__name__, failed=owner._failed,\n"
+      ]
+    },
+    {
+      "before_start": 387,
+      "before_end": 388,
+      "after_start": 409,
+      "after_end": 411,
+      "before_lines": [
+        "    spec = budget(data, full=False, unit=4096)\n"
+      ],
+      "after_lines": [
+        "    unit = max(os.sysconf('SC_PAGE_SIZE'), 1)\n",
+        "    spec = budget(data, full=False, unit=unit)\n"
+      ]
+    },
+    {
+      "before_start": 389,
+      "before_end": 390,
+      "after_start": 412,
+      "after_end": 413,
+      "before_lines": [
+        "    check('exact allocation formula', spec['required_bytes'] == 4096 + 4096 + RESERVE and spec['required_inodes'] == 2 + INODES)\n"
+      ],
+      "after_lines": [
+        "    check('exact allocation formula', spec['required_bytes'] == unit + unit + RESERVE and spec['required_inodes'] == 2 + INODES)\n"
+      ]
+    },
+    {
+      "before_start": 391,
+      "before_end": 394,
+      "after_start": 414,
+      "after_end": 416,
+      "before_lines": [
+        "    exact = {'packet': b'x' * CAP}\n",
+        "    check('hard raw cap exact boundary', shape(exact, full=False)[1] == CAP)\n",
+        "    exact['extra'] = b'x'\n"
+      ],
+      "after_lines": [
+        "    raw_cap(CAP)\n",
+        "    check('hard raw cap exact boundary', True)\n"
+      ]
+    },
+    {
+      "before_start": 396,
+      "before_end": 397,
+      "after_start": 418,
+      "after_end": 419,
+      "before_lines": [
+        "        shape(exact, full=False)\n"
+      ],
+      "after_lines": [
+        "        raw_cap(CAP + 1)\n"
+      ]
+    },
+    {
+      "before_start": 400,
+      "before_end": 401,
+      "after_start": 422,
+      "after_end": 422,
+      "before_lines": [
+        "    del exact\n"
+      ],
+      "after_lines": []
+    },
+    {
+      "before_start": 406,
+      "before_end": 407,
+      "after_start": 427,
+      "after_end": 429,
+      "before_lines": [
+        "    for field in ('bytes', 'inodes'):\n"
+      ],
+      "after_lines": [
+        "    for field in ('bytes', 'inodes', 'exact'):\n",
+        "        created.clear()\n"
+      ]
+    },
+    {
+      "before_start": 416,
+      "before_end": 417,
+      "after_start": 438,
+      "after_end": 439,
+      "before_lines": [
+        "            except SetupRefusal as error:\n"
+      ],
+      "after_lines": [
+        "            except (SetupRefusal, RuntimeError) as error:\n"
+      ]
+    },
+    {
+      "before_start": 418,
+      "before_end": 419,
+      "after_start": 440,
+      "after_end": 446,
+      "before_lines": [
+        "        check('admission one less before mkdtemp ' + field, caught is not None and not created)\n"
+      ],
+      "after_lines": [
+        "        if field == 'exact':\n",
+        "            check('exact admission reaches create sentinel', type(caught) is RuntimeError and created == [True])\n",
+        "        else:\n",
+        "            check('admission one less before mkdtemp ' + field, type(caught) is SetupRefusal and\n",
+        "                  caught.reason == 'capacity-' + field and not created)\n",
+        "        check('admission adapters restored ' + field, adapters_restored())\n"
+      ]
+    },
+    {
+      "before_start": 473,
+      "before_end": 474,
+      "after_start": 500,
+      "after_end": 501,
+      "before_lines": [
+        "            check('small patches/census restored ' + mode, os.close is ORIGINAL_CLOSE and t.Tree.__enter__ is ORIGINAL_ENTER and census() == initial)\n"
+      ],
+      "after_lines": [
+        "            check('small patches/census restored ' + mode, adapters_restored() and census() == initial)\n"
+      ]
+    },
+    {
+      "before_start": 492,
+      "before_end": 494,
+      "after_start": 519,
+      "after_end": 522,
+      "before_lines": [
+        "        check('storage setup separately refused ' + str(code), caught is not None and 'storage write' in str(caught))\n",
+        "    for mode in ('symlink', 'hardlink', 'fifo', 'extra-path'):\n"
+      ],
+      "after_lines": [
+        "        check('storage setup separately refused ' + str(code), type(caught) is SetupRefusal and caught.reason == 'storage-write')\n",
+        "        check('storage setup adapters restored ' + str(code), adapters_restored())\n",
+        "    for mode in ('symlink', 'hardlink', 'fifo'):\n"
+      ]
+    },
+    {
+      "before_start": 501,
+      "before_end": 503,
+      "after_start": 529,
+      "after_end": 529,
+      "before_lines": [
+        "            else:\n",
+        "                (Path(root) / 'extra').write_bytes(b'extra')\n"
+      ],
+      "after_lines": []
+    },
+    {
+      "before_start": 508,
+      "before_end": 513,
+      "after_start": 534,
+      "after_end": 534,
+      "before_lines": [
+        "                    # An extra ordinary file is valid Tree data; the harness's\n",
+        "                    # expected full inventory refuses it, not Tree._scan.\n",
+        "                    if mode == 'extra-path':\n",
+        "                        phase = 'inventory'\n",
+        "                        need(index == (('packet', 8, sha(data['packet'])),), 'unexpected scratch inventory')\n"
+      ],
+      "after_lines": []
+    },
+    {
+      "before_start": 515,
+      "before_end": 517,
+      "after_start": 536,
+      "after_end": 537,
+      "before_lines": [
+        "            record_fault('small/' + mode, caught, phase, 'inventory' if mode == 'extra-path' else 'index',\n",
+        "                         owner, SetupRefusal if mode == 'extra-path' else t.TreeRefusal)\n"
+      ],
+      "after_lines": [
+        "            record_fault('small/' + mode, caught, phase, 'index', owner, t.TreeRefusal)\n"
+      ]
+    },
+    {
+      "before_start": 534,
+      "before_end": 534,
+      "after_start": 554,
+      "after_end": 618,
+      "before_lines": [],
+      "after_lines": [
+        "COMPONENT_ORDER = ('inputs', 'helper_resolutions', 'helper_commands', 'restoration', 'resources', 'provider', 'source')\n",
+        "\n",
+        "\n",
+        "def bool_fields(value):\n",
+        "    return {field.name: getattr(value, field.name) for field in dataclasses.fields(value) if field.type is bool}\n",
+        "\n",
+        "\n",
+        "def assert_result(result, args, label):\n",
+        "    true_fields = {\n",
+        "        m.Result: {'partial_composition'},\n",
+        "        m.inputs.Result: {'reported_copy_relations_match'},\n",
+        "        m.helper_resolutions.Result: {'reported_relations_match'},\n",
+        "        m.helper_commands.Result: {'reported_relations_match'},\n",
+        "        m.admission.RestorationResult: {'reported_policy_relations_match'},\n",
+        "        m.admission.ResourceResult: {'reported_policy_relations_match'},\n",
+        "        m.provider.Result: {'fixed_provider_data_relations_match', 'fixed_provider_crc_and_hash_streams_checked',\n",
+        "                            'provider_fingerprint_relations_checked', 'reported_Git_source_subset_checked'},\n",
+        "        m.source.Result: {'original_commit_checked', 'original_tree_checked', 'reported_sources_match_original',\n",
+        "                          'reported_bootstrap_sources_match_original', 'generated_index_bytes_checked'},\n",
+        "        sys.modules['reader_dependency_resolution'].Result: {'reported_token_path_relations_match'},\n",
+        "        sys.modules['reader_helper_capture'].Result: {'reported_capture_relations_match'},\n",
+        "    }\n",
+        "    visited = set()\n",
+        "    def visit(value, name):\n",
+        "        if dataclasses.is_dataclass(value):\n",
+        "            if id(value) in visited:\n",
+        "                return\n",
+        "            visited.add(id(value))\n",
+        "            allowed = true_fields.get(type(value), set())\n",
+        "            for field in dataclasses.fields(value):\n",
+        "                actual = getattr(value, field.name)\n",
+        "                if field.type is bool:\n",
+        "                    check('exact recursive flag ' + label + '/' + name + '/' + field.name,\n",
+        "                          type(actual) is bool and actual is (field.name in allowed))\n",
+        "                else:\n",
+        "                    visit(actual, name + '/' + field.name)\n",
+        "        elif type(value) in (tuple, list):\n",
+        "            for number, item in enumerate(value):\n",
+        "                visit(item, name + '/' + str(number))\n",
+        "    visit(result, 'parent')\n",
+        "    check('original source/provider/restoration facts ' + label,\n",
+        "          (result.original_source_records, result.original_tree_rows, result.original_provider_run, result.original_provider_job,\n",
+        "           result.original_provider_artifact, result.original_provider_conclusion, result.original_restored_files,\n",
+        "           result.original_restored_bytes, result.resource_documents, result.resource_refreshes) ==\n",
+        "          (5465, 678632, 47308684183, 144958147517, 15830416017, 'failure', 13, 52644168, 9, 7))\n",
+        "    check('exact seven component order ' + label, tuple(name for name, _ in result.components) == COMPONENT_ORDER)\n",
+        "    check('original tree identity ' + label, result.original_tree_oid == m.source.git_tree.ORIGINAL_TREE)\n",
+        "    check('source transport remains incomplete ' + label, len(result.untransported_source_paths) == 1394 and result.source_content_transport_checked is False)\n",
+        "    check('six actual dependency receipts ' + label, result.helper_resolution_documents == 6)\n",
+        "    check('reported path closure grants no authority ' + label, result.unreferenced_paths == () and result.full_artifact_reference_closure_checked is False)\n",
+        "    check('pending original obligations unchanged ' + label, bool(result.semantic_obligations) and result.semantic_obligations == m.PENDING)\n",
+        "    check('every reference is in identical actual index ' + label, all((ref.path, ref.bytes, ref.sha256) in args[2] for ref in result.references))\n",
+        "    caller = dict(result.components)['helper_commands']\n",
+        "    check('helper caller retains outcome and native gates ' + label, caller.publication_caller_outcome_checked is False and caller.native_execution is False and\n",
+        "          caller.prepared_sha256 == sha(args[0]) and caller.inventory_sha256 == result.inventory_sha256)\n",
+        "    for image in caller.images:\n",
+        "        metadata = json.loads(image.metadata_raw)\n",
+        "        check('image metadata remains descriptive ' + label + '/' + image.helper,\n",
+        "              metadata['full_executable_verification'] is False and metadata['descriptive_raw_report_valid'] is False)\n",
+        "    for name, component in result.components:\n",
+        "        if hasattr(component, 'semantic_obligations'):\n",
+        "            check('component obligations retained ' + label + '/' + name, bool(component.semantic_obligations))\n",
+        "\n",
+        "\n"
+      ]
+    },
+    {
+      "before_start": 536,
+      "before_end": 538,
+      "after_start": 620,
+      "after_end": 621,
+      "before_lines": [
+        "check('full positives begin with restored adapters', os.close is ORIGINAL_CLOSE and t.Tree.__enter__ is ORIGINAL_ENTER and\n",
+        "      Path.read_bytes is original_read and importlib.util.spec_from_file_location is original_spec)\n"
+      ],
+      "after_lines": [
+        "check('full positives begin with restored adapters', adapters_restored())\n"
+      ]
+    },
+    {
+      "before_start": 542,
+      "before_end": 542,
+      "after_start": 625,
+      "after_end": 626,
+      "before_lines": [],
+      "after_lines": [
+        "    assert_result(reference, projected, label + '/pure')\n"
+      ]
+    },
+    {
+      "before_start": 544,
+      "before_end": 544,
+      "after_start": 628,
+      "after_end": 629,
+      "before_lines": [],
+      "after_lines": [
+        "        assert_result(result, projected, label + '/FD')\n"
+      ]
+    },
+    {
+      "before_start": 555,
+      "before_end": 555,
+      "after_start": 640,
+      "after_end": 641,
+      "before_lines": [],
+      "after_lines": [
+        "                              authority_flags=bool_fields(result), component_flags={name: bool_fields(child) for name, child in result.components},\n"
+      ]
+    },
+    {
+      "before_start": 590,
+      "before_end": 592,
+      "after_start": 676,
+      "after_end": 677,
+      "before_lines": [
+        "check('all final adapters unchanged', os.close is ORIGINAL_CLOSE and t.Tree.__enter__ is ORIGINAL_ENTER and\n",
+        "      Path.read_bytes is original_read and importlib.util.spec_from_file_location is original_spec)\n"
+      ],
+      "after_lines": [
+        "check('all final adapters unchanged', adapters_restored())\n"
+      ]
+    }
+  ]
+}

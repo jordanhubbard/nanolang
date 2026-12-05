@@ -1,0 +1,22 @@
+import datetime,hashlib,json,os,signal,subprocess,time
+from pathlib import Path
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+kind='current-tree-fd-implementation-revised-1298'
+r=json.loads((B/(kind+'-review.json')).read_bytes())['structured_output'];v=json.loads((B/(kind+'-invocation.json')).read_bytes())
+if r['verdict']!='approve' or any(x['severity'] in ('blocker','blocking') for x in r['findings']) or not v['sources_unchanged']:raise RuntimeError('I require actual unchanged implementation approval before replay.')
+for path,digest in v['source_after_sha256'].items():
+ if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=digest:raise RuntimeError('I refuse changed approved source '+path)
+files=list(json.loads((B/'current-tree-fd-source-pins.json').read_bytes())['files'])+['current-tree-fd-source-pins.json','check_current_tree_fd.py']
+def pins():return {name:hashlib.sha256((B/name).read_bytes()).hexdigest() for name in files}
+before=pins();runs=[]
+if before['check_current_tree_fd.py']!=json.loads((B/'current-tree-fd-review-corrections-delta.json').read_bytes())['after_sha256']:raise RuntimeError('I refuse a mismatched corrected harness.')
+for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+ flags=['-I','-S','-B']+(['-O'] if opt else []);interpreter=json.loads(subprocess.run([python,*flags,'-c','import sys,json;print(json.dumps(dict(version=sys.version,optimize=sys.flags.optimize,executable=sys.executable)))'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True).stdout);argv=[python,*flags,str(B/'check_current_tree_fd.py')];out='current-tree-fd-'+label+'.stdout.json';err='current-tree-fd-'+label+'.stderr.txt';start=time.monotonic();timed_out=False
+ with (B/out).open('wb') as stdout,(B/err).open('wb') as stderr:
+  p=subprocess.Popen(argv,stdout=stdout,stderr=stderr,start_new_session=True)
+  try:code=p.wait(timeout=300)
+  except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);code=p.wait();timed_out=True
+ raw=(B/out).read_bytes();value=json.loads(raw) if code==0 else {};row=dict(label=label,argv=argv,exit_code=code,timed_out=timed_out,seconds=time.monotonic()-start,stdout=out,stderr=err,stdout_sha256=hashlib.sha256(raw).hexdigest(),count=value.get('count',0),interpreter=interpreter,harness_sha256=hashlib.sha256((B/'check_current_tree_fd.py').read_bytes()).hexdigest(),fixture_preflight=dict(volume_is_mountpoint=os.path.ismount('/home/jkh/.local/share/fleet-migration/puck-volume'),required_uid=os.geteuid(),require_nlink=1,ancestor_symlinks_allowed=False,mountpoint_check_only=True,fixture_locations_independently_proved_on_volume=False));runs.append(row)
+ after=pins();record=dict(kind='current_schema_tree_fd_four_mode_replay',runs=runs,total_checks=sum(r['count'] for r in runs),source_before_sha256=before,source_after_sha256=after,sources_unchanged=before==after,actual_producer_FD_qualification=False,native_execution=False,release_accepted=False)
+ (B/'current-tree-fd-replay.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(row),flush=True)
+ if code or timed_out or before!=after:raise SystemExit(1)
