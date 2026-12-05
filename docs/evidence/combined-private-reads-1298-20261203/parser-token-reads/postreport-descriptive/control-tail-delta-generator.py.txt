@@ -1,0 +1,17 @@
+import ast,hashlib,importlib.util,json
+from pathlib import Path
+b=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+spec=importlib.util.spec_from_file_location('control_inverse_builder',b/'control_source_inverse.py');helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+before=(b/'control-integration-before-native.py.txt').read_text();after=(b/'native_controller.py').read_text();ops=[]
+oldnames={node.name for node in ast.parse(before).body if isinstance(node,(ast.FunctionDef,ast.ClassDef))}
+for node in ast.parse(after).body:
+ if not isinstance(node,(ast.FunctionDef,ast.ClassDef)):continue
+ kind,_,_,new=helper.definition_block(after,node.name)
+ old=helper.definition_block(before,node.name)[3] if node.name in oldnames else ''
+ if old!=new:ops.append(dict(name=node.name,node_type=kind,before=old,after=new))
+delta=dict(kind='exact_control_integration_source_delta',baseline_commit=helper.BASELINE,baseline_git_blob=helper.BEFORE_BLOB,before_sha256=helper.BEFORE_SHA,after_sha256=helper.sha(after.encode()),operations=ops)
+if helper.restore_native(after,delta=delta)!=before:raise RuntimeError('I refuse incomplete AST source inverse')
+raw=(json.dumps(delta,indent=2)+'\n').encode();(b/'control-integration-source-delta.json').write_bytes(raw)
+pins=dict(kind='control_integration_source_identity',baseline_commit=helper.BASELINE,baseline_git_blob=helper.BEFORE_BLOB,before_native_sha256=helper.BEFORE_SHA,after_native_sha256=helper.sha(after.encode()),delta_sha256=helper.sha(raw),operations=[dict(name=o['name'],node_type=o['node_type'],before_sha256=helper.sha(o['before'].encode()),after_sha256=helper.sha(o['after'].encode())) for o in ops],source_correspondence_only=True,native_execution=False)
+(b/'control-integration-source-pins.json').write_text(json.dumps(pins,indent=2)+'\n')
+print('I bind '+str(len(ops))+' exact AST source edits and preserve every unchanged byte.')

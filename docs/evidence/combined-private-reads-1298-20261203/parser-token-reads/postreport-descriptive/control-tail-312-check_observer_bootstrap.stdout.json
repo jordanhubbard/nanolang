@@ -1,0 +1,1481 @@
+{
+  "kind": "verified_observer_bootstrap_source_data_controls",
+  "mode": "real-isolated-startup-source-data-and-modeled-exit",
+  "count": 365,
+  "controls": [
+    {
+      "name": "schema bool exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "schema bool installs no hook",
+      "passed": true
+    },
+    {
+      "name": "foreign entry exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "foreign entry installs no hook",
+      "passed": true
+    },
+    {
+      "name": "unknown top field exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unknown top field installs no hook",
+      "passed": true
+    },
+    {
+      "name": "missing proof exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "missing proof installs no hook",
+      "passed": true
+    },
+    {
+      "name": "bool byte count exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "bool byte count installs no hook",
+      "passed": true
+    },
+    {
+      "name": "negative byte count exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "negative byte count installs no hook",
+      "passed": true
+    },
+    {
+      "name": "oversize byte count exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "oversize byte count installs no hook",
+      "passed": true
+    },
+    {
+      "name": "invalid digest exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "invalid digest installs no hook",
+      "passed": true
+    },
+    {
+      "name": "changed digest exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "changed digest installs no hook",
+      "passed": true
+    },
+    {
+      "name": "changed count exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "changed count installs no hook",
+      "passed": true
+    },
+    {
+      "name": "unknown file field exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unknown file field installs no hook",
+      "passed": true
+    },
+    {
+      "name": "nonlocal filename exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "nonlocal filename installs no hook",
+      "passed": true
+    },
+    {
+      "name": "missing code role exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "missing code role installs no hook",
+      "passed": true
+    },
+    {
+      "name": "duplicate code role exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "duplicate code role installs no hook",
+      "passed": true
+    },
+    {
+      "name": "nonstring code role exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "nonstring code role installs no hook",
+      "passed": true
+    },
+    {
+      "name": "undeclared code role exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "undeclared code role installs no hook",
+      "passed": true
+    },
+    {
+      "name": "non-Python code role exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "non-Python code role installs no hook",
+      "passed": true
+    },
+    {
+      "name": "duplicate JSON exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "invalid JSON exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "nonfinite JSON exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "file count exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "manifest bytes exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "total bytes exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "external digest exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "external digest intended cause",
+      "passed": true
+    },
+    {
+      "name": "external digest bool exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "external digest bool intended cause",
+      "passed": true
+    },
+    {
+      "name": "input file symlink exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact file open errno symlink",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure symlink",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook symlink",
+      "passed": true
+    },
+    {
+      "name": "input file directory exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "input file directory intended cause",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure directory",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook directory",
+      "passed": true
+    },
+    {
+      "name": "input file fifo exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "input file fifo intended cause",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure fifo",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook fifo",
+      "passed": true
+    },
+    {
+      "name": "input file hardlink exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "input file hardlink intended cause",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure hardlink",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook hardlink",
+      "passed": true
+    },
+    {
+      "name": "input file missing exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact file open errno missing",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure missing",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook missing",
+      "passed": true
+    },
+    {
+      "name": "input file writable exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "input file writable intended cause",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure writable",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook writable",
+      "passed": true
+    },
+    {
+      "name": "input file owner exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "input file owner intended cause",
+      "passed": true
+    },
+    {
+      "name": "UID fault isolates exact file owner",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure owner",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook owner",
+      "passed": true
+    },
+    {
+      "name": "input file manifest-owner exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "input file manifest-owner intended cause",
+      "passed": true
+    },
+    {
+      "name": "UID fault isolates exact file manifest-owner",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure manifest-owner",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook manifest-owner",
+      "passed": true
+    },
+    {
+      "name": "input file unstable exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "input file unstable intended cause",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure unstable",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook unstable",
+      "passed": true
+    },
+    {
+      "name": "input file source-size exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "input file source-size intended cause",
+      "passed": true
+    },
+    {
+      "name": "all opened descriptors close on failure source-size",
+      "passed": true
+    },
+    {
+      "name": "file failure closes root and restores hook source-size",
+      "passed": true
+    },
+    {
+      "name": "root-symlink exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "root-symlink closes failed context",
+      "passed": true
+    },
+    {
+      "name": "root-mode exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "root-mode closes failed context",
+      "passed": true
+    },
+    {
+      "name": "manifest-link exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "manifest-link closes failed context",
+      "passed": true
+    },
+    {
+      "name": "manifest-symlink exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "manifest-symlink closes failed context",
+      "passed": true
+    },
+    {
+      "name": "manifest-in-source exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "manifest-in-source closes failed context",
+      "passed": true
+    },
+    {
+      "name": "noncanonical exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "noncanonical closes failed context",
+      "passed": true
+    },
+    {
+      "name": "verified loader ignores valid hostile pyc",
+      "passed": true
+    },
+    {
+      "name": "fresh modules preserve private identity",
+      "passed": true
+    },
+    {
+      "name": "real declared __file__",
+      "passed": true
+    },
+    {
+      "name": "verified loader type",
+      "passed": true
+    },
+    {
+      "name": "no module aliases inserted",
+      "passed": true
+    },
+    {
+      "name": "immutable retained-byte accessor",
+      "passed": true
+    },
+    {
+      "name": "undeclared accessor exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "undeclared accessor intended cause",
+      "passed": true
+    },
+    {
+      "name": "data-role code exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "outside code exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "main alias exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "custom loader exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "package loader exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "context reentry exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "loader frame future flags do not leak",
+      "passed": true
+    },
+    {
+      "name": "private exception classes are not coalesced",
+      "passed": true
+    },
+    {
+      "name": "module instance bound exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "module instance bound intended cause",
+      "passed": true
+    },
+    {
+      "name": "normal exit restores hook and closes FD",
+      "passed": true
+    },
+    {
+      "name": "closed bundle load exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "closed bundle load intended cause",
+      "passed": true
+    },
+    {
+      "name": "nested missing-dependency exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "failed recursive frames release active markers",
+      "passed": true
+    },
+    {
+      "name": "nested cycle exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "failed recursive frames release active markers",
+      "passed": true
+    },
+    {
+      "name": "actual observer inventory must be preverified exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "actual observer inventory must be preverified intended cause",
+      "passed": true
+    },
+    {
+      "name": "verified accessor stays a snapshot",
+      "passed": true
+    },
+    {
+      "name": "changed disk cannot change executed bytes exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "changed disk cannot change executed bytes intended cause",
+      "passed": true
+    },
+    {
+      "name": "retained source executed before post-import refusal",
+      "passed": true
+    },
+    {
+      "name": "postchange custody input exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "mutation context restores exact original hook input",
+      "passed": true
+    },
+    {
+      "name": "postchange custody replace-input exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "mutation context restores exact original hook replace-input",
+      "passed": true
+    },
+    {
+      "name": "postchange custody manifest exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "mutation context restores exact original hook manifest",
+      "passed": true
+    },
+    {
+      "name": "postchange custody replace-manifest exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "mutation context restores exact original hook replace-manifest",
+      "passed": true
+    },
+    {
+      "name": "postchange custody root exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "mutation context restores exact original hook root",
+      "passed": true
+    },
+    {
+      "name": "postchange custody hook exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "mutation context restores exact original hook hook",
+      "passed": true
+    },
+    {
+      "name": "context cleanup preserves exact primary",
+      "passed": true
+    },
+    {
+      "name": "cleanup failure still restores hook",
+      "passed": true
+    },
+    {
+      "name": "main refuses concurrent worker exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "main refuses concurrent worker intended cause",
+      "passed": true
+    },
+    {
+      "name": "worker refuses before code",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 0 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 1 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 2 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 3 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 4 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 5 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 6 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 7 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 8 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 9 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "unreviewed direct syntax 10 exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "re.compile is a permitted module attribute",
+      "passed": true
+    },
+    {
+      "name": "known pinned syntax native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "moved pinned node native_controller.py exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "moved pinned node native_controller.py intended cause",
+      "passed": true
+    },
+    {
+      "name": "extra pinned node native_controller.py exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "extra pinned node native_controller.py intended cause",
+      "passed": true
+    },
+    {
+      "name": "known pinned syntax provider_binding.py",
+      "passed": true
+    },
+    {
+      "name": "moved pinned node provider_binding.py exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "moved pinned node provider_binding.py intended cause",
+      "passed": true
+    },
+    {
+      "name": "extra pinned node provider_binding.py exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "extra pinned node provider_binding.py intended cause",
+      "passed": true
+    },
+    {
+      "name": "all files verify before first import exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "all files verify before first import intended cause",
+      "passed": true
+    },
+    {
+      "name": "bad later file executes no entry module",
+      "passed": true
+    },
+    {
+      "name": "actual fatal graph direct",
+      "passed": true
+    },
+    {
+      "name": "actual fatal graph cause",
+      "passed": true
+    },
+    {
+      "name": "actual fatal graph context",
+      "passed": true
+    },
+    {
+      "name": "actual fatal graph group",
+      "passed": true
+    },
+    {
+      "name": "shared DAG is not a cycle",
+      "passed": true
+    },
+    {
+      "name": "real active-path exception cycle exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "real active-path exception cycle intended cause",
+      "passed": true
+    },
+    {
+      "name": "exception node bound exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exception node bound intended cause",
+      "passed": true
+    },
+    {
+      "name": "duplicate group edges bound before copying exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "duplicate group edges bound before copying intended cause",
+      "passed": true
+    },
+    {
+      "name": "startup flag isolated exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "startup flag isolated intended cause",
+      "passed": true
+    },
+    {
+      "name": "startup flag no_site exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "startup flag no_site intended cause",
+      "passed": true
+    },
+    {
+      "name": "startup flag no_user_site exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "startup flag no_user_site intended cause",
+      "passed": true
+    },
+    {
+      "name": "startup flag ignore_environment exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "startup flag ignore_environment intended cause",
+      "passed": true
+    },
+    {
+      "name": "startup flag dont_write_bytecode exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "startup flag dont_write_bytecode intended cause",
+      "passed": true
+    },
+    {
+      "name": "startup flag optimize exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "startup flag optimize intended cause",
+      "passed": true
+    },
+    {
+      "name": "startup flag inspect exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "startup flag inspect intended cause",
+      "passed": true
+    },
+    {
+      "name": "startup flag interactive exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "startup flag interactive intended cause",
+      "passed": true
+    },
+    {
+      "name": "already imported site exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "already imported site intended cause",
+      "passed": true
+    },
+    {
+      "name": "preexisting foreign hook exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "preexisting foreign hook intended cause",
+      "passed": true
+    },
+    {
+      "name": "preexisting foreign hook remains untouched",
+      "passed": true
+    },
+    {
+      "name": "actual module instance count stays40",
+      "passed": true
+    },
+    {
+      "name": "actual code file count stays25",
+      "passed": true
+    },
+    {
+      "name": "all six separately admitted syntax nodes seen",
+      "passed": true
+    },
+    {
+      "name": "actual import launches no process",
+      "passed": true
+    },
+    {
+      "name": "actual private identity classes stay distinct",
+      "passed": true
+    },
+    {
+      "name": "actual private expected-refusal path",
+      "passed": true
+    },
+    {
+      "name": "foreign private refusal stays exact exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "ordinary foreign private error is unchanged",
+      "passed": true
+    },
+    {
+      "name": "separate owner instances stay distinct",
+      "passed": true
+    },
+    {
+      "name": "real verified fatal subtype cannot return exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "mocked fatal retains exact original",
+      "passed": true
+    },
+    {
+      "name": "mocked exit swallowed no harness error",
+      "passed": true
+    },
+    {
+      "name": "one immediate hard exit",
+      "passed": true
+    },
+    {
+      "name": "exit occurs while context and root FD live",
+      "passed": true
+    },
+    {
+      "name": "exit latch already set",
+      "passed": true
+    },
+    {
+      "name": "exit holds exact owner and primary",
+      "passed": true
+    },
+    {
+      "name": "fatal latch blocks load exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "fatal latch blocks controller exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "fatal latch blocks another stage exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "latched stage never executes action",
+      "passed": true
+    },
+    {
+      "name": "latched stage makes no second exit call",
+      "passed": true
+    },
+    {
+      "name": "actual graph fatal control preserves original exception",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits direct exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained direct",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal direct",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup direct",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit direct",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error direct",
+      "passed": true
+    },
+    {
+      "name": "nested ownership error retained direct",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch direct exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch direct exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs direct",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage direct",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit direct",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit direct",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits cause exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained cause",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal cause",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup cause",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit cause",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error cause",
+      "passed": true
+    },
+    {
+      "name": "nested ownership error retained cause",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch cause exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch cause exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs cause",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage cause",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit cause",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit cause",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits context exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained context",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal context",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup context",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit context",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error context",
+      "passed": true
+    },
+    {
+      "name": "nested ownership error retained context",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch context exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch context exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs context",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage context",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit context",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit context",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits group exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained group",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal group",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup group",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit group",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error group",
+      "passed": true
+    },
+    {
+      "name": "nested ownership error retained group",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch group exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch group exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs group",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage group",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit group",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit group",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits second-owner exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained second-owner",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal second-owner",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup second-owner",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit second-owner",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error second-owner",
+      "passed": true
+    },
+    {
+      "name": "nested ownership error retained second-owner",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch second-owner exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch second-owner exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs second-owner",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage second-owner",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit second-owner",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit second-owner",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits subclass exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained subclass",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal subclass",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup subclass",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit subclass",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error subclass",
+      "passed": true
+    },
+    {
+      "name": "nested ownership error retained subclass",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch subclass exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch subclass exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs subclass",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage subclass",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit subclass",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit subclass",
+      "passed": true
+    },
+    {
+      "name": "same-name impostor is ordinary exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "impostor exact original re-raised",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits cycle exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained cycle",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal cycle",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup cycle",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit cycle",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error cycle",
+      "passed": true
+    },
+    {
+      "name": "classification error retained cycle",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch cycle exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch cycle exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs cycle",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage cycle",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit cycle",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit cycle",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits bound exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained bound",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal bound",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup bound",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit bound",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error bound",
+      "passed": true
+    },
+    {
+      "name": "classification error retained bound",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch bound exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch bound exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs bound",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage bound",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit bound",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit bound",
+      "passed": true
+    },
+    {
+      "name": "classification failure hard exits exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained classification",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal classification",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup classification",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit classification",
+      "passed": true
+    },
+    {
+      "name": "no swallowed harness error classification",
+      "passed": true
+    },
+    {
+      "name": "classification error retained classification",
+      "passed": true
+    },
+    {
+      "name": "exact classification object retained",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch classification exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch classification exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs classification",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage classification",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit classification",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit classification",
+      "passed": true
+    },
+    {
+      "name": "fatal graph exits exit-raises exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "exact top fatal retained exit-raises",
+      "passed": true
+    },
+    {
+      "name": "one hard exit per initial fatal exit-raises",
+      "passed": true
+    },
+    {
+      "name": "fatal exit precedes context cleanup exit-raises",
+      "passed": true
+    },
+    {
+      "name": "fatal latch is set before exit exit-raises",
+      "passed": true
+    },
+    {
+      "name": "nested ownership error retained exit-raises",
+      "passed": true
+    },
+    {
+      "name": "impossible exit error retained",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal load latch exit-raises exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "permanent fatal stage latch exit-raises exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "no later stage runs exit-raises",
+      "passed": true
+    },
+    {
+      "name": "no redundant exit on latched stage exit-raises",
+      "passed": true
+    },
+    {
+      "name": "latched failure survives context exit exit-raises",
+      "passed": true
+    },
+    {
+      "name": "fatal model restores only after mocked exit exit-raises",
+      "passed": true
+    },
+    {
+      "name": "ordinary successful stage returns unchanged",
+      "passed": true
+    },
+    {
+      "name": "nonowned BaseException abort is unchanged exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "nonowned interruption exact identity",
+      "passed": true
+    },
+    {
+      "name": "post-action custody failure is ordinary abort exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "post-action custody failure is ordinary abort intended cause",
+      "passed": true
+    },
+    {
+      "name": "normal-return close contract is not an owner registry",
+      "passed": true
+    },
+    {
+      "name": "fixed-main abort model retains interruption",
+      "passed": true
+    }
+  ],
+  "actual_python_version": "3.12.3",
+  "actual_startup_flags": {
+    "isolated": 1,
+    "no_site": 1,
+    "dont_write_bytecode": 1,
+    "optimize": 0
+  },
+  "existing_native_runtime_unchanged": true,
+  "actual_controller_import_only": true,
+  "all_owner_instances_and_process_exit_modeled": true,
+  "no_actual_os_exit": true,
+  "native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

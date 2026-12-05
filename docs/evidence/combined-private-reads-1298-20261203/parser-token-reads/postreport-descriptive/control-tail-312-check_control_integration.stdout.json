@@ -1,0 +1,624 @@
+{
+  "kind": "control_integration_priority_source_policy_data",
+  "count": 153,
+  "controls": [
+    {
+      "name": "existing strong subtype keeps identity and captures sampler facts",
+      "passed": true
+    },
+    {
+      "name": "first primary creates exact fatal subtype",
+      "passed": true
+    },
+    {
+      "name": "first primary keeps original object and owner",
+      "passed": true
+    },
+    {
+      "name": "primary snapshot survives later cleanup",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "sticky bounded secondary keeps same fatal",
+      "passed": true
+    },
+    {
+      "name": "secondary errors capped at sixteen",
+      "passed": true
+    },
+    {
+      "name": "dropped secondary count remains visible",
+      "passed": true
+    },
+    {
+      "name": "replacement retains exact original primary",
+      "passed": true
+    },
+    {
+      "name": "secondary text capped with marker",
+      "passed": true
+    },
+    {
+      "name": "final priority retains same subtype/object False",
+      "passed": true
+    },
+    {
+      "name": "final priority refreshes actual manifest False",
+      "passed": true
+    },
+    {
+      "name": "final priority retains late signal False",
+      "passed": true
+    },
+    {
+      "name": "final priority retains same subtype/object True",
+      "passed": true
+    },
+    {
+      "name": "final priority refreshes actual manifest True",
+      "passed": true
+    },
+    {
+      "name": "final priority retains late signal True",
+      "passed": true
+    },
+    {
+      "name": "differing pending signal retained on original interruption",
+      "passed": true
+    },
+    {
+      "name": "missing Popen is not live sampler ownership",
+      "passed": true
+    },
+    {
+      "name": "postcleanup missing EOF fatal without previous primary",
+      "passed": true
+    },
+    {
+      "name": "each unresolved fact independently fatal terminal",
+      "passed": true
+    },
+    {
+      "name": "each unresolved fact independently fatal nonEOF",
+      "passed": true
+    },
+    {
+      "name": "each unresolved fact independently fatal zero read",
+      "passed": true
+    },
+    {
+      "name": "each unresolved fact independently fatal finalizer",
+      "passed": true
+    },
+    {
+      "name": "each unresolved fact independently fatal stored setup error",
+      "passed": true
+    },
+    {
+      "name": "each unresolved fact independently fatal missing channel",
+      "passed": true
+    },
+    {
+      "name": "primary rendering bounded with marker",
+      "passed": true
+    },
+    {
+      "name": "malformed row cannot escape classification or lose primary",
+      "passed": true
+    },
+    {
+      "name": "failed rendering preserves exact primary",
+      "passed": true
+    },
+    {
+      "name": "known nonfatal ready policy",
+      "passed": true
+    },
+    {
+      "name": "nonfatal ready policy refuses kind'live'",
+      "passed": true
+    },
+    {
+      "name": "nonfatal ready policy refuses nonfatal_fixtureFalse",
+      "passed": true
+    },
+    {
+      "name": "nonfatal ready policy refuses nonfatal_fixture1",
+      "passed": true
+    },
+    {
+      "name": "nonfatal ready policy refuses nonfatal_fixture'true'",
+      "passed": true
+    },
+    {
+      "name": "nonfatal ready policy refuses event'other'",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight live relative",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight live new",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight live existing",
+      "passed": true
+    },
+    {
+      "name": "nonexistent parent preflight live",
+      "passed": true
+    },
+    {
+      "name": "missing parent was not created live",
+      "passed": true
+    },
+    {
+      "name": "invalid output starts no context or owner live",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight identity relative",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight identity new",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight identity existing",
+      "passed": true
+    },
+    {
+      "name": "nonexistent parent preflight identity",
+      "passed": true
+    },
+    {
+      "name": "missing parent was not created identity",
+      "passed": true
+    },
+    {
+      "name": "invalid output starts no context or owner identity",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight alarm relative",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight alarm new",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight alarm existing",
+      "passed": true
+    },
+    {
+      "name": "nonexistent parent preflight alarm",
+      "passed": true
+    },
+    {
+      "name": "missing parent was not created alarm",
+      "passed": true
+    },
+    {
+      "name": "invalid output starts no context or owner alarm",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight forced relative",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight forced new",
+      "passed": true
+    },
+    {
+      "name": "fresh realpath preflight forced existing",
+      "passed": true
+    },
+    {
+      "name": "nonexistent parent preflight forced",
+      "passed": true
+    },
+    {
+      "name": "missing parent was not created forced",
+      "passed": true
+    },
+    {
+      "name": "invalid output starts no context or owner forced",
+      "passed": true
+    },
+    {
+      "name": "complete exact source inverse",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps exact baseline identity",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all20operation names/order",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind observer_paths",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes observer_paths",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind ControlUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes ControlUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes ControlUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind LiveSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes LiveSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes LiveSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind AlarmSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes AlarmSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes AlarmSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _control_error_text",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _control_error_text",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _control_error_text",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _retain_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _retain_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _retain_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _sampler_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _sampler_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _sampler_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _raise_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _raise_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _raise_control_error",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _control_output",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _control_output",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _control_output",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _created_control_output",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _created_control_output",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _created_control_output",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _nonfatal_fixture_policy",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _nonfatal_fixture_policy",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _nonfatal_fixture_policy",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _sampler_report_argv",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _sampler_report_argv",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _sampler_report_argv",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _identity_packet_facts",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _identity_packet_facts",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _identity_packet_facts",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind _identity_retained_queries",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes _identity_retained_queries",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes _identity_retained_queries",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind ForcedSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes ForcedSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes ForcedSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps prior kind held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps all prior before bytes held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "advisory source delta keeps unrelated after bytes held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "all new source proof inputs retained",
+      "passed": true
+    },
+    {
+      "name": "death-source proof input exists",
+      "passed": true
+    },
+    {
+      "name": "unreviewed current source refuses inverse",
+      "passed": true
+    },
+    {
+      "name": "exact delta refuses wrong after digest",
+      "passed": true
+    },
+    {
+      "name": "exact delta refuses changed named span",
+      "passed": true
+    },
+    {
+      "name": "exact delta refuses wrong AST name",
+      "passed": true
+    },
+    {
+      "name": "exact delta refuses wrong AST kind",
+      "passed": true
+    },
+    {
+      "name": "exact delta refuses duplicate edit",
+      "passed": true
+    },
+    {
+      "name": "exact delta refuses changed old body",
+      "passed": true
+    },
+    {
+      "name": "exact delta refuses wrong baseline blob",
+      "passed": true
+    },
+    {
+      "name": "isolated forged-after digest cannot hide unrelated appended code",
+      "passed": true
+    },
+    {
+      "name": "isolated forged-after digest cannot hide duplicate named definition",
+      "passed": true
+    },
+    {
+      "name": "old held byte pin still fails on unreconstructed new source",
+      "passed": true
+    },
+    {
+      "name": "old held tail pin remains live on unreconstructed current source",
+      "passed": true
+    },
+    {
+      "name": "old held entire-file inverse assertion remains live",
+      "passed": true
+    }
+  ],
+  "helper_unit_owners_are_modeled": true,
+  "source_negative_cases_deliberately_replace_after_digest": true,
+  "old_assertion_probes_deliberately_bypass_inverse_to_require_failure": true,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/endpoint-control-tail.py", line 29, in <module>
+    other=outputs['312-'+label[4:]]
+          ~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: '312-opt-check_control_tail'

@@ -132,7 +132,7 @@ def source_correspondence():
         "name": "live_fixture_control",
         "node_type": "FunctionDef",
         "before_sha256": "6ea74a3824d47058f8912bb47fbbae066b10fcec80391f4d718e229e0bfb807a",
-        "after_sha256": "8e2c068a2088ef093bb6cc073634acc8a28b811c25afd18d80ca95dafd31490b"
+        "after_sha256": "b99493c3dd90a8871dd97635b2f0b0d4aefe5e44c26892686f0ce1f0552a1d0c"
     },
     {
         "name": "ControlUnresolved",
@@ -216,13 +216,13 @@ def source_correspondence():
         "name": "identity_fixture_control",
         "node_type": "FunctionDef",
         "before_sha256": "c2640407f47699dacc53bb6a43cab6305ef5a6987f7ed94f9b5562ee17f46b5a",
-        "after_sha256": "d3e0c2fadf23a764c136300b0aa1428d5987b921ede0c46b932fda05fb7a76ef"
+        "after_sha256": "11b689a09cdd4eec39477b29611b4d1ef22b1daa425d4f0ecaf2a26a6a52e874"
     },
     {
         "name": "alarm_fixture_control",
         "node_type": "FunctionDef",
         "before_sha256": "a8216489a7012353a6f09636b493571a0d6092a1a9ea3ea78279a0a4daf1c11e",
-        "after_sha256": "d93b1e62cb65afde0e21a3dc9c0ed45f89031cab319f89277027d72c78fa6eed"
+        "after_sha256": "e845004f4f2b6f59676d30e6e8fc2144d0db876360aad1196364513adbeda79f"
     },
     {
         "name": "ForcedSamplerUnresolved",
@@ -234,11 +234,17 @@ def source_correspondence():
         "name": "forced_fixture_control",
         "node_type": "FunctionDef",
         "before_sha256": "49b320d5a86c0400ad32ef496c455841900d1deecca9684181a6fe891776e7a4",
-        "after_sha256": "4507701df9ff90def11eed4ce81fd22f90ad45c646bd1f697302ac5d540d8999"
+        "after_sha256": "86d55c55974393fa5e0f4034641debbaa04db5aa5aea89f51ffb389ae5b431d8"
+    },
+    {
+        "name": "held_writer_control",
+        "node_type": "FunctionDef",
+        "before_sha256": "643e41143e23ff9d36c5066e7986d6f58f729410042166becf7f9214a2b0a2f4",
+        "after_sha256": "d095601085932ade2fa1f6d725c1bf0371653b68d3d4700ced3d142f6894c5b1"
     }
 ]
     check('advisory source delta keeps exact baseline identity',(delta['baseline_commit'],delta['baseline_git_blob'],delta['before_sha256'])==('fc4dd1f4835349e99a0c061885cd44cdff8f9746','dad946ffdbef3b617e025efcc37a5aba70251d42','664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d'))
-    check('advisory source delta keeps all19operation names/order',[o['name'] for o in delta['operations']]==[o['name'] for o in prior_operations])
+    check('advisory source delta keeps all20operation names/order',[o['name'] for o in delta['operations']]==[o['name'] for o in prior_operations])
     for operation,prior in zip(delta['operations'],prior_operations):
         check('advisory source delta keeps prior kind '+operation['name'],operation['node_type']==prior['node_type'])
         check('advisory source delta keeps all prior before bytes '+operation['name'],inverse.sha(operation['before'].encode())==prior['before_sha256'])
@@ -265,6 +271,12 @@ def source_correspondence():
         refuses('old held byte pin still fails on unreconstructed new source',old_gate.static_sources,reason='reviewed token and byte source pins agree')
     old_data=load('integration_old_held_inverse_probe','check_held_data.py')
     with patch.object(old_data.integration_inverse,'restore_native',lambda raw:raw):
+        refuses('old held tail pin remains live on unreconstructed current source',old_data.source_inverses,reason='changed reviewed held tail')
+    def restore_only_held_tail(raw):
+        unused,start,end,block=inverse.definition_block(raw,'held_writer_control')
+        legacy=inverse.definition_block(before,'held_writer_control')[3]
+        return raw[:start]+legacy+raw[end:]
+    with patch.object(old_data.integration_inverse,'restore_native',restore_only_held_tail):
         try:old_data.source_inverses()
         except RuntimeError as error:check('old held entire-file inverse assertion remains live',error.args[0][0]=='entire native controller source inverse')
         else:raise RuntimeError('I bypassed the old whole-file assertion')

@@ -1,0 +1,5819 @@
+{
+  "kind": "native_identity_control_body_pipe_models",
+  "count": 1407,
+  "controls": [
+    {
+      "name": "known default-alarm fixture policy admits",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for None",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "both prepared-context gates execute",
+      "passed": true
+    },
+    {
+      "name": "positive result retains exact query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "all raw query bytes survive unchanged",
+      "passed": true
+    },
+    {
+      "name": "all fixture protocols bind real owner custody",
+      "passed": true
+    },
+    {
+      "name": "all independent exit registrations survive",
+      "passed": true
+    },
+    {
+      "name": "notice-only identity data is explicitly unarmed",
+      "passed": true
+    },
+    {
+      "name": "retained query bytes are derived from files",
+      "passed": true
+    },
+    {
+      "name": "launched executable inventory binds every owned process",
+      "passed": true
+    },
+    {
+      "name": "all clean rows remain unforced",
+      "passed": true
+    },
+    {
+      "name": "actual foreign parent differs",
+      "passed": true
+    },
+    {
+      "name": "wrong-parent reason is exact",
+      "passed": true
+    },
+    {
+      "name": "two independent parent queues",
+      "passed": true
+    },
+    {
+      "name": "all native-query packets retained",
+      "passed": true
+    },
+    {
+      "name": "no sampling command launched",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "remaining matrix stays unqualified",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for None",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "both prepared-context gates execute",
+      "passed": true
+    },
+    {
+      "name": "positive result retains exact query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "all raw query bytes survive unchanged",
+      "passed": true
+    },
+    {
+      "name": "all fixture protocols bind real owner custody",
+      "passed": true
+    },
+    {
+      "name": "all independent exit registrations survive",
+      "passed": true
+    },
+    {
+      "name": "notice-only identity data is explicitly unarmed",
+      "passed": true
+    },
+    {
+      "name": "retained query bytes are derived from files",
+      "passed": true
+    },
+    {
+      "name": "launched executable inventory binds every owned process",
+      "passed": true
+    },
+    {
+      "name": "all clean rows remain unforced",
+      "passed": true
+    },
+    {
+      "name": "handler policy remains incompatible",
+      "passed": true
+    },
+    {
+      "name": "nonfatal post query executes after acknowledged handler",
+      "passed": true
+    },
+    {
+      "name": "nonfatal generations remain identical",
+      "passed": true
+    },
+    {
+      "name": "no arbitrary handler inspection claim",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "remaining matrix stays unqualified",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for short-mixed",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause short-mixed",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for wrong-second-parent",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause wrong-second-parent",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for ack",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause ack",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for stopped",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause stopped",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for generation",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause generation",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for cancel",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause cancel",
+      "passed": true
+    },
+    {
+      "name": "cancellation retains its owner exception type",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for manifest",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause manifest",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for mixed-parent-generation",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause mixed-parent-generation",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for mixed-child-generation",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause mixed-child-generation",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for mixed-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause mixed-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for mixed-rc",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause mixed-rc",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for wrong-post-generation",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause wrong-post-generation",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for extra-executable",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause extra-executable",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for final-context",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause final-context",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "final context failure retains endpoint custody",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for changed-context",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause changed-context",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "final context failure retains endpoint custody",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for invalid-ack",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause invalid-ack",
+      "passed": true
+    },
+    {
+      "name": "invalid acknowledgment cause retained",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-links",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-links",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-path",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-path",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-path",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-path",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-path",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-count",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-count",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-count",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-count",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-count",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-digest",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-digest",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-digest",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-digest",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-digest",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-packet-digest",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-packet-digest",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-packet-digest",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-packet-digest",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-packet-digest",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-packet-count",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-packet-count",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-packet-count",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-packet-count",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-packet-count",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-helper-pid",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-helper-pid",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-helper-pid",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-helper-pid",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-helper-pid",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-helper-bool",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-helper-bool",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-helper-bool",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-helper-bool",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-helper-bool",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-return-bool",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-return-bool",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-return-bool",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-return-bool",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-return-bool",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-helper-rc",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-helper-rc",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-helper-rc",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-helper-rc",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-helper-rc",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-context-rc",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-context-rc",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-context-rc",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-context-rc",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-context-rc",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-outer-start",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-outer-start",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-outer-start",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-outer-start",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-outer-start",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-outer-end",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-outer-end",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-outer-end",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-outer-end",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-outer-end",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for armed-coverage",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause armed-coverage",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for policy-kind",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause policy-kind",
+      "passed": true
+    },
+    {
+      "name": "invalid ready starts no commands",
+      "passed": true
+    },
+    {
+      "name": "invalid ready launches no query",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for policy-flag",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause policy-flag",
+      "passed": true
+    },
+    {
+      "name": "invalid ready starts no commands",
+      "passed": true
+    },
+    {
+      "name": "invalid ready launches no query",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for policy-kind",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause policy-kind",
+      "passed": true
+    },
+    {
+      "name": "invalid ready starts no commands",
+      "passed": true
+    },
+    {
+      "name": "invalid ready launches no query",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for policy-flag",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause policy-flag",
+      "passed": true
+    },
+    {
+      "name": "invalid ready starts no commands",
+      "passed": true
+    },
+    {
+      "name": "invalid ready launches no query",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-links",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-links",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-links",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-links",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists wrong-parent-query",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-links",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-links",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists wrong-parent-query",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists wrong-parent-query",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists wrong-parent-query",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists wrong-parent-query",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-links",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-links",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-a-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-links",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-links",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-links",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists parent-b-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label wrong-parent retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-links",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-links",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-links",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-links",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-links",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-pre",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-links",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-links",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-links",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-links",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-links",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-bytes",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-child-generations",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact modeled command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label set nonfatal",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query label count nonfatal",
+      "passed": true
+    },
+    {
+      "name": "requested retained-query fault label exists nonfatal-post",
+      "passed": true
+    },
+    {
+      "name": "only requested retained-query entry changed nonfatal retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "only requested retained manifest row changed nonfatal retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "actual owner closes for retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "every modeled owned process is reaped",
+      "passed": true
+    },
+    {
+      "name": "failure has its intended cause retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "specific retained-evidence fault injected after canonical owner check",
+      "passed": true
+    },
+    {
+      "name": "exact retained-query fault label nonfatal retained-bracket",
+      "passed": true
+    },
+    {
+      "name": "failure retains final manifest",
+      "passed": true
+    },
+    {
+      "name": "failure attaches cleanup paths",
+      "passed": true
+    },
+    {
+      "name": "failure never reaches post-context gate",
+      "passed": true
+    },
+    {
+      "name": "failure has no control result",
+      "passed": true
+    },
+    {
+      "name": "all seven query labels reject every retained-field matrix fault",
+      "passed": true
+    },
+    {
+      "name": "retained-query matrix has no duplicate or missing scenarios",
+      "passed": true
+    }
+  ],
+  "prepared_context_stubbed": true,
+  "identity_protocol_owner_readers_stubbed": false,
+  "real_pipe_IO": true,
+  "retained_query_fault_matrix": [
+    [
+      "wrong-parent",
+      "parent-a-pre",
+      "retained-links"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-pre",
+      "retained-bytes"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-pre",
+      "retained-generations"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-pre",
+      "retained-child-generations"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-pre",
+      "retained-bracket"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-pre",
+      "retained-links"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-pre",
+      "retained-bytes"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-pre",
+      "retained-generations"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-pre",
+      "retained-child-generations"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-pre",
+      "retained-bracket"
+    ],
+    [
+      "wrong-parent",
+      "wrong-parent-query",
+      "retained-links"
+    ],
+    [
+      "wrong-parent",
+      "wrong-parent-query",
+      "retained-bytes"
+    ],
+    [
+      "wrong-parent",
+      "wrong-parent-query",
+      "retained-generations"
+    ],
+    [
+      "wrong-parent",
+      "wrong-parent-query",
+      "retained-child-generations"
+    ],
+    [
+      "wrong-parent",
+      "wrong-parent-query",
+      "retained-bracket"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-post",
+      "retained-links"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-post",
+      "retained-bytes"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-post",
+      "retained-generations"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-post",
+      "retained-child-generations"
+    ],
+    [
+      "wrong-parent",
+      "parent-a-post",
+      "retained-bracket"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-post",
+      "retained-links"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-post",
+      "retained-bytes"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-post",
+      "retained-generations"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-post",
+      "retained-child-generations"
+    ],
+    [
+      "wrong-parent",
+      "parent-b-post",
+      "retained-bracket"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-pre",
+      "retained-links"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-pre",
+      "retained-bytes"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-pre",
+      "retained-generations"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-pre",
+      "retained-child-generations"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-pre",
+      "retained-bracket"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-post",
+      "retained-links"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-post",
+      "retained-bytes"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-post",
+      "retained-generations"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-post",
+      "retained-child-generations"
+    ],
+    [
+      "nonfatal",
+      "nonfatal-post",
+      "retained-bracket"
+    ]
+  ],
+  "all_Popen_queues_and_signals_modeled": true,
+  "isolated_identity_faults_modify_copies_after_canonical_owner_check": true,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}

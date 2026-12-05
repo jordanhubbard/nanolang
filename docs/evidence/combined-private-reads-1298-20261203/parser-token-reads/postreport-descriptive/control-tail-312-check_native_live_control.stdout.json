@@ -1,0 +1,200 @@
+{
+  "kind": "native_live_control_body_pipe_model",
+  "count": 47,
+  "controls": [
+    {
+      "name": "fixture stdout custody",
+      "passed": true
+    },
+    {
+      "name": "negative lifecycle binding",
+      "passed": true
+    },
+    {
+      "name": "derived report child",
+      "passed": true
+    },
+    {
+      "name": "report reverified after finalization",
+      "passed": true
+    },
+    {
+      "name": "normal sampler status",
+      "passed": true
+    },
+    {
+      "name": "published owner manifest",
+      "passed": true
+    },
+    {
+      "name": "remaining matrix stays unqualified",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "report evidence failure retains exact original type",
+      "passed": true
+    },
+    {
+      "name": "report evidence failure preserves its cause",
+      "passed": true
+    },
+    {
+      "name": "report evidence failure retains finalized owner",
+      "passed": true
+    },
+    {
+      "name": "report evidence failure attaches cleanup custody",
+      "passed": true
+    },
+    {
+      "name": "failed live control emits no result primary-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure exact type primary-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure retains actual manifest primary-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure retains cleanup primary-mid",
+      "passed": true
+    },
+    {
+      "name": "independent live sampler active at primary",
+      "passed": true
+    },
+    {
+      "name": "independent live sampler writers held",
+      "passed": true
+    },
+    {
+      "name": "live fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "live fatal freezes sampler before cleanup",
+      "passed": true
+    },
+    {
+      "name": "live exact original primary",
+      "passed": true
+    },
+    {
+      "name": "failed live control emits no result cancel-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure exact type cancel-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure retains actual manifest cancel-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure retains cleanup cancel-mid",
+      "passed": true
+    },
+    {
+      "name": "independent live sampler active at primary",
+      "passed": true
+    },
+    {
+      "name": "independent live sampler writers held",
+      "passed": true
+    },
+    {
+      "name": "live fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "live fatal freezes sampler before cleanup",
+      "passed": true
+    },
+    {
+      "name": "live original cancellation exact type",
+      "passed": true
+    },
+    {
+      "name": "live original cancellation signum",
+      "passed": true
+    },
+    {
+      "name": "failed live control emits no result late-cancel",
+      "passed": true
+    },
+    {
+      "name": "live failure exact type late-cancel",
+      "passed": true
+    },
+    {
+      "name": "live failure retains actual manifest late-cancel",
+      "passed": true
+    },
+    {
+      "name": "live failure retains cleanup late-cancel",
+      "passed": true
+    },
+    {
+      "name": "late live cancellation follows resolved sampler",
+      "passed": true
+    },
+    {
+      "name": "failed live control emits no result final-context",
+      "passed": true
+    },
+    {
+      "name": "live failure exact type final-context",
+      "passed": true
+    },
+    {
+      "name": "live failure retains actual manifest final-context",
+      "passed": true
+    },
+    {
+      "name": "live failure retains cleanup final-context",
+      "passed": true
+    },
+    {
+      "name": "live final-context exact cause",
+      "passed": true
+    }
+  ],
+  "phase_identity_report_readers_stubbed": false,
+  "prepared_context_stubbed": true,
+  "native_execution": false,
+  "native_live_control_positive_executed": false,
+  "remaining_matrix_qualified": false,
+  "release_accepted": false
+}

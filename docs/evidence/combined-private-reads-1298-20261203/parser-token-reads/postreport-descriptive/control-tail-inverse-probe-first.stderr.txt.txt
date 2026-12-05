@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py", line 287, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py", line 280, in main
+    failure_priority();policies_and_paths();source_correspondence()
+                                            ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py", line 274, in source_correspondence
+    try:old_data.source_inverses()
+        ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_held_data.py", line 70, in source_inverses
+    restored=source_checks.native_prefix(current,source_checks.pins())
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held_source_checks.py", line 123, in native_prefix
+    require(sha(tail.encode())==pins['native_tail_sha256'],'changed reviewed held tail')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held_source_checks.py", line 12, in require
+    if not value:raise ValueError('I refuse '+message)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I refuse changed reviewed held tail

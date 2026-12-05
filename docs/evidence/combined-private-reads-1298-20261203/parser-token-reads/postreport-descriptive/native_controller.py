@@ -545,7 +545,7 @@ def live_fixture_control(context,output):
         primary=_sampler_control_error(pump,_retain_control_error(primary,error),LiveSamplerUnresolved,stage='primary')
     try:
         manifest=product.finish_owned(pump,None,cleanup)
-        if primary is None:
+        if primary is None and pump._owner_closed and pump._pending_signal is None:
             require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
                     'native fixture finalization errors')
             require(all(row['capture_complete'] and not row['forced_actions'] and not row['callback_errors'] for row in manifest['processes']),
@@ -565,8 +565,8 @@ def live_fixture_control(context,output):
                 expected_generations=wrong_generation),'changed child generation')
             data.update(path_refusal=path_refusal,generation_refusal=generation_refusal)
             data['independent_parent_exit']=pump.exit_evidence(fixture.row)
-        after=prepared_unchanged(context)
-        require(before==after,'changed prepared context across the native live control')
+            after=prepared_unchanged(context)
+            require(before==after,'changed prepared context across the native live control')
     except BaseException as error:
         primary=_retain_control_error(primary,error)
     finally:
@@ -799,7 +799,7 @@ def identity_fixture_control(context,output,*,kind):
     except BaseException as error:primary=_retain_control_error(primary,error)
     try:
         manifest=product.finish_owned(pump,None,cleanup)
-        if primary is None:
+        if primary is None and pump._owner_closed and pump._pending_signal is None:
             require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
                 'identity-control finalization errors')
             require(all(row['capture_complete'] and row['returncode']==0 and not row['forced_actions'] and not row['callback_errors']
@@ -901,7 +901,7 @@ def alarm_fixture_control(context,output):
         primary=_sampler_control_error(pump,_retain_control_error(primary,error),AlarmSamplerUnresolved,stage='primary')
     try:
         manifest=product.finish_owned(pump,None,cleanup)
-        if primary is None:
+        if primary is None and pump._owner_closed and pump._pending_signal is None:
             require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
                 'alarm-control finalization errors')
             require(all(row['capture_complete'] and not row['forced_actions'] and not row['callback_errors']
@@ -1020,7 +1020,7 @@ def forced_fixture_control(context,output):
             except BaseException as argv_error:retain(argv_error)
     try:
         manifest=product.finish_owned(pump,None,cleanup)
-        if primary is None:
+        if primary is None and pump._owner_closed and pump._pending_signal is None:
             require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
                 'forced-control finalization errors')
             publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)
@@ -1178,7 +1178,7 @@ def held_writer_control(context,output):
     except BaseException as error:retain(error)
     try:
         manifest=product.finish_owned(pump,None,cleanup)
-        if primary is None:
+        if primary is None and pump._owner_closed and pump._pending_signal is None:
             require(not any(cleanup.get(name+'_error_count',0) for name in ('clock','cleanup','drain','finalization','publication')),
                 'held-control finalization errors')
             publication.readback(manifest,output/'manifest.json',pump.final_manifest_storage)

@@ -88,7 +88,8 @@ def fixture(*,code_role=True):
         for path in (root,home,private):path.mkdir(mode=0o700)
         origin=home/(SECRET.decode()+'.cfg');origin.write_bytes(b'[fixture]\n token='+SECRET+b'\n')
         audit=json.loads((BASE/'bootstrap-entry-before-import-audit.json').read_bytes())
-        files=copy.deepcopy(audit['files']);body=(BASE/'main_git_context.py').read_bytes()
+        files={name:dict(bytes=len((BASE/name).read_bytes()),sha256=h.sha((BASE/name).read_bytes())) for name in audit['files']}
+        body=(BASE/'main_git_context.py').read_bytes()
         files['main_git_context.py']=dict(bytes=len(body),sha256=h.sha(body))
         code=sorted([*audit['aliases'],*(['main_git_context.py'] if code_role else [])])
         manifest=parent/'manifest.json';raw=json.dumps(dict(schema=1,entry=h.ENTRY,files=files,python_files=code),sort_keys=True).encode();manifest.write_bytes(raw)

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_tail.py", line 155, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_tail.py", line 145, in main
+    for mode in ('closed','unclosed','pending'):run(label,mode)
+                                                ~~~^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_tail.py", line 105, in run
+    if not (custody['actual_owner'] and custody['manifest_same'] and custody['cleanup_present']):raise RuntimeError((tag,custody,type(state['error']).__name__,str(state['error'])))
+                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ('live unclosed None after', {'actual_owner': True, 'manifest_same': False, 'cleanup_present': True, 'owner_reference': True, 'closed': False}, 'ControlUnresolved', 'I retain unresolved owned processes; my standalone entry point must terminate this phase. Primary: NoneType: None')

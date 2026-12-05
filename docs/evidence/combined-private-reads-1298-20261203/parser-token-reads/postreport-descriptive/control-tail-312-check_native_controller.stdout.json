@@ -1,0 +1,275 @@
+{
+  "kind": "native_preparation_source_data_models",
+  "count": 66,
+  "controls": [
+    {
+      "name": "exclusive restore retains exact bodies and modes",
+      "passed": true
+    },
+    {
+      "name": "restored image and generated index bind independently",
+      "passed": true
+    },
+    {
+      "name": "unchanged restore verifies actual files",
+      "passed": true
+    },
+    {
+      "name": "restore cannot repeat",
+      "passed": true
+    },
+    {
+      "name": "same-byte foreign image refuses before overwrite",
+      "passed": true
+    },
+    {
+      "name": "restore path refuses '/absolute'",
+      "passed": true
+    },
+    {
+      "name": "restore path refuses '../escape'",
+      "passed": true
+    },
+    {
+      "name": "restore path refuses 'bin/../escape'",
+      "passed": true
+    },
+    {
+      "name": "restore path refuses './spelling'",
+      "passed": true
+    },
+    {
+      "name": "restore path refuses 'bin//double'",
+      "passed": true
+    },
+    {
+      "name": "restore path refuses 'bad\\npath'",
+      "passed": true
+    },
+    {
+      "name": "restore path refuses '.'",
+      "passed": true
+    },
+    {
+      "name": "duplicate restore destinations refuse before any write",
+      "passed": true
+    },
+    {
+      "name": "invalid boolean restore mode refuses",
+      "passed": true
+    },
+    {
+      "name": "empty restore body refuses",
+      "passed": true
+    },
+    {
+      "name": "symlink parent refuses without touching foreign file",
+      "passed": true
+    },
+    {
+      "name": "foreign bytes preserved",
+      "passed": true
+    },
+    {
+      "name": "dangling destination refuses",
+      "passed": true
+    },
+    {
+      "name": "parent symlink introduced after planning refuses",
+      "passed": true
+    },
+    {
+      "name": "restored generated index mutation refuses",
+      "passed": true
+    },
+    {
+      "name": "late foreign collision refuses without rollback deletion",
+      "passed": true
+    },
+    {
+      "name": "partial restore exception carries actual owned records and plan",
+      "passed": true
+    },
+    {
+      "name": "partial own output and foreign collision remain reviewable",
+      "passed": true
+    },
+    {
+      "name": "observer custody includes contracts and their approved reviews",
+      "passed": true
+    },
+    {
+      "name": "one fixed-target dependency rule binds actual source and SDK header",
+      "passed": true
+    },
+    {
+      "name": "admitted SDK alias resolves to the same physical header",
+      "passed": true
+    },
+    {
+      "name": "dependency refusal wrong target",
+      "passed": true
+    },
+    {
+      "name": "dependency refusal no source",
+      "passed": true
+    },
+    {
+      "name": "dependency refusal relative header",
+      "passed": true
+    },
+    {
+      "name": "dependency refusal duplicate header",
+      "passed": true
+    },
+    {
+      "name": "dependency refusal variable",
+      "passed": true
+    },
+    {
+      "name": "dependency refusal comment",
+      "passed": true
+    },
+    {
+      "name": "dependency refusal missing LF",
+      "passed": true
+    },
+    {
+      "name": "dependency refusal foreign header",
+      "passed": true
+    },
+    {
+      "name": "selected-tool data model verifies immutable files",
+      "passed": true
+    },
+    {
+      "name": "qualified tool data cannot silently change",
+      "passed": true
+    },
+    {
+      "name": "PATH redirection refuses even when the old selected tool survives",
+      "passed": true
+    },
+    {
+      "name": "actual helper labels pass real owned-pump validation with modeled compiler",
+      "passed": true
+    },
+    {
+      "name": "full real-pump build model creates both final helper records",
+      "passed": true
+    },
+    {
+      "name": "both helper plans produce guarded synthetic Mach-O metadata",
+      "passed": true
+    },
+    {
+      "name": "all build plans use fixed architecture strict flags and dependency output",
+      "passed": true
+    },
+    {
+      "name": "build plans never pass inherited tokens",
+      "passed": true
+    },
+    {
+      "name": "each helper retains complete source/SDK/resource dependency data",
+      "passed": true
+    },
+    {
+      "name": "helper query_identity target bytes match its retained hash",
+      "passed": true
+    },
+    {
+      "name": "helper owned_fixture target bytes match its retained hash",
+      "passed": true
+    },
+    {
+      "name": "all provider inputs and index remain separate retained roles",
+      "passed": true
+    },
+    {
+      "name": "retained selected compiler byte copy matches its admitted digest",
+      "passed": true
+    },
+    {
+      "name": "retained input file ledger verifies real bytes",
+      "passed": true
+    },
+    {
+      "name": "retained role document requires clean exact publication readback",
+      "passed": true
+    },
+    {
+      "name": "header changed between preprocessing and compile closure refuses",
+      "passed": true
+    },
+    {
+      "name": "actual compiler version output mismatch blocks helper plans",
+      "passed": true
+    },
+    {
+      "name": "post-build SDK settings mutation refuses",
+      "passed": true
+    },
+    {
+      "name": "actual unadmitted local prepare refuses before any helper build",
+      "passed": true
+    },
+    {
+      "name": "local refusal invokes no helper build",
+      "passed": true
+    },
+    {
+      "name": "prepare exception retains stage and no-product state",
+      "passed": true
+    },
+    {
+      "name": "mid-prepare failure blocks every helper build",
+      "passed": true
+    },
+    {
+      "name": "provider cohort validates before evaluating the selector",
+      "passed": true
+    },
+    {
+      "name": "restore intent precedes all created-file records",
+      "passed": true
+    },
+    {
+      "name": "mid-prepare failure reports exact active/completed stage",
+      "passed": true
+    },
+    {
+      "name": "mid-prepare propagates partial and nested restore ownership",
+      "passed": true
+    },
+    {
+      "name": "mid-prepare preserves the colliding foreign bytes",
+      "passed": true
+    },
+    {
+      "name": "owned preparatory capture retains exact stdout",
+      "passed": true
+    },
+    {
+      "name": "owned preparatory nonzero command refuses",
+      "passed": true
+    },
+    {
+      "name": "fixture opt-in stores independent exit registration before commands",
+      "passed": true
+    },
+    {
+      "name": "watched fixture protocol still binds finalized owner bytes",
+      "passed": true
+    },
+    {
+      "name": "watched fixture retains native-notice model and later reap",
+      "passed": true
+    }
+  ],
+  "native_tools_or_helpers_executed": false,
+  "C_preprocessing_executed": false,
+  "toolchain_and_build_positive_paths_modeled": true,
+  "native_live_control_executed": false,
+  "release_accepted": false
+}

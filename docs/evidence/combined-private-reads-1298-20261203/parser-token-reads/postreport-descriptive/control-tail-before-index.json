@@ -1,0 +1,32 @@
+{
+  "native_controller.py": {
+    "retained_as": "native-controller.before-control-tail.py.txt",
+    "sha256": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+    "bytes": 83941
+  },
+  "control-integration-source-delta.json": {
+    "retained_as": "control-tail-before.control-integration-source-delta.json.txt",
+    "sha256": "1878112fc7b90ddad5b6429dcc5d6e3b4062aca0a4183152b987e4b3fb8944bf",
+    "bytes": 81655
+  },
+  "control-integration-source-pins.json": {
+    "retained_as": "control-tail-before.control-integration-source-pins.json.txt",
+    "sha256": "d8eec58bca9f1fc8fb9930f03d8c6e0bd116a605a2bae95f44bbb8ebcc9a8923",
+    "bytes": 5585
+  },
+  "check_control_integration.py": {
+    "retained_as": "control-tail-before.check_control_integration.py.txt",
+    "sha256": "6325cb9dcf66e817cb261184254bde175fc7f0aa1c2984c06fd62b9143539539",
+    "bytes": 18339
+  },
+  "check_observer_bootstrap.py": {
+    "retained_as": "control-tail-before.check_observer_bootstrap.py.txt",
+    "sha256": "977a355518c37b028a6b64bad17be2ea35a1cec0f57f02072d3a862e51c34869",
+    "bytes": 32617
+  },
+  "check_main_git_context.py": {
+    "retained_as": "control-tail-before.check_main_git_context.py.txt",
+    "sha256": "a178995f474d6480881bdc811ecd1c21e96fe36706a096ec31c89c9f389f882e",
+    "bytes": 24271
+  }
+}

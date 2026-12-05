@@ -1,0 +1,676 @@
+{
+  "kind": "control_tail_source_data_replay",
+  "at": "2026-12-05T01:43:06.392083+00:00",
+  "source_sha256": {
+    "native_controller.py": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+    "control-integration-source-delta.json": "0a3d6aba923580d52cad6ec68b32a9f8bf39134a78fc589bc4bd5adf69efa710",
+    "control-integration-source-pins.json": "9aef26c3bfb17fdd42a6fcfdde4b6c37b285f44fb034dc7f0741ef70133c737d",
+    "check_control_tail.py": "9d26feda50ea8802004fd36ca0ab7662832dcf803bf74155e17c4c961e957640",
+    "check_native_live_control.py": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7",
+    "check_native_identity_controls.py": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e",
+    "check_native_alarm_control.py": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a",
+    "check_native_forced_control.py": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54",
+    "check_native_held_writer.py": "c4b30d2aa6ce79642f3bdcb8fb7d79c41ccfcd7b3c9a00b9171e257a5b629370",
+    "check_control_integration.py": "3848200ceade45857ca3adce35be98324486659c749f444235065601584f4334",
+    "check_control_report_data.py": "e22698543d7d91a682dc5e0c2a0dc79f8ffcec30378bd744988e269f9ddb5d13",
+    "check_held_data.py": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90",
+    "check_held_gates.py": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853",
+    "check_native_controller.py": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "check_observer_bootstrap.py": "7627870b9b326765957d5e8231cc474b9789fedec9bd26d3c7759f5db2cecab9",
+    "check_main_git_context.py": "60bd1c577774f2983c613682d48594d7f6bb59ce3dd4ae55ba76cafe3e479139",
+    "check_observer_run.py": "09344f18019b839a33181e9231bf5b89d18ce3a3c39f907fae866249b8cee51f"
+  },
+  "sources_unchanged": true,
+  "runs": [
+    {
+      "label": "315-check_control_tail",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_tail.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.826674295996781,
+      "count": 189,
+      "stdout_sha256": "caf9d740a353e900b02f053ca54ab714f92a5aa0bfa0222008c988a2ff454260",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_native_live_control",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_live_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5757383669842966,
+      "count": 47,
+      "stdout_sha256": "705f995d51e04020ed4b784c9646c5a2cdc1a85fe4c16e5547b55ec5c7a9b91a",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_native_identity_controls",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_identity_controls.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.83251386199845,
+      "count": 1407,
+      "stdout_sha256": "9c8dde689dbdf1099bcfa81bdca8aa758a47bd301a22def3141301a952e82e4b",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_native_alarm_control",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_alarm_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.3237753900175449,
+      "count": 269,
+      "stdout_sha256": "ee743308bfbe6c40c49bf9bb4c05ceba27b81c74b9ce5bd1a613a4625760ee5f",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_native_forced_control",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_forced_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.25201006399584,
+      "count": 569,
+      "stdout_sha256": "6a10a6f28b3596297beaefde15a2613108f6a7e105491943973fa670382a76a8",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_native_held_writer",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_held_writer.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.827304883976467,
+      "count": 408,
+      "stdout_sha256": "3b04ea90a74f4c454ae76fac29b8411eb88247385d7a45d0f7424a623d1ddf72",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_control_integration",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.2706154900079127,
+      "count": 153,
+      "stdout_sha256": "bf2266f403b29af286c7c90deeeb8062f7acc8b7b348748b32ac5992fac450c6",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_control_report_data",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_report_data.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3319896179891657,
+      "count": 51,
+      "stdout_sha256": "529ab670d6c5dcfed0de132d9a5261f7533630f4ee5ce356de5daa21ee899ff5",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_held_data",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_held_data.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.2608259789994918,
+      "count": 84,
+      "stdout_sha256": "b9ada114e99dee8b2b626fa8a03033493b67e47b42e16aa09bed669de54306ab",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_held_gates",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_held_gates.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7410616129927803,
+      "count": 103,
+      "stdout_sha256": "98231d8cdaedce983eff3cad0e1011da3b9b37740fb830249cf5a7fe6817f46f",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_native_controller",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.33369379601208493,
+      "count": 66,
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_observer_bootstrap",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_bootstrap.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4216871669923421,
+      "count": 365,
+      "stdout_sha256": "7ac1287e1eca1423d7002b9f378f59b33e58e5a3730bff68ea322d35a40e6e73",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_main_git_context",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py"
+      ],
+      "exit_code": 0,
+      "seconds": 13.02296598799876,
+      "count": 158,
+      "stdout_sha256": "8cdff4197c3b52b61240cdef33443ada5ebe7d31529fa4461f706f4e1c3bced0",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_observer_run",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "exit_code": 0,
+      "seconds": 86.23660790998838,
+      "count": 974,
+      "stdout_sha256": "c5f5b9471ab673552b9d57f0d618a4df413de9badba80009e16a59adbc6be6f7",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_control_tail",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_tail.py"
+      ],
+      "exit_code": 0,
+      "seconds": 4.687379516981309,
+      "count": 189,
+      "stdout_sha256": "caf9d740a353e900b02f053ca54ab714f92a5aa0bfa0222008c988a2ff454260",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_native_live_control",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_live_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7072140930104069,
+      "count": 47,
+      "stdout_sha256": "705f995d51e04020ed4b784c9646c5a2cdc1a85fe4c16e5547b55ec5c7a9b91a",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_native_identity_controls",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_identity_controls.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0034798439883161,
+      "count": 1407,
+      "stdout_sha256": "9c8dde689dbdf1099bcfa81bdca8aa758a47bd301a22def3141301a952e82e4b",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_native_alarm_control",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_alarm_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6177134120080154,
+      "count": 269,
+      "stdout_sha256": "ee743308bfbe6c40c49bf9bb4c05ceba27b81c74b9ce5bd1a613a4625760ee5f",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_native_forced_control",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_forced_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.553022851003334,
+      "count": 569,
+      "stdout_sha256": "6a10a6f28b3596297beaefde15a2613108f6a7e105491943973fa670382a76a8",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_native_held_writer",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_held_writer.py"
+      ],
+      "exit_code": 0,
+      "seconds": 8.865675120992819,
+      "count": 408,
+      "stdout_sha256": "3b04ea90a74f4c454ae76fac29b8411eb88247385d7a45d0f7424a623d1ddf72",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_control_integration",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.018124211987015,
+      "count": 153,
+      "stdout_sha256": "bf2266f403b29af286c7c90deeeb8062f7acc8b7b348748b32ac5992fac450c6",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_control_report_data",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_report_data.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.24609510198934004,
+      "count": 51,
+      "stdout_sha256": "529ab670d6c5dcfed0de132d9a5261f7533630f4ee5ce356de5daa21ee899ff5",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_held_data",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_held_data.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.4393979359883815,
+      "count": 84,
+      "stdout_sha256": "b9ada114e99dee8b2b626fa8a03033493b67e47b42e16aa09bed669de54306ab",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_held_gates",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_held_gates.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6911343479878269,
+      "count": 103,
+      "stdout_sha256": "98231d8cdaedce983eff3cad0e1011da3b9b37740fb830249cf5a7fe6817f46f",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_native_controller",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7367763539950829,
+      "count": 66,
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_observer_bootstrap",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_bootstrap.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.41995263198623434,
+      "count": 365,
+      "stdout_sha256": "66790dff1826dc14eb4b5e643f5a87da933ec71013434cb047ddffb5df74144b",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_main_git_context",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py"
+      ],
+      "exit_code": 0,
+      "seconds": 11.544460787001299,
+      "count": 158,
+      "stdout_sha256": "8cdff4197c3b52b61240cdef33443ada5ebe7d31529fa4461f706f4e1c3bced0",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_observer_run",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "exit_code": 0,
+      "seconds": 78.51203492100467,
+      "count": 974,
+      "stdout_sha256": "c5f5b9471ab673552b9d57f0d618a4df413de9badba80009e16a59adbc6be6f7",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_control_tail",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_tail.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.493009755999083,
+      "count": 189,
+      "stdout_sha256": "caf9d740a353e900b02f053ca54ab714f92a5aa0bfa0222008c988a2ff454260",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_native_live_control",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_live_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7561987779918127,
+      "count": 47,
+      "stdout_sha256": "705f995d51e04020ed4b784c9646c5a2cdc1a85fe4c16e5547b55ec5c7a9b91a",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_native_identity_controls",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_identity_controls.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0598969720012974,
+      "count": 1407,
+      "stdout_sha256": "9c8dde689dbdf1099bcfa81bdca8aa758a47bd301a22def3141301a952e82e4b",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_native_alarm_control",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_alarm_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.42749465702218,
+      "count": 269,
+      "stdout_sha256": "ee743308bfbe6c40c49bf9bb4c05ceba27b81c74b9ce5bd1a613a4625760ee5f",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_native_forced_control",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_forced_control.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.431672404985875,
+      "count": 569,
+      "stdout_sha256": "6a10a6f28b3596297beaefde15a2613108f6a7e105491943973fa670382a76a8",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_native_held_writer",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_held_writer.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.582690545998048,
+      "count": 408,
+      "stdout_sha256": "3b04ea90a74f4c454ae76fac29b8411eb88247385d7a45d0f7424a623d1ddf72",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_control_integration",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.089734828012297,
+      "count": 153,
+      "stdout_sha256": "bf2266f403b29af286c7c90deeeb8062f7acc8b7b348748b32ac5992fac450c6",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_control_report_data",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_report_data.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.48087131200009026,
+      "count": 51,
+      "stdout_sha256": "529ab670d6c5dcfed0de132d9a5261f7533630f4ee5ce356de5daa21ee899ff5",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_held_data",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_held_data.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.4589855869999155,
+      "count": 84,
+      "stdout_sha256": "b9ada114e99dee8b2b626fa8a03033493b67e47b42e16aa09bed669de54306ab",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_held_gates",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_held_gates.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0284758449997753,
+      "count": 103,
+      "stdout_sha256": "98231d8cdaedce983eff3cad0e1011da3b9b37740fb830249cf5a7fe6817f46f",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_native_controller",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5453509039944038,
+      "count": 66,
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_observer_bootstrap",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_bootstrap.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.24470442699384876,
+      "count": 5,
+      "stdout_sha256": "5c65596a4a9952d4258b061d87fcaeafdeeb726c79af1798d9567bb94cddf214",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_main_git_context",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2794624259986449,
+      "count": 1,
+      "stdout_sha256": "8e11a6efd82ba800cfe49ee9a765b5201162e56bab80b9bce279c9844693bcec",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_observer_run",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2347733550122939,
+      "count": 1,
+      "stdout_sha256": "cd135e2d1071225fd78bc587ba67d9e66e162cf03e03ae72d33c56a9baaa9963",
+      "stderr_bytes": 0
+    }
+  ],
+  "total_checks": 13039,
+  "temporary_backend": "bounded POSIX model working files on tmpfs",
+  "temporary_root_removed": true,
+  "native": false,
+  "whole_main": false,
+  "release": false
+}

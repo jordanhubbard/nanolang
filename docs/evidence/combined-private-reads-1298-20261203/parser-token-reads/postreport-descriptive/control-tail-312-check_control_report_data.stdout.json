@@ -1,0 +1,216 @@
+{
+  "kind": "control_report_metadata_and_death_inverse",
+  "count": 51,
+  "controls": [
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "exact modeled forced fixture command write",
+      "passed": true
+    },
+    {
+      "name": "forced owner closes None",
+      "passed": true
+    },
+    {
+      "name": "forced cleanup proves subsequent identity/progress data",
+      "passed": true
+    },
+    {
+      "name": "only one sampler SIGKILL action",
+      "passed": true
+    },
+    {
+      "name": "sampler exact forced returncode",
+      "passed": true
+    },
+    {
+      "name": "strict forced refusal is exact",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes exactly once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no cleanup action on expected path",
+      "passed": true
+    },
+    {
+      "name": "original target command sequence",
+      "passed": true
+    },
+    {
+      "name": "all three live query packets remain bound",
+      "passed": true
+    },
+    {
+      "name": "fixture binds canonical owner custody",
+      "passed": true
+    },
+    {
+      "name": "sampler independently binds retained bytes",
+      "passed": true
+    },
+    {
+      "name": "report mode bound",
+      "passed": true
+    },
+    {
+      "name": "report remains forensic",
+      "passed": true
+    },
+    {
+      "name": "prepared context compared twice",
+      "passed": true
+    },
+    {
+      "name": "exact forced record schema",
+      "passed": true
+    },
+    {
+      "name": "no attach/suspension claim",
+      "passed": true
+    },
+    {
+      "name": "no physical kill causation claim",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "death baseline exact SHA256",
+      "passed": true
+    },
+    {
+      "name": "death baseline exact Git blob identity",
+      "passed": true
+    },
+    {
+      "name": "death inverse exact replacement anchor 0",
+      "passed": true
+    },
+    {
+      "name": "death inverse exact replacement anchor 1",
+      "passed": true
+    },
+    {
+      "name": "death inverse exact replacement anchor 2",
+      "passed": true
+    },
+    {
+      "name": "complete death source inverse preserves all prior bytes",
+      "passed": true
+    },
+    {
+      "name": "forced report refuses oversized",
+      "passed": true
+    },
+    {
+      "name": "forced report refuses hardlinked",
+      "passed": true
+    },
+    {
+      "name": "forced report refuses directory",
+      "passed": true
+    },
+    {
+      "name": "forced report refuses fifo",
+      "passed": true
+    },
+    {
+      "name": "present-to-ENOENT is a refusal, not absence",
+      "passed": true
+    },
+    {
+      "name": "raced report retains unclassified state",
+      "passed": true
+    },
+    {
+      "name": "isolated metadata baseline binds real status bytes",
+      "passed": true
+    },
+    {
+      "name": "explicit metadata refuses duplicate sampler",
+      "passed": true
+    },
+    {
+      "name": "explicit metadata refuses missing query",
+      "passed": true
+    },
+    {
+      "name": "explicit metadata refuses wrong label",
+      "passed": true
+    },
+    {
+      "name": "explicit metadata refuses non-sampler callback",
+      "passed": true
+    },
+    {
+      "name": "explicit metadata refuses sampler exit refusal",
+      "passed": true
+    },
+    {
+      "name": "explicit metadata refuses bool-as-int pid",
+      "passed": true
+    },
+    {
+      "name": "explicit metadata refuses bool-as-int returncode",
+      "passed": true
+    },
+    {
+      "name": "explicit metadata refuses bool-as-int terminal_ns",
+      "passed": true
+    }
+  ],
+  "real_pipe_owner_IO_for_supporting_body": true,
+  "all_native_processes_queries_signals_queues_modeled": true,
+  "isolated_metadata_stubs_owner_check_and_changes_trusted_record_values": true,
+  "native_execution": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}

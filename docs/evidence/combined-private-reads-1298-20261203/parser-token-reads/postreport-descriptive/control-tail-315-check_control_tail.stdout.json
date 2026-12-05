@@ -1,0 +1,1025 @@
+{
+  "kind": "control_tail_actual_function_pipe_models",
+  "count": 189,
+  "controls": [
+    {
+      "name": "unique post-finalizer guard live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "exact cached-state guard live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "final query inside guard live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "unique post-finalizer guard identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "exact cached-state guard identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "final query inside guard identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "unique post-finalizer guard alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "exact cached-state guard alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "final query inside guard alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "unique post-finalizer guard forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "exact cached-state guard forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "final query inside guard forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "unique post-finalizer guard held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "exact cached-state guard held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "final query inside guard held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "all five functions audited",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call live unclosed primary-mid before",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed live unclosed primary-mid before",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing live unclosed primary-mid before",
+      "passed": true
+    },
+    {
+      "name": "historical forbidden call reproduced live unclosed primary-mid before",
+      "passed": true
+    },
+    {
+      "name": "historical exact strong type live unclosed primary-mid before",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call live closed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed live closed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing live closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy final prepared check retained live closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy result retained live closed None after",
+      "passed": true
+    },
+    {
+      "name": "actual model-return shape accepted by run validator live closed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call live unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed live unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing live unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed live unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent live unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained live unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed no-primary exact type live unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed actual owner retained live unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call live pending None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed live pending None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing live pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed live pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent live pending None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained live pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending exact cancellation live pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending owner already closed live pending None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call wrong-parent closed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed wrong-parent closed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing wrong-parent closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy final prepared check retained wrong-parent closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy result retained wrong-parent closed None after",
+      "passed": true
+    },
+    {
+      "name": "actual model-return shape accepted by run validator wrong-parent closed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call wrong-parent unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed wrong-parent unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing wrong-parent unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed wrong-parent unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent wrong-parent unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained wrong-parent unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed no-primary exact type wrong-parent unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed actual owner retained wrong-parent unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call wrong-parent pending None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed wrong-parent pending None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing wrong-parent pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed wrong-parent pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent wrong-parent pending None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained wrong-parent pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending exact cancellation wrong-parent pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending owner already closed wrong-parent pending None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call nonfatal closed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed nonfatal closed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing nonfatal closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy final prepared check retained nonfatal closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy result retained nonfatal closed None after",
+      "passed": true
+    },
+    {
+      "name": "actual model-return shape accepted by run validator nonfatal closed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call nonfatal unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed nonfatal unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing nonfatal unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed nonfatal unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent nonfatal unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained nonfatal unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed no-primary exact type nonfatal unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed actual owner retained nonfatal unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call nonfatal pending None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed nonfatal pending None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing nonfatal pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed nonfatal pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent nonfatal pending None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained nonfatal pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending exact cancellation nonfatal pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending owner already closed nonfatal pending None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call alarm closed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed alarm closed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing alarm closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy final prepared check retained alarm closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy result retained alarm closed None after",
+      "passed": true
+    },
+    {
+      "name": "actual model-return shape accepted by run validator alarm closed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call alarm unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed alarm unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing alarm unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed alarm unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent alarm unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained alarm unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed no-primary exact type alarm unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed actual owner retained alarm unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call alarm pending None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed alarm pending None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing alarm pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed alarm pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent alarm pending None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained alarm pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending exact cancellation alarm pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending owner already closed alarm pending None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call forced closed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed forced closed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing forced closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy final prepared check retained forced closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy result retained forced closed None after",
+      "passed": true
+    },
+    {
+      "name": "actual model-return shape accepted by run validator forced closed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call forced unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed forced unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing forced unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed forced unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent forced unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained forced unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed no-primary exact type forced unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed actual owner retained forced unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call forced pending None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed forced pending None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing forced pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed forced pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent forced pending None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained forced pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending exact cancellation forced pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending owner already closed forced pending None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call held-writer closed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed held-writer closed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing held-writer closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy final prepared check retained held-writer closed None after",
+      "passed": true
+    },
+    {
+      "name": "healthy result retained held-writer closed None after",
+      "passed": true
+    },
+    {
+      "name": "actual model-return shape accepted by run validator held-writer closed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call held-writer unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed held-writer unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing held-writer unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed held-writer unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent held-writer unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained held-writer unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed no-primary exact type held-writer unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "unclosed actual owner retained held-writer unclosed None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call held-writer pending None after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed held-writer pending None after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing held-writer pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed held-writer pending None after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent held-writer pending None after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained held-writer pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending exact cancellation held-writer pending None after",
+      "passed": true
+    },
+    {
+      "name": "pending owner already closed held-writer pending None after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "prior strong sampler exact type live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "prior strong actual owner live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "original primary exact text live closed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "prior strong sampler exact type live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "prior strong actual owner live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "original cancellation exact type live closed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "prior strong sampler exact type live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "prior strong actual owner live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "original primary exact text live unclosed primary-mid after",
+      "passed": true
+    },
+    {
+      "name": "one initial prepared call live unclosed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "owner concrete and finally closed live unclosed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "existing model assertions remain passing live unclosed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "aborted final prepared check suppressed live unclosed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "aborted result absent live unclosed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "actual error custody retained live unclosed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "prior strong sampler exact type live unclosed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "prior strong actual owner live unclosed cancel-mid after",
+      "passed": true
+    },
+    {
+      "name": "original cancellation exact type live unclosed cancel-mid after",
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "label": "live",
+      "mode": "unclosed",
+      "failure": "primary-mid",
+      "historical": true,
+      "existing_assertions": 9,
+      "final_prepared_calls": 1,
+      "error_type": "LiveSamplerUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "live",
+      "mode": "closed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 14,
+      "final_prepared_calls": 1,
+      "error_type": null,
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "live",
+      "mode": "unclosed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 0,
+      "final_prepared_calls": 0,
+      "error_type": "ControlUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "live",
+      "mode": "pending",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 0,
+      "final_prepared_calls": 0,
+      "error_type": "ControllerInterrupted",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "wrong-parent",
+      "mode": "closed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 33,
+      "final_prepared_calls": 1,
+      "error_type": null,
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "wrong-parent",
+      "mode": "unclosed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 10,
+      "final_prepared_calls": 0,
+      "error_type": "ControlUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "wrong-parent",
+      "mode": "pending",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 10,
+      "final_prepared_calls": 0,
+      "error_type": "ControllerInterrupted",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "nonfatal",
+      "mode": "closed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 31,
+      "final_prepared_calls": 1,
+      "error_type": null,
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "nonfatal",
+      "mode": "unclosed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 9,
+      "final_prepared_calls": 0,
+      "error_type": "ControlUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "nonfatal",
+      "mode": "pending",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 9,
+      "final_prepared_calls": 0,
+      "error_type": "ControllerInterrupted",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "alarm",
+      "mode": "closed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 34,
+      "final_prepared_calls": 1,
+      "error_type": null,
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "alarm",
+      "mode": "unclosed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 6,
+      "final_prepared_calls": 0,
+      "error_type": "ControlUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "alarm",
+      "mode": "pending",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 6,
+      "final_prepared_calls": 0,
+      "error_type": "ControllerInterrupted",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "forced",
+      "mode": "closed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 30,
+      "final_prepared_calls": 1,
+      "error_type": null,
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "forced",
+      "mode": "unclosed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 6,
+      "final_prepared_calls": 0,
+      "error_type": "ControlUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "forced",
+      "mode": "pending",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 6,
+      "final_prepared_calls": 0,
+      "error_type": "ControllerInterrupted",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "held-writer",
+      "mode": "closed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 29,
+      "final_prepared_calls": 1,
+      "error_type": null,
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "held-writer",
+      "mode": "unclosed",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 3,
+      "final_prepared_calls": 0,
+      "error_type": "UnclosedOwnership",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "held-writer",
+      "mode": "pending",
+      "failure": null,
+      "historical": false,
+      "existing_assertions": 3,
+      "final_prepared_calls": 0,
+      "error_type": "ControllerInterrupted",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "live",
+      "mode": "closed",
+      "failure": "primary-mid",
+      "historical": false,
+      "existing_assertions": 9,
+      "final_prepared_calls": 0,
+      "error_type": "LiveSamplerUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "live",
+      "mode": "closed",
+      "failure": "cancel-mid",
+      "historical": false,
+      "existing_assertions": 10,
+      "final_prepared_calls": 0,
+      "error_type": "LiveSamplerUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "live",
+      "mode": "unclosed",
+      "failure": "primary-mid",
+      "historical": false,
+      "existing_assertions": 9,
+      "final_prepared_calls": 0,
+      "error_type": "LiveSamplerUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    },
+    {
+      "label": "live",
+      "mode": "unclosed",
+      "failure": "cancel-mid",
+      "historical": false,
+      "existing_assertions": 10,
+      "final_prepared_calls": 0,
+      "error_type": "LiveSamplerUnresolved",
+      "actual_control_body_executed": true,
+      "simulated_owner_closed": true
+    }
+  ],
+  "native_controller_sha256": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+  "pre_edit_native_sha256": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+  "prepared_context_stubbed": true,
+  "real_control_data_and_readers_executed": true,
+  "all_processes_queues_signals_modeled": true,
+  "actual_Git_or_native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

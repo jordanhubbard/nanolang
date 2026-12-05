@@ -1,0 +1,426 @@
+{
+  "kind": "held_integration_source_and_specific_refusals",
+  "count": 103,
+  "controls": [
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "exact held command-pipe bytes",
+      "passed": true
+    },
+    {
+      "name": "held owner closes None",
+      "passed": true
+    },
+    {
+      "name": "actual public tick produces exact two refusal entries",
+      "passed": true
+    },
+    {
+      "name": "no ordinary Popen poll before group cleanup",
+      "passed": true
+    },
+    {
+      "name": "single reserved group action",
+      "passed": true
+    },
+    {
+      "name": "controlled parent reaps exit0 after forced group cleanup",
+      "passed": true
+    },
+    {
+      "name": "held expected lifecycle and refusal bind",
+      "passed": true
+    },
+    {
+      "name": "native notice is retained independently",
+      "passed": true
+    },
+    {
+      "name": "fixed observed drain deadline",
+      "passed": true
+    },
+    {
+      "name": "all retained bytes/protocol/queries bind",
+      "passed": true
+    },
+    {
+      "name": "finish_owned closes once",
+      "passed": true
+    },
+    {
+      "name": "finish_owned sends no extra expected cleanup",
+      "passed": true
+    },
+    {
+      "name": "expected absence attempt count",
+      "passed": true
+    },
+    {
+      "name": "named zombie outcome never relabeled complete",
+      "passed": true
+    },
+    {
+      "name": "all non-held queries have no exit refusals",
+      "passed": true
+    },
+    {
+      "name": "exact guard schema",
+      "passed": true
+    },
+    {
+      "name": "reserved leader lookup fallback explicit",
+      "passed": true
+    },
+    {
+      "name": "prepared context checked before/after",
+      "passed": true
+    },
+    {
+      "name": "false claim descriptive_raw_report_valid",
+      "passed": true
+    },
+    {
+      "name": "false claim kill_causation_established",
+      "passed": true
+    },
+    {
+      "name": "false claim kernel_delivery_bound_established",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_interior_postreport",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cleanup_cost",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_cpu_attribution",
+      "passed": true
+    },
+    {
+      "name": "false claim accepted_speedup",
+      "passed": true
+    },
+    {
+      "name": "false claim original_gate_passed",
+      "passed": true
+    },
+    {
+      "name": "false claim adopted",
+      "passed": true
+    },
+    {
+      "name": "false claim release_accepted",
+      "passed": true
+    },
+    {
+      "name": "reviewed token and byte source pins agree",
+      "passed": true
+    },
+    {
+      "name": "actual C source satisfies reviewed tokens/order",
+      "passed": true
+    },
+    {
+      "name": "token pin claims no native semantics",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source comment replaces alarm",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses comment replaces alarm",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source comment replaces bound",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses comment replaces bound",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source dead code wraps alarm",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses dead code wraps alarm",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source restored poll call",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses restored poll call",
+      "passed": true
+    },
+    {
+      "name": "isolated structure guard with deliberately replaced token pin restored poll call",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source restored POLLIN",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses restored POLLIN",
+      "passed": true
+    },
+    {
+      "name": "isolated structure guard with deliberately replaced token pin restored POLLIN",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source restored read deadline",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses restored read deadline",
+      "passed": true
+    },
+    {
+      "name": "isolated structure guard with deliberately replaced token pin restored read deadline",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source whitespace around exec",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses whitespace around exec",
+      "passed": true
+    },
+    {
+      "name": "isolated structure guard with deliberately replaced token pin whitespace around exec",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source wrong printed clock",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses wrong printed clock",
+      "passed": true
+    },
+    {
+      "name": "isolated structure guard with deliberately replaced token pin wrong printed clock",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source reordered alarm",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses reordered alarm",
+      "passed": true
+    },
+    {
+      "name": "isolated structure guard with deliberately replaced token pin reordered alarm",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source wrong default handler",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses wrong default handler",
+      "passed": true
+    },
+    {
+      "name": "isolated structure guard with deliberately replaced token pin wrong default handler",
+      "passed": true
+    },
+    {
+      "name": "C corruption changes actual source shifted x clock",
+      "passed": true
+    },
+    {
+      "name": "reviewed C token pin refuses shifted x clock",
+      "passed": true
+    },
+    {
+      "name": "isolated structure guard with deliberately replaced token pin shifted x clock",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses unknown byte",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses nonASCII",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses open comment",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses open string",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses bad escape",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses literal newline",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses line continuation",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses embedded directive",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses continued line comment",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses trigraph continuation",
+      "passed": true
+    },
+    {
+      "name": "C lexer refuses directive multiline comment",
+      "passed": true
+    },
+    {
+      "name": "preprocessor newline is retained",
+      "passed": true
+    },
+    {
+      "name": "ordinary comments preserve token identity",
+      "passed": true
+    },
+    {
+      "name": "literal comment text remains a literal",
+      "passed": true
+    },
+    {
+      "name": "exact two-definition native tail validates",
+      "passed": true
+    },
+    {
+      "name": "native inverse refuses appended assignment",
+      "passed": true
+    },
+    {
+      "name": "native inverse refuses appended definition",
+      "passed": true
+    },
+    {
+      "name": "native inverse refuses duplicate marker",
+      "passed": true
+    },
+    {
+      "name": "native inverse refuses duplicate held function",
+      "passed": true
+    },
+    {
+      "name": "native inverse refuses after final return",
+      "passed": true
+    },
+    {
+      "name": "native inverse refuses changed tail",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal missing freeze key",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal nonobject freeze",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal nonlist refusals",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal nonobject refusal",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal missing refusal stamp",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal bool refusal stamp",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal string refusal stamp",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal reversed refusal stamp",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal wrong refusal text",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal extra refusal",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal reordered refusal",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal late slot start",
+      "passed": true
+    },
+    {
+      "name": "typed held record refusal slot overrun",
+      "passed": true
+    },
+    {
+      "name": "fixed cleanup deadline clips a nominally valid100ms slot",
+      "passed": true
+    },
+    {
+      "name": "actual lifecycle baseline binds",
+      "passed": true
+    },
+    {
+      "name": "specific lifecycle window refusal early pre query",
+      "passed": true
+    },
+    {
+      "name": "specific lifecycle window refusal late pre query",
+      "passed": true
+    },
+    {
+      "name": "specific lifecycle window refusal early detached query",
+      "passed": true
+    },
+    {
+      "name": "specific lifecycle window refusal late detached query",
+      "passed": true
+    },
+    {
+      "name": "specific one-second intent-to-notice refusal",
+      "passed": true
+    }
+  ],
+  "real_pipe_owner_IO": true,
+  "all_native_processes_queries_queues_signals_modeled": true,
+  "isolated_structure_cases_deliberately_replace_trusted_token_pin": true,
+  "native_execution": false,
+  "C_preprocessing": false,
+  "C_compilation": false,
+  "native_controls_qualified": false,
+  "release_accepted": false
+}

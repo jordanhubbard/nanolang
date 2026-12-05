@@ -285,7 +285,8 @@ def real_graph_and_fatal_controls():
     audit=json.loads((BASE/'bootstrap-entry-before-import-audit.json').read_bytes())
     with tempfile.TemporaryDirectory() as directory:
         manifest=Path(directory)/'actual-manifest.json'
-        document=dict(schema=1,entry=h.ENTRY,python_files=sorted(audit['aliases']),files=audit['files'])
+        document=dict(schema=1,entry=h.ENTRY,python_files=sorted(audit['aliases']),
+            files={name:dict(bytes=len((BASE/name).read_bytes()),sha256=h.sha((BASE/name).read_bytes())) for name in audit['files']})
         raw=(json.dumps(document,sort_keys=True)+'\n').encode();manifest.write_bytes(raw)
         bundle=h.VerifiedBundle(BASE,manifest,h.sha(raw))
         with patch.object(subprocess,'Popen',side_effect=AssertionError('I forbid a real launch during import.')) as launch:

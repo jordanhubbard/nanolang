@@ -1,0 +1,41 @@
+{
+  "kind": "verified_observer_bootstrap_source_data_controls",
+  "mode": "optimized-admission-refusal-only",
+  "count": 5,
+  "controls": [
+    {
+      "name": "actual optimized startup exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "actual optimized startup intended cause",
+      "passed": true
+    },
+    {
+      "name": "optimized context stops before file reads exact refusal type",
+      "passed": true
+    },
+    {
+      "name": "optimized context stops before file reads intended cause",
+      "passed": true
+    },
+    {
+      "name": "optimized refusal opens no root descriptor",
+      "passed": true
+    }
+  ],
+  "actual_python_version": "3.15.2",
+  "actual_startup_flags": {
+    "isolated": 1,
+    "no_site": 1,
+    "dont_write_bytecode": 1,
+    "optimize": 1
+  },
+  "existing_native_runtime_unchanged": true,
+  "actual_controller_import_only": true,
+  "all_owner_instances_and_process_exit_modeled": true,
+  "no_actual_os_exit": true,
+  "native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

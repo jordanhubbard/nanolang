@@ -1,0 +1,51 @@
+{
+  "kind": "control_tail_exact_Git_inverse_and_assertion_custody",
+  "checkpoint": "8d4f0bea9c174e4f993db0eaee6d0fecc92a2686",
+  "pre_native_sha256": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+  "pre_native_git_blob": "590da83bcbdb018a567bb0303e431e1f9ab00a1f",
+  "post_native_sha256": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+  "five_exact_guard_edits_and_live_indent_only": true,
+  "old19before_values_and15unrelated_operations_unchanged": true,
+  "new_held_operation_exact": true,
+  "full_fc4_inverse_and_Git_blob_checked": true,
+  "all20pins_recomputed": true,
+  "mechanical_goldens_checked": true,
+  "original_tests": {
+    "check_control_integration.py": {
+      "sha256": "3848200ceade45857ca3adce35be98324486659c749f444235065601584f4334",
+      "all_prior_assertion_refusal_case_call_ASTs_present": true
+    },
+    "check_observer_bootstrap.py": {
+      "sha256": "7627870b9b326765957d5e8231cc474b9789fedec9bd26d3c7759f5db2cecab9",
+      "all_prior_assertion_refusal_case_call_ASTs_present": true
+    },
+    "check_main_git_context.py": {
+      "sha256": "60bd1c577774f2983c613682d48594d7f6bb59ce3dd4ae55ba76cafe3e479139",
+      "all_prior_assertion_refusal_case_call_ASTs_present": true
+    }
+  },
+  "modified_old_paths": [
+    "docs/ROADMAP.md",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_control_integration.py",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_bootstrap.py",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control-integration-source-delta.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/control-integration-source-pins.json",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py"
+  ],
+  "source_sha256": {
+    "native_controller.py": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+    "check_control_tail.py": "9d26feda50ea8802004fd36ca0ab7662832dcf803bf74155e17c4c961e957640",
+    "control-integration-source-delta.json": "0a3d6aba923580d52cad6ec68b32a9f8bf39134a78fc589bc4bd5adf69efa710",
+    "control-integration-source-pins.json": "9aef26c3bfb17fdd42a6fcfdde4b6c37b285f44fb034dc7f0741ef70133c737d",
+    "check_control_integration.py": "3848200ceade45857ca3adce35be98324486659c749f444235065601584f4334",
+    "check_observer_bootstrap.py": "7627870b9b326765957d5e8231cc474b9789fedec9bd26d3c7759f5db2cecab9",
+    "check_main_git_context.py": "60bd1c577774f2983c613682d48594d7f6bb59ce3dd4ae55ba76cafe3e479139"
+  },
+  "other_runtime_and_C_unchanged": true,
+  "six_exec_pins_and_native207_unchanged": true,
+  "puck_unchanged": true,
+  "native": false,
+  "whole_main": false,
+  "release": false
+}
