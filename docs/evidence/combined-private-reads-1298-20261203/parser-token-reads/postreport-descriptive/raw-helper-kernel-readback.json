@@ -1,0 +1,577 @@
+{
+  "kind": "independent_single_helper_capture_readback",
+  "count": 140,
+  "checks": [
+    {
+      "name": "free evidence inodes",
+      "passed": true
+    },
+    {
+      "name": "four exact modes",
+      "passed": true
+    },
+    {
+      "name": "actual output 315",
+      "passed": true
+    },
+    {
+      "name": "318 actual controls 315",
+      "passed": true
+    },
+    {
+      "name": "IO model boundary 315",
+      "passed": true
+    },
+    {
+      "name": "original serializer source hashes 315",
+      "passed": true
+    },
+    {
+      "name": "actual output 312",
+      "passed": true
+    },
+    {
+      "name": "318 actual controls 312",
+      "passed": true
+    },
+    {
+      "name": "IO model boundary 312",
+      "passed": true
+    },
+    {
+      "name": "original serializer source hashes 312",
+      "passed": true
+    },
+    {
+      "name": "actual output 315-opt",
+      "passed": true
+    },
+    {
+      "name": "318 actual controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "IO model boundary 315-opt",
+      "passed": true
+    },
+    {
+      "name": "original serializer source hashes 315-opt",
+      "passed": true
+    },
+    {
+      "name": "actual output 312-opt",
+      "passed": true
+    },
+    {
+      "name": "318 actual controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "IO model boundary 312-opt",
+      "passed": true
+    },
+    {
+      "name": "original serializer source hashes 312-opt",
+      "passed": true
+    },
+    {
+      "name": "four complete outputs identical",
+      "passed": true
+    },
+    {
+      "name": "final control sum",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged reader_helper_capture.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged check_raw_helper_capture.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged raw-helper-capture-model.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged raw-helper-capture-schema.json",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged raw-helper-capture-contract.md",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged raw-helper-capture-design-followup.md",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged raw-helper-capture-kernel-plan.md",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged reader_git_tree.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged helper_command_deadline.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "replayed source unchanged native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review current-postreport-raw-helper-design-1298",
+      "passed": true
+    },
+    {
+      "name": "actual scoped approval current-postreport-raw-helper-design-1298",
+      "passed": true
+    },
+    {
+      "name": "review source snapshots current-postreport-raw-helper-design-1298",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-capture-contract.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-capture-schema.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_helper_resolutions.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_command_deadline.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/macho_image.py",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review current-postreport-raw-helper-kernel-1298",
+      "passed": true
+    },
+    {
+      "name": "actual scoped approval current-postreport-raw-helper-kernel-1298",
+      "passed": true
+    },
+    {
+      "name": "review source snapshots current-postreport-raw-helper-kernel-1298",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_helper_capture.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_raw_helper_capture.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-capture-model.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-capture-schema.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-capture-contract.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-capture-design-followup.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-capture-kernel-plan.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-kernel-control-extension.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/raw-helper-kernel-initial.check_raw_helper_capture.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_command_deadline.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-raw-helper-design-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "kernel plan exact design approval hash",
+      "passed": true
+    },
+    {
+      "name": "source schema Git pin native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "source schema Git pin process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "source schema Git pin controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "source schema Git pin controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "source schema Git pin reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "source schema Git pin reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "source schema Git pin helper_command_deadline.py",
+      "passed": true
+    },
+    {
+      "name": "source schema Git pin helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "original control source retained",
+      "passed": true
+    },
+    {
+      "name": "all old assertions byte-identical",
+      "passed": true
+    },
+    {
+      "name": "initial metadata correction custody",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained reader_helper_capture.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained check_raw_helper_capture.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained raw-helper-capture-model.py.txt",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained raw-helper-capture-schema.json",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained raw-helper-capture-contract.md",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained raw-helper-capture-design-followup.md",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained raw-helper-capture-kernel-plan.md",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained reader_git_tree.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained helper_command_deadline.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "initial epoch retained native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "initial output preserved 315",
+      "passed": true
+    },
+    {
+      "name": "initial output preserved 312",
+      "passed": true
+    },
+    {
+      "name": "initial output preserved 315-opt",
+      "passed": true
+    },
+    {
+      "name": "initial output preserved 312-opt",
+      "passed": true
+    },
+    {
+      "name": "independent empty/nonempty capture positive",
+      "passed": true
+    },
+    {
+      "name": "independent authority reported_capture_relations_match",
+      "passed": true
+    },
+    {
+      "name": "independent authority source_host_authenticated",
+      "passed": true
+    },
+    {
+      "name": "independent authority clock_authenticated",
+      "passed": true
+    },
+    {
+      "name": "independent authority signal_census_checked",
+      "passed": true
+    },
+    {
+      "name": "independent authority child_environment_session_authenticated",
+      "passed": true
+    },
+    {
+      "name": "independent authority source_stream_identity_checked",
+      "passed": true
+    },
+    {
+      "name": "independent authority actual_owner_exit_qualified",
+      "passed": true
+    },
+    {
+      "name": "independent authority publication_caller_outcome_checked",
+      "passed": true
+    },
+    {
+      "name": "independent authority tool_SDK_images_authenticated",
+      "passed": true
+    },
+    {
+      "name": "independent authority full_preparation_semantics_checked",
+      "passed": true
+    },
+    {
+      "name": "independent authority independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "independent authority whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "independent authority native_execution",
+      "passed": true
+    },
+    {
+      "name": "independent authority release_accepted",
+      "passed": true
+    },
+    {
+      "name": "independent same-size wrong hash refusal",
+      "passed": true
+    },
+    {
+      "name": "independent bool/zero distinction",
+      "passed": true
+    },
+    {
+      "name": "independent requested deadline refusal",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged reader_helper_resolutions.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged helper_command_deadline.py",
+      "passed": true
+    },
+    {
+      "name": "existing runtime unchanged helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "Puck unchanged",
+      "passed": true
+    },
+    {
+      "name": "readback script stable",
+      "passed": true
+    }
+  ],
+  "readback_script_sha256": "baf3cac7fa1417ab3ba1e33aa90ce1e1c5501e3fb4594ce073223112e2ac79dd",
+  "replay_sha256": "280c8d8c4549a6a409c136f45a22db121ee96559e4677c4880bdbe785eed2a6f",
+  "design_review_sha256": "c40a0e1b19f9099b14dbdae7f4d461680bdf78c357106c2f6592b035eb99ab69",
+  "implementation_review_sha256": "6f5c23f743523e3ea0f0dcea2a4a9c14071aba69eb18bca789139b63b794733e",
+  "actual_Pump_or_owner_constructed": false,
+  "temporary_FD_models_created": false,
+  "full_controller_import_executed": false,
+  "ten_command_caller_integrated": false,
+  "source_host_authenticated": false,
+  "native_execution": false,
+  "release_accepted": false
+}

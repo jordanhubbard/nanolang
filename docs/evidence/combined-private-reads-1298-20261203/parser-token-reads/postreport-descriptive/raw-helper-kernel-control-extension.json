@@ -1,0 +1,11 @@
+{
+  "kind": "deadline_API_control_extension",
+  "before_sha256": "072e88e4a0b41c7b5b6dc94fe7c337d84f772c1926842d9d47fef52cd3c254d0",
+  "after_sha256": "95dbf44d42c0baba5667f57e83ef3fbcc9fec58aea7901d14f101d3e23360e90",
+  "archive": "raw-helper-kernel-initial.check_raw_helper_capture.py.txt",
+  "insertion_offset": 6659,
+  "inserted_source": "# I bind the requested budget at the new API boundary, including exact/one-over cases.\nfor seconds in (1,7,60):\n v=copy.deepcopy(baseline);end=row(v)['spawn_start_ns']+seconds*10**9;row(v)['terminal_ns']=end;v['ticks'][-1]=end\n values=[body(v),*a[1:]];values[-1]=seconds\n check('reported exact requested deadline '+str(seconds),m.verify(*values).wait_deadline_ns==end)\n row(v)['terminal_ns']=end+1;v['ticks'][-1]=end+1;values[0]=body(v)\n refuse('reported one over requested deadline '+str(seconds),lambda values=values:m.verify(*values))\n",
+  "old_controls_unchanged": true,
+  "initial_count_per_mode": 312,
+  "final_count_per_mode": 318
+}

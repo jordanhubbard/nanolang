@@ -1,0 +1,10 @@
+{
+  "kind": "retained_initial_parser_control_source",
+  "original": "check_raw_helper_capture.py",
+  "archive": "raw-helper-kernel-initial.check_raw_helper_capture.py.txt",
+  "sha256": "072e88e4a0b41c7b5b6dc94fe7c337d84f772c1926842d9d47fef52cd3c254d0",
+  "replay": "raw-helper-kernel-replay.json",
+  "corrected_metadata": "raw-helper-kernel-replay-final.json",
+  "count_per_mode": 312,
+  "final_outputs_use_v2": true
+}

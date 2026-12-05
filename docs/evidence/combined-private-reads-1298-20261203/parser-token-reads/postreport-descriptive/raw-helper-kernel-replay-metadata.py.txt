@@ -1,0 +1,16 @@
+"""I replace inherited summary labels with the actual single-capture scope."""
+from pathlib import Path
+import hashlib,json,os
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inodes.')
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+original=(B/'raw-helper-kernel-replay.json').read_bytes();old=json.loads(original)
+for name,digest in old['source_sha256'].items():
+ if sha((B/name).read_bytes())!=digest:raise RuntimeError('I refuse changed source.')
+for run in old['runs']:
+ raw=(B/run['stdout']).read_bytes();value=json.loads(raw)
+ if sha(raw)!=run['stdout_sha256'] or value['count']!=312 or not all(x['passed'] is True for x in value['checks']):raise RuntimeError('I refuse changed controls.')
+ if value['ten_command_caller_integrated'] is not False or value['actual_Pump_or_owner_constructed'] is not False:raise RuntimeError('I refuse broader model claims.')
+record={key:old[key] for key in ('kind','runs','total_checks','source_sha256','sources_unchanged','all_four_normalized_outputs_equal')}
+record.update(original_replay='raw-helper-kernel-replay.json',original_replay_sha256=sha(original),metadata_correction_script_sha256=sha(Path(__file__).read_bytes()),metadata_note='I remove inherited dependency-caller/host-resolution summary labels; unchanged mode outputs establish only the single-capture parser with source-method IO models.',actual_source_methods_with_modeled_IO=True,actual_Pump_or_owner_constructed=False,full_controller_import_executed=False,temporary_FD_models_created=False,ten_command_caller_integrated=False,source_host_authenticated=False,native_execution=False,release_accepted=False)
+(B/'raw-helper-kernel-replay-final.json').write_text(json.dumps(record,indent=2)+'\n');print('final single-capture controls',record['total_checks'])

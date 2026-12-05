@@ -1,0 +1,104 @@
+{
+  "kind": "single_helper_capture_four_mode_source_data_controls",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_raw_helper_capture.py"
+      ],
+      "exit_code": 0,
+      "count": 312,
+      "seconds": 2.400396607001312,
+      "stdout": "raw-helper-kernel-315.stdout.json",
+      "stderr": "raw-helper-kernel-315.stderr.txt",
+      "stdout_sha256": "a441936c50fe53151fd0d00f30156321df04a3a7a61bb0ec2c643eb1517b7934"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_raw_helper_capture.py"
+      ],
+      "exit_code": 0,
+      "count": 312,
+      "seconds": 2.0450388779863715,
+      "stdout": "raw-helper-kernel-312.stdout.json",
+      "stderr": "raw-helper-kernel-312.stderr.txt",
+      "stdout_sha256": "a441936c50fe53151fd0d00f30156321df04a3a7a61bb0ec2c643eb1517b7934"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_raw_helper_capture.py"
+      ],
+      "exit_code": 0,
+      "count": 312,
+      "seconds": 2.5373422339907847,
+      "stdout": "raw-helper-kernel-315-opt.stdout.json",
+      "stderr": "raw-helper-kernel-315-opt.stderr.txt",
+      "stdout_sha256": "a441936c50fe53151fd0d00f30156321df04a3a7a61bb0ec2c643eb1517b7934"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_raw_helper_capture.py"
+      ],
+      "exit_code": 0,
+      "count": 312,
+      "seconds": 2.2234707169991452,
+      "stdout": "raw-helper-kernel-312-opt.stdout.json",
+      "stderr": "raw-helper-kernel-312-opt.stderr.txt",
+      "stdout_sha256": "a441936c50fe53151fd0d00f30156321df04a3a7a61bb0ec2c643eb1517b7934"
+    }
+  ],
+  "total_checks": 1248,
+  "source_sha256": {
+    "reader_helper_capture.py": "0582c70c29716fd1a66dc436d17543243319fa8b18b28744518134f320b99d7f",
+    "check_raw_helper_capture.py": "072e88e4a0b41c7b5b6dc94fe7c337d84f772c1926842d9d47fef52cd3c254d0",
+    "raw-helper-capture-model.py.txt": "5ad717503178b2a077bc2d693c831f9082973fa07bca942b044f4cc8cc80c6eb",
+    "raw-helper-capture-schema.json": "5bcae3bb78a4586141086c78d66a0ce1d020963b773c382b590aba9fc3437d88",
+    "raw-helper-capture-contract.md": "a7d983298a8714e35510963868335c538a52d4d172357234699bf28711584366",
+    "raw-helper-capture-design-followup.md": "a86263a1153a9b70a9bfdf8a9df9af104f5fc6b99c34f8b65e0bb06b6e2ada91",
+    "raw-helper-capture-kernel-plan.md": "8e189638856102ccef78ab6ad93c9943036aab1b2507b40f207bb99ba70eabbb",
+    "reader_inputs.py": "394cc0d2bc0fd81d11d24f804897c39896c10689358da0bfbeb042979931dca9",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "native_controller.py": "c937fe3dba8a967468171f5610230699bb2a0ebe7734508b844d3d7282e54300"
+  },
+  "sources_unchanged": true,
+  "all_four_normalized_outputs_equal": true,
+  "source_host_resolution_modeled": true,
+  "full_controller_import_executed": false,
+  "helper_caller_reported_data_integrated": true,
+  "synthetic_helper_observations_only_in_memory": true,
+  "composition_FD_modes_accepted": false,
+  "full_caller_integrated": false,
+  "temporary_FD_models_created": false,
+  "composition_optimized_modes_accepted": false,
+  "native_execution": false,
+  "release_accepted": false
+}

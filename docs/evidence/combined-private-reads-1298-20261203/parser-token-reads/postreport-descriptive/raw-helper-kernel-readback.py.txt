@@ -1,0 +1,71 @@
+"""I independently verify design/source custody and a literal reported capture."""
+import dataclasses,hashlib,importlib.util,json,os,re,subprocess,sys
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=B.parents[4];checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,ok):
+ if not ok:raise RuntimeError('I refuse raw helper readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+def body(value):return (json.dumps(value,indent=2)+'\n').encode()
+def load(name):
+ spec=importlib.util.spec_from_file_location(name,B/(name+'.py'));m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+check('free evidence inodes',os.statvfs(B).f_favail>1000);script_sha=sha(Path(__file__).read_bytes());r=read('raw-helper-kernel-replay-v2.json');outputs=[]
+check('four exact modes',[(x['label'],x['argv'][0],'-O' in x['argv']) for x in r['runs']]==[('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)])
+for run in r['runs']:
+ raw=(B/run['stdout']).read_bytes();out=json.loads(raw);outputs.append(out)
+ check('actual output '+run['label'],sha(raw)==run['stdout_sha256'] and run['exit_code']==0 and (B/run['stderr']).read_bytes()==b'' and run['argv'][1:4]==['-I','-S','-B'] and run['argv'][-1]==str(B/'check_raw_helper_capture.py'))
+ check('318 actual controls '+run['label'],out['count']==run['count']==len(out['checks'])==318 and all(x['passed'] is True for x in out['checks']))
+ check('IO model boundary '+run['label'],out['actual_source_methods_with_modeled_IO'] is True and all(out[k] is False for k in ('full_controller_import_executed','actual_Pump_or_owner_constructed','temporary_FD_models_created','ten_command_caller_integrated','source_host_authenticated','native_execution','release_accepted')))
+ check('original serializer source hashes '+run['label'],all(sha((B/n).read_bytes())==digest for n,digest in out['source_hashes'].items()))
+check('four complete outputs identical',all(x==outputs[0] for x in outputs));check('final control sum',r['total_checks']==1272==sum(x['count'] for x in outputs))
+for name,digest in r['source_sha256'].items():check('replayed source unchanged '+name,sha((B/name).read_bytes())==digest)
+for prefix in ('current-postreport-raw-helper-design-1298','current-postreport-raw-helper-kernel-1298'):
+ inv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')['structured_output']
+ check('actual restricted review '+prefix,inv['exit_code']==0 and inv['timed_out'] is False and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+ check('actual scoped approval '+prefix,review['verdict']=='approve' and not any(x['severity']=='blocking' for x in review['findings']))
+ check('review source snapshots '+prefix,inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256'] and sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256'])
+ for name,digest in inv['source_before_sha256'].items():check('reviewed input unchanged '+name,sha((R/name).read_bytes())==digest)
+plan=(B/'raw-helper-capture-kernel-plan.md').read_text();approval_match=re.search(r'approval SHA256 is ([0-9a-f]{64})',plan)
+check('kernel plan exact design approval hash',approval_match is not None and approval_match.group(1)==sha((B/'current-postreport-raw-helper-design-1298-review.json').read_bytes()))
+schema=read('raw-helper-capture-schema.json')
+for name,digest in schema['source_sha256'].items():
+ original=subprocess.run(['git','show',schema['base_commit']+':'+str((B/name).relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+ check('source schema Git pin '+name,sha(original)==digest and original==(B/name).read_bytes())
+extension=read('raw-helper-kernel-control-extension.json');old=(B/extension['archive']).read_text();new=(B/'check_raw_helper_capture.py').read_text();offset=extension['insertion_offset'];insert=extension['inserted_source']
+check('original control source retained',sha(old.encode())==extension['before_sha256'] and sha(new.encode())==extension['after_sha256'])
+check('all old assertions byte-identical',new[:offset]+new[offset+len(insert):]==old and new[offset:offset+len(insert)]==insert)
+initial=read('raw-helper-kernel-replay.json');corrected=read('raw-helper-kernel-replay-final.json')
+check('initial metadata correction custody',corrected['original_replay_sha256']==sha((B/'raw-helper-kernel-replay.json').read_bytes()) and corrected['metadata_correction_script_sha256']==sha((B/'raw-helper-kernel-replay-metadata.py.txt').read_bytes()) and corrected['ten_command_caller_integrated'] is False)
+for name,digest in initial['source_sha256'].items():check('initial epoch retained '+name,sha(old.encode() if name=='check_raw_helper_capture.py' else (B/name).read_bytes())==digest)
+for run in initial['runs']:
+ out=json.loads((B/run['stdout']).read_bytes());check('initial output preserved '+run['label'],sha((B/run['stdout']).read_bytes())==run['stdout_sha256'] and out['count']==312 and all(x['passed'] is True for x in out['checks']))
+for name in ('reader_git_tree','reader_source','reader_roots','reader_admission','helper_build_argv','reader_inputs','helper_command_deadline','reader_helper_capture'):m=load(name)
+# I do not reuse the source-method fixture generator for this separate positive.
+label='compiler-version';argv=('/C/clang','--version');cwd='/source';directory='/P/capture';stdout=b'';stderr=b'diagnostics'
+def channel(zero,end,complete,raw):return dict(registered=False,nonblocking=True,end='eof',end_ns=end,retention_valid=True,retained_bytes=len(raw),total_bytes=len(raw),memory_truncated=False,first_read_zero_ns=zero,eof_processing_complete_ns=complete,retention_limit=8388608,limit_exceeded=False)
+exit=dict(exit_notice_required=False,exit_refusals=[],exit_iterations=[],exit_wait_policy=[],forced_cleanup=False,exit_coverage_start_ns=None,exit_coverage_index=None,exit_origin_kind='unavailable',exit_notice_ns=None,registration=None,last_prior_poll_ns=None,polls=[],errors=[],queue_closed=None,wait_policy_kind='controller_requested_timeout_attestation')
+owner=dict(cancellation_signals_deferred=True,interrupted=False,first_signal=None,first_signal_monotonic_ns=None,signal_clock_failure=False,signal_count=0,handler_restoration_errors=[],initial_dispositions={'1':'SIG_DFL','2':'default_int_handler','15':'SIG_DFL'},initial_mask=[],finalization_complete=True,native_ownership_controls_not_checked=True)
+row=dict(label=label,pid=101,argv=list(argv),cwd=cwd,spawn_start_ns=10,spawn_returned_ns=20,terminal_ns=60,returncode=0,setup_error=None,channels={'stdout':channel(30,31,32,stdout),'stderr':channel(50,51,52,stderr)},forced_actions=[],callback_errors=[],callback_brackets=[],io_errors=[],capture_complete=True,exit_observation=exit,files={name:dict(path=directory+'/'+label+'.'+name,bytes=len(raw),sha256=sha(raw)) for name,raw in (('stdout',stdout),('stderr',stderr))})
+manifest=dict(kind='owned_process_capture_only',clock='CLOCK_MONOTONIC',processes=[row],ticks=[21,40,41,61],memory_prefix_limit=8388608,callback_memory_bounded_by_pump=False,descriptive_only=True,acceptance=False,controller_owner=owner)
+def verify():return m.verify(body(manifest),stdout,stderr,label,argv,cwd,directory,60)
+result=verify();check('independent empty/nonempty capture positive',result.stdout_bytes==0 and result.stdout_sha256==sha(b'') and result.stderr_bytes==len(stderr) and result.completion_ns==60 and result.tick_count==4)
+for field in dataclasses.fields(result):
+ if field.type is bool:check('independent authority '+field.name,getattr(result,field.name) is (field.name=='reported_capture_relations_match'))
+row['files']['stderr']['sha256']='0'*64;caught=None
+try:verify()
+except m.CaptureRefusal as e:caught=e
+check('independent same-size wrong hash refusal',caught is not None and caught.args==('I refuse my reported helper capture.',));row['files']['stderr']['sha256']=sha(stderr)
+owner['signal_count']=False;caught=None
+try:verify()
+except m.CaptureRefusal as e:caught=e
+check('independent bool/zero distinction',caught is not None);owner['signal_count']=0
+row['terminal_ns']=row['spawn_start_ns']+60*10**9+1;manifest['ticks'][-1]=row['terminal_ns'];caught=None
+try:verify()
+except m.CaptureRefusal as e:caught=e
+check('independent requested deadline refusal',caught is not None)
+for name in ('native_controller.py','process_pump.py','controller_owner.py','controller_io.py','reader_inputs.py','reader_roots.py','reader_admission.py','reader_preparation.py','reader_helper_resolutions.py','reader_dependency_resolution.py','helper_command_deadline.py','helper_build_argv.py'):
+ original=subprocess.run(['git','show',schema['base_commit']+':'+str((B/name).relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout;check('existing runtime unchanged '+name,original==(B/name).read_bytes())
+check('Puck unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc');check('readback script stable',sha(Path(__file__).read_bytes())==script_sha)
+record=dict(kind='independent_single_helper_capture_readback',count=len(checks),checks=checks,readback_script_sha256=script_sha,replay_sha256=sha((B/'raw-helper-kernel-replay-v2.json').read_bytes()),design_review_sha256=sha((B/'current-postreport-raw-helper-design-1298-review.json').read_bytes()),implementation_review_sha256=sha((B/'current-postreport-raw-helper-kernel-1298-review.json').read_bytes()),actual_Pump_or_owner_constructed=False,temporary_FD_models_created=False,full_controller_import_executed=False,ten_command_caller_integrated=False,source_host_authenticated=False,native_execution=False,release_accepted=False)
+(B/'raw-helper-kernel-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))

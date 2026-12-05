@@ -1,0 +1,186 @@
+{
+  "kind": "raw_helper_capture_contract_schema",
+  "base_commit": "8925c1f2eee997d4482dc0cb8cb79d9423a9608f",
+  "manifest_keys": [
+    "kind",
+    "clock",
+    "processes",
+    "ticks",
+    "memory_prefix_limit",
+    "callback_memory_bounded_by_pump",
+    "descriptive_only",
+    "acceptance",
+    "controller_owner"
+  ],
+  "process_keys": [
+    "label",
+    "pid",
+    "argv",
+    "cwd",
+    "spawn_start_ns",
+    "spawn_returned_ns",
+    "terminal_ns",
+    "returncode",
+    "setup_error",
+    "channels",
+    "forced_actions",
+    "callback_errors",
+    "callback_brackets",
+    "io_errors",
+    "capture_complete",
+    "exit_observation",
+    "files"
+  ],
+  "channel_keys": [
+    "registered",
+    "nonblocking",
+    "end",
+    "end_ns",
+    "retention_valid",
+    "retained_bytes",
+    "total_bytes",
+    "memory_truncated",
+    "first_read_zero_ns",
+    "eof_processing_complete_ns",
+    "retention_limit",
+    "limit_exceeded"
+  ],
+  "owner_keys": [
+    "cancellation_signals_deferred",
+    "interrupted",
+    "first_signal",
+    "first_signal_monotonic_ns",
+    "signal_clock_failure",
+    "signal_count",
+    "handler_restoration_errors",
+    "initial_dispositions",
+    "initial_mask",
+    "finalization_complete",
+    "native_ownership_controls_not_checked"
+  ],
+  "exit_keys": [
+    "exit_notice_required",
+    "exit_refusals",
+    "exit_iterations",
+    "exit_wait_policy",
+    "forced_cleanup",
+    "exit_coverage_start_ns",
+    "exit_coverage_index",
+    "exit_origin_kind",
+    "exit_notice_ns",
+    "registration",
+    "last_prior_poll_ns",
+    "polls",
+    "errors",
+    "queue_closed",
+    "wait_policy_kind"
+  ],
+  "file_keys": [
+    "path",
+    "bytes",
+    "sha256"
+  ],
+  "command_instances": [
+    {
+      "folder": "helpers",
+      "directory": "compiler-version",
+      "label": "compiler-version",
+      "manifest": "fixed-preparation/helpers/compiler-version/manifest.json",
+      "stdout": "fixed-preparation/helpers/compiler-version/capture/compiler-version.stdout",
+      "stderr": "fixed-preparation/helpers/compiler-version/capture/compiler-version.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "compiler-resources",
+      "label": "compiler-resources",
+      "manifest": "fixed-preparation/helpers/compiler-resources/manifest.json",
+      "stdout": "fixed-preparation/helpers/compiler-resources/capture/compiler-resources.stdout",
+      "stderr": "fixed-preparation/helpers/compiler-resources/capture/compiler-resources.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "query_identity-dependencies",
+      "label": "query-identity-dependencies",
+      "manifest": "fixed-preparation/helpers/query_identity-dependencies/manifest.json",
+      "stdout": "fixed-preparation/helpers/query_identity-dependencies/capture/query-identity-dependencies.stdout",
+      "stderr": "fixed-preparation/helpers/query_identity-dependencies/capture/query-identity-dependencies.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "query_identity-build",
+      "label": "query-identity-build",
+      "manifest": "fixed-preparation/helpers/query_identity-build/manifest.json",
+      "stdout": "fixed-preparation/helpers/query_identity-build/capture/query-identity-build.stdout",
+      "stderr": "fixed-preparation/helpers/query_identity-build/capture/query-identity-build.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "owned_fixture-dependencies",
+      "label": "owned-fixture-dependencies",
+      "manifest": "fixed-preparation/helpers/owned_fixture-dependencies/manifest.json",
+      "stdout": "fixed-preparation/helpers/owned_fixture-dependencies/capture/owned-fixture-dependencies.stdout",
+      "stderr": "fixed-preparation/helpers/owned_fixture-dependencies/capture/owned-fixture-dependencies.stderr"
+    },
+    {
+      "folder": "helpers",
+      "directory": "owned_fixture-build",
+      "label": "owned-fixture-build",
+      "manifest": "fixed-preparation/helpers/owned_fixture-build/manifest.json",
+      "stdout": "fixed-preparation/helpers/owned_fixture-build/capture/owned-fixture-build.stdout",
+      "stderr": "fixed-preparation/helpers/owned_fixture-build/capture/owned-fixture-build.stderr"
+    },
+    {
+      "folder": "held-helper",
+      "directory": "compiler-version",
+      "label": "compiler-version",
+      "manifest": "fixed-preparation/held-helper/compiler-version/manifest.json",
+      "stdout": "fixed-preparation/held-helper/compiler-version/capture/compiler-version.stdout",
+      "stderr": "fixed-preparation/held-helper/compiler-version/capture/compiler-version.stderr"
+    },
+    {
+      "folder": "held-helper",
+      "directory": "compiler-resources",
+      "label": "compiler-resources",
+      "manifest": "fixed-preparation/held-helper/compiler-resources/manifest.json",
+      "stdout": "fixed-preparation/held-helper/compiler-resources/capture/compiler-resources.stdout",
+      "stderr": "fixed-preparation/held-helper/compiler-resources/capture/compiler-resources.stderr"
+    },
+    {
+      "folder": "held-helper",
+      "directory": "owned_held_writer-dependencies",
+      "label": "owned-held-writer-dependencies",
+      "manifest": "fixed-preparation/held-helper/owned_held_writer-dependencies/manifest.json",
+      "stdout": "fixed-preparation/held-helper/owned_held_writer-dependencies/capture/owned-held-writer-dependencies.stdout",
+      "stderr": "fixed-preparation/held-helper/owned_held_writer-dependencies/capture/owned-held-writer-dependencies.stderr"
+    },
+    {
+      "folder": "held-helper",
+      "directory": "owned_held_writer-build",
+      "label": "owned-held-writer-build",
+      "manifest": "fixed-preparation/held-helper/owned_held_writer-build/manifest.json",
+      "stdout": "fixed-preparation/held-helper/owned_held_writer-build/capture/owned-held-writer-build.stdout",
+      "stderr": "fixed-preparation/held-helper/owned_held_writer-build/capture/owned-held-writer-build.stderr"
+    }
+  ],
+  "caps": {
+    "manifest_bytes": 33554432,
+    "command_receipt_bytes": 16777216,
+    "stream_bytes": 8388608,
+    "ticks": 131072,
+    "signal_ids": 128,
+    "image_bytes": 67108864,
+    "resource_receipt_bytes": 65536
+  },
+  "source_sha256": {
+    "native_controller.py": "c937fe3dba8a967468171f5610230699bb2a0ebe7734508b844d3d7282e54300",
+    "process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "controller_io.py": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+    "reader_inputs.py": "394cc0d2bc0fd81d11d24f804897c39896c10689358da0bfbeb042979931dca9",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "helper_command_deadline.py": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+  },
+  "native_execution": false,
+  "release_accepted": false
+}

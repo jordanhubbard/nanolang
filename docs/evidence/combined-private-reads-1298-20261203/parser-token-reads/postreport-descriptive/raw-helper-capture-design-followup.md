@@ -1,0 +1,7 @@
+# My raw capture implementation order
+
+My actual raw-helper-design review approves the contract without blockers. I implement the single-capture pure parser first; producer ledgers, the required prepared block, two resource receipts and full ten-command caller follow in dependency order. Approval of this contract does not approve new implementation bytes or native execution.
+
+I retain the review's implementation requirements: producer manifest/tick/stream bounds are checked before success or the next native command; helper image limits share the64MiB reader bound; stream binders admit zero while publication/image binders stay positive; old fixture assertions use old pinned source and successor fixtures remain labeled/in-memory. I derive folder from validated helper plan names and pass seconds=60 explicitly. Resource65536/65537 prechecks precede the existing dependency JSON parser, with4096UTF8/12288encoded raw alias boundaries and invalid UTF8 controls. I never compare the subset environment hash to the full-environment hash.
+
+The schema source hashes are independently recomputed against Git8925c1f2eee997d4482dc0cb8cb79d9423a9608f. This first parser stage changes no producer or existing reader. Full raw capture, producer/FD/Tree, package/import/main/native/security/release acceptance remain open. All55 commitments33/20/1/1, allthree#1322current5.1/original product/provider/limits/Puck remain.
