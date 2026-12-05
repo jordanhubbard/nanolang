@@ -1,11 +1,12 @@
 """I compose reported preparation data without granting host or launch authority."""
-from dataclasses import dataclass,fields
+from dataclasses import dataclass,fields,asdict
 import hashlib
 import json
 import reader_inputs as inputs
 import reader_source as source
 import reader_provider as provider
 import reader_helper_resolutions as helper_resolutions
+import reader_helper_commands as helper_commands
 
 roots=inputs.roots
 admission=inputs.admission
@@ -41,6 +42,10 @@ class Result:
     untransported_source_paths:tuple
     producer_python_version:str
     helper_resolution_documents:int
+    helper_command_documents:int
+    helper_stream_documents:int
+    helper_resource_documents:int
+    helper_image_documents:int
     partial_composition:bool=True
     source_content_transport_checked:bool=False
     policy_provenance_authenticated:bool=False
@@ -74,13 +79,45 @@ def _typed(value,kind,true_names):
         if item.type is bool:_need(type(getattr(value,item.name)) is bool and getattr(value,item.name) is (item.name in true_names))
     return value
 
-def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs):
+def _refuse():
+    try:raise CompositionRefusal('I refuse my preparation reader composition.')
+    except CompositionRefusal as error:
+        error.__cause__=None;error.__context__=None;error.__suppress_context__=False
+        raise
+
+
+def _helper_bindings(child,admitted,resolved,index_entries,index):
+    inventory_sha=_sha(_derived(tuple(sorted(index_entries))))
+    _need(roots._same([child.prepared_sha256,child.inventory_sha256,child.commands,child.streams,child.resource_documents,child.image_documents],
+        [admitted.prepared_sha256,inventory_sha,10,20,2,3]))
+    _need(type(child.components) is tuple and len(child.components)==2)
+    for pair,name,kind,true_names,original in zip(child.components,('inputs','helper_resolutions'),(inputs.Result,helper_resolutions.Result),
+            (('reported_copy_relations_match',),('reported_relations_match',)),(admitted,resolved)):
+        _need(type(pair) is tuple and len(pair)==2 and type(pair[0]) is str and pair[0]==name)
+        nested=_typed(pair[1],kind,true_names)
+        _need(_derived(asdict(nested))==_derived(asdict(original)))
+    expected={}
+    for key in inputs.capture_policy.COMMAND_KEYS:
+        group,name=key.split(':');base='fixed-preparation/'+group+'/'+name;label=name.replace('_','-')
+        expected['helper_command:'+key]=base+'/command.json';expected['helper_owner:'+key]=base+'/manifest.json'
+        for channel in ('stdout','stderr'):expected['helper_'+channel+':'+key]=base+'/capture/'+label+'.'+channel
+    for group,_ in inputs.capture_policy.GROUPS:expected['compiler_resource_resolution:'+group]='fixed-preparation/'+group+'/compiler-resource-resolution.json'
+    for helper in inputs.HELPERS:expected['helper-image:'+helper]='fixed-preparation/'+('held-helper' if helper=='owned_held_writer' else 'helpers')+'/'+helper
+    _need(type(child.references) is tuple and len(child.references)==45 and type(child.validated_paths) is tuple and child.validated_paths==tuple(sorted(expected.values())))
+    seen=set()
+    for ref in child.references:
+        _need(type(ref) is roots.Reference and ref.role in expected and ref.role not in seen and ref.path==expected[ref.role]);seen.add(ref.role)
+        roots._int(ref.bytes);roots._hex(ref.sha256);_need(index.get(ref.path)==(ref.bytes,ref.sha256))
+    _need(seen==set(expected))
+
+
+def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs,command_inputs,resource_resolution_inputs,image_inputs):
     s=_pairs(source_inputs,SOURCE_NAMES,(source.git_tree.MAX_INPUT,282,source.MAX_JSON,source.MAX_JSON,63328,admission.MAX_JSON))
     p=_pairs(provider_inputs,PROVIDER_NAMES,(provider.ZIP_BYTES,1024**2,1024**2))
     a=_pairs(admission_inputs,ADMISSION_NAMES,(admission.MAX_JSON,)*len(ADMISSION_NAMES))
     d=_pairs(documents,inputs.DOCS,inputs.DOC_LIMITS);index=roots._index(index_entries)
     _need(len(s['commit'])==282 and len(s['generated-index'])==63328 and len(p['zip'])==provider.ZIP_BYTES)
-    prepared=inputs._json(prepared_raw,inputs.MAX_PREPARED);roots._keys(prepared,('source','retained_inputs','observer','tools','restored','helpers'))
+    prepared=inputs._json(prepared_raw,inputs.MAX_PREPARED);roots._keys(prepared,('source','retained_inputs','observer','tools','restored','helpers','helper_commands'))
     bootstrap=inputs._json(d['bootstrap'],inputs.DOC_LIMITS[1],pinned_bootstrap=True)
     refs=[]
     def bind(role,path,raw):
@@ -98,6 +135,8 @@ def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,a
     i=_typed(inputs.verify(prepared_raw,documents,index_entries,s['restoration-policy'],a['restore-intent'],a['original-resources']),inputs.Result,('reported_copy_relations_match',))
     h=_typed(helper_resolutions.verify(prepared_raw,documents,index_entries,s['restoration-policy'],a['restore-intent'],a['original-resources'],helper_resolution_inputs),helper_resolutions.Result,('reported_relations_match',))
     _need(h.prepared_sha256==i.prepared_sha256 and h.inventory_sha256==_sha(_derived(tuple(sorted(index_entries)))) and h.documents==i.dependency_resolution_documents==6 and h.validated_resolution_paths==i.dependency_resolution_paths)
+    c=_typed(helper_commands.verify(prepared_raw,documents,index_entries,s['restoration-policy'],a['restore-intent'],a['original-resources'],helper_resolution_inputs,command_inputs,resource_resolution_inputs,image_inputs),helper_commands.Result,('reported_relations_match',))
+    _helper_bindings(c,i,h,index_entries,index)
     r=_typed(admission.verify_restore(a['restore-intent'],restored_raw,s['restoration-policy']),admission.RestorationResult,('reported_policy_relations_match',))
     q=_typed(admission.verify_resources(a['original-resources'],d['resource-admission'],tuple(a[label] for label in admission.LABELS)),admission.ResourceResult,('reported_policy_relations_match',))
     v=_typed(provider.verify(p['zip'],p['metadata'],p['job'],d['bootstrap'],d['provider_custody'],s['catalog'],s['restoration-policy']),provider.Result,('fixed_provider_data_relations_match','fixed_provider_crc_and_hash_streams_checked','provider_fingerprint_relations_checked','reported_Git_source_subset_checked'))
@@ -111,15 +150,15 @@ def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,a
     _need(v.original_job_conclusion=='failure' and len(v.members)==1912 and v.reported_git_source_hashes==1394 and v.transported_git_source_files==0 and v.producer_python_version==custody['ast_fingerprint_python_version'])
     _need(v.untransported_source_paths==tuple(sorted(set(bootstrap['sources'])-{'modules/index.json'})))
     _need(i.prepared_sha256==_sha(prepared_raw))
-    refs.extend(i.references);refs.extend(h.references);paths=tuple(sorted({row.path for row in refs}));unreferenced=tuple(sorted(set(index)-set(paths)))
+    refs.extend(i.references);refs.extend(h.references);refs.extend(c.references);paths=tuple(sorted({row.path for row in refs}));unreferenced=tuple(sorted(set(index)-set(paths)))
     job=prepared['source']['job'];diagnostic=tuple((name,job[name]) for name in ('GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_JOB','GITHUB_SHA','GITHUB_REPOSITORY'))
-    components=(('inputs',i),('helper_resolutions',h),('restoration',r),('resources',q),('provider',v),('source',g))
+    components=(('inputs',i),('helper_resolutions',h),('helper_commands',c),('restoration',r),('resources',q),('provider',v),('source',g))
     inventory_sha=_sha(_derived(tuple(sorted(index_entries))))
-    return Result(components,tuple(refs),paths,unreferenced,PENDING,len(index),inventory_sha,g.source_records,g.tree_rows,g.root_oid,provider.RUN,provider.JOB,provider.ARTIFACT,v.original_job_conclusion,diagnostic,q.documents,q.refreshes,r.records,r.reported_bytes,v.untransported_source_paths,v.producer_python_version,h.documents)
+    return Result(components,tuple(refs),paths,unreferenced,PENDING,len(index),inventory_sha,g.source_records,g.tree_rows,g.root_oid,provider.RUN,provider.JOB,provider.ARTIFACT,v.original_job_conclusion,diagnostic,q.documents,q.refreshes,r.records,r.reported_bytes,v.untransported_source_paths,v.producer_python_version,h.documents,c.commands,c.streams,c.resource_documents,c.image_documents)
 
-def verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs):
+def verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs,command_inputs,resource_resolution_inputs,image_inputs):
     ok=False;value=None
-    try:value=_verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs);ok=True
+    try:value=_verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs,command_inputs,resource_resolution_inputs,image_inputs);ok=True
     except Exception:pass
-    if not ok:raise CompositionRefusal('I refuse my preparation reader composition.')
+    if not ok:_refuse()
     return value

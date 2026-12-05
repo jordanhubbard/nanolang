@@ -1,0 +1,56 @@
+{
+  "base_commit": "c91271426c50feab61f3cb5c3ebda4f68331c1a1",
+  "archive": "command-composition-before.reader_preparation.py.txt",
+  "before_sha256": "9023f79a09a3f712026cf80619ef580a99c9118e1156750b7a07cebc658f0a7f",
+  "after_sha256": "5d07863aea03e78fcc1f6c55bda641611e3d931f630b7cab2fbfb645e8802fc2",
+  "replacements": [
+    {
+      "before": "from dataclasses import dataclass,fields",
+      "after": "from dataclasses import dataclass,fields,asdict"
+    },
+    {
+      "before": "import reader_helper_resolutions as helper_resolutions",
+      "after": "import reader_helper_resolutions as helper_resolutions\nimport reader_helper_commands as helper_commands"
+    },
+    {
+      "before": "    helper_resolution_documents:int\n",
+      "after": "    helper_resolution_documents:int\n    helper_command_documents:int\n    helper_stream_documents:int\n    helper_resource_documents:int\n    helper_image_documents:int\n"
+    },
+    {
+      "before": "def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs):",
+      "after": "def _refuse():\n    try:raise CompositionRefusal('I refuse my preparation reader composition.')\n    except CompositionRefusal as error:\n        error.__cause__=None;error.__context__=None;error.__suppress_context__=False\n        raise\n\n\ndef _helper_bindings(child,admitted,resolved,index_entries,index):\n    inventory_sha=_sha(_derived(tuple(sorted(index_entries))))\n    _need(roots._same([child.prepared_sha256,child.inventory_sha256,child.commands,child.streams,child.resource_documents,child.image_documents],\n        [admitted.prepared_sha256,inventory_sha,10,20,2,3]))\n    _need(type(child.components) is tuple and len(child.components)==2)\n    for pair,name,kind,true_names,original in zip(child.components,('inputs','helper_resolutions'),(inputs.Result,helper_resolutions.Result),\n            (('reported_copy_relations_match',),('reported_relations_match',)),(admitted,resolved)):\n        _need(type(pair) is tuple and len(pair)==2 and type(pair[0]) is str and pair[0]==name)\n        nested=_typed(pair[1],kind,true_names)\n        _need(_derived(asdict(nested))==_derived(asdict(original)))\n    expected={}\n    for key in inputs.capture_policy.COMMAND_KEYS:\n        group,name=key.split(':');base='fixed-preparation/'+group+'/'+name;label=name.replace('_','-')\n        expected['helper_command:'+key]=base+'/command.json';expected['helper_owner:'+key]=base+'/manifest.json'\n        for channel in ('stdout','stderr'):expected['helper_'+channel+':'+key]=base+'/capture/'+label+'.'+channel\n    for group,_ in inputs.capture_policy.GROUPS:expected['compiler_resource_resolution:'+group]='fixed-preparation/'+group+'/compiler-resource-resolution.json'\n    for helper in inputs.HELPERS:expected['helper-image:'+helper]='fixed-preparation/'+('held-helper' if helper=='owned_held_writer' else 'helpers')+'/'+helper\n    _need(type(child.references) is tuple and len(child.references)==45 and type(child.validated_paths) is tuple and child.validated_paths==tuple(sorted(expected.values())))\n    seen=set()\n    for ref in child.references:\n        _need(type(ref) is roots.Reference and ref.role in expected and ref.role not in seen and ref.path==expected[ref.role]);seen.add(ref.role)\n        roots._int(ref.bytes);roots._hex(ref.sha256);_need(index.get(ref.path)==(ref.bytes,ref.sha256))\n    _need(seen==set(expected))\n\n\ndef _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs,command_inputs,resource_resolution_inputs,image_inputs):"
+    },
+    {
+      "before": "roots._keys(prepared,('source','retained_inputs','observer','tools','restored','helpers'))",
+      "after": "roots._keys(prepared,('source','retained_inputs','observer','tools','restored','helpers','helper_commands'))"
+    },
+    {
+      "before": "    r=_typed(admission.verify_restore(a['restore-intent'],restored_raw,s['restoration-policy']),admission.RestorationResult,('reported_policy_relations_match',))",
+      "after": "    c=_typed(helper_commands.verify(prepared_raw,documents,index_entries,s['restoration-policy'],a['restore-intent'],a['original-resources'],helper_resolution_inputs,command_inputs,resource_resolution_inputs,image_inputs),helper_commands.Result,('reported_relations_match',))\n    _helper_bindings(c,i,h,index_entries,index)\n    r=_typed(admission.verify_restore(a['restore-intent'],restored_raw,s['restoration-policy']),admission.RestorationResult,('reported_policy_relations_match',))"
+    },
+    {
+      "before": "refs.extend(i.references);refs.extend(h.references);",
+      "after": "refs.extend(i.references);refs.extend(h.references);refs.extend(c.references);"
+    },
+    {
+      "before": "components=(('inputs',i),('helper_resolutions',h),('restoration',r)",
+      "after": "components=(('inputs',i),('helper_resolutions',h),('helper_commands',c),('restoration',r)"
+    },
+    {
+      "before": "v.producer_python_version,h.documents)",
+      "after": "v.producer_python_version,h.documents,c.commands,c.streams,c.resource_documents,c.image_documents)"
+    },
+    {
+      "before": "def verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs):",
+      "after": "def verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs,command_inputs,resource_resolution_inputs,image_inputs):"
+    },
+    {
+      "before": "try:value=_verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs);ok=True",
+      "after": "try:value=_verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs,command_inputs,resource_resolution_inputs,image_inputs);ok=True"
+    },
+    {
+      "before": "if not ok:raise CompositionRefusal('I refuse my preparation reader composition.')",
+      "after": "if not ok:_refuse()"
+    }
+  ]
+}

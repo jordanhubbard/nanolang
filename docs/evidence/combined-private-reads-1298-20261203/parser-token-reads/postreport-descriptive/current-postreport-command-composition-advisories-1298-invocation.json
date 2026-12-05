@@ -1,0 +1,40 @@
+{
+  "kind": "current-postreport-command-composition-advisories-1298",
+  "started_at": "2026-12-05T10:47:27.446365+00:00",
+  "seconds": 68.59628322298522,
+  "pid": 479326,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "75c394d52109ecf1580f4e706006a1384a137e34824715c4dcd19133df3d2183",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_preparation.py": "5d07863aea03e78fcc1f6c55bda641611e3d931f630b7cab2fbfb645e8802fc2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_composition.py": "b8aa408df08a04b1631aa3deaa649ccfc9d7e2bfdc17a56073ed0f6ea4bcf2fb",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_composition_advisories.py": "a54f28ce0aa34bec5b437a2beaa2ea93e03be6fa02e95b9708d90d4fef9ac4cd",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-composition-plan.md": "130a6626a8710b47b3e4cc3da61009cfedb2b7e3b2e345e1170ffa9332200c72",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-composition-review-followup.md": "a58c20292fc92e21fd474b772ea8e7b9baf3009720f1a5357cbd0e608bfb415b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-command-composition-1298-review.json": "4e30ea63067f6982b206fada78026e342e36fc20d26fd915c86aca5d6304c1e7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-command-composition-1298-invocation.json": "68c98682d652ee845a2fe6b8482147bd3b3dbdaa32a35eda2a7228ba7f13dd32",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_helper_commands.py": "85dc53237f8e83b9fcfed48b553e96c559ea8a121b1d5b1873a72ac807487af9"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_preparation.py": "5d07863aea03e78fcc1f6c55bda641611e3d931f630b7cab2fbfb645e8802fc2",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_composition.py": "b8aa408df08a04b1631aa3deaa649ccfc9d7e2bfdc17a56073ed0f6ea4bcf2fb",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_composition_advisories.py": "a54f28ce0aa34bec5b437a2beaa2ea93e03be6fa02e95b9708d90d4fef9ac4cd",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-composition-plan.md": "130a6626a8710b47b3e4cc3da61009cfedb2b7e3b2e345e1170ffa9332200c72",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-composition-review-followup.md": "a58c20292fc92e21fd474b772ea8e7b9baf3009720f1a5357cbd0e608bfb415b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-command-composition-1298-review.json": "4e30ea63067f6982b206fada78026e342e36fc20d26fd915c86aca5d6304c1e7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-command-composition-1298-invocation.json": "68c98682d652ee845a2fe6b8482147bd3b3dbdaa32a35eda2a7228ba7f13dd32",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_helper_commands.py": "85dc53237f8e83b9fcfed48b553e96c559ea8a121b1d5b1873a72ac807487af9"
+  },
+  "sources_unchanged": true
+}
