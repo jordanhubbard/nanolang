@@ -1,0 +1,1054 @@
+{
+  "kind": "independent_partial_preparation_composition_readback",
+  "readback_script_sha256": "eae503d18d2999b81d789be3dd72c701517ebc07e6e20196afda7a9fc6affbd7",
+  "completed_mode_count": 2,
+  "four_mode_replay_passed": false,
+  "count": 252,
+  "checks": [
+    {
+      "name": "mounted retained storage",
+      "passed": true
+    },
+    {
+      "name": "free evidence inodes",
+      "passed": true
+    },
+    {
+      "name": "design actual restricted successful review",
+      "passed": true
+    },
+    {
+      "name": "design approved",
+      "passed": true
+    },
+    {
+      "name": "design prompt hash",
+      "passed": true
+    },
+    {
+      "name": "design review source snapshots equal",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-plan.md",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_provider.py",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-checkpoint.md",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-inputs-checkpoint.md",
+      "passed": true
+    },
+    {
+      "name": "design reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-checkpoint.md",
+      "passed": true
+    },
+    {
+      "name": "implementation actual restricted successful review",
+      "passed": true
+    },
+    {
+      "name": "implementation approved",
+      "passed": true
+    },
+    {
+      "name": "implementation prompt hash",
+      "passed": true
+    },
+    {
+      "name": "implementation review source snapshots equal",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-plan.md",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-coding-notes.md",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model.json",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model-generator.py.txt",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-provenance.json",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-provenance-generator.py.txt",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_provider.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_tree.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_git_tree.py",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-preparation-design-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "implementation reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-preparation-design-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "data actual restricted successful review",
+      "passed": true
+    },
+    {
+      "name": "data approved",
+      "passed": true
+    },
+    {
+      "name": "data prompt hash",
+      "passed": true
+    },
+    {
+      "name": "data review source snapshots equal",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model.json",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-provenance.json",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model-generator.py.txt",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-provenance-generator.py.txt",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-coding-notes.md",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-plan.md",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "data reviewed current bytes docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-preparation-implementation-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "variant changes only custody",
+      "passed": true
+    },
+    {
+      "name": "all provenance paths present",
+      "passed": true
+    },
+    {
+      "name": "captured file origin documents/prepared.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin entry-inputs/provider-job.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin entry-inputs/provider-metadata.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin entry-inputs/provider.zip",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/admission.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/held-helper/owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/held-helper/owned_held_writer.after.d",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/held-helper/owned_held_writer.before.d",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/helpers/owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/helpers/owned_fixture.after.d",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/helpers/owned_fixture.before.d",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/helpers/query_identity",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/helpers/query_identity.after.d",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/helpers/query_identity.before.d",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/bootstrap.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/dependencies/7280aa99274985bbc9cb3971f37644d1917bb5a87ffb1ec6e525d2ddc34d3107",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/dependencies/99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/dependencies/e7bfaa65070832ac0954a69c72f1b376ed6eb503f2d6bf487340a8021720b9b6",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/dependencies/f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/dependencies/f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/generated-index.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/hosts/0",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/hosts/1",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/hosts/2",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/hosts/3",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/hosts/4",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/hosts/5",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/images/nano_aot_runtime.o",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/images/nano_virt",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/images/nano_vm",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/images/nanoc_c",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/images/nanoisa",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/images/nvm2c",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/alarm-control-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/alarm-control-contract.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/check_control_integration.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/check_control_report_data.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/check_held_data.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/check_held_gates.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/check_native_alarm_control.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/check_native_forced_control.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/check_native_identity_controls.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/check_native_live_control.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/control-integration-before-native.py.txt",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/control-integration-clarifications.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/control-integration-plan.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/control-integration-review-fixes.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/control-integration-source-delta.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/control-integration-source-pins.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/control_source_inverse.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/controller-io.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-alarm-control-design-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-alarm-control-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-exit-amendment-schema-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-forced-sampler-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-held-writer-design-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-held-writer-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-held-writer-tick-design-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-held-writer-tick-design-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-sample-identity-final-design-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/current-postreport-sample-status-design-schema-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/death-sampler.before-forced.py.txt",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/death_sampler.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/design-with-exit-origin.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/design-with-exit-origin.proposed.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/design.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/detached_identity.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/exit-origin-amendment.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/exit-origin-design-binding.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/exit-origin-design-binding.proposed.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/exit-origin-design-projection.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/exit_notice.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/exit_window.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/fixture_checks.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/fixture_protocol.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/forced-sampler-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/forced-sampler-contract.before-close-fix.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/forced-sampler-contract.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/forced_sampler.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/guard_commands.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/held-pre-source-pins.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/held-writer-clarifications.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/held-writer-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/held-writer-contract.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/held-writer-tick-clarification.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/held_writer.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/identity.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/identity.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/macho_image.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/native-controller.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/native_admission.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/observer_file.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/owned_fixture.c",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/owned_held_writer.c",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/phase_window.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/product_controller.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/provider_binding.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/publication.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/query_identity.c",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/sample-identity-amendment.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/sample-identity-design-binding.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/sample-status-clarifications.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/sample-status-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/sample-status-contract.md",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/sample_report.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/sample_status.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/sampler_custody.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/observer/verify-exit-origin-binding.py",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/provider-source-tree.txt",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/provider_custody.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/resource-admission.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/resource-admission.original.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/roles.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/selected_toolchain.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/source_custody.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/30ade417ed64bbd809df6041f473a45b110136787e7e0ad2feba1f8b7742e083",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/409e79a52add34c226c3edd349f3c462c14c23ad90ffc862c24054f4a35e8230",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/434c4a053c98dd0d1f45dfddaed106c261d481454e7dd9feece8cce00c438dda",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/572fe480cf4b48e033fca280b15395ac296495a76d750c61badf29f78dfd2100",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/7280aa99274985bbc9cb3971f37644d1917bb5a87ffb1ec6e525d2ddc34d3107",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/774833a680436fadb9c9a5d21b298e82860be0c6a1e8e4d533b71fe69f570d65",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/8f122355d0ed76bbb0f494fb7ba49c55d3e6446cffb34aa2490765c37df173b9",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/c3c275111ff82b7513b8cd7fc113516ed60995a5d5dd85d8efef3eab86e31045",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/c9a4e4a5c104c76b9f2821829d91bab37c38ec25cb0156774dd5bc1ee3a1631b",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/inputs/tools/f34e5ab6731ce079d9a8135e996ce8db64e78e7ac55f63b475a699db8c3d966e",
+      "passed": true
+    },
+    {
+      "name": "captured file origin fixed-preparation/restore-intent.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin resources/alarm/admission.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin resources/forced/admission.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin resources/held-writer/admission.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin resources/live/admission.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin resources/nonfatal/admission.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin resources/product/admission.json",
+      "passed": true
+    },
+    {
+      "name": "captured file origin resources/wrong-parent/admission.json",
+      "passed": true
+    },
+    {
+      "name": "component marker reader-inputs-model.json",
+      "passed": true
+    },
+    {
+      "name": "component marker reader-provider-inputs.json",
+      "passed": true
+    },
+    {
+      "name": "component marker reader-provider-model-315.json",
+      "passed": true
+    },
+    {
+      "name": "component marker reader-provider-model-312.json",
+      "passed": true
+    },
+    {
+      "name": "component marker reader-admission-model.json",
+      "passed": true
+    },
+    {
+      "name": "composition generator recorded",
+      "passed": true
+    },
+    {
+      "name": "fixture denies whole producer and native",
+      "passed": true
+    },
+    {
+      "name": "replay bytes 315",
+      "passed": true
+    },
+    {
+      "name": "replay actual controls 315",
+      "passed": true
+    },
+    {
+      "name": "replay execution boundaries 315",
+      "passed": true
+    },
+    {
+      "name": "replay bytes 312",
+      "passed": true
+    },
+    {
+      "name": "replay actual controls 312",
+      "passed": true
+    },
+    {
+      "name": "replay execution boundaries 312",
+      "passed": true
+    },
+    {
+      "name": "available distinct interpreter modes",
+      "passed": true
+    },
+    {
+      "name": "all available control arrays and results equal",
+      "passed": true
+    },
+    {
+      "name": "replay counts sum",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes check_reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader-preparation-plan.md",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader-preparation-coding-notes.md",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader-preparation-model.json",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader-preparation-model-generator.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader-preparation-provenance.json",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader-preparation-provenance-generator.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader_provider.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader_tree.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes reader_git_tree.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes current-postreport-reader-preparation-design-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "replayed current bytes current-postreport-reader-preparation-design-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "actual retained inventory 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "actual FD index 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "closed before independent publication 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "independent aggregate equals every replay 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "source projection independently hashed 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "whole original tree and provider 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "only partial aggregate true 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "original and diagnostic job domains 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "actual retained inventory 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "actual FD index 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "closed before independent publication 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "independent aggregate equals every replay 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "source projection independently hashed 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "whole original tree and provider 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "only partial aggregate true 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "original and diagnostic job domains 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "parent reader unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "parent reader unchanged reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "parent reader unchanged reader_provider.py",
+      "passed": true
+    },
+    {
+      "name": "parent reader unchanged reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "parent reader unchanged reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "parent reader unchanged reader_tree.py",
+      "passed": true
+    },
+    {
+      "name": "parent reader unchanged reader_git_tree.py",
+      "passed": true
+    },
+    {
+      "name": "Puck module builder unchanged",
+      "passed": true
+    },
+    {
+      "name": "tracked changes confined to my owned scope",
+      "passed": true
+    },
+    {
+      "name": "readback script unchanged during execution",
+      "passed": true
+    }
+  ],
+  "reviews": [
+    {
+      "label": "design",
+      "review_sha256": "9c7fa9ed5fc7e5890612f1e974f27c1094233fde183915ed24a00adb1de3529b",
+      "invocation_sha256": "8f420d146150907375911e6c16343aaa74a4a6ec3681a2bd9d7e3d8688dba94e"
+    },
+    {
+      "label": "implementation",
+      "review_sha256": "447b6b09fe63d6c100a3eaa4e48bd91ffb096905f97708b052710cb675f1a5ce",
+      "invocation_sha256": "c1c10a9aeeeef5e86e46e1de90bf85a631de9567a3b8318580cab4f2341256b6"
+    },
+    {
+      "label": "data",
+      "review_sha256": "57361c2f7b77937d43e3fddc8bbe69cb494af3ad3243f13bf23fc0a3cd11c70c",
+      "invocation_sha256": "f1d0529208d6d18b97ca6ca8990a009dd8c4c0085832e41d9c024aa408e00ad2"
+    }
+  ],
+  "results": [
+    {
+      "version": "3.15.2",
+      "inventory_paths": 142,
+      "inventory_sha256": "9e04191935550322b246449c00e380a25a617d5edaa1d4a007b6da6d2d31fb58",
+      "aggregate_sha256": "6282cfa329ac789e3ee5dc1617ed54394e36402dd7daa0b976a4082e91660e4c"
+    },
+    {
+      "version": "3.12.3",
+      "inventory_paths": 142,
+      "inventory_sha256": "98aaf642d35e159a8993adfa23e6e5a1308b9ff9a6dc30911396ff87eb14d52b",
+      "aggregate_sha256": "328b1b85fee3b9f828f1cf6f5faecd9393aa5ba35f90f8b361d81fdaee7c2fc0"
+    }
+  ],
+  "evidence_free_inodes": 198523440,
+  "actual_unmocked_full_source_provider_and_Tree_positives": 2,
+  "actual_whole_run_or_native_prepare_executed": false,
+  "independent_full_reader_checked": false,
+  "native_execution": false,
+  "release_accepted": false
+}

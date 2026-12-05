@@ -1,0 +1,23 @@
+{
+  "kind": "observed_tmpfs_preparation_model_admission_refusal",
+  "observed_at": "2026-12-05T06:58:52.255668+00:00",
+  "required_free_bytes": 8192,
+  "observed_after_refusal_free_bytes": 4096,
+  "failed_mode": "315-opt",
+  "stderr": "reader-preparation-initial-315-opt.stderr.txt",
+  "stderr_sha256": "c2958a925c62c4e1057df3e41c1a869f879cce032bff387f748476682cc8302b",
+  "stdout_bytes": 0,
+  "failed_at_explicit_pre_model_capacity_guard": true,
+  "product_or_composition_defect_established": false,
+  "assertion_lowered": false,
+  "alternate_model_filesystem_used": false,
+  "unrelated_files_removed": false,
+  "remaining_modes_not_accepted": [
+    "315-opt",
+    "312-opt"
+  ],
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false,
+  "stdout": "reader-preparation-initial-315-opt.stdout.json"
+}

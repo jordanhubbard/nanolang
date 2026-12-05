@@ -1,0 +1,29 @@
+"""I verify per-file origins and retain a second captured-custody data variant."""
+from pathlib import Path
+import os,json,hashlib,shutil
+B=Path(__file__).resolve().parent
+V=Path('/home/jkh/.local/share/fleet-migration/puck-volume')
+if not os.path.ismount(V) or os.statvfs(B).f_favail<=1000:raise RuntimeError('I require mounted retained-data storage and evidence inodes.')
+m=json.loads((B/'reader-preparation-model.json').read_bytes());p=json.loads((B/'reader-provider-inputs.json').read_bytes());a=json.loads((B/'reader-admission-model.json').read_bytes());i=json.loads((B/'reader-inputs-model.json').read_bytes())
+sha=lambda b:hashlib.sha256(b).hexdigest()
+root=Path(m['root']);variant=V/'nanolang-reader-preparation-model-312-1298-20261205'
+if not variant.exists():
+ shutil.copytree(root,variant)
+ (variant/'fixed-preparation/inputs/provider_custody.json').write_bytes((Path(p['root'])/'custody-312.json').read_bytes())
+files={str(x.relative_to(variant)):dict(bytes=x.stat().st_size,sha256=sha(x.read_bytes())) for x in sorted(variant.rglob('*')) if x.is_file()}
+expected=dict(m['files']);expected['fixed-preparation/inputs/provider_custody.json']=p['files']['custody-312.json']
+if files!=expected:raise RuntimeError('I refuse changed variant bytes.')
+provenance={}
+for name,row in m['files'].items():
+ original=name;origin=i['root'];serializer='captured retain_inputs/prepared_unchanged; original-root JSON projection and modeled host observations'
+ if name=='fixed-preparation/inputs/provider_custody.json':origin=p['root'];original='custody-315.json';serializer='actual ProviderBinding.read JSON'
+ if name.startswith('entry-inputs/'):
+  origin=p['root'];original={'provider.zip':'provider.zip','provider-metadata.json':'metadata.json','provider-job.json':'job.json'}[name.split('/')[-1]];serializer='original provider/API byte copy'
+ if name.startswith('resources/'):
+  origin=a['root'];original='resources/'+name.split('/')[1]+'.json';serializer='frozen resource AST with modeled OS observations'
+ raw=(Path(origin)/original).read_bytes()
+ if dict(bytes=len(raw),sha256=sha(raw))!=row:raise RuntimeError('I refuse changed origin bytes.')
+ provenance[name]=dict(origin_root=origin,origin_path=original,serializer=serializer,**row)
+record=dict(kind='captured_component_file_provenance',files=provenance,file_count=len(provenance),variant_312=dict(root=str(variant),files=files,replacement_origin=str(Path(p['root'])/'custody-312.json')),actual_whole_run_or_native_prepare_executed=False,raw_depfiles_still_contain_private_model_paths=True,native_execution=False,release_accepted=False)
+(B/'reader-preparation-provenance.json').write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps(dict(file_count=len(files),actual_whole_run_or_native_prepare_executed=False)))

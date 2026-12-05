@@ -1,0 +1,36 @@
+"""I compose captured component DATA without claiming a new whole producer run."""
+import hashlib,json,os,shutil
+from pathlib import Path
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';V=Path('/home/jkh/.local/share/fleet-migration/puck-volume')
+if not os.path.ismount(V) or os.statvfs(B).f_favail<=1000:raise RuntimeError('I require mounted retained-data storage and free evidence inodes.')
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def marker(name):return json.loads((B/name).read_bytes())
+inputs=marker('reader-inputs-model.json');provider=marker('reader-provider-inputs.json');resources=marker('reader-admission-model.json');source=Path(inputs['root']);p=Path(provider['root']);a=Path(resources['root'])
+for m,root in ((inputs,source),(provider,p),(resources,a)):
+ for name,row in m['files'].items():
+  raw=(root/name).read_bytes()
+  if len(raw)!=row['bytes'] or sha(raw)!=row['sha256']:raise RuntimeError('I refuse changed component data: '+name)
+root=V/'nanolang-reader-preparation-model-1298-20261205'
+if root.exists():raise RuntimeError('I refuse to overwrite composition data.')
+shutil.copytree(source,root)
+# Only the custody JSON is spliced from an actual ProviderBinding.read record; roles/payload bytes stay untouched.
+for label in ('315','312'):
+ data=(p/('custody-'+label+'.json')).read_bytes()
+ if label=='315':(root/'fixed-preparation/inputs/provider_custody.json').write_bytes(data)
+ folder=root/'entry-inputs'
+ folder.mkdir(mode=0o700,exist_ok=True)
+ for target,original in [('provider.zip','provider.zip'),('provider-metadata.json','metadata.json'),('provider-job.json','job.json')]:
+  if not (folder/target).exists():shutil.copyfile(p/original,folder/target)
+for label in ('live','wrong-parent','nonfatal','alarm','forced','held-writer','product'):
+ folder=root/'resources'/label;folder.mkdir(mode=0o700,parents=True)
+ shutil.copyfile(a/('resources/'+label+'.json'),folder/'admission.json')
+for path in root.rglob('*'):
+ if path.is_dir():path.chmod(0o700)
+ elif path.is_file():path.chmod(0o600)
+files={str(path.relative_to(root)):dict(bytes=path.stat().st_size,sha256=sha(path.read_bytes())) for path in sorted(root.rglob('*')) if path.is_file()}
+expected=dict(inputs['files']);expected['fixed-preparation/inputs/provider_custody.json']=provider['files']['custody-315.json']
+for target,original in [('entry-inputs/provider.zip','provider.zip'),('entry-inputs/provider-metadata.json','metadata.json'),('entry-inputs/provider-job.json','job.json')]:expected[target]=provider['files'][original]
+for label in ('live','wrong-parent','nonfatal','alarm','forced','held-writer','product'):expected['resources/'+label+'/admission.json']=resources['files']['resources/'+label+'.json']
+if files!=expected:raise RuntimeError('I refuse unintended composition byte changes.')
+record=dict(kind='captured_preparation_components_data_composition',root=str(root),files=files,component_markers_sha256={name:sha((B/name).read_bytes()) for name in ('reader-inputs-model.json','reader-provider-inputs.json','reader-provider-model-315.json','reader-provider-model-312.json','reader-admission-model.json')},file_count=len(files),original_source_tree_bytes=118559218,original_provider_zip_bytes=73993603,spliced_custody_from_actual_producer='3.15.2',second_actual_custody_path=str(p/'custody-312.json'),actual_component_serializers_used=True,actual_whole_run_or_native_prepare_executed=False,source_host_observations_and_original_root_projection_modeled=True,raw_depfiles_still_contain_private_model_paths=True,retained_payload_bytes_unchanged=True,no_temporary_FD_model_storage_fallback=True,generator_sha256=sha(Path(__file__).read_bytes()),native_execution=False,independent_full_reader_checked=False,release_accepted=False)
+(B/'reader-preparation-model.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-preparation-model-generator.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps({k:v for k,v in record.items() if k not in ('files','component_markers_sha256')}))

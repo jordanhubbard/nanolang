@@ -1,0 +1,22 @@
+"""I replay only Python source/data controls, with bounded child lifetimes."""
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inode headroom.')
+names=['reader_preparation.py','check_reader_preparation.py','reader-preparation-plan.md','reader-preparation-coding-notes.md','reader-preparation-model.json','reader-preparation-model-generator.py.txt','reader-preparation-provenance.json','reader-preparation-provenance-generator.py.txt','reader_inputs.py','reader_source.py','reader_provider.py','reader_admission.py','reader_roots.py','reader_tree.py','reader_git_tree.py']
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def hashes():return {n:sha((B/n).read_bytes()) for n in names}
+before=hashes();runs=[];outputs=[]
+for label,python,optimized in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+ argv=[python,'-I','-S','-B']+(['-O'] if optimized else [])+[str(B/'check_reader_preparation.py')]
+ start=time.monotonic();done=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=900,check=False)
+ out='reader-preparation-'+label+'.stdout.json';err='reader-preparation-'+label+'.stderr.txt';(B/out).write_bytes(done.stdout);(B/err).write_bytes(done.stderr)
+ if done.returncode or done.stderr:raise RuntimeError('I refuse a failed composition replay: '+label)
+ data=json.loads(done.stdout)
+ if not data['controls'] or not all(c['passed'] is True for c in data['controls']) or data['count']!=len(data['controls']) or data['evidence_free_inodes']<=1000:raise RuntimeError('I refuse incomplete composition controls.')
+ runs.append(dict(label=label,argv=argv,exit_code=done.returncode,count=data['count'],seconds=time.monotonic()-start,stdout=out,stderr=err,stdout_sha256=sha(done.stdout),stderr_bytes=len(done.stderr),evidence_free_inodes=data['evidence_free_inodes']))
+ outputs.append((data['controls'],data['results']));print(json.dumps(runs[-1]),flush=True)
+after=hashes()
+if before!=after or not all(x==outputs[0] for x in outputs):raise RuntimeError('I refuse changed sources or mode outputs.')
+record=dict(kind='partial_preparation_composition_four_mode_replay',runs=runs,total_checks=sum(r['count'] for r in runs),source_sha256=before,sources_unchanged=True,all_four_control_arrays_and_results_equal=True,actual_unmocked_full_source_provider_and_Tree_positives=8,actual_whole_run_or_native_prepare_executed=False,independent_full_reader_checked=False,native_execution=False,release_accepted=False)
+(B/'reader-preparation-replay.json').write_text(json.dumps(record,indent=2)+'\n')

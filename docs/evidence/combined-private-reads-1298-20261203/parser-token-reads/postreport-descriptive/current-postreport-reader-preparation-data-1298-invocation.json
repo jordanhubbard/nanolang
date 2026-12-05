@@ -1,0 +1,42 @@
+{
+  "kind": "current-postreport-reader-preparation-data-1298",
+  "started_at": "2026-12-05T06:56:07.794503+00:00",
+  "seconds": 48.765182688017376,
+  "pid": 906603,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "4da2fc6883bd133e7e7886b1d4f0c53bf2c64ec250d7a8d7c6b05abc9b5ef9f9",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model.json": "7f57ca0cd80519fba1785e9e4f58e36a9ed91d0c947634041a58bc02c8594530",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-provenance.json": "14afb1f65678c6a8d0c419149247895ee103c8f2cab1a86da746c3c7c04044f6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model-generator.py.txt": "b582fe2ccacb8c979784dce4c23c1ac930c80bb8f8a5b6b47e3eb1e408d8db03",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-provenance-generator.py.txt": "4c081651be3df6401035447c8d50ee7d5dc6769c66bec864d943a4e76c9348ee",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-coding-notes.md": "6706a1869840ff6ec9fa2227e90afc68298a7ec0b03eb969a35baac501065159",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-plan.md": "03f38c03d93f70775b54913eaf729e2e149f83230e4d5901880db9fa9863c0ae",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_preparation.py": "b76979867019c8d4f1be7487db549bc5051a0b5ce202063c98d78bf38e94e901",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_preparation.py": "55c2d111872b6f8e803c5c5555d6104ed9585e82ca0b0a680d2d9054ab76f7be",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-preparation-implementation-1298-review.json": "447b6b09fe63d6c100a3eaa4e48bd91ffb096905f97708b052710cb675f1a5ce"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model.json": "7f57ca0cd80519fba1785e9e4f58e36a9ed91d0c947634041a58bc02c8594530",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-provenance.json": "14afb1f65678c6a8d0c419149247895ee103c8f2cab1a86da746c3c7c04044f6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model-generator.py.txt": "b582fe2ccacb8c979784dce4c23c1ac930c80bb8f8a5b6b47e3eb1e408d8db03",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-provenance-generator.py.txt": "4c081651be3df6401035447c8d50ee7d5dc6769c66bec864d943a4e76c9348ee",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-coding-notes.md": "6706a1869840ff6ec9fa2227e90afc68298a7ec0b03eb969a35baac501065159",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-plan.md": "03f38c03d93f70775b54913eaf729e2e149f83230e4d5901880db9fa9863c0ae",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_preparation.py": "b76979867019c8d4f1be7487db549bc5051a0b5ce202063c98d78bf38e94e901",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_preparation.py": "55c2d111872b6f8e803c5c5555d6104ed9585e82ca0b0a680d2d9054ab76f7be",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-preparation-implementation-1298-review.json": "447b6b09fe63d6c100a3eaa4e48bd91ffb096905f97708b052710cb675f1a5ce"
+  },
+  "sources_unchanged": true
+}

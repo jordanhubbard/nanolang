@@ -1,0 +1,89 @@
+"""I independently read bytes, review custody, projections and replay results."""
+from dataclasses import asdict,fields
+import hashlib,importlib.util,json,os,subprocess,sys
+from pathlib import Path
+B=Path(__file__).resolve().parent
+R=B.parents[4]
+V=Path('/home/jkh/.local/share/fleet-migration/puck-volume')
+SCRIPT_SHA=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+checks=[]
+def check(name,value):
+ if not value:raise RuntimeError('I refuse composition readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def read(name):return json.loads((B/name).read_bytes())
+def load(name):
+ spec=importlib.util.spec_from_file_location(name,B/(name+'.py'));module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);return module
+check('mounted retained storage',os.path.ismount(V));check('free evidence inodes',os.statvfs(B).f_favail>1000)
+for name in ('reader_git_tree','reader_source','reader_roots','reader_admission','reader_inputs','reader_provider','reader_preparation'):m=load(name)
+t=load('reader_tree')
+reviews=[]
+for label in ('design','implementation','data'):
+ prefix='current-postreport-reader-preparation-'+label+'-1298';inv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')
+ check(label+' actual restricted successful review',inv['exit_code']==0 and inv['timed_out'] is False and inv['restricted'] is True and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+ check(label+' approved',review['structured_output']['verdict']=='approve' and not any(f['severity']=='blocking' for f in review['structured_output']['findings']))
+ check(label+' prompt hash',sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256'])
+ check(label+' review source snapshots equal',inv['source_before_sha256']==inv['source_after_sha256'] and inv['sources_unchanged'] is True)
+ for name,digest in inv['source_before_sha256'].items():check(label+' reviewed current bytes '+name,sha((R/name).read_bytes())==digest)
+ reviews.append(dict(label=label,review_sha256=sha((B/(prefix+'-review.json')).read_bytes()),invocation_sha256=sha((B/(prefix+'-invocation.json')).read_bytes())))
+model=read('reader-preparation-model.json');provenance=read('reader-preparation-provenance.json');variant=provenance['variant_312'];check('variant changes only custody',set(model['files'])==set(variant['files']) and [n for n in model['files'] if model['files'][n]!=variant['files'][n]]==['fixed-preparation/inputs/provider_custody.json'])
+check('all provenance paths present',set(model['files'])==set(provenance['files']) and model['file_count']==provenance['file_count']==len(model['files']))
+for name,origin in provenance['files'].items():
+ raw=(Path(origin['origin_root'])/origin['origin_path']).read_bytes()
+ check('captured file origin '+name,origin['serializer'] and len(raw)==origin['bytes'] and sha(raw)==origin['sha256'] and dict(bytes=len(raw),sha256=sha(raw))==model['files'][name])
+for name,digest in model['component_markers_sha256'].items():check('component marker '+name,sha((B/name).read_bytes())==digest)
+check('composition generator recorded',sha((B/'reader-preparation-model-generator.py.txt').read_bytes())==model['generator_sha256'])
+check('fixture denies whole producer and native',model['actual_component_serializers_used'] is True and model['actual_whole_run_or_native_prepare_executed'] is False and provenance['actual_whole_run_or_native_prepare_executed'] is False and model['native_execution'] is False and provenance['native_execution'] is False and model['raw_depfiles_still_contain_private_model_paths'] is True)
+if (B/'reader-preparation-replay.json').exists():replay=read('reader-preparation-replay.json')
+else:
+ runs=[]
+ for label,python in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15'),('312','/bin/python3.12')]:
+  out='reader-preparation-'+label+'.stdout.json';err='reader-preparation-'+label+'.stderr.txt';raw=(B/out).read_bytes();data=json.loads(raw)
+  runs.append(dict(label=label,argv=[python,'-I','-S','-B',str(B/'check_reader_preparation.py')],stdout=out,stderr=err,stdout_sha256=sha(raw),exit_code=0,count=data['count']))
+ inv=read('current-postreport-reader-preparation-implementation-1298-invocation.json')
+ replay=dict(runs=runs,total_checks=sum(r['count'] for r in runs),source_sha256={str(Path(n).relative_to(B.relative_to(R))):h for n,h in inv['source_before_sha256'].items()})
+outputs=[]
+for run in replay['runs']:
+ raw=(B/run['stdout']).read_bytes();out=json.loads(raw);outputs.append(out)
+ check('replay bytes '+run['label'],sha(raw)==run['stdout_sha256'] and (B/run['stderr']).read_bytes()==b'' and run['exit_code']==0)
+ check('replay actual controls '+run['label'],run['count']==out['count']==len(out['controls']) and all(c['passed'] is True for c in out['controls']) and out['evidence_free_inodes']>1000)
+ check('replay execution boundaries '+run['label'],out['actual_unmocked_full_source_provider_and_Tree_positives']==2 and out['private_wiring_mutations_use_mocked_actual_child_results'] is True and out['actual_whole_run_or_native_prepare_executed'] is False and out['native_execution'] is False and out['independent_full_reader_checked'] is False and out['release_accepted'] is False)
+check('available distinct interpreter modes',[(r['label'],r['argv'][0],'-O' in r['argv']) for r in replay['runs']]==[(label,python,opt) for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]][:len(replay['runs'])])
+check('all available control arrays and results equal',all((o['controls'],o['results'])==(outputs[0]['controls'],outputs[0]['results']) for o in outputs))
+check('replay counts sum',replay['total_checks']==sum(r['count'] for r in replay['runs']))
+for name,digest in replay['source_sha256'].items():check('replayed current bytes '+name,sha((B/name).read_bytes())==digest)
+results=[]
+for slot,(fixture,version) in enumerate(((model,'3.15.2'),(variant,'3.12.3'))):
+ root=Path(fixture['root']);actual={str(p.relative_to(root)):dict(bytes=p.stat().st_size,sha256=sha(p.read_bytes())) for p in sorted(root.rglob('*')) if p.is_file()}
+ check('actual retained inventory '+version,actual==fixture['files'])
+ with t.Tree(str(root)) as owner:
+  index=owner.index()
+  check('actual FD index '+version,{p:dict(bytes=n,sha256=h) for p,n,h in index}==actual)
+  raw=owner.read('documents/prepared.json',m.inputs.MAX_PREPARED)
+  documents=tuple((name,owner.read('fixed-preparation/inputs/'+name+'.json',cap)) for name,cap in zip(m.inputs.DOCS,m.inputs.DOC_LIMITS))
+  source=(('tree',owner.read('fixed-preparation/inputs/provider-source-tree.txt',m.source.git_tree.MAX_INPUT)),('commit',(B/'reader-original-product.commit.txt').read_bytes()),('catalog',(B/'reader-source-catalog.json').read_bytes()),('bootstrap-policy',(B/'reader-source-provider-sources.json').read_bytes()),('generated-index',owner.read('fixed-preparation/inputs/generated-index.json',63328)),('restoration-policy',(B/'reader-admission-restore-policy.json').read_bytes()))
+  provider=tuple((name,owner.read('entry-inputs/'+path,cap)) for name,path,cap in [('zip','provider.zip',73993603),('metadata','provider-metadata.json',1048576),('job','provider-job.json',1048576)])
+  admission=tuple((name,owner.read(path,1048576)) for name,path in [('restore-intent','fixed-preparation/restore-intent.json'),('original-resources','fixed-preparation/admission.json'),*((name,'resources/'+name+'/admission.json') for name in ('live','wrong-parent','nonfatal','alarm','forced','held-writer','product'))])
+  result=m.verify(raw,documents,index,source,provider,admission)
+  owner.verify()
+ check('closed before independent publication '+version,owner._closed and owner._root_fd is None)
+ normal=json.loads(json.dumps(asdict(result)));check('independent aggregate equals every replay '+version,all(normal==out['results'][slot] for out in outputs))
+ child=dict(result.components);prepared=json.loads(raw);bootstrap=json.loads(dict(documents)['bootstrap'])
+ encoded=lambda v:json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode('utf-8')
+ check('source projection independently hashed '+version,child['source'].source_records_sha256==sha(encoded(prepared['source']['sources'])) and child['source'].bootstrap_records_sha256==sha(encoded(bootstrap['sources'])))
+ check('whole original tree and provider '+version,child['source'].tree_rows==678632 and child['source'].source_records==5465 and child['provider'].expanded_bytes==404080109 and len(child['provider'].members)==1912 and child['provider'].member_table_sha256=='17f1415a2522ba23e49650d187f900124ec7a08b40cf4bc409cc66ca42465e4a')
+ check('only partial aggregate true '+version,{f.name for f in fields(result) if f.type is bool and getattr(result,f.name)}=={'partial_composition'})
+ check('original and diagnostic job domains '+version,result.original_provider_conclusion=='failure' and result.original_provider_job==144958147517 and result.reported_diagnostic_job==tuple((n,prepared['source']['job'][n]) for n in ('GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_JOB','GITHUB_SHA','GITHUB_REPOSITORY')))
+ results.append(dict(version=version,inventory_paths=result.inventory_paths,inventory_sha256=result.inventory_sha256,aggregate_sha256=sha(encoded(normal))))
+# My implementation scope cannot change old reader, native or producer files.
+parents=['reader_inputs.py','reader_source.py','reader_provider.py','reader_admission.py','reader_roots.py','reader_tree.py','reader_git_tree.py']
+for name in parents:
+ relative=str((B/name).relative_to(R));original=subprocess.run(['git','show','cd0462f86c162a907ef631a4fbf801dcfe1b98ba:'+relative],cwd=R,check=True,stdout=subprocess.PIPE).stdout
+ check('parent reader unchanged '+name,(B/name).read_bytes()==original)
+check('Puck module builder unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+changed=subprocess.run(['git','diff','--name-only','cd0462f86c162a907ef631a4fbf801dcfe1b98ba'],cwd=R,check=True,stdout=subprocess.PIPE,text=True).stdout.splitlines()
+prefix=str(B.relative_to(R))+'/'
+check('tracked changes confined to my owned scope',all(n=='docs/ROADMAP.md' or n in (prefix+'reader_preparation.py',prefix+'check_reader_preparation.py') or n.startswith((prefix+'reader-preparation-',prefix+'current-postreport-reader-preparation-')) for n in changed))
+check('readback script unchanged during execution',sha(Path(__file__).read_bytes())==SCRIPT_SHA)
+record=dict(kind='independent_partial_preparation_composition_readback',readback_script_sha256=SCRIPT_SHA,completed_mode_count=len(replay['runs']),four_mode_replay_passed=len(replay['runs'])==4,count=len(checks),checks=checks,reviews=reviews,results=results,evidence_free_inodes=os.statvfs(B).f_favail,actual_unmocked_full_source_provider_and_Tree_positives=2,actual_whole_run_or_native_prepare_executed=False,independent_full_reader_checked=False,native_execution=False,release_accepted=False)
+(B/'reader-preparation-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))
