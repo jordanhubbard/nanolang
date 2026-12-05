@@ -1,0 +1,8 @@
+{
+  "kind": "provider_function_source_ast_measurement_only",
+  "python": "3.12.3",
+  "source_sha256": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+  "function_ast_sha256": "1c24cec60a91c2cbac450755e0ccb53a4d235078186393b01cd0d8435b8dbd6c",
+  "function_source_sha256": "87787d06b737bec5d52b62fa5ce27b4708c56f1e6e2ce7b637855788b1e391b5",
+  "source_executed": false
+}

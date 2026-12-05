@@ -1,0 +1,65 @@
+from pathlib import Path
+import ast,hashlib,json
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');records={}
+for name in('provider_binding.py','observer_bootstrap.py'):
+ raw=(b/name).read_bytes();(b/('producer-policy-before.'+name+'.txt')).write_bytes(raw);records[name]=dict(before=raw.decode(),before_sha256=hashlib.sha256(raw).hexdigest())
+p=b/'provider_binding.py';s=p.read_text();reader=ast.parse((b/'reader_provider.py').read_bytes());producers=ast.literal_eval(next(n.value for n in reader.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='PRODUCERS'for t in n.targets)))
+s=s.replace("GUARD_SHA='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b'","GUARD_SHA='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b'\nPRODUCERS="+repr(producers),1)
+anchor='\n\nclass _ArchiveBytes'
+helper='''
+
+def producer_policy():
+    require(type(sys.version) is str,"I refuse invalid provider Python version text.")
+    parts=sys.version.split();version=parts[0] if parts else ''
+    require(version in PRODUCERS,"I refuse unsupported provider Python version.")
+    return (version,PRODUCERS[version])
+'''
+if anchor not in s:raise RuntimeError('missing helper anchor')
+s=s.replace(anchor,helper+anchor,1)
+anchor='        require(type(controller_source) is bytes'
+s=s.replace(anchor,'        policy=producer_policy()\n'+anchor,1)
+anchor='    def read(self,archive,metadata,job,sources,*,expected_source_tree):'
+method='''    def _admitted_policy(self):
+        policy=getattr(self,'_producer_policy',None)
+        require(type(policy) is tuple and len(policy)==2 and all(type(value) is str for value in policy),
+                "I refuse missing admitted provider Python policy.")
+        require(producer_policy()==policy,"I refuse changed admitted provider Python policy.")
+        require(getattr(self,'_function_ast_sha256',None)==policy[1],
+                "I refuse changed admitted provider function fingerprint.")
+        return policy
+
+'''
+if anchor not in s:raise RuntimeError('missing read anchor')
+s=s.replace(anchor,method+anchor,1)
+anchor='\n    def _admitted_policy(self):'
+final='''        require(self._function_ast_sha256==policy[1],"I refuse a mismatched provider Python function fingerprint.")
+        require(producer_policy()==policy,"I refuse changed provider Python policy during construction.")
+        self._producer_policy=policy
+'''
+s=s.replace(anchor,final+anchor,1)
+anchor='        require(type(expected_source_tree) is bytes'
+s=s.replace(anchor,'        policy=self._admitted_policy()\n'+anchor,1)
+anchor='        return dict(images=images,hosts=hosts,bootstrap=receipt,source_tree=tree,generated_index=generated,'
+s=s.replace(anchor,'        require(self._admitted_policy()==policy,"I refuse changed provider Python policy during packet read.")\n'+anchor,1)
+s=s.replace('ast_fingerprint_python_version=sys.version.split()[0],','ast_fingerprint_python_version=policy[0],',1);p.write_text(s)
+# I derive line keys from data, preserving all six original execution AST digests.
+p=b/'observer_bootstrap.py';s=p.read_text();t=ast.parse(s);node=next(n for n in t.body if isinstance(n,ast.Assign)and any(isinstance(v,ast.Name)and v.id=='EXEC_NODES'for v in n.targets));old=ast.literal_eval(node.value)
+def pin(n):
+ def value(x):
+  if isinstance(x,ast.AST):return[type(x).__name__,[[k,value(v)]for k,v in ast.iter_fields(x)if v is not None]]
+  if isinstance(x,list):return[value(v)for v in x]
+  return x
+ return hashlib.sha256(json.dumps(value(n),ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
+new={}
+for name in('native_controller.py','provider_binding.py'):
+ for n in ast.walk(ast.parse((b/name).read_bytes())):
+  if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id in('exec','compile','eval','__import__'):
+   digest=pin(n)
+   if digest not in old.values():raise RuntimeError('changed execution AST')
+   new[(name,n.lineno,n.func.id)]=digest
+if len(new)!=6 or sorted(new.values())!=sorted(old.values()):raise RuntimeError('incomplete execution keys')
+lines=s.splitlines(keepends=True);replacement='EXEC_NODES={\n'+',\n'.join('    '+repr(k)+':'+repr(v)for k,v in sorted(new.items()))+'}\n';lines[node.lineno-1:node.end_lineno]=[replacement];p.write_text(''.join(lines))
+for name,row in records.items():
+ raw=(b/name).read_bytes();row.update(after=raw.decode(),after_sha256=hashlib.sha256(raw).hexdigest());ast.parse(raw)
+(b/'producer-policy-source-delta.json').write_text(json.dumps(dict(kind='producer_policy_exact_source_delta',files=records,execution_keys=[dict(file=f,line=l,method=m,sha256=v)for(f,l,m),v in sorted(new.items())]),indent=2)+'\n')
+print(json.dumps(dict(files={n:{k:v for k,v in row.items()if k.endswith('sha256')}for n,row in records.items()},execution_sites=len(new)),indent=2))

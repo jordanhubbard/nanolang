@@ -1,0 +1,17 @@
+[
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-execution-plan.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-plan.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_provider.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_observer_inventory.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/bundle-closure-policy.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/git-command-binding-successor-manifest.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-fingerprint-312.json",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-fingerprint-315.json",
+  "scripts/ci_current_emitter_cpu.py",
+  "scripts/ci_selfhosted_compound_audit.py"
+]

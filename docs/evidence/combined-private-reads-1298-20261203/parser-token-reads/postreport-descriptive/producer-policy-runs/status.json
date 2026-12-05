@@ -1,0 +1,67 @@
+{
+  "review": "producer-policy-implementation-revised",
+  "rows": [
+    {
+      "mode": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_producer_policy.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.819779023000592,
+      "stdout_sha256": "a7854ad473d64453d75906d393825c46d333de20739320fd1dd70149654d671d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "315-O",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_producer_policy.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.672892370999762,
+      "stdout_sha256": "b819b37d97ea9632a37fb7d5ac218cfbfc53a9591f583fce296bdcacd716ab21",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "312",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_producer_policy.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 5.971985213000153,
+      "stdout_sha256": "21fc162921229716124da794b29764ec4042cddf7ee79dc58de61eefe85a26ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "312-O",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_producer_policy.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.240493384000729,
+      "stdout_sha256": "da6a9a444be490e51293bc235ac3766d68b2795419845af6778ef5ca15539e4a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

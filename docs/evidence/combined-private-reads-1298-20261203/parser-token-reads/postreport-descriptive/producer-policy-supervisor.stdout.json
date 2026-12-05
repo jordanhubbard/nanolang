@@ -1,0 +1,13 @@
+{
+  "actual_archive_or_native_executed": false,
+  "actual_producer_imported": false,
+  "causes_per_mode": 29,
+  "checks_per_mode": 601,
+  "code_roles": 31,
+  "kind": "reviewed_producer_policy_source_models",
+  "modes": 4,
+  "no_retries": true,
+  "release_accepted": false,
+  "successor_files": 96,
+  "whole_main_approved": false
+}

@@ -1,0 +1,39 @@
+{
+  "actual_native": false,
+  "checks": 949,
+  "classified_sites": 357,
+  "code_roles": 31,
+  "excluded_sites": 548,
+  "files": 96,
+  "kind": "independent_producer_policy_readback",
+  "manifest_sha256": "8f8244473bf2f244f5ee38ae1fa1514e2608a48d61c4c5a8dbf7288107ef83bf",
+  "modes": [
+    {
+      "causes": 29,
+      "checks": 601,
+      "debug_checks": 4,
+      "mode": "315"
+    },
+    {
+      "causes": 29,
+      "checks": 601,
+      "debug_checks": 4,
+      "mode": "315-O"
+    },
+    {
+      "causes": 29,
+      "checks": 601,
+      "debug_checks": 4,
+      "mode": "312"
+    },
+    {
+      "causes": 29,
+      "checks": 601,
+      "debug_checks": 4,
+      "mode": "312-O"
+    }
+  ],
+  "release_accepted": false,
+  "six_execution_asts_unchanged": true,
+  "whole_main_approved": false
+}

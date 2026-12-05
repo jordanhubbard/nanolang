@@ -1,0 +1,38 @@
+"""I author reviewed data pins with unchanged developer pure scanners only."""
+from pathlib import Path
+import ast,collections,copy,hashlib,json,re
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+raw=(b/'build_observer_inventory.py').read_bytes();tree=ast.parse(raw);ns=dict(ast=ast,hashlib=hashlib,json=json,Path=Path,re=re)
+body=[n for n in tree.body if isinstance(n,ast.Assign)or isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name!='main']
+exec(compile(ast.Module(body=body,type_ignores=[]),'<unchanged-pure-developer-scanner-data-author>','exec',optimize=0),ns)
+prior=json.loads((b/'bundle-closure-policy.json').read_bytes());bodies={n:(b/n).read_bytes()for n in prior['files']};names=sorted(n for n,v in prior['files'].items()if v['role']in('code','trusted-data'))
+classified=[r for n in names for r in ns['sites'](n,bodies[n])];excluded=[r for n in names for r in ns['exclusions'](n,bodies[n])]
+def identity(row):return json.dumps({k:v for k,v in row.items()if k not in('line','column','domain','note','boundary')},sort_keys=True,separators=(',',':'))
+lookup=collections.defaultdict(collections.deque)
+for r in prior['sites']:lookup[identity(r)].append(r)
+mapped=[];moved=[]
+for r in classified:
+ if not lookup[identity(r)]:raise RuntimeError('unresolved classified site')
+ old=lookup[identity(r)].popleft();mapped.append(dict(r,**{k:old[k]for k in('domain','note','boundary')}));moved.append(dict(file=r['file'],old_line=old['line'],old_column=old['column'],new_line=r['line'],new_column=r['column'],ast_sha256=r['ast_sha256']))
+if any(lookup.values()):raise RuntimeError('lost classified site')
+classification=[[r['file'],r['line'],r['column'],r['domain'],r['boundary']]for r in mapped]
+# Full old/new provider call syntax census; new/changed sites are reviewed data.
+def calls(raw):
+ rows=[]
+ for n in sorted((n for n in ast.walk(ast.parse(raw))if isinstance(n,ast.Call)),key=lambda n:(n.lineno,n.col_offset)):
+  rows.append(dict(line=n.lineno,column=n.col_offset,expression=ast.unparse(n.func),ast_sha256=ns['ast_sha'](n)))
+ return rows
+before=calls((b/'producer-policy-before.provider_binding.py.txt').read_bytes());after=calls(bodies['provider_binding.py']);old=collections.defaultdict(collections.deque)
+for row in before:old[(row['expression'],row['ast_sha256'])].append(row)
+callmap=[];added=[]
+for row in after:
+ key=(row['expression'],row['ast_sha256'])
+ if old[key]:callmap.append(dict(before=old[key].popleft(),after=row))
+ else:added.append(row)
+removed=[r for group in old.values()for r in group]
+allowed={'require','producer_policy','self._admitted_policy','getattr','type','len','all','dict'}
+if any(row['expression']not in allowed for row in added):raise RuntimeError('unreviewed new call expression')
+pins=dict(kind='pre_recorded_source_bound_successor_static_pins',files={n:ns['sha'](r)for n,r in bodies.items()},developer_scanner_sha256=ns['sha'](raw),classification_sha256=ns['sha'](ns['encode'](classification)),exclusion_sha256=ns['sha'](ns['encode'](excluded)),classified_mapping=moved,provider_calls=dict(unchanged_or_moved=callmap,new_or_changed_pure=added,removed_or_changed=removed),scope='I pin static source metadata only. Classified IO/loader identities are unchanged; added/changed policy-call syntax is explicitly listed, not a dynamic call closure.')
+(b/'producer-policy-static-pins.json').write_text(json.dumps(pins,sort_keys=True,indent=2)+'\n')
+d=json.loads((b/'producer-policy-source-delta.json').read_bytes());d['static_pins_sha256']=ns['sha']((b/'producer-policy-static-pins.json').read_bytes());(b/'producer-policy-source-delta.json').write_text(json.dumps(d,indent=2)+'\n')
+print(json.dumps(dict(classified=len(classified),excluded=len(excluded),new_or_changed_calls=len(added),removed_or_changed_calls=len(removed),classification_sha256=pins['classification_sha256'],exclusion_sha256=pins['exclusion_sha256']),indent=2))

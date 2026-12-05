@@ -1,0 +1,4 @@
+import ast,hashlib,json,sys
+from pathlib import Path
+p=Path('scripts/ci_current_emitter_cpu.py');raw=p.read_bytes();tree=ast.parse(raw);f=next(n for n in tree.body if isinstance(n,ast.FunctionDef)and n.name=='provider_bytes')
+print(json.dumps(dict(kind='provider_function_source_ast_measurement_only',python='.'.join(map(str,sys.version_info[:3])),source_sha256=hashlib.sha256(raw).hexdigest(),function_ast_sha256=hashlib.sha256(ast.dump(f,include_attributes=False).encode()).hexdigest(),function_source_sha256=hashlib.sha256(ast.get_source_segment(raw.decode(),f).encode()).hexdigest(),source_executed=False),indent=2))

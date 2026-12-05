@@ -1,0 +1,53 @@
+{
+  "kind": "producer-policy-design",
+  "started_at": "2026-12-05T19:52:37.749461+00:00",
+  "seconds": 70.45683950999955,
+  "pid": 2690978,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "a77404a4da444db7ecf5e0b92486ce6a79d0b77a3a1e0d218bf0c5c2fbbfe8f9",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-execution-plan.md": "92b77f9a3cd0884943765dbcdc7de6c137df56f715c15fd30a296b90094185cf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-plan.md": "d66b1964e2f430eac4b4c439abab73668ea5cc89585fcbc920836dffb66d22e1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_provider.py": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py": "f842921b98d9f8f21eb2280e066f584238198def965d424b824204ddf3ff2a3f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_observer_inventory.py": "9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/bundle-closure-policy.json": "6d30d0ec626770f32c5f18d8db2faec9337198fd87ce802c2fafd9b20045ff8d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/git-command-binding-successor-manifest.json": "6362e5ba86595d3f5c28e027f79fb7529a69590cc515476e274edb1cd44fb96e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-fingerprint-312.json": "54be8c87c59bde2fec4b231b54b995b72d663aa0c8007e76f6be3e53447f475a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-fingerprint-315.json": "d931dcc9ade9bb0b82ef0927d0f9948842c3cbc36b43f3dd0304cb15c4b11a03",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-execution-plan.md": "92b77f9a3cd0884943765dbcdc7de6c137df56f715c15fd30a296b90094185cf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-plan.md": "d66b1964e2f430eac4b4c439abab73668ea5cc89585fcbc920836dffb66d22e1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_provider.py": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py": "f842921b98d9f8f21eb2280e066f584238198def965d424b824204ddf3ff2a3f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_observer_inventory.py": "9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/bundle-closure-policy.json": "6d30d0ec626770f32c5f18d8db2faec9337198fd87ce802c2fafd9b20045ff8d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/git-command-binding-successor-manifest.json": "6362e5ba86595d3f5c28e027f79fb7529a69590cc515476e274edb1cd44fb96e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-fingerprint-312.json": "54be8c87c59bde2fec4b231b54b995b72d663aa0c8007e76f6be3e53447f475a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-fingerprint-315.json": "d931dcc9ade9bb0b82ef0927d0f9948842c3cbc36b43f3dd0304cb15c4b11a03",
+    "scripts/ci_current_emitter_cpu.py": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+    "scripts/ci_selfhosted_compound_audit.py": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b"
+  },
+  "sources_unchanged": true
+}

@@ -21,6 +21,7 @@ ZIP_SHA='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3'
 ROOT=Path('/Users/runner/work/nanolang/nanolang')
 CONTROLLER_SHA='16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a'
 GUARD_SHA='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b'
+PRODUCERS={'3.12.3': '1c24cec60a91c2cbac450755e0ccb53a4d235078186393b01cd0d8435b8dbd6c', '3.15.2': '5eb41efc2501c41378ce09cd986d2ff57a9beab8836f15c34c23a2bf4f7eb57b'}
 
 
 class ProviderRefusal(ValueError):
@@ -31,6 +32,13 @@ def require(condition,message):
     if not condition:raise ProviderRefusal(message)
 
 
+def producer_policy():
+    require(type(sys.version) is str,"I refuse invalid provider Python version text.")
+    parts=sys.version.split();version=parts[0] if parts else ''
+    require(version in PRODUCERS,"I refuse unsupported provider Python version.")
+    return (version,PRODUCERS[version])
+
+
 class _ArchiveBytes(io.BytesIO):
     def read_bytes(self):
         return self.getvalue()
@@ -39,6 +47,7 @@ class _ArchiveBytes(io.BytesIO):
 class ProviderBinding:
     def __init__(self,controller_source,guard_source):
         require(__debug__,"I refuse optimized provider admission with disabled assertions.")
+        policy=producer_policy()
         require(type(controller_source) is bytes and hashlib.sha256(controller_source).hexdigest()==CONTROLLER_SHA,
                 "I refuse changed frozen provider-controller source.")
         require(type(guard_source) is bytes and hashlib.sha256(guard_source).hexdigest()==GUARD_SHA,
@@ -65,9 +74,22 @@ class ProviderBinding:
         self._read=namespace['provider_bytes']
         self._function_ast_sha256=hashlib.sha256(ast.dump(functions[0],include_attributes=False).encode()).hexdigest()
         self._function_source_sha256=hashlib.sha256(ast.get_source_segment(controller_source.decode(),functions[0]).encode()).hexdigest()
+        require(self._function_ast_sha256==policy[1],"I refuse a mismatched provider Python function fingerprint.")
+        require(producer_policy()==policy,"I refuse changed provider Python policy during construction.")
+        self._producer_policy=policy
+
+    def _admitted_policy(self):
+        policy=getattr(self,'_producer_policy',None)
+        require(type(policy) is tuple and len(policy)==2 and all(type(value) is str for value in policy),
+                "I refuse missing admitted provider Python policy.")
+        require(producer_policy()==policy,"I refuse changed admitted provider Python policy.")
+        require(getattr(self,'_function_ast_sha256',None)==policy[1],
+                "I refuse changed admitted provider function fingerprint.")
+        return policy
 
     def read(self,archive,metadata,job,sources,*,expected_source_tree):
         require(__debug__,"I refuse optimized provider admission with disabled assertions.")
+        policy=self._admitted_policy()
         require(type(expected_source_tree) is bytes and bool(expected_source_tree),
                 "I require an independent Git source tree.")
         try:
@@ -86,12 +108,13 @@ class ProviderBinding:
                     "I refuse changed generated provider index bytes.")
         except (AssertionError,KeyError,TypeError,OSError,UnicodeError,zipfile.BadZipFile) as error:
             raise ProviderRefusal("I refuse the current original-provider packet: "+type(error).__name__) from error
+        require(self._admitted_policy()==policy,"I refuse changed provider Python policy during packet read.")
         return dict(images=images,hosts=hosts,bootstrap=receipt,source_tree=tree,generated_index=generated,
             custody=dict(product=PRODUCT,run=RUN,job=JOB,artifact=ARTIFACT,root=str(ROOT),
                 zip_bytes=ZIP_BYTES,zip_sha256=ZIP_SHA,controller_source_sha256=CONTROLLER_SHA,
                 guard_source_sha256=GUARD_SHA,provider_function_ast_sha256=self._function_ast_sha256,
                 provider_function_source_sha256=self._function_source_sha256,
-                ast_fingerprint_python_version=sys.version.split()[0],
+                ast_fingerprint_python_version=policy[0],
                 frozen_provider_data_checks_pass=True,image_header_checks_frozen_not_full_executable_validation=True,
                 native_restore_and_tool_SDK_guards_not_checked=True,native_execution_not_checked=True,
                 descriptive_raw_report_valid=False,original_gate_passed=False,adopted=False,release_accepted=False))

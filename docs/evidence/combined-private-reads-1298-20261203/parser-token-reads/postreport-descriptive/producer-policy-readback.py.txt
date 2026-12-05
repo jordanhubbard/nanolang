@@ -1,0 +1,104 @@
+from pathlib import Path
+import ast,hashlib,json,subprocess,sys
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'producer-policy-runs';checks=[]
+def need(value,name):
+ if not value:raise RuntimeError(name)
+ checks.append(name)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def literal(raw,name):
+ for n in ast.parse(raw).body:
+  if isinstance(n,ast.Assign):
+   for t in n.targets:
+    if isinstance(t,ast.Name)and t.id==name:return ast.literal_eval(n.value)
+    if isinstance(t,ast.Tuple)and all(isinstance(e,ast.Name)for e in t.elts):
+     values=ast.literal_eval(n.value)
+     for e,v in zip(t.elts,values):
+      if e.id==name:return v
+ raise RuntimeError('missing literal '+name)
+kind=sys.argv[1];review=json.loads((B/(kind+'-review.json')).read_bytes());iv=json.loads((B/(kind+'-invocation.json')).read_bytes());pins=json.loads((B/(kind+'-inputs.json')).read_bytes())
+need(review['structured_output']['verdict']=='approve'and 'producer-policy source-model amendment'in review['structured_output']['scope']and iv['exit_code']==0 and not iv['timed_out']and iv['sources_unchanged'],'actual source approval')
+need(set(pins)==set(iv['source_before_sha256'])==set(iv['source_after_sha256']),'complete review pins')
+for name,digest in iv['source_before_sha256'].items():need(sha((R/name).read_bytes())==digest==iv['source_after_sha256'][name],'review source '+name)
+delta=json.loads((B/'producer-policy-source-delta.json').read_bytes());base='32796e55219fb44a4dbbf4e61cfa213cdbf20a25'
+for name,row in delta['files'].items():
+ before=(B/('producer-policy-before.'+name+'.txt')).read_bytes();after=(B/name).read_bytes();committed=subprocess.check_output(['git','show',base+':'+str((B/name).relative_to(R))])
+ need(committed==before==row['before'].encode()and sha(before)==row['before_sha256'],'Git/archive/delta old '+name)
+ need(after==row['after'].encode()and sha(after)==row['after_sha256'],'current/delta new '+name)
+reader=(B/'reader_provider.py').read_bytes();producer=(B/'provider_binding.py').read_bytes();need(literal(reader,'PRODUCERS')==literal(producer,'PRODUCERS'),'exact fixed-reader version policy')
+for suffix in('312','315'):
+ m=json.loads((B/('producer-policy-fingerprint-'+suffix+'.json')).read_bytes())
+ need(literal(reader,'PRODUCERS')[m['python']]==m['function_ast_sha256']and m['source_sha256']==literal(producer,'CONTROLLER_SHA')and m['function_source_sha256']==literal(reader,'FUNCTION_SOURCE_SHA')and m['source_executed']is False,'independent actual frozen source measurement '+suffix)
+def ast_pin(node):
+ def val(x):
+  if isinstance(x,ast.AST):return[type(x).__name__,[[k,val(v)]for k,v in ast.iter_fields(x)if v is not None]]
+  if isinstance(x,list):return[val(v)for v in x]
+  return x
+ return sha(json.dumps(val(node),ensure_ascii=True,separators=(',',':')).encode())
+newkeys=literal((B/'observer_bootstrap.py').read_bytes(),'EXEC_NODES');oldkeys=literal((B/'producer-policy-before.observer_bootstrap.py.txt').read_bytes(),'EXEC_NODES');actual={}
+for name in('native_controller.py','provider_binding.py'):
+ for n in ast.walk(ast.parse((B/name).read_bytes())):
+  if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id in('exec','compile','eval','__import__'):actual[(name,n.lineno,n.func.id)]=ast_pin(n)
+need(actual==newkeys and len(actual)==6 and sorted(actual.values())==sorted(oldkeys.values()),'six actual unchanged ASTs and exact scanner line keys')
+need(len(delta['execution_keys'])==6 and {(r['file'],r['line'],r['method'],r['sha256'])for r in delta['execution_keys']}=={(*k,v)for k,v in actual.items()},'delta/actual/table exact six-way correspondence')
+static_raw=(B/'producer-policy-static-pins.json').read_bytes();static=json.loads(static_raw)
+need(delta['static_pins_sha256']==sha(static_raw),'delta binds recorded static pins')
+need(static['developer_scanner_sha256']==sha((B/'build_observer_inventory.py').read_bytes()),'unchanged developer scanner pin')
+for name,digest in static['files'].items():need(sha((B/name).read_bytes())==digest,'pre-recorded package source '+name)
+for row in static['provider_calls']['unchanged_or_moved']:
+ need(row['before']['expression']==row['after']['expression'] and row['before']['ast_sha256']==row['after']['ast_sha256'],'exact unchanged/moved provider call identity')
+need(len(static['provider_calls']['new_or_changed_pure'])==22 and len(static['provider_calls']['removed_or_changed'])==2,'22new/changed2removed/changed call metadata rows')
+
+status=json.loads((D/'status.json').read_bytes());need(status['review']==kind and [r['mode']for r in status['rows']]==['315','315-O','312','312-O'],'four once-only model modes')
+prior=None;summaries=[]
+for row in status['rows']:
+ label=row['mode'];out=(D/(label+'.stdout.json')).read_bytes();err=(D/(label+'.stderr.txt')).read_bytes()
+ need(row['exit_code']==0 and not row['timed_out']and not err and sha(out)==row['stdout_sha256']and sha(err)==row['stderr_sha256'],'exact mode status '+label)
+ result=json.loads(out);version='3.15.2'if label.startswith('315')else'3.12.3';optimized=int(label.endswith('-O'))
+ need(result['runtime']==dict(version=version,optimized=optimized,isolated=1),'actual runtime '+label)
+ need(result['count']==len(result['checks'])and result['count']>100 and len(result['causes'])>25,'complete cause/check result '+label)
+ need(result['current_function_ast_sha256']==literal(reader,'PRODUCERS')[version],'actual source fingerprint '+label)
+ core={k:v for k,v in result.items()if k not in('runtime','debug_source_compilation','current_function_ast_sha256')}
+ if prior is None:prior=core
+ need(core==prior,'identical common results '+label)
+ debug=result['debug_source_compilation'];need(debug['source_compilation_optimization']==optimized and debug['checks'],'explicit debug source mode '+label)
+ if optimized:need([c['message']for c in debug['causes']]==['I refuse optimized provider admission with disabled assertions.']*2,'optimized constructor/read refusal '+label)
+ else:need(not debug['causes'],'normal source debug admission '+label)
+ expected={'wrong constructor fingerprint':'I refuse a mismatched provider Python function fingerprint.','spoofed supported version':'I refuse a mismatched provider Python function fingerprint.','constructor version changes':'I refuse changed provider Python policy during construction.','unsupported read version':'I refuse unsupported provider Python version.','changed admitted read version':'I refuse changed admitted provider Python policy.','wrong read fingerprint':'I refuse changed admitted provider function fingerprint.','missing read policy':'I refuse missing admitted provider Python policy.','list read policy':'I refuse missing admitted provider Python policy.','short read policy':'I refuse missing admitted provider Python policy.','wrong read policy scalar':'I refuse missing admitted provider Python policy.','read version changes':'I refuse changed admitted provider Python policy.','read fingerprint changes':'I refuse changed admitted provider function fingerprint.','coherent policy switches during read':'I refuse changed provider Python policy during packet read.','valid policy bad source tree':'I require an independent Git source tree.','fixed execute refuses unsupported prepare':'I refuse unsupported provider Python version.'}
+ found={c['name']:c['message']for c in result['causes']}
+ for name,message in expected.items():need(found.get(name)==message,'exact cause '+label+' '+name)
+ unsupported=('', ' ',None,1,True,'3.11.9','3.12.2','3.12.4','3.14.7','3.15.1','3.15.3','3.15.2rc1','3.12.3+local','3.16.0')
+ for candidate in unsupported:
+  name='unsupported constructor '+repr(candidate);message='I refuse invalid provider Python version text.'if type(candidate)is not str else'I refuse unsupported provider Python version.'
+  need(found.get(name)==message,'exact constructor refusal '+label+' '+repr(candidate))
+ need(len(found)==len(result['causes'])==29,'all29distinct refusal causes '+label)
+
+ names=set(result['checks'])
+ for name in('complete old/new admitted packet projection identical','old unsupported constructor reaches modeled frozen execution','old unsupported read emits detached unaccepted version','reader-style admitted pair accepts output','reader-style swapped pair refuses','all old provider AST unchanged under inverse','bootstrap changed only execution line table','current flow stops at provider policy','only two runtime files change in successor'):
+  need(name in names,'executed control '+label+' '+name)
+ need(result['fixed_flow_models'][0]['trace']==['manifest','layout','git-module','git-context','git-evidence','prepare','fake-SourceAdmission','fake-Git']and result['fixed_flow_models'][0]['model_spies']==[],'actual execute source-model boundary '+label)
+ need(len(result['fixed_flow_models'])==3 and result['fixed_flow_models'][1]['trace']==result['fixed_flow_models'][2]['trace'] and result['fixed_flow_models'][2]['trace'][-1]=='prepared' and result['fixed_flow_models'][2]['admitted']is True,'old/new admitted fixed-flow equality '+label)
+ need(all(result[k]is False for k in('actual_producer_imported','actual_archive_or_native_executed','whole_main_approved','release_accepted')),'authority boundaries '+label)
+ summaries.append(dict(mode=label,checks=result['count'],causes=len(result['causes']),debug_checks=len(debug['checks'])))
+manifest=json.loads((B/'producer-policy-successor-manifest.json').read_bytes());inventory=json.loads((B/'producer-policy-successor-inventory.json').read_bytes());policy=json.loads((B/'producer-policy-successor-policy.json').read_bytes())
+need(manifest==prior['successor']['manifest']and inventory==prior['successor']['report']and policy==prior['successor']['policy'],'written successor equals executed data')
+need(len(manifest['files'])==len(policy['files'])==96 and len(manifest['python_files'])==31,'96files31code roles')
+for name,row in manifest['files'].items():
+ raw=(B/name).read_bytes();need(len(raw)==row['bytes']and sha(raw)==row['sha256']==policy['files'][name]['sha256'],'successor current file '+name)
+old=json.loads((B/'git-command-binding-successor-manifest.json').read_bytes())['manifest']
+need([n for n,v in manifest['files'].items()if v!=old['files'][n]]==['observer_bootstrap.py','provider_binding.py'],'exact two changed package files')
+encoded=lambda value:(json.dumps(value,sort_keys=True,indent=2,ensure_ascii=True,allow_nan=False)+'\n').encode()
+need(inventory['manifest_sha256']==sha(encoded(manifest))and inventory['manifest_bytes']==len(encoded(manifest)),'manifest byte/hash report')
+classified=[[r['file'],r['line'],r['column'],r['domain'],r['boundary']]for r in policy['sites']]
+need(sha(encoded(classified))==prior['successor']['classification_sha256']and sha(encoded(policy['excluded_sites']))==prior['successor']['exclusion_sha256'],'fresh classification/exclusion table pins')
+need(static['classification_sha256']==prior['successor']['classification_sha256']and static['exclusion_sha256']==prior['successor']['exclusion_sha256'],'pre-recorded pins equal executed successor')
+need(len(static['classified_mapping'])==len(policy['sites'])==357 and len(policy['excluded_sites'])==548,'complete357/548 source tables')
+old_policy=json.loads((B/'bundle-closure-policy.json').read_bytes())
+old_rows={(r['file'],r['line'],r['column'],r['ast_sha256'])for r in old_policy['sites']};new_rows={(r['file'],r['line'],r['column'],r['ast_sha256'])for r in policy['sites']}
+for row in static['classified_mapping']:
+ need((row['file'],row['old_line'],row['old_column'],row['ast_sha256'])in old_rows and(row['file'],row['new_line'],row['new_column'],row['ast_sha256'])in new_rows,'mapped exact classified source position')
+need(len({(r['file'],r['new_line'],r['new_column'],r['ast_sha256'])for r in static['classified_mapping']})==357,'every new classified source position covered once')
+
+need(all(row['closed']is False for row in inventory['boundaries'])and inventory['whole_main_approved']is False and inventory['native_execution']is False and inventory['release_accepted']is False,'static-only open boundary claims')
+need(sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','protected Puck C source unchanged')
+receipt=dict(kind='independent_producer_policy_readback',checks=len(checks),modes=summaries,manifest_sha256=sha(encoded(manifest)),files=96,code_roles=31,classified_sites=len(policy['sites']),excluded_sites=len(policy['excluded_sites']),six_execution_asts_unchanged=True,whole_main_approved=False,actual_native=False,release_accepted=False)
+(B/'producer-policy-independent-readback.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n');print(json.dumps(receipt,indent=2))
