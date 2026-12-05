@@ -1,0 +1,25 @@
+{
+  "actual_native": false,
+  "actual_target_imports": false,
+  "api_sites": 9,
+  "bridge_runs": 1,
+  "bridge_sha256": "e6951113b397cc886a1b4d401f8f06cd828accf8592b7015a92e158abb5809db",
+  "checker_modes": 5,
+  "controls_per_mode": 15,
+  "exact_edits": 50,
+  "historical_inputs_unchanged": 112,
+  "kind": "reviewed_portable_ast_replay",
+  "no_retries": true,
+  "observations": {
+    "after": "40fb4e95c5c4f8b57ef7ff960b1f89afc567ac55ca053374c82bf91a5c528fce",
+    "before": "13b57095578182bb5fa834766818ec408da89a4cfc665267e05d1e53932cb4b0",
+    "calls": "efcec910406206341fd969e1de9f6bec3f27df95c513c58ff8cdb9f1d8f2d944",
+    "edits": "f3a0bec8e1909fac59b6c4cb72648a8f60d3ef266834f3d845efb6ca9ccc92fe",
+    "sites": "2e30a1a193b31d0a2036365e1406e500c44502ade49caf692bd0f4606964fb99"
+  },
+  "original_calls": 83,
+  "release_accepted": false,
+  "review": "portable-preservation-implementation",
+  "whitelist_sha256": "7f23bad543838bcf1cb27b37489c0d5fb7d8f81346ea164bf7af6e2b1456ce66",
+  "whole_main_approved": false
+}

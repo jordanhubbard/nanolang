@@ -1,0 +1,134 @@
+{
+  "actual_native": false,
+  "actual_target_imports": false,
+  "api_sites": 9,
+  "bool_int_delta_preserved": true,
+  "constant_kind_preserved": true,
+  "controls": [
+    {
+      "expected_gate": "source_seal",
+      "message": "I refuse my portable preservation: changed after source bytes or digest.",
+      "name": "changed raw bytes",
+      "observed_gate": "source_seal"
+    },
+    {
+      "expected_gate": "source_seal",
+      "message": "I refuse my portable preservation: changed after source bytes or digest.",
+      "name": "changed source digest",
+      "observed_gate": "source_seal"
+    },
+    {
+      "expected_gate": "exact_delta",
+      "message": "I refuse my portable preservation: an unmatched full-AST difference.",
+      "name": "predicate",
+      "observed_gate": "exact_delta"
+    },
+    {
+      "expected_gate": "exact_delta",
+      "message": "I refuse my portable preservation: an unmatched full-AST difference.",
+      "name": "expected literal",
+      "observed_gate": "exact_delta"
+    },
+    {
+      "expected_gate": "exact_delta",
+      "message": "I refuse my portable preservation: an unmatched full-AST difference.",
+      "name": "removed else raise",
+      "observed_gate": "exact_delta"
+    },
+    {
+      "expected_gate": "exact_delta",
+      "message": "I refuse my portable preservation: an unmatched full-AST difference.",
+      "name": "responder body",
+      "observed_gate": "exact_delta"
+    },
+    {
+      "expected_gate": "exact_delta",
+      "message": "I refuse my portable preservation: an unmatched full-AST difference.",
+      "name": "added helper body",
+      "observed_gate": "exact_delta"
+    },
+    {
+      "expected_gate": "original_calls",
+      "message": "I refuse my portable preservation: changed original calls.",
+      "name": "original calls only",
+      "observed_gate": "original_calls"
+    },
+    {
+      "expected_gate": "original_definitions",
+      "message": "I refuse my portable preservation: changed check definition.",
+      "name": "definition only",
+      "observed_gate": "original_definitions"
+    },
+    {
+      "expected_gate": "api_sites",
+      "message": "I refuse my portable preservation: changed current API sites.",
+      "name": "API site only",
+      "observed_gate": "api_sites"
+    },
+    {
+      "expected_gate": "ledger_names",
+      "message": "I refuse my portable preservation: changed ledger names.",
+      "name": "ledger list only",
+      "observed_gate": "ledger_names"
+    },
+    {
+      "expected_gate": "schema",
+      "message": "I refuse my portable preservation: an unknown AST kind.",
+      "name": "unknown kind",
+      "observed_gate": "schema"
+    },
+    {
+      "expected_gate": "schema",
+      "message": "I refuse my portable preservation: unknown AST attributes.",
+      "name": "unknown field",
+      "observed_gate": "schema"
+    },
+    {
+      "expected_gate": "schema",
+      "message": "I refuse my portable preservation: unknown or reordered AST fields.",
+      "name": "unknown field schema",
+      "observed_gate": "schema"
+    },
+    {
+      "expected_gate": "schema",
+      "message": "I refuse my portable preservation: an invalid lazy-import bit.",
+      "name": "bool lazy bit",
+      "observed_gate": "schema"
+    }
+  ],
+  "encountered_scalar_encodings": 692,
+  "exact_edits": 50,
+  "historical_anchors": {
+    "check_legacy_preparation_preservation.py": "209c206d97d9ba75a8f94883f3657789c71d93dea0564b17f4778c3e9528a5d9",
+    "check_native_controller.py": "92ebb9800e6258bc0d4ece7d27b7b873dbee073d16f5dc903f758114ef047ba8",
+    "legacy-preparation-ast-whitelist.json": "be408333a52e618840ba0bf62d631ceb3ac5a753f9d24b6af94e3746a18c289d",
+    "legacy-preparation-before.check_native_controller.py.txt": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "legacy-preparation-current-inputs.json": "f9ff2e3de770284c373f07245e06e6fcb9ac5b2959236781ed199b8930e77c0f",
+    "legacy-preparation-harness-delta.json": "4d56100c7185ae8cf43359c6284162c3340444565c68f39a06afb81f3057a60c"
+  },
+  "kind": "portable_preparation_ast_preservation",
+  "lazy_bit_preserved": true,
+  "observations": {
+    "after": "40fb4e95c5c4f8b57ef7ff960b1f89afc567ac55ca053374c82bf91a5c528fce",
+    "before": "13b57095578182bb5fa834766818ec408da89a4cfc665267e05d1e53932cb4b0",
+    "calls": "efcec910406206341fd969e1de9f6bec3f27df95c513c58ff8cdb9f1d8f2d944",
+    "edits": "f3a0bec8e1909fac59b6c4cb72648a8f60d3ef266834f3d845efb6ca9ccc92fe",
+    "sites": "2e30a1a193b31d0a2036365e1406e500c44502ade49caf692bd0f4606964fb99"
+  },
+  "original_calls": 83,
+  "release_accepted": false,
+  "roundtrip": {
+    "after": "40fb4e95c5c4f8b57ef7ff960b1f89afc567ac55ca053374c82bf91a5c528fce",
+    "before": "13b57095578182bb5fa834766818ec408da89a4cfc665267e05d1e53932cb4b0",
+    "calls": "efcec910406206341fd969e1de9f6bec3f27df95c513c58ff8cdb9f1d8f2d944",
+    "edits": "f3a0bec8e1909fac59b6c4cb72648a8f60d3ef266834f3d845efb6ca9ccc92fe",
+    "sites": "2e30a1a193b31d0a2036365e1406e500c44502ade49caf692bd0f4606964fb99"
+  },
+  "runtime": {
+    "isolated": 1,
+    "optimized": 1,
+    "version": "3.12.3"
+  },
+  "scalar_controls": 19,
+  "whole_main_approved": false
+}

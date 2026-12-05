@@ -1,0 +1,344 @@
+{
+  "dump_empty_call": "Call(func=Name(id='f'))",
+  "fields": {
+    "Add": [],
+    "And": [],
+    "Assign": [
+      "targets",
+      "value",
+      "type_comment"
+    ],
+    "Attribute": [
+      "value",
+      "attr",
+      "ctx"
+    ],
+    "BinOp": [
+      "left",
+      "op",
+      "right"
+    ],
+    "BitAnd": [],
+    "BoolOp": [
+      "op",
+      "values"
+    ],
+    "Call": [
+      "func",
+      "args",
+      "keywords"
+    ],
+    "ClassDef": [
+      "name",
+      "bases",
+      "keywords",
+      "body",
+      "decorator_list",
+      "type_params"
+    ],
+    "Compare": [
+      "left",
+      "ops",
+      "comparators"
+    ],
+    "Constant": [
+      "value",
+      "kind"
+    ],
+    "Dict": [
+      "keys",
+      "values"
+    ],
+    "DictComp": [
+      "key",
+      "value",
+      "generators"
+    ],
+    "Div": [],
+    "Eq": [],
+    "ExceptHandler": [
+      "type",
+      "name",
+      "body"
+    ],
+    "Expr": [
+      "value"
+    ],
+    "For": [
+      "target",
+      "iter",
+      "body",
+      "orelse",
+      "type_comment"
+    ],
+    "FunctionDef": [
+      "name",
+      "args",
+      "body",
+      "decorator_list",
+      "returns",
+      "type_comment",
+      "type_params"
+    ],
+    "GeneratorExp": [
+      "elt",
+      "generators"
+    ],
+    "Global": [
+      "names"
+    ],
+    "GtE": [],
+    "If": [
+      "test",
+      "body",
+      "orelse"
+    ],
+    "IfExp": [
+      "test",
+      "body",
+      "orelse"
+    ],
+    "Import": [
+      "names",
+      "is_lazy"
+    ],
+    "ImportFrom": [
+      "module",
+      "names",
+      "level",
+      "is_lazy"
+    ],
+    "In": [],
+    "Is": [],
+    "Lambda": [
+      "args",
+      "body"
+    ],
+    "List": [
+      "elts",
+      "ctx"
+    ],
+    "ListComp": [
+      "elt",
+      "generators"
+    ],
+    "Load": [],
+    "Lt": [],
+    "LtE": [],
+    "Module": [
+      "body",
+      "type_ignores"
+    ],
+    "Mult": [],
+    "Name": [
+      "id",
+      "ctx"
+    ],
+    "Not": [],
+    "NotEq": [],
+    "NotIn": [],
+    "Pass": [],
+    "Raise": [
+      "exc",
+      "cause"
+    ],
+    "Return": [
+      "value"
+    ],
+    "Set": [
+      "elts"
+    ],
+    "SetComp": [
+      "elt",
+      "generators"
+    ],
+    "Slice": [
+      "lower",
+      "upper",
+      "step"
+    ],
+    "Starred": [
+      "value",
+      "ctx"
+    ],
+    "Store": [],
+    "Subscript": [
+      "value",
+      "slice",
+      "ctx"
+    ],
+    "Try": [
+      "body",
+      "handlers",
+      "orelse",
+      "finalbody"
+    ],
+    "Tuple": [
+      "elts",
+      "ctx"
+    ],
+    "USub": [],
+    "UnaryOp": [
+      "op",
+      "operand"
+    ],
+    "With": [
+      "items",
+      "body",
+      "type_comment"
+    ],
+    "alias": [
+      "name",
+      "asname"
+    ],
+    "arg": [
+      "arg",
+      "annotation",
+      "type_comment"
+    ],
+    "arguments": [
+      "posonlyargs",
+      "args",
+      "vararg",
+      "kwonlyargs",
+      "kw_defaults",
+      "kwarg",
+      "defaults"
+    ],
+    "comprehension": [
+      "target",
+      "iter",
+      "ifs",
+      "is_async"
+    ],
+    "keyword": [
+      "arg",
+      "value"
+    ],
+    "withitem": [
+      "context_expr",
+      "optional_vars"
+    ]
+  },
+  "imports": [
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "ImportFrom"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "ImportFrom"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "ImportFrom"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "ImportFrom"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "ImportFrom"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "ImportFrom"
+    },
+    {
+      "lazy_present": true,
+      "lazy_type": "int",
+      "lazy_value": 0,
+      "node": "Import"
+    }
+  ],
+  "source_sha256": {
+    "check_native_controller.py": "92ebb9800e6258bc0d4ece7d27b7b873dbee073d16f5dc903f758114ef047ba8",
+    "legacy-preparation-before.check_native_controller.py.txt": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a"
+  },
+  "version": "3.15.2"
+}

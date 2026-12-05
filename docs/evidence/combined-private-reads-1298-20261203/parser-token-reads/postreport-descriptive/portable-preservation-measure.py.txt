@@ -1,0 +1,11 @@
+import ast,hashlib,json,sys
+from pathlib import Path
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+names=['legacy-preparation-before.check_native_controller.py.txt','check_native_controller.py']
+fields={};imports=[]
+for name in names:
+ tree=ast.parse((b/name).read_bytes())
+ for n in ast.walk(tree):
+  fields[type(n).__name__]=list(n._fields)
+  if isinstance(n,(ast.Import,ast.ImportFrom)):imports.append(dict(node=type(n).__name__,lazy_present=hasattr(n,'is_lazy'),lazy_value=getattr(n,'is_lazy',False),lazy_type=type(getattr(n,'is_lazy',False)).__name__))
+print(json.dumps(dict(version='.'.join(map(str,sys.version_info[:3])),source_sha256={n:hashlib.sha256((b/n).read_bytes()).hexdigest() for n in names},fields=fields,imports=imports,dump_empty_call=ast.dump(ast.parse('f()',mode='eval').body,include_attributes=False)),sort_keys=True,indent=2))

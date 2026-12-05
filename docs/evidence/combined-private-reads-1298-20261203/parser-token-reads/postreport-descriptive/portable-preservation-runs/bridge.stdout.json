@@ -1,0 +1,7 @@
+{
+  "kind": "historical_to_portable_ast_bridge",
+  "rows": 50,
+  "sites": 9,
+  "calls": 83,
+  "whitelist_sha256": "7f23bad543838bcf1cb27b37489c0d5fb7d8f81346ea164bf7af6e2b1456ce66"
+}

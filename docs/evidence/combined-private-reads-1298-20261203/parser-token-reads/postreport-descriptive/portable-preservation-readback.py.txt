@@ -1,0 +1,81 @@
+from pathlib import Path
+import ast,hashlib,json,struct,subprocess,sys
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';D=B/'portable-preservation-runs';checks=[]
+def need(value,message):
+ if not value:raise RuntimeError(message)
+ checks.append(message)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def data_sha(value):return sha(json.dumps(value,sort_keys=True,ensure_ascii=True,separators=(',',':')).encode('ascii'))
+kind=sys.argv[1];review=json.loads((B/(kind+'-review.json')).read_bytes());iv=json.loads((B/(kind+'-invocation.json')).read_bytes())
+need(review['structured_output']['verdict']=='approve'and iv['exit_code']==0 and iv['sources_unchanged']and not iv['timed_out'],'actual unchanged implementation approval')
+need('portable-preservation pure-AST amendment'in review['structured_output']['scope'],'exact review scope')
+listed=json.loads((B/(kind+'-inputs.json')).read_bytes())
+need(set(listed)==set(iv['source_before_sha256'])==set(iv['source_after_sha256'])and len(listed)==17,'complete17-input review cohort')
+for name,digest in iv['source_before_sha256'].items():need(sha((R/name).read_bytes())==digest==iv['source_after_sha256'][name],'review '+name)
+old_manifest=(B/'legacy-preparation-current-inputs.json').read_bytes();need(sha(old_manifest)=='f9ff2e3de770284c373f07245e06e6fcb9ac5b2959236781ed199b8930e77c0f','old manifest exact')
+need(len(json.loads(old_manifest)['files'])==112,'independently counted112 historical inputs')
+for name,row in json.loads(old_manifest)['files'].items():
+ raw=(B/name).read_bytes();need(sha(raw)==row['sha256'] and len(raw)==row['bytes'],'historical input '+name)
+white=json.loads((B/'portable-preservation-whitelist.json').read_bytes());bridge=json.loads((B/'portable-preservation-bridge.json').read_bytes());old=json.loads((B/'legacy-preparation-ast-whitelist.json').read_bytes())
+need(bridge['whitelist_sha256']==sha((B/'portable-preservation-whitelist.json').read_bytes()),'bridge output hash')
+need(bridge['runtime']=='3.14.7'and bridge['historical_result']['call_count']==83 and bridge['historical_result']['full_ast_exact_edits']==50 and bridge['historical_result']['current_api_sites']==9,'actual historical pure checker result')
+for group,count,prior,current in [('row_mapping',50,old['exact_ast_edits'],white['exact_ast_edits']),('site_mapping',9,old['current_api_sites'],white['current_api_sites'])]:
+ rows=bridge[group];need(len(rows)==len(prior)==len(current)==count,group+' exact count')
+ for i,(row,a,z)in enumerate(zip(rows,prior,current)):
+  need(row['index']==i and row['old_sha256']==data_sha(a)and row['new_sha256']==data_sha(z),group+' exact payload '+str(i))
+  if group=='row_mapping':need({k:v for k,v in a.items()if k not in('before','after')}==row['locator']=={k:v for k,v in z.items()if k not in('before','after')},'same exact row position '+str(i))
+  else:need((a['line'],a['function'])==(z['line'],z['function'])and[k['name']for k in a['keywords']]==[k['name']for k in z['keywords']],'same site position '+str(i))
+need(len(bridge['call_mapping'])==83 and [row['index']for row in bridge['call_mapping']]==list(range(83)),'83 exact call map indices')
+need(bridge['legacy_bool_int_countermodel']==[]and len(bridge['portable_bool_int_countermodel'])==1,'retained historical bool/int recursion countermodel')
+# Independent field walk: compare source AST values directly to encoded data,
+# without importing any checked code or reusing its renderer/delta algorithms.
+def compare(node,encoded):
+ if isinstance(node,ast.AST):
+  need(encoded[:2]==['node',type(node).__name__],'full source AST node kind')
+  names=list(node._fields)
+  if isinstance(node,(ast.Import,ast.ImportFrom))and'is_lazy'not in names:names.append('is_lazy')
+  need([pair[0]for pair in encoded[2]]==names,'full source AST fields retained')
+  for name,part in encoded[2]:compare(getattr(node,name,0)if name=='is_lazy'else getattr(node,name),part)
+ elif type(node)is list:
+  need(encoded[0]=='list'and len(encoded[1])==len(node),'full source list length/order')
+  for a,z in zip(node,encoded[1]):compare(a,z)
+ elif node is None:need(encoded==['none'],'full source None')
+ elif type(node)is bool:need(encoded==['bool',node],'full source bool')
+ elif type(node)is int:need(encoded==['int',hex(node)],'full source int')
+ elif type(node)is str:need(encoded==['str',node],'full source text')
+ elif type(node)is bytes:need(encoded==['bytes',node.hex()],'full source bytes')
+ elif type(node)is float:need(encoded==['float64',struct.pack('>d',node).hex()],'full source float bits')
+ else:raise RuntimeError('unexpected actual source scalar '+type(node).__name__)
+for key,name in [('canonical_before','legacy-preparation-before.check_native_controller.py.txt'),('canonical_after','check_native_controller.py')]:compare(ast.parse((B/name).read_bytes()),json.loads(white[key]))
+status=json.loads((D/'status.json').read_bytes());need(status['review']==kind and len(status['rows'])==6,'one bridge plus five new checker runs')
+expected_modes=[('315','3.15.2',0),('315-O','3.15.2',1),('312','3.12.3',0),('312-O','3.12.3',1),('314-generator','3.14.7',0)]
+need([row['label']for row in status['rows']]==['bridge']+[m[0]for m in expected_modes],'exact no-retry mode order')
+expected_controls=['changed raw bytes','changed source digest','predicate','expected literal','removed else raise','responder body','added helper body','original calls only','definition only','API site only','ledger list only','unknown kind','unknown field','unknown field schema','bool lazy bit'];baseline=None;summaries=[]
+for row in status['rows']:
+ label=row['label'];raw=(D/(label+'.stdout.json')).read_bytes();err=(D/(label+'.stderr.txt')).read_bytes()
+ need(row['exit_code']==0 and not row['timed_out']and not err and sha(raw)==row['stdout_sha256']and sha(err)==row['stderr_sha256'],'status exact '+label)
+ if label=='bridge':continue
+ value=json.loads(raw);_,version,optimized=next(m for m in expected_modes if m[0]==label)
+ need(value['runtime']==dict(version=version,optimized=optimized,isolated=1),'exact runtime '+label)
+ need((value['original_calls'],value['exact_edits'],value['api_sites'])==(83,50,9),'original complete counts '+label)
+ need(value['observations']==value['roundtrip']==bridge['observations'],'canonical roundtrip and bridge digests '+label)
+ need([x['name']for x in value['controls']]==expected_controls,'all15 named negative controls '+label)
+ need(all(x['expected_gate']==x['observed_gate']and x['message'].startswith('I refuse my portable preservation: ')for x in value['controls']),'specific causes '+label)
+ need({'source_seal','exact_delta','original_calls','original_definitions','api_sites','ledger_names'}<={x['observed_gate']for x in value['controls']},'six individually exercised gates '+label)
+ causes={'changed raw bytes':('source_seal','changed after source bytes or digest'),'changed source digest':('source_seal','changed after source bytes or digest'),'original calls only':('original_calls','changed original calls'),'definition only':('original_definitions','changed check definition'),'API site only':('api_sites','changed current API sites'),'ledger list only':('ledger_names','changed ledger names'),'unknown kind':('schema','an unknown AST kind'),'unknown field':('schema','unknown AST attributes'),'unknown field schema':('schema','unknown or reordered AST fields'),'bool lazy bit':('schema','an invalid lazy-import bit')}
+ for c in value['controls']:
+  gate,message=causes.get(c['name'],('exact_delta','an unmatched full-AST difference'))
+  need(c['observed_gate']==gate and c['message']=='I refuse my portable preservation: '+message+'.','exact negative cause '+label+' '+c['name'])
+
+ need(value['scalar_controls']==19 and value['lazy_bit_preserved']is True and value['constant_kind_preserved']is True and value['bool_int_delta_preserved']is True,'typed scalar/lazy/kind controls '+label)
+ invariant={k:v for k,v in value.items()if k!='runtime'}
+ if baseline is None:baseline=invariant
+ need(invariant==baseline,'identical nonruntime result '+label)
+ need(all(value[k]is False for k in('actual_target_imports','actual_native','whole_main_approved','release_accepted')),'authority limits '+label)
+ summaries.append(dict(mode=label,version=version,optimized=optimized,controls=len(value['controls']),exact_edits=50,original_calls=83,api_sites=9,roundtrip=True,encountered_scalar_encodings=value['encountered_scalar_encodings']))
+need(subprocess.check_output(['git','diff','--name-only'],text=True).splitlines()==['docs/ROADMAP.md'],'no historical tracked source changes')
+supervisor=json.loads((B/'portable-preservation-supervisor.stdout.json').read_bytes())
+need(supervisor['historical_inputs_unchanged']==len(json.loads(old_manifest)['files'])and supervisor['checker_modes']==5 and supervisor['bridge_runs']==1,'supervisor count correspondence')
+need(supervisor['whitelist_sha256']==sha((B/'portable-preservation-whitelist.json').read_bytes())and supervisor['bridge_sha256']==sha((B/'portable-preservation-bridge.json').read_bytes()),'supervisor output seals')
+receipt=dict(kind='independent_portable_ast_readback',checks=len(checks),checks_sha256=data_sha(checks),modes=summaries,original_inputs_unchanged=112,bridge_rows=50,bridge_sites=9,bridge_calls=83,implementation_review=kind,whitelist_sha256=sha((B/'portable-preservation-whitelist.json').read_bytes()),source_trees_independently_walked=True,no_retries=True,actual_target_imports=False,actual_native=False,whole_main_approved=False,release_accepted=False)
+(B/'portable-preservation-independent-readback.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n');print(json.dumps(receipt,indent=2))

@@ -1,0 +1,20 @@
+from pathlib import Path
+import hashlib,json
+r=Path.cwd();b=r/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+schema=json.loads((b/'portable-preservation-schema-314.json').read_bytes())['fields']
+for name in ('Import','ImportFrom'):schema[name].append('is_lazy')
+anchors={name:hashlib.sha256((b/name).read_bytes()).hexdigest() for name in ['check_legacy_preparation_preservation.py','check_native_controller.py','legacy-preparation-before.check_native_controller.py.txt','legacy-preparation-harness-delta.json','legacy-preparation-ast-whitelist.json','legacy-preparation-current-inputs.json']}
+header='''"""I preserve my finite fixture AST schema across three measured interpreters."""
+import ast
+import copy
+import difflib
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+
+B=Path(__file__).resolve().parent
+'''
+header+='SCHEMA='+repr(schema)+'\nANCHORS='+repr(anchors)+'\n'
+(b/'check_portable_preparation_preservation.py').write_text(header)

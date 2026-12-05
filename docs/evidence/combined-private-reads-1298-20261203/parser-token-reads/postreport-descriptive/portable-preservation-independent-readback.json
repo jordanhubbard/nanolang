@@ -1,0 +1,74 @@
+{
+  "actual_native": false,
+  "actual_target_imports": false,
+  "bridge_calls": 83,
+  "bridge_rows": 50,
+  "bridge_sites": 9,
+  "checks": 33597,
+  "checks_sha256": "a319ae55fe2df40026470e510adce22c03842bcd463278449c8477b50233ba7e",
+  "implementation_review": "portable-preservation-implementation",
+  "kind": "independent_portable_ast_readback",
+  "modes": [
+    {
+      "api_sites": 9,
+      "controls": 15,
+      "encountered_scalar_encodings": 692,
+      "exact_edits": 50,
+      "mode": "315",
+      "optimized": 0,
+      "original_calls": 83,
+      "roundtrip": true,
+      "version": "3.15.2"
+    },
+    {
+      "api_sites": 9,
+      "controls": 15,
+      "encountered_scalar_encodings": 692,
+      "exact_edits": 50,
+      "mode": "315-O",
+      "optimized": 1,
+      "original_calls": 83,
+      "roundtrip": true,
+      "version": "3.15.2"
+    },
+    {
+      "api_sites": 9,
+      "controls": 15,
+      "encountered_scalar_encodings": 692,
+      "exact_edits": 50,
+      "mode": "312",
+      "optimized": 0,
+      "original_calls": 83,
+      "roundtrip": true,
+      "version": "3.12.3"
+    },
+    {
+      "api_sites": 9,
+      "controls": 15,
+      "encountered_scalar_encodings": 692,
+      "exact_edits": 50,
+      "mode": "312-O",
+      "optimized": 1,
+      "original_calls": 83,
+      "roundtrip": true,
+      "version": "3.12.3"
+    },
+    {
+      "api_sites": 9,
+      "controls": 15,
+      "encountered_scalar_encodings": 692,
+      "exact_edits": 50,
+      "mode": "314-generator",
+      "optimized": 0,
+      "original_calls": 83,
+      "roundtrip": true,
+      "version": "3.14.7"
+    }
+  ],
+  "no_retries": true,
+  "original_inputs_unchanged": 112,
+  "release_accepted": false,
+  "source_trees_independently_walked": true,
+  "whitelist_sha256": "7f23bad543838bcf1cb27b37489c0d5fb7d8f81346ea164bf7af6e2b1456ce66",
+  "whole_main_approved": false
+}

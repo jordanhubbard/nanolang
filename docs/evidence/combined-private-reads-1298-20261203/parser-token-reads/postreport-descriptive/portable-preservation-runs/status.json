@@ -1,0 +1,97 @@
+{
+  "review": "portable-preservation-implementation",
+  "rows": [
+    {
+      "label": "bridge",
+      "argv": [
+        "/home/jkh/.local/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_portable_preservation_bridge.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 1.2175782640006219,
+      "stdout_sha256": "e3ecb323829db7e86ceb8123d9d6df9ada41c62e7393718a6ac950115d626db5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_portable_preparation_preservation.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.5736729439995543,
+      "stdout_sha256": "e866b24fc11a56d0e4e572df7a5bdfe172dd6c989b0733be17cb13a0ec2a8add",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "315-O",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_portable_preparation_preservation.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.422247778999008,
+      "stdout_sha256": "a79f2569021c15921a4bd7ce6399000679a5c1f91cf3e812acf33819ba10cb67",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_portable_preparation_preservation.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.7230877410001995,
+      "stdout_sha256": "ce29202775158ea5ebdc0f18e2f2834c313556b550d7b9a7c8ec8fa93d357b94",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "312-O",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_portable_preparation_preservation.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 3.1753888060011377,
+      "stdout_sha256": "aab6cab517ad67c14c3109d7f2f1ff22561f24e0cb294a60a23e1774035c33f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "314-generator",
+      "argv": [
+        "/home/jkh/.local/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_portable_preparation_preservation.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.070453140000609,
+      "stdout_sha256": "ab7fb4c7716c9a1bf8033f24eb3cb1999ebab311b06faa3c728614a9d9e62307",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

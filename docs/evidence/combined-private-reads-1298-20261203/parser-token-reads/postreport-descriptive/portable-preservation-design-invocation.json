@@ -1,0 +1,39 @@
+{
+  "kind": "portable-preservation-design",
+  "started_at": "2026-12-05T19:37:35.473022+00:00",
+  "seconds": 40.84773683799722,
+  "pid": 2145053,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "21b1dc4f0bb8fab7620f304469a9064a19a6998d60c3c4acc7031cfa5bafbe55",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/portable-preservation-plan.md": "4feb974dd14d780b881aa27ce4bda9b10a2a420deefa9e2bcd282d0c08c87b79",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_legacy_preparation_preservation.py": "209c206d97d9ba75a8f94883f3657789c71d93dea0564b17f4778c3e9528a5d9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py": "92ebb9800e6258bc0d4ece7d27b7b873dbee073d16f5dc903f758114ef047ba8",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-before.check_native_controller.py.txt": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-harness-delta.json": "4d56100c7185ae8cf43359c6284162c3340444565c68f39a06afb81f3057a60c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-ast-whitelist.json": "be408333a52e618840ba0bf62d631ceb3ac5a753f9d24b6af94e3746a18c289d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-parent-preflight.json": "4eced1af8bc4b95995d353d04650a4b52cb224ce2221b5347128814b235ec0b5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-checkpoint.md": "d9c3dc0dea99da64853ee921c33ac3ee7f1225e9d3e61f8469e28ca2f50ff973"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/portable-preservation-plan.md": "4feb974dd14d780b881aa27ce4bda9b10a2a420deefa9e2bcd282d0c08c87b79",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_legacy_preparation_preservation.py": "209c206d97d9ba75a8f94883f3657789c71d93dea0564b17f4778c3e9528a5d9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py": "92ebb9800e6258bc0d4ece7d27b7b873dbee073d16f5dc903f758114ef047ba8",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-before.check_native_controller.py.txt": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-harness-delta.json": "4d56100c7185ae8cf43359c6284162c3340444565c68f39a06afb81f3057a60c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-ast-whitelist.json": "be408333a52e618840ba0bf62d631ceb3ac5a753f9d24b6af94e3746a18c289d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-parent-preflight.json": "4eced1af8bc4b95995d353d04650a4b52cb224ce2221b5347128814b235ec0b5",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-checkpoint.md": "d9c3dc0dea99da64853ee921c33ac3ee7f1225e9d3e61f8469e28ca2f50ff973"
+  },
+  "sources_unchanged": true
+}
