@@ -1,0 +1,11 @@
+[
+  "docs/PERSONA.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/capture-bounds-plan.md",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_admission.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_capture_policy.py",
+  "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py"
+]

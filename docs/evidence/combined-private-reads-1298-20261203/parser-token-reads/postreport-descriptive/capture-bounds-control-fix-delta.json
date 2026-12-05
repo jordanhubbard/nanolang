@@ -1,0 +1,293 @@
+{
+  "archive": "capture-bounds-before-review-fix.py.txt",
+  "before_sha256": "0d48a8d0df475d6d8f8c786ec50719c4eea83b277a887a7c2c916fe906476c71",
+  "after_sha256": "1d227f691b4c22c2994802b45c2835b3d58d44d5121f93021460639c7a1dba86",
+  "operations": [
+    {
+      "start": 15,
+      "end": 16,
+      "before": [
+        "PIN_SHA = '1b58c60dbae2d70ed7d89133c2e9404fec4f6648f932df61b191e565a61ea363'\n"
+      ],
+      "after": [
+        "PIN_SHA = '4be6f05a9bb49c7f446e8e5634437eef6572c73924c266fcedfa3dee1671c594'\n"
+      ]
+    },
+    {
+      "start": 127,
+      "end": 136,
+      "before": [],
+      "after": [
+        "old_ns = dict(ns)\n",
+        "exec(compile(ast.Module(body=[old_defs['completed_capture_reference']], type_ignores=[]), '<pinned-old-reference-predicate>', 'exec'), old_ns)\n",
+        "OLD = old_ns['completed_capture_reference']\n",
+        "TIGHTENED = set()\n",
+        "for field in ('path', 'temporary_path'):\n",
+        "    TIGHTENED.update(field + '/' + name for name in ('relative', 'root-only', 'trailing', 'double-slash', 'dot', 'dotdot', 'NUL', 'LF', 'DEL', 'C1', 'nonASCII'))\n",
+        "    TIGHTENED.update((field + '/one-over4096', field + '/legacy-maximum8192'))\n",
+        "TIGHTENED.update(('temporary suffix/0', 'temporary suffix/201', 'temporary grammar/bad$', 'temporary grammar/bad.',\n",
+        "                  'temporary grammar/bad space', 'temporary grammar/\u00e9', 'wrong temporary parent', 'wrong temporary prefix', 'limit/one-over'))\n"
+      ]
+    },
+    {
+      "start": 140,
+      "end": 141,
+      "before": [
+        "        return True, call(), None\n"
+      ],
+      "after": [
+        "        return True, call(), None, None\n"
+      ]
+    },
+    {
+      "start": 142,
+      "end": 143,
+      "before": [
+        "        return False, None, type(error).__name__\n"
+      ],
+      "after": [
+        "        return False, None, type(error).__name__, str(error)\n"
+      ]
+    },
+    {
+      "start": 145,
+      "end": 146,
+      "before": [
+        "def case(name, value, limit, expected, *, expected_reader=None, absolute=None):\n"
+      ],
+      "after": [
+        "def case(name, value, limit, expected, *, expected_reader=None, absolute=None, expected_legacy_message=None):\n"
+      ]
+    },
+    {
+      "start": 147,
+      "end": 150,
+      "before": [
+        "    p, _, pe = outcome(lambda: ns['completed_capture_reference'](value, limit))\n",
+        "    r, identity, re = outcome(lambda: reader._capture_reference(value, absolute, limit))\n"
+      ],
+      "after": [
+        "    old_accept, _, old_error, old_message = outcome(lambda: OLD(value, limit))\n",
+        "    p, _, pe, pm = outcome(lambda: ns['completed_capture_reference'](value, limit))\n",
+        "    r, identity, reader_error, reader_message = outcome(lambda: reader._capture_reference(value, absolute, limit))\n"
+      ]
+    },
+    {
+      "start": 152,
+      "end": 164,
+      "before": [],
+      "after": [
+        "    check('no producer acceptance broadening ' + name, not p or old_accept)\n",
+        "    check('exact intended tightening set ' + name, (old_accept and not p) is (name in TIGHTENED))\n",
+        "    if not old_accept:\n",
+        "        check('legacy refusal class/message preserved ' + name, (pe, pm) == (old_error, old_message))\n",
+        "    elif not p:\n",
+        "        check('new refusal has declared cause ' + name, (pe, pm) in {\n",
+        "            ('Refusal', 'I refuse invalid completed capture reference numbers.'),\n",
+        "            ('Refusal', 'I refuse invalid completed capture reference text.'),\n",
+        "            ('Refusal', 'I refuse an invalid completed capture temporary path.'),\n",
+        "            ('DependencyRefusal', 'I refuse my helper dependency words.')})\n",
+        "    if expected_legacy_message is not None:\n",
+        "        check('earliest existing check wins ' + name, old_message == pm == expected_legacy_message)\n"
+      ]
+    },
+    {
+      "start": 166,
+      "end": 169,
+      "before": [
+        "    cases.append(dict(case=name, expected_producer=expected, expected_reader=expected_reader, producer=p, reader=r, producer_error=pe, reader_error=re))\n"
+      ],
+      "after": [
+        "    cases.append(dict(case=name, expected_producer=expected, expected_reader=expected_reader, producer=p, reader=r,\n",
+        "                      old_producer=old_accept, old_error=old_error, old_message=old_message,\n",
+        "                      producer_error=pe, producer_message=pm, reader_error=reader_error, reader_message=reader_message))\n"
+      ]
+    },
+    {
+      "start": 201,
+      "end": 202,
+      "before": [],
+      "after": [
+        "    case('path equals temporary parity only', dict(BASE, path='/reports/.owned-capture-x', temporary_path='/reports/.owned-capture-x'), cap, True)\n"
+      ]
+    },
+    {
+      "start": 218,
+      "end": 221,
+      "before": [],
+      "after": [
+        "        for length in (8192, 8193):\n",
+        "            legacy = dict(BASE); legacy[field] = '/' + 'x' * (length - 1)\n",
+        "            case(field + ('/legacy-maximum8192' if length == 8192 else '/legacy-one-over8193'), legacy, cap, False)\n"
+      ]
+    },
+    {
+      "start": 251,
+      "end": 257,
+      "before": [],
+      "after": [
+        "    for name, value, message in (\n",
+        "        ('keys', dict(BASE, extra=None, published=False, bytes=0, sha256='bad'), 'I refuse an incomplete completed capture reference.'),\n",
+        "        ('status', dict(BASE, published=False, bytes=0, sha256='bad'), 'I refuse an unclean completed capture reference.'),\n",
+        "        ('numbers', dict(BASE, bytes=0, sha256='bad'), 'I refuse invalid completed capture reference numbers.'),\n",
+        "        ('text', dict(BASE, sha256='bad'), 'I refuse invalid completed capture reference text.')):\n",
+        "        case('existing check precedence/' + name, value, cap, False, expected_legacy_message=message)\n"
+      ]
+    },
+    {
+      "start": 260,
+      "end": 283,
+      "before": [],
+      "after": [
+        "    original_counter = json.loads(sealed['capture-bounds-original-countermodels.json'])\n",
+        "    check('original countermodel source pin', original_counter['producer_sha256'] == sha(old))\n",
+        "    counter_replays = []\n",
+        "    for recorded in original_counter['cases']:\n",
+        "        row = dict(BASE); mode = recorded['case']; limit = cap\n",
+        "        if mode == 'path-one-over': row['path'] = '/' + 'x' * 4096\n",
+        "        elif mode == 'nonASCII': row['path'] = '/reports/\u00e9.json'\n",
+        "        elif mode == 'relative': row['path'] = 'reports/command.json'\n",
+        "        elif mode == 'control-byte': row['path'] = '/reports/bad\\n.json'\n",
+        "        elif mode == 'wrong-temp-parent': row['temporary_path'] = '/other/.owned-capture-a'\n",
+        "        elif mode == 'empty-temp-suffix': row['temporary_path'] = '/reports/.owned-capture-'\n",
+        "        elif mode == 'temp-suffix-one-over': row['temporary_path'] = '/reports/.owned-capture-' + 'a' * 201\n",
+        "        elif mode == 'limit-one-over': limit += 1\n",
+        "        else: check('only original nominal counter case', mode == 'nominal')\n",
+        "        old_accept, _, _, _ = outcome(lambda: OLD(row, limit))\n",
+        "        new_accept, _, _, _ = outcome(lambda: ns['completed_capture_reference'](row, limit))\n",
+        "        reader_accept, _, _, _ = outcome(lambda: reader._capture_reference(row, row['path'], limit))\n",
+        "        check('reproduce exact pre-edit countermodel ' + mode,\n",
+        "              old_accept is recorded['producer_accepts'] is True and reader_accept is recorded['reader_accepts'] and\n",
+        "              new_accept is (mode == 'nominal') and limit == recorded['limit'] and\n",
+        "              len(row['path']) == recorded['path_characters'] and len(row['temporary_path']) == recorded['temporary_characters'])\n",
+        "        counter_replays.append(dict(case=mode, old_producer=old_accept, current_producer=new_accept, reader=reader_accept))\n",
+        "    check('every intended tightening case exercised', TIGHTENED == {row['case'] for row in cases if row['old_producer'] and not row['producer']})\n"
+      ]
+    },
+    {
+      "start": 286,
+      "end": 287,
+      "before": [
+        "def corrupt(context, role):\n"
+      ],
+      "after": [
+        "def corrupt(context, role, corruption):\n"
+      ]
+    },
+    {
+      "start": 290,
+      "end": 293,
+      "before": [
+        "        reference['path'] = '/reports/\u00e9.json'\n",
+        "        context['command_values'][key]['receipt']['owner_manifest']['path'] = reference['path']\n"
+      ],
+      "after": [
+        "        field = 'path' if corruption == 'canonical' else 'temporary_path'\n",
+        "        reference[field] = '/reports/\u00e9.json' if corruption == 'canonical' else '/elsewhere/.owned-capture-a'\n",
+        "        context['command_values'][key]['receipt']['owner_manifest'][field] = reference[field]\n"
+      ]
+    },
+    {
+      "start": 294,
+      "end": 295,
+      "before": [
+        "        context['command_storage'][key]['path'] = '/reports/\u00e9.json'\n"
+      ],
+      "after": [
+        "        context['command_storage'][key]['path' if corruption == 'canonical' else 'temporary_path'] = '/reports/\u00e9.json' if corruption == 'canonical' else '/elsewhere/.owned-capture-a'\n"
+      ]
+    },
+    {
+      "start": 296,
+      "end": 297,
+      "before": [
+        "        context['resource_storage']['helpers']['path'] = '/reports/\u00e9.json'\n"
+      ],
+      "after": [
+        "        context['resource_storage']['helpers']['path' if corruption == 'canonical' else 'temporary_path'] = '/reports/\u00e9.json' if corruption == 'canonical' else '/elsewhere/.owned-capture-a'\n"
+      ]
+    },
+    {
+      "start": 299,
+      "end": 300,
+      "before": [
+        "for role in ('owner', 'command', 'resource'):\n"
+      ],
+      "after": [
+        "for role, corruption in ((role, corruption) for role in ('owner', 'command', 'resource') for corruption in ('canonical', 'temporary')):\n"
+      ]
+    },
+    {
+      "start": 307,
+      "end": 308,
+      "before": [
+        "                corrupt(dict(zip(names, values)), role)\n"
+      ],
+      "after": [
+        "                corrupt(dict(zip(names, values)), role, corruption)\n"
+      ]
+    },
+    {
+      "start": 311,
+      "end": 312,
+      "before": [
+        "                except words.DependencyRefusal as error:\n"
+      ],
+      "after": [
+        "                except Exception as error:\n"
+      ]
+    },
+    {
+      "start": 318,
+      "end": 319,
+      "before": [
+        "            corrupt(context, role)\n"
+      ],
+      "after": [
+        "            corrupt(context, role, corruption)\n"
+      ]
+    },
+    {
+      "start": 326,
+      "end": 327,
+      "before": [
+        "        label = role + '/' + route\n"
+      ],
+      "after": [
+        "        label = role + '/' + corruption + '/' + route\n"
+      ]
+    },
+    {
+      "start": 328,
+      "end": 331,
+      "before": [
+        "        check('canonical refusal remains fatal ' + label, type(caught) is words.DependencyRefusal and str(caught) == 'I refuse my helper dependency words.')\n"
+      ],
+      "after": [
+        "        expected_class = words.DependencyRefusal if corruption == 'canonical' else history['Refusal']\n",
+        "        expected_message = 'I refuse my helper dependency words.' if corruption == 'canonical' else 'I refuse an invalid completed capture temporary path.'\n",
+        "        check('reference refusal remains fatal ' + label, type(caught) is expected_class and str(caught) == expected_message)\n"
+      ]
+    },
+    {
+      "start": 335,
+      "end": 336,
+      "before": [
+        "        routes.append(dict(role=role, route=route, error_type=type(caught).__name__, returned=False, later_work=False))\n"
+      ],
+      "after": [
+        "        routes.append(dict(role=role, corruption=corruption, route=route, error_type=type(caught).__name__, returned=False, later_work=False))\n"
+      ]
+    },
+    {
+      "start": 337,
+      "end": 338,
+      "before": [
+        "print(json.dumps(dict(kind='completed_capture_reference_primitive_correspondence_controls', count=len(checks), checks=checks, cases=cases, routes=routes,\n"
+      ],
+      "after": [
+        "print(json.dumps(dict(kind='completed_capture_reference_primitive_correspondence_controls', count=len(checks), checks=checks, cases=cases, routes=routes, counter_replays=counter_replays,\n"
+      ]
+    }
+  ]
+}

@@ -437,12 +437,18 @@ def completed_capture_reference(value,limit):
     require(type(value) is dict and set(value)==set(keys),'an incomplete completed capture reference')
     require(value['published'] is True and value['error'] is None and value['temporary_removed'] is True and
         type(value['nlink']) is int and value['nlink']==1,'an unclean completed capture reference')
-    require(type(limit) is int and limit>0 and type(value['bytes']) is int and 0<value['bytes']<=limit and
+    require(type(limit) is int and 0<limit<=capture_policy.MAX_MANIFEST and type(value['bytes']) is int and 0<value['bytes']<=limit and
         all(type(value[name]) is int and 0<=value[name]<(1<<127) for name in ('device','inode')) and value['inode']>0,
         'invalid completed capture reference numbers')
-    require(all(type(value[name]) is str and 0<len(value[name])<=8192 for name in ('path','temporary_path')) and
+    require(all(type(value[name]) is str and 0<len(value[name])<=4096 for name in ('path','temporary_path')) and
         type(value['sha256']) is str and re.fullmatch(r'[0-9a-f]{64}',value['sha256']) is not None,
         'invalid completed capture reference text')
+
+    for name in ('path','temporary_path'):dependency_words.canonical_path(value[name])
+    prefix=value['path'].rpartition('/')[0]+'/.owned-capture-'
+    require(value['temporary_path'].startswith(prefix) and
+        re.fullmatch(r'[A-Za-z0-9_-]{1,200}',value['temporary_path'][len(prefix):]) is not None,
+        'an invalid completed capture temporary path')
 
 
 def completed_command_entries(command_values,command_storage,command_attempts,resource_values,resource_storage,resource_attempts):

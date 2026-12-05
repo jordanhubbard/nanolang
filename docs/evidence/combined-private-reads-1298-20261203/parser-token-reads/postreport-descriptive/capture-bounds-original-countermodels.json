@@ -1,0 +1,91 @@
+{
+  "kind": "original_capture_reference_primitive_countermodels",
+  "producer_sha256": "53bab8ed9425eb8511ecd442a96f5c5aea2ee7b7456e92bfc335dccbdef35e2a",
+  "reader_sha256": {
+    "reader_git_tree": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_source": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_roots": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "helper_build_argv": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "helper_capture_policy": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "reader_inputs": "0d50d81098a93a36502bb8ddb3bffde3b10dfae30c68c3f4c2b332f8d9d99ef5"
+  },
+  "cases": [
+    {
+      "case": "nominal",
+      "producer_accepts": true,
+      "reader_accepts": true,
+      "limit": 33554432,
+      "path_characters": 21,
+      "temporary_characters": 25
+    },
+    {
+      "case": "path-one-over",
+      "producer_accepts": true,
+      "reader_accepts": false,
+      "limit": 33554432,
+      "path_characters": 4097,
+      "temporary_characters": 25
+    },
+    {
+      "case": "nonASCII",
+      "producer_accepts": true,
+      "reader_accepts": false,
+      "limit": 33554432,
+      "path_characters": 15,
+      "temporary_characters": 25
+    },
+    {
+      "case": "relative",
+      "producer_accepts": true,
+      "reader_accepts": false,
+      "limit": 33554432,
+      "path_characters": 20,
+      "temporary_characters": 25
+    },
+    {
+      "case": "control-byte",
+      "producer_accepts": true,
+      "reader_accepts": false,
+      "limit": 33554432,
+      "path_characters": 18,
+      "temporary_characters": 25
+    },
+    {
+      "case": "wrong-temp-parent",
+      "producer_accepts": true,
+      "reader_accepts": false,
+      "limit": 33554432,
+      "path_characters": 21,
+      "temporary_characters": 23
+    },
+    {
+      "case": "empty-temp-suffix",
+      "producer_accepts": true,
+      "reader_accepts": false,
+      "limit": 33554432,
+      "path_characters": 21,
+      "temporary_characters": 24
+    },
+    {
+      "case": "temp-suffix-one-over",
+      "producer_accepts": true,
+      "reader_accepts": false,
+      "limit": 33554432,
+      "path_characters": 21,
+      "temporary_characters": 225
+    },
+    {
+      "case": "limit-one-over",
+      "producer_accepts": true,
+      "reader_accepts": false,
+      "limit": 33554433,
+      "path_characters": 21,
+      "temporary_characters": 25
+    }
+  ],
+  "actual_published_file_failure": false,
+  "actual_FD_qualification": false,
+  "native_execution": false,
+  "release_accepted": false
+}
