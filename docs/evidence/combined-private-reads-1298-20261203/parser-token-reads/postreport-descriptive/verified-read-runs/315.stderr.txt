@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py", line 654, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py", line 647, in main
+    start=len(CHECKS);cases=len(CASES);fn();sections[name]=dict(checks=len(CHECKS)-start,cases=len(CASES)-cases)
+                                       ~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py", line 493, in source_checks
+    check('complete old calls '+file,sorted([r['before']for r in census['unchanged_or_moved']]+census['removed_or_changed'],key=order)==calls(raw(file,True)))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py", line 17, in check
+    if not value:raise RuntimeError('I fail my verified-read source model: '+name)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: I fail my verified-read source model: complete old calls death_sampler.py

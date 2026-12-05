@@ -32,13 +32,7 @@ STDLIB_IMPORTS=frozenset(('argparse','ast','contextlib','copy','errno','functool
     'os','pathlib','platform','re','select','selectors','shlex','shutil','signal','stat','struct','subprocess',
     'sys','tempfile','threading','time','types','uuid','zipfile'))
 # I pin six AST nodes inside three separately admitted exec(compile(...)) statements.
-EXEC_NODES={
-    ('native_controller.py', 264, 'compile'):'29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090',
-    ('native_controller.py', 264, 'exec'):'924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2',
-    ('provider_binding.py', 58, 'compile'):'2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a',
-    ('provider_binding.py', 58, 'exec'):'8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad',
-    ('provider_binding.py', 72, 'compile'):'fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0',
-    ('provider_binding.py', 72, 'exec'):'3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528'}
+EXEC_NODES={('native_controller.py', 287, 'compile'): '29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090', ('native_controller.py', 287, 'exec'): '924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2', ('provider_binding.py', 58, 'compile'): '2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a', ('provider_binding.py', 58, 'exec'): '8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad', ('provider_binding.py', 72, 'compile'): 'fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0', ('provider_binding.py', 72, 'exec'): '3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528'}
 ORIGINAL_SPEC=importlib.util.spec_from_file_location
 _ACTIVE=None
 
@@ -146,8 +140,24 @@ def ast_pin(node):
     return sha(json.dumps(value(node),ensure_ascii=True,separators=(',',':')).encode())
 
 
+def reader_binding(node):
+    reserved='_bundle_data'
+    if isinstance(node,ast.Name):return node.id==reserved and isinstance(node.ctx,(ast.Store,ast.Del))
+    if isinstance(node,ast.Attribute):return node.attr==reserved and isinstance(node.ctx,(ast.Store,ast.Del))
+    if isinstance(node,(ast.Global,ast.Nonlocal)):return reserved in node.names
+    if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):return node.name==reserved
+    if isinstance(node,ast.arg):return node.arg==reserved
+    if isinstance(node,ast.alias):return node.asname==reserved or node.asname is None and node.name.split('.')[0]==reserved
+    if isinstance(node,ast.ExceptHandler):return node.name==reserved
+    if isinstance(node,(ast.MatchAs,ast.MatchStar)):return node.name==reserved
+    if isinstance(node,ast.MatchMapping):return node.rest==reserved
+    if type(node).__name__ in ('TypeVar','ParamSpec','TypeVarTuple'):return node.name==reserved
+    return False
+
+
 def scan_python(name,raw):
     tree=ast.parse(raw,filename=name);permitted=set();seen=set()
+    for node in ast.walk(tree):require(not reader_binding(node),'a reserved bundle-data reader binding')
     for node in ast.walk(tree):
         if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in ('exec','compile','eval','__import__'):
             key=(name,node.lineno,node.func.id)
@@ -174,6 +184,21 @@ def scan_python(name,raw):
     return sorted(seen)
 
 
+class VerifiedData:
+    """I expose one retained generation; I grant no pathname fallback."""
+    __slots__=('_bundle','_record')
+    def __init__(self,bundle,record):self._bundle=bundle;self._record=record
+    def verified_bytes(self,name):
+        require(type(self) is VerifiedData and type(self._bundle) is VerifiedBundle,'a foreign bundle-data reader')
+        bundle=self._bundle;bundle.require_active()
+        require(any(record is self._record for record in bundle._modules),'an unregistered bundle-data reader')
+        require(self._record['reader'] is self and self._record['module'].__dict__.get('_bundle_data') is self,
+                'a replaced bundle-data reader')
+        body=bundle.verified_bytes(name)
+        require(type(body) is bytes,'non-byte retained bundle data')
+        return body
+
+
 class VerifiedLoader:
     def __init__(self,bundle,name,alias):self.bundle,self.name,self.alias=bundle,name,alias
     def create_module(self,spec):return None
@@ -181,16 +206,18 @@ class VerifiedLoader:
         bundle=self.bundle;bundle.require_active()
         require(self.name not in bundle._executing,'an active recursive bootstrap import')
         require(len(bundle._modules)<MAX_MODULES,'too many bootstrap module instances')
-        record=dict(file=self.name,alias=self.alias,module=module,executed=False)
+        require('_bundle_data' not in module.__dict__,'a preexisting bundle-data reader')
+        record=dict(file=self.name,alias=self.alias,module=module,executed=False,reader=None)
+        reader=VerifiedData(bundle,record);record['reader']=reader;module.__dict__['_bundle_data']=reader
         bundle._modules.append(record);bundle._executing.add(self.name)
         try:
             exec(compile(bundle._raw[self.name],str(bundle.root/self.name),'exec',dont_inherit=True,optimize=0),module.__dict__)
-            record['executed']=True
+            bundle._data_bindings();record['executed']=True
         finally:bundle._executing.remove(self.name)
 
 
 class VerifiedBundle:
-    """I retain flat input snapshots; I do not redirect runtime data reads."""
+    """I retain flat input snapshots and bind my declared data readers."""
     def __init__(self,root,manifest,expected_sha256):
         self.root_argument=root;self.manifest_argument=manifest;self.expected_sha256=expected_sha256
         self.root=None;self.manifest=None;self._root_fd=None;self._root_identity=None
@@ -253,10 +280,20 @@ class VerifiedBundle:
             if self._root_fd is not None:os.close(self._root_fd);self._root_fd=None
             raise
 
+    def _data_bindings(self):
+        require(type(self._modules) is list and len(self._modules)<=MAX_MODULES,'a malformed verified module census')
+        for record in self._modules:
+            require(type(record) is dict,'a malformed verified module record')
+            module=record.get('module');reader=record.get('reader')
+            require(type(module) is types.ModuleType and type(reader) is VerifiedData and
+                reader._bundle is self and reader._record is record and module.__dict__.get('_bundle_data') is reader,
+                'a missing or replaced verified bundle-data reader')
+
     def require_active(self):
         self._fatal_refusal();runtime()
         require(self._entered and not self._closed and _ACTIVE is self,'an inactive bootstrap context')
         require(importlib.util.spec_from_file_location is self._hook,'a replaced bootstrap import hook')
+        self._data_bindings()
 
     def verify_disk(self):
         self.require_active()

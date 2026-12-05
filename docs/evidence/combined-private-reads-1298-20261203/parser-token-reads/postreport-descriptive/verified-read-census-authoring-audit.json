@@ -1,0 +1,63 @@
+{
+  "kind": "independent_AST_only_complete_call_census_audit",
+  "passed": true,
+  "files": [
+    {
+      "file": "death_sampler.py",
+      "before_calls": 98,
+      "after_calls": 104
+    },
+    {
+      "file": "forced_sampler.py",
+      "before_calls": 176,
+      "after_calls": 182
+    },
+    {
+      "file": "held_writer.py",
+      "before_calls": 261,
+      "after_calls": 267
+    },
+    {
+      "file": "native_controller.py",
+      "before_calls": 1532,
+      "after_calls": 1544
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "before_calls": 315,
+      "after_calls": 357
+    },
+    {
+      "file": "observer_entry.py",
+      "before_calls": 339,
+      "after_calls": 359
+    },
+    {
+      "file": "observer_run.py",
+      "before_calls": 331,
+      "after_calls": 392
+    },
+    {
+      "file": "provider_binding.py",
+      "before_calls": 84,
+      "after_calls": 88
+    },
+    {
+      "file": "sample_report.py",
+      "before_calls": 173,
+      "after_calls": 179
+    },
+    {
+      "file": "sample_status.py",
+      "before_calls": 141,
+      "after_calls": 147
+    },
+    {
+      "file": "verify-exit-origin-binding.py",
+      "before_calls": 109,
+      "after_calls": 115
+    }
+  ],
+  "actual_model_execution": false,
+  "actual_target_execution": false
+}

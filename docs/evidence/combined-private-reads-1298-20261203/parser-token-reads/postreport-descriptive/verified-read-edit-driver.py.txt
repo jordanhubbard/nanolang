@@ -1,0 +1,198 @@
+from pathlib import Path
+import ast,json,hashlib,subprocess
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+names=['observer_bootstrap.py','observer_entry.py','observer_run.py','native_controller.py','provider_binding.py','sample_report.py','sample_status.py','death_sampler.py','forced_sampler.py','held_writer.py','verify-exit-origin-binding.py']
+before={n:(B/n).read_bytes()for n in names}
+for n,body in before.items():
+ anchor=subprocess.check_output(['git','show','cbea559799c9d9e11c92f7a6be7963384fc6ec71:'+str((B/n).relative_to(R))]);assert anchor==body,n
+ (B/('verified-read-before.'+n+'.txt')).write_bytes(body)
+sources={n:b.decode()for n,b in before.items()}
+def replace(n,a,z,count=1):
+ s=sources[n];assert s.count(a)==count,(n,a,s.count(a));sources[n]=s.replace(a,z)
+# The hook is data, not a pathname fallback. Source code may read the reserved
+# binding but cannot bind/rebind it with any ordinary Python syntax.
+replace('observer_bootstrap.py','def scan_python(name,raw):', '''def reader_binding(node):
+    reserved='_bundle_data'
+    if isinstance(node,ast.Name):return node.id==reserved and isinstance(node.ctx,(ast.Store,ast.Del))
+    if isinstance(node,ast.Attribute):return node.attr==reserved and isinstance(node.ctx,(ast.Store,ast.Del))
+    if isinstance(node,(ast.Global,ast.Nonlocal)):return reserved in node.names
+    if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):return node.name==reserved
+    if isinstance(node,ast.arg):return node.arg==reserved
+    if isinstance(node,ast.alias):return node.asname==reserved or node.asname is None and node.name.split('.')[0]==reserved
+    if isinstance(node,ast.ExceptHandler):return node.name==reserved
+    if isinstance(node,(ast.MatchAs,ast.MatchStar)):return node.name==reserved
+    if isinstance(node,ast.MatchMapping):return node.rest==reserved
+    if type(node).__name__ in ('TypeVar','ParamSpec','TypeVarTuple'):return node.name==reserved
+    return False
+
+
+def scan_python(name,raw):''')
+replace('observer_bootstrap.py',"    tree=ast.parse(raw,filename=name);permitted=set();seen=set()", "    tree=ast.parse(raw,filename=name);permitted=set();seen=set()\n    for node in ast.walk(tree):require(not reader_binding(node),'a reserved bundle-data reader binding')")
+replace('observer_bootstrap.py','class VerifiedLoader:', '''class VerifiedData:
+    """I expose one retained generation; I grant no pathname fallback."""
+    __slots__=('_bundle','_record')
+    def __init__(self,bundle,record):self._bundle=bundle;self._record=record
+    def verified_bytes(self,name):
+        require(type(self) is VerifiedData and type(self._bundle) is VerifiedBundle,'a foreign bundle-data reader')
+        bundle=self._bundle;bundle.require_active()
+        require(any(record is self._record for record in bundle._modules),'an unregistered bundle-data reader')
+        require(self._record['reader'] is self and self._record['module'].__dict__.get('_bundle_data') is self,
+                'a replaced bundle-data reader')
+        body=bundle.verified_bytes(name)
+        require(type(body) is bytes,'non-byte retained bundle data')
+        return body
+
+
+class VerifiedLoader:''')
+replace('observer_bootstrap.py',"        record=dict(file=self.name,alias=self.alias,module=module,executed=False)\n        bundle._modules.append(record);bundle._executing.add(self.name)", """        require('_bundle_data' not in module.__dict__,'a preexisting bundle-data reader')
+        record=dict(file=self.name,alias=self.alias,module=module,executed=False,reader=None)
+        reader=VerifiedData(bundle,record);record['reader']=reader;module.__dict__['_bundle_data']=reader
+        bundle._modules.append(record);bundle._executing.add(self.name)""")
+replace('observer_bootstrap.py',"            record['executed']=True", "            bundle._data_bindings();record['executed']=True")
+replace('observer_bootstrap.py','    """I retain flat input snapshots; I do not redirect runtime data reads."""','    """I retain flat input snapshots and bind my declared data readers."""')
+replace('observer_bootstrap.py','    def require_active(self):', '''    def _data_bindings(self):
+        require(type(self._modules) is list and len(self._modules)<=MAX_MODULES,'a malformed verified module census')
+        for record in self._modules:
+            require(type(record) is dict,'a malformed verified module record')
+            module=record.get('module');reader=record.get('reader')
+            require(type(module) is types.ModuleType and type(reader) is VerifiedData and
+                reader._bundle is self and reader._record is record and module.__dict__.get('_bundle_data') is reader,
+                'a missing or replaced verified bundle-data reader')
+
+    def require_active(self):''')
+replace('observer_bootstrap.py',"        require(importlib.util.spec_from_file_location is self._hook,'a replaced bootstrap import hook')", "        require(importlib.util.spec_from_file_location is self._hook,'a replaced bootstrap import hook')\n        self._data_bindings()")
+# Leaf helpers map ordinary missing/invalid-reader errors to their existing
+# refusal types. Fatal BaseException and interruptions are never relabelled.
+helper='''def verified_bytes(name):
+    """I read my admitted bundle; an unbound standalone caller must refuse."""
+    try:
+        reader=globals().get('_bundle_data')
+        body=reader.verified_bytes(name)
+        require(type(body) is bytes,MESSAGE)
+        return body
+    except Exception:
+        require(False,MESSAGE)
+
+
+'''
+for n in ('sample_report.py','sample_status.py','death_sampler.py','forced_sampler.py','held_writer.py','verify-exit-origin-binding.py','native_controller.py'):
+ msg='I refuse missing or invalid verified bundle data.'if n in('sample_report.py','verify-exit-origin-binding.py')else'a missing or invalid verified bundle-data reader'
+ marker={'sample_report.py':'def _contract():','sample_status.py':'def verify_binding(base=BASE):','death_sampler.py':'def verify_binding(base=BASE):','forced_sampler.py':'def verify_binding(base=BASE):','held_writer.py':'def verify_binding(base=BASE):','verify-exit-origin-binding.py':'def file(base,name):','native_controller.py':'def observer_paths():'}[n]
+ replace(n,marker,helper.replace('MESSAGE',repr(msg))+marker)
+replace('sample_report.py','(BASE/"sample-identity-design-binding.json").read_bytes()', 'verified_bytes("sample-identity-design-binding.json")')
+replace('sample_report.py','(BASE/filename).read_bytes()', 'verified_bytes(filename)')
+replace('native_controller.py','(BASE/name).read_bytes()', 'verified_bytes(name)')
+replace('native_controller.py','(BASE/file).read_bytes()', 'verified_bytes(file)')
+for n,label,old in (
+ ('sample_status.py','contract',"        path=base/name\n        require(path.is_file() and not path.is_symlink(),'missing or indirect contract bytes')\n        return path.read_bytes()"),
+ ('death_sampler.py','alarm contract',"        path=base/name\n        require(path.is_file() and not path.is_symlink(),'indirect or missing alarm contract bytes')\n        return path.read_bytes()"),
+ ('forced_sampler.py','forced contract',"        path=base/name;require(path.is_file() and not path.is_symlink(),'missing or indirect forced contract bytes')\n        return path.read_bytes()"),
+ ('held_writer.py','held contract',"        path=base/name;require(path.is_file() and not path.is_symlink(),'I refuse missing or indirect held contract bytes')\n        return path.read_bytes()")):
+ replace(n,old,"        require(type(base) is type(BASE) and base==BASE,'a foreign verified "+label+" base')\n        return verified_bytes(name)")
+replace('verify-exit-origin-binding.py',"    path=base/name\n    require(path.is_file() and not path.is_symlink(),'I refuse missing or indirect binding bytes: '+name)\n    return path.read_bytes()", "    require(type(base) is type(BASE) and base==BASE,'I refuse a foreign verified binding base.')\n    return verified_bytes(name)")
+# All native snapshots preserve the original descriptor API and arguments.
+# Centralising this avoids missing a dependency/retention/source caller.
+s=sources['native_controller.py'];assert 'def snapshot('not in s;s=s.replace('files.snapshot(', 'snapshot(');sources['native_controller.py']=s
+replace('native_controller.py','def snapshots(paths):', '''def snapshot(path,limit,*,executable=False):
+    path=Path(path);resolved=path.resolve(strict=True)
+    bundled=resolved.parent==BASE
+    require(not bundled or path==resolved,'an aliased verified bundle snapshot')
+    raw,metadata=files.snapshot(path,limit,executable=executable)
+    if bundled:
+        retained=verified_bytes(path.name)
+        require(raw==retained,'changed verified bundle snapshot bytes')
+        raw=retained
+    return raw,metadata
+
+
+def snapshots(paths):''')
+# Provider consumption now starts from the admitted immutable object.
+replace('observer_entry.py',"        self.archive=self.inputs['provider.zip'][0]", "        self.archive=archive")
+replace('observer_entry.py',"    def _input_check(self):\n", "    def _input_check(self):\n        require(self.archive is self.inputs['provider.zip'][2][0])\n")
+replace('provider_binding.py','        try:\n            # Both frozen admission and generated-index extraction read this\n            # same bounded immutable snapshot, not two pathname generations.\n            with Path(archive).open(\'rb\') as stream:body=stream.read(ZIP_BYTES+1)', '''        require(type(archive) is bytes,"I require admitted immutable provider bytes.")
+        require(len(archive)==ZIP_BYTES,"I refuse a different admitted provider byte count.")
+        require(hashlib.sha256(archive).hexdigest()==ZIP_SHA,"I refuse a different admitted provider byte digest.")
+        try:
+            # I consume the entry's admitted generation without reopening it.
+            body=archive''')
+# FixedRun binds both byte/hash and original physical identity, before and
+# after prepare, without adding a trace stage.
+replace('observer_run.py','    def _prepared_check(self):', '''    def _observer_check(self,observer):
+        paths=self._core.observer_paths();root=self._bundle.root
+        require(type(paths) is list and all(type(path) is type(root) and path.parent==root for path in paths) and
+            len({str(path) for path in paths})==len(paths),'indirect or repeated observer bundle paths')
+        require(type(observer) is dict and all(type(key) is str for key in observer) and
+            set(observer)=={str(path) for path in paths},'different observer bundle map keys')
+        manifest=json.loads(self._manifest,object_pairs_hook=self._core.product.phase.unique_object,parse_constant=_nonfinite)
+        require(self._manifest==self._bundle._manifest_raw,'changed observer manifest binding')
+        fields={'device':0,'inode':1,'mode':2,'links':3,'size':6,'mtime_ns':7,'ctime_ns':8}
+        for path in paths:
+            name=path.name;row=observer[str(path)];body=self._bundle.verified_bytes(name)
+            require(type(row) is dict and set(row)==set(fields)|{'path','sha256'} and
+                all(type(row[key]) is int for key in fields) and type(row['path']) is type(row['sha256']) is str,
+                'a malformed exact observer metadata row')
+            mark=self._bundle._metadata[name];entry=manifest['files'][name]
+            require(type(mark) is tuple and len(mark)==9 and all(type(value) is int for value in mark) and
+                all(row[key]==mark[index] for key,index in fields.items()),'different verified observer physical custody')
+            require(type(body) is bytes and len(body)>0 and row['path']==str(path) and
+                row['size']==entry['bytes']==len(body) and row['sha256']==entry['sha256']==_sha(body),
+                'different verified observer source bytes')
+
+    def execution_residuals(self):
+        self._guard();source=self._context['source'];provider=self._core.admission.provider
+        plans=(('scripts/ci_select_capture_clang.py','whole_module',None),
+            ('scripts/ci_selfhosted_compound_audit.py','whole_frozen_guard',provider.GUARD_SHA),
+            ('scripts/ci_current_emitter_cpu.py','provider_bytes_ast_only',provider.CONTROLLER_SHA))
+        rows=[]
+        for path,form,pinned in plans:
+            digest=source.sources[path]['sha256']
+            require(type(digest) is str and re.fullmatch(r'[0-9a-f]{64}',digest) is not None and
+                (pinned is None or digest==pinned),'different admitted repo-tree execution digest')
+            rows.append(dict(path=path,form=form,admitted_sha256=digest,outside_verified_bundle=True,
+                bootstrap_ast_scan_checked=False,executable_closure_qualified=False))
+        return dict(kind='unqualified_repo_tree_execution_admission',admitted_digests_only=True,sources=rows,
+            open_boundaries=['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])
+
+    def _prepared_check(self):''')
+replace('observer_run.py',"        self._manifest=raw;self._entries=entries", "        self._manifest=raw;self._entries=entries\n        observer=self._core.snapshots(self._core.observer_paths());self._observer_check(observer)\n        self._observer_initial={key:dict(value) for key,value in observer.items()}")
+replace('observer_run.py',"        self._layout_unchanged();value=self._normalize(self._core.prepared_unchanged(self._context))", "        self._layout_unchanged();self._observer_check(self._context['observer'])\n        require(self._context['observer']==self._observer_initial,'changed initial observer bundle map')\n        value=self._normalize(self._core.prepared_unchanged(self._context))")
+replace('observer_run.py',"        self._stage('manifest',self._preflight);self._stage('layout',self._layout)", "        require(type(archive) is bytes and len(archive)==self._core.admission.provider.ZIP_BYTES and\n            _sha(archive)==self._core.admission.provider.ZIP_SHA,'different admitted fixed-run provider bytes')\n        self._stage('manifest',self._preflight);self._stage('layout',self._layout)")
+replace('observer_run.py',"            return context\n        self._context=self._stage('prepare',prepare)", "            self._observer_check(context['observer'])\n            require(context['observer']==self._observer_initial,'different prepared observer admission')\n            return context\n        self._context=self._stage('prepare',prepare)")
+replace('observer_run.py',"                verified_bundle=self._inventory,git_custody=self._git_initial,native_controls_returned_normally=True,", "                verified_bundle=self._inventory,git_custody=self._git_initial,native_controls_returned_normally=True,\n                repo_tree_execution=self.execution_residuals(),")
+# Entry independently validates the exact record shape and the admitted rows.
+replace('observer_entry.py','    def finish(self):', '''    def _execution_residuals(self,value):
+        require(type(value) is dict and set(value)=={'kind','admitted_digests_only','sources','open_boundaries'} and
+            value['kind']=='unqualified_repo_tree_execution_admission' and value['admitted_digests_only'] is True)
+        rows=value['sources'];plans=(('scripts/ci_select_capture_clang.py','whole_module'),
+            ('scripts/ci_selfhosted_compound_audit.py','whole_frozen_guard'),
+            ('scripts/ci_current_emitter_cpu.py','provider_bytes_ast_only'))
+        require(type(rows) is list and len(rows)==len(plans))
+        for row,(path,form) in zip(rows,plans):
+            require(type(row) is dict and set(row)=={'path','form','admitted_sha256','outside_verified_bundle',
+                'bootstrap_ast_scan_checked','executable_closure_qualified'} and
+                all(type(row[key]) is str for key in ('path','form','admitted_sha256')) and row['path']==path and row['form']==form and
+                re.fullmatch(r'[0-9a-f]{64}',row['admitted_sha256']) is not None and
+                row['outside_verified_bundle'] is True and row['bootstrap_ast_scan_checked'] is False and
+                row['executable_closure_qualified'] is False)
+        require(value['open_boundaries']==['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])
+        require(value==self.run.execution_residuals())
+
+    def finish(self):''')
+replace('observer_entry.py',"        require(e['verified_bundle']['complete_transitive_inventory_proved'] is False and", "        self._execution_residuals(e['repo_tree_execution'])\n        require(e['verified_bundle']['complete_transitive_inventory_proved'] is False and")
+# Position changes never authorise an altered execution AST.
+def table(s):return ast.literal_eval(next(n.value for n in ast.parse(s).body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='EXEC_NODES'for t in n.targets)))
+def pin(n):
+ def value(x):
+  if isinstance(x,ast.AST):return[type(x).__name__,[[k,value(v)]for k,v in ast.iter_fields(x)if v is not None]]
+  if isinstance(x,list):return list(map(value,x))
+  return x
+ return hashlib.sha256(json.dumps(value(n),ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
+old=table(before['observer_bootstrap.py']);new={};mapping=[]
+for (file,line,name),digest in old.items():
+ candidates=[n for n in ast.walk(ast.parse(sources[file]))if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id==name and pin(n)==digest]
+ assert len(candidates)==1,(file,line,name);key=(file,candidates[0].lineno,name);new[key]=digest;mapping.append(dict(before=[file,line,name],after=list(key),unchanged_ast_sha256=digest))
+tree=ast.parse(sources['observer_bootstrap.py']);assignment=next(n for n in tree.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='EXEC_NODES'for t in n.targets));lines=sources['observer_bootstrap.py'].splitlines(keepends=True);lines[assignment.lineno-1:assignment.end_lineno]=['EXEC_NODES='+repr(dict(sorted(new.items())))+'\n'];sources['observer_bootstrap.py']=''.join(lines)
+for n,s in sources.items():ast.parse(s);(B/n).write_text(s)
+delta=dict(anchor='cbea559799c9d9e11c92f7a6be7963384fc6ec71',files={n:dict(before=b.decode(),before_sha256=hashlib.sha256(b).hexdigest(),after=sources[n],after_sha256=hashlib.sha256(sources[n].encode()).hexdigest())for n,b in before.items()},execution_key_mapping=mapping,actual_target_execution=False)
+(B/'verified-read-source-delta.json').write_text(json.dumps(delta,indent=2)+'\n')
+print(json.dumps(dict(changed_files=len(sources),parsed=True,execution_key_mapping=mapping),indent=2))

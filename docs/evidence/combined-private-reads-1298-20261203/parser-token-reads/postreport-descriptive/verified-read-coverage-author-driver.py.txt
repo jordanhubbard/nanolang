@@ -1,0 +1,89 @@
+from pathlib import Path
+import ast
+p=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py');s=p.read_text()
+s=s.replace("            self.disk_reads.append(str(path));body=self.live.get(path.name,b'external-bytes')", "            self.disk_reads.append(str(path));path=self.Path(path);body=self.live.get(path.name,b'external-bytes')")
+anchor='\ndef run_model(env,transform=None):'
+addition='''
+    env=Env();m=env.native();path=env.Path('/model-bundle/query_identity.c')
+    a=m.snapshot(str(path),1024*1024);z=m.snapshot(path,1024*1024)
+    accepts('snapshot original str and Path metadata equal',lambda:(a,z),lambda pair:pair[0]==pair[1]and pair[0][0]is pair[1][0])
+    # These are injected resolver failures in both modes, not native symlink
+    # fixtures or claims about the actual host's exception mapping.
+    for label,error in(('missing',FileNotFoundError('modeled missing')),('loop-runtime',RuntimeError('modeled loop')),('loop-os',OSError('modeled loop'))):
+        env=Env();m=env.native();path=env.Path('/model-bundle/query_identity.c')
+        def resolve(self,strict=False):raise error
+        env.Path.resolve=resolve
+        result=refuses('resolver failure '+label,lambda:m.snapshot(path,1024*1024),type(error))
+        check('resolver exact failure before physical read '+label,result is error and env.disk_reads==[])
+
+'''
+assert s.count(anchor)==1;s=s.replace(anchor,'\n'+addition+anchor)
+s=s.replace("    # Remove exactly the new observer-check call at prepared_check. Original", """    env=Env();ns,run,paths=run_model(env);name=paths[0].name;env.bundle._raw[name]=b'';env.bundle._metadata[name]=env.mark(0)
+    run._context['observer'][str(paths[0])]=env.metadata(paths[0],b'')
+    doc=json.loads(run._manifest);doc['files'][name]=dict(bytes=0,sha256=sha(b''));run._manifest=env.bundle._manifest_raw=encode(doc)
+    refuses('consistent empty observer manifest row refuses',lambda:run._observer_check(run._context['observer']),ns['RunRefusal'],'observer source bytes')
+    # Original""")
+s=s.replace("        refuses('entry residual '+label,lambda:entryns['_execution_residuals'](entry,changed),ModelFailure)", """        refuses('entry residual '+label,lambda:entryns['_execution_residuals'](entry,changed),ModelFailure)
+    changed=copy.deepcopy(value);changed['sources'][1]['admitted_sha256']='0'*64
+    forged=types.SimpleNamespace(run=types.SimpleNamespace(execution_residuals=lambda:changed),core=run._core)
+    refuses('entry refuses forged matching provider digests',lambda:entryns['_execution_residuals'](forged,changed),ModelFailure)""")
+# Add closure and each-position ordinary/fatal routing controls.
+anchor='\ndef preservation_checks():'
+addition='''
+def closure_and_routing_models():
+    env=Env();native=env.native();native.RUNTIME_FILES=literal('native_controller.py','RUNTIME_FILES');native.product=types.SimpleNamespace(phase=types.SimpleNamespace(unique_object=lambda pairs:dict(pairs)))
+    definitions(raw('native_controller.py'),{'observer_paths'},native.__dict__)
+    paths=native.observer_paths();names={p.name for p in paths};needed=set()
+    for file in CONTRACTS:
+        body=raw(file)
+        for n in ast.walk(ast.parse(body)):
+            if isinstance(n,ast.Constant)and type(n.value)is str and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,199}',n.value)and n.value.endswith(('.json','.md','.txt')):needed.add(n.value)
+    for name in('sample-identity-design-binding.json','exit-origin-design-binding.json','exit-origin-design-binding.proposed.json','sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json','held-writer-contract-binding.json'):
+        doc=json.loads(env.bodies[name]);needed.add(name);needed.update(doc.get('files',{}))
+        for key in('approved_review','approved_invocation','tick_review','tick_invocation','expected_approval_review','bound_design','amendment','parent_design','parent_binding','parent_identity_amendment','proposed_design','projection'):
+            if key in doc:needed.add(doc[key])
+    accepts('static binding-name closure is declared',lambda:needed,lambda needed:needed<=names<=set(env.bodies))
+    env=Env();m,kind,call=contract_module(env,'sample_status.py');env.bundle._raw.pop('sample-status-contract.md')
+    refuses('contract undeclared binding input has no fallback',call,kind)
+    # The source CLI ultimately calls verify(). The selected __main__ dispatch
+    # is modeled with argparse output and print captured, never as a module run.
+    env=Env();m,kind,call=contract_module(env,'verify-exit-origin-binding.py');del m._bundle_data
+    main=function(raw('verify-exit-origin-binding.py'),'main')
+    check('standalone main calls its same verifier',any(isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id=='verify'for n in ast.walk(main)))
+    # Test the source main with a fake argument parser rather than a CLI import.
+    class Parser:
+        def add_argument(self,*args,**kwargs):pass
+        def parse_args(self):return types.SimpleNamespace(proposal_only=False)
+    m.__dict__.update(argparse=types.SimpleNamespace(ArgumentParser=Parser),print=lambda *args,**kwargs:None)
+    definitions(raw('verify-exit-origin-binding.py'),{'main'},m.__dict__)
+    refuses('standalone verify-exit main uses own refusal',m.main,RuntimeError)
+    calls=[]
+    for fn in ast.parse(raw('native_controller.py')).body:
+        if isinstance(fn,ast.FunctionDef):
+            calls.extend((fn.name,n)for n in ast.walk(fn)if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id=='prepared_unchanged')
+    check('all ten original prepared-check call positions',len(calls)==10)
+    for index,(parent,call)in enumerate(calls):
+        for fatal in(False,True):
+            env=Env();m,kind,read=contract_module(env,'sample_report.py')
+            if fatal:
+                env.bundle._fatal=True;env.bundle._fatal_record['error']=ModelFailure('first latched failure')
+            else:del m._bundle_data
+            pump=types.SimpleNamespace(_owner_closed=True,_pending_signal=None,final_manifest={},children={})
+            owner=types.SimpleNamespace(UnclosedOwnership=type('UnclosedOwnership',(BaseException,),{}),ControllerInterrupted=type('ControllerInterrupted',(BaseException,),{}))
+            ns=dict(owner=owner,copy=copy,context={},prepared_unchanged=lambda context:read())
+            definitions(raw('native_controller.py'),{'_control_error_text','_retain_control_error','_sampler_control_error','_raise_control_error'},ns)
+            code=REAL_COMPILE(ast.Expression(body=copy.deepcopy(call)),'<exact-prepared-call-position>','eval')
+            try:eval(code,ns)
+            except BaseException as error:primary=error
+            else:raise RuntimeError('I missed modeled reader refusal at prepared check.')
+            expected=env.ns['FatalBoundaryFailure']if fatal else kind
+            check('reader call exact refusal '+str(index)+' '+str(fatal),type(primary)is expected)
+            retained=ns['_retain_control_error'](ModelFailure('earlier ordinary failure')if fatal else None,primary)
+            check('reader refusal is not relabelled '+str(index)+' '+str(fatal),retained is primary and pump._owner_closed is True)
+            result=refuses('prepared reader routing '+parent+' '+str(index)+' '+str(fatal),lambda:ns['_raise_control_error'](pump,retained,{},owner.UnclosedOwnership),expected)
+            check('reader raise exact identity and closure '+str(index)+' '+str(fatal),result is primary and pump._owner_closed is True)
+
+'''
+assert s.count(anchor)==1;s=s.replace(anchor,'\n'+addition+anchor)
+s=s.replace("('source',source_checks),('preservation'", "('source',source_checks),('closure_routing',closure_and_routing_models),('preservation'")
+p.write_text(s);ast.parse(s);print('I parsed the added closure, routing and path-failure controls without replay.')

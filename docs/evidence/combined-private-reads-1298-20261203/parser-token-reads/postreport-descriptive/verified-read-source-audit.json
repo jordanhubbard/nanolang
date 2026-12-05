@@ -1,0 +1,563 @@
+{
+  "kind": "source_only_verified_read_scope_audit",
+  "anchor": "cbea559799c9d9e11c92f7a6be7963384fc6ec71",
+  "runtime_edits": false,
+  "actual_target_execution": false,
+  "files": [
+    {
+      "file": "observer_bootstrap.py",
+      "before_sha256": "d899944701aaeb2fe13cf71f0999237a016af7d0804fb6991ce4b7db04b048a9",
+      "calls": [
+        {
+          "line": 98,
+          "column": 15,
+          "expression": "os.open",
+          "source": "os.open(name,os.O_RDONLY|os.O_NONBLOCK|os.O_CLOEXEC|os.O_NOFOLLOW,dir_fd=directory)"
+        },
+        {
+          "line": 118,
+          "column": 11,
+          "expression": "os.open",
+          "source": "os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW)"
+        },
+        {
+          "line": 216,
+          "column": 26,
+          "expression": "os.open",
+          "source": "os.open(self.root,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW)"
+        }
+      ]
+    },
+    {
+      "file": "observer_entry.py",
+      "before_sha256": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+      "calls": [
+        {
+          "line": 131,
+          "column": 11,
+          "expression": "os.open",
+          "source": "os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW)"
+        },
+        {
+          "line": 134,
+          "column": 19,
+          "expression": "os.open",
+          "source": "os.open(path.name,os.O_RDONLY|os.O_NONBLOCK|os.O_CLOEXEC|os.O_NOFOLLOW,dir_fd=parent)"
+        },
+        {
+          "line": 211,
+          "column": 54,
+          "expression": "b.verified_bytes",
+          "source": "b.verified_bytes('observer_bootstrap.py')"
+        },
+        {
+          "line": 213,
+          "column": 103,
+          "expression": "b.verified_bytes",
+          "source": "b.verified_bytes('observer_entry.py')"
+        }
+      ]
+    },
+    {
+      "file": "observer_run.py",
+      "before_sha256": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+      "calls": [
+        {
+          "line": 90,
+          "column": 17,
+          "expression": "self._bundle.verified_bytes",
+          "source": "self._bundle.verified_bytes(name)"
+        },
+        {
+          "line": 203,
+          "column": 25,
+          "expression": "self._core.files.snapshot",
+          "source": "self._core.files.snapshot(path,1024*1024)"
+        },
+        {
+          "line": 210,
+          "column": 24,
+          "expression": "self._core.files.snapshot",
+          "source": "self._core.files.snapshot(path,1024*1024)"
+        },
+        {
+          "line": 231,
+          "column": 53,
+          "expression": "self._core.files.snapshot",
+          "source": "self._core.files.snapshot(path,1024*1024)"
+        },
+        {
+          "line": 272,
+          "column": 24,
+          "expression": "self._core.files.snapshot",
+          "source": "self._core.files.snapshot(path,1024*1024)"
+        }
+      ]
+    },
+    {
+      "file": "native_controller.py",
+      "before_sha256": "b19c57b45ada0da23eb3bd033834188e43ed9413eddccbc085a7f4cb119099d5",
+      "calls": [
+        {
+          "line": 71,
+          "column": 25,
+          "expression": "(BASE / name).read_bytes",
+          "source": "(BASE/name).read_bytes()"
+        },
+        {
+          "line": 76,
+          "column": 28,
+          "expression": "(BASE / file).read_bytes",
+          "source": "(BASE/file).read_bytes()"
+        },
+        {
+          "line": 136,
+          "column": 23,
+          "expression": "os.open",
+          "source": "os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,mode)"
+        },
+        {
+          "line": 151,
+          "column": 25,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(target,len(body),executable=mode==0o700)"
+        },
+        {
+          "line": 162,
+          "column": 25,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(target,len(body),executable=mode==0o700)"
+        },
+        {
+          "line": 253,
+          "column": 19,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(path,MAX_FILE)"
+        },
+        {
+          "line": 261,
+          "column": 58,
+          "expression": "(root / filename).read_bytes",
+          "source": "(root/filename).read_bytes()"
+        },
+        {
+          "line": 267,
+          "column": 35,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(record_path,1024*1024)"
+        },
+        {
+          "line": 292,
+          "column": 25,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(path,len(expected),executable=True)"
+        },
+        {
+          "line": 307,
+          "column": 39,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(settings,1024*1024)"
+        },
+        {
+          "line": 325,
+          "column": 26,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(self.record_path,1024*1024)"
+        },
+        {
+          "line": 328,
+          "column": 23,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(row['path'],MAX_FILE)"
+        },
+        {
+          "line": 352,
+          "column": 15,
+          "expression": "os.open",
+          "source": "os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)"
+        },
+        {
+          "line": 568,
+          "column": 33,
+          "expression": "snapshots",
+          "source": "snapshots([Path(path) for path in observer])"
+        },
+        {
+          "line": 578,
+          "column": 32,
+          "expression": "snapshots",
+          "source": "snapshots([Path(path) for path in observer])"
+        },
+        {
+          "line": 615,
+          "column": 67,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(path,1024*1024)"
+        },
+        {
+          "line": 620,
+          "column": 19,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(before_dep,8*1024*1024)"
+        },
+        {
+          "line": 626,
+          "column": 15,
+          "expression": "snapshots",
+          "source": "snapshots(dependencies)"
+        },
+        {
+          "line": 630,
+          "column": 18,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(after_dep,8*1024*1024)"
+        },
+        {
+          "line": 636,
+          "column": 46,
+          "expression": "snapshots",
+          "source": "snapshots(after_paths)"
+        },
+        {
+          "line": 637,
+          "column": 16,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(path,1024*1024)"
+        },
+        {
+          "line": 638,
+          "column": 23,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(target,capture_policy.MAX_HELPER_IMAGE,executable=True)"
+        },
+        {
+          "line": 672,
+          "column": 20,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(row['path'],MAX_FILE)"
+        },
+        {
+          "line": 679,
+          "column": 24,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(path,MAX_FILE)"
+        },
+        {
+          "line": 685,
+          "column": 55,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(path,MAX_FILE)"
+        },
+        {
+          "line": 712,
+          "column": 17,
+          "expression": "snapshots",
+          "source": "snapshots(observer_paths())"
+        },
+        {
+          "line": 718,
+          "column": 41,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(output/'admission.json',1024*1024)"
+        },
+        {
+          "line": 736,
+          "column": 16,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(output/'admission.json',1024*1024)"
+        },
+        {
+          "line": 777,
+          "column": 12,
+          "expression": "snapshots",
+          "source": "snapshots(observer_paths())"
+        },
+        {
+          "line": 804,
+          "column": 16,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(folder/(name+'.'+suffix+'.d'),8*1024*1024)"
+        },
+        {
+          "line": 812,
+          "column": 19,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(row['path'],capture_policy.MAX_HELPER_IMAGE,executable=True)"
+        },
+        {
+          "line": 814,
+          "column": 16,
+          "expression": "snapshots",
+          "source": "snapshots([Path(path) for path in row['dependencies']])"
+        },
+        {
+          "line": 857,
+          "column": 10,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(executable,MAX_FILE,executable=True)"
+        },
+        {
+          "line": 1068,
+          "column": 59,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(path,product.identity.MAX_QUERY_BYTES)"
+        },
+        {
+          "line": 1102,
+          "column": 10,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(executable,MAX_FILE,executable=True)"
+        },
+        {
+          "line": 1209,
+          "column": 10,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(executable,MAX_FILE,executable=True)"
+        },
+        {
+          "line": 1318,
+          "column": 10,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(executable,MAX_FILE,executable=True)"
+        },
+        {
+          "line": 1431,
+          "column": 10,
+          "expression": "files.snapshot",
+          "source": "files.snapshot(executable,MAX_FILE,executable=True)"
+        }
+      ]
+    },
+    {
+      "file": "provider_binding.py",
+      "before_sha256": "a7b771f7a83161da4602687525e5748632229f056b1efdf75acff2b97805da35",
+      "calls": [
+        {
+          "line": 98,
+          "column": 17,
+          "expression": "Path(archive).open",
+          "source": "Path(archive).open('rb')"
+        }
+      ]
+    },
+    {
+      "file": "sample_report.py",
+      "before_sha256": "6484af99801a226f9584d2a91b178329b13fccfdce932ad8b5ba5afe918a9e85",
+      "calls": [
+        {
+          "line": 43,
+          "column": 25,
+          "expression": "(BASE / 'sample-identity-design-binding.json').read_bytes",
+          "source": "(BASE/\"sample-identity-design-binding.json\").read_bytes()"
+        },
+        {
+          "line": 46,
+          "column": 31,
+          "expression": "(BASE / filename).read_bytes",
+          "source": "(BASE/filename).read_bytes()"
+        }
+      ]
+    },
+    {
+      "file": "sample_status.py",
+      "before_sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0",
+      "calls": [
+        {
+          "line": 47,
+          "column": 15,
+          "expression": "path.read_bytes",
+          "source": "path.read_bytes()"
+        }
+      ]
+    },
+    {
+      "file": "death_sampler.py",
+      "before_sha256": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df",
+      "calls": [
+        {
+          "line": 22,
+          "column": 15,
+          "expression": "path.read_bytes",
+          "source": "path.read_bytes()"
+        }
+      ]
+    },
+    {
+      "file": "forced_sampler.py",
+      "before_sha256": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325",
+      "calls": [
+        {
+          "line": 30,
+          "column": 15,
+          "expression": "path.read_bytes",
+          "source": "path.read_bytes()"
+        }
+      ]
+    },
+    {
+      "file": "held_writer.py",
+      "before_sha256": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465",
+      "calls": [
+        {
+          "line": 38,
+          "column": 15,
+          "expression": "path.read_bytes",
+          "source": "path.read_bytes()"
+        },
+        {
+          "line": 271,
+          "column": 27,
+          "expression": "os.open",
+          "source": "os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)"
+        }
+      ]
+    },
+    {
+      "file": "verify-exit-origin-binding.py",
+      "before_sha256": "de99f51576dc8a6441e340fd2693625f4c27f1e820731e1bca74fff2389cc671",
+      "calls": [
+        {
+          "line": 23,
+          "column": 11,
+          "expression": "path.read_bytes",
+          "source": "path.read_bytes()"
+        },
+        {
+          "line": 47,
+          "column": 21,
+          "expression": "file",
+          "source": "file(base,'exit-origin-design-projection.json')"
+        },
+        {
+          "line": 48,
+          "column": 15,
+          "expression": "file",
+          "source": "file(base,'exit-origin-design-binding.proposed.json')"
+        },
+        {
+          "line": 53,
+          "column": 11,
+          "expression": "file",
+          "source": "file(base,'design.md')"
+        },
+        {
+          "line": 53,
+          "column": 55,
+          "expression": "file",
+          "source": "file(base,'sample-identity-design-binding.json')"
+        },
+        {
+          "line": 54,
+          "column": 59,
+          "expression": "file",
+          "source": "file(base,'sample-identity-amendment.md')"
+        },
+        {
+          "line": 63,
+          "column": 14,
+          "expression": "file",
+          "source": "file(base,'exit-origin-amendment.md')"
+        },
+        {
+          "line": 63,
+          "column": 61,
+          "expression": "file",
+          "source": "file(base,'design-with-exit-origin.proposed.md')"
+        },
+        {
+          "line": 89,
+          "column": 21,
+          "expression": "file",
+          "source": "file(base,'exit-origin-design-binding.json')"
+        },
+        {
+          "line": 92,
+          "column": 17,
+          "expression": "file",
+          "source": "file(base,review_name)"
+        },
+        {
+          "line": 93,
+          "column": 21,
+          "expression": "file",
+          "source": "file(base,invocation_name)"
+        },
+        {
+          "line": 106,
+          "column": 30,
+          "expression": "file",
+          "source": "file(base,name)"
+        },
+        {
+          "line": 112,
+          "column": 12,
+          "expression": "file",
+          "source": "file(base,spec['bound_design'])"
+        },
+        {
+          "line": 113,
+          "column": 72,
+          "expression": "file",
+          "source": "file(base,'exit-origin-design-binding.json')"
+        }
+      ]
+    }
+  ],
+  "misclassified_contract_read_sites": [
+    {
+      "ast_sha256": "1536719723ee4fe7d241a89e27d3481512a8f95c41a6d0393028d96843ff3e44",
+      "boundary": "output-artifacts-and-live-private-Git-configuration",
+      "column": 15,
+      "dispatch": null,
+      "domain": "external",
+      "file": "death_sampler.py",
+      "line": 22,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this output-artifacts-and-live-private-Git-configuration boundary for whole-main review; this static inventory does not close it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1536719723ee4fe7d241a89e27d3481512a8f95c41a6d0393028d96843ff3e44",
+      "boundary": "output-artifacts-and-live-private-Git-configuration",
+      "column": 15,
+      "dispatch": null,
+      "domain": "external",
+      "file": "forced_sampler.py",
+      "line": 30,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this output-artifacts-and-live-private-Git-configuration boundary for whole-main review; this static inventory does not close it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1536719723ee4fe7d241a89e27d3481512a8f95c41a6d0393028d96843ff3e44",
+      "boundary": "output-artifacts-and-live-private-Git-configuration",
+      "column": 15,
+      "dispatch": null,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 38,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this output-artifacts-and-live-private-Git-configuration boundary for whole-main review; this static inventory does not close it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1536719723ee4fe7d241a89e27d3481512a8f95c41a6d0393028d96843ff3e44",
+      "boundary": "output-artifacts-and-live-private-Git-configuration",
+      "column": 15,
+      "dispatch": null,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 47,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this output-artifacts-and-live-private-Git-configuration boundary for whole-main review; this static inventory does not close it.",
+      "targets": []
+    }
+  ],
+  "native_accepted": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

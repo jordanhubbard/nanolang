@@ -15,11 +15,21 @@ stream_custody=importlib.util.module_from_spec(_stream_spec);_stream_spec.loader
 FIELDS=(status.FIELDS-{'expected_stderr_sha256'})|{'strict_attempt'}
 
 
+def verified_bytes(name):
+    """I read my admitted bundle; an unbound standalone caller must refuse."""
+    try:
+        reader=globals().get('_bundle_data')
+        body=reader.verified_bytes(name)
+        require(type(body) is bytes,'a missing or invalid verified bundle-data reader')
+        return body
+    except Exception:
+        require(False,'a missing or invalid verified bundle-data reader')
+
+
 def verify_binding(base=BASE):
     def raw(name):
-        path=base/name
-        require(path.is_file() and not path.is_symlink(),'indirect or missing alarm contract bytes')
-        return path.read_bytes()
+        require(type(base) is type(BASE) and base==BASE,'a foreign verified alarm contract base')
+        return verified_bytes(name)
     binding_raw=raw('alarm-control-contract-binding.json')
     require(sha(binding_raw)==BINDING_SHA,'changed alarm binding bytes')
     binding=json.loads(binding_raw,object_pairs_hook=status.unique)

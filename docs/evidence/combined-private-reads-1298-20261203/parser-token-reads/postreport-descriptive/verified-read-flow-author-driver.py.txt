@@ -1,0 +1,83 @@
+from pathlib import Path
+import ast
+p=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py');s=p.read_text();anchor='\ndef static_successor():'
+addition='''
+def forwarding_models():
+    env=Env();pns,provider,body,tree,provider_calls=provider_model()
+    ens=dict(__name__='source_entry_flow',Path=env.Path,types=types,json=json,hashlib=hashlib,copy=copy,re=re,MAX_API=1024*1024,
+        require=lambda v:(_ for _ in()).throw(ModelFailure('entry input refusal'))if not v else None)
+    definitions(raw('observer_entry.py'),{'_Entry','_json','_sha','_exact_json','_canonical_json'},ens)
+    entry=ens['_Entry'].__new__(ens['_Entry']);entry.bundle=env.bundle;entry.bootstrap=types.SimpleNamespace(canonical=env.Path,unique=env.ns['unique'])
+    provider_info=types.SimpleNamespace(ZIP_BYTES=len(body),ZIP_SHA=sha(body),GUARD_SHA='b'*64,CONTROLLER_SHA='a'*64)
+    entry.core=types.SimpleNamespace(admission=types.SimpleNamespace(provider=provider_info));entry.output=env.Path('/repo/output')
+    entry.options=dict(provider_archive='/inputs/provider.zip',provider_metadata='/inputs/metadata.json',provider_job='/inputs/job.json')
+    snapshots={str(env.Path(path)):(payload,env.mark(len(payload),800+i),(1,2,3,4,5))for i,(path,payload)in enumerate((('/inputs/provider.zip',body),('/inputs/metadata.json',b'{}'),('/inputs/job.json',b'{}')))}
+    entry._snapshot=lambda path,limit:snapshots[str(path)]
+    accepts('entry admits bytes without changing generation',entry.admit_inputs,lambda v:entry.archive is body)
+    accepts('entry input identity recheck',entry._input_check)
+    admitted=entry.archive;entry.archive=bytes(bytearray(admitted));check('equal body is detached for identity control',entry.archive==admitted and entry.archive is not admitted)
+    refuses('entry equal detached bytes refuse',entry._input_check,ModelFailure);entry.archive=admitted
+    core=env.native();core.RUNTIM E_FILES=()
+'''
+# Complete the native model explicitly; no host or output operation occurs.
+addition=addition.replace('    core=env.native();core.RUNTIM E_FILES=()','''    core=env.native();core.RUNTIME_FILES=literal('native_controller.py','RUNTIME_FILES');core.copy=copy
+    events=[];root=env.Path('/repo');source=types.SimpleNamespace(root=root,tree=tree,sources={})
+    source.unchanged=lambda:events.append('source-unchanged')
+    def binding_read(archive,metadata,job,sources,*,expected_source_tree):
+        check('admitted bytes reach provider read by identity',archive is admitted)
+        events.append('provider-read')
+        return pns['read'](provider,archive,metadata,job,sources,expected_source_tree=expected_source_tree)
+    source.binding=types.SimpleNamespace(read=binding_read,guard=types.SimpleNamespace(admission=lambda *args:events.append('fake-resource-admission')))
+    admissionns={};readfn=copy.deepcopy(function((B/'native_admission.py').read_bytes(),'read_provider'))
+    REAL_EXEC(REAL_COMPILE(ast.Module(body=[readfn],type_ignores=[]),'<source-read-provider-model>','exec'),admissionns)
+    def read_provider(archive,metadata,job):
+        check('admitted bytes reach source provider by identity',archive is admitted)
+        result=admissionns['read_provider'](source,archive,metadata,job)
+        check('source/provider nominal payload returned',result['generated_index']==b'generated-index')
+        raise Stop('modeled after-provider stop before native toolchain')
+    source.read_provider=read_provider
+    core.admission=types.SimpleNamespace(ROOT=root,provider=provider_info,SourceAdmission=lambda *args:source)
+    core.product=types.SimpleNamespace(phase=types.SimpleNamespace(unique_object=lambda pairs:dict(pairs)),reports=types.SimpleNamespace(_contract=lambda:None),exit_binding=types.SimpleNamespace(verify=lambda:None),status=types.SimpleNamespace(verify_binding=lambda:None))
+    core.os=types.SimpleNamespace(environ={},path=types.SimpleNamespace(lexists=lambda path:False));core.local_path=lambda root,relative:root/relative
+    core.safe_command_failure_custody=lambda *args:dict(projection_failed=False)
+    definitions(raw('native_controller.py'),{'observer_paths','prepare'},core.__dict__)
+    ns,run,unused=run_model(env);run._core=core;run._guard=lambda:None;run._consumed=False;run._root=root;run._output=root/'output';run._environment={};stages=[]
+    def stage(name,action):
+        stages.append(name)
+        if name in('manifest','prepare'):return action()
+        if name=='layout':return None
+        if name=='git-module':return types.SimpleNamespace()
+        if name in('git-context','git-evidence'):return types.SimpleNamespace()if name=='git-context'else{}
+        raise Stop('after modeled prepare')
+    run._stage=stage
+    error=refuses('entry-run-prepare-source-provider byte composition',lambda:run.execute(archive=entry.archive,metadata=entry.metadata,job=entry.job),Stop,'after-provider')
+    check('original source/provider endpoint sequence',events==['fake-resource-admission','source-unchanged','provider-read','source-unchanged'])
+    check('composition retains original preparation refusal custody',error.native_preparation_custody['active_stage']=='provider-admission'and error.native_preparation_custody['last_completed_stage']=='resource-admission')
+    check('original run stage prefix unchanged',stages==['manifest','layout','git-module','git-context','git-evidence','prepare'])
+    for invalid in(PurePosixPath('/provider.zip'),bytearray(body),memoryview(body)):
+        ns,run,unused=run_model(env);run._core=core;run._guard=lambda:None;run._consumed=False;seen=[];run._stage=lambda name,action:seen.append(name)
+        refuses('run bytes before stages '+type(invalid).__name__,lambda:run.execute(archive=invalid,metadata={},job={}),ns['RunRefusal'],'provider bytes')
+        check('invalid bytes consume attempt without stage '+type(invalid).__name__,run._consumed is True and seen==[])
+    for bad in(False,True):
+        ns,run,unused=run_model(env);run._core=core;run._guard=lambda:None;run._consumed=False;run._root=root;run._output=root/'output';run._environment={};seen=[]
+        def prepare(**kwargs):
+            check('run prepare receives exact admitted object',kwargs['archive']is admitted)
+            observer=core.snapshots(core.observer_paths())
+            if bad:next(iter(observer.values()))['sha256']='0'*64
+            return dict(source=source,toolchain=types.SimpleNamespace(environment={}),observer=observer,native_controls_qualified=False,product_attempted=False,native_execution_approved=False)
+        previous=core.prepare;core.prepare=prepare
+        def stage(name,action):
+            seen.append(name)
+            if name in('manifest','prepare'):return action()
+            if name=='layout':return None
+            if name=='git-module':return types.SimpleNamespace()
+            if name in('git-context','git-evidence'):return types.SimpleNamespace()if name=='git-context'else{}
+            raise Stop('after-return prepare boundary')
+        run._stage=stage
+        if bad:refuses('run rejects prepare observer map before next stage',lambda:run.execute(archive=admitted,metadata={},job={}),ns['RunRefusal'],'observer source bytes')
+        else:refuses('run accepts matched prepare map then stops before controls',lambda:run.execute(archive=admitted,metadata={},job={}),Stop,'after-return')
+        check('bad prepare cannot reach prepared stage'if bad else'valid prepare reaches prepared stage',('prepared'in seen)is(not bad))
+        core.prepare=previous''')
+assert s.count(anchor)==1;s=s.replace(anchor,'\n'+addition+anchor)
+s=s.replace("('provider',provider_models),('residuals'", "('provider',provider_models),('forwarding',forwarding_models),('residuals'")
+p.write_text(s);ast.parse(s);print('I parsed end-to-end byte-forwarding models without running them.')

@@ -1,0 +1,38 @@
+from pathlib import Path
+import ast
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+for n in('check_verified_reads.py','replay_verified_reads.py'):(B/('verified-read-implementation-rejected.'+n+'.txt')).write_bytes((B/n).read_bytes())
+p=B/'check_verified_reads.py';s=p.read_text()
+s=s.replace("'require','unique','local_name'","'require','sha','unique','local_name'")
+s=s.replace("{'verified_bytes','snapshot','snapshots'},ns,transform)","{'sha','verified_bytes','snapshot','snapshots'},ns,transform)")
+s=s.replace("definitions((B/'identity.py').read_bytes(),{'Refusal','require'},identity)","definitions((B/'phase_window.py').read_bytes(),{'Refusal','require'},identity)")
+# Missing order must be distinguishable from the right exception class.
+s=s.replace("if label=='unsupported-policy':self._admitted_policy=lambda:(_ for _ in()).throw(ns['ProviderRefusal']('unsupported policy'))", "if label=='unsupported-policy':\n            self._admitted_policy=lambda:(_ for _ in()).throw(ns['ProviderRefusal']('unsupported policy'));value=PurePosixPath('/wrong');tree=b''")
+s=s.replace("elif label=='empty-tree':tree=b''", "elif label=='empty-tree':tree=b'';value=PurePosixPath('/wrong')")
+s=s.replace("        refuses('provider order '+label,lambda:ns['read'](self,value,{},{},{},expected_source_tree=tree),ns['ProviderRefusal'])", "        reasons={'unsupported-policy':'unsupported policy','empty-tree':'independent Git source tree','length':'byte count','sha':'byte digest'}\n        refuses('provider order '+label,lambda:ns['read'](self,value,{},{},{},expected_source_tree=tree),ns['ProviderRefusal'],reasons.get(label,'admitted immutable provider bytes'))")
+# Each omitted optimize keyword is corrected at the actual Call closing token.
+tree=ast.parse(s);lines=s.splitlines(keepends=True);starts=[];total=0
+for line in lines:starts.append(total);total+=len(line)
+positions=[]
+for n in ast.walk(tree):
+ if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id=='REAL_COMPILE'and not any(k.arg=='optimize'for k in n.keywords):positions.append(starts[n.end_lineno-1]+n.end_col_offset-1)
+assert len(positions)==5,positions
+for offset in sorted(positions,reverse=True):assert s[offset]==')';s=s[:offset]+',optimize=0'+s[offset:]
+# Unexercised methods remain bound to explicit refusal stubs, never host IO.
+s=s.replace('class Stop(ModelFailure):pass','''class Stop(ModelFailure):pass
+
+def unmodeled(*args,**kwargs):raise ModelFailure('I refuse an unmodeled source path.')''')
+s=s.replace("        self.ns=ns;self.bundle=", """        ns.update(MAX_MANIFEST=1024**2,MAX_FILE=16*1024**2,MAX_TOTAL=128*1024**2,MAX_FILES=512,PROOF_INPUTS=frozenset(),ORIGINAL_SPEC=object())
+        for key in('canonical','directory_identity','identity','snapshot','absolute_snapshot','manifest_document'):ns[key]=unmodeled
+        self.ns=ns;self.bundle=""")
+s=s.replace("    definitions(raw('observer_run.py'),{'RunRefusal','require','_sha','_nonfinite','FixedRun'},ns,transform)","""    ns.update(LABELS=literal('observer_run.py','LABELS'),GIT_KEYS=literal('observer_run.py','GIT_KEYS'),_environment=unmodeled)
+    definitions(raw('observer_run.py'),{'RunRefusal','require','_sha','_nonfinite','FixedRun'},ns,transform)""")
+s=s.replace("    definitions(raw('observer_entry.py'),{'_Entry','_json','_sha','_exact_json','_canonical_json'},ens)","""    ens.update(STAGES=literal('observer_entry.py','STAGES'),math=types.SimpleNamespace(isfinite=unmodeled))
+    for key in('_directory','_environment','_identity','_interrupt_types'):ens[key]=unmodeled
+    definitions(raw('observer_entry.py'),{'_Entry','_json','_sha','_exact_json','_canonical_json'},ens)""")
+s=s.replace("    core.safe_command_failure_custody=lambda *args:dict(projection_failed=False)", """    core.safe_command_failure_custody=lambda *args:dict(projection_failed=False)
+    for key in('Toolchain','RestoredFiles','provider_entries','retain_inputs','build_helpers','build_held_writer','helper_commands_public','publication'):core.__dict__[key]=unmodeled""")
+s=s.replace("ns=dict(owner=owner,copy=copy,context={},prepared_unchanged=lambda context:read())", "ns=dict(owner=owner,copy=copy,context={},prepared_unchanged=lambda context:read(),ControlUnresolved=unmodeled)")
+p.write_text(s);ast.parse(s)
+p=Path('docs/ROADMAP.md');s=p.read_text();anchor='- [ ] Under #1298 I correct the four current static classifications';pos=s.index('\n',s.index(anchor));s=s[:pos]+"\n- [ ] Under #1298 I correct my rejected verified-read model harness before its first replay: extract bootstrap/native sha from their defining source and sample Refusal/require from phase_window, require static global-name completeness with explicit unmodeled-path refusals, and pin every selected source compilation to optimize=0 except the intentional optimize=1 debug refusal. I preserve the rejected checker/runner and require fresh implementation approval; no candidate model has run."+s[pos:];p.write_text(s)
+print('I fixed the defining-source namespaces and five compile flags, without model execution.')

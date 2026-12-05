@@ -1,0 +1,16 @@
+{
+  "actual_native_executed": false,
+  "actual_target_modules_imported": false,
+  "actual_zip_parsed": false,
+  "cases_per_mode": 192,
+  "checks_per_mode": 1074,
+  "code_roles": 31,
+  "kind": "reviewed_retained_byte_source_models",
+  "modes": 4,
+  "no_retries": true,
+  "release_accepted": false,
+  "selected_source_optimize": 0,
+  "successor_files": 96,
+  "tooling_children_spawned_by_model": 0,
+  "whole_main_approved": false
+}

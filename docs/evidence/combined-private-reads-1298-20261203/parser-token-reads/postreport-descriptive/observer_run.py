@@ -95,6 +95,8 @@ class FixedRun:
             path='files/'+name;entries.append((path,body,0o600))
             inventory.append(dict(name=name,role='code' if name in code else 'data',bytes=len(body),sha256=_sha(body),path=path))
         self._manifest=raw;self._entries=entries
+        observer=self._core.snapshots(self._core.observer_paths());self._observer_check(observer)
+        self._observer_initial={key:dict(value) for key,value in observer.items()}
         self._inventory=dict(kind='declared_verified_source_bundle_only',external_manifest_sha256=self._bundle.expected_sha256,
             manifest_bytes=len(raw),manifest_sha256=_sha(raw),files=inventory,complete_transitive_inventory_proved=False,
             retained_bootstrap_bytes_bound_to_executing_bootstrap=False)
@@ -156,8 +158,46 @@ class FixedRun:
     def _git_check(self):
         value=self._git_projection(self._git.verify());require(value==self._git_initial,'changed public Git continuity')
 
+    def _observer_check(self,observer):
+        paths=self._core.observer_paths();root=self._bundle.root
+        require(type(paths) is list and all(type(path) is type(root) and path.parent==root for path in paths) and
+            len({str(path) for path in paths})==len(paths),'indirect or repeated observer bundle paths')
+        require(type(observer) is dict and all(type(key) is str for key in observer) and
+            set(observer)=={str(path) for path in paths},'different observer bundle map keys')
+        manifest=json.loads(self._manifest,object_pairs_hook=self._core.product.phase.unique_object,parse_constant=_nonfinite)
+        require(self._manifest==self._bundle._manifest_raw,'changed observer manifest binding')
+        fields={'device':0,'inode':1,'mode':2,'links':3,'size':6,'mtime_ns':7,'ctime_ns':8}
+        for path in paths:
+            name=path.name;row=observer[str(path)];body=self._bundle.verified_bytes(name)
+            require(type(row) is dict and set(row)==set(fields)|{'path','sha256'} and
+                all(type(row[key]) is int for key in fields) and type(row['path']) is type(row['sha256']) is str,
+                'a malformed exact observer metadata row')
+            mark=self._bundle._metadata[name];entry=manifest['files'][name]
+            require(type(mark) is tuple and len(mark)==9 and all(type(value) is int for value in mark) and
+                all(row[key]==mark[index] for key,index in fields.items()),'different verified observer physical custody')
+            require(type(body) is bytes and len(body)>0 and row['path']==str(path) and
+                row['size']==entry['bytes']==len(body) and row['sha256']==entry['sha256']==_sha(body),
+                'different verified observer source bytes')
+
+    def execution_residuals(self):
+        self._guard();source=self._context['source'];provider=self._core.admission.provider
+        plans=(('scripts/ci_select_capture_clang.py','whole_module',None),
+            ('scripts/ci_selfhosted_compound_audit.py','whole_frozen_guard',provider.GUARD_SHA),
+            ('scripts/ci_current_emitter_cpu.py','provider_bytes_ast_only',provider.CONTROLLER_SHA))
+        rows=[]
+        for path,form,pinned in plans:
+            digest=source.sources[path]['sha256']
+            require(type(digest) is str and re.fullmatch(r'[0-9a-f]{64}',digest) is not None and
+                (pinned is None or digest==pinned),'different admitted repo-tree execution digest')
+            rows.append(dict(path=path,form=form,admitted_sha256=digest,outside_verified_bundle=True,
+                bootstrap_ast_scan_checked=False,executable_closure_qualified=False))
+        return dict(kind='unqualified_repo_tree_execution_admission',admitted_digests_only=True,sources=rows,
+            open_boundaries=['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])
+
     def _prepared_check(self):
-        self._layout_unchanged();value=self._normalize(self._core.prepared_unchanged(self._context))
+        self._layout_unchanged();self._observer_check(self._context['observer'])
+        require(self._context['observer']==self._observer_initial,'changed initial observer bundle map')
+        value=self._normalize(self._core.prepared_unchanged(self._context))
         require(value['observer']==self._normalize(self._context['observer']) and
             value['helpers']==self._normalize(self._context['helpers']),'different prepared observer/helper records')
         if hasattr(self,'_prepared'):require(value==self._prepared,'changed prepared run context')
@@ -274,6 +314,8 @@ class FixedRun:
 
     def execute(self,*,archive,metadata,job):
         self._guard();require(not self._consumed,'a second fixed run attempt');self._consumed=True
+        require(type(archive) is bytes and len(archive)==self._core.admission.provider.ZIP_BYTES and
+            _sha(archive)==self._core.admission.provider.ZIP_SHA,'different admitted fixed-run provider bytes')
         self._stage('manifest',self._preflight);self._stage('layout',self._layout)
         module=self._stage('git-module',lambda:self._bundle.load('fixed_run_git','main_git_context.py'))
         self._git=self._stage('git-context',lambda:module.GitContext(self._bundle,self._core))
@@ -283,6 +325,8 @@ class FixedRun:
             require(context['source'].root==self._root and context['toolchain'].environment==self._environment and
                 context['native_controls_qualified'] is False and context['product_attempted'] is False and
                 context['native_execution_approved'] is False,'different native preparation admission')
+            self._observer_check(context['observer'])
+            require(context['observer']==self._observer_initial,'different prepared observer admission')
             return context
         self._context=self._stage('prepare',prepare)
         self._prepared=self._stage('prepared',self._prepared_check)
@@ -322,6 +366,7 @@ class FixedRun:
                 resources={label:dict(path=str(row[0].relative_to(self._output)),sha256=row[2]) for label,row in self._resources.items()},
                 preparation_inputs={label:dict(path=str(row[0].relative_to(self._output)),bytes=row[2],sha256=row[3]) for label,row in self._preparation_records.items()},
                 verified_bundle=self._inventory,git_custody=self._git_initial,native_controls_returned_normally=True,
+                repo_tree_execution=self.execution_residuals(),
                 whole_main_approved=False,independent_full_reader_checked=False,retained_bootstrap_bytes_bound_to_executing_bootstrap=False,
                 descriptive_raw_report_valid=False,**{name:False for name in n.product.phase.FALSE_CLAIMS}))
             storage={};path=self._output/'run-envelope.json'

@@ -241,7 +241,7 @@ class _Entry:
         require(len(set(paths))==len(set(inodes))==3)
         archive=self.inputs['provider.zip'][2][0]
         require(len(archive)==self.core.admission.provider.ZIP_BYTES and _sha(archive)==self.core.admission.provider.ZIP_SHA)
-        self.archive=self.inputs['provider.zip'][0]
+        self.archive=archive
         self.metadata=copy.deepcopy(_json(self.inputs['provider-metadata.json'][2][0],self.bootstrap))
         self.job=copy.deepcopy(_json(self.inputs['provider-job.json'][2][0],self.bootstrap))
 
@@ -260,6 +260,7 @@ class _Entry:
         require(_environment()==self.environment and _directory(self.root)==self.root_mark and _directory(self.temporary)==self.temp_mark)
 
     def _input_check(self):
+        require(self.archive is self.inputs['provider.zip'][2][0])
         for path,limit,initial in self.inputs.values():require(self._snapshot(path,limit)==initial)
         require(_canonical_json(self.metadata)==_canonical_json(_json(self.inputs['provider-metadata.json'][2][0],self.bootstrap)))
         require(_canonical_json(self.job)==_canonical_json(_json(self.inputs['provider-job.json'][2][0],self.bootstrap)))
@@ -285,6 +286,25 @@ class _Entry:
             require(self._snapshot(self.retained_root/name,limit)[0]==initial[0]);self._file_mode(self.retained_root/name)
         self._envelope_check()
 
+    def _execution_residuals(self,value):
+        require(type(value) is dict and set(value)=={'kind','admitted_digests_only','sources','open_boundaries'} and
+            value['kind']=='unqualified_repo_tree_execution_admission' and value['admitted_digests_only'] is True)
+        rows=value['sources'];plans=(('scripts/ci_select_capture_clang.py','whole_module'),
+            ('scripts/ci_selfhosted_compound_audit.py','whole_frozen_guard'),
+            ('scripts/ci_current_emitter_cpu.py','provider_bytes_ast_only'))
+        require(type(rows) is list and len(rows)==len(plans))
+        for row,(path,form) in zip(rows,plans):
+            require(type(row) is dict and set(row)=={'path','form','admitted_sha256','outside_verified_bundle',
+                'bootstrap_ast_scan_checked','executable_closure_qualified'} and
+                all(type(row[key]) is str for key in ('path','form','admitted_sha256')) and row['path']==path and row['form']==form and
+                re.fullmatch(r'[0-9a-f]{64}',row['admitted_sha256']) is not None and
+                row['outside_verified_bundle'] is True and row['bootstrap_ast_scan_checked'] is False and
+                row['executable_closure_qualified'] is False)
+        require(rows[1]['admitted_sha256']==self.core.admission.provider.GUARD_SHA and
+            rows[2]['admitted_sha256']==self.core.admission.provider.CONTROLLER_SHA)
+        require(value['open_boundaries']==['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])
+        require(value==self.run.execution_residuals())
+
     def finish(self):
         require(type(self.result) is dict and set(self.result)=={'envelope','storage'})
         self.envelope=self.result['envelope'];e=self.envelope
@@ -294,6 +314,7 @@ class _Entry:
             and type(e['product_authorizations']) is int and e['product_authorizations']==1 and e['native_controls_returned_normally'] is True)
         require(all(e[k] is False for k in ('whole_main_approved','independent_full_reader_checked',
             'retained_bootstrap_bytes_bound_to_executing_bootstrap','descriptive_raw_report_valid',*self.core.product.phase.FALSE_CLAIMS)))
+        self._execution_residuals(e['repo_tree_execution'])
         require(e['verified_bundle']['complete_transitive_inventory_proved'] is False and
             e['verified_bundle']['retained_bootstrap_bytes_bound_to_executing_bootstrap'] is False)
         self._prerequisites_unchanged();self._input_check();require(_directory(self.output.parent)==self.parent_mark)

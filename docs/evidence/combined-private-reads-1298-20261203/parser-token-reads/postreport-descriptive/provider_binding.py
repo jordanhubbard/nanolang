@@ -92,10 +92,12 @@ class ProviderBinding:
         policy=self._admitted_policy()
         require(type(expected_source_tree) is bytes and bool(expected_source_tree),
                 "I require an independent Git source tree.")
+        require(type(archive) is bytes,"I require admitted immutable provider bytes.")
+        require(len(archive)==ZIP_BYTES,"I refuse a different admitted provider byte count.")
+        require(hashlib.sha256(archive).hexdigest()==ZIP_SHA,"I refuse a different admitted provider byte digest.")
         try:
-            # Both frozen admission and generated-index extraction read this
-            # same bounded immutable snapshot, not two pathname generations.
-            with Path(archive).open('rb') as stream:body=stream.read(ZIP_BYTES+1)
+            # I consume the entry's admitted generation without reopening it.
+            body=archive
             with _ArchiveBytes(body) as snapshot:
                 images,hosts,receipt,tree=self._read(snapshot,metadata,job,ROOT,sources)
                 require(tree==expected_source_tree,"I refuse a mismatched provider Git source tree.")

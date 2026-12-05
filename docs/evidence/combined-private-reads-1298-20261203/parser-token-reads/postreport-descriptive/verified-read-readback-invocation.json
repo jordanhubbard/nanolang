@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/home/jkh/.local/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/verified-read-readback-driver.py.txt",
+    "verified-read-census-implementation"
+  ],
+  "exit_code": 0,
+  "seconds": 4.8290307269999175,
+  "driver_before_sha256": "759021fdf1642234a9b0c95d107e2bb79dd245488683084ceba1b42a17d8922c",
+  "driver_after_sha256": "759021fdf1642234a9b0c95d107e2bb79dd245488683084ceba1b42a17d8922c",
+  "stdout_sha256": "0d3b6436cd20c3d6eb52bfeca5b239863c27fbede99fb63057e120b1baa81726",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_before_sha256": "10caf30c3765f1cc0c501f430d3fc863f93751866de9d155e6597b72fca23ddc",
+  "output_after_sha256": "10caf30c3765f1cc0c501f430d3fc863f93751866de9d155e6597b72fca23ddc",
+  "actual_candidate_model_rerun": false
+}

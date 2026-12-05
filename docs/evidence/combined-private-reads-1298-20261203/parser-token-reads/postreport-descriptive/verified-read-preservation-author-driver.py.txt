@@ -1,0 +1,85 @@
+from pathlib import Path
+import ast
+p=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py');s=p.read_text();anchor='\ndef main():'
+addition='''
+def preservation_checks():
+    delta=json.loads((B/'verified-read-source-delta.json').read_bytes())
+    dump=lambda n:ast.dump(n,include_attributes=False)
+    def named(body,name):return next(n for n in body if isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name==name)
+    def require_message(node,message):return isinstance(node,ast.Expr)and isinstance(node.value,ast.Call)and any(isinstance(a,ast.Constant)and a.value==message for a in node.value.args)
+    def call_expr(node,expression):return isinstance(node,ast.Expr)and isinstance(node.value,ast.Call)and ast.unparse(node.value.func)==expression
+    def bundle_path(node):
+        class Inverse(ast.NodeTransformer):
+            def visit_Call(self,n):
+                self.generic_visit(n)
+                if isinstance(n.func,ast.Name)and n.func.id=='verified_bytes':
+                    check('read inverse exact one positional operand',len(n.args)==1 and not n.keywords)
+                    return ast.Call(func=ast.Attribute(value=ast.BinOp(left=ast.Name(id='BASE',ctx=ast.Load()),op=ast.Div(),right=n.args[0]),attr='read_bytes',ctx=ast.Load()),args=[],keywords=[])
+                return n
+        return Inverse().visit(node)
+    for file in delta['files']:
+        old=ast.parse(raw(file,True));new=ast.parse(raw(file));oldns={n.name:n for n in old.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+        for n in new.body:
+            if isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name in oldns and isinstance(n,ast.FunctionDef):check('public top-level signature retained '+file+' '+n.name,dump(n.args)==dump(oldns[n.name].args))
+        if file=='observer_bootstrap.py':
+            new.body=[n for n in new.body if not isinstance(n,(ast.FunctionDef,ast.ClassDef))or n.name not in('reader_binding','VerifiedData')]
+            table=next(n for n in new.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='EXEC_NODES'for t in n.targets));table.value=copy.deepcopy(next(n.value for n in old.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='EXEC_NODES'for t in n.targets)))
+            fn=named(new.body,'scan_python');fn.body=[n for n in fn.body if not(isinstance(n,ast.For)and any(isinstance(c,ast.Call)and isinstance(c.func,ast.Name)and c.func.id=='reader_binding'for c in ast.walk(n)))]
+            loader=named(new.body,'VerifiedLoader');fn=named(loader.body,'exec_module');body=[]
+            for n in fn.body:
+                if require_message(n,'a preexisting bundle-data reader'):continue
+                if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='reader'for t in n.targets):continue
+                if isinstance(n,ast.Assign)and any(isinstance(t,ast.Subscript)and isinstance(t.slice,ast.Constant)and t.slice.value in('reader','_bundle_data')for t in n.targets):continue
+                if isinstance(n,ast.Assign)and isinstance(n.value,ast.Call)and isinstance(n.value.func,ast.Name)and n.value.func.id=='dict':n.value.keywords=[k for k in n.value.keywords if k.arg!='reader']
+                if isinstance(n,ast.Try):n.body=[x for x in n.body if not call_expr(x,'bundle._data_bindings')]
+                body.append(n)
+            fn.body=body
+            cls=named(new.body,'VerifiedBundle');cls.body[0]=copy.deepcopy(named(old.body,'VerifiedBundle').body[0]);cls.body=[n for n in cls.body if not isinstance(n,ast.FunctionDef)or n.name!='_data_bindings']
+            fn=named(cls.body,'require_active');fn.body=[n for n in fn.body if not call_expr(n,'self._data_bindings')]
+        elif file=='native_controller.py':
+            new.body=[n for n in new.body if not isinstance(n,ast.FunctionDef)or n.name not in('verified_bytes','snapshot')]
+            class Snapshots(ast.NodeTransformer):
+                def visit_Call(self,n):
+                    self.generic_visit(n)
+                    if isinstance(n.func,ast.Name)and n.func.id=='snapshot':n.func=ast.Attribute(value=ast.Name(id='files',ctx=ast.Load()),attr='snapshot',ctx=ast.Load())
+                    return n
+            new=Snapshots().visit(new);fn=named(new.body,'observer_paths');bundle_path(fn)
+        elif file in CONTRACTS:
+            new.body=[n for n in new.body if not isinstance(n,ast.FunctionDef)or n.name!='verified_bytes']
+            if file=='sample_report.py':bundle_path(named(new.body,'_contract'))
+            elif file=='verify-exit-origin-binding.py':
+                fn=named(new.body,'file');oldfn=named(old.body,'file');check('binding file keeps canonical-name guard',dump(fn.body[0])==dump(oldfn.body[0]))
+                check('binding file only replaces physical leaf',len(fn.body)==3 and isinstance(fn.body[-1],ast.Return)and ast.unparse(fn.body[-1].value)=='verified_bytes(name)')
+                fn.body=copy.deepcopy(oldfn.body)
+            else:
+                fn=named(new.body,'verify_binding');oldfn=named(old.body,'verify_binding');leaf=next(n for n in fn.body if isinstance(n,ast.FunctionDef));oldleaf=next(n for n in oldfn.body if isinstance(n,ast.FunctionDef))
+                check('contract only replaces exact leaf '+file,len(leaf.body)==2 and isinstance(leaf.body[0],ast.Expr)and isinstance(leaf.body[-1],ast.Return)and ast.unparse(leaf.body[-1].value)=='verified_bytes(name)')
+                leaf.body=copy.deepcopy(oldleaf.body)
+        elif file=='provider_binding.py':
+            cls=named(new.body,'ProviderBinding');fn=named(cls.body,'read');fn.body=[n for n in fn.body if not any(require_message(n,m)for m in('I require admitted immutable provider bytes.','I refuse a different admitted provider byte count.','I refuse a different admitted provider byte digest.'))]
+            attempt=next(n for n in fn.body if isinstance(n,ast.Try));oldtry=next(n for n in named(named(old.body,'ProviderBinding').body,'read').body if isinstance(n,ast.Try))
+            check('provider only replaces archive source statement',isinstance(attempt.body[0],ast.Assign)and ast.unparse(attempt.body[0])=='body = archive')
+            attempt.body[0]=copy.deepcopy(oldtry.body[0])
+        elif file=='observer_entry.py':
+            cls=named(new.body,'_Entry');oldcls=named(old.body,'_Entry');cls.body=[n for n in cls.body if not isinstance(n,ast.FunctionDef)or n.name!='_execution_residuals']
+            fn=named(cls.body,'admit_inputs');oldfn=named(oldcls.body,'admit_inputs')
+            index=next(i for i,n in enumerate(fn.body)if isinstance(n,ast.Assign)and any(isinstance(t,ast.Attribute)and t.attr=='archive'for t in n.targets));check('entry archive is admitted local object',ast.unparse(fn.body[index].value)=='archive')
+            fn.body[index]=copy.deepcopy(next(n for n in oldfn.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Attribute)and t.attr=='archive'for t in n.targets)))
+            fn=named(cls.body,'_input_check');check('entry pins archive identity first',isinstance(fn.body[0],ast.Expr)and ast.unparse(fn.body[0].value.args[0])=="self.archive is self.inputs['provider.zip'][2][0]");fn.body.pop(0)
+            fn=named(cls.body,'finish');fn.body=[n for n in fn.body if not call_expr(n,'self._execution_residuals')]
+        elif file=='observer_run.py':
+            cls=named(new.body,'FixedRun');cls.body=[n for n in cls.body if not isinstance(n,ast.FunctionDef)or n.name not in('_observer_check','execution_residuals')]
+            fn=named(cls.body,'_preflight');fn.body=[n for n in fn.body if not call_expr(n,'self._observer_check')and not(isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='observer'or isinstance(t,ast.Attribute)and t.attr=='_observer_initial'for t in n.targets))]
+            fn=named(cls.body,'_prepared_check');fn.body=[n for n in fn.body if not call_expr(n,'self._observer_check')and not require_message(n,'changed initial observer bundle map')]
+            fn=named(cls.body,'execute');fn.body=[n for n in fn.body if not require_message(n,'different admitted fixed-run provider bytes')]
+            prepare=named(fn.body,'prepare');prepare.body=[n for n in prepare.body if not call_expr(n,'self._observer_check')and not require_message(n,'different prepared observer admission')]
+            finish=named(fn.body,'finish');removed=[]
+            for n in ast.walk(finish):
+                if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id=='dict':
+                    keys=[k for k in n.keywords if k.arg=='repo_tree_execution'];removed.extend(keys);n.keywords=[k for k in n.keywords if k.arg!='repo_tree_execution']
+            check('only one additive execution-residual envelope field',len(removed)==1)
+        check('complete original AST inverse '+file,dump(old)==dump(new))
+
+'''
+assert s.count(anchor)==1;s=s.replace(anchor,'\n'+addition+anchor);s=s.replace("(('source',source_checks),('readers'", "(('source',source_checks),('preservation',preservation_checks),('readers'")
+p.write_text(s);ast.parse(s);print('I parsed complete original-AST inverse checks without replay.')

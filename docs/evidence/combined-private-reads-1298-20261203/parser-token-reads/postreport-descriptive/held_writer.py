@@ -32,10 +32,21 @@ status=load('held_status_binding','sample_status.py')
 sha=status.sha
 
 
+def verified_bytes(name):
+    """I read my admitted bundle; an unbound standalone caller must refuse."""
+    try:
+        reader=globals().get('_bundle_data')
+        body=reader.verified_bytes(name)
+        require(type(body) is bytes,'a missing or invalid verified bundle-data reader')
+        return body
+    except Exception:
+        require(False,'a missing or invalid verified bundle-data reader')
+
+
 def verify_binding(base=BASE):
     def raw(name):
-        path=base/name;require(path.is_file() and not path.is_symlink(),'I refuse missing or indirect held contract bytes')
-        return path.read_bytes()
+        require(type(base) is type(BASE) and base==BASE,'a foreign verified held contract base')
+        return verified_bytes(name)
     value=raw('held-writer-contract-binding.json');require(sha(value)==BINDING_SHA,'I refuse changed held binding bytes')
     binding=json.loads(value,object_pairs_hook=status.unique)
     for name,digest in binding['files'].items():require(sha(raw(name))==digest,'I refuse changed held contract input')

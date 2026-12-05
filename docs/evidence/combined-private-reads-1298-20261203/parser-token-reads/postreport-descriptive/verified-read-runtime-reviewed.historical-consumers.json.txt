@@ -1,0 +1,777 @@
+{
+  "checker_references": [
+    {
+      "current_qualification": false,
+      "file": "check_alarm_data.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "sample_status.py"
+      ],
+      "replayed": false,
+      "sha256": "f41d72d70b55daccbde4803ed32135da04a8f6b50edd0fe64c626d83106d3a2b"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_capture_bounds.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "1d227f691b4c22c2994802b45c2835b3d58d44d5121f93021460639c7a1dba86"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_capture_bounds_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "517b6d47deeb1ac02592b9cb6252ebe3cb7116663f94574c430dc4a6fd2af52e"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_command_completion.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "463e8e8eb33709c192b0d4f8650fbc669d19c01f1c02ee1a41b83fd53ae81686"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_command_composition_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "e705699889afbcf8c64eab530b6f129de24fb50a1ec7cc4b636de1c2d42039ae"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_command_producer.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "2a393757821e7ceb20539f82e213c9ac5e97a23180b5e66ae84fd0913bdeece0"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_command_producer_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "0a9023a4d7ed14c5510faea5cd5c152de472cbee30fac41cf7760f410b94171e"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_command_schema_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "c3163ccd2260f2a7c7f513a38a074f0cf447b514a814f04f0a37675e967c0741"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_control_integration.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "3848200ceade45857ca3adce35be98324486659c749f444235065601584f4334"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_control_report_data.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "death_sampler.py"
+      ],
+      "replayed": false,
+      "sha256": "e22698543d7d91a682dc5e0c2a0dc79f8ffcec30378bd744988e269f9ddb5d13"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_control_tail.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "held_writer.py",
+        "native_controller.py",
+        "observer_run.py"
+      ],
+      "replayed": false,
+      "sha256": "9d26feda50ea8802004fd36ca0ab7662832dcf803bf74155e17c4c961e957640"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_current_tree_fd_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "68ef45b9afee97c5dcdf5bdd83129a060e7c0f9b9696b80d727fa0dace1f78a9"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_dependency_core.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "a406c7d0660229066be727cb318f54a64da3a93f8c083b9806174291cc0903f2"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_entry_shape.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "observer_bootstrap.py",
+        "observer_entry.py",
+        "observer_run.py"
+      ],
+      "replayed": false,
+      "sha256": "307cf95891d421f1d57d95f26f5c14f7bccc03eeffcf5540ad6938d39995a012"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_entry_startup.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "observer_entry.py"
+      ],
+      "replayed": false,
+      "sha256": "81fae2539c38a776ccab932699ce91ec2279ed4d3e44e8d8deb6b90da60ef577"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_exit_origin_binding.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "verify-exit-origin-binding.py"
+      ],
+      "replayed": false,
+      "sha256": "a0db6916085caa949ca60a149035116ba8dcaf0481ea481f7e2fa0c6d2559ff1"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_forced_data.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "death_sampler.py"
+      ],
+      "replayed": false,
+      "sha256": "e4eb16ad522b8a5694699229a24bd555e938579fc57c12e274b776b8d5bf2993"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_git_command_binding.py",
+      "historical": true,
+      "module_record_reference": true,
+      "references": [
+        "native_controller.py",
+        "observer_bootstrap.py",
+        "observer_run.py"
+      ],
+      "replayed": false,
+      "sha256": "9a4162e44028660d093c7f469cd867c5e9fd95ee072d691581179a4eb1b3c157"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_git_command_binding_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "753c68de034fd38673addece4bf8a3774ed9a19f1b53387465b1a13eb6e3a3d2"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_held_data.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "held_writer.py",
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_held_gates.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "held_writer.py",
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_helper_argv.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "4289d445394c3eaab133e5e685975a5728a424c4122ae012cd3bb6624f0e453c"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_helper_caller_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "5b8a8d554b9a7372cc1d5f26e6925363ddff06f69fa9edb25ed581cb068dfa0b"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_main_git_context.py",
+      "historical": true,
+      "module_record_reference": true,
+      "references": [
+        "observer_bootstrap.py"
+      ],
+      "replayed": false,
+      "sha256": "5936d71c58b5665dd6d74f04103aff6877c0fb14909c917da671be9ccae6445d"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_alarm_control.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_controller.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "92ebb9800e6258bc0d4ece7d27b7b873dbee073d16f5dc903f758114ef047ba8"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_forced_control.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_held_writer.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "c4b30d2aa6ce79642f3bdcb8fb7d79c41ccfcd7b3c9a00b9171e257a5b629370"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_identity_controls.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_live_control.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py",
+        "sample_report.py"
+      ],
+      "replayed": false,
+      "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_observer_bootstrap.py",
+      "historical": true,
+      "module_record_reference": true,
+      "references": [
+        "native_controller.py",
+        "observer_bootstrap.py",
+        "provider_binding.py"
+      ],
+      "replayed": false,
+      "sha256": "7627870b9b326765957d5e8231cc474b9789fedec9bd26d3c7759f5db2cecab9"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_observer_entry.py",
+      "historical": true,
+      "module_record_reference": true,
+      "references": [
+        "native_controller.py",
+        "observer_bootstrap.py",
+        "observer_entry.py",
+        "observer_run.py"
+      ],
+      "replayed": false,
+      "sha256": "d9d1c1589f4254a700b4956ebd4a34fbaea40aa9d7af35591f022674150c269f"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_observer_run.py",
+      "historical": true,
+      "module_record_reference": true,
+      "references": [
+        "observer_bootstrap.py",
+        "observer_run.py"
+      ],
+      "replayed": false,
+      "sha256": "09344f18019b839a33181e9231bf5b89d18ce3a3c39f907fae866249b8cee51f"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_owner_boundary.py",
+      "historical": true,
+      "module_record_reference": true,
+      "references": [
+        "native_controller.py",
+        "observer_bootstrap.py",
+        "provider_binding.py"
+      ],
+      "replayed": false,
+      "sha256": "b9a629880e45236c711b7dd8677a4042a0505be79d9b969f25046c0dddf6995e"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_parent_custody.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "2cec4e4908df90832475b0566fe2488a5a424fc6e8f5bb823ed89b4d4acb0af9"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_parent_custody_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "996d71bbc5cf62d74085fd0a3a5f751c346b2e146766fc8c28275e7fa44ad532"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_portable_preparation_preservation.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "70bc51883ebf47524da093a76bbf5c19dfcaacea02ea4acd30aaeee2a1f40793"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_producer_hardening.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "f037244beef5200dbbae384f3472dec00dd31aa192ee4ed0f7f08cf61d12ea37"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_producer_hardening_conformance_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "c388b3d16707340a2ac58bf528324480050875ba46925864e09fb0e6fc05ae9d"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_producer_hardening_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "aec94d9aa9f00c2a4c11f0fb00e65fd94a84ca0377af7aa79a3384c16f06e6f0"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_producer_policy.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py",
+        "observer_bootstrap.py",
+        "observer_run.py",
+        "provider_binding.py"
+      ],
+      "replayed": false,
+      "sha256": "7009304b88f23ccc10dbf4acd0603f53cd85c05619b03bbc5bf00b7ba0ab7945"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_product_controller.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "sample_report.py"
+      ],
+      "replayed": false,
+      "sha256": "ad680e23e6ff1545e29bde6779c6b680eed9f1f4bf3d7d053761845f80881c1d"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_provider_binding.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "provider_binding.py"
+      ],
+      "replayed": false,
+      "sha256": "e99e341bbafef362408cfe3db1638d20d2c64f4eb8461d6ced24073a7ffae8ad"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_reader_roots.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py",
+        "observer_entry.py"
+      ],
+      "replayed": false,
+      "sha256": "3bc3d05023f8c9e297cc1012d43bc31f13879e4d914041f15e7cd5353b736866"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_receipt_wiring.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "sha256": "5827ecfd5a47fde0536ae31ab7d01b26ce7bae57f56172ce24e046ce9c906bc0"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_sample_report.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "sample_report.py"
+      ],
+      "replayed": false,
+      "sha256": "d75c127b33a899a6fde1af03ba94ff8f169b240fe4a0450e5905a87d41fdde8e"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_sample_status.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "sample_status.py"
+      ],
+      "replayed": false,
+      "sha256": "6e0b12642edaddf02effff7fa7d10d91b252dc7c4d43c63b9f5cf048a3519035"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_static_package_inventory.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "death_sampler.py",
+        "forced_sampler.py",
+        "held_writer.py",
+        "native_controller.py",
+        "observer_bootstrap.py",
+        "observer_entry.py",
+        "observer_run.py",
+        "provider_binding.py",
+        "sample_report.py",
+        "sample_status.py",
+        "verify-exit-origin-binding.py"
+      ],
+      "replayed": false,
+      "sha256": "55174c4a7ad06c84635c2d29982f1177e4a05d9052e164af27b26837d4bc6e6d"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_static_package_readback.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "native_controller.py",
+        "observer_bootstrap.py",
+        "observer_entry.py",
+        "observer_run.py"
+      ],
+      "replayed": false,
+      "sha256": "22c7267857e3653441678f64544be5708d39cab1a8d4ef315620602347118ee2"
+    },
+    {
+      "current_qualification": false,
+      "file": "replay_owner_boundary.py",
+      "historical": true,
+      "module_record_reference": true,
+      "references": [
+        "native_controller.py",
+        "observer_bootstrap.py",
+        "provider_binding.py"
+      ],
+      "replayed": false,
+      "sha256": "4600e20319d18fe88d1ed8df60929539f68c52e0b8e072fb12b1727ecb82283d"
+    },
+    {
+      "current_qualification": false,
+      "file": "replay_producer_policy.py",
+      "historical": true,
+      "module_record_reference": false,
+      "references": [
+        "observer_bootstrap.py",
+        "provider_binding.py"
+      ],
+      "replayed": false,
+      "sha256": "de11d95b63e4c010303feecd309e41fa8bc926eba39eda654655788368f3751a"
+    }
+  ],
+  "data_checks": [
+    {
+      "current_qualification": false,
+      "file": "check_control_integration.py",
+      "referenced_changed_files": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_control_report_data.py",
+      "referenced_changed_files": [
+        "death_sampler.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_held_data.py",
+      "referenced_changed_files": [
+        "held_writer.py",
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_held_gates.py",
+      "referenced_changed_files": [
+        "held_writer.py",
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_alarm_control.py",
+      "referenced_changed_files": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_forced_control.py",
+      "referenced_changed_files": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_identity_controls.py",
+      "referenced_changed_files": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "check_native_live_control.py",
+      "referenced_changed_files": [
+        "native_controller.py",
+        "sample_report.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "control_source_inverse.py",
+      "referenced_changed_files": [],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    },
+    {
+      "current_qualification": false,
+      "file": "held-pre-source-pins.json",
+      "referenced_changed_files": [
+        "native_controller.py"
+      ],
+      "replayed": false,
+      "role": "historical_checker_or_source_pin"
+    }
+  ],
+  "runtime_record_references": [
+    {
+      "file": "main_git_context.py",
+      "line": 165,
+      "source": "        records=[row for row in self._bundle._modules if row['file']=='native_controller.py' and row['executed'] is True]"
+    },
+    {
+      "file": "main_git_context.py",
+      "line": 235,
+      "source": "            records=[row for row in self._bundle._modules if row['file']=='helper_command_deadline.py' and row['executed'] is True]"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 194,
+      "source": "        require(any(record is self._record for record in bundle._modules),'an unregistered bundle-data reader')"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 208,
+      "source": "        require(len(bundle._modules)<MAX_MODULES,'too many bootstrap module instances')"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 212,
+      "source": "        bundle._modules.append(record);bundle._executing.add(self.name)"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 224,
+      "source": "        self._raw={};self._metadata={};self._modules=[];self._executing=set();self._python=set();self.ast_sites=[]"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 226,
+      "source": "        self._fatal_record=dict(error=None,matched=None,classification=None,modules=self._modules)"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 284,
+      "source": "        require(type(self._modules) is list and len(self._modules)<=MAX_MODULES,'a malformed verified module census')"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 285,
+      "source": "        for record in self._modules:"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 346,
+      "source": "        for record in self._modules:"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 355,
+      "source": "        owners=[row for row in self._modules if row['file']=='controller_owner.py']"
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 356,
+      "source": "        cores=[row for row in self._modules if row['file']=='native_controller.py']"
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 219,
+      "source": "        self.kinds['records']=self.bundle._modules"
+    },
+    {
+      "file": "observer_run.py",
+      "line": 51,
+      "source": "        controllers=[r for r in self._bundle._modules if r['file']=='native_controller.py' and r['executed'] is True]"
+    },
+    {
+      "file": "observer_run.py",
+      "line": 52,
+      "source": "        runs=[r for r in self._bundle._modules if r['file']=='observer_run.py' and r['executed'] is True]"
+    },
+    {
+      "file": "observer_run.py",
+      "line": 84,
+      "source": "        require(not any(r['file']=='main_git_context.py' and r['executed'] is True for r in self._bundle._modules),"
+    }
+  ]
+}

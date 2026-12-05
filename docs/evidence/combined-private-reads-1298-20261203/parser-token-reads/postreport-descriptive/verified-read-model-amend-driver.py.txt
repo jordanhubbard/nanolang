@@ -1,0 +1,29 @@
+from pathlib import Path
+import ast
+p=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py');s=p.read_text()
+s=s.replace("    return ast.literal_eval(next(n.value for n in ast.parse(raw(file,old)).body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id==name for t in n.targets)))", "    node=next(n.value for n in ast.parse(raw(file,old)).body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id==name for t in n.targets))\n    return frozenset(ast.literal_eval(node.args[0]))if isinstance(node,ast.Call)and isinstance(node.func,ast.Name)and node.func.id=='frozenset'else ast.literal_eval(node)")
+s=s.replace('def run_model(env):','def run_model(env,transform=None):').replace("{'RunRefusal','require','_sha','_nonfinite','FixedRun'},ns)","{'RunRefusal','require','_sha','_nonfinite','FixedRun'},ns,transform)")
+s=s.replace("    accepts('old prepared accepts unbound map countermodel',lambda:oldns['_prepared_check'](run))", """    accepts('old prepared accepts unbound map countermodel',lambda:oldns['_prepared_check'](run))
+    env=Env();ns,run,paths=run_model(env,remove_guard('different verified observer source bytes'))
+    run._context['observer'][str(paths[0])]['sha256']='0'*64
+    accepts('disabled byte-manifest guard accepts unbound hash',lambda:run._observer_check(run._context['observer']))""")
+s=s.replace("    class Archive(io.BytesIO):\n        def read_bytes(self):\n            return self.getvalue()", "    class Archive(io.BytesIO):\n        def read_bytes(self):return self.getvalue()")
+s=s.replace("    def read(snapshot,*args):calls.append(('provider',snapshot.read_bytes()));return {'image':b'x'},{'host':b'y'},receipt,tree", """    def read(snapshot,*args):
+        observed=snapshot.read_bytes();calls.append(('provider',observed));require(sha(observed)==sha(body),'frozen provider digest refusal')
+        return {'image':b'x'},{'host':b'y'},receipt,tree""")
+s=s.replace("    class Disk:\n        def __init__(self,archive):self.body=archive\n        def open(self,mode):calls.append(('open',self.body));return io.BytesIO(self.body)", """    disk={'body':body}
+    class Disk:
+        def __init__(self,archive):self.path=archive
+        def open(self,mode):calls.append(('open',str(self.path)));return io.BytesIO(disk['body'])""")
+s=s.replace("ZIP_SHA=sha(body),CONTROLLER_SHA='a'*64,GUARD_SHA='b'*64)","ZIP_SHA=sha(body),CONTROLLER_SHA='a'*64,GUARD_SHA='b'*64,_disk=disk,io=io)")
+s=s.replace("zipfile=types.SimpleNamespace(ZipFile=Packed)","zipfile=types.SimpleNamespace(ZipFile=Packed,BadZipFile=type('BadZipFile',(ValueError,),{}))")
+s=s.replace("    fn=copy.deepcopy(function(raw('provider_binding.py',old),'read'));", "    definitions(raw('provider_binding.py',old),{'_ArchiveBytes'},ns)\n    fn=copy.deepcopy(function(raw('provider_binding.py',old),'read'));")
+s=s.replace("oldresult=old['read'](oldself,oldbody,{},{},{},expected_source_tree=oldtree)","oldresult=old['read'](oldself,PurePosixPath('/model-provider.zip'),{},{},{},expected_source_tree=oldtree)")
+s=s.replace("    accepts('old archive reopen countermodel',lambda:oldcalls,lambda calls:any(k=='open'for k,v in calls))", """    accepts('old archive reopen countermodel',lambda:oldcalls,lambda calls:any(k=='open'for k,v in calls))
+    old,oldself,oldbody,oldtree,oldcalls=provider_model(True);old['_disk']['body']=b'x'*len(oldbody)
+    refuses('old archive consumes changed pathname generation',lambda:old['read'](oldself,PurePosixPath('/model-provider.zip'),{},{},{},expected_source_tree=oldtree),old['ProviderRefusal'],'frozen provider digest')
+    check('old changed archive opened before refusal',oldcalls[0][0]=='open'and oldcalls[1][1]!=oldbody)
+    ns,self,body,tree,calls=provider_model();ns['_disk']['body']=b'x'*len(body)
+    accepts('current archive consumes admitted generation despite changed path',lambda:ns['read'](self,body,{},{},{},expected_source_tree=tree),lambda v:v==result)
+    check('changed pathname is never reopened by current read',not any(k=='open'for k,v in calls))""")
+p.write_text(s);ast.parse(s)

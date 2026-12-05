@@ -54,6 +54,17 @@ RUNTIME_FILES=('helper_capture_policy.py','helper_command_deadline.py','helper_b
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 
 
+def verified_bytes(name):
+    """I read my admitted bundle; an unbound standalone caller must refuse."""
+    try:
+        reader=globals().get('_bundle_data')
+        body=reader.verified_bytes(name)
+        require(type(body) is bytes,'a missing or invalid verified bundle-data reader')
+        return body
+    except Exception:
+        require(False,'a missing or invalid verified bundle-data reader')
+
+
 def observer_paths():
     names=set(RUNTIME_FILES)|{'design.md','sample-identity-amendment.md','sample-identity-design-binding.json',
         'exit-origin-amendment.md','exit-origin-design-projection.json','exit-origin-design-binding.proposed.json',
@@ -68,12 +79,12 @@ def observer_paths():
         'forced-sampler-contract-binding.json','forced-sampler-contract.md',
         'held-writer-contract-binding.json','held-writer-contract.md','held-writer-clarifications.md','held-writer-tick-clarification.md'}
     for name in ('sample-identity-design-binding.json','exit-origin-design-binding.json','sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json','held-writer-contract-binding.json'):
-        value=json.loads((BASE/name).read_bytes(),object_pairs_hook=product.phase.unique_object)
+        value=json.loads(verified_bytes(name),object_pairs_hook=product.phase.unique_object)
         for key in ('approved_review','approved_invocation'):
             if key in value:
                 file=value[key]
                 require(type(file) is str and re.fullmatch(r'[A-Za-z0-9_.-]+',file) is not None,'an indirect contract custody filename')
-                require(sha((BASE/file).read_bytes())==value[key+'_sha256'],'changed approved contract custody')
+                require(sha(verified_bytes(file))==value[key+'_sha256'],'changed approved contract custody')
                 names.add(file)
         if name in ('sample-status-contract-binding.json','alarm-control-contract-binding.json','forced-sampler-contract-binding.json','held-writer-contract-binding.json'):names.update(value['files'])
     for name in names:
@@ -148,7 +159,7 @@ class RestoredFiles:
                 os.fsync(descriptor)
                 row['written_bytes']=offset
             finally:files.close_descriptor(descriptor)
-            raw,metadata=files.snapshot(target,len(body),executable=mode==0o700)
+            raw,metadata=snapshot(target,len(body),executable=mode==0o700)
             require(raw==body and (metadata['device'],metadata['inode'])==(row['device'],row['inode']) and
                     metadata['links']==1 and stat.S_IMODE(metadata['mode'])==mode,'changed restored file custody')
             row.update(metadata=metadata,complete=True)
@@ -159,7 +170,7 @@ class RestoredFiles:
         require(self.complete and len(self.records)==len(self.entries),'incomplete provider restoration')
         for relative,body,mode in self.entries:
             target=local_path(self.root,relative);row=self.records[relative]
-            raw,metadata=files.snapshot(target,len(body),executable=mode==0o700)
+            raw,metadata=snapshot(target,len(body),executable=mode==0o700)
             require(raw==body and metadata==row['metadata'],'changed restored bytes, identity or permissions')
         return dict(kind='exclusive_restored_file_custody',complete=True,files=copy.deepcopy(self.records),
                     source_host_identity_only=True,native_execution_approved=False)
@@ -247,10 +258,22 @@ def publish_helper_resolution(raw,rows,*,helper,stage,source,allowed_roots,depen
     return copy.deepcopy(storage)
 
 
+def snapshot(path,limit,*,executable=False):
+    original=path;path=Path(path);resolved=path.resolve(strict=True)
+    bundled=resolved.parent==BASE
+    require(not bundled or path==resolved,'an aliased verified bundle snapshot')
+    raw,metadata=files.snapshot(original,limit,executable=executable)
+    if bundled:
+        retained=verified_bytes(path.name)
+        require(raw==retained,'changed verified bundle snapshot bytes')
+        raw=retained
+    return raw,metadata
+
+
 def snapshots(paths):
     result={}
     for path in paths:
-        _,metadata=files.snapshot(path,MAX_FILE)
+        _,metadata=snapshot(path,MAX_FILE)
         result[str(path)]=metadata
     return result
 
@@ -264,7 +287,7 @@ class Toolchain:
         exec(compile(raw,'admitted-ci_select_capture_clang.py','exec',optimize=0),selector.__dict__)
         # I define no alternative pins and never call the selector's provisioning.
         record_path=root/'.test_output/retirement/capture-toolchain.json'
-        record_raw,record_metadata=files.snapshot(record_path,1024*1024)
+        record_raw,record_metadata=snapshot(record_path,1024*1024)
         record=json.loads(record_raw,object_pairs_hook=product.phase.unique_object)
         require(type(record) is dict and set(record)=={'developer_dir','sdk_root','sdk_version','sdk_resolved','sdk_settings_sha256','tools','wrappers','version'},
                 'an unexpected selected toolchain record')
@@ -289,7 +312,7 @@ class Toolchain:
             path=root/'.test_output/retirement/selected-tools'/name
             require(set(row)=={'path','sha256'} and row['path']==str(path),'a foreign selected compiler wrapper')
             expected=selector.wrapper_source(self.compiler).encode()
-            raw,metadata=files.snapshot(path,len(expected),executable=True)
+            raw,metadata=snapshot(path,len(expected),executable=True)
             require(raw==expected and sha(raw)==row['sha256'],'changed compiler wrapper bytes')
             selected['wrapper-'+name]=metadata
         for name in ('cc','make','python3','as','ld'):
@@ -304,7 +327,7 @@ class Toolchain:
         self.linker=(self.compiler.parent/'ld').resolve(strict=True)
         selected['compiler-ld']=product.tool_snapshot(self.linker)
         settings=Path(record['sdk_resolved'])/'SDKSettings.json'
-        settings_raw,settings_metadata=files.snapshot(settings,1024*1024)
+        settings_raw,settings_metadata=snapshot(settings,1024*1024)
         require(sha(settings_raw)==record['sdk_settings_sha256'] and
                 json.loads(settings_raw)['Version']==selector.SDK_VERSION,'changed selected SDK settings')
         selected['sdk-settings']=settings_metadata
@@ -322,10 +345,10 @@ class Toolchain:
             require(actual is not None and str(Path(actual).resolve(strict=True))==self.selected['path-'+name]['path'],
                     'changed PATH tool selection')
             if name=='cc':require(actual==self.record['wrappers']['cc']['path'],'changed PATH compiler wrapper')
-        _,record_metadata=files.snapshot(self.record_path,1024*1024)
+        _,record_metadata=snapshot(self.record_path,1024*1024)
         require(record_metadata==self.record_metadata,'changed selected-toolchain record custody')
         for row in self.selected.values():
-            _,metadata=files.snapshot(row['path'],MAX_FILE)
+            _,metadata=snapshot(row['path'],MAX_FILE)
             require(metadata==row,'changed selected tool/SDK bytes or identity')
         return dict(kind='native_selected_tools_and_SDK_custody',tools=copy.deepcopy(self.selected),
                     record=copy.deepcopy(self.record),complete_executed_host_closure=False,native_execution_approved=False)
@@ -612,12 +635,12 @@ def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_value
     resource_attempts[group]['stage']='complete'
     result={}
     for name in names:
-        path=(BASE/(name+'.c')).resolve(strict=True);before_source=files.snapshot(path,1024*1024)[1]
+        path=(BASE/(name+'.c')).resolve(strict=True);before_source=snapshot(path,1024*1024)[1]
         target=output/name;before_dep=output/(name+'.before.d');after_dep=output/(name+'.after.d')
         require(not any(os.path.lexists(p) for p in (target,before_dep,after_dep)),'stale helper build outputs')
         command(name+'-dependencies',build_argv.dependency_argv(compiler=str(toolchain.compiler),source=str(path),
             sdk=str(toolchain.sdk),resource=str(resource),depfile=str(before_dep)))
-        before_raw=files.snapshot(before_dep,8*1024*1024)[0]
+        before_raw=snapshot(before_dep,8*1024*1024)[0]
         dependencies,before_rows=dependency_resolution(before_raw,source=path,allowed_roots=[toolchain.sdk,resource])
         before_ref=publish_helper_resolution(before_raw,before_rows,helper=name,stage='preprocess',
             source=str(path),allowed_roots=(str(toolchain.sdk),str(resource)),
@@ -627,15 +650,15 @@ def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_value
         argv=build_argv.compile_argv(helper=name,compiler=str(toolchain.compiler),source=str(path),
             sdk=str(toolchain.sdk),resource=str(resource),linker=str(toolchain.linker),output=str(target),depfile=str(after_dep))
         command(name+'-build',argv)
-        after_raw=files.snapshot(after_dep,8*1024*1024)[0]
+        after_raw=snapshot(after_dep,8*1024*1024)[0]
         after_paths,after_rows=dependency_resolution(after_raw,source=path,allowed_roots=[toolchain.sdk,resource])
         after_ref=publish_helper_resolution(after_raw,after_rows,helper=name,stage='compile',
             source=str(path),allowed_roots=(str(toolchain.sdk),str(resource)),
             dependencies=tuple(sorted(map(str,after_paths))),output=output,
             resolution_values=resolution_values,resolution_storage=resolution_storage)
         require(after_paths==dependencies and snapshots(after_paths)==before,'changed helper header/source closure')
-        require(files.snapshot(path,1024*1024)[1]==before_source,'changed helper source while building')
-        image,metadata=files.snapshot(target,capture_policy.MAX_HELPER_IMAGE,executable=True)
+        require(snapshot(path,1024*1024)[1]==before_source,'changed helper source while building')
+        image,metadata=snapshot(target,capture_policy.MAX_HELPER_IMAGE,executable=True)
         product.reports.macho.image_metadata(image)
         result[name]=dict(path=str(target),image=metadata,source=before_source,dependencies=before,
                           preprocess_dep_sha256=sha(before_raw),compile_dep_sha256=sha(after_raw),argv=argv,
@@ -669,20 +692,20 @@ def retain_inputs(source,toolchain,payload,helpers,observer,output,*,resource_ra
     add('resource-admission','resource-admission.original.json',resource_raw)
     seen={}
     for name,row in sorted(toolchain.selected.items()):
-        raw,current=files.snapshot(row['path'],MAX_FILE)
+        raw,current=snapshot(row['path'],MAX_FILE)
         require(current==row,'changed tool bytes while retaining input custody')
         path='tools/'+row['sha256']
         if path not in seen:add('tool:'+name,path,raw);seen[path]=roles['tool:'+name]
         else:roles['tool:'+name]=dict(seen[path])
     for row in helpers.values():
         for path,expected in row['dependencies'].items():
-            raw,current=files.snapshot(path,MAX_FILE)
+            raw,current=snapshot(path,MAX_FILE)
             require(current==expected,'changed dependency while retaining helper inputs')
             target='dependencies/'+current['sha256']
             if target not in seen:add('dependency:'+path,target,raw);seen[target]=roles['dependency:'+path]
             else:roles['dependency:'+path]=dict(seen[target])
     for filename,expected in sorted(observer.items()):
-        path=Path(filename);name=path.name;raw,current=files.snapshot(path,MAX_FILE)
+        path=Path(filename);name=path.name;raw,current=snapshot(path,MAX_FILE)
         require(current==expected,'changed observer source/data while retaining input custody')
         add('observer:'+name,'observer/'+name,raw)
     retained=RestoredFiles(output,entries);retained.install()
@@ -715,7 +738,7 @@ def prepare(*,archive,metadata,job,output):
         completed='source-admission';active='resource-admission'
         output.mkdir(parents=True,mode=0o700)
         source.binding.guard.admission(source.root,output)
-        admission_raw,admission_metadata=files.snapshot(output/'admission.json',1024*1024)
+        admission_raw,admission_metadata=snapshot(output/'admission.json',1024*1024)
         completed='resource-admission';active='provider-admission'
         payload=source.read_provider(archive,metadata,job)
         completed='provider-admission';active='toolchain-admission'
@@ -733,7 +756,7 @@ def prepare(*,archive,metadata,job,output):
             resolution_values=helper_resolution_values,resolution_storage=helper_resolution_storage,command_values=command_values,command_storage=command_storage,command_attempts=command_attempts,resource_values=resource_values,resource_storage=resource_storage,resource_attempts=resource_attempts))
         source.unchanged();toolchain.verify();restored.verify()
         completed='helper-build';active='retaining-inputs'
-        require(files.snapshot(output/'admission.json',1024*1024)[1]==admission_metadata,'changed resource admission custody')
+        require(snapshot(output/'admission.json',1024*1024)[1]==admission_metadata,'changed resource admission custody')
         retained=retain_inputs(source,toolchain,payload,helpers,observer,output/'inputs',resource_raw=admission_raw)
         admission_storage={};admission_value=json.loads(admission_raw,object_pairs_hook=product.phase.unique_object)
         publication.publish(admission_value,output/'inputs/resource-admission.json',admission_storage)
@@ -801,7 +824,7 @@ def prepared_unchanged(context):
         for stage,suffix in (('preprocess','before'),('compile','after')):
             key=name+':'+stage;path=folder/(name+'.'+suffix+'.resolution.json')
             require(refs[stage]==storage[key],'changed helper resolution publication reference')
-            raw=files.snapshot(folder/(name+'.'+suffix+'.d'),8*1024*1024)[0]
+            raw=snapshot(folder/(name+'.'+suffix+'.d'),8*1024*1024)[0]
             require(sha(raw)==row[stage+'_dep_sha256'],'changed prepared raw helper dependency rule')
             value=values[key]
             rows=tuple((token['raw'],token['resolved']) for token in value['tokens'])
@@ -809,7 +832,7 @@ def prepared_unchanged(context):
                     allowed_roots=(sdk,resource),dependencies=tuple(sorted(row['dependencies'])))==value,
                     'changed original helper resolution value')
             publication.readback(value,path,storage[key],limit=MAX_RESOLUTION_RECEIPT)
-        _,metadata=files.snapshot(row['path'],capture_policy.MAX_HELPER_IMAGE,executable=True)
+        _,metadata=snapshot(row['path'],capture_policy.MAX_HELPER_IMAGE,executable=True)
         require(metadata==row['image'],'changed prepared native helper custody')
         require(snapshots([Path(path) for path in row['dependencies']])==row['dependencies'],'changed prepared helper header/source closure')
     helper_commands=helper_commands_public(context['toolchain'],context['command_values'],context['command_storage'],context['command_attempts'],context['resource_values'],context['resource_storage'],context['resource_attempts'])
@@ -854,7 +877,7 @@ def live_fixture_control(context,output):
     _created_control_output(output)
     helper=Path(context['helpers']['query_identity']['path'])
     executable=Path(context['helpers']['owned_fixture']['path'])
-    image=files.snapshot(executable,MAX_FILE,executable=True)[0]
+    image=snapshot(executable,MAX_FILE,executable=True)[0]
     disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
@@ -1065,7 +1088,7 @@ def _identity_retained_queries(pump,manifest,queries,helper,fixture_argv):
     retained={}
     for label,entry in queries.items():
         row=next(row for row in rows if row['label']==label);context=entry['context'];file=row['files']['stdout']
-        path=pump.directory/(label+'.stdout');raw,metadata=files.snapshot(path,product.identity.MAX_QUERY_BYTES)
+        path=pump.directory/(label+'.stdout');raw,metadata=snapshot(path,product.identity.MAX_QUERY_BYTES)
         require(metadata['links']==1 and file['path']==str(path) and raw==entry['raw'] and
             file['bytes']==len(raw) and file['sha256']==sha(raw) and row['query_packet']==dict(bytes=len(raw),sha256=sha(raw)),
             'changed retained identity-control query bytes')
@@ -1099,7 +1122,7 @@ def identity_fixture_control(context,output,*,kind):
     _created_control_output(output)
     helper=Path(context['helpers']['query_identity']['path'])
     executable=Path(context['helpers']['owned_fixture']['path'])
-    image=files.snapshot(executable,MAX_FILE,executable=True)[0]
+    image=snapshot(executable,MAX_FILE,executable=True)[0]
     disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
@@ -1206,7 +1229,7 @@ def alarm_fixture_control(context,output):
     contract=death_sampler.verify_binding();before=prepared_unchanged(context)
     _created_control_output(output)
     helper=Path(context['helpers']['query_identity']['path']);executable=Path(context['helpers']['owned_fixture']['path'])
-    image=files.snapshot(executable,MAX_FILE,executable=True)[0]
+    image=snapshot(executable,MAX_FILE,executable=True)[0]
     disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
@@ -1315,7 +1338,7 @@ def forced_fixture_control(context,output):
     contract=forced_sampler.verify_binding();before=prepared_unchanged(context)
     _created_control_output(output)
     helper=Path(context['helpers']['query_identity']['path']);executable=Path(context['helpers']['owned_fixture']['path'])
-    image=files.snapshot(executable,MAX_FILE,executable=True)[0];disk,image_identity=product.image_before(executable,image)
+    image=snapshot(executable,MAX_FILE,executable=True)[0];disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
     report=files.ForcedReportFile(output/'sample.txt',product.reports.MAX_REPORT)
@@ -1428,7 +1451,7 @@ def held_writer_control(context,output):
         not os.path.lexists(output),'an indirect or reused held-control output')
     contract=held_writer.verify_binding();before=prepared_unchanged(context);output.mkdir(mode=0o700)
     helper=Path(context['helpers']['query_identity']['path']);executable=Path(context['helpers']['owned_held_writer']['path'])
-    image=files.snapshot(executable,MAX_FILE,executable=True)[0];disk,image_identity=product.image_before(executable,image)
+    image=snapshot(executable,MAX_FILE,executable=True)[0];disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
         if name in context['toolchain'].environment}
     row=None;stream=None;primary=None;data={};after=None

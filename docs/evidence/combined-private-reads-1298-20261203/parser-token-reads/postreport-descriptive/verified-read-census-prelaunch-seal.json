@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "review_complete_nonempty": true,
+    "review_approved": true,
+    "audit_harness": true,
+    "audit_driver": true,
+    "pins": true,
+    "all_approved_sources_current": true,
+    "unchanged_maps": true,
+    "fresh_directory": true
+  },
+  "passed": true,
+  "reviewed_inputs": 183,
+  "self_review_output_note": "The reviewer saw its own output file empty while it was being generated; this check uses the completed actual approval and invocation."
+}

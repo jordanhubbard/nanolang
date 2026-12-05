@@ -15,12 +15,22 @@ def require(condition,message):
 def sha(body):return hashlib.sha256(body).hexdigest()
 
 
+def verified_bytes(name):
+    """I read my admitted bundle; an unbound standalone caller must refuse."""
+    try:
+        reader=globals().get('_bundle_data')
+        body=reader.verified_bytes(name)
+        require(type(body) is bytes,'I refuse missing or invalid verified bundle data.')
+        return body
+    except Exception:
+        require(False,'I refuse missing or invalid verified bundle data.')
+
+
 def file(base,name):
     require(type(name) is str and re.fullmatch(r'[A-Za-z0-9_.-]+',name) is not None,
             'I refuse a non-local binding filename.')
-    path=base/name
-    require(path.is_file() and not path.is_symlink(),'I refuse missing or indirect binding bytes: '+name)
-    return path.read_bytes()
+    require(type(base) is type(BASE) and base==BASE,'I refuse a foreign verified binding base.')
+    return verified_bytes(name)
 
 
 def unique(pairs):

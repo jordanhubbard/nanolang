@@ -1,0 +1,27 @@
+from pathlib import Path
+import ast,hashlib,json
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');pins=json.loads((B/'verified-read-static-pins.json').read_bytes());results=[]
+def value(x):
+ if isinstance(x,ast.AST):return[type(x).__name__,[[k,value(v)]for k,v in ast.iter_fields(x)if v is not None]]
+ if isinstance(x,list):return list(map(value,x))
+ if type(x)is bytes:return['bytes_hex',x.hex()]
+ if type(x)is float:return['float_hex',x.hex()]
+ if type(x)is complex:return['complex_hex',x.real.hex(),x.imag.hex()]
+ if x is Ellipsis:return['ellipsis']
+ return x
+def calls(body):
+ rows=[]
+ def visit(n,path):
+  if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):path=path+(n.name,)
+  if isinstance(n,ast.Call):rows.append(dict(line=n.lineno,column=n.col_offset,owner='.'.join(path),expression=ast.unparse(n.func),ast_sha256=hashlib.sha256(json.dumps(value(n),ensure_ascii=True,separators=(',',':')).encode()).hexdigest()))
+  for child in ast.iter_child_nodes(n):visit(child,path)
+ visit(ast.parse(body),());return sorted(rows,key=lambda r:(r['line'],r['column'],r['ast_sha256']))
+for n,census in pins['call_censuses'].items():
+ row={'file':n}
+ for phase,body,actual in(('before',(B/('verified-read-before.'+n+'.txt')).read_bytes(),[r['before']for r in census['unchanged_or_moved']]+census['removed_or_changed']),('after',(B/n).read_bytes(),[r['after']for r in census['unchanged_or_moved']]+census['new_or_changed'])):
+  expected=calls(body);actual=sorted(actual,key=lambda r:(r['line'],r['column'],r['ast_sha256']));assert actual==expected,(n,phase);row[phase+'_calls']=len(expected)
+ results.append(row)
+result=dict(kind='independent_AST_only_complete_call_census_audit',passed=True,files=results,actual_model_execution=False,actual_target_execution=False)
+(B/'verified-read-census-authoring-audit.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
+for old,new in(('verified-read-prelaunch-seal.json','verified-read-first-prelaunch-seal.json'),): (B/new).write_bytes((B/old).read_bytes())
+(B/'verified-read-first-supervisor-status.json').write_text(json.dumps(dict(exit_code=1,observed_from='exec_command returned exit1 for the first approved supervisor',source_assertion='complete old calls death_sampler.py',mode='315',mode_exit_code=1,timed_out=False,behavioral_cases_reached=False,actual_target_native_execution=False,no_retry=True),indent=2)+'\n')

@@ -1,0 +1,62 @@
+{
+  "kind": "independent_retained_read_receipt_readback",
+  "checks": 1580,
+  "passed": true,
+  "approved_review": "verified-read-census-implementation",
+  "manifest_sha256": "871887008de12eee44590b1e55edea1ad7e80a6e550ee69fb360872a37faff0f",
+  "model_checks_per_mode": 1074,
+  "cases_per_mode": 192,
+  "measured_sections": {
+    "closure_routing": {
+      "cases": 23,
+      "checks": 241
+    },
+    "contracts": {
+      "cases": 54,
+      "checks": 214
+    },
+    "forwarding": {
+      "cases": 9,
+      "checks": 44
+    },
+    "observer_maps": {
+      "cases": 24,
+      "checks": 70
+    },
+    "preservation": {
+      "cases": 0,
+      "checks": 160
+    },
+    "provider": {
+      "cases": 13,
+      "checks": 63
+    },
+    "readers": {
+      "cases": 18,
+      "checks": 68
+    },
+    "residuals": {
+      "cases": 13,
+      "checks": 15
+    },
+    "scanner": {
+      "cases": 25,
+      "checks": 48
+    },
+    "snapshots": {
+      "cases": 13,
+      "checks": 88
+    },
+    "source": {
+      "cases": 0,
+      "checks": 56
+    },
+    "static": {
+      "cases": 0,
+      "checks": 5
+    }
+  },
+  "actual_target_native_executed": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

@@ -1,0 +1,30 @@
+from pathlib import Path
+import hashlib,json
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';observations=[]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(n):return json.loads((B/n).read_bytes())
+def check(n,v):
+ if not v:raise RuntimeError('I refuse my final retained-read seal: '+n)
+ observations.append(n)
+kind='verified-read-results';iv=read(kind+'-invocation.json');review=read(kind+'-review.json')['structured_output'];names=read(kind+'-inputs.json')
+check('completed actual result approval',review['verdict']=='approve'and'verified-read result readback'in review['scope']and iv['exit_code']==0 and not iv['timed_out'])
+check('result review unchanged map',iv['sources_unchanged']and iv['source_before_sha256']==iv['source_after_sha256'])
+check('result review complete cohort',set(names)==set(iv['source_before_sha256']))
+check('result review prompt hash',sha(B/(kind+'-prompt.txt'))==iv['prompt_sha256'])
+for n in names:check('final reviewed bytes '+n,sha(R/n)==iv['source_before_sha256'][n])
+required={str((B/n).relative_to(R))for n in('observer_bootstrap.py','observer_entry.py','observer_run.py','native_controller.py','provider_binding.py','sample_report.py','sample_status.py','death_sampler.py','forced_sampler.py','held_writer.py','verify-exit-origin-binding.py','check_verified_reads.py','replay_verified_reads.py','check_verified_read_namespaces.py')}
+check('all changed runtime/model sources reviewed',required<=set(names))
+files={}
+for n in('verified-read-census-supervisor.stdout.json','verified-read-census-supervisor-status.json','verified-read-census-supervisor.stderr.txt','verified-read-readback-invocation.json','verified-read-readback-driver.py.txt','verified-read-readback.stdout.json','verified-read-readback.stderr.txt','verified-read-independent-readback.json'):
+ p=B/n;files[n]=dict(bytes=p.stat().st_size,sha256=sha(p))
+supervisor=read('verified-read-census-supervisor.stdout.json');note=read('verified-read-census-supervisor-status.json');status=read('verified-read-census-runs/status.json');value=read('verified-read-census-runs/315.stdout.json');rb=read('verified-read-independent-readback.json');ri=read('verified-read-readback-invocation.json');rout=read('verified-read-readback.stdout.json')
+check('self-recorded supervisor hashes match actual files',note['self_recorded']is True and note['stdout_sha256']==sha(B/'verified-read-census-supervisor.stdout.json')and note['stderr_sha256']==sha(B/'verified-read-census-supervisor.stderr.txt'))
+check('supervisor summary matches hashed mode evidence',supervisor['checks_per_mode']==value['count']==rb['model_checks_per_mode']==1074 and supervisor['cases_per_mode']==len(value['cases'])==rb['cases_per_mode']==192 and supervisor['modes']==len(status['rows'])==4)
+check('supervisor no stderr or retry',note['exit_code']==0 and note['no_retries']is True and supervisor['no_retries']is True and files['verified-read-census-supervisor.stderr.txt']['bytes']==0)
+check('readback recorded actual success',ri['exit_code']==0 and files['verified-read-readback.stderr.txt']['bytes']==0 and ri['driver_before_sha256']==ri['driver_after_sha256']==sha(B/'verified-read-readback-driver.py.txt'))
+check('readback invocation binds stdout stderr output',ri['stdout_sha256']==sha(B/'verified-read-readback.stdout.json')and ri['stderr_sha256']==sha(B/'verified-read-readback.stderr.txt')and ri['output_before_sha256']==ri['output_after_sha256']==sha(B/'verified-read-independent-readback.json'))
+check('readback retained summary matches result',rb['passed']is True and rout=={k:v for k,v in rb.items()if k!='observations'}and rb['checks']==len(rb['observations'])==1580 and ri['actual_candidate_model_rerun']is False)
+check('first failed cohort still retained',read('verified-read-runs/status.json')['rows'][0]['exit_code']==1 and len(read('verified-read-runs/status.json')['rows'])==1)
+check('native and whole-main remain unqualified',all(supervisor[k]is False for k in('actual_native_executed','actual_target_modules_imported','actual_zip_parsed','whole_main_approved','release_accepted')))
+result=dict(kind='final_verified_read_source_and_receipt_seal',checks=len(observations),passed=True,reviewed_inputs=len(names),sealed_receipt_files=files,supervisor_status_self_recorded=True,substantive_evidence='I retain four hashed mode status/stream rows and sealed source guards; this is not native evidence.',snapshot_case_limit='Five labels repeat one central wrapper; call-site coverage is the original-AST inverse.',namespace_audit_limit='I check body global names; top-level bases/defaults/decorators, order and attributes are not proved.',actual_target_native_execution=False,whole_main_approved=False,release_accepted=False,observations=observations)
+(B/'verified-read-final-seal.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items()if k not in('observations','sealed_receipt_files')},indent=2))

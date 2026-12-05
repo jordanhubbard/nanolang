@@ -1,0 +1,20 @@
+{
+  "review": "verified-read-implementation-revised",
+  "rows": [
+    {
+      "mode": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.16489885700138984,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "79f8e55a86d423307f21e296375b846ab57db217eebc5ff04c007664468b8381"
+    }
+  ]
+}

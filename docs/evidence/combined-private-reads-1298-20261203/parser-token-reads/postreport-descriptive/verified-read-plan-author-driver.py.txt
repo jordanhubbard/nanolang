@@ -1,0 +1,11 @@
+from pathlib import Path
+import ast,hashlib,json
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+names=['observer_bootstrap.py','observer_entry.py','observer_run.py','native_controller.py','provider_binding.py','sample_report.py','sample_status.py','death_sampler.py','forced_sampler.py','held_writer.py','verify-exit-origin-binding.py']
+policy=json.loads((B/'owner-boundary-successor-policy.json').read_bytes());rows=[]
+for n in names:
+ body=(B/n).read_bytes();tree=ast.parse(body);calls=[dict(line=x.lineno,column=x.col_offset,expression=ast.unparse(x.func),source=ast.get_source_segment(body.decode(),x))for x in ast.walk(tree)if isinstance(x,ast.Call)and(isinstance(x.func,ast.Attribute)and x.func.attr in('read_bytes','open','snapshot','verified_bytes')or isinstance(x.func,ast.Name)and x.func.id in('file','snapshots'))]
+ rows.append(dict(file=n,before_sha256=hashlib.sha256(body).hexdigest(),calls=sorted(calls,key=lambda x:(x['line'],x['column']))))
+audit=dict(kind='source_only_verified_read_scope_audit',anchor='cbea559799c9d9e11c92f7a6be7963384fc6ec71',runtime_edits=False,actual_target_execution=False,files=rows,misclassified_contract_read_sites=[r for r in policy['sites']if r['file']in('death_sampler.py','forced_sampler.py','held_writer.py','sample_status.py')and r['method']=='read_bytes'],native_accepted=False,whole_main_approved=False,release_accepted=False)
+(B/'verified-read-source-audit.json').write_text(json.dumps(audit,indent=2)+'\n')
+p=Path('docs/ROADMAP.md');s=p.read_text();a='- [ ] Under #1298 I route unhooked bundle data reads through verified bytes';start=s.index(a);end=s.index('\n',start);s=s[:end]+"\n- [ ] Under #1298 I correct the four current static classifications for death_sampler/forced_sampler/held_writer/sample_status contract reads, which consume bundle data but are labeled external output/Git reads. I require loader-bound retained-byte reads, exact observer-map/manifest binding before and after preparation, admitted provider bytes without pathname reopening, explicit repo-tree execution residuals, source/model countercontrols, reviewed call censuses and a separately named static successor. I preserve physical custody checks and every original assertion/deadline; the whole-main/native/security/release parent remains open."+s[end:];p.write_text(s)

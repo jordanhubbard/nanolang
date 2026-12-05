@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "audit_harness_sha": true,
+    "audit_driver_sha": true,
+    "exact_review_inputs": true,
+    "unchanged_review_maps": true,
+    "fresh_run_directory": true
+  },
+  "passed": true,
+  "reviewed_inputs": 159,
+  "actual_model_execution": false
+}

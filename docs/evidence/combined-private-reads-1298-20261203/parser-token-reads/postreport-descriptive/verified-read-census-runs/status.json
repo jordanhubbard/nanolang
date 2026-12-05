@@ -1,0 +1,67 @@
+{
+  "review": "verified-read-census-implementation",
+  "rows": [
+    {
+      "mode": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.441739311005222,
+      "stdout_sha256": "bd0acb00d62867c64599236ffaf0274e41dd18caf597b4c09ebfa5ce39d5390f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "315-O",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 10.394243465001637,
+      "stdout_sha256": "31602e38c4fba9c95da3585265fde5cd6fdf24b22bc60bcba78354a2ab5ff4f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "312",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 9.440982911000901,
+      "stdout_sha256": "eb5fd43c8e3665724991cd1e948db80e8a10cf0301cc43063864e8110f6512b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "312-O",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_verified_reads.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 8.839223946000857,
+      "stdout_sha256": "95d902a713887d7349fb56c15ab40f031a6971e8e74d04cd349641212c6cbf89",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "unchanged_developer_scanner_refusal_before_model_execution",
+  "failed_operation": "sites comprehension",
+  "exception": "InventoryRefusal",
+  "unadmitted_primitive_calls": [
+    {
+      "file": "provider_binding.py",
+      "line": 97,
+      "expression": "hashlib.sha256(archive).hexdigest",
+      "source": "hashlib.sha256(archive).hexdigest()"
+    },
+    {
+      "file": "sample_report.py",
+      "line": 57,
+      "expression": "hashlib.sha256(verified_bytes(filename)).hexdigest",
+      "source": "hashlib.sha256(verified_bytes(filename)).hexdigest()"
+    }
+  ],
+  "actual_target_execution": false
+}

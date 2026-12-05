@@ -1,0 +1,33 @@
+from pathlib import Path
+import ast,json,hashlib,copy
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');delta=json.loads((B/'verified-read-source-delta.json').read_bytes())
+for n in delta['files']:(B/('verified-read-runtime-reviewed.'+n+'.txt')).write_bytes((B/n).read_bytes())
+for n in ('source-delta.json','static-pins.json','candidate-policy.json','historical-consumers.json'):(B/('verified-read-runtime-reviewed.'+n+'.txt')).write_bytes((B/('verified-read-'+n)).read_bytes())
+p=B/'native_controller.py';s=p.read_text();a="    path=Path(path);resolved=path.resolve(strict=True)";assert s.count(a)==1;s=s.replace(a,"    original=path;path=Path(path);resolved=path.resolve(strict=True)");s=s.replace('    raw,metadata=files.snapshot(path,limit,executable=executable)','    raw,metadata=files.snapshot(original,limit,executable=executable)');p.write_text(s)
+p=B/'observer_entry.py';s=p.read_text();a="        require(value['open_boundaries']==['Git configuration-driven execution','transitive tools','stdlib and launcher trust'])";assert s.count(a)==1;s=s.replace(a,"        require(rows[1]['admitted_sha256']==self.core.admission.provider.GUARD_SHA and\n            rows[2]['admitted_sha256']==self.core.admission.provider.CONTROLLER_SHA)\n"+a);p.write_text(s)
+# The original object is kept on one line: positions must still be measured,
+# and all six existing AST digests must match rather than being re-pinned.
+def pin(n):
+ def value(x):
+  if isinstance(x,ast.AST):return[type(x).__name__,[[k,value(v)]for k,v in ast.iter_fields(x)if v is not None]]
+  if isinstance(x,list):return list(map(value,x))
+  return x
+ return hashlib.sha256(json.dumps(value(n),ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
+p=B/'observer_bootstrap.py';s=p.read_text();tree=ast.parse(s);assignment=next(n for n in tree.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='EXEC_NODES'for t in n.targets));table={}
+for row in delta['execution_key_mapping']:
+ f,line,method=row['before'];found=[n for n in ast.walk(ast.parse((B/f).read_bytes()))if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id==method and pin(n)==row['unchanged_ast_sha256']];assert len(found)==1;row['after']=[f,found[0].lineno,method];table[tuple(row['after'])]=row['unchanged_ast_sha256']
+lines=s.splitlines(keepends=True);lines[assignment.lineno-1:assignment.end_lineno]=['EXEC_NODES='+repr(dict(sorted(table.items())))+'\n'];p.write_text(''.join(lines))
+for n,row in delta['files'].items():
+ body=(B/n).read_bytes();ast.parse(body);row.update(after=body.decode(),after_sha256=hashlib.sha256(body).hexdigest())
+(B/'verified-read-source-delta.json').write_text(json.dumps(delta,indent=2)+'\n')
+# The first draft is never run; corrections remain outside the source-only
+# review cohort until complete harness approval.
+p=B/'check_verified_reads.py';s=p.read_text();s=s.replace("        ns['require']=self.ns['require']", "        ns['require']=self.ns['require']")
+s=s.replace("m=self.load('native_controller.py');ns=m.__dict__;ns.update(self.source_namespace(m));ns['require']=self.ns['require']", "m=self.load('native_controller.py');ns=m.__dict__;ns.update(self.source_namespace(m));ns['MAX_FILE']=1024**3\n        definitions((B/'native_admission.py').read_bytes(),{'AdmissionRefusal','require'},ns)")
+s=s.replace("env.ns['BootstrapRefusal'],'snapshot bytes'", "m.AdmissionRefusal,'snapshot bytes'").replace("env.ns['BootstrapRefusal'],'aliased'", "m.AdmissionRefusal,'aliased'")
+s=s.replace("entry=types.SimpleNamespace(run=run);", "entry=types.SimpleNamespace(run=run,core=run._core);")
+s=s.replace("    fn=copy.deepcopy(function(raw('provider_binding.py',old),'read'));", "    definitions(raw('provider_binding.py',old),{'ProviderRefusal','require'},ns)\n    require=ns['require'];Refusal=ns['ProviderRefusal']\n    fn=copy.deepcopy(function(raw('provider_binding.py',old),'read'));")
+s=s.replace("            def is_file(self):return True", "            def mkdir(self,**kwargs):env.actions.append(('fake-mkdir',str(self)))\n            def is_file(self):return True")
+s=s.replace("'require','local_name','reader_binding'", "'require','unique','local_name','reader_binding'")
+p.write_text(s);ast.parse(s)
+print('I refined the source-only approved epoch and parsed the unexecuted draft.')

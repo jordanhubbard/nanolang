@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "observed_from": "exec_command session79231 completed exit0",
+  "self_recorded": true,
+  "stdout_sha256": "c1d0942cf7261b3c4cf607bbb0d363df399111937e82e788dbd3f2d1942e6701",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "no_retries": true,
+  "failed_batch_preserved": true
+}

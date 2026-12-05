@@ -39,11 +39,22 @@ def _number(text, label, hex_value=False):
     return value
 
 
+def verified_bytes(name):
+    """I read my admitted bundle; an unbound standalone caller must refuse."""
+    try:
+        reader=globals().get('_bundle_data')
+        body=reader.verified_bytes(name)
+        require(type(body) is bytes,'I refuse missing or invalid verified bundle data.')
+        return body
+    except Exception:
+        require(False,'I refuse missing or invalid verified bundle data.')
+
+
 def _contract():
-    binding = json.loads((BASE/"sample-identity-design-binding.json").read_bytes())
+    binding = json.loads(verified_bytes("sample-identity-design-binding.json"))
     for filename, key in (("design.md", "bound_design_sha256"),
                           ("sample-identity-amendment.md", "bound_amendment_sha256")):
-        require(hashlib.sha256((BASE/filename).read_bytes()).hexdigest() == binding[key],
+        require(hashlib.sha256(verified_bytes(filename)).hexdigest() == binding[key],
                 "I refuse changed bound sample design")
     require(binding["old_0f_observation_stays_refused"] is True and
             binding["native_execution_approved"] is False and binding["observation_accepted"] is False,

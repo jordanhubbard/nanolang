@@ -1,0 +1,6 @@
+from pathlib import Path
+import hashlib,json,subprocess,sys,time
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';driver=B/'verified-read-readback-driver.py.txt';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();before=sha(driver);output_before=sha(B/'verified-read-independent-readback.json');started=time.monotonic();argv=[sys.executable,'-I','-S','-B',str(driver),'verified-read-census-implementation']
+with(B/'verified-read-readback.stdout.json').open('xb')as out,(B/'verified-read-readback.stderr.txt').open('xb')as err:p=subprocess.run(argv,stdout=out,stderr=err,timeout=120)
+record=dict(argv=argv,exit_code=p.returncode,seconds=time.monotonic()-started,driver_before_sha256=before,driver_after_sha256=sha(driver),stdout_sha256=sha(B/'verified-read-readback.stdout.json'),stderr_sha256=sha(B/'verified-read-readback.stderr.txt'),output_before_sha256=output_before,output_after_sha256=sha(B/'verified-read-independent-readback.json'),actual_candidate_model_rerun=False)
+(B/'verified-read-readback-invocation.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(record,indent=2));assert p.returncode==0

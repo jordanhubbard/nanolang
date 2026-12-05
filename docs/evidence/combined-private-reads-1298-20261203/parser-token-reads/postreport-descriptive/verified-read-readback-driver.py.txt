@@ -1,0 +1,121 @@
+"""I read source/receipts and the unchanged pure scanner; I rerun no model."""
+import ast,collections,hashlib,json,re,subprocess,sys
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';checks=[]
+kind=sys.argv[1]
+def sha(b):return hashlib.sha256(b).hexdigest()
+def read(n):return json.loads((B/n).read_bytes())
+def check(n,v):
+ if not v:raise RuntimeError('I fail independent retained-read receipt: '+n)
+ checks.append(n)
+def encode(v):return(json.dumps(v,sort_keys=True,indent=2)+'\n').encode()
+def canonical(x):
+ if isinstance(x,ast.AST):return[type(x).__name__,[[k,canonical(v)]for k,v in ast.iter_fields(x)if v is not None]]
+ if isinstance(x,list):return list(map(canonical,x))
+ if type(x)is bytes:return['bytes_hex',x.hex()]
+ if type(x)is float:return['float_hex',x.hex()]
+ if type(x)is complex:return['complex_hex',x.real.hex(),x.imag.hex()]
+ if x is Ellipsis:return['ellipsis']
+ return x
+def astsha(x):return sha(json.dumps(canonical(x),ensure_ascii=True,separators=(',',':')).encode())
+def calls(body):
+ rows=[]
+ def visit(n,path):
+  if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):path=path+(n.name,)
+  if isinstance(n,ast.Call):rows.append(dict(line=n.lineno,column=n.col_offset,owner='.'.join(path),expression=ast.unparse(n.func),ast_sha256=astsha(n)))
+  for c in ast.iter_child_nodes(n):visit(c,path)
+ visit(ast.parse(body),());return sorted(rows,key=lambda r:(r['line'],r['column'],r['ast_sha256']))
+for prefix in('verified-read-design','verified-read-runtime',kind):
+ iv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')['structured_output']
+ check('actual approval '+prefix,review['verdict']=='approve'and iv['exit_code']==0 and not iv['timed_out']and iv['sources_unchanged'])
+ check('actual readonly limits '+prefix,iv['tools']==['Read','Glob','Grep']and not iv['nested_agents_allowed']and not iv['source_edits_allowed']and iv['restricted']and iv['mcp_servers']==[])
+ check('review prompt '+prefix,iv['prompt_sha256']==sha((B/(prefix+'-prompt.txt')).read_bytes()))
+ check('review maps '+prefix,iv['source_before_sha256']==iv['source_after_sha256']and set(read(prefix+'-inputs.json'))==set(iv['source_before_sha256']))
+ if prefix==kind:
+  check('correct replay scope','verified-read source-model replay'in review['scope'])
+  for n,digest in iv['source_before_sha256'].items():check('current approved '+n,sha((R/n).read_bytes())==digest)
+ns_audit=read('verified-read-namespace-audit.json')
+check('AST-only namespace audit pinned',ns_audit['passed']is True and len(ns_audit['rows'])==21 and ns_audit['harness_sha256']==sha((B/'check_verified_reads.py').read_bytes())and ns_audit['driver_sha256']==sha((B/'check_verified_read_namespaces.py').read_bytes())and ns_audit['missing_explicit_compile_optimize']==[])
+for row in ns_audit['rows']:check('declared namespace '+row['label'],row['missing']==[] and row['unexpected_debug_or_assert']==[])
+check('namespace authoring diagnostic preserved',read('verified-read-namespace-authoring/001.json')['passed']is False and read('verified-read-namespace-authoring/003.json')['passed']is True)
+rejected=read('verified-read-implementation-invocation.json')
+check('first replay review rejected before execution',read('verified-read-implementation-review.json')['structured_output']['verdict']=='reject'and rejected['exit_code']==0 and rejected['sources_unchanged'])
+for n in('check_verified_reads.py','replay_verified_reads.py'):check('exact rejected harness '+n,sha((B/('verified-read-implementation-rejected.'+n+'.txt')).read_bytes())==rejected['source_before_sha256'][str((B/n).relative_to(R))])
+first=read('verified-read-runs/status.json');firstiv=read('verified-read-implementation-revised-invocation.json')
+check('first approved batch retained and not retried',len(first['rows'])==1 and first['review']=='verified-read-implementation-revised'and first['rows'][0]['mode']=='315'and first['rows'][0]['exit_code']==1 and first['rows'][0]['timed_out']is False)
+check('first failed stderr cause and hash',b'complete old calls death_sampler.py'in(B/'verified-read-runs/315.stderr.txt').read_bytes()and sha((B/'verified-read-runs/315.stderr.txt').read_bytes())==first['rows'][0]['stderr_sha256'])
+for n in('check_verified_reads.py','replay_verified_reads.py','verified-read-static-pins.json','verified-read-source-delta.json','verified-read-candidate-policy.json','verified-read-namespace-audit.json'):
+ check('exact failed approved cohort '+n,sha((B/('verified-read-before-census-fix.'+n+'.txt')).read_bytes())==firstiv['source_before_sha256'][str((B/n).relative_to(R))])
+check('independent corrected census author check',read('verified-read-census-authoring-audit.json')['passed']is True and len(read('verified-read-census-authoring-audit.json')['files'])==11)
+# Only the tie key changes in the checker; its original comparison and values
+# are untouched. The successor supervisor changes just its directory literal.
+oldmodel=ast.parse((B/'verified-read-before-census-fix.check_verified_reads.py.txt').read_bytes());model=ast.parse((B/'check_verified_reads.py').read_bytes());removed=[]
+class UndoTie(ast.NodeTransformer):
+ def visit_Lambda(self,n):
+  self.generic_visit(n)
+  if isinstance(n.body,ast.Tuple)and len(n.body.elts)==3 and ast.unparse(n.body.elts[-1])=="r['ast_sha256']":removed.append(n);n.body.elts.pop()
+  return n
+model=UndoTie().visit(model)
+check('exact two-key census correction inverse',len(removed)==2 and ast.dump(model,include_attributes=False)==ast.dump(oldmodel,include_attributes=False))
+oldrunner=ast.parse((B/'verified-read-before-census-fix.replay_verified_reads.py.txt').read_bytes());runner=ast.parse((B/'replay_verified_reads.py').read_bytes());changed=[]
+for n in ast.walk(runner):
+ if isinstance(n,ast.Constant)and n.value=='verified-read-census-runs':changed.append(n);n.value='verified-read-runs'
+check('exact one-directory supervisor inverse',len(changed)==1 and ast.dump(runner,include_attributes=False)==ast.dump(oldrunner,include_attributes=False))
+delta=read('verified-read-source-delta.json');pins=read('verified-read-static-pins.json')
+check('reviewed pins bound by delta',delta['static_pins_sha256']==sha((B/'verified-read-static-pins.json').read_bytes()))
+for n,row in delta['files'].items():
+ old=(B/('verified-read-before.'+n+'.txt')).read_bytes();new=(B/n).read_bytes()
+ for phase,body in(('before',old),('after',new)):check('full delta '+n+' '+phase,body.decode()==row[phase]and sha(body)==row[phase+'_sha256'])
+ anchor=subprocess.check_output(['git','show',delta['anchor']+':'+str((B/n).relative_to(R))]);check('Git anchor '+n,anchor==old)
+ reviewed=(B/('verified-read-runtime-reviewed.'+n+'.txt')).read_bytes();iv=read('verified-read-runtime-invocation.json')
+ check('source-only review exact epoch '+n,sha(reviewed)==iv['source_before_sha256'][str((B/n).relative_to(R))])
+ census=pins['call_censuses'][n];order=lambda r:(r['line'],r['column'],r['ast_sha256'])
+ check('complete old call census '+n,sorted([r['before']for r in census['unchanged_or_moved']]+census['removed_or_changed'],key=order)==calls(old))
+ check('complete new call census '+n,sorted([r['after']for r in census['unchanged_or_moved']]+census['new_or_changed'],key=order)==calls(new))
+manifest=read('verified-read-successor-manifest.json');policy=read('verified-read-successor-policy.json');report=read('verified-read-successor-inventory.json');prior=read('owner-boundary-successor-policy.json')
+check('exact current policy',policy==read('verified-read-candidate-policy.json'))
+check('current static counts',(len(manifest['files']),report['files'],report['code_roles'],len(policy['sites']),len(policy['excluded_sites']))==(96,96,31,358,560))
+for n,row in manifest['files'].items():
+ body=(B/n).read_bytes();check('current manifest '+n,row==dict(bytes=len(body),sha256=sha(body)))
+ check('current pins '+n,pins['files'][n]==sha(body));check('current policy '+n,(policy['files'][n]['bytes'],policy['files'][n]['sha256'])==(len(body),sha(body)))
+check('unchanged developer scanner',pins['developer_scanner_sha256']==sha((B/'build_observer_inventory.py').read_bytes()))
+namespace=dict(ast=ast,hashlib=hashlib,json=json,re=re,Path=Path);tree=ast.parse((B/'build_observer_inventory.py').read_bytes());exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,ast.Assign)or isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name!='main'],type_ignores=[]),'<unchanged-developer-receipt-scan>','exec',optimize=0),namespace)
+extra=['hashlib.sha256(archive).hexdigest','hashlib.sha256(verified_bytes(filename)).hexdigest']
+check('exact two primitive extensions',extra==pins['exact_new_pure_hash_expressions']and policy['primitive_exclusions']==pins['primitive_exclusions']==sorted([*namespace['PRIMITIVE_EXCLUSIONS'],*extra]))
+check('initial scanner refusal preserved',[r['expression']for r in read('verified-read-static-author-initial-failure.json')['unadmitted_primitive_calls']]==extra)
+namespace['PRIMITIVE_EXCLUSIONS']=pins['primitive_exclusions'];namespace['CLASSIFICATION_SHA']=pins['classification_sha256'];namespace['EXCLUSION_SITES_SHA']=pins['exclusion_sha256']
+for row in pins['full_scanned_census']:
+ n=row['file'];old=(B/('verified-read-before.'+n+'.txt')).read_bytes()if n in delta['files']else(B/n).read_bytes();new=(B/n).read_bytes()
+ check('complete old scanned classification '+n,row['old_scanned_sites']==[r for r in prior['sites']if r['file']==n])
+ check('complete new scanned classification '+n,row['new_scanned_sites']==[r for r in policy['sites']if r['file']==n])
+ check('fresh new scan '+n,namespace['sites'](n,new)==[{k:v for k,v in r.items()if k not in('domain','note','boundary')}for r in row['new_scanned_sites']])
+ check('census byte identities '+n,sha(old)==row['before_sha256']and sha(new)==row['after_sha256'])
+check('33 code/trusted file censuses',len(pins['full_scanned_census'])==33)
+check('explicit classified source accounting',len(pins['unchanged_or_wrapped_sites'])==336 and len(pins['explicit_new_sites'])==22 and len(pins['removed_sites'])==21)
+check('all historical refs disclosed',len(pins['historical_data_checks'])==10 and len(pins['historical_checker_references'])==51 and all(r['replayed']is False and r['current_qualification']is False for r in pins['historical_data_checks']+pins['historical_checker_references']))
+for row in pins['historical_data_checks']:check('historical data reason '+row['file'],'historical'in policy['files'][row['file']]['reason'])
+newraw,newreport=namespace['build'](policy,{n:(B/n).read_bytes()for n in policy['files']})
+check('fresh manifest/report equality',json.loads(newraw)==manifest and newreport==report and sha(newraw)==pins['expected_manifest_sha256'])
+check('all static boundaries remain open',all(row['closed']is False for row in policy['boundaries'])and all(report[k]is False for k in('complete_dynamic_read_closure_established','whole_main_approved','native_execution','release_accepted')))
+# Execution-key line movement is not permission for an execution AST change.
+for row in delta['execution_key_mapping']:
+ n,line,callee=row['after'];found=[c for c in ast.walk(ast.parse((B/n).read_bytes()))if isinstance(c,ast.Call)and isinstance(c.func,ast.Name)and c.func.id==callee and c.lineno==line]
+ check('execution mapping '+repr(row['after']),len(found)==1 and astsha(found[0])==row['unchanged_ast_sha256'])
+expected=dict(source=0,closure_routing=23,preservation=0,readers=18,scanner=25,contracts=54,snapshots=13,observer_maps=24,provider=13,forwarding=9,residuals=13,static=0)
+status=read('verified-read-census-runs/status.json');check('four one-pass modes',len(status['rows'])==4 and status['review']==kind);baseline=None
+flags=('actual_provider_optimized_acceptance','actual_target_modules_imported','actual_loader_module_imported','actual_zip_parsed','actual_fs_custody_qualified','dynamic_namespace_mutation_qualified','actual_signal_mutation','actual_native_executed','whole_main_approved','release_accepted')
+for row in status['rows']:
+ mode=row['mode'];out=(B/'verified-read-census-runs'/(mode+'.stdout.json')).read_bytes();err=(B/'verified-read-census-runs'/(mode+'.stderr.txt')).read_bytes();v=json.loads(out)
+ check('mode exit and hashes '+mode,row['exit_code']==0 and not row['timed_out']and err==b''and sha(out)==row['stdout_sha256']and sha(err)==row['stderr_sha256'])
+ check('mode runtime '+mode,v['runtime']==dict(version='3.15.2'if mode.startswith('315')else'3.12.3',optimized=int(mode.endswith('-O')),isolated=1))
+ check('exact case and check accounting '+mode,len(v['cases'])==192 and {n:r['cases']for n,r in v['sections'].items()}==expected and len(v['checks'])==v['count']==sum(r['checks']for r in v['sections'].values())+2)
+ check('source optimize/tooling scope '+mode,v['selected_source_optimize']==0 and v['tooling_children_spawned_by_model']==0 and v['tooling_interpreter_stdlib_trusted_unsealed']is True)
+ for flag in flags:check('model authority '+mode+' '+flag,v[flag]is False)
+ for case in v['cases']:check('specific case '+mode+' '+case['name'],case['outcome']in('accepted','refused')and(case['outcome']!='refused'or bool(case['type'])))
+ check('mode exact successor '+mode,v['successor']==dict(manifest=manifest,policy=policy,report=report))
+ invariant={k:x for k,x in v.items()if k!='runtime'}
+ if baseline is None:baseline=invariant
+ check('crossmode exact controls '+mode,invariant==baseline)
+check('protected Puck C source',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+result=dict(kind='independent_retained_read_receipt_readback',checks=len(checks),passed=True,approved_review=kind,manifest_sha256=sha((B/'verified-read-successor-manifest.json').read_bytes()),model_checks_per_mode=baseline['count'],cases_per_mode=len(baseline['cases']),measured_sections=baseline['sections'],actual_target_native_executed=False,whole_main_approved=False,release_accepted=False,observations=checks)
+(B/'verified-read-independent-readback.json').write_bytes(encode(result));print(json.dumps({k:v for k,v in result.items()if k!='observations'},indent=2))

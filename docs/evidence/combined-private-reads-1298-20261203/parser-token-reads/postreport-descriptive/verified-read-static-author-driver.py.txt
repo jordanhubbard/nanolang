@@ -1,0 +1,98 @@
+from pathlib import Path
+import ast,collections,copy,hashlib,json,re
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+raw_builder=(B/'build_observer_inventory.py').read_bytes();tree=ast.parse(raw_builder);ns=dict(ast=ast,hashlib=hashlib,json=json,Path=Path,re=re)
+body=[n for n in tree.body if isinstance(n,ast.Assign)or isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name!='main'];exec(compile(ast.Module(body=body,type_ignores=[]),'<unchanged-developer-static-author>','exec',optimize=0),ns)
+# Exact pure-hash syntax additions, not new IO exclusions or a source scanner change.
+extra_primitives=['hashlib.sha256(archive).hexdigest','hashlib.sha256(verified_bytes(filename)).hexdigest']
+ns['PRIMITIVE_EXCLUSIONS']=sorted([*ns['PRIMITIVE_EXCLUSIONS'],*extra_primitives])
+sha=lambda b:hashlib.sha256(b).hexdigest();encode=ns['encode'];prior=json.loads((B/'owner-boundary-successor-policy.json').read_bytes());policy=copy.deepcopy(prior);policy['primitive_exclusions']=ns['PRIMITIVE_EXCLUSIONS'];delta=json.loads((B/'verified-read-source-delta.json').read_bytes());changed=set(delta['files'])
+old={n:((B/('verified-read-before.'+n+'.txt')).read_bytes()if n in changed else(B/n).read_bytes())for n in prior['files']};new={n:(B/n).read_bytes()for n in prior['files']}
+for n,b in new.items():policy['files'][n].update(bytes=len(b),sha256=sha(b))
+def symbols(raw):
+ tree=ast.parse(raw);owners={}
+ def walk(node,path):
+  if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):path=path+(node.name,)
+  if isinstance(node,ast.Call):
+   key=(node.lineno,node.col_offset,ns['ast_sha'](node))
+   if key in owners:raise RuntimeError('I refuse a duplicated canonical call identity.')
+   owners[key]=('.'.join(path),node)
+  for c in ast.iter_child_nodes(node):walk(c,path)
+ walk(tree,());return owners
+symbols_old={n:symbols(b)for n,b in old.items()if n.endswith('.py')};symbols_new={n:symbols(b)for n,b in new.items()if n.endswith('.py')}
+def identity(row):return json.dumps({k:v for k,v in row.items()if k not in('line','column','domain','note','boundary')},sort_keys=True,separators=(',',':'))
+def key(row,owners):return(owners[row['file']][(row['line'],row['column'],row['ast_sha256'])][0],identity(row))
+lookup=collections.defaultdict(collections.deque)
+for row in prior['sites']:lookup[key(row,symbols_old)].append(row)
+actual=[row for n in sorted(prior['files'])if prior['files'][n]['role']in('code','trusted-data')for row in ns['sites'](n,new[n])]
+classified=[];mapping=[];manual=[]
+for row in actual:
+ k=key(row,symbols_new);oldrow=lookup[k].popleft()if lookup[k]else None;reason='unchanged_ast_and_owner'
+ if oldrow is None and row['file']=='native_controller.py' and row['method']=='snapshot':
+  owner,node=symbols_new[row['file']][(row['line'],row['column'],row['ast_sha256'])]
+  if owner!='snapshot'and isinstance(node.func,ast.Name)and node.func.id=='snapshot':
+   normal=copy.deepcopy(node);normal.func=ast.Attribute(value=ast.Name(id='files',ctx=ast.Load()),attr='snapshot',ctx=ast.Load());normalized=dict(row,ast_sha256=ns['ast_sha'](normal))
+   groups=lookup[(owner,identity(normalized))]
+   if groups:oldrow=groups.popleft();reason='same_snapshot_args_through_retained_byte_wrapper'
+ if oldrow is not None:
+  classified.append(dict(row,**{k:oldrow[k]for k in('domain','note','boundary')}));mapping.append(dict(before=oldrow,after=classified[-1],reason=reason));continue
+ file=row['file'];owner=symbols_new[file][(row['line'],row['column'],row['ast_sha256'])][0];method=row['method']
+ if file in ns['TRUSTED']:
+  domain='trusted';boundary=ns['BOUNDARIES'][0];note='I retain my externally trusted bootstrap/entry reader, identity and loader boundary; this syntax is not independent execution admission.'
+ elif method=='verified_bytes'and file in changed:
+  domain='bundle-data';boundary=ns['BOUNDARIES'][5];note='I consume declared retained bytes through my loader-bound reader or verified bundle; model guards do not establish dynamic or native closure.'
+ elif file=='native_controller.py'and owner=='snapshot'and method in('resolve','snapshot'):
+  domain='external';boundary=ns['BOUNDARIES'][2];note='I preserve physical snapshot/resolution across external paths; resolved bundle-root paths additionally require canonical identity and retained-byte equality.'
+ else:raise RuntimeError('I refuse an unclassified source delta: '+repr((file,owner,row)))
+ result=dict(row,domain=domain,boundary=boundary,note=note);classified.append(result);manual.append(dict(after=result,owner=owner,reason='explicit_new_reader_or_snapshot_wrapper_site'))
+removed=[r for group in lookup.values()for r in group]
+allowed_removed={('native_controller.py','read_bytes'),('provider_binding.py','open'),('provider_binding.py','read'),('sample_report.py','read_bytes')}
+allowed_removed|={(f,m)for f in('sample_status.py','death_sampler.py','forced_sampler.py','held_writer.py','verify-exit-origin-binding.py')for m in('read_bytes','is_file','is_symlink')}
+for r in removed:
+ if(r['file'],r['method'])not in allowed_removed:raise RuntimeError('I refuse an unexplained removed IO site: '+repr(r))
+excluded=[row for n in sorted(prior['files'])if prior['files'][n]['role']in('code','trusted-data')for row in ns['exclusions'](n,new[n])]
+policy.update(sites=classified,excluded_sites=excluded,dispatches=ns['dispatches'](actual))
+# Historical developer checkers and pin JSON remain bytes/roles, not live passes.
+history=[]
+for n,row in policy['files'].items():
+ if row['role']=='data'and(n.endswith('.py')or'source-pins'in n):
+  refs=sorted(f for f in changed if f.encode()in new[n])
+  if refs or n.startswith('check_')or n=='control_source_inverse.py':
+   history.append(dict(file=n,referenced_changed_files=refs,role='historical_checker_or_source_pin',replayed=False,current_qualification=False))
+   row['reason']='I retain this historical checker/source-pin epoch as data, not current qualification of the changed runtime bytes.'
+fullcensus=[]
+for n in sorted(prior['files']):
+ if prior['files'][n]['role']not in('code','trusted-data'):continue
+ fullcensus.append(dict(file=n,before_sha256=sha(old[n]),after_sha256=sha(new[n]),old_scanned_sites=[r for r in prior['sites']if r['file']==n],new_scanned_sites=[r for r in classified if r['file']==n]))
+checker_refs=[]
+for p in sorted(B.glob('*.py')):
+ if not p.name.startswith(('check_','replay_')):continue
+ if p.name in('check_verified_reads.py','replay_verified_reads.py','check_verified_read_namespaces.py'):continue
+ b=p.read_bytes();refs=sorted(n for n in changed if n.encode()in b)
+ if b'_modules'in b or refs:checker_refs.append(dict(file=p.name,sha256=sha(b),references=refs,module_record_reference=b'_modules'in b,historical=True,replayed=False,current_qualification=False))
+recordrefs=[]
+for n in sorted(new):
+ if n.endswith('.py'):
+  for i,line in enumerate(new[n].decode().splitlines(),1):
+   if '_modules'in line:recordrefs.append(dict(file=n,line=i,source=line))
+classification=[[r['file'],r['line'],r['column'],r['domain'],r['boundary']]for r in classified]
+pins=dict(exact_new_pure_hash_expressions=extra_primitives,primitive_exclusions=ns['PRIMITIVE_EXCLUSIONS'],files={n:sha(b)for n,b in new.items()},developer_scanner_sha256=sha(raw_builder),classification_sha256=sha(encode(classification)),exclusion_sha256=sha(encode(excluded)),classified_sites=len(classified),excluded_sites=len(excluded),unchanged_or_wrapped_sites=mapping,explicit_new_sites=manual,removed_sites=removed,full_scanned_census=fullcensus,historical_data_checks=history,historical_checker_references=checker_refs,runtime_module_record_references=recordrefs,explanation='I correct exactly four former external contract read leaves; verify-exit-origin-binding.py:23 was already bundle-data in the owner-boundary successor. All old manifests remain historical. Native admission repo-tree reads are unedited residuals.')
+# Complete per-file call censuses use enclosing symbols and AST identity.
+callcensuses={}
+for n in sorted(changed):
+ def calls(body):
+  syms=symbols(body);return[dict(line=line,column=column,owner=owner,expression=ast.unparse(node.func),ast_sha256=ns['ast_sha'](node))for(line,column,digest),(owner,node)in sorted(syms.items())]
+ oldcalls=calls(old[n]);newcalls=calls(new[n]);groups=collections.defaultdict(collections.deque)
+ for r in oldcalls:groups[(r['owner'],r['ast_sha256'])].append(r)
+ paired=[];added=[]
+ for r in newcalls:
+  q=groups[(r['owner'],r['ast_sha256'])]
+  if q:paired.append(dict(before=q.popleft(),after=r))
+  else:added.append(r)
+ callcensuses[n]=dict(unchanged_or_moved=paired,new_or_changed=added,removed_or_changed=[r for q in groups.values()for r in q])
+pins['call_censuses']=callcensuses
+ns['CLASSIFICATION_SHA']=pins['classification_sha256'];ns['EXCLUSION_SITES_SHA']=pins['exclusion_sha256'];manifest,report=ns['build'](policy,new)
+pins['expected_manifest_sha256']=sha(manifest);pins['expected_inventory']=report
+(B/'verified-read-static-pins.json').write_bytes(encode(pins));(B/'verified-read-candidate-policy.json').write_bytes(encode(policy));(B/'verified-read-historical-consumers.json').write_bytes(encode(dict(data_checks=history,checker_references=checker_refs,runtime_record_references=recordrefs)))
+delta['static_pins_sha256']=sha((B/'verified-read-static-pins.json').read_bytes());(B/'verified-read-source-delta.json').write_bytes(encode(delta))
+print(json.dumps(dict(files=report['files'],code_roles=report['code_roles'],classified=len(classified),excluded=len(excluded),unchanged_or_wrapped=len(mapping),explicit_new=len(manual),removed=len(removed),history=len(history),developer_checker_refs=len(checker_refs),manifest_sha256=sha(manifest)),indent=2))

@@ -1,0 +1,14 @@
+from pathlib import Path
+import ast,json,hashlib
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+p=Path('/tmp/nanolang-byte-static-author.py');s=p.read_text()
+s=s.replace("owners[(node.lineno,node.col_offset)]=('.'.join(path),node)","key=(node.lineno,node.col_offset,ns['ast_sha'](node))\n        if key in owners:raise RuntimeError('I refuse a duplicated canonical call identity.')\n        owners[key]=('.'.join(path),node)")
+s=s.replace("owners[row['file']][(row['line'],row['column'])]", "owners[row['file']][(row['line'],row['column'],row['ast_sha256'])]")
+s=s.replace("symbols_new[row['file']][(row['line'],row['column'])]", "symbols_new[row['file']][(row['line'],row['column'],row['ast_sha256'])]")
+s=s.replace("symbols_new[file][(row['line'],row['column'])]", "symbols_new[file][(row['line'],row['column'],row['ast_sha256'])]")
+s=s.replace("for(line,column),(owner,node)in sorted(syms.items())", "for(line,column,digest),(owner,node)in sorted(syms.items())")
+p.write_text(s)
+p=B/'check_verified_reads.py';s=p.read_text();s=s.replace("return sorted(rows,key=lambda r:(r['line'],r['column']))", "return sorted(rows,key=lambda r:(r['line'],r['column'],r['ast_sha256']))")
+s=s.replace("order=lambda r:(r['line'],r['column'])", "order=lambda r:(r['line'],r['column'],r['ast_sha256'])")
+p.write_text(s);ast.parse(s)
+p=B/'replay_verified_reads.py';s=p.read_text().replace("directory=B/'verified-read-runs'", "directory=B/'verified-read-census-runs'");p.write_text(s);ast.parse(s)

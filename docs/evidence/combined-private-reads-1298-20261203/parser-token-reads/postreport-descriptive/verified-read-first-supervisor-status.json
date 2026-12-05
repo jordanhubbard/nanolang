@@ -1,0 +1,11 @@
+{
+  "exit_code": 1,
+  "observed_from": "exec_command returned exit1 for the first approved supervisor",
+  "source_assertion": "complete old calls death_sampler.py",
+  "mode": "315",
+  "mode_exit_code": 1,
+  "timed_out": false,
+  "behavioral_cases_reached": false,
+  "actual_target_native_execution": false,
+  "no_retry": true
+}

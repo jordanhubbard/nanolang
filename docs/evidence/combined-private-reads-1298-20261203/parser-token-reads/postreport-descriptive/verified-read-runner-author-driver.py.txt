@@ -1,0 +1,27 @@
+from pathlib import Path
+import ast
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+s=(B/'replay_owner_boundary.py').read_text().replace('owner boundary','verified reads').replace('owner source models and one disclosed tooling child per mode','retained-byte source models; I admit no target or native execution')
+s=s.replace("'owner-boundary source-model amendment'","'verified-read source-model replay'")
+a="required={str((B/n).relative_to(R))for n in('controller_owner.py','observer_bootstrap.py','native_controller.py','product_controller.py','check_owner_boundary.py','replay_owner_boundary.py','owner-boundary-source-delta.json','owner-boundary-static-pins.json','owner-boundary-plan.md')}"
+z="required={str((B/n).relative_to(R))for n in('observer_bootstrap.py','observer_entry.py','observer_run.py','native_controller.py','provider_binding.py','sample_report.py','sample_status.py','death_sampler.py','forced_sampler.py','held_writer.py','verify-exit-origin-binding.py','check_verified_reads.py','replay_verified_reads.py','verified-read-source-delta.json','verified-read-static-pins.json','verified-read-plan.md','verified-read-implementation-conditions.md','verified-read-countermodel-policy.md')}"
+assert a in s;s=s.replace(a,z)
+start=s.index("    policy=json.loads(");end=s.index("    need(required<=set(pins)",start)
+s=s[:start]+"""    policy=json.loads((B/'verified-read-candidate-policy.json').read_bytes())
+    delta=json.loads((B/'verified-read-source-delta.json').read_bytes())
+    reads=set(policy['files'])|{'build_observer_inventory.py','verified-read-candidate-policy.json','verified-read-source-delta.json','verified-read-static-pins.json'}
+    reads|={'verified-read-before.'+n+'.txt'for n in delta['files']}
+    reads|={'check_verified_reads.py','replay_verified_reads.py','verified-read-plan.md','verified-read-implementation-conditions.md','verified-read-countermodel-policy.md'}
+    required|={str((B/n).relative_to(R))for n in reads}
+"""+s[end:]
+s=s.replace('owner-boundary-runs','verified-read-runs').replace('check_owner_boundary.py','check_verified_reads.py')
+start=s.index("        need(value['count']==");end=s.index("        if baseline is None:",start)
+s=s[:start]+"""        expected=dict(source=0,closure_routing=23,preservation=0,readers=18,scanner=25,contracts=54,snapshots=13,observer_maps=24,provider=13,forwarding=9,residuals=13,static=0)
+        need(value['count']==len(value['checks'])==sum(r['checks']for r in value['sections'].values())+2 and len(value['cases'])==192 and {n:r['cases']for n,r in value['sections'].items()}==expected,'incomplete source controls')
+        need(value['selected_source_optimize']==0 and value['tooling_children_spawned_by_model']==0 and value['tooling_interpreter_stdlib_trusted_unsealed']is True,'undeclared source-model scope')
+        need(all(value[k]is False for k in('actual_provider_optimized_acceptance','actual_target_modules_imported','actual_loader_module_imported','actual_zip_parsed','actual_fs_custody_qualified','dynamic_namespace_mutation_qualified','actual_signal_mutation','actual_native_executed','whole_main_approved','release_accepted')),'invalid authority')
+        invariant={k:v for k,v in value.items()if k!='runtime'}
+"""+s[end:]
+s=s.replace('owner-boundary-successor-','verified-read-successor-').replace('reviewed_owner_boundary_source_models','reviewed_retained_byte_source_models')
+s=s.replace('tooling_python_children_per_mode=1,actual_target_modules_imported=False,actual_observer_native_executed=False,kqueue_native_verified=False','tooling_children_spawned_by_model=0,selected_source_optimize=0,actual_target_modules_imported=False,actual_zip_parsed=False,actual_native_executed=False')
+(B/'replay_verified_reads.py').write_text(s);ast.parse(s);print('I parsed the sealed one-pass replay supervisor without starting it.')
