@@ -1,0 +1,26 @@
+from pathlib import Path
+import hashlib,json,os,stat,subprocess
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';P=Path('/home/jkh/.local/state/nanolang-release-inode-recovery-20261204');p=Path('/dev/shm/nanolang-git-first.json');expected='a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c'
+KEYS=('st_dev','st_ino','st_mode','st_uid','st_gid','st_nlink','st_size','st_mtime_ns','st_ctime_ns','st_blocks')
+def identity(s):return tuple(getattr(s,k) for k in KEYS)
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+used=subprocess.run(['fuser',str(p)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+if used.returncode!=1 or used.stdout or used.stderr:raise RuntimeError('I cannot establish closed scratch ownership.')
+fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC)
+try:
+ before=os.fstat(fd);raw=os.read(fd,1024**2);after=os.fstat(fd)
+ if not(stat.S_ISREG(before.st_mode) and before.st_uid==os.geteuid() and before.st_nlink==1 and before.st_size==len(raw)==28328 and identity(before)==identity(after) and hashlib.sha256(raw).hexdigest()==expected):raise RuntimeError('I refuse changed scratch bytes.')
+finally:os.close(fd)
+archives=[]
+for q in B.glob('reader-git-before-advisories.reader-git-*.stdout.json.txt'):
+ if q.read_bytes()==raw:
+  subprocess.run(['git','ls-files','--error-unmatch',str(q.relative_to(R))],cwd=R,stdout=subprocess.DEVNULL,check=True);archives.append(q.name)
+if len(archives)!=4:raise RuntimeError('I refuse incomplete archived scratch evidence.')
+backup=P/'reader-provider-reclaimed-old-git-first.json'
+if backup.exists() and backup.read_bytes()!=raw:raise RuntimeError('I refuse a conflicting recovery copy.')
+if not backup.exists():backup.write_bytes(raw);backup.chmod(0o600)
+if backup.read_bytes()!=raw or identity(os.lstat(p))!=identity(before):raise RuntimeError('I refuse changed scratch recovery custody.')
+initial=os.statvfs('/dev/shm').f_bavail*os.statvfs('/dev/shm').f_frsize
+p.unlink();v=os.statvfs('/dev/shm')
+record=dict(kind='scoped_closed_old_Git_control_scratch_reclaim',path=str(p),bytes=len(raw),sha256=expected,metadata={k:getattr(before,k) for k in KEYS},access_time_excluded_from_identity=True,prior_reclaim_refused_because_read_changed_atime=True,prior_refusal_removed_no_file=True,no_fuser_owners=True,committed_matching_archives=archives,recovery_path=str(backup),recovery_sha256=hashlib.sha256(backup.read_bytes()).hexdigest(),exact_path_removed=not p.exists(),tmpfs_free_before=initial,tmpfs_free_after=v.f_bavail*v.f_frsize,tmpfs_inodes_after=v.f_favail,global_capacity_repair_established=False,other_roots_changed=False,native_execution=False,release_accepted=False,generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+(B/'reader-provider-tmpfs-scratch-reclaim.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-provider-tmpfs-scratch-reclaimer.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps(record))

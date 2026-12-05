@@ -1,0 +1,44 @@
+{
+  "kind": "current-postreport-reader-provider-source-presence-design-1298",
+  "started_at": "2026-12-05T05:57:40.749415+00:00",
+  "seconds": 39.968259941000724,
+  "pid": 1368632,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "d547e8cf9bddc3bc9c8c39855e9c07be3a245185cc8a5cea35f72393289dfa77",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-source-presence-amendment.md": "f8cfbc6dd9a353933d52ee59257d64254dd5f62b1b84064710f9a86881703415",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-source-presence-refusal.json": "6dba9a792e0b3b44b30a5ef164f93a0e535bee2d26ce80d13586b704860f9686",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-before-source-presence.reader_provider.py.txt": "bb5435b0fdf7f4a6ee559696963d3effff019173adbb9f434113b9de3a427e77",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-before-source-presence.reader-provider-plan.md.txt": "792b3c82a157b21a50c4256a1212ba1ccbec0d88b5a4a8dce1a104bea38b5f54",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_provider.py": "bb5435b0fdf7f4a6ee559696963d3effff019173adbb9f434113b9de3a427e77",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-plan.md": "792b3c82a157b21a50c4256a1212ba1ccbec0d88b5a4a8dce1a104bea38b5f54",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-model-312.json": "65f0fea5744b03c1f29925f5a4d493b3db98dbad62cf907f6070700d6fd3e28f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-model-315.json": "204c9a1b73ad50e0539a108a2b04ca0ca840e5a6d01dfbe3d827452d76aecbb1"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-source-presence-amendment.md": "f8cfbc6dd9a353933d52ee59257d64254dd5f62b1b84064710f9a86881703415",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-source-presence-refusal.json": "6dba9a792e0b3b44b30a5ef164f93a0e535bee2d26ce80d13586b704860f9686",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-before-source-presence.reader_provider.py.txt": "bb5435b0fdf7f4a6ee559696963d3effff019173adbb9f434113b9de3a427e77",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-before-source-presence.reader-provider-plan.md.txt": "792b3c82a157b21a50c4256a1212ba1ccbec0d88b5a4a8dce1a104bea38b5f54",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_provider.py": "bb5435b0fdf7f4a6ee559696963d3effff019173adbb9f434113b9de3a427e77",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-plan.md": "792b3c82a157b21a50c4256a1212ba1ccbec0d88b5a4a8dce1a104bea38b5f54",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-model-312.json": "65f0fea5744b03c1f29925f5a4d493b3db98dbad62cf907f6070700d6fd3e28f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-provider-model-315.json": "204c9a1b73ad50e0539a108a2b04ca0ca840e5a6d01dfbe3d827452d76aecbb1"
+  },
+  "sources_unchanged": true
+}

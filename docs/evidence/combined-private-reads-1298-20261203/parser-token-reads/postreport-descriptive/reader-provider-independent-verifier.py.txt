@@ -1,0 +1,111 @@
+"""I independently read original provider bytes and scoped review/model evidence."""
+import ast
+from dataclasses import asdict
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import zipfile
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+checks=[]
+def need(name,value):
+ if not value:raise RuntimeError('I fail independent provider readback: '+name)
+ checks.append(name)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def read(name):return json.loads((B/name).read_bytes())
+def encode(value):return (json.dumps(value,indent=2)+'\n').encode()
+need('unoptimized operator verifier',__debug__ and not sys.flags.optimize);need('free evidence inodes',os.statvfs(B).f_favail>1000)
+replay=read('reader-provider-replay.json');proof=read('reader-provider-source-verification.json');pack=read('reader-provider-inputs.json');root=Path(pack['root'])
+need('four modes 900 controls',len(replay['runs'])==4 and replay['total_checks']==900 and replay['sources_unchanged'])
+for name,digest in replay['source_sha256'].items():need('replay source '+name,sha((B/name).read_bytes())==digest)
+for name,digest in proof['source_sha256'].items():need('scope source '+name,sha((B/name).read_bytes())==digest)
+outputs=[]
+for run in replay['runs']:
+ raw=(B/run['stdout']).read_bytes();value=json.loads(raw);outputs.append(value)
+ need('mode '+run['label'],run['exit_code']==0 and run['count']==value['count']==len(value['controls'])==225 and all(c['passed'] is True for c in value['controls']))
+ need('stdout '+run['label'],sha(raw)==run['stdout_sha256']);need('stderr '+run['label'],(B/run['stderr']).read_bytes()==b'' and run['stderr_bytes']==0)
+ for label,result in value['results'].items():
+  true_flags=('fixed_provider_data_relations_match','fixed_provider_crc_and_hash_streams_checked','provider_fingerprint_relations_checked','reported_Git_source_subset_checked')
+  need('limited result '+run['label']+label,all(v is False for k,v in result.items() if type(v) is bool and k not in true_flags) and all(result[k] is True for k in true_flags))
+  need('table digest '+run['label']+label,result['member_table_sha256']==run['member_table_sha256'][label]=='17f1415a2522ba23e49650d187f900124ec7a08b40cf4bc409cc66ca42465e4a')
+need('all arrays and producer results identical across readers',all(v==outputs[0] for v in outputs))
+for kind in ('design','source-presence-design','implementation'):
+ stem='current-postreport-reader-provider-'+kind+'-1298';inv=read(stem+'-invocation.json');review=read(stem+'-review.json')
+ need('restricted terminal review '+kind,inv['exit_code']==0 and not inv['timed_out'] and inv['restricted'] and inv['tools']==['Read','Glob','Grep'] and not inv['mcp_servers'] and not inv['nested_agents_allowed'] and not inv['source_edits_allowed'] and not review['is_error'] and review['structured_output']['verdict']=='approve')
+ need('review input stable '+kind,inv['sources_unchanged'] and inv['source_before_sha256']==inv['source_after_sha256']);need('review prompt '+kind,sha((B/(stem+'-prompt.txt')).read_bytes())==inv['prompt_sha256'])
+ for path,digest in inv['source_before_sha256'].items():
+  current=R/path
+  if sha(current.read_bytes())!=digest:
+   need('preserved pre-correction source '+kind+path,kind=='source-presence-design' and current.name=='reader_provider.py' and sha((B/'reader-provider-before-source-presence.reader_provider.py.txt').read_bytes())==digest)
+  else:need('current review source '+kind+path,True)
+need('exact input-pack inventory',{p.name for p in root.iterdir() if p.is_file()}==set(pack['files']))
+for name,row in pack['files'].items():
+ raw=(root/name).read_bytes();need('input bytes '+name,len(raw)==row['bytes'] and sha(raw)==row['sha256'])
+need('input generator hash',sha((B/'reader-provider-inputs-generator.py.txt').read_bytes())==pack['generator_sha256'])
+for label in ('315','312'):
+ model=read('reader-provider-model-'+label+'.json');folder=Path(model['root'])
+ need('actual producer '+label,model['actual_provider_binding_read'] and model['actual_frozen_provider_data_checks'] and model['mocked_provider_calls'] is False and model['producer_optimized'] is False and model['original_job_conclusion']=='failure' and model['native_product_or_helper_execution'] is False and model['artifact_code_executed'] is False)
+ need('model generator '+label,sha((B/'reader-provider-model-generator.py.txt').read_bytes())==model['generator_sha256'])
+ for name,row in model['files'].items():
+  raw=(folder/name).read_bytes();need('actual producer file '+label+name,len(raw)==row['bytes'] and sha(raw)==row['sha256'])
+ for name,digest in model['source_sha256'].items():need('producer pinned source '+label+name,sha((B/name).read_bytes())==digest)
+ need('custody copy '+label,(folder/'custody.json').read_bytes()==(root/('custody-'+label+'.json')).read_bytes());need('bootstrap copy '+label,(folder/'bootstrap.json').read_bytes()==(root/'bootstrap.json').read_bytes())
+controller=(R/'scripts/ci_current_emitter_cpu.py').read_bytes();guard=(R/'scripts/ci_selfhosted_compound_audit.py').read_bytes()
+need('trusted legacy controller bytes exact',sha(controller)==proof['controller_sha256']=='16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a')
+need('trusted guard bytes exact',sha(guard)==proof['guard_sha256']=='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b')
+# I inspect actual trusted definitions and retarget globals under each producer interpreter; I run no provider/archive/native function here.
+probe="import ast,hashlib,importlib.util,json,sys;from pathlib import Path;b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');s=importlib.util.spec_from_file_location('provider_probe',b/'provider_binding.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m);c=Path('scripts/ci_current_emitter_cpu.py').read_bytes();g=Path('scripts/ci_selfhosted_compound_audit.py').read_bytes();v=m.ProviderBinding(c,g);print(json.dumps(dict(version=sys.version.split()[0],source=v._function_source_sha256,ast=v._function_ast_sha256,globals={n:v._read.__globals__[n] for n in ('PRODUCT','RUN','JOB','ARTIFACT','ZIP_BYTES','ZIP_SHA')},old_CPU_names_absent=not bool({'cpu','main','prepare','communicate_observed'} & set(v._read.__globals__)))))"
+versions=[]
+for label,python in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15'),('312','/bin/python3.12')]:
+ value=json.loads(subprocess.check_output([python,'-I','-S','-B','-c',probe],cwd=R,text=True));versions.append(value);model=read('reader-provider-model-'+label+'.json')
+ need('actual fingerprint pair '+label,value['version']==model['python_version'] and value['source']==model['provider_function_source_sha256']=='87787d06b737bec5d52b62fa5ce27b4708c56f1e6e2ce7b637855788b1e391b5' and value['ast']==model['provider_function_ast_sha256'])
+ need('six retargeted bindings '+label,value['globals']==dict(PRODUCT='9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3',RUN=47308684183,JOB=144958147517,ARTIFACT=15830416017,ZIP_BYTES=73993603,ZIP_SHA='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3') and value['old_CPU_names_absent'])
+nodes={n.name:n for n in ast.parse(guard).body if isinstance(n,ast.FunctionDef)}
+for name in ('sha','native_image','host_relative'):
+ forbidden={'open','read_bytes','write_bytes','read_text','write_text','run','Popen','check_output','resolve','exists','is_file','mkdir','unlink','api'}
+ need('guard DATA helper side-effect surface '+name,not any(isinstance(n,ast.Call) and (isinstance(n.func,ast.Name) and n.func.id in forbidden or isinstance(n.func,ast.Attribute) and n.func.attr in forbidden) for n in ast.walk(nodes[name])))
+raw=(root/'provider.zip').read_bytes();need('original ZIP immutable pin',len(raw)==73993603 and sha(raw)=='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3')
+member_rows=[];bodies={};total=0
+with zipfile.ZipFile(io.BytesIO(raw)) as original:
+ for info in original.infolist():
+  digest=hashlib.sha256();count=0;selected=info.filename.endswith('/bin/nanoc_bootstrap.json');parts=[]
+  with original.open(info) as stream:
+   while True:
+    chunk=stream.read(65536)
+    if not chunk:break
+    count+=len(chunk);digest.update(chunk)
+    if selected:parts.append(chunk)
+  need('original member CRC/hash/size '+info.filename,count==info.file_size);total+=count;member_rows.append((info.filename,count,digest.hexdigest()))
+  if selected:bodies[info.filename]=b''.join(parts)
+need('all original members and expansion',len(member_rows)==1912 and total==404080109)
+rows=tuple(sorted(member_rows));table_sha=sha((json.dumps(rows,separators=(',',':'))+'\n').encode());need('independent entire member table digest',table_sha=='17f1415a2522ba23e49650d187f900124ec7a08b40cf4bc409cc66ca42465e4a')
+need('unique original bootstrap body',len(bodies)==1);bootstrap_raw=next(iter(bodies.values()));bootstrap=json.loads(bootstrap_raw)
+need('original bootstrap raw equals published representation',bootstrap_raw==encode(bootstrap)==(root/'bootstrap.json').read_bytes() and sha(bootstrap_raw)=='031ad984074e3508466fbbf8ab277d4e08cefc2b091de7a91777d6a4482045e7')
+member_names={r[0] for r in rows};absent=tuple(sorted(n for n in bootstrap['sources'] if 'nanolang/nanolang/'+n not in member_names));present=tuple(sorted(n for n in bootstrap['sources'] if 'nanolang/nanolang/'+n in member_names));counter=read('reader-provider-source-presence-refusal.json')
+need('reported source absence independently enumerated',len(absent)==1394 and absent==tuple(counter['absent_reported_sources']) and present==('modules/index.json',))
+catalog_records=json.loads((root/'catalog.json').read_bytes())['sources'];digests={r[2] for r in rows};empty_aliases=tuple(n for n,d in bootstrap['sources'].items() if n!='modules/index.json' and d in digests)
+need('incidental digest aliases are only zero-byte sources',len(empty_aliases)==3 and all(catalog_records[n]['size']==0 and all(row[1]==0 for row in rows if row[2]==bootstrap['sources'][n]) for n in empty_aliases))
+need('first source and plan preserved',sha((B/'reader-provider-before-source-presence.reader_provider.py.txt').read_bytes())==counter['reader_before_sha256'] and sha((B/'reader-provider-before-source-presence.reader-provider-plan.md.txt').read_bytes())==counter['plan_before_sha256'])
+reclaim=read('reader-provider-tmpfs-scratch-reclaim.json');expected=reclaim['sha256'];backup=Path(reclaim['recovery_path'])
+need('only scoped scratch reclaimed',reclaim['path']=='/dev/shm/nanolang-git-first.json' and reclaim['exact_path_removed'] and not Path(reclaim['path']).exists() and reclaim['bytes']==28328 and reclaim['metadata']['st_nlink']==1 and reclaim['no_fuser_owners'] and reclaim['global_capacity_repair_established'] is False and reclaim['other_roots_changed'] is False)
+need('scratch backup exact',sha(backup.read_bytes())==expected==reclaim['recovery_sha256'])
+for name in reclaim['committed_matching_archives']:need('scratch committed archive '+name,sha((B/name).read_bytes())==expected)
+need('scratch reclaimer source',sha((B/'reader-provider-tmpfs-scratch-reclaimer.py.txt').read_bytes())==reclaim['generator_sha256'])
+def load(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);return module
+for name in ('reader_git_tree','reader_source','reader_roots','reader_admission','reader_inputs','reader_provider'):m=load(name,B/(name+'.py'))
+t=load('provider_readback_tree',B/'reader_tree.py')
+with t.Tree(str(root)) as owner:
+ owner.index();z=owner.read('provider.zip',m.ZIP_BYTES);meta=owner.read('metadata.json',1024**2);job=owner.read('job.json',1024**2);boot=owner.read('bootstrap.json',16*1024**2);catalog=owner.read('catalog.json',2*1024**2);policy=owner.read('restoration-policy.json',1024**2)
+ results={label:asdict(m.verify(z,meta,job,boot,owner.read('custody-'+label+'.json',1024**2),catalog,policy)) for label in ('315','312')};owner.verify()
+need('actual Tree closes before publication',owner._closed and owner._root_fd is None)
+need('actual Tree both results match matrix',json.loads(json.dumps(results))==outputs[0]['results'])
+need('no source transport claimed',all(r['reported_git_source_hashes']==1394 and r['transported_git_source_files']==0 and r['source_content_transport_checked'] is False and tuple(r['untransported_source_paths'])==absent for r in results.values()))
+need('Puck source unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+tracked=subprocess.check_output(['git','diff','--name-only','bb2eed2c8f3b178cf5a206648474ebf8f37b9518'],cwd=R,text=True).splitlines();need('existing implementation source unchanged',tracked==['docs/ROADMAP.md'])
+receipt=dict(kind='independent_fixed_original_provider_readback',checks=len(checks),controls=checks,per_mode=225,matrix_checks=900,members=1912,expanded_bytes=total,member_table_sha256=table_sha,reported_git_source_hashes=1394,transported_git_source_files=0,incidental_empty_source_digest_aliases=len(empty_aliases),source_content_transport_checked=False,actual_producer_records=len(versions),reader_source_sha256=sha((B/'reader_provider.py').read_bytes()),checker_sha256=sha((B/'check_reader_provider.py').read_bytes()),verifier_sha256=sha(Path(__file__).read_bytes()),API_origin_authenticated=False,outer_artifact_ZIP_transport_checked=False,independent_full_reader_checked=False,whole_main_approved=False,native_execution=False,release_accepted=False)
+(B/'reader-provider-independent-readback.json').write_bytes(encode(receipt));(B/'reader-provider-independent-verifier.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps({k:v for k,v in receipt.items() if k!='controls'}))

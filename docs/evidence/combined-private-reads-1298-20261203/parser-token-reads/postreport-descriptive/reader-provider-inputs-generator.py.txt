@@ -1,0 +1,14 @@
+import hashlib,json,os,shutil
+from pathlib import Path
+B=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');V=Path('/home/jkh/.local/share/fleet-migration/puck-volume');P=V/'nanolang/parser-caller-original-run-47308684183';target=V/'nanolang-reader-provider-inputs-1298-20261205'
+if not os.path.ismount(V) or os.statvfs(B).f_favail<=1000:raise RuntimeError('I require mounted evidence storage and free inodes.')
+if target.exists():raise RuntimeError('I refuse to overwrite retained inputs.')
+target.mkdir(mode=0o700)
+files={'provider.zip':P/'15830416017.zip','metadata.json':P/'darwin-bootstrap.artifact.json','job.json':P/'darwin-bootstrap.job.json','catalog.json':B/'reader-source-catalog.json','restoration-policy.json':B/'reader-admission-restore-policy.json'}
+for label in ('315','312'):
+ m=json.loads((B/('reader-provider-model-'+label+'.json')).read_bytes());root=Path(m['root'])
+ files['custody-'+label+'.json']=root/'custody.json'
+ if label=='315':files['bootstrap.json']=root/'bootstrap.json'
+for name,source in files.items():shutil.copyfile(source,target/name);(target/name).chmod(0o600)
+record=dict(kind='fixed_original_provider_reader_input_pack',root=str(target),files={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in target.iterdir()},generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),native_execution=False,release_accepted=False)
+(B/'reader-provider-inputs.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-provider-inputs-generator.py.txt').write_bytes(Path(__file__).read_bytes());print('input files',len(files))

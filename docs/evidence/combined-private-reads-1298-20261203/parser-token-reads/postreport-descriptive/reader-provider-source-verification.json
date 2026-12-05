@@ -1,0 +1,29 @@
+{
+  "kind": "fixed_original_provider_source_scope",
+  "anchor": "bb2eed2c8f3b178cf5a206648474ebf8f37b9518",
+  "existing_tracked_changes": [
+    "docs/ROADMAP.md"
+  ],
+  "source_sha256": {
+    "reader_provider.py": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4",
+    "check_reader_provider.py": "588212c144d027dc7ae12eb025d58f943ee2ee330b180ff593a7a952cd28c35e",
+    "reader_inputs.py": "569f2ecba3c23a3994d3f420156b8c7707d3b32b3617a6e30f72da605db30be9",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "reader-provider-inputs.json": "1516968d59b6b7a9e8d16809dd95549e0548a63b27cc3ac037943a95f7a10bdf",
+    "reader-provider-model-312.json": "65f0fea5744b03c1f29925f5a4d493b3db98dbad62cf907f6070700d6fd3e28f",
+    "reader-provider-model-315.json": "204c9a1b73ad50e0539a108a2b04ca0ca840e5a6d01dfbe3d827452d76aecbb1",
+    "reader-provider-model-generator.py.txt": "d32804b2985b64a83a853348fb4637226739cd51c0b5541194e3260607ace122"
+  },
+  "controller_sha256": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+  "guard_sha256": "889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b",
+  "protected_puck_source_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "existing_reader_producer_native_c_unchanged": true,
+  "source_content_transport_checked": false,
+  "API_origin_authenticated": false,
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

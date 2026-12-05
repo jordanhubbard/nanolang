@@ -1,0 +1,10 @@
+{
+  "kind": "provider_reader_FD_model_tmpfs_ENOSPC",
+  "operation": "path.write_bytes(boriginal) in final minimal FD model",
+  "free_bytes": 0,
+  "free_inodes": 13802866,
+  "tmpfs_required": true,
+  "fallback_used": false,
+  "native_execution": false,
+  "release_accepted": false
+}

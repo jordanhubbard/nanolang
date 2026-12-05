@@ -1,0 +1,21 @@
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+NAMES=['reader_provider.py','check_reader_provider.py','reader_inputs.py','reader_roots.py','reader_source.py','reader_admission.py','reader_tree.py','reader-provider-inputs.json','reader-provider-model-315.json','reader-provider-model-312.json','reader-provider-model-generator.py.txt','reader-provider-source-presence-refusal.json']
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def hashes():return {name:sha((B/name).read_bytes()) for name in NAMES}
+before=hashes();runs=[];first=None
+for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+    v=os.statvfs('/dev/shm')
+    if v.f_bavail*v.f_frsize<8192 or os.statvfs(B).f_favail<=1000:raise RuntimeError('I refuse insufficient tmpfs/evidence capacity without a fallback.')
+    argv=[python,'-I','-S','-B']+(['-O'] if opt else [])+[str(B/'check_reader_provider.py')]
+    start=time.monotonic();process=subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
+    stem='reader-provider-'+label;(B/(stem+'.stdout.json')).write_bytes(process.stdout);(B/(stem+'.stderr.txt')).write_bytes(process.stderr)
+    if process.returncode or process.stderr:raise RuntimeError((label,process.returncode,process.stderr[-3000:].decode(errors='replace')))
+    value=json.loads(process.stdout)
+    if value['count']!=225 or value['count']!=len(value['controls']) or not all(row['passed'] is True for row in value['controls']):raise RuntimeError('I lose provider controls.')
+    if first is not None and value!=first:raise RuntimeError('I change provider arrays/results across reader modes.')
+    first=value;runs.append(dict(label=label,argv=argv,exit_code=0,count=value['count'],seconds=time.monotonic()-start,stdout=stem+'.stdout.json',stderr=stem+'.stderr.txt',stdout_sha256=sha(process.stdout),stderr_bytes=0,member_table_sha256={p:r['member_table_sha256'] for p,r in value['results'].items()}));print(label,value['count'],flush=True)
+if before!=hashes():raise RuntimeError('I change sources during replay.')
+record=dict(kind='fixed_original_provider_four_mode_data_replay',runs=runs,total_checks=sum(r['count'] for r in runs),source_sha256=before,sources_unchanged=True,all_four_arrays_and_results_equal=True,all_eight_member_tables_equal=True,both_actual_provider_Python_records_consumed=True,API_origin_authenticated=False,native_product_or_helper_execution=False,outer_artifact_ZIP_transport_checked=False,independent_full_reader_checked=False,release_accepted=False)
+(B/'reader-provider-replay.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-provider-replay-driver.py.txt').write_bytes(Path(__file__).read_bytes());print('TOTAL',record['total_checks'])

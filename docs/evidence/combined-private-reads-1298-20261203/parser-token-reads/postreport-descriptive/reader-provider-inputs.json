@@ -1,0 +1,41 @@
+{
+  "kind": "fixed_original_provider_reader_input_pack",
+  "root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-provider-inputs-1298-20261205",
+  "files": {
+    "provider.zip": {
+      "bytes": 73993603,
+      "sha256": "f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3"
+    },
+    "custody-315.json": {
+      "bytes": 1069,
+      "sha256": "9e8d6f2a49f272848ef68d5ddefe0e1f9c0c990dbcca74d1c6756eb5e8e6a904"
+    },
+    "bootstrap.json": {
+      "bytes": 159675,
+      "sha256": "031ad984074e3508466fbbf8ab277d4e08cefc2b091de7a91777d6a4482045e7"
+    },
+    "custody-312.json": {
+      "bytes": 1069,
+      "sha256": "3b562971af1acd47187a9ac25c97f387295a85a1902a6f98b0e92922b605f07e"
+    },
+    "job.json": {
+      "bytes": 6820,
+      "sha256": "c2e7b66178e72ae753a086edb6c25ed4b23ae40009eb7321feab80803afa29a0"
+    },
+    "metadata.json": {
+      "bytes": 873,
+      "sha256": "ba473339545f74962cd9330c7b947ed9086b49607165bca5f7ed7acba2d22840"
+    },
+    "restoration-policy.json": {
+      "bytes": 2695,
+      "sha256": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59"
+    },
+    "catalog.json": {
+      "bytes": 1079624,
+      "sha256": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a"
+    }
+  },
+  "generator_sha256": "6cb399e0896951ade868e95dc54681f2ef93e6fea94cf8fa88e9ccde0212f50b",
+  "native_execution": false,
+  "release_accepted": false
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "scoped_closed_old_Git_control_scratch_reclaim",
+  "path": "/dev/shm/nanolang-git-first.json",
+  "bytes": 28328,
+  "sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c",
+  "metadata": {
+    "st_dev": 32,
+    "st_ino": 4068416,
+    "st_mode": 33188,
+    "st_uid": 1000,
+    "st_gid": 1000,
+    "st_nlink": 1,
+    "st_size": 28328,
+    "st_mtime_ns": 1796441746513351307,
+    "st_ctime_ns": 1796441746513351307,
+    "st_blocks": 56
+  },
+  "access_time_excluded_from_identity": true,
+  "prior_reclaim_refused_because_read_changed_atime": true,
+  "prior_refusal_removed_no_file": true,
+  "no_fuser_owners": true,
+  "committed_matching_archives": [
+    "reader-git-before-advisories.reader-git-315.stdout.json.txt",
+    "reader-git-before-advisories.reader-git-312-opt.stdout.json.txt",
+    "reader-git-before-advisories.reader-git-312.stdout.json.txt",
+    "reader-git-before-advisories.reader-git-315-opt.stdout.json.txt"
+  ],
+  "recovery_path": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/reader-provider-reclaimed-old-git-first.json",
+  "recovery_sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c",
+  "exact_path_removed": true,
+  "tmpfs_free_before": 0,
+  "tmpfs_free_after": 28672,
+  "tmpfs_inodes_after": 13802868,
+  "global_capacity_repair_established": false,
+  "other_roots_changed": false,
+  "native_execution": false,
+  "release_accepted": false,
+  "generator_sha256": "33b59cf777dbe70af686ad73f069821b6b94982c0beb0db1b7bedc921dccef74"
+}

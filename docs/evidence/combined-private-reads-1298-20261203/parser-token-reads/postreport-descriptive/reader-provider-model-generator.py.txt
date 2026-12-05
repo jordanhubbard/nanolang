@@ -1,0 +1,29 @@
+"""I call my actual frozen provider-data binding with original immutable inputs."""
+import hashlib,importlib.util,json,os,sys
+from pathlib import Path
+if not __debug__ or sys.flags.optimize:raise RuntimeError('I require an unoptimized provider-data producer.')
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';V=Path('/home/jkh/.local/share/fleet-migration/puck-volume');original=V/'nanolang/parser-caller-original-run-47308684183'
+if os.statvfs(B).f_favail<=1000 or not os.path.ismount(V):raise RuntimeError('I require mounted evidence storage and free inodes.')
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def encode(value):return (json.dumps(value,indent=2)+'\n').encode()
+spec=importlib.util.spec_from_file_location('trusted_actual_provider_model_binding',B/'provider_binding.py');provider=importlib.util.module_from_spec(spec);sys.modules[spec.name]=provider;spec.loader.exec_module(provider)
+controller=(R/'scripts/ci_current_emitter_cpu.py').read_bytes();guard=(R/'scripts/ci_selfhosted_compound_audit.py').read_bytes()
+if sha(controller)!=provider.CONTROLLER_SHA or sha(guard)!=provider.GUARD_SHA:raise RuntimeError('I refuse changed actual frozen source.')
+catalog_raw=(B/'reader-source-catalog.json').read_bytes()
+if sha(catalog_raw)!='32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a':raise RuntimeError('I refuse changed catalog.')
+catalog=json.loads(catalog_raw)['sources'];sources={name:{key:value for key,value in row.items() if key!='mode'} for name,row in catalog.items()}
+tree=(V/'nanolang-reader-data-1298-20261205/original-product-source-tree.txt').read_bytes()
+if len(tree)!=118559218 or sha(tree)!='54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4':raise RuntimeError('I refuse changed original tree bytes.')
+metadata=json.loads((original/'darwin-bootstrap.artifact.json').read_bytes());job=json.loads((original/'darwin-bootstrap.job.json').read_bytes())
+binding=provider.ProviderBinding(controller,guard);result=binding.read(original/'15830416017.zip',metadata,job,sources,expected_source_tree=tree)
+root=V/('nanolang-reader-provider-'+sys.version.split()[0]+'-model-1298-20261205')
+if root.exists():raise RuntimeError('I refuse to overwrite my actual provider model.')
+root.mkdir(mode=0o700)
+for name,value in [('bootstrap',result['bootstrap']),('custody',result['custody'])]:(root/(name+'.json')).write_bytes(encode(value));(root/(name+'.json')).chmod(0o600)
+record=dict(kind='actual_original_provider_binding_result',root=str(root),python_version=sys.version.split()[0],original_zip_sha256=provider.ZIP_SHA,source_records=len(sources),bootstrap_source_records=len(result['bootstrap']['sources']),
+ images={name:dict(bytes=len(raw),sha256=sha(raw)) for name,raw in result['images'].items()},hosts={name:dict(bytes=len(raw),sha256=sha(raw)) for name,raw in result['hosts'].items()},generated_index=dict(bytes=len(result['generated_index']),sha256=sha(result['generated_index'])),source_tree=dict(bytes=len(result['source_tree']),sha256=sha(result['source_tree'])),
+ actual_frozen_provider_data_checks=True,actual_provider_binding_read=True,mocked_provider_calls=False,producer_optimized=False,original_job_conclusion=job['conclusion'],provider_function_ast_sha256=result['custody']['provider_function_ast_sha256'],provider_function_source_sha256=result['custody']['provider_function_source_sha256'],
+ source_sha256={name:sha((B/name).read_bytes()) for name in ['provider_binding.py','reader-source-catalog.json']},controller_sha256=sha(controller),guard_sha256=sha(guard),generator_sha256=sha(Path(__file__).read_bytes()),
+ files={p.name:dict(bytes=p.stat().st_size,sha256=sha(p.read_bytes())) for p in root.iterdir() if p.is_file()},artifact_code_executed=False,native_product_or_helper_execution=False,full_reader_checked=False,release_accepted=False)
+label='315' if sys.version_info[:2]==(3,15) else '312' if sys.version_info[:2]==(3,12) else 'unsupported'
+(B/('reader-provider-model-'+label+'.json')).write_bytes(encode(record));(B/'reader-provider-model-generator.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps({k:v for k,v in record.items() if k not in ('images','hosts','files','source_sha256')}))

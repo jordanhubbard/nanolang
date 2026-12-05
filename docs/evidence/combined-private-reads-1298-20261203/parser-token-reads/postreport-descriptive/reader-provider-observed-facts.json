@@ -1,0 +1,294 @@
+{
+  "kind": "fixed_original_provider_design_observations",
+  "zip_bytes": 73993603,
+  "members": 1912,
+  "expanded": 404080109,
+  "max_member": 118559218,
+  "compression_methods": [
+    8
+  ],
+  "flags": [
+    8
+  ],
+  "max_path": 152,
+  "max_components": 7,
+  "prefix": "nanolang/nanolang/",
+  "bootstrap_member_bytes": 159675,
+  "bootstrap_member_sha256": "031ad984074e3508466fbbf8ab277d4e08cefc2b091de7a91777d6a4482045e7",
+  "bootstrap_member_equals_publication": true,
+  "metadata_keys": [
+    "id",
+    "node_id",
+    "name",
+    "size_in_bytes",
+    "url",
+    "archive_download_url",
+    "expired",
+    "digest",
+    "created_at",
+    "updated_at",
+    "expires_at",
+    "workflow_run"
+  ],
+  "workflow_run_keys": [
+    "id",
+    "repository_id",
+    "head_repository_id",
+    "head_branch",
+    "head_sha"
+  ],
+  "job_keys": [
+    "id",
+    "run_id",
+    "workflow_name",
+    "head_branch",
+    "run_url",
+    "run_attempt",
+    "node_id",
+    "head_sha",
+    "url",
+    "html_url",
+    "status",
+    "conclusion",
+    "created_at",
+    "started_at",
+    "completed_at",
+    "name",
+    "steps",
+    "check_run_url",
+    "labels",
+    "runner_id",
+    "runner_name",
+    "runner_group_id",
+    "runner_group_name"
+  ],
+  "job_step_keys": [
+    "name",
+    "status",
+    "conclusion",
+    "number",
+    "started_at",
+    "completed_at"
+  ],
+  "job_step_policy": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "name": "Require a hosted worker before provisioning",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 4,
+      "name": "Check out Darwin product and original test inputs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "name": "Require storage headroom",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "name": "Install Linux dependencies",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 7,
+      "name": "Install Darwin dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "name": "Select the pinned Darwin compiler and SDK",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "name": "Install Python dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 10,
+      "name": "Select the existing verified Linux capture assembler",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 11,
+      "name": "Record source and tool identities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 12,
+      "name": "Build fresh production tools",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 13,
+      "name": "Check managed STRING publication and exact alias retention",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 14,
+      "name": "Execute my array repair regression",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 15,
+      "name": "Execute the complete original cache and worker gates",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 16,
+      "name": "Execute the original bootstrap with its default limits",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 17,
+      "name": "Execute the original native compiler and emitter suites",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 18,
+      "name": "Check compiler line boundaries and native length work",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 19,
+      "name": "Localize a refused emitter setup at unchanged limits",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 20,
+      "name": "Verify source and selected tool guards",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 21,
+      "name": "Print retained bootstrap failure logs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 22,
+      "name": "Retain terminal logs, products and actual host closures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 44,
+      "name": "Post Check out Darwin product and original test inputs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 45,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "bootstrap_keys": [
+    "version",
+    "phase",
+    "work",
+    "root",
+    "sources",
+    "module_build_cache",
+    "tools",
+    "compiler",
+    "cflags",
+    "ldflags",
+    "artifacts",
+    "steps",
+    "stage_timeout_seconds",
+    "shadow_timeout_seconds",
+    "hosts",
+    "raw_stage1_stage2_equal"
+  ],
+  "bootstrap_step_keys": [
+    "label",
+    "argv",
+    "log",
+    "exit_code",
+    "elapsed_seconds",
+    "log_sha256"
+  ],
+  "bootstrap_step_labels": [
+    "seed",
+    "seed-verify",
+    "stage1",
+    "stage1-verify",
+    "stage1-translate",
+    "stage1-native",
+    "stage1-hello-compile",
+    "stage1-hello-execute",
+    "stage2",
+    "stage2-verify",
+    "stage2-translate",
+    "stage2-native",
+    "stage2-hello-compile",
+    "stage2-hello-execute",
+    "seed-final-verify",
+    "stage1-final-verify",
+    "stage2-final-verify"
+  ],
+  "bootstrap_artifact_names": [
+    "nanoc_seed.nvm",
+    "nanoc_stage1.nvm",
+    "nanoc_stage1",
+    "nanoc_stage2.nvm",
+    "nanoc_stage2"
+  ],
+  "bootstrap_tool_names": [
+    "nano_virt",
+    "nano_vm",
+    "nanoisa",
+    "nvm2c",
+    "nano_aot_runtime.o"
+  ],
+  "provider_fingerprints": [
+    {
+      "version": "3.15.2",
+      "source_sha256": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+      "function_ast_sha256": "5eb41efc2501c41378ce09cd986d2ff57a9beab8836f15c34c23a2bf4f7eb57b",
+      "function_source_sha256": "87787d06b737bec5d52b62fa5ce27b4708c56f1e6e2ce7b637855788b1e391b5"
+    },
+    {
+      "version": "3.12.3",
+      "source_sha256": "16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a",
+      "function_ast_sha256": "1c24cec60a91c2cbac450755e0ccb53a4d235078186393b01cd0d8435b8dbd6c",
+      "function_source_sha256": "87787d06b737bec5d52b62fa5ce27b4708c56f1e6e2ce7b637855788b1e391b5"
+    }
+  ],
+  "native_execution": false,
+  "release_accepted": false
+}

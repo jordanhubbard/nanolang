@@ -1,0 +1,11 @@
+[
+  {
+    "kind": "private_exception_type_expectation_correction",
+    "checker_before_sha256": "207ee1e131aa422b85dbdd7f5e28d064ec4e395ea0cd1fa8c01d0408988ad60e",
+    "failed_control": "synthetic cap MAX_MEMBER refusal",
+    "actual_guard": "roots._int(info.file_size,0,MAX_MEMBER)",
+    "reason": "The imported integer-bound guard raises reader_roots._Invalid, not the local private _Invalid. Public verify still emits its fixed ProviderRefusal.",
+    "runtime_changed": false,
+    "native_execution": false
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "kind": "guard_mutant_masked_by_independent_byte_binding",
+  "reader_before_sha256": "d8761d96eca29f1190d8269e9a0f81f7abd8468c6e0a4f71adabb6a96d61e43c",
+  "checker_sha256": "207ee1e131aa422b85dbdd7f5e28d064ec4e395ea0cd1fa8c01d0408988ad60e",
+  "failure": "reported-hash guard-disabled mutant still refuses at bootstrap body equality in cached relation helper",
+  "correction": "Move the same mandatory equality into public _verify after real archive streaming, before _relations. Isolated semantic mutation helper then sees its intended guard; public behavior remains strict.",
+  "native_execution": false,
+  "release_accepted": false
+}
