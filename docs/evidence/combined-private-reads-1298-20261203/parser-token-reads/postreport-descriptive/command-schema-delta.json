@@ -1,0 +1,44 @@
+{
+  "base_commit": "9567e643315f3621de92e5a0b10e01638d05ae4d",
+  "archive": "command-schema-before.reader_inputs.py.txt",
+  "before_sha256": "394cc0d2bc0fd81d11d24f804897c39896c10689358da0bfbeb042979931dca9",
+  "after_sha256": "0d50d81098a93a36502bb8ddb3bffde3b10dfae30c68c3f4c2b332f8d9d99ef5",
+  "replacements": [
+    {
+      "before": "import helper_build_argv as build_argv",
+      "after": "import helper_build_argv as build_argv\nimport helper_capture_policy as capture_policy"
+    },
+    {
+      "before": "    dependency_resolution_paths:tuple\n",
+      "after": "    dependency_resolution_paths:tuple\n    helper_command_documents:int\n    helper_command_paths:tuple\n    compiler_resource_resolution_documents:int\n    compiler_resource_resolution_paths:tuple\n"
+    },
+    {
+      "before": "def _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_raw):",
+      "after": "def _capture_reference(row,absolute,limit):\n    _need(type(limit) is int and 0<limit<=MAX_RESOLUTION_RECEIPT)\n    identity=_resolution_reference(row,absolute)\n    _need(row['bytes']<=limit)\n    return identity\n\n\ndef _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_raw):"
+    },
+    {
+      "before": "for cap in (MAX_DEPENDENCIES,MAX_OBSERVER,MAX_ARGV,MAX_RESOLUTION_RECEIPT):",
+      "after": "for cap in (MAX_DEPENDENCIES,MAX_OBSERVER,MAX_ARGV,MAX_RESOLUTION_RECEIPT,capture_policy.MAX_COMMAND_RECEIPT,capture_policy.MAX_RESOURCE_RECEIPT,capture_policy.MAX_HELPER_IMAGE):"
+    },
+    {
+      "before": "roots._keys(prepared,('source','retained_inputs','observer','tools','restored','helpers'))",
+      "after": "roots._keys(prepared,('source','retained_inputs','observer','tools','restored','helpers','helper_commands'))"
+    },
+    {
+      "before": "_need(row['image']['path']==absolute)",
+      "after": "_need(row['image']['path']==absolute and row['image']['size']<=capture_policy.MAX_HELPER_IMAGE)"
+    },
+    {
+      "before": "    for path,row in dependencies.items():role('dependency:'+path,'dependencies/'+row['sha256'],row['size'],row['sha256'])",
+      "after": "    commands=prepared['helper_commands'];roots._keys(commands,('environment_sha256','commands','resources'));roots._hex(commands['environment_sha256'])\n    roots._keys(commands['commands'],capture_policy.COMMAND_KEYS)\n    roots._keys(commands['resources'],tuple(group for group,_ in capture_policy.GROUPS))\n    capture_identities=[];command_paths=[];resource_paths=[]\n    for key in capture_policy.COMMAND_KEYS:\n        group,name=key.split(':');path='fixed-preparation/'+group+'/'+name+'/command.json'\n        row=commands['commands'][key];identity=_capture_reference(row,OUTPUT+'/'+path,capture_policy.MAX_COMMAND_RECEIPT)\n        bind('helper_command:'+key,path,row['bytes'],row['sha256']);capture_identities.append(identity);command_paths.append(path)\n    for group,_ in capture_policy.GROUPS:\n        path='fixed-preparation/'+group+'/compiler-resource-resolution.json';row=commands['resources'][group]\n        identity=_capture_reference(row,OUTPUT+'/'+path,capture_policy.MAX_RESOURCE_RECEIPT)\n        bind('compiler_resource_resolution:'+group,path,row['bytes'],row['sha256']);capture_identities.append(identity);resource_paths.append(path)\n    for path,row in dependencies.items():role('dependency:'+path,'dependencies/'+row['sha256'],row['size'],row['sha256'])"
+    },
+    {
+      "before": "    for identity in resolution_identities:\n",
+      "after": "    for identity in (*resolution_identities,*capture_identities):\n"
+    },
+    {
+      "before": "_sha(prepared_raw),len(resolution_paths),tuple(sorted(resolution_paths)))",
+      "after": "_sha(prepared_raw),len(resolution_paths),tuple(sorted(resolution_paths)),len(command_paths),tuple(sorted(command_paths)),len(resource_paths),tuple(sorted(resource_paths)))"
+    }
+  ]
+}

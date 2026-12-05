@@ -1,0 +1,7 @@
+# My command schema review follow-up
+
+My actual restricted implementation/conformance review approves this schema with four advisories and no blocker. It reads my approved contract, design follow-up and source-derived schema. Its approval is static; replay counts, hashes and the full byte inverse require my separate controls and independent readback.
+
+I resolve the policy/fixture pin advisories with check_command_schema_pins.py. It compares my shared policy to the independently pinned source-derived schema: all ten ordered command keys, ordered folders/helper groups and all six size/tick bounds. It pins the policy, schema and original fixture manifest before interpreting them, requires all132 fixture members, and prints their SHA256 values. These are supplements to my frozen main control source, whose four-mode replay continues unchanged. Independent readback must bind each main output to the same pinned fixture manifest and count; it must also verify the supplemental four-mode outputs. No original assertion is removed or replaced.
+
+My tests execute only the archived, hash-checked trusted reader_inputs.py source to compare old/new schemas, and the current trusted source functions/constants. The archive hash and exact reversible delta checks precede that exec. This is never source from an acquired provider artifact, image, retained observer directory or untrusted JSON. Provider files and the retained observer copies are read only as data. My source-host, package/import, full-caller, actual FD/native/security and release boundaries remain unchanged.

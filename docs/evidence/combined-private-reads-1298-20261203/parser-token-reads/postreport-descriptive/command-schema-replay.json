@@ -1,0 +1,114 @@
+{
+  "kind": "helper_command_reference_schema_four_mode_source_data_controls",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_schema.py"
+      ],
+      "exit_code": 0,
+      "count": 1361,
+      "seconds": 88.60525931001757,
+      "stdout": "command-schema-315.stdout.json",
+      "stderr": "command-schema-315.stderr.txt",
+      "stdout_sha256": "e91b249ec6425018700736701a65edccf3abd9ea7cf92dcc7dbdfc7e461fe677"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_schema.py"
+      ],
+      "exit_code": 0,
+      "count": 1361,
+      "seconds": 94.85176556499209,
+      "stdout": "command-schema-312.stdout.json",
+      "stderr": "command-schema-312.stderr.txt",
+      "stdout_sha256": "e91b249ec6425018700736701a65edccf3abd9ea7cf92dcc7dbdfc7e461fe677"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_schema.py"
+      ],
+      "exit_code": 0,
+      "count": 1361,
+      "seconds": 89.3189522800094,
+      "stdout": "command-schema-315-opt.stdout.json",
+      "stderr": "command-schema-315-opt.stderr.txt",
+      "stdout_sha256": "e91b249ec6425018700736701a65edccf3abd9ea7cf92dcc7dbdfc7e461fe677"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_schema.py"
+      ],
+      "exit_code": 0,
+      "count": 1361,
+      "seconds": 93.8460960109951,
+      "stdout": "command-schema-312-opt.stdout.json",
+      "stderr": "command-schema-312-opt.stderr.txt",
+      "stdout_sha256": "e91b249ec6425018700736701a65edccf3abd9ea7cf92dcc7dbdfc7e461fe677"
+    }
+  ],
+  "total_checks": 5444,
+  "source_before_sha256": {
+    "reader_inputs.py": "0d50d81098a93a36502bb8ddb3bffde3b10dfae30c68c3f4c2b332f8d9d99ef5",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "command-schema-before.reader_inputs.py.txt": "394cc0d2bc0fd81d11d24f804897c39896c10689358da0bfbeb042979931dca9",
+    "command-schema-delta.json": "66401a806224413cdba98e387514cac43622e1d2b8243ef4b6c589ac6bb1120f",
+    "check_command_schema.py": "7a0c5710e1338af6986d9efe5df436fbb872c4e6a622d7d1aaf49435a45d655a",
+    "check_reader_inputs.py": "a20ca7077809cbfb4c2f9f3ddb8b085ea0374b02a03ad8b6e43f141ce3f314e9",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "reader-inputs-model.json": "372bc5c5927e80f1b5c65b5ba4e461e1688e7e4d2b5eeb5deaee3f42360e6705",
+    "reader-admission-restore-policy.json": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59"
+  },
+  "source_after_sha256": {
+    "reader_inputs.py": "0d50d81098a93a36502bb8ddb3bffde3b10dfae30c68c3f4c2b332f8d9d99ef5",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "command-schema-before.reader_inputs.py.txt": "394cc0d2bc0fd81d11d24f804897c39896c10689358da0bfbeb042979931dca9",
+    "command-schema-delta.json": "66401a806224413cdba98e387514cac43622e1d2b8243ef4b6c589ac6bb1120f",
+    "check_command_schema.py": "7a0c5710e1338af6986d9efe5df436fbb872c4e6a622d7d1aaf49435a45d655a",
+    "check_reader_inputs.py": "a20ca7077809cbfb4c2f9f3ddb8b085ea0374b02a03ad8b6e43f141ce3f314e9",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "helper_build_argv.py": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3",
+    "reader-inputs-model.json": "372bc5c5927e80f1b5c65b5ba4e461e1688e7e4d2b5eeb5deaee3f42360e6705",
+    "reader-admission-restore-policy.json": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59"
+  },
+  "sources_unchanged": true,
+  "actual_pure_schema_kernel_called": true,
+  "fixture_transformed_only_in_memory": true,
+  "reference_bytes_synthetic": true,
+  "receipt_body_semantics_checked": false,
+  "single_capture_kernel_or_ten_command_caller_integrated": false,
+  "actual_owner_or_Popen_constructed": false,
+  "actual_capture_descriptors_created": false,
+  "temporary_FD_models_created": false,
+  "actual_toolchain_or_image_return_shape_qualified": false,
+  "native_execution": false,
+  "release_accepted": false
+}

@@ -1,0 +1,89 @@
+{
+  "kind": "helper_command_schema_pin_four_mode_source_data_controls",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_schema_pins.py"
+      ],
+      "exit_code": 0,
+      "count": 12,
+      "seconds": 0.017359226010739803,
+      "stdout": "command-schema-pins-315.stdout.json",
+      "stderr": "command-schema-pins-315.stderr.txt",
+      "stdout_sha256": "e21f84466ec5d62c059f992039ada54f977d563a46eb88471f2083d1c38046ce"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_schema_pins.py"
+      ],
+      "exit_code": 0,
+      "count": 12,
+      "seconds": 0.04260682300082408,
+      "stdout": "command-schema-pins-312.stdout.json",
+      "stderr": "command-schema-pins-312.stderr.txt",
+      "stdout_sha256": "e21f84466ec5d62c059f992039ada54f977d563a46eb88471f2083d1c38046ce"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_schema_pins.py"
+      ],
+      "exit_code": 0,
+      "count": 12,
+      "seconds": 0.03350821300409734,
+      "stdout": "command-schema-pins-315-opt.stdout.json",
+      "stderr": "command-schema-pins-315-opt.stderr.txt",
+      "stdout_sha256": "e21f84466ec5d62c059f992039ada54f977d563a46eb88471f2083d1c38046ce"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_command_schema_pins.py"
+      ],
+      "exit_code": 0,
+      "count": 12,
+      "seconds": 0.07801422898774035,
+      "stdout": "command-schema-pins-312-opt.stdout.json",
+      "stderr": "command-schema-pins-312-opt.stderr.txt",
+      "stdout_sha256": "e21f84466ec5d62c059f992039ada54f977d563a46eb88471f2083d1c38046ce"
+    }
+  ],
+  "total_checks": 48,
+  "source_before_sha256": {
+    "check_command_schema_pins.py": "a1bd52fd10cdd31d90013f49fdce1e3c8e1f7156dddc8038d6b2a9b70ee68994",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "raw-helper-capture-schema.json": "5bcae3bb78a4586141086c78d66a0ce1d020963b773c382b590aba9fc3437d88",
+    "reader-inputs-model.json": "372bc5c5927e80f1b5c65b5ba4e461e1688e7e4d2b5eeb5deaee3f42360e6705"
+  },
+  "source_after_sha256": {
+    "check_command_schema_pins.py": "a1bd52fd10cdd31d90013f49fdce1e3c8e1f7156dddc8038d6b2a9b70ee68994",
+    "helper_capture_policy.py": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0",
+    "raw-helper-capture-schema.json": "5bcae3bb78a4586141086c78d66a0ce1d020963b773c382b590aba9fc3437d88",
+    "reader-inputs-model.json": "372bc5c5927e80f1b5c65b5ba4e461e1688e7e4d2b5eeb5deaee3f42360e6705"
+  },
+  "sources_unchanged": true,
+  "policy_and_fixture_contract_pins_checked": true,
+  "actual_FD_qualification": false,
+  "native_execution": false,
+  "release_accepted": false
+}
