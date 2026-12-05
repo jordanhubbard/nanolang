@@ -1,0 +1,21 @@
+"""I replay pure helper caller and preparation composition source/data controls."""
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inodes.')
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+names=['reader_helper_resolutions.py', 'reader_preparation.py', 'reader_inputs.py', 'reader_dependency_resolution.py', 'helper_dependencies.py', 'reader_roots.py', 'reader_admission.py', 'reader_source.py', 'reader_git_tree.py', 'reader_provider.py', 'reader-preparation-model.json', 'reader-preparation-provenance.json', 'reader-source-catalog.json', 'reader-source-provider-sources.json', 'reader-original-product.commit.txt', 'reader-admission-restore-policy.json', 'check_resolution_caller.py', 'resolution-caller-delta.json', 'resolution-caller-before.reader_preparation.py.txt', 'resolution-caller-plan.md']
+def hashes():return {n:sha((B/n).read_bytes()) for n in names}
+before=hashes();runs=[];values=[]
+for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+ argv=[python,'-I','-S','-B']+(['-O'] if opt else [])+[str(B/'check_resolution_caller.py')];start=time.monotonic();out='resolution-caller-'+label+'.stdout.json';err='resolution-caller-'+label+'.stderr.txt'
+ if (B/out).exists() or (B/err).exists():raise RuntimeError('I refuse to overwrite source/model evidence.')
+ done=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=900,check=False);(B/out).write_bytes(done.stdout);(B/err).write_bytes(done.stderr)
+ if done.returncode or done.stderr:raise RuntimeError('I refuse a failed source core model: '+label)
+ value=json.loads(done.stdout)
+ if value['count']!=len(value['checks']) or not all(x['passed'] is True for x in value['checks']):raise RuntimeError('I refuse incomplete source/model controls.')
+ runs.append(dict(label=label,argv=argv,exit_code=done.returncode,count=value['count'],seconds=time.monotonic()-start,stdout=out,stderr=err,stdout_sha256=sha(done.stdout)));values.append(value);print(json.dumps(runs[-1]),flush=True)
+after=hashes()
+if before!=after or not all(x==values[0] for x in values):raise RuntimeError('I refuse changed source or differing model outputs.')
+record=dict(kind='helper_resolution_caller_composition_four_mode_data_controls',runs=runs,total_checks=sum(x['count'] for x in runs),source_sha256=before,sources_unchanged=True,all_four_normalized_outputs_equal=True,source_host_resolution_modeled=True,full_controller_import_executed=False,helper_caller_reported_data_integrated=True,synthetic_helper_observations_only_in_memory=True,composition_FD_modes_accepted=False,full_caller_integrated=False,temporary_FD_models_created=False,composition_optimized_modes_accepted=False,native_execution=False,release_accepted=False)
+(B/'resolution-caller-replay.json').write_text(json.dumps(record,indent=2)+'\n')

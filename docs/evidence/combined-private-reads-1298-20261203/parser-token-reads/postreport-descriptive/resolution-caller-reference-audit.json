@@ -1,0 +1,24 @@
+{
+  "kind": "actual_reference_record_duplication_audit",
+  "stdout_sha256": "daf0feddbe473f2eeedc017cc45bdaf1935f8b6e4526de3f38fc53578285e7f1",
+  "records": [
+    {
+      "producer": "3.15.2",
+      "reference_records": 174,
+      "unique_paths": 148,
+      "new_helper_reference_records": 12,
+      "new_records_repeat_same_role_and_path": true,
+      "unique_path_count_matches_inventory": true
+    },
+    {
+      "producer": "3.12.3",
+      "reference_records": 174,
+      "unique_paths": 148,
+      "new_helper_reference_records": 12,
+      "new_records_repeat_same_role_and_path": true,
+      "unique_path_count_matches_inventory": true
+    }
+  ],
+  "review_wording_correction": "I repeat the same role/path bindings, not differently named roles. Reference record count is not unique file count.",
+  "full_artifact_reference_closure_checked": false
+}

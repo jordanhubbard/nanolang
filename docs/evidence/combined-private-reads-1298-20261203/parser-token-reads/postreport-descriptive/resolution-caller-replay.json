@@ -1,0 +1,106 @@
+{
+  "kind": "helper_resolution_caller_composition_four_mode_data_controls",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_resolution_caller.py"
+      ],
+      "exit_code": 0,
+      "count": 917,
+      "seconds": 54.558922337018885,
+      "stdout": "resolution-caller-315.stdout.json",
+      "stderr": "resolution-caller-315.stderr.txt",
+      "stdout_sha256": "daf0feddbe473f2eeedc017cc45bdaf1935f8b6e4526de3f38fc53578285e7f1"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_resolution_caller.py"
+      ],
+      "exit_code": 0,
+      "count": 917,
+      "seconds": 53.556019441981334,
+      "stdout": "resolution-caller-312.stdout.json",
+      "stderr": "resolution-caller-312.stderr.txt",
+      "stdout_sha256": "daf0feddbe473f2eeedc017cc45bdaf1935f8b6e4526de3f38fc53578285e7f1"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_resolution_caller.py"
+      ],
+      "exit_code": 0,
+      "count": 917,
+      "seconds": 55.49019008199684,
+      "stdout": "resolution-caller-315-opt.stdout.json",
+      "stderr": "resolution-caller-315-opt.stderr.txt",
+      "stdout_sha256": "daf0feddbe473f2eeedc017cc45bdaf1935f8b6e4526de3f38fc53578285e7f1"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_resolution_caller.py"
+      ],
+      "exit_code": 0,
+      "count": 917,
+      "seconds": 53.41111829399597,
+      "stdout": "resolution-caller-312-opt.stdout.json",
+      "stderr": "resolution-caller-312-opt.stderr.txt",
+      "stdout_sha256": "daf0feddbe473f2eeedc017cc45bdaf1935f8b6e4526de3f38fc53578285e7f1"
+    }
+  ],
+  "total_checks": 3668,
+  "source_sha256": {
+    "reader_helper_resolutions.py": "9d6adbfd3c266e0d2e84696a77076c30e96691ea21ef268ef4af9317468eb474",
+    "reader_preparation.py": "9023f79a09a3f712026cf80619ef580a99c9118e1156750b7a07cebc658f0a7f",
+    "reader_inputs.py": "b1f3c66e341554ad1b7fd35b3f7bfbeaef97b3d8fd4f516329e46fa393d992a3",
+    "reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_provider.py": "dcc69069b5fab2634f775c9acc42af2586d4ffeaf48405ec6d40864f99f6c8a4",
+    "reader-preparation-model.json": "7f57ca0cd80519fba1785e9e4f58e36a9ed91d0c947634041a58bc02c8594530",
+    "reader-preparation-provenance.json": "14afb1f65678c6a8d0c419149247895ee103c8f2cab1a86da746c3c7c04044f6",
+    "reader-source-catalog.json": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+    "reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4",
+    "reader-admission-restore-policy.json": "713d143d7b6fbb55ef66d1d05872e7bad62f79c8e0518f2a06bbb6d81f4ddd59",
+    "check_resolution_caller.py": "c153fdb7b0315937fe68fc125ddcd0bd8293c75487a5c21bef8c87321913b23a",
+    "resolution-caller-delta.json": "85587dd6e4626331e95432a2e1af49fce6bccdff5235d384af169fd54187155a",
+    "resolution-caller-before.reader_preparation.py.txt": "b76979867019c8d4f1be7487db549bc5051a0b5ce202063c98d78bf38e94e901",
+    "resolution-caller-plan.md": "a98c6f1c26a912e45e0262e49d01c2daf0f8b2593f1ecc44fdc1d999bbe9c859"
+  },
+  "sources_unchanged": true,
+  "all_four_normalized_outputs_equal": true,
+  "source_host_resolution_modeled": true,
+  "full_controller_import_executed": false,
+  "helper_caller_reported_data_integrated": true,
+  "synthetic_helper_observations_only_in_memory": true,
+  "composition_FD_modes_accepted": false,
+  "full_caller_integrated": false,
+  "temporary_FD_models_created": false,
+  "composition_optimized_modes_accepted": false,
+  "native_execution": false,
+  "release_accepted": false
+}

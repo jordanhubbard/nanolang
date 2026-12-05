@@ -1,0 +1,50 @@
+{
+  "base_commit": "9f06d4cfa0e202f094fbf4e4547346e03598c51f",
+  "archive": "resolution-caller-before.reader_preparation.py.txt",
+  "before_sha256": "b76979867019c8d4f1be7487db549bc5051a0b5ce202063c98d78bf38e94e901",
+  "after_sha256": "9023f79a09a3f712026cf80619ef580a99c9118e1156750b7a07cebc658f0a7f",
+  "new_module": "reader_helper_resolutions.py",
+  "new_module_sha256": "9d6adbfd3c266e0d2e84696a77076c30e96691ea21ef268ef4af9317468eb474",
+  "replacements": [
+    {
+      "before": "import reader_provider as provider\n",
+      "after": "import reader_provider as provider\nimport reader_helper_resolutions as helper_resolutions\n"
+    },
+    {
+      "before": "    partial_composition:bool=True\n",
+      "after": "    helper_resolution_documents:int\n    partial_composition:bool=True\n"
+    },
+    {
+      "before": "def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs):",
+      "after": "def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs):"
+    },
+    {
+      "before": "    r=_typed(admission.verify_restore(a['restore-intent'],restored_raw,s['restoration-policy']),admission.RestorationResult,('reported_policy_relations_match',))",
+      "after": "    h=_typed(helper_resolutions.verify(prepared_raw,documents,index_entries,s['restoration-policy'],a['restore-intent'],a['original-resources'],helper_resolution_inputs),helper_resolutions.Result,('reported_relations_match',))\n    _need(h.prepared_sha256==i.prepared_sha256 and h.inventory_sha256==helper_resolutions._inventory(index_entries) and h.documents==i.dependency_resolution_documents==6 and h.validated_resolution_paths==i.dependency_resolution_paths)\n    r=_typed(admission.verify_restore(a['restore-intent'],restored_raw,s['restoration-policy']),admission.RestorationResult,('reported_policy_relations_match',))"
+    },
+    {
+      "before": "    refs.extend(i.references);paths=",
+      "after": "    refs.extend(i.references);refs.extend(h.references);paths="
+    },
+    {
+      "before": "components=(('inputs',i),('restoration',r)",
+      "after": "components=(('inputs',i),('helper_resolutions',h),('restoration',r)"
+    },
+    {
+      "before": "v.untransported_source_paths,v.producer_python_version)",
+      "after": "v.untransported_source_paths,v.producer_python_version,h.documents)"
+    },
+    {
+      "before": "def verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs):",
+      "after": "def verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs):"
+    },
+    {
+      "before": "_verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs);ok=True",
+      "after": "_verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs);ok=True"
+    },
+    {
+      "before": "h.inventory_sha256==helper_resolutions._inventory(index_entries)",
+      "after": "h.inventory_sha256==_sha(_derived(tuple(sorted(index_entries))))"
+    }
+  ]
+}

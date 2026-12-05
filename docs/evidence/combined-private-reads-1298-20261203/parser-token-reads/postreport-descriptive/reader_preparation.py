@@ -5,6 +5,7 @@ import json
 import reader_inputs as inputs
 import reader_source as source
 import reader_provider as provider
+import reader_helper_resolutions as helper_resolutions
 
 roots=inputs.roots
 admission=inputs.admission
@@ -39,6 +40,7 @@ class Result:
     original_restored_bytes:int
     untransported_source_paths:tuple
     producer_python_version:str
+    helper_resolution_documents:int
     partial_composition:bool=True
     source_content_transport_checked:bool=False
     policy_provenance_authenticated:bool=False
@@ -72,7 +74,7 @@ def _typed(value,kind,true_names):
         if item.type is bool:_need(type(getattr(value,item.name)) is bool and getattr(value,item.name) is (item.name in true_names))
     return value
 
-def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs):
+def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs):
     s=_pairs(source_inputs,SOURCE_NAMES,(source.git_tree.MAX_INPUT,282,source.MAX_JSON,source.MAX_JSON,63328,admission.MAX_JSON))
     p=_pairs(provider_inputs,PROVIDER_NAMES,(provider.ZIP_BYTES,1024**2,1024**2))
     a=_pairs(admission_inputs,ADMISSION_NAMES,(admission.MAX_JSON,)*len(ADMISSION_NAMES))
@@ -94,6 +96,8 @@ def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,a
     source_records=_derived(prepared['source']['sources']);bootstrap_records=_derived(bootstrap['sources']);restored_raw=inputs._encode(prepared['restored'])
     # I call cheap gates first; any refusal prevents every later gate.
     i=_typed(inputs.verify(prepared_raw,documents,index_entries,s['restoration-policy'],a['restore-intent'],a['original-resources']),inputs.Result,('reported_copy_relations_match',))
+    h=_typed(helper_resolutions.verify(prepared_raw,documents,index_entries,s['restoration-policy'],a['restore-intent'],a['original-resources'],helper_resolution_inputs),helper_resolutions.Result,('reported_relations_match',))
+    _need(h.prepared_sha256==i.prepared_sha256 and h.inventory_sha256==_sha(_derived(tuple(sorted(index_entries)))) and h.documents==i.dependency_resolution_documents==6 and h.validated_resolution_paths==i.dependency_resolution_paths)
     r=_typed(admission.verify_restore(a['restore-intent'],restored_raw,s['restoration-policy']),admission.RestorationResult,('reported_policy_relations_match',))
     q=_typed(admission.verify_resources(a['original-resources'],d['resource-admission'],tuple(a[label] for label in admission.LABELS)),admission.ResourceResult,('reported_policy_relations_match',))
     v=_typed(provider.verify(p['zip'],p['metadata'],p['job'],d['bootstrap'],d['provider_custody'],s['catalog'],s['restoration-policy']),provider.Result,('fixed_provider_data_relations_match','fixed_provider_crc_and_hash_streams_checked','provider_fingerprint_relations_checked','reported_Git_source_subset_checked'))
@@ -107,15 +111,15 @@ def _verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,a
     _need(v.original_job_conclusion=='failure' and len(v.members)==1912 and v.reported_git_source_hashes==1394 and v.transported_git_source_files==0 and v.producer_python_version==custody['ast_fingerprint_python_version'])
     _need(v.untransported_source_paths==tuple(sorted(set(bootstrap['sources'])-{'modules/index.json'})))
     _need(i.prepared_sha256==_sha(prepared_raw))
-    refs.extend(i.references);paths=tuple(sorted({row.path for row in refs}));unreferenced=tuple(sorted(set(index)-set(paths)))
+    refs.extend(i.references);refs.extend(h.references);paths=tuple(sorted({row.path for row in refs}));unreferenced=tuple(sorted(set(index)-set(paths)))
     job=prepared['source']['job'];diagnostic=tuple((name,job[name]) for name in ('GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_JOB','GITHUB_SHA','GITHUB_REPOSITORY'))
-    components=(('inputs',i),('restoration',r),('resources',q),('provider',v),('source',g))
+    components=(('inputs',i),('helper_resolutions',h),('restoration',r),('resources',q),('provider',v),('source',g))
     inventory_sha=_sha(_derived(tuple(sorted(index_entries))))
-    return Result(components,tuple(refs),paths,unreferenced,PENDING,len(index),inventory_sha,g.source_records,g.tree_rows,g.root_oid,provider.RUN,provider.JOB,provider.ARTIFACT,v.original_job_conclusion,diagnostic,q.documents,q.refreshes,r.records,r.reported_bytes,v.untransported_source_paths,v.producer_python_version)
+    return Result(components,tuple(refs),paths,unreferenced,PENDING,len(index),inventory_sha,g.source_records,g.tree_rows,g.root_oid,provider.RUN,provider.JOB,provider.ARTIFACT,v.original_job_conclusion,diagnostic,q.documents,q.refreshes,r.records,r.reported_bytes,v.untransported_source_paths,v.producer_python_version,h.documents)
 
-def verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs):
+def verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs):
     ok=False;value=None
-    try:value=_verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs);ok=True
+    try:value=_verify(prepared_raw,documents,index_entries,source_inputs,provider_inputs,admission_inputs,helper_resolution_inputs);ok=True
     except Exception:pass
     if not ok:raise CompositionRefusal('I refuse my preparation reader composition.')
     return value

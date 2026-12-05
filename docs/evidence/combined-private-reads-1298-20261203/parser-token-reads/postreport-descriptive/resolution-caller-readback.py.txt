@@ -1,0 +1,76 @@
+"""I independently bind schema source/replay/review and construct a separate data case."""
+import ast,dataclasses,hashlib,importlib.util,json,os,shlex,subprocess,sys
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=B.parents[4];checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,ok):
+ if not ok:raise RuntimeError('I refuse receipt schema readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+def body(value):return (json.dumps(value,indent=2)+'\n').encode()
+def load(name):
+ spec=importlib.util.spec_from_file_location(name,B/(name+'.py'));m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+script_sha=sha(Path(__file__).read_bytes());check('free evidence inodes',os.statvfs(B).f_favail>1000)
+r=read('resolution-caller-replay.json');values=[]
+check('four exact isolated modes',[(x['label'],x['argv'][0],'-O' in x['argv']) for x in r['runs']]==[('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)])
+for run in r['runs']:
+ raw=(B/run['stdout']).read_bytes();out=json.loads(raw);values.append(out)
+ check('actual output '+run['label'],sha(raw)==run['stdout_sha256'] and (B/run['stderr']).read_bytes()==b'' and run['exit_code']==0)
+ check('exact argv '+run['label'],run['argv'][1:4]==['-I','-S','-B'] and run['argv'][-1]==str(B/'check_resolution_caller.py'))
+ check('all counted controls '+run['label'],out['count']==run['count']==len(out['checks'])==917 and all(x['passed'] is True for x in out['checks']))
+ check('both recorded actual producer variants '+run['label'],[x['producer_python_version'] for x in out['results']]==['3.15.2','3.12.3'] and all(x['helper_resolution_documents']==6 and x['original_provider_conclusion']=='failure' for x in out['results']))
+ check('honest data scope '+run['label'],out['synthetic_helper_observations_only_in_memory'] is True and out['actual_pure_compositions']==2 and all(out[k] is False for k in ('temporary_FD_models_created','composition_FD_modes_accepted','source_host_authenticated','full_controller_import_executed','native_execution','release_accepted')))
+check('identical complete outputs',all(x==values[0] for x in values));check('exact control sum',r['total_checks']==sum(x['count'] for x in values))
+for name,digest in r['source_sha256'].items():check('replayed input unchanged '+name,sha((B/name).read_bytes())==digest)
+prefix='current-postreport-resolution-caller-1298';inv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')['structured_output']
+check('actual restricted review',inv['exit_code']==0 and inv['timed_out'] is False and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+check('actual source/control approval',review['verdict']=='approve' and not any(x['severity']=='blocking' for x in review['findings']))
+check('prompt exact bytes',sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256']);check('review source snapshots equal',inv['source_before_sha256']==inv['source_after_sha256'] and inv['sources_unchanged'] is True)
+for name,digest in inv['source_before_sha256'].items():check('reviewed input unchanged '+name,sha((R/name).read_bytes())==digest)
+delta=read('resolution-caller-delta.json');raw=(B/'reader_preparation.py').read_bytes();before=(B/delta['archive']).read_bytes()
+original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/'reader_preparation.py').relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+check('original Git bytes and source epochs',original==before and sha(before)==delta['before_sha256'] and sha(raw)==delta['after_sha256'])
+inverse=raw.decode()
+for i,row in enumerate(reversed(delta['replacements'])):check('unique inverse '+str(i),inverse.count(row['after'])==1);inverse=inverse.replace(row['after'],row['before'])
+check('full byte inverse',inverse.encode()==before)
+defs={n.name:n for n in ast.parse(raw).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+for n in ast.parse(before).body:
+ if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name not in ('Result','_verify','verify'):check('other reader AST unchanged '+n.name,ast.dump(n,include_attributes=False)==ast.dump(defs[n.name],include_attributes=False))
+check('new caller source hash',sha((B/delta['new_module']).read_bytes())==delta['new_module_sha256'])
+for name in ('reader_git_tree','reader_source','reader_roots','reader_admission','reader_inputs','reader_provider','helper_dependencies','reader_dependency_resolution','reader_helper_resolutions','reader_preparation'):m=load(name)
+model=read('reader-preparation-model.json');root=Path(model['root']);index={p:(row['bytes'],row['sha256']) for p,row in model['files'].items()}
+def captured(path):
+ raw=(root/path).read_bytes();check('independent retained input '+path,(len(raw),sha(raw))==index[path]);return raw
+prepared=json.loads(captured('documents/prepared.json'));pairs=[]
+for helper,row in prepared['helpers'].items():
+ resource=row['argv'][row['argv'].index('-resource-dir')+1];row['compiler_resource_root']=resource;refs={};folder='held-helper' if helper=='owned_held_writer' else 'helpers'
+ for stage,suffix in [('preprocess','before'),('compile','after')]:
+  keys=tuple(sorted(row['dependencies']));words=tuple('/reported-alias/'+helper+'-'+str(n)+'.h' for n in range(len(keys)))
+  raw=('owned-helper: '+' '.join(words)+'\n').encode();value=dict(kind='helper_dependency_resolution',version=1,stage=stage,helper=helper,raw_bytes=len(raw),raw_sha256=sha(raw),source=row['source']['path'],allowed_roots=[prepared['tools']['record']['sdk_resolved'],resource],tokens=[dict(raw=word,resolved=path) for word,path in zip(words,keys)]);receipt=body(value);base='fixed-preparation/'+folder+'/'+helper+'.'+suffix
+  index[base+'.d']=(len(raw),sha(raw));index[base+'.resolution.json']=(len(receipt),sha(receipt));row[stage+'_dep_sha256']=sha(raw)
+  refs[stage]=dict(path=m.inputs.OUTPUT+'/'+base+'.resolution.json',published=True,error=None,temporary_path=m.inputs.PREPARATION+'/'+folder+'/.owned-capture-independent_'+str(len(pairs)),temporary_removed=True,nlink=1,bytes=len(receipt),sha256=sha(receipt),device=1<<110,inode=200+len(pairs));pairs.append((helper+':'+stage,raw,receipt))
+ row['dependency_resolution']=refs
+raw_prepared=body(prepared);index['documents/prepared.json']=(len(raw_prepared),sha(raw_prepared));documents=tuple((n,captured('fixed-preparation/inputs/'+n+'.json')) for n in m.inputs.DOCS)
+source=(('tree',captured('fixed-preparation/inputs/provider-source-tree.txt')),('commit',(B/'reader-original-product.commit.txt').read_bytes()),('catalog',(B/'reader-source-catalog.json').read_bytes()),('bootstrap-policy',(B/'reader-source-provider-sources.json').read_bytes()),('generated-index',captured('fixed-preparation/inputs/generated-index.json')),('restoration-policy',(B/'reader-admission-restore-policy.json').read_bytes()))
+provider=tuple((n,captured('entry-inputs/'+p)) for n,p in [('zip','provider.zip'),('metadata','provider-metadata.json'),('job','provider-job.json')]);admission=(('restore-intent',captured('fixed-preparation/restore-intent.json')),('original-resources',captured('fixed-preparation/admission.json')),*((n,captured('resources/'+n+'/admission.json')) for n in m.admission.LABELS))
+args=(raw_prepared,documents,tuple((p,*v) for p,v in sorted(index.items())),source,provider,admission,tuple(pairs));result=m.verify(*args);helper=dict(result.components)['helper_resolutions']
+check('independent full pure composition with raw aliases',result.helper_resolution_documents==helper.documents==6 and helper.raw_tokens==18 and result.original_source_records==5465 and result.original_tree_rows==678632)
+check('independent actual failed original provider',result.original_provider_conclusion=='failure' and result.original_provider_job==144958147517 and result.producer_python_version=='3.15.2')
+check('independent shared prepared/inventory fingerprints',helper.prepared_sha256==sha(raw_prepared) and helper.inventory_sha256==result.inventory_sha256)
+check('independent reference records are not unique files',len(result.references)==174 and len(result.referenced_paths)==148 and all(ref in dict(result.components)['inputs'].references for ref in helper.references))
+check('independent raw aliases preserved',all(any(t['raw']!=t['resolved'] for t in json.loads(packet[2])['tokens']) for packet in pairs))
+check('independent refs all one inventory',all((row.path,row.bytes,row.sha256) in args[2] for row in result.references) and not result.unreferenced_paths)
+for obj,true in ((result,'partial_composition'),(helper,'reported_relations_match')):
+ for field in dataclasses.fields(obj):
+  if field.type is bool:check('independent authority '+type(obj).__name__+'/'+field.name,getattr(obj,field.name) is (field.name==true))
+# A caller-supplied body with matching updated ref/index but wrong expected SDK still refuses.
+v=json.loads(pairs[0][2]);v['allowed_roots'][0]='/independent-wrong-SDK';changed=body(v);bad_pairs=list(pairs);bad_pairs[0]=(pairs[0][0],pairs[0][1],changed);ref=prepared['helpers']['query_identity']['dependency_resolution']['preprocess'];ref.update(bytes=len(changed),sha256=sha(changed));path='fixed-preparation/helpers/query_identity.before.resolution.json';index[path]=(len(changed),sha(changed));bad_prepared=body(prepared);index['documents/prepared.json']=(len(bad_prepared),sha(bad_prepared));bad_index=tuple((p,*v) for p,v in sorted(index.items()));caught=None
+try:m.helper_resolutions.verify(bad_prepared,documents,bad_index,dict(source)['restoration-policy'],dict(admission)['restore-intent'],dict(admission)['original-resources'],tuple(bad_pairs))
+except m.helper_resolutions.HelperResolutionRefusal as e:caught=e
+check('independent coherent wrong-body expectation refused',caught is not None and caught.args==('I refuse my helper resolution caller correspondence.',) and caught.__cause__ is None and caught.__context__ is None)
+for name in ('reader_inputs.py','reader_dependency_resolution.py','helper_dependencies.py','native_controller.py','reader_roots.py','reader_admission.py','reader_source.py','reader_provider.py','check_reader_preparation.py'):
+ original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/name).relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+ check('existing source/test unchanged '+name,original==(B/name).read_bytes())
+check('Puck unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc');check('readback script stable',sha(Path(__file__).read_bytes())==script_sha)
+record=dict(kind='independent_helper_resolution_caller_composition_readback',count=len(checks),checks=checks,readback_script_sha256=script_sha,replay_sha256=sha((B/'resolution-caller-replay.json').read_bytes()),review_sha256=sha((B/(prefix+'-review.json')).read_bytes()),independent_actual_pure_compositions=1,synthetic_helper_observations_only_in_memory=True,temporary_FD_models_created=False,composition_FD_modes_accepted=False,source_host_authenticated=False,full_controller_import_executed=False,native_execution=False,release_accepted=False)
+(B/'resolution-caller-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))
