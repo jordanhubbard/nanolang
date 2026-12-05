@@ -1,0 +1,18 @@
+{
+  "kind": "test_only_trusted_dependency_function_oracle",
+  "source_commit": "ef57b44263494905908cac8467276ae563060e8c",
+  "original_file": "native_controller.py",
+  "original_file_sha256": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+  "function": "dep_paths",
+  "oracle_file": "reader-helper-resolution-oracle.py.txt",
+  "oracle_source_sha256": "46d73bd9e4eeae6f24da512f6968a4dbf2a0daef794d97a8e2dc5f53d1c6bb85",
+  "ast_sha256_by_actual_python_version": {
+    "3.15.2": "6a995828a47c8042db477d16e93251fb33c80887de4ec445d377e26f5b8e2d94",
+    "3.12.3": "c671b51799c03bb4ffefe284216fcadd9fa334e52f79c4aa981492dca66c255e"
+  },
+  "test_only": true,
+  "source_host_resolution_modeled": true,
+  "artifact_code_executed": false,
+  "native_execution": false,
+  "release_accepted": false
+}

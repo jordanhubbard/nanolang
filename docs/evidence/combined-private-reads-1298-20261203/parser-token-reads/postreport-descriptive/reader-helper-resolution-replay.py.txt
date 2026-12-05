@@ -1,0 +1,23 @@
+"""I replay a source/retained-data audit without creating temporary FD models."""
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inode headroom.')
+sha=lambda b:hashlib.sha256(b).hexdigest()
+names=['reader-helper-resolution-audit.py.txt','native_controller.py','publication.py','reader_inputs.py','reader-preparation-model.json','reader-helper-resolution-plan.md']
+def hashes():return {n:sha((B/n).read_bytes()) for n in names}
+before=hashes();runs=[];values=[]
+for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+ argv=[python,'-I','-S','-B']+(['-O'] if opt else [])+[str(B/'reader-helper-resolution-audit.py.txt')]
+ start=time.monotonic();done=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60,check=False)
+ out='reader-helper-resolution-'+label+'.stdout.json';err='reader-helper-resolution-'+label+'.stderr.txt'
+ if (B/out).exists() or (B/err).exists():raise RuntimeError('I refuse to overwrite audit evidence.')
+ (B/out).write_bytes(done.stdout);(B/err).write_bytes(done.stderr)
+ if done.returncode or done.stderr:raise RuntimeError('I refuse a failed audit replay: '+label)
+ value=json.loads(done.stdout)
+ if value['count']!=len(value['checks']) or not all(c['passed'] is True for c in value['checks']) or value['evidence_free_inodes']<=1000:raise RuntimeError('I refuse incomplete audit controls.')
+ runs.append(dict(label=label,argv=argv,count=value['count'],seconds=time.monotonic()-start,stdout=out,stderr=err,stdout_sha256=sha(done.stdout),exit_code=done.returncode));value.pop('evidence_free_inodes');values.append(value)
+after=hashes()
+if before!=after or not all(v==values[0] for v in values):raise RuntimeError('I refuse changed audit source/data.')
+record=dict(kind='helper_dependency_resolution_source_data_four_mode_replay',runs=runs,total_checks=sum(r['count'] for r in runs),source_sha256=before,sources_unchanged=True,all_four_normalized_outputs_equal=True,temporary_FD_models_created=False,source_host_resolution_modeled=True,native_execution=False,producer_runtime_defect_established=False,independent_full_reader_checked=False,release_accepted=False)
+(B/'reader-helper-resolution-replay.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(record))

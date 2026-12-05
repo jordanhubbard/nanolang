@@ -1,0 +1,713 @@
+{
+  "kind": "independent_helper_resolution_audit_readback",
+  "readback_script_sha256": "c31f9be4572ec631fc261b606eb56136104a51c3ea2cc40fa69edf8f6ed5f968",
+  "count": 169,
+  "checks": [
+    {
+      "name": "evidence inodes",
+      "passed": true
+    },
+    {
+      "name": "four interpreter modes",
+      "passed": true
+    },
+    {
+      "name": "output hash 315",
+      "passed": true
+    },
+    {
+      "name": "successful mode 315",
+      "passed": true
+    },
+    {
+      "name": "actual controls 315",
+      "passed": true
+    },
+    {
+      "name": "reported resolution gap 315",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315 native_alias_failure_demonstrated",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315 producer_runtime_defect_established",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315 actual_symlink_or_SDK_observation",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315 independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315 native_execution",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315 release_accepted",
+      "passed": true
+    },
+    {
+      "name": "same raw token different modeled canonical header 315",
+      "passed": true
+    },
+    {
+      "name": "many-to-one modeled canonical result 315",
+      "passed": true
+    },
+    {
+      "name": "same pinned native producer 315",
+      "passed": true
+    },
+    {
+      "name": "executed audit bytes 315",
+      "passed": true
+    },
+    {
+      "name": "six retained raw records 315",
+      "passed": true
+    },
+    {
+      "name": "output hash 312",
+      "passed": true
+    },
+    {
+      "name": "successful mode 312",
+      "passed": true
+    },
+    {
+      "name": "actual controls 312",
+      "passed": true
+    },
+    {
+      "name": "reported resolution gap 312",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312 native_alias_failure_demonstrated",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312 producer_runtime_defect_established",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312 actual_symlink_or_SDK_observation",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312 independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312 native_execution",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312 release_accepted",
+      "passed": true
+    },
+    {
+      "name": "same raw token different modeled canonical header 312",
+      "passed": true
+    },
+    {
+      "name": "many-to-one modeled canonical result 312",
+      "passed": true
+    },
+    {
+      "name": "same pinned native producer 312",
+      "passed": true
+    },
+    {
+      "name": "executed audit bytes 312",
+      "passed": true
+    },
+    {
+      "name": "six retained raw records 312",
+      "passed": true
+    },
+    {
+      "name": "output hash 315-opt",
+      "passed": true
+    },
+    {
+      "name": "successful mode 315-opt",
+      "passed": true
+    },
+    {
+      "name": "actual controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "reported resolution gap 315-opt",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315-opt native_alias_failure_demonstrated",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315-opt producer_runtime_defect_established",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315-opt actual_symlink_or_SDK_observation",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315-opt independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315-opt native_execution",
+      "passed": true
+    },
+    {
+      "name": "exact limit 315-opt release_accepted",
+      "passed": true
+    },
+    {
+      "name": "same raw token different modeled canonical header 315-opt",
+      "passed": true
+    },
+    {
+      "name": "many-to-one modeled canonical result 315-opt",
+      "passed": true
+    },
+    {
+      "name": "same pinned native producer 315-opt",
+      "passed": true
+    },
+    {
+      "name": "executed audit bytes 315-opt",
+      "passed": true
+    },
+    {
+      "name": "six retained raw records 315-opt",
+      "passed": true
+    },
+    {
+      "name": "output hash 312-opt",
+      "passed": true
+    },
+    {
+      "name": "successful mode 312-opt",
+      "passed": true
+    },
+    {
+      "name": "actual controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "reported resolution gap 312-opt",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312-opt native_alias_failure_demonstrated",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312-opt producer_runtime_defect_established",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312-opt actual_symlink_or_SDK_observation",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312-opt independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312-opt native_execution",
+      "passed": true
+    },
+    {
+      "name": "exact limit 312-opt release_accepted",
+      "passed": true
+    },
+    {
+      "name": "same raw token different modeled canonical header 312-opt",
+      "passed": true
+    },
+    {
+      "name": "many-to-one modeled canonical result 312-opt",
+      "passed": true
+    },
+    {
+      "name": "same pinned native producer 312-opt",
+      "passed": true
+    },
+    {
+      "name": "executed audit bytes 312-opt",
+      "passed": true
+    },
+    {
+      "name": "six retained raw records 312-opt",
+      "passed": true
+    },
+    {
+      "name": "all mode data equal",
+      "passed": true
+    },
+    {
+      "name": "total controls",
+      "passed": true
+    },
+    {
+      "name": "unchanged replay source reader-helper-resolution-audit.py.txt",
+      "passed": true
+    },
+    {
+      "name": "unchanged replay source native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged replay source publication.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged replay source reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged replay source reader-preparation-model.json",
+      "passed": true
+    },
+    {
+      "name": "unchanged replay source reader-helper-resolution-plan.md",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review current-postreport-reader-helper-resolution-1298",
+      "passed": true
+    },
+    {
+      "name": "actual scoped verdict current-postreport-reader-helper-resolution-1298",
+      "passed": true
+    },
+    {
+      "name": "retained first blockers or corrected approval current-postreport-reader-helper-resolution-1298",
+      "passed": true
+    },
+    {
+      "name": "review prompt hash current-postreport-reader-helper-resolution-1298",
+      "passed": true
+    },
+    {
+      "name": "review snapshots unchanged current-postreport-reader-helper-resolution-1298",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-audit.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-replay.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-replay.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-315.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-312.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-315-opt.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-312-opt.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-checkpoint.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-preparation-model.json",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review current-postreport-reader-helper-resolution-v2-1298",
+      "passed": true
+    },
+    {
+      "name": "actual scoped verdict current-postreport-reader-helper-resolution-v2-1298",
+      "passed": true
+    },
+    {
+      "name": "retained first blockers or corrected approval current-postreport-reader-helper-resolution-v2-1298",
+      "passed": true
+    },
+    {
+      "name": "review prompt hash current-postreport-reader-helper-resolution-v2-1298",
+      "passed": true
+    },
+    {
+      "name": "review snapshots unchanged current-postreport-reader-helper-resolution-v2-1298",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-oracle.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-oracle.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-helper-resolution-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-helper-resolution-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-audit.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-replay.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-312.stdout.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-v2-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review current-postreport-reader-helper-resolution-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "actual scoped verdict current-postreport-reader-helper-resolution-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "retained first blockers or corrected approval current-postreport-reader-helper-resolution-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "review prompt hash current-postreport-reader-helper-resolution-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "review snapshots unchanged current-postreport-reader-helper-resolution-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-check.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-replay.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-315.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-312.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-315-opt.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-312-opt.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-readback.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-implementation-notes.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-oracle.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-oracle.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed current bytes current-postreport-reader-helper-resolution-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-helper-resolution-v2-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "producer does strict OS path resolution",
+      "passed": true
+    },
+    {
+      "name": "dep parser has no other OS operations",
+      "passed": true
+    },
+    {
+      "name": "current helper schema independently recovered",
+      "passed": true
+    },
+    {
+      "name": "all ten command directories and labels",
+      "passed": true
+    },
+    {
+      "name": "retained actual raw bytes owned_fixture preprocess",
+      "passed": true
+    },
+    {
+      "name": "recorded projection limit owned_fixture preprocess",
+      "passed": true
+    },
+    {
+      "name": "retained actual raw bytes owned_fixture compile",
+      "passed": true
+    },
+    {
+      "name": "recorded projection limit owned_fixture compile",
+      "passed": true
+    },
+    {
+      "name": "retained actual raw bytes owned_held_writer preprocess",
+      "passed": true
+    },
+    {
+      "name": "recorded projection limit owned_held_writer preprocess",
+      "passed": true
+    },
+    {
+      "name": "retained actual raw bytes owned_held_writer compile",
+      "passed": true
+    },
+    {
+      "name": "recorded projection limit owned_held_writer compile",
+      "passed": true
+    },
+    {
+      "name": "retained actual raw bytes query_identity preprocess",
+      "passed": true
+    },
+    {
+      "name": "recorded projection limit query_identity preprocess",
+      "passed": true
+    },
+    {
+      "name": "retained actual raw bytes query_identity compile",
+      "passed": true
+    },
+    {
+      "name": "recorded projection limit query_identity compile",
+      "passed": true
+    },
+    {
+      "name": "fixture documented modeling",
+      "passed": true
+    },
+    {
+      "name": "worst-ratio UTF8 word",
+      "passed": true
+    },
+    {
+      "name": "row encoding allowance",
+      "passed": true
+    },
+    {
+      "name": "receipt envelope budget",
+      "passed": true
+    },
+    {
+      "name": "v1 prepared reference budget",
+      "passed": true
+    },
+    {
+      "name": "v2 prepared reference and resource-root budget",
+      "passed": true
+    },
+    {
+      "name": "existing producer/reader unchanged native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "existing producer/reader unchanged publication.py",
+      "passed": true
+    },
+    {
+      "name": "existing producer/reader unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "existing producer/reader unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "oracle actual function bytes",
+      "passed": true
+    },
+    {
+      "name": "oracle original source epoch",
+      "passed": true
+    },
+    {
+      "name": "actual interpreter tagged oracle AST 3.15.2",
+      "passed": true
+    },
+    {
+      "name": "actual interpreter tagged oracle AST 3.12.3",
+      "passed": true
+    },
+    {
+      "name": "oracle ASTs not falsely portable",
+      "passed": true
+    },
+    {
+      "name": "four advisory modes",
+      "passed": true
+    },
+    {
+      "name": "advisory actual stdout 315",
+      "passed": true
+    },
+    {
+      "name": "advisory source/model boundary 315",
+      "passed": true
+    },
+    {
+      "name": "advisory actual stdout 312",
+      "passed": true
+    },
+    {
+      "name": "advisory source/model boundary 312",
+      "passed": true
+    },
+    {
+      "name": "advisory actual stdout 315-opt",
+      "passed": true
+    },
+    {
+      "name": "advisory source/model boundary 315-opt",
+      "passed": true
+    },
+    {
+      "name": "advisory actual stdout 312-opt",
+      "passed": true
+    },
+    {
+      "name": "advisory source/model boundary 312-opt",
+      "passed": true
+    },
+    {
+      "name": "advisory mode outputs equal",
+      "passed": true
+    },
+    {
+      "name": "advisory control sum",
+      "passed": true
+    },
+    {
+      "name": "output parameter independently bound",
+      "passed": true
+    },
+    {
+      "name": "Puck source unchanged",
+      "passed": true
+    },
+    {
+      "name": "readback source unchanged",
+      "passed": true
+    }
+  ],
+  "reviews": [
+    {
+      "label": "current-postreport-reader-helper-resolution-1298",
+      "verdict": "changes_requested",
+      "review_sha256": "88992a98a9a513403d0654acc899ca81abbba57323b0c07d592e5177924cb361",
+      "invocation_sha256": "6f083c918b795046011edb630f4686f1cb16691eaa3fed9425c2c22343fe1b81"
+    },
+    {
+      "label": "current-postreport-reader-helper-resolution-v2-1298",
+      "verdict": "approve",
+      "review_sha256": "51c0a61e56fd488053d351754572524631082783200d7818158d29d2763e597d",
+      "invocation_sha256": "5f5b74bd115f163151ad4ea9174e8ef847752ef877c9f43ce6b04c9ea16f059b"
+    },
+    {
+      "label": "current-postreport-reader-helper-resolution-controls-1298",
+      "verdict": "approve",
+      "review_sha256": "8a4fc6d884d07b2a6eec168e1f6cf3a38960a6edd50116da3b7691a52ead756a",
+      "invocation_sha256": "20aa0495c7888a2a537396a73d42e81f6675ec3baf6aeaefb17c796db29c27d9"
+    }
+  ],
+  "prospective_design_approved": true,
+  "implementation_complete": false,
+  "replay_sha256": "23a75ee56519aa3aeea61b36a7aa72603328855d40ec9dbb1967392b3c6bb366",
+  "source_host_resolution_modeled": true,
+  "producer_or_reader_runtime_changed": false,
+  "producer_runtime_defect_established": false,
+  "composition_optimized_modes_accepted": false,
+  "independent_full_reader_checked": false,
+  "native_execution": false,
+  "release_accepted": false
+}

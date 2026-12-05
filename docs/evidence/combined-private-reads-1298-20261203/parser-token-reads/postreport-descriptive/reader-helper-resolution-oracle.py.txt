@@ -1,0 +1,20 @@
+def dep_paths(raw,*,source,allowed_roots):
+    """I parse one fixed-target Clang Make rule, conservatively refusing ambiguity."""
+    require(type(raw) is bytes and 0<len(raw)<=8*1024*1024 and raw.endswith(b'\n') and b'\0' not in raw,
+            'invalid helper dependency bytes')
+    text=raw.decode('utf-8').replace('\\\n',' ')
+    target,separator,tail=text.partition(':')
+    require(separator==':' and target=='owned-helper' and ':' not in tail and not any(c in text for c in '$#'),
+            'an ambiguous helper dependency rule')
+    paths=shlex.split(tail,comments=False,posix=True)
+    require(bool(paths) and len(set(paths))==len(paths),'empty or duplicate helper dependencies')
+    result=[];source=Path(source)
+    for name in paths:
+        path=Path(name)
+        require(path.is_absolute(),'a relative helper dependency')
+        path=path.resolve(strict=True)
+        require(path==source or any(root==path.parent or root in path.parents for root in allowed_roots),
+                'a helper header outside the selected SDK/resource closure')
+        result.append(path)
+    require(source in result,'a dependency rule without its helper source')
+    return sorted(set(result))

@@ -1,0 +1,25 @@
+"""I check an advisory's early-failure claim using the trusted prepare AST only."""
+import ast,hashlib,json,os
+from pathlib import Path
+from types import SimpleNamespace
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inodes.')
+source=(B/'native_controller.py').read_bytes();node=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='prepare')
+checks=[]
+def check(name,value):
+ if not value:raise RuntimeError('I fail my early-prepare advisory check: '+name)
+ checks.append(dict(name=name,passed=True))
+check('output is a required keyword parameter','output' in [a.arg for a in node.args.kwonlyargs] and node.args.kw_defaults[[a.arg for a in node.args.kwonlyargs].index('output')] is None)
+class Primary(RuntimeError):pass
+primary=Primary('modeled first admission refusal');calls=[]
+def admission(*args):calls.append('source-admission');raise primary
+def forbidden(*args,**kwargs):calls.append('forbidden later operation');raise RuntimeError('I forbid a later path/host operation.')
+namespace=dict(admission=SimpleNamespace(SourceAdmission=admission,ROOT='/modeled/source'),os=SimpleNamespace(environ={}),Path=forbidden)
+exec(compile(ast.Module(body=[node],type_ignores=[]),'<trusted-prepare-early-failure-model>','exec'),namespace)
+caught=None
+try:namespace['prepare'](archive='unused',metadata='unused',job='unused',output='/modeled/output')
+except BaseException as error:caught=error
+check('original source primary survives before Path conversion',caught is primary)
+check('no later path or native operation',calls==['source-admission'])
+check('parameter output is recorded without NameError',primary.native_preparation_custody==dict(output='/modeled/output',last_completed_stage=None,active_stage='source-admission',restored=None,nested_restoration=None,product_attempted=False,full_entry_point_must_not_continue=True))
+print(json.dumps(dict(kind='prepare_required_output_advisory_countercheck',count=len(checks),checks=checks,source_sha256=hashlib.sha256(source).hexdigest(),script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),review_advisory_NameError_reproduced=False,source_admission_modeled=True,source_host_filesystem_queries=0,native_execution=False,producer_runtime_defect_established=False,release_accepted=False),sort_keys=True))

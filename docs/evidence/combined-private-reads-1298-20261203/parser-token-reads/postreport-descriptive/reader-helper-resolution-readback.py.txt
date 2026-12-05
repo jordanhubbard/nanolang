@@ -1,0 +1,88 @@
+"""I independently verify my source/data audit and its deliberately limited claims."""
+import ast,hashlib,json,os,subprocess
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=B.parents[4]
+SCRIPT_SHA=hashlib.sha256(Path(__file__).read_bytes()).hexdigest();checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,value):
+ if not value:raise RuntimeError('I refuse helper audit readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+check('evidence inodes',os.statvfs(B).f_favail>1000)
+replay=read('reader-helper-resolution-replay.json');values=[]
+check('four interpreter modes',[x['label'] for x in replay['runs']]==['315','312','315-opt','312-opt'])
+for run in replay['runs']:
+ raw=(B/run['stdout']).read_bytes();value=json.loads(raw)
+ check('output hash '+run['label'],sha(raw)==run['stdout_sha256'])
+ check('successful mode '+run['label'],run['exit_code']==0 and (B/run['stderr']).read_bytes()==b'')
+ check('actual controls '+run['label'],value['count']==len(value['checks'])==run['count'] and all(c['passed'] is True for c in value['checks']))
+ check('reported resolution gap '+run['label'],value['missing_reported_token_resolution_relation'] is True and value['modeled_resolution_only'] is True and value['source_host_filesystem_queries']==0)
+ for name in ('native_alias_failure_demonstrated','producer_runtime_defect_established','actual_symlink_or_SDK_observation','independent_full_reader_checked','native_execution','release_accepted'):check('exact limit '+run['label']+' '+name,value[name] is False)
+ x=value['modeled_counterexample'];raw_tokens=x['raw_utf8'].split(':',1)[1].split()
+ check('same raw token different modeled canonical header '+run['label'],raw_tokens==['/observer/query_identity.c','/SDK/usr/include/current.h'] and x['host_A_resolved_paths']!=x['host_B_resolved_paths'])
+ check('many-to-one modeled canonical result '+run['label'],x['canonical_raw_utf8']!=x['raw_utf8'] and x['host_A_resolved_paths']==x['canonical_resolved_paths'])
+ check('same pinned native producer '+run['label'],value['source_sha256']==sha((B/'native_controller.py').read_bytes()))
+ check('executed audit bytes '+run['label'],value['audit_script_sha256']==sha((B/'reader-helper-resolution-audit.py.txt').read_bytes()))
+ check('six retained raw records '+run['label'],len(value['retained_fixture_depfiles'])==6 and {x['stage'] for x in value['retained_fixture_depfiles']}=={'preprocess','compile'})
+ value.pop('evidence_free_inodes');values.append(value)
+check('all mode data equal',all(v==values[0] for v in values))
+check('total controls',replay['total_checks']==sum(r['count'] for r in replay['runs']))
+for name,digest in replay['source_sha256'].items():check('unchanged replay source '+name,sha((B/name).read_bytes())==digest)
+reviews=[]
+for label,expected in [('current-postreport-reader-helper-resolution-1298','changes_requested'),('current-postreport-reader-helper-resolution-v2-1298','approve'),('current-postreport-reader-helper-resolution-controls-1298','approve')]:
+ inv=read(label+'-invocation.json');review=read(label+'-review.json')
+ check('actual restricted review '+label,inv['exit_code']==0 and inv['timed_out'] is False and inv['restricted'] is True and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+ check('actual scoped verdict '+label,review['structured_output']['verdict']==expected)
+ blockers=[x for x in review['structured_output']['findings'] if x['severity']=='blocking']
+ check('retained first blockers or corrected approval '+label,len(blockers)==(6 if expected=='changes_requested' else 0))
+ check('review prompt hash '+label,sha((B/(label+'-prompt.txt')).read_bytes())==inv['prompt_sha256'])
+ check('review snapshots unchanged '+label,inv['source_before_sha256']==inv['source_after_sha256'] and inv['sources_unchanged'] is True)
+ for name,digest in inv['source_before_sha256'].items():check('reviewed current bytes '+label+' '+name,sha((R/name).read_bytes())==digest)
+ reviews.append(dict(label=label,verdict=expected,review_sha256=sha((B/(label+'-review.json')).read_bytes()),invocation_sha256=sha((B/(label+'-invocation.json')).read_bytes())))
+# I independently inspect the trusted source. I execute no function in this readback.
+tree=ast.parse((B/'native_controller.py').read_bytes());defs={n.name:n for n in tree.body if isinstance(n,ast.FunctionDef)};dep=defs['dep_paths'];build=defs['_build_helpers_for']
+check('producer does strict OS path resolution',any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='resolve' and any(k.arg=='strict' and isinstance(k.value,ast.Constant) and k.value.value is True for k in n.keywords) for n in ast.walk(dep)))
+check('dep parser has no other OS operations',not any(isinstance(n,ast.Name) and n.id in ('open','os','subprocess','exec','eval') for n in ast.walk(dep)))
+record=[n for n in ast.walk(build) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='dict' and any(k.arg=='preprocess_dep_sha256' for k in n.keywords)]
+check('current helper schema independently recovered',len(record)==1 and [k.arg for k in record[0].keywords]==values[0]['helper_record_fields'])
+expected=[]
+for folder,names in [('helpers',['query_identity','owned_fixture']),('held-helper',['owned_held_writer'])]:
+ for name in ['compiler-version','compiler-resources',*(n+s for n in names for s in ['-dependencies','-build'])]:expected.append(dict(directory='fixed-preparation/'+folder+'/'+name,label=name.replace('_','-')))
+check('all ten command directories and labels',values[0]['derived_command_instances']==expected and len(expected)==10)
+model=read('reader-preparation-model.json');root=Path(model['root']);prepared=json.loads((root/'documents/prepared.json').read_bytes())
+for row in values[0]['retained_fixture_depfiles']:
+ body=(root/row['path']).read_bytes();key='preprocess_dep_sha256' if row['stage']=='preprocess' else 'compile_dep_sha256'
+ check('retained actual raw bytes '+row['helper']+' '+row['stage'],sha(body)==row['sha256']==prepared['helpers'][row['helper']][key]==model['files'][row['path']]['sha256'] and len(body)==model['files'][row['path']]['bytes'])
+ check('recorded projection limit '+row['helper']+' '+row['stage'],row['tokens_equal_reported_paths'] is False and row['reported_resolved_paths']==sorted(prepared['helpers'][row['helper']]['dependencies']))
+check('fixture documented modeling',model['source_host_observations_and_original_root_projection_modeled'] is True and model['raw_depfiles_still_contain_private_model_paths'] is True and model['actual_whole_run_or_native_prepare_executed'] is False)
+# UTF-8/path-string JSON expansion and prepared-reference budgets are independently checked.
+word='\u00a0'*2048
+check('worst-ratio UTF8 word',len(word.encode())==4096 and len(json.dumps(word).encode())==12290)
+row=json.dumps(dict(raw=word,resolved=word),indent=2).encode();check('row encoding allowance',len(row)<24832)
+check('receipt envelope budget',1024*24832+65536==25493504<33554432)
+check('v1 prepared reference budget',63017472+6*65536+4096==63414784<67108864)
+check('v2 prepared reference and resource-root budget',63017472+6*65536+3*16384+4096==63463936<67108864)
+for name in ('native_controller.py','publication.py','reader_inputs.py','reader_preparation.py'):
+ relative=str((B/name).relative_to(R));baseline=subprocess.run(['git','show','ef57b44263494905908cac8467276ae563060e8c:'+relative],cwd=R,check=True,stdout=subprocess.PIPE).stdout
+ check('existing producer/reader unchanged '+name,baseline==(B/name).read_bytes())
+oracle=read('reader-helper-resolution-oracle.json');oracle_raw=(B/oracle['oracle_file']).read_bytes()
+check('oracle actual function bytes',(ast.get_source_segment((B/'native_controller.py').read_text(),dep)+'\n').encode()==oracle_raw and sha(oracle_raw)==oracle['oracle_source_sha256'])
+check('oracle original source epoch',oracle['source_commit']=='ef57b44263494905908cac8467276ae563060e8c' and oracle['original_file_sha256']==sha((B/'native_controller.py').read_bytes()) and oracle['test_only'] is True)
+script="import ast,hashlib,json,sys;from pathlib import Path;n=ast.parse(Path(sys.argv[1]).read_bytes()).body[0];print(json.dumps({'version':'.'.join(map(str,sys.version_info[:3])),'ast':hashlib.sha256(ast.dump(n,include_attributes=False).encode()).hexdigest()}))"
+for python in ['/home/linuxbrew/.linuxbrew/bin/python3.15','/bin/python3.12']:
+ result=json.loads(subprocess.run([python,'-I','-S','-B','-c',script,str(B/oracle['oracle_file'])],check=True,stdout=subprocess.PIPE).stdout)
+ check('actual interpreter tagged oracle AST '+result['version'],result['ast']==oracle['ast_sha256_by_actual_python_version'][result['version']])
+check('oracle ASTs not falsely portable',len(set(oracle['ast_sha256_by_actual_python_version'].values()))==2)
+advisory=read('reader-helper-resolution-advisory-replay.json');advisory_values=[]
+check('four advisory modes',[x['label'] for x in advisory['runs']]==['315','312','315-opt','312-opt'])
+for run in advisory['runs']:
+ raw=(B/run['stdout']).read_bytes();value=json.loads(raw);advisory_values.append(value)
+ check('advisory actual stdout '+run['label'],sha(raw)==run['stdout_sha256'] and run['exit_code']==0 and run['count']==value['count']==len(value['checks']) and all(x['passed'] is True for x in value['checks']))
+ check('advisory source/model boundary '+run['label'],value['source_sha256']==sha((B/'native_controller.py').read_bytes()) and value['script_sha256']==sha((B/'reader-helper-resolution-advisory-check.py.txt').read_bytes()) and value['review_advisory_NameError_reproduced'] is False and value['source_host_filesystem_queries']==0 and value['native_execution'] is False and value['producer_runtime_defect_established'] is False)
+check('advisory mode outputs equal',all(x==advisory_values[0] for x in advisory_values))
+check('advisory control sum',advisory['total_checks']==sum(x['count'] for x in advisory['runs']))
+check('output parameter independently bound','output' in [x.arg for x in defs['prepare'].args.kwonlyargs])
+check('Puck source unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+check('readback source unchanged',sha(Path(__file__).read_bytes())==SCRIPT_SHA)
+record=dict(kind='independent_helper_resolution_audit_readback',readback_script_sha256=SCRIPT_SHA,count=len(checks),checks=checks,reviews=reviews,prospective_design_approved=True,implementation_complete=False,replay_sha256=sha((B/'reader-helper-resolution-replay.json').read_bytes()),source_host_resolution_modeled=True,producer_or_reader_runtime_changed=False,producer_runtime_defect_established=False,composition_optimized_modes_accepted=False,independent_full_reader_checked=False,native_execution=False,release_accepted=False)
+(B/'reader-helper-resolution-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))

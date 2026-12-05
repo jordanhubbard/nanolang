@@ -1,0 +1,79 @@
+"""I audit reported dependency resolution using trusted AST and modeled hosts only."""
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path,PurePosixPath
+import shlex
+
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inode headroom.')
+raw=(B/'native_controller.py').read_bytes();tree=ast.parse(raw);nodes={n.name:n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+checks=[]
+def check(name,value):
+ if not value:raise RuntimeError('I fail my helper resolution audit: '+name)
+ checks.append(dict(name=name,passed=True))
+class ModelRefusal(RuntimeError):pass
+def require(value,reason):
+ if not value:raise ModelRefusal(reason)
+class ModelPath(PurePosixPath):
+ mapping={};queries=[]
+ def resolve(self,strict=False):
+  check('modeled resolve strict argument',strict is True)
+  type(self).queries.append(str(self))
+  return type(self)(type(self).mapping[str(self)])
+namespace=dict(Path=ModelPath,require=require,shlex=shlex)
+module=ast.Module(body=[nodes['dep_paths']],type_ignores=[])
+exec(compile(module,'<trusted-dep-paths-with-modeled-resolution>','exec'),namespace)
+SOURCE='/observer/query_identity.c';ALIAS='/SDK/usr/include/current.h';ONE='/SDK/usr/include/one.h';TWO='/SDK/usr/include/two.h'
+RAW=('owned-helper: '+SOURCE+' '+ALIAS+'\n').encode()
+def project(body,mapping):
+ ModelPath.mapping={SOURCE:SOURCE,**mapping};ModelPath.queries=[]
+ result=namespace['dep_paths'](body,source=ModelPath(SOURCE),allowed_roots=[ModelPath('/SDK'),ModelPath('/Compiler/lib/clang/99')])
+ return [str(p) for p in result],list(ModelPath.queries)
+first,q1=project(RAW,{ALIAS:ONE});second,q2=project(RAW,{ALIAS:TWO})
+check('identical raw dependency bytes admit two modeled host resolutions',first!=second and first==sorted([SOURCE,ONE]) and second==sorted([SOURCE,TWO]))
+canonical=('owned-helper: '+SOURCE+' '+ONE+'\n').encode();third,q3=project(canonical,{ONE:ONE})
+check('distinct raw tokens collapse to same returned dependency set',first==third and RAW!=canonical)
+check('raw dependency tokens do not equal canonical metadata keys',set(shlex.split(RAW.decode().partition(':')[2]))!=set(first))
+check('all modeled resolutions queried source and header',q1==q2==[SOURCE,ALIAS] and q3==[SOURCE,ONE])
+# I keep these as parser controls, not actual symlink or host observations.
+for name,bad,mapping in [('missing source',('owned-helper: '+ALIAS+'\n').encode(),{ALIAS:ONE}),('duplicate',('owned-helper: '+SOURCE+' '+ALIAS+' '+ALIAS+'\n').encode(),{ALIAS:ONE}),('relative',('owned-helper: '+SOURCE+' relative.h\n').encode(),{}),('foreign resolution',RAW,{ALIAS:'/Other/header.h'}),('wrong target',RAW.replace(b'owned-helper:',b'other:'),{ALIAS:ONE}),('nul',RAW+b'\0',{ALIAS:ONE})]:
+ caught=None
+ try:project(bad,mapping)
+ except ModelRefusal as error:caught=error
+ check('unchanged producer refuses '+name,caught is not None)
+# The helper record contains canonical snapshots and raw digests, not a token-resolution map.
+build=nodes['_build_helpers_for'];records=[n for n in ast.walk(build) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='dict' and any(k.arg=='preprocess_dep_sha256' for k in n.keywords)]
+check('one producer helper record',len(records)==1)
+keys=tuple(k.arg for k in records[0].keywords)
+check('exact current helper record schema',keys==('path','image','source','dependencies','preprocess_dep_sha256','compile_dep_sha256','argv'))
+check('no raw to resolved token receipt in current helper row',not any('resolution' in key or 'token' in key for key in keys))
+returns=[n for n in ast.walk(nodes['dep_paths']) if isinstance(n,ast.Return)]
+check('dependency API returns resolved paths only',len(returns)==1 and ast.dump(returns[0].value,include_attributes=False)==ast.dump(ast.parse('sorted(set(result))',mode='eval').body,include_attributes=False))
+# I derive command instances from actual wrapper groups and command-call placement.
+loops=[n for n in build.body if isinstance(n,ast.For)]
+check('one helper build loop',len(loops)==1)
+def command_calls(node):return [n for n in ast.walk(node) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='command']
+per_helper=len(command_calls(loops[0]));common=len(command_calls(build))-per_helper
+check('two common and two per-helper commands',(common,per_helper)==(2,2))
+instances=[]
+for wrapper,folder in [('build_helpers','helpers'),('build_held_writer','held-helper')]:
+ calls=[n for n in ast.walk(nodes[wrapper]) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='_build_helpers_for']
+ check('one helper wrapper call '+wrapper,len(calls)==1)
+ groups=[k.value for k in calls[0].keywords if k.arg=='names'];names=ast.literal_eval(groups[0])
+ for name in ('compiler-version','compiler-resources',*(item+suffix for item in names for suffix in ('-dependencies','-build'))):instances.append(dict(directory='fixed-preparation/'+folder+'/'+name,label=name.replace('_','-')))
+check('ten distinct preparation command directories',len(instances)==10 and len({x['directory'] for x in instances})==10)
+check('receipt byte bound',1024*24832+65536==25493504 and 25493504<32*1024**2)
+check('expanded prepared byte bound',63017472+6*65536+4096==63414784 and 63414784<64*1024**2)
+# I inspect the already retained fixture as bytes; its documented JSON projection remains modeled.
+model=json.loads((B/'reader-preparation-model.json').read_bytes());root=Path(model['root']);prepared=json.loads((root/'documents/prepared.json').read_bytes());fixture=[]
+for helper,row in sorted(prepared['helpers'].items()):
+ for stage,key,suffix in [('preprocess','preprocess_dep_sha256','before'),('compile','compile_dep_sha256','after')]:
+  folder='held-helper' if helper=='owned_held_writer' else 'helpers';path='fixed-preparation/'+folder+'/'+helper+'.'+suffix+'.d';body=(root/path).read_bytes();digest=hashlib.sha256(body).hexdigest();tokens=shlex.split(body.decode('utf-8').replace('\\\n',' ').partition(':')[2],comments=False,posix=True)
+  check('retained raw depfile digest '+helper+' '+stage,digest==row[key]==model['files'][path]['sha256'])
+  fixture.append(dict(helper=helper,stage=stage,path=path,sha256=digest,raw_tokens=tokens,reported_resolved_paths=sorted(row['dependencies']),tokens_equal_reported_paths=set(tokens)==set(row['dependencies'])))
+check('six actual retained depfile byte records',len(fixture)==6)
+check('fixture explicitly retains modeled path projection limits',model['source_host_observations_and_original_root_projection_modeled'] is True and model['raw_depfiles_still_contain_private_model_paths'] is True)
+record=dict(kind='source_bound_helper_dependency_resolution_audit',source_sha256=hashlib.sha256(raw).hexdigest(),audit_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),count=len(checks),checks=checks,modeled_counterexample=dict(raw_utf8=RAW.decode(),host_A_resolved_paths=first,host_B_resolved_paths=second,canonical_raw_utf8=canonical.decode(),canonical_resolved_paths=third),helper_record_fields=keys,derived_command_instances=instances,retained_fixture_depfiles=fixture,modeled_resolution_only=True,source_host_filesystem_queries=0,missing_reported_token_resolution_relation=True,native_alias_failure_demonstrated=False,producer_runtime_defect_established=False,actual_symlink_or_SDK_observation=False,independent_full_reader_checked=False,native_execution=False,release_accepted=False,evidence_free_inodes=os.statvfs(B).f_favail)
+print(json.dumps(record,sort_keys=True))

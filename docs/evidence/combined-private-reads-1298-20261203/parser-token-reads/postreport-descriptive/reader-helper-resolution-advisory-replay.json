@@ -1,0 +1,69 @@
+{
+  "kind": "early_prepare_advisory_four_mode_countercheck",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-check.py.txt"
+      ],
+      "stdout": "reader-helper-resolution-advisory-315.json",
+      "stdout_sha256": "c49601ba778d9cfadefcf0f91737dbd847d0796cc12f77db546df93f55552714",
+      "exit_code": 0,
+      "count": 4
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-check.py.txt"
+      ],
+      "stdout": "reader-helper-resolution-advisory-312.json",
+      "stdout_sha256": "c49601ba778d9cfadefcf0f91737dbd847d0796cc12f77db546df93f55552714",
+      "exit_code": 0,
+      "count": 4
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-check.py.txt"
+      ],
+      "stdout": "reader-helper-resolution-advisory-315-opt.json",
+      "stdout_sha256": "c49601ba778d9cfadefcf0f91737dbd847d0796cc12f77db546df93f55552714",
+      "exit_code": 0,
+      "count": 4
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-advisory-check.py.txt"
+      ],
+      "stdout": "reader-helper-resolution-advisory-312-opt.json",
+      "stdout_sha256": "c49601ba778d9cfadefcf0f91737dbd847d0796cc12f77db546df93f55552714",
+      "exit_code": 0,
+      "count": 4
+    }
+  ],
+  "total_checks": 16,
+  "all_four_outputs_equal": true,
+  "review_advisory_NameError_reproduced": false,
+  "runtime_changed": false,
+  "native_execution": false,
+  "release_accepted": false
+}
