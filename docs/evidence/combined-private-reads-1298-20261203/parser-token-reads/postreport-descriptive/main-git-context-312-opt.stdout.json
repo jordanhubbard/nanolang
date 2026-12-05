@@ -1,0 +1,17 @@
+{
+  "kind": "main_git_context_source_data_controls",
+  "mode": "optimized-admission-refusal-only",
+  "count": 1,
+  "controls": [
+    {
+      "name": "optimized bootstrap prevents context exact type",
+      "passed": true
+    }
+  ],
+  "host_job_environment_and_commands_modeled": true,
+  "real_pipe_IO": true,
+  "actual_Git_command": false,
+  "native_product_or_helper": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

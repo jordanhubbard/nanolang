@@ -1,0 +1,581 @@
+{
+  "kind": "main_git_context_source_data_controls",
+  "mode": "isolated-source-data-with-real-pipes-and-modeled-commands",
+  "count": 142,
+  "controls": [
+    {
+      "name": "new module absent legacy inventory",
+      "passed": true
+    },
+    {
+      "name": "new module passes verified AST scan",
+      "passed": true
+    },
+    {
+      "name": "separate enlarged graph preserves legacy pins",
+      "passed": true
+    },
+    {
+      "name": "valueless and multiline triples stay opaque",
+      "passed": true
+    },
+    {
+      "name": "empty effective config allowed",
+      "passed": true
+    },
+    {
+      "name": "parser unterminated exact type",
+      "passed": true
+    },
+    {
+      "name": "parser wrong triplets exact type",
+      "passed": true
+    },
+    {
+      "name": "parser command scope exact type",
+      "passed": true
+    },
+    {
+      "name": "parser stdin origin exact type",
+      "passed": true
+    },
+    {
+      "name": "parser empty path exact type",
+      "passed": true
+    },
+    {
+      "name": "parser quoted path exact type",
+      "passed": true
+    },
+    {
+      "name": "parser empty opaque field exact type",
+      "passed": true
+    },
+    {
+      "name": "parser non UTF8 exact type",
+      "passed": true
+    },
+    {
+      "name": "parser newline path exact type",
+      "passed": true
+    },
+    {
+      "name": "4096 rows admitted",
+      "passed": true
+    },
+    {
+      "name": "4097 rows refuse exact type",
+      "passed": true
+    },
+    {
+      "name": "4097 rows refuse exact reason",
+      "passed": true
+    },
+    {
+      "name": "exact8MiB parser bound",
+      "passed": true
+    },
+    {
+      "name": "8MiB plus1 parser refuses exact type",
+      "passed": true
+    },
+    {
+      "name": "8MiB plus1 parser refuses exact reason",
+      "passed": true
+    },
+    {
+      "name": "initial evidence exports no marker",
+      "passed": true
+    },
+    {
+      "name": "initial evidence exports no path prefixes",
+      "passed": true
+    },
+    {
+      "name": "initial evidence exact public keys",
+      "passed": true
+    },
+    {
+      "name": "initial evidence exact origin keys",
+      "passed": true
+    },
+    {
+      "name": "initial evidence only closed JSON data",
+      "passed": true
+    },
+    {
+      "name": "initial two owned queries",
+      "passed": true
+    },
+    {
+      "name": "private captures cleared only on normal completion",
+      "passed": true
+    },
+    {
+      "name": "context has no public attribute dictionary",
+      "passed": true
+    },
+    {
+      "name": "private key not exported",
+      "passed": true
+    },
+    {
+      "name": "verify retains exact baseline",
+      "passed": true
+    },
+    {
+      "name": "verification consumes one fresh capture",
+      "passed": true
+    },
+    {
+      "name": "fixed argv cwd environment timeout",
+      "passed": true
+    },
+    {
+      "name": "all native claims remain false",
+      "passed": true
+    },
+    {
+      "name": "changed effective config cannot advance exact type",
+      "passed": true
+    },
+    {
+      "name": "ordinary wrapper contains no private fields",
+      "passed": true
+    },
+    {
+      "name": "traceback contains no secret",
+      "passed": true
+    },
+    {
+      "name": "failed context cannot query again exact type",
+      "passed": true
+    },
+    {
+      "name": "failed context cannot export evidence exact type",
+      "passed": true
+    },
+    {
+      "name": "failure latch starts no later command",
+      "passed": true
+    },
+    {
+      "name": "late refusal capture retained privately",
+      "passed": true
+    },
+    {
+      "name": "data-only module cannot execute exact type",
+      "passed": true
+    },
+    {
+      "name": "second core instance refused exact type",
+      "passed": true
+    },
+    {
+      "name": "ambiguous core starts no command",
+      "passed": true
+    },
+    {
+      "name": "initial failure stderr exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches stderr",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture stderr",
+      "passed": true
+    },
+    {
+      "name": "no private attributes on refusal stderr",
+      "passed": true
+    },
+    {
+      "name": "rendered refusal is private stderr",
+      "passed": true
+    },
+    {
+      "name": "initial failure divergence exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches divergence",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture divergence",
+      "passed": true
+    },
+    {
+      "name": "no private attributes on refusal divergence",
+      "passed": true
+    },
+    {
+      "name": "rendered refusal is private divergence",
+      "passed": true
+    },
+    {
+      "name": "initial failure unknown-file exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches unknown-file",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture unknown-file",
+      "passed": true
+    },
+    {
+      "name": "no private attributes on refusal unknown-file",
+      "passed": true
+    },
+    {
+      "name": "rendered refusal is private unknown-file",
+      "passed": true
+    },
+    {
+      "name": "validation precedes first unlink",
+      "passed": true
+    },
+    {
+      "name": "initial failure symlink-stream exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches symlink-stream",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture symlink-stream",
+      "passed": true
+    },
+    {
+      "name": "no private attributes on refusal symlink-stream",
+      "passed": true
+    },
+    {
+      "name": "rendered refusal is private symlink-stream",
+      "passed": true
+    },
+    {
+      "name": "initial failure replace-capture exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches replace-capture",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture replace-capture",
+      "passed": true
+    },
+    {
+      "name": "no private attributes on refusal replace-capture",
+      "passed": true
+    },
+    {
+      "name": "rendered refusal is private replace-capture",
+      "passed": true
+    },
+    {
+      "name": "initial failure ordinary exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches ordinary",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture ordinary",
+      "passed": true
+    },
+    {
+      "name": "no private attributes on refusal ordinary",
+      "passed": true
+    },
+    {
+      "name": "rendered refusal is private ordinary",
+      "passed": true
+    },
+    {
+      "name": "ordinary original held in context only",
+      "passed": true
+    },
+    {
+      "name": "initial failure cancel exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches cancel",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture cancel",
+      "passed": true
+    },
+    {
+      "name": "BaseException preserved exactly cancel",
+      "passed": true
+    },
+    {
+      "name": "initial failure unclosed exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches unclosed",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture unclosed",
+      "passed": true
+    },
+    {
+      "name": "BaseException preserved exactly unclosed",
+      "passed": true
+    },
+    {
+      "name": "verified fatal walker finds owner",
+      "passed": true
+    },
+    {
+      "name": "initial failure env-change exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches env-change",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture env-change",
+      "passed": true
+    },
+    {
+      "name": "no private attributes on refusal env-change",
+      "passed": true
+    },
+    {
+      "name": "rendered refusal is private env-change",
+      "passed": true
+    },
+    {
+      "name": "initial failure origin-change exact type",
+      "passed": true
+    },
+    {
+      "name": "failed operation latches origin-change",
+      "passed": true
+    },
+    {
+      "name": "failure deletes no capture origin-change",
+      "passed": true
+    },
+    {
+      "name": "no private attributes on refusal origin-change",
+      "passed": true
+    },
+    {
+      "name": "rendered refusal is private origin-change",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure home exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command home",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure root exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command root",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure job exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command job",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure git-env exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command git-env",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure parent-symlink exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command parent-symlink",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure parent-missing exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command parent-missing",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure parent-mode exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command parent-mode",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure parent-in-root exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command parent-in-root",
+      "passed": true
+    },
+    {
+      "name": "pre-command failure parent-in-bundle exact type",
+      "passed": true
+    },
+    {
+      "name": "bad preflight starts no command parent-in-bundle",
+      "passed": true
+    },
+    {
+      "name": "unsafe origin hardlink exact type",
+      "passed": true
+    },
+    {
+      "name": "unsafe origin symlink exact type",
+      "passed": true
+    },
+    {
+      "name": "unsafe origin directory exact type",
+      "passed": true
+    },
+    {
+      "name": "unsafe origin fifo exact type",
+      "passed": true
+    },
+    {
+      "name": "unsafe origin oversize exact type",
+      "passed": true
+    },
+    {
+      "name": "changed origin replace exact type",
+      "passed": true
+    },
+    {
+      "name": "changed origin comments exact type",
+      "passed": true
+    },
+    {
+      "name": "changed origin mode exact type",
+      "passed": true
+    },
+    {
+      "name": "empty effective config has no origins",
+      "passed": true
+    },
+    {
+      "name": "empty-capable origin read",
+      "passed": true
+    },
+    {
+      "name": "parent alias mapping is bound",
+      "passed": true
+    },
+    {
+      "name": "64 canonical origins admitted",
+      "passed": true
+    },
+    {
+      "name": "65 canonical origins refused exact type",
+      "passed": true
+    },
+    {
+      "name": "8MiB through owned pipe capture",
+      "passed": true
+    },
+    {
+      "name": "foreign same-name controller refused exact type",
+      "passed": true
+    },
+    {
+      "name": "foreign controller starts no query",
+      "passed": true
+    },
+    {
+      "name": "suppressed context wrapper stays private exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal walker crosses suppressed private contexts",
+      "passed": true
+    },
+    {
+      "name": "suppressed wrapper exports no original fields",
+      "passed": true
+    },
+    {
+      "name": "changed facts home-mode exact type",
+      "passed": true
+    },
+    {
+      "name": "changed facts refuse before query home-mode",
+      "passed": true
+    },
+    {
+      "name": "changed facts root-mode exact type",
+      "passed": true
+    },
+    {
+      "name": "changed facts refuse before query root-mode",
+      "passed": true
+    },
+    {
+      "name": "changed facts tool exact type",
+      "passed": true
+    },
+    {
+      "name": "changed facts refuse before query tool",
+      "passed": true
+    },
+    {
+      "name": "partial deletion refuses exact type",
+      "passed": true
+    },
+    {
+      "name": "partial deletion latches and retains pending",
+      "passed": true
+    },
+    {
+      "name": "partial deletion hides original",
+      "passed": true
+    },
+    {
+      "name": "fatal survives descriptor close failure exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal identity survives descriptor close failure",
+      "passed": true
+    }
+  ],
+  "host_job_environment_and_commands_modeled": true,
+  "real_pipe_IO": true,
+  "actual_Git_command": false,
+  "native_product_or_helper": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

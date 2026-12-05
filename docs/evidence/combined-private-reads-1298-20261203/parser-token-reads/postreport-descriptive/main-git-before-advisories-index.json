@@ -1,0 +1,67 @@
+{
+  "main_git_context.py": {
+    "retained_as": "main-git-before-advisories.main_git_context.py.txt",
+    "bytes": 17693,
+    "sha256": "2308c410443109e5f4c8a4863b853b8257e588a3a6e4755df86959798e5a4fce"
+  },
+  "check_main_git_context.py": {
+    "retained_as": "main-git-before-advisories.check_main_git_context.py.txt",
+    "bytes": 21475,
+    "sha256": "9608d7e0fe0a73f4498bf823663e2ee23be002fab7f7745ed8e65e1f326d06b9"
+  },
+  "main-git-context-replay.json": {
+    "retained_as": "main-git-before-advisories.main-git-context-replay.json.txt",
+    "bytes": 2768,
+    "sha256": "b5d49085c5d3dfb2e37d38024a69f466f9966b1d5d7424ea5ee3586084059236"
+  },
+  "main-git-context-source-verification.json": {
+    "retained_as": "main-git-before-advisories.main-git-context-source-verification.json.txt",
+    "bytes": 18493,
+    "sha256": "d5796ca019461f3686b44ed0e53b11d62795baf5cb2a74b0cb20b7d0dd57d7b1"
+  },
+  "main-git-context-315.stdout.json": {
+    "retained_as": "main-git-before-advisories.main-git-context-315.stdout.json.txt",
+    "bytes": 13020,
+    "sha256": "0c46b302c82ef9995dbb481dca43b9070b1f8466e6f677a2dfbf626151800c21"
+  },
+  "main-git-context-315.stderr.txt": {
+    "retained_as": "main-git-before-advisories.main-git-context-315.stderr.txt.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "main-git-context-312.stdout.json": {
+    "retained_as": "main-git-before-advisories.main-git-context-312.stdout.json.txt",
+    "bytes": 13020,
+    "sha256": "0c46b302c82ef9995dbb481dca43b9070b1f8466e6f677a2dfbf626151800c21"
+  },
+  "main-git-context-312.stderr.txt": {
+    "retained_as": "main-git-before-advisories.main-git-context-312.stderr.txt.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "main-git-context-315-opt.stdout.json": {
+    "retained_as": "main-git-before-advisories.main-git-context-315-opt.stdout.json.txt",
+    "bytes": 439,
+    "sha256": "8e11a6efd82ba800cfe49ee9a765b5201162e56bab80b9bce279c9844693bcec"
+  },
+  "main-git-context-315-opt.stderr.txt": {
+    "retained_as": "main-git-before-advisories.main-git-context-315-opt.stderr.txt.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "main-git-context-312-opt.stdout.json": {
+    "retained_as": "main-git-before-advisories.main-git-context-312-opt.stdout.json.txt",
+    "bytes": 439,
+    "sha256": "8e11a6efd82ba800cfe49ee9a765b5201162e56bab80b9bce279c9844693bcec"
+  },
+  "main-git-context-312-opt.stderr.txt": {
+    "retained_as": "main-git-before-advisories.main-git-context-312-opt.stderr.txt.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "main-git-context-clarifications.md": {
+    "retained_as": "main-git-before-advisories.main-git-context-clarifications.md.txt",
+    "bytes": 4228,
+    "sha256": "8e24d4a6ec62796ad61ac349b059693c813b789df8e1088db1da21173802dac3"
+  }
+}

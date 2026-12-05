@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py", line 258, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py", line 252, in main
+    success_controls();failure_controls();origin_controls();mode='isolated-source-data-with-real-pipes-and-modeled-commands'
+                       ~~~~~~~~~~~~~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py", line 192, in failure_controls
+    error=refuse('initial failure '+fault,lambda:g.GitContext.__init__(context,f.bundle,f.core),expected)
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py", line 36, in refuse
+    raise RuntimeError('I lose my Git-context refusal: '+name)
+RuntimeError: I lose my Git-context refusal: initial failure origin-change

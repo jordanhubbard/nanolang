@@ -1,0 +1,24 @@
+{
+  "kind": "future_public_git_projection_collection_contract",
+  "implemented_packet_collector": false,
+  "public_source": "GitContext.evidence() or successful GitContext.verify() closed return only",
+  "excluded_named_developer_receipts": [
+    "main-git-format-probe.json",
+    "main-git-owned-capture-probe.json",
+    "main-git-context-replay.json",
+    "main-git-context-source-verification.json",
+    "main-git-context-checkpoint.json"
+  ],
+  "excluded_categories": [
+    "all RUNNER_TEMP/private Git capture directories and their contents",
+    "raw config keys/values/paths and command stdout/stderr/results/manifests/storage",
+    "context slots including _key/_pending/_baseline/_failure_pair",
+    "exception objects, arbitrary exception attributes and cause/context traceback graphs",
+    "developer probe/replay/source/review/history receipts"
+  ],
+  "separate_whole_source_bundle_retention_still_required": true,
+  "collection_confirmation_open": true,
+  "native": false,
+  "whole_main": false,
+  "release": false
+}

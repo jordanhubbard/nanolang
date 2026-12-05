@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py", line 315, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py", line 309, in main
+    success_controls();failure_controls();origin_controls();additional_controls();mode='isolated-source-data-with-real-pipes-and-modeled-commands'
+                                                            ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py", line 264, in additional_controls
+    try:f.g.GitContext.__init__(context,f.bundle,f.core)
+        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py", line 157, in __init__
+    self._operation(self._initialize)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py", line 173, in _operation
+    raise refusal from None
+verified_main_git_context.GitContextRefusal: I refuse my effective Git configuration context.

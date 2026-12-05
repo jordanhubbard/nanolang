@@ -1,0 +1,81 @@
+{
+  "kind": "main_git_context_source_data_replay",
+  "at": "2026-12-05T00:29:25.726693+00:00",
+  "source_sha256": {
+    "main_git_context.py": "2308c410443109e5f4c8a4863b853b8257e588a3a6e4755df86959798e5a4fce",
+    "check_main_git_context.py": "9608d7e0fe0a73f4498bf823663e2ee23be002fab7f7745ed8e65e1f326d06b9"
+  },
+  "sources_unchanged": true,
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py"
+      ],
+      "seconds": 9.553414217982208,
+      "exit_code": 0,
+      "count": 142,
+      "mode": "isolated-source-data-with-real-pipes-and-modeled-commands",
+      "stdout_sha256": "0c46b302c82ef9995dbb481dca43b9070b1f8466e6f677a2dfbf626151800c21",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py"
+      ],
+      "seconds": 7.793533560005017,
+      "exit_code": 0,
+      "count": 142,
+      "mode": "isolated-source-data-with-real-pipes-and-modeled-commands",
+      "stdout_sha256": "0c46b302c82ef9995dbb481dca43b9070b1f8466e6f677a2dfbf626151800c21",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py"
+      ],
+      "seconds": 0.19229378100135364,
+      "exit_code": 0,
+      "count": 1,
+      "mode": "optimized-admission-refusal-only",
+      "stdout_sha256": "8e11a6efd82ba800cfe49ee9a765b5201162e56bab80b9bce279c9844693bcec",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py"
+      ],
+      "seconds": 0.3439829830022063,
+      "exit_code": 0,
+      "count": 1,
+      "mode": "optimized-admission-refusal-only",
+      "stdout_sha256": "8e11a6efd82ba800cfe49ee9a765b5201162e56bab80b9bce279c9844693bcec",
+      "stderr_bytes": 0
+    }
+  ],
+  "total_checks": 286,
+  "native": false,
+  "whole_main": false,
+  "release": false
+}

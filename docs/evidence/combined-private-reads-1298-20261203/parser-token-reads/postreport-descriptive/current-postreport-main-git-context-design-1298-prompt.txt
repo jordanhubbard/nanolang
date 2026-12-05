@@ -1,0 +1,9 @@
+Review main-git-context-plan.md DESIGN before new runtime source. Read docs/PERSONA.md and relevant source. Maininspection: partialreader isreport-only, HOME/systemGitconfig custody isexplicitremainingmainpreparationgate. AddnewmoduleonlytoobserveeffectiveGitconfigwithactualenvunchangedandreadonlyfixedownedcommandabsoluteGit--no-pagerconfigNULscope/origin. Rawkeys/values/originsmaycontaincredentials, private0700RUNNER_TEMPcaptureoutsideproduct/bundle, NOTpublished; publiconlyopaquehashes/counts/scopes/fstatids. Successfulclosedprivatecapturesdeletedonlyafterparse/snapshot; failedownedcaptureprivatepathretainedandrawexceptionsneverprinted; directBaseException/fatalunchangedforbootstrap. Producingoriginfileboundednofollowregular1linkroot/userowner/nongroupworldwrite/stablemetadata; parentaliasesallowedbutmappingbound, finalsymlinkrefuses. Initialtwoqueriesaroundcensusmustmatch, laterverifyrequeriesactualenv/root/HOME/job/host/Gittoolandfiles. Completeknowninventory/transitivedataunusedemptyconfigs/semanticGitpolicy/shimtoolclosure andhostattestationremainexplicitLIMITS, notactualfullmainorreader. NoexistingruntimeCproductinverseschanges/all55commitments/3paths5.1/Puck/deadlinespreserved. No nativehelper/product/Cbuild/preprocess/hosted/workflow may beapprovedorexecuted. Read/Glob/Grep ONLY, no shell/execution/edits/MCP/network/delegation/nestedagents. Identifyconcreteprivacy/ownership/readback/designblockersbeforeimplementation. Filesunder docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/:
+main-git-context-plan.md
+observer_bootstrap.py
+native_controller.py
+native_admission.py
+product_controller.py
+controller_owner.py
+observer_file.py
+guard_commands.py

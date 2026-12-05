@@ -1,0 +1,82 @@
+{
+  "kind": "main_git_context_final_independent_readback",
+  "review_kind": "current-postreport-main-git-context-implementation-fixed-1298",
+  "verdict": {
+    "verdict": "approve",
+    "findings": [
+      {
+        "severity": "advisory",
+        "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py:157-160",
+        "problem": "GitContext.__init__ is an ordinary public method. Calling it again on an existing instance resets _failed, _pending, _baseline and _key, so the failure latch can be cleared by deliberate misuse. The tests call __init__ on __new__ instances, so this is outside what the model exercises. It needs a caller bug and gives no way to forge evidence, because a re-init performs fresh observations. It can still orphan the pending private capture directories.",
+        "requested_change": "Have the future main construct each context once and discard it after any failure. Optionally refuse __init__ when _ready or _pending is already set. No change to this source is required for approval."
+      },
+      {
+        "severity": "advisory",
+        "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py:169-178",
+        "problem": "After the first failure, a later call (evidence() or verify()) fails in _guard on 'a failed Git context'. _operation then overwrites _failure_pair with that latch refusal, so the original causal pair is lost. The control 'fresh census causal reason' reads _failure_pair immediately after the first failure, so it does not catch this. The loss only affects private diagnostics. The BaseException identity that the fatal walker needs is unaffected.",
+        "requested_change": "Keep the first _failure_pair and set it only when it is None. If you leave it as is, say in the contract that _failure_pair is last-failure-only."
+      },
+      {
+        "severity": "advisory",
+        "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py:199-220",
+        "problem": "_origin checks the owner and mode of the config file only. It does not check the owner or writability of the directories above it. This is consistent with the stated trust limits (same-UID adversaries are not claimed, the collector is trusted, and parent aliases are allowed). A writable ancestor directory could swap files between the identity rechecks, and the recheck can only catch changes it observes.",
+        "requested_change": "Keep this recorded as an explicit non-claim in the future-main gates. Do not add a host attestation to close it."
+      },
+      {
+        "severity": "advisory",
+        "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_main_git_context.py:342-351",
+        "problem": "The private-parent foreign-UID control patches os.stat for the exact inode. It refuses in _facts, before any capture is created. The same custody check in _Capture.__init__ and _Capture.check is not isolated by that control, because _facts always refuses first. The source is correct as written, and the control matches the clarification's wording of 'exact-inode private-parent controls'.",
+        "requested_change": "Optionally add an isolated fault that changes the parent UID or mode after _facts and before the capture is created, or between the queries and the clear. This does not block approval."
+      },
+      {
+        "severity": "advisory",
+        "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main-git-format-probe.json:15",
+        "problem": "The probe receipt's stdout_hex decodes to a path under /home/jkh/.local/share/... in the developer's temp directory. The clarification already declares it developer evidence outside the closed public Git projection. The public-projection tooling therefore has to exclude it explicitly. The /home/ and BASE path scans in assert_private test only GitContext.evidence() and cannot catch it.",
+        "requested_change": "Add the probe, replay and source-verification receipts to the evidence exclusion list for the public Git projection, and confirm that exclusion when the future packet is collected."
+      },
+      {
+        "severity": "advisory",
+        "file": "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main-git-context-replay.json",
+        "problem": "The replay's recorded source hashes and the source-verification hashes agree, and both give the same 158 checks. I could not recompute the SHA-256 or byte sizes, because I am limited to Read, Glob and Grep and cannot execute. I also did not independently reconcile the 318 total, which is 158+158+1+1 as stated. Receipt consistency is therefore checked by reading, not by recomputation.",
+        "requested_change": "Have the native-gate or packet collector recompute the hashes of main_git_context.py and check_main_git_context.py before closing."
+      }
+    ],
+    "scope": "I read docs/PERSONA.md, the current main_git_context.py (297 lines), check_main_git_context.py (367 lines), main-git-context-clarifications.md, main-git-context-replay.json, main-git-context-source-verification.json, main-git-context-315.stdout.json (count 158 and the four prior-advisory controls) and main-git-format-probe.json. I used Read, Glob and Grep only. I ran nothing, did not recompute hashes, and did not re-read the earlier design reviews, plans v2/v3 or the before-advisories archive.\n\nI found no blocking code defects. The four prior advisories are addressed:\n\n- **Post-census / fresh-recheck controls:** the controls run on both init and verify, with exact-reason checks.\n- **Alias-metadata reason:** the exact reason 'changed Git aliases during census' is checked in isolation.\n- **Foreign UID:** both the exact-inode origin control and the private-parent control are present.\n- **NUL count and SCOPES:** the NUL count is bounded before split, and SCOPES is a shared byte constant.\n\nThe properties the source and controls establish:\n\n- **Exceptions:** ordinary exceptions become a fieldless GitContextRefusal with `from None`. A direct BaseException passes through with its identity intact, and the fatal walker still reaches it.\n- **Failure latch:** the context latches on any non-completion.\n- **Public evidence:** it is a closed typed dict with no keys, values, paths or stream hashes.\n- **Private directories:** cleanup validates the exact tree and byte readback before the first unlink, and refuses on any change.\n- **Origin files:** they have bounded size and count, and are rechecked for identity.\n- **Race coverage:** the changed-fact and changed-origin races are tested.\n\nThe trust limits (trusted collector, only files that produce options, no same-UID adversary, no authenticated host attestation) are stated in the code and clarification, and I accept them as documented.",
+    "remaining_native_gates": [
+      "No actual Git run through the owner and no Darwin/arm64 behaviour: host, job, environment and Popen are modeled, so Darwin Git format and native operation are unqualified",
+      "Future main must wrap every public operation in bootstrap.call_owned_stage and retain the whole 89-file external bundle",
+      "Future main must discard failed contexts without logging private traceback state, serializing exceptions, or reading _failure_pair, _pending or private captures",
+      "Collection of the future public packet must exclude the private capture directories and the developer-only probe receipt",
+      "Fixed main orchestration is open",
+      "Tool, SDK and resource admission is open",
+      "Independent full reader is open",
+      "Native controls and helper/actual-exit qualification are open",
+      "Workflow installation is open",
+      "Whole-main review and release acceptance are open",
+      "Hash and byte-size recomputation of the two new sources by the collector is open",
+      "A native run must confirm that /usr/bin/git on the target accepts the fixed argv and produces the observed NUL-triple format"
+    ]
+  },
+  "review_inputs_checked": 20,
+  "reviewed_bytes_unchanged": true,
+  "source_receipt_read_only_match": true,
+  "checks": 318,
+  "normal_checks_each": 158,
+  "optimized_refusals_each": 1,
+  "normal_control_outputs_identical": true,
+  "stderr_empty": true,
+  "source_sha256": {
+    "main_git_context.py": "c9a9478bf0be5918ac67a30c6564ea21830a5c1ce12690b46c66ed90b23beb51",
+    "check_main_git_context.py": "a178995f474d6480881bdc811ecd1c21e96fe36706a096ec31c89c9f389f882e"
+  },
+  "all_prior_inputs_unchanged": true,
+  "prior_approved_history_checked": true,
+  "prior_test_ASTs_preserved": true,
+  "exact_runtime_delta_checked": true,
+  "original_product_pin": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "cached_origin_main_at_source_receipt": "82c0f4f8097bfe41f4fc64f8f887865a43d85fa4",
+  "puck_unchanged": true,
+  "native": false,
+  "whole_main": false,
+  "release": false
+}

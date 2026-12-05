@@ -1,0 +1,17 @@
+{
+  "kind": "owned_git_query_shape_real_pipes_modeled_process",
+  "tree": [
+    "capture",
+    "capture/git-config.stderr",
+    "capture/git-config.stdout",
+    "manifest.json"
+  ],
+  "owner_closed": true,
+  "owner_finalization_complete": true,
+  "interrupted": false,
+  "restoration_errors": [],
+  "stdout_exact": true,
+  "stderr_empty": true,
+  "native_execution": false,
+  "actual_Git_execution": false
+}
