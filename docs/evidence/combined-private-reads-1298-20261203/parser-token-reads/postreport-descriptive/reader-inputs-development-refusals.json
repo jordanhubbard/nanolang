@@ -1,0 +1,10 @@
+[
+  {
+    "kind": "authored_control_target_correction",
+    "checker_before_sha256": "0dd2708d5a7572a9fc631c645fbe0b8f8137cc52f6f66c56bfd9118903111006",
+    "failed_control": "source field environment_sha256 refusal",
+    "reason": "A different valid reported environment SHA, changed coherently in both copies, is permitted unauthenticated data. I replace this invalid refusal expectation with malformed SHA and a paired coherent-valid-shift pass.",
+    "runtime_changed": false,
+    "native_execution": false
+  }
+]

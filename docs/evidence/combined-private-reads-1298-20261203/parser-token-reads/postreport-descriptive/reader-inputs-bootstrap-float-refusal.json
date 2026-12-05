@@ -1,0 +1,29 @@
+{
+  "kind": "actual_original_bootstrap_float_refusal",
+  "reader_before_sha256": "bf38bd0f05b3bd41eff4b1ba9a0579c520a46b0a0bccd9f02a0e26dfd8c1787f",
+  "bootstrap_bytes": 159675,
+  "bootstrap_sha256": "031ad984074e3508466fbbf8ab277d4e08cefc2b091de7a91777d6a4482045e7",
+  "float_fields": [
+    "steps.0.elapsed_seconds",
+    "steps.1.elapsed_seconds",
+    "steps.2.elapsed_seconds",
+    "steps.3.elapsed_seconds",
+    "steps.4.elapsed_seconds",
+    "steps.5.elapsed_seconds",
+    "steps.6.elapsed_seconds",
+    "steps.7.elapsed_seconds",
+    "steps.8.elapsed_seconds",
+    "steps.9.elapsed_seconds",
+    "steps.10.elapsed_seconds",
+    "steps.11.elapsed_seconds",
+    "steps.12.elapsed_seconds",
+    "steps.13.elapsed_seconds",
+    "steps.14.elapsed_seconds",
+    "steps.15.elapsed_seconds",
+    "steps.16.elapsed_seconds"
+  ],
+  "exception": "reader_roots._Invalid from integer-only parse_float hook",
+  "original_provider_pins_unchanged": true,
+  "native_execution": false,
+  "release_accepted": false
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "model_AST_location_refusal",
+  "generator_sha256": "86ef118da51e582643cc35ae96d112c955a1172defd1027c0ffedb5f74f53030",
+  "exception": "AttributeError",
+  "message": "Assign object has no attribute body",
+  "cause": "I selected prepare.body[1] as a Try instead of locating the actual Try node.",
+  "temporary_model_scope_closed": true,
+  "retained_model_published": false,
+  "native_execution": false,
+  "release_accepted": false
+}

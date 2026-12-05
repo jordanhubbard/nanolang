@@ -1,0 +1,116 @@
+"""I retain actual preparation serializers over explicit nonnative FD models."""
+import ast,contextlib,copy,hashlib,importlib.util,io,json,os,shutil,sys,tempfile,types,zipfile
+from pathlib import Path
+from unittest.mock import patch
+if not __debug__ or sys.flags.optimize:raise RuntimeError('I require unoptimized producer models.')
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';V=Path('/home/jkh/.local/share/fleet-migration/puck-volume')
+if not os.path.ismount('/dev/shm') or not os.path.ismount(V) or os.statvfs(B).f_favail<=1000:raise RuntimeError('I require mounted model storage and free evidence inodes.')
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def encode(value):return (json.dumps(value,indent=2)+'\n').encode()
+def load(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+fixture=load('trusted_preparation_model_tests',B/'check_native_controller.py');n=fixture.n
+mach=fixture.mach
+frozen_raw=(B/'native_controller.py').read_bytes();frozen_tree=ast.parse(frozen_raw)
+shapes={}
+for node in ast.walk(frozen_tree):
+ if isinstance(node,ast.FunctionDef) and node.name in ('prepared_unchanged','verify','evidence','retain_inputs'):
+  for ret in ast.walk(node):
+   if isinstance(ret,ast.Return) and isinstance(ret.value,ast.Call) and isinstance(ret.value.func,ast.Name) and ret.value.func.id=='dict':shapes[node.name+':'+str(node.lineno)]=[k.arg for k in ret.value.keywords]
+policy=json.loads((B/'reader-admission-restore-policy.json').read_bytes());catalog=json.loads((B/'reader-source-catalog.json').read_bytes())['sources'];sources={k:{f:v for f,v in row.items() if f!='mode'} for k,row in catalog.items()}
+source_tree=(V/'nanolang-reader-data-1298-20261205/original-product-source-tree.txt').read_bytes()
+if len(source_tree)!=118559218 or sha(source_tree)!='54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4':raise RuntimeError('I refuse changed source-tree bytes.')
+zip_raw=(V/'nanolang/parser-caller-original-run-47308684183/15830416017.zip').read_bytes()
+if len(zip_raw)!=73993603 or sha(zip_raw)!=policy['provider_zip_sha256']:raise RuntimeError('I refuse changed provider ZIP bytes.')
+with zipfile.ZipFile(io.BytesIO(zip_raw)) as provider:
+ markers=[p for p in provider.namelist() if p.endswith('/bin/nanoc_bootstrap.json')]
+ if len(markers)!=1:raise RuntimeError('I refuse ambiguous provider bootstrap data.')
+ prefix=markers[0][:-len('bin/nanoc_bootstrap.json')];bootstrap=json.loads(provider.read(markers[0]));members={row['path']:provider.read(prefix+row['path']) for row in policy['entries']}
+for row in policy['entries']:
+ if len(members[row['path']])!=row['bytes'] or sha(members[row['path']])!=row['sha256']:raise RuntimeError('I refuse changed original member.')
+provider_raw=(B/'provider_binding.py').read_bytes();provider_tree=ast.parse(provider_raw)
+read_node=next(node for node in ast.walk(provider_tree) if isinstance(node,ast.FunctionDef) and node.name=='read')
+return_node=next(node for node in read_node.body if isinstance(node,ast.Return));custody_call=next(k.value for k in return_node.value.keywords if k.arg=='custody')
+provider_model=types.SimpleNamespace(_function_ast_sha256='b'*64,_function_source_sha256='c'*64)
+custody_env=dict(PRODUCT=policy['product'],RUN=policy['provider_run'],JOB=policy['provider_job'],ARTIFACT=policy['provider_artifact'],ROOT=Path(policy['source_root']),ZIP_BYTES=policy['provider_zip_bytes'],ZIP_SHA=policy['provider_zip_sha256'],CONTROLLER_SHA='16d9ce82fb716a60c736e33a7c239ee947d010289db6b3bf702a0fbd0240768a',GUARD_SHA='889be5cbbe7fcbdfd05a40dac7076f6f88413f5c253c3f5e205d41972391259b',sys=sys,self=provider_model)
+custody=eval(compile(ast.Expression(body=custody_call),'trusted-provider-custody-return','eval',optimize=0),custody_env)
+payload=dict(images={p[4:]:raw for p,raw in members.items() if p.startswith('bin/')},hosts={p:raw for p,raw in members.items() if p!='modules/index.json' and not p.startswith('bin/')},generated_index=members['modules/index.json'],source_tree=source_tree,bootstrap=bootstrap,custody=custody)
+admission_model=json.loads((B/'reader-admission-model.json').read_bytes());aroot=Path(admission_model['root']);resource_raw=(aroot/'resource-original.json').read_bytes();restored_value=json.loads((aroot/'restored.json').read_bytes());intent_raw=(aroot/'intent.json').read_bytes()
+public=V/'nanolang-reader-inputs-model-1298-20261205';private=V/'nanolang-reader-inputs-private-model-1298-20261205'
+if public.exists() or private.exists():raise RuntimeError('I refuse to overwrite retained model data.')
+commands=[]
+with tempfile.TemporaryDirectory(prefix='prepared-input-producer-',dir='/dev/shm') as directory:
+ root=Path(directory)/'source';root.mkdir(mode=0o700);f=fixture.tool_fixture(root)
+ # I arrange actual same-file tool dedup and identical bytes across role namespaces.
+ f.paths['ld']=str(f.compiler.parent/'ld');(f.sdk/'header.h').write_bytes(Path(f.paths['make']).read_bytes())
+ source=f.source;source.job=dict(GITHUB_RUN_ID='99999999999',GITHUB_RUN_ATTEMPT='1',GITHUB_JOB='modeled_future_diagnostic',GITHUB_SHA='d'*40,GITHUB_REPOSITORY='jordanhubbard/nanolang')
+ source.host=dict(system='Darwin',machine='arm64',kernel_release='modeled release',kernel_version='modeled kernel',macos_version='modeled version');source.environment_sha256='e'*64;source.source_tree_sha256=sha(source_tree)
+ # Toolchain init needs only the selector source entry, then the complete original snapshot is restored.
+ selector_sources=source.sources
+ source.evidence=lambda:n.admission.SourceAdmission.evidence(source)
+ source.unchanged=lambda:source.evidence()
+ original_snapshot=n.product.tool_snapshot
+ def tool_snapshot(path):return original_snapshot(f.sample if path==Path('/usr/bin/sample') else path)
+ with patch.dict(n.os.environ,f.environment,clear=True),patch.object(n.shutil,'which',lambda name,**kwargs:f.paths.get(name)),patch.object(n.product,'tool_snapshot',tool_snapshot):
+  tools=n.Toolchain(source);source.sources=sources
+  output=root/'.test_output/postreport-descriptive-native/fixed-preparation';output.mkdir(parents=True,mode=0o700)
+  observer=n.snapshots(n.observer_paths())
+  def command(directory,label,argv,*,cwd,environment,**kwargs):
+   commands.append(dict(label=label,argv=list(argv),native_execution=False))
+   if '--version' in argv:return dict(stdout=tools.record['version'].encode(),stderr=b'')
+   if '-print-resource-dir' in argv:return dict(stdout=(str(f.resource)+'\n').encode(),stderr=b'')
+   depfile=Path(argv[argv.index('-MF')+1]);source_path=next(Path(x) for x in argv if x.endswith('.c'))
+   depfile.write_text('owned-helper: '+str(source_path)+' '+str(f.sdk/'header.h')+' '+str(f.resource/'resource.h')+'\n')
+   if '-o' in argv:
+    target=Path(argv[argv.index('-o')+1]);target.write_bytes(bytes(mach.fixture()));target.chmod(0o700)
+   return dict(stdout=b'',stderr=b'')
+  with patch.object(n,'owned_command',command):
+   helpers=n.build_helpers(source,tools,output/'helpers',observer=observer)
+   helpers.update(n.build_held_writer(source,tools,output/'held-helper',observer=observer))
+  retained=n.retain_inputs(source,tools,payload,helpers,observer,output/'inputs',resource_raw=resource_raw)
+  # I execute exactly prepare's publication/insertion tail, preserving its AST.
+  prepare=next(x for x in frozen_tree.body if isinstance(x,ast.FunctionDef) and x.name=='prepare')
+  tail=[x for x in prepare.body[1].body if 443<=x.lineno<=446]
+  if len(tail)!=6:raise RuntimeError(('I refuse a changed prepare tail.',len(tail)))
+  tail_space=dict(admission_raw=resource_raw,publication=n.publication,output=output,retained=retained,json=json,product=n.product)
+  exec(compile(ast.Module(body=tail,type_ignores=[]),'trusted-prepare-resource-publication-tail','exec',optimize=0),tail_space)
+  restored=types.SimpleNamespace(verify=lambda:copy.deepcopy(restored_value))
+  context=dict(source=source,toolchain=tools,restored=restored,observer=observer,helpers=helpers,retained=retained)
+  prepared=n.prepared_unchanged(context)
+  expected=set(shapes['prepared_unchanged:459'])
+  if set(prepared)!=expected:raise RuntimeError('I refuse changed prepared return keys.')
+  source_node=next(x for x in ast.walk(ast.parse((B/'native_admission.py').read_bytes())) if isinstance(x,ast.FunctionDef) and x.name=='evidence')
+  source_call=source_node.body[0].value
+  if set(prepared['source'])!={k.arg for k in source_call.keywords}:raise RuntimeError('I refuse changed source evidence keys.')
+  tool_call=next(x.value for x in next(x for x in ast.walk(frozen_tree) if isinstance(x,ast.ClassDef) and x.name=='Toolchain').body[-1].body if isinstance(x,ast.Return))
+  if set(prepared['tools'])!={k.arg for k in tool_call.keywords}:raise RuntimeError('I refuse changed tool verify keys.')
+  (output/'restore-intent.json').write_bytes(intent_raw);(output/'admission.json').write_bytes(resource_raw)
+  runroot=output.parent;(runroot/'documents').mkdir(mode=0o700);(runroot/'documents/prepared.json').write_bytes(encode(prepared))
+  shutil.copytree(runroot,private)
+  shutil.copytree(runroot,public)
+  literal_root=str(root);source_root=policy['source_root']
+  def project(value):
+   if type(value) is str:return value.replace(literal_root,source_root)
+   if type(value) is dict:return {project(k):project(v) for k,v in value.items()}
+   if type(value) is list:return [project(x) for x in value]
+   return value
+  # I model path data only. Retained source/tool/header/image/depfile bytes remain unchanged.
+  documents=('roles','bootstrap','provider_custody','selected_toolchain','source_custody','resource-admission')
+  for name in documents:
+   path=public/'fixed-preparation/inputs'/(name+'.json');path.write_bytes(encode(project(json.loads(path.read_bytes()))))
+  (public/'documents/prepared.json').write_bytes(encode(project(prepared)))
+  # New copies are ordinary reader files; their custody is verified separately from reported source identities.
+  for retained_root in (public,private):
+   for path in retained_root.rglob('*'):
+    if path.is_dir():path.chmod(0o700)
+    elif path.is_file():path.chmod(0o600)
+  def inventory(folder):return {str(p.relative_to(folder)):dict(bytes=p.stat().st_size,sha256=sha(p.read_bytes())) for p in sorted(folder.rglob('*')) if p.is_file()}
+  marker=dict(kind='actual_preparation_serializers_with_explicit_nonnative_models',root=str(public),private_root=str(private),private_source_root=literal_root,projected_source_root=source_root,public_source_paths_modeled=True,retained_binary_and_depfile_bytes_not_rewritten=True,
+   actual_methods=['SourceAdmission.evidence','Toolchain.__init__','Toolchain.verify','_build_helpers_for','retain_inputs','RestoredFiles.install/evidence/verify','publication.publish/readback','observer_file.snapshot','prepared_unchanged'],
+   modeled_guards=['SourceAdmission.unchanged: explicit modeled source/job/host state','shutil.which: fixture path table','sample snapshot: fixture sampler file','owned_command: version/resources strings and depfile/synthetic Mach-O bytes only','original RestoredFiles.verify: earlier explicit original-root reported identity model','provider custody function fingerprint values: modeled b/c digests'],
+   actual_prepare_resource_tail_AST=True,prepare_tail_nodes=len(tail),prepare_tail_source_sha256=sha('\n'.join(ast.get_source_segment(frozen_raw.decode(),x) for x in tail).encode()),
+   source_records=len(sources),observer_files=len(observer),helpers=len(helpers),roles=len(retained['roles']),retained_files=len(retained['files'].records),
+   producer_return_dict_keys=shapes,producer_sources_sha256={name:sha((B/name).read_bytes()) for name in ('native_controller.py','native_admission.py','provider_binding.py','observer_file.py','publication.py','check_native_controller.py')},
+   generator_sha256=sha(Path(__file__).read_bytes()),commands=commands,files=inventory(public),private_files=inventory(private),native_product_or_helper_execution=False,native_compilation_or_preprocessing=False,full_preparation_semantics_checked=False,independent_full_reader_checked=False,release_accepted=False)
+  (B/'reader-inputs-model.json').write_bytes(encode(marker));(B/'reader-inputs-model-generator.py.txt').write_bytes(Path(__file__).read_bytes())
+  print(json.dumps({k:v for k,v in marker.items() if k not in ('files','private_files','commands','producer_return_dict_keys')}))
