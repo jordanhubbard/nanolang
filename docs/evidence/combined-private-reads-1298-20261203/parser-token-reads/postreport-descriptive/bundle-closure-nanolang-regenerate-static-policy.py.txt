@@ -1,0 +1,51 @@
+import ast,hashlib,json,pprint
+from pathlib import Path
+b=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+p=json.loads((b/'bundle-closure-before-review.bundle-closure-policy.json.txt').read_bytes())
+code={k for k,v in p['files'].items() if v['role']=='code'};trusted={'observer_entry.py','observer_bootstrap.py'}
+old={(r['file'],r['line'],r['column']):r for r in p['sites']}
+helpers={'controller_io.py':('_load','filename'),'exit_window.py':('load','filename'),'forced_sampler.py':('load','file'),'held_writer.py':('load','file'),'native_controller.py':('load','file'),'process_pump.py':('sibling','filename'),'product_controller.py':('load','filename'),'sample_report.py':('_load','filename')}
+loaders={'spec_from_file_location','load','_load','sibling'}
+reads={'open','read','read_bytes','read_text','readline','readlines','readinto','snapshot','absolute_snapshot','verified_bytes','file','stat','lstat','fstat','statvfs','fstatvfs','listdir','scandir','readlink','resolve','exists','is_file','is_dir','is_symlink','access','read_descriptor','tool_snapshot','_initial_snapshot','lexists','iterdir','glob','rglob','ZipFile','fdopen','read1','readinto1','peek','fopen','walk','fwalk'}
+bound=[r['name'] for r in p['boundaries']];rows=[]
+for f in sorted(code|trusted):
+ tree=ast.parse((b/f).read_bytes());helper=helpers.get(f)
+ for node in sorted((n for n in ast.walk(tree) if isinstance(n,ast.Call)),key=lambda n:(n.lineno,n.col_offset)):
+  method=node.func.id if isinstance(node.func,ast.Name) else node.func.attr if isinstance(node.func,ast.Attribute) else None
+  if method not in loaders|reads:continue
+  literals=sorted({c.value for c in ast.walk(node) if isinstance(c,ast.Constant) and type(c.value) is str});targets=[];dispatch=None
+  if method=='spec_from_file_location':
+   path=node.args[1];leaf=path.right if isinstance(path,ast.BinOp) else path.args[0]
+   if isinstance(leaf,ast.Constant):targets=[leaf.value]
+   else:assert helper and leaf.id==helper[1];dispatch=f+'::'+helper[0]
+  elif method in loaders:
+   if f=='observer_bootstrap.py' and len(node.args)==1:targets=['native_controller.py']
+   else:
+    assert isinstance(node.args[1],ast.Constant);targets=[node.args[1].value]
+    if helper and isinstance(node.func,ast.Name) and method==helper[0]:dispatch=f+'::'+helper[0]
+    elif f=='controller_owner.py' and method=='_load':dispatch='controller_io.py::_load'
+  previous=old.get((f,node.lineno,node.col_offset));domain=previous['domain'] if previous else 'external'
+  if method in loaders:domain='bundle-code' if targets else 'loader-dispatch'
+  if f in trusted:domain='trusted';boundary=bound[0]
+  elif domain in ('bundle-code','loader-dispatch'):boundary=bound[6]
+  elif domain=='bundle-data':boundary=bound[5]
+  elif f=='verify-exit-origin-binding.py' and method in ('read_bytes','is_file','is_symlink','file'):domain='bundle-data';boundary=bound[5]
+  elif f=='native_admission.py' and method=='read_bytes' or f=='native_controller.py' and node.lineno==261:boundary=bound[1]
+  elif f=='provider_binding.py':boundary=bound[3]
+  elif f=='native_controller.py' and node.lineno in (253,261,292,307,325,328,636,637,671,678,811,856,1100,1206,1314,1426) or method in ('resolve','statvfs'):boundary=bound[2]
+  else:boundary=bound[4]
+  note={'bundle-code':'I bind the exact literal path argument to a local code role.','loader-dispatch':'I bind this exact parameterized helper to its enumerated literal callers.','bundle-data':'I retain this bound design/source input; ordinary data reads remain unhooked.','trusted':'I retain this externally trusted entry/bootstrap site; the flat manifest does not establish launcher trust.','external':'I retain this '+boundary+' boundary for whole-main review; this static inventory does not close it.'}[domain]
+  rows.append(dict(file=f,line=node.lineno,column=node.col_offset,method=method,literals=literals,targets=targets,dispatch=dispatch,ast_sha256=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest(),domain=domain,boundary=boundary,note=note))
+dispatches=[]
+for f,(helper,param) in sorted(helpers.items()):
+ key=f+'::'+helper;definitions=[r for r in rows if r['dispatch']==key and not r['targets']];callers=[r for r in rows if r['dispatch']==key and r['targets']];assert len(definitions)==1 and callers
+ d=definitions[0];dispatches.append(dict(helper=key,parameter=param,site=[d['file'],d['line'],d['column']],callers=[[r['file'],r['line'],r['column'],r['targets'][0]] for r in callers]))
+p['sites']=rows;p['dispatches']=dispatches
+(b/'bundle-closure-policy.json').write_text(json.dumps(p,sort_keys=True,indent=2)+'\n')
+classification=[[r['file'],r['line'],r['column'],r['domain'],r['boundary']] for r in rows]
+h=hashlib.sha256((json.dumps(classification,sort_keys=True,indent=2,ensure_ascii=True,allow_nan=False)+'\n').encode()).hexdigest()
+q=b/'build_observer_inventory.py';s=q.read_text().replace('PENDING_CLASSIFICATION',h);q.write_text(s)
+groups={}
+for r in rows:groups.setdefault(r['domain']+'|'+r['boundary'],[]).append((r['file'],r['line'],r['column']))
+(b/'bundle-closure-classification-table.py.txt').write_text('CLASSIFICATION_GROUPS='+pprint.pformat(groups,width=120,sort_dicts=True)+'\n')
+print('sites',len(rows),'classification',h,'domain/boundary counts',{k:len(v) for k,v in groups.items()})

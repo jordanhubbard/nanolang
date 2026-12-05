@@ -1,0 +1,10 @@
+Review my bundle-closure-plan.md for #1298. Read the listed plan/source/audits using Read/Glob/Grep only. Return approve/reject with blocking findings in structured_output. This is a design review before code edits; no execution/native/import/workflow permission. Do not demand native acceptance for this source-only prerequisite, but reject any incomplete claimed closure or weakened scanner/source policy. The old scanner pins selector AST line207; source-only audit demonstrates same hashes at264. Inspect proposed inventory policy, classification and test design for whole-main use. Preserve all original scope and qualification gates. No tools beyond Read/Glob/Grep; no nested agents, commands, edits or network.
+Inputs:
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/bundle-closure-plan.md
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/bundle-closure-original-audit.json
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/bootstrap-entry-before-import-audit.json
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-baseline-input-audit.json

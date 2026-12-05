@@ -1,0 +1,571 @@
+"""I assemble a static package inventory; I grant no execution approval."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+
+MAX_FILES=512
+MAX_FILE=16*1024**2
+MAX_TOTAL=128*1024**2
+MAX_MANIFEST=1024**2
+ROOTS=('main_git_context.py','native_controller.py','observer_run.py')
+TRUSTED=('observer_bootstrap.py','observer_entry.py')
+LOADERS=frozenset(('spec_from_file_location','load','_load','sibling'))
+READS=frozenset(('open','read','read_bytes','read_text','readline','readlines','readinto',
+    'snapshot','absolute_snapshot','verified_bytes','file','stat','lstat','fstat','statvfs',
+    'fstatvfs','listdir','scandir','readlink','resolve','exists','is_file','is_dir','is_symlink',
+    'access','read_descriptor','tool_snapshot','_initial_snapshot','lexists','iterdir','glob','rglob',
+    'ZipFile','fdopen','read1','readinto1','peek','fopen','walk','fwalk','which'))
+DOMAINS=('bundle-code','bundle-data','loader-dispatch','external','trusted')
+HELPERS={
+    'controller_io.py':('_load','filename'),'exit_window.py':('load','filename'),
+    'forced_sampler.py':('load','file'),'held_writer.py':('load','file'),
+    'native_controller.py':('load','file'),'process_pump.py':('sibling','filename'),
+    'product_controller.py':('load','filename'),'sample_report.py':('_load','filename')}
+CLASSIFICATION_SHA='9f16b1fb69409b2fc78568f2d1d8b0573fc42e6eca17f68a0ccae3ca0e4906db'
+BOUNDARIES=('externally-trusted-entry-bootstrap-python-stdlib',
+    'repo-root-selector-provider-guard-and-other-admitted-source',
+    'SDK-tools-dependencies-and-host-files','provider-entry-inputs',
+    'output-artifacts-and-live-private-Git-configuration',
+    'unhooked-bundle-data-reads','native-import-binding',
+    'normal-owner-closure-and-latched-interrupt-exit','whole-main-native-security-release')
+
+PRIMITIVE_PREFIXES=('argparse.',
+ 'ast.',
+ 'contextlib.',
+ 'copy.',
+ 'errno.',
+ 'functools.',
+ 'hashlib.',
+ 'importlib.',
+ 'io.',
+ 'json.',
+ 'os.',
+ 'pathlib.',
+ 'platform.',
+ 're.',
+ 'select.',
+ 'selectors.',
+ 'shlex.',
+ 'shutil.',
+ 'signal.',
+ 'stat.',
+ 'struct.',
+ 'subprocess.',
+ 'sys.',
+ 'tempfile.',
+ 'threading.',
+ 'time.',
+ 'types.',
+ 'uuid.',
+ 'zipfile.',
+ 'glob.',
+ 'fcntl.',
+ 'mmap.',
+ 'Path(',
+ 'Path.')
+PRIMITIVE_EXCLUSIONS={'Path': 'I exclude this lexical path/encoding operation from the read grammar; nested filesystem calls are enumerated '
+         'separately.',
+ 'Path(__file__).with_name': 'I exclude this lexical path/encoding operation from the read grammar; nested filesystem '
+                             'calls are enumerated separately.',
+ 'Path(path).is_absolute': 'I exclude this lexical path/encoding operation from the read grammar; nested filesystem '
+                           'calls are enumerated separately.',
+ 'argparse.ArgumentParser': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                            'mode-predicate operation from filesystem reads; nested filesystem calls are classified '
+                            'separately.',
+ 'ast.Module': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+               'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'ast.dump': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate operation '
+             'from filesystem reads; nested filesystem calls are classified separately.',
+ 'ast.dump(functions[0], include_attributes=False).encode': 'I explicitly exclude this source-bound standard-library '
+                                                            'data/type/formatting or mode-predicate operation from '
+                                                            'filesystem reads; nested filesystem calls are classified '
+                                                            'separately.',
+ 'ast.get_source_segment': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                           'mode-predicate operation from filesystem reads; nested filesystem calls are classified '
+                           'separately.',
+ 'ast.get_source_segment(controller_source.decode(), functions[0]).encode': 'I explicitly exclude this source-bound '
+                                                                            'standard-library data/type/formatting or '
+                                                                            'mode-predicate operation from filesystem '
+                                                                            'reads; nested filesystem calls are '
+                                                                            'classified separately.',
+ 'ast.iter_fields': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                    'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'ast.literal_eval': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                     'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'ast.parse': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+              'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'copy.deepcopy': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                  'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'copy.deepcopy(stream).written': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                                  'mode-predicate operation from filesystem reads; nested filesystem calls are '
+                                  'classified separately.',
+ 'functools.wraps': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                    'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'hashlib.blake2b': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                    'operation from filesystem reads; nested filesystem calls are classified separately.',
+ "hashlib.blake2b(domain.encode('ascii') + b'\\x00' + raw, key=self._key, digest_size=32).hexdigest": 'I explicitly '
+                                                                                                      'exclude this '
+                                                                                                      'source-bound '
+                                                                                                      'standard-library '
+                                                                                                      'data/type/formatting '
+                                                                                                      'or '
+                                                                                                      'mode-predicate '
+                                                                                                      'operation from '
+                                                                                                      'filesystem '
+                                                                                                      'reads; nested '
+                                                                                                      'filesystem '
+                                                                                                      'calls are '
+                                                                                                      'classified '
+                                                                                                      'separately.',
+ 'hashlib.file_digest': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                        'mode-predicate operation from filesystem reads; nested filesystem calls are classified '
+                        'separately.',
+ "hashlib.file_digest(stream, 'sha256').hexdigest": 'I explicitly exclude this source-bound standard-library '
+                                                    'data/type/formatting or mode-predicate operation from filesystem '
+                                                    'reads; nested filesystem calls are classified separately.',
+ 'hashlib.sha256': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                   'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'hashlib.sha256((BASE / filename).read_bytes()).hexdigest': 'I explicitly exclude this source-bound standard-library '
+                                                             'data/type/formatting or mode-predicate operation from '
+                                                             'filesystem reads; nested filesystem calls are classified '
+                                                             'separately.',
+ 'hashlib.sha256(ast.dump(functions[0], include_attributes=False).encode()).hexdigest': 'I explicitly exclude this '
+                                                                                        'source-bound standard-library '
+                                                                                        'data/type/formatting or '
+                                                                                        'mode-predicate operation from '
+                                                                                        'filesystem reads; nested '
+                                                                                        'filesystem calls are '
+                                                                                        'classified separately.',
+ 'hashlib.sha256(ast.get_source_segment(controller_source.decode(), functions[0]).encode()).hexdigest': 'I explicitly '
+                                                                                                        'exclude this '
+                                                                                                        'source-bound '
+                                                                                                        'standard-library '
+                                                                                                        'data/type/formatting '
+                                                                                                        'or '
+                                                                                                        'mode-predicate '
+                                                                                                        'operation '
+                                                                                                        'from '
+                                                                                                        'filesystem '
+                                                                                                        'reads; nested '
+                                                                                                        'filesystem '
+                                                                                                        'calls are '
+                                                                                                        'classified '
+                                                                                                        'separately.',
+ 'hashlib.sha256(body).hexdigest': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                                   'mode-predicate operation from filesystem reads; nested filesystem calls are '
+                                   'classified separately.',
+ 'hashlib.sha256(controller_source).hexdigest': 'I explicitly exclude this source-bound standard-library '
+                                                'data/type/formatting or mode-predicate operation from filesystem '
+                                                'reads; nested filesystem calls are classified separately.',
+ 'hashlib.sha256(generated).hexdigest': 'I explicitly exclude this source-bound standard-library data/type/formatting '
+                                        'or mode-predicate operation from filesystem reads; nested filesystem calls '
+                                        'are classified separately.',
+ 'hashlib.sha256(guard_source).hexdigest': 'I explicitly exclude this source-bound standard-library '
+                                           'data/type/formatting or mode-predicate operation from filesystem reads; '
+                                           'nested filesystem calls are classified separately.',
+ "hashlib.sha256(json.dumps(env, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest": 'I '
+                                                                                                                 'explicitly '
+                                                                                                                 'exclude '
+                                                                                                                 'this '
+                                                                                                                 'source-bound '
+                                                                                                                 'standard-library '
+                                                                                                                 'data/type/formatting '
+                                                                                                                 'or '
+                                                                                                                 'mode-predicate '
+                                                                                                                 'operation '
+                                                                                                                 'from '
+                                                                                                                 'filesystem '
+                                                                                                                 'reads; '
+                                                                                                                 'nested '
+                                                                                                                 'filesystem '
+                                                                                                                 'calls '
+                                                                                                                 'are '
+                                                                                                                 'classified '
+                                                                                                                 'separately.',
+ "hashlib.sha256(json.dumps(environment, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()).hexdigest": 'I '
+                                                                                                                         'explicitly '
+                                                                                                                         'exclude '
+                                                                                                                         'this '
+                                                                                                                         'source-bound '
+                                                                                                                         'standard-library '
+                                                                                                                         'data/type/formatting '
+                                                                                                                         'or '
+                                                                                                                         'mode-predicate '
+                                                                                                                         'operation '
+                                                                                                                         'from '
+                                                                                                                         'filesystem '
+                                                                                                                         'reads; '
+                                                                                                                         'nested '
+                                                                                                                         'filesystem '
+                                                                                                                         'calls '
+                                                                                                                         'are '
+                                                                                                                         'classified '
+                                                                                                                         'separately.',
+ 'hashlib.sha256(line_bytes).hexdigest': 'I explicitly exclude this source-bound standard-library data/type/formatting '
+                                         'or mode-predicate operation from filesystem reads; nested filesystem calls '
+                                         'are classified separately.',
+ 'hashlib.sha256(payload).hexdigest': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                                      'mode-predicate operation from filesystem reads; nested filesystem calls are '
+                                      'classified separately.',
+ 'hashlib.sha256(prefix).hexdigest': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                                     'mode-predicate operation from filesystem reads; nested filesystem calls are '
+                                     'classified separately.',
+ 'hashlib.sha256(raw).hexdigest': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                                  'mode-predicate operation from filesystem reads; nested filesystem calls are '
+                                  'classified separately.',
+ 'hashlib.sha256(self.raw).hexdigest': 'I explicitly exclude this source-bound standard-library data/type/formatting '
+                                       'or mode-predicate operation from filesystem reads; nested filesystem calls are '
+                                       'classified separately.',
+ 'hashlib.sha256(self.tree).hexdigest': 'I explicitly exclude this source-bound standard-library data/type/formatting '
+                                        'or mode-predicate operation from filesystem reads; nested filesystem calls '
+                                        'are classified separately.',
+ 'importlib.machinery.ModuleSpec': 'I explicitly exclude this source-bound host/process/import/write/lifecycle '
+                                   'operation from primitive reads; its trusted-stdlib/native/ownership boundary '
+                                   'remains open.',
+ 'importlib.util.module_from_spec': 'I explicitly exclude this source-bound host/process/import/write/lifecycle '
+                                    'operation from primitive reads; its trusted-stdlib/native/ownership boundary '
+                                    'remains open.',
+ 'io.OwnedFixture': 'I exclude this source-bound controller operation from primitive reads; its code and underlying '
+                    'primitive sites are retained, and native semantics remain unqualified.',
+ 'io.capture.CaptureIncompleteError': 'I exclude this source-bound controller operation from primitive reads; its code '
+                                      'and underlying primitive sites are retained, and native semantics remain '
+                                      'unqualified.',
+ 'io.capture.now_ns': 'I exclude this source-bound controller operation from primitive reads; its code and underlying '
+                      'primitive sites are retained, and native semantics remain unqualified.',
+ 'io.check_owner_manifest': 'I exclude this source-bound controller operation from primitive reads; its code and '
+                            'underlying primitive sites are retained, and native semantics remain unqualified.',
+ 'io.collect_query': 'I exclude this source-bound controller operation from primitive reads; its code and underlying '
+                     'primitive sites are retained, and native semantics remain unqualified.',
+ 'io.collect_query_after_refusal': 'I exclude this source-bound controller operation from primitive reads; its code '
+                                   'and underlying primitive sites are retained, and native semantics remain '
+                                   'unqualified.',
+ 'io.healthy': 'I exclude this source-bound controller operation from primitive reads; its code and underlying '
+               'primitive sites are retained, and native semantics remain unqualified.',
+ 'io.integer': 'I exclude this source-bound controller operation from primitive reads; its code and underlying '
+               'primitive sites are retained, and native semantics remain unqualified.',
+ 'io.protocol.checks.bind_alarm_lifecycle': 'I exclude this source-bound controller operation from primitive reads; '
+                                            'its code and underlying primitive sites are retained, and native '
+                                            'semantics remain unqualified.',
+ 'io.protocol.checks.bind_negative_lifecycle': 'I exclude this source-bound controller operation from primitive reads; '
+                                               'its code and underlying primitive sites are retained, and native '
+                                               'semantics remain unqualified.',
+ 'io.require': 'I exclude this source-bound controller operation from primitive reads; its code and underlying '
+               'primitive sites are retained, and native semantics remain unqualified.',
+ 'io.wait_for': 'I exclude this source-bound controller operation from primitive reads; its code and underlying '
+                'primitive sites are retained, and native semantics remain unqualified.',
+ 'io.write_pipe': 'I exclude this source-bound controller operation from primitive reads; its code and underlying '
+                  'primitive sites are retained, and native semantics remain unqualified.',
+ 'json.dumps': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+               'operation from filesystem reads; nested filesystem calls are classified separately.',
+ "json.dumps(env, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode": 'I explicitly exclude this '
+                                                                                     'source-bound standard-library '
+                                                                                     'data/type/formatting or '
+                                                                                     'mode-predicate operation from '
+                                                                                     'filesystem reads; nested '
+                                                                                     'filesystem calls are classified '
+                                                                                     'separately.',
+ "json.dumps(environment, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode": 'I explicitly exclude '
+                                                                                             'this source-bound '
+                                                                                             'standard-library '
+                                                                                             'data/type/formatting or '
+                                                                                             'mode-predicate operation '
+                                                                                             'from filesystem reads; '
+                                                                                             'nested filesystem calls '
+                                                                                             'are classified '
+                                                                                             'separately.',
+ "json.dumps(environment, sort_keys=True, separators=(',', ':'), ensure_ascii=True, allow_nan=False).encode": 'I '
+                                                                                                              'explicitly '
+                                                                                                              'exclude '
+                                                                                                              'this '
+                                                                                                              'source-bound '
+                                                                                                              'standard-library '
+                                                                                                              'data/type/formatting '
+                                                                                                              'or '
+                                                                                                              'mode-predicate '
+                                                                                                              'operation '
+                                                                                                              'from '
+                                                                                                              'filesystem '
+                                                                                                              'reads; '
+                                                                                                              'nested '
+                                                                                                              'filesystem '
+                                                                                                              'calls '
+                                                                                                              'are '
+                                                                                                              'classified '
+                                                                                                              'separately.',
+ "json.dumps(value(node), ensure_ascii=True, separators=(',', ':')).encode": 'I explicitly exclude this source-bound '
+                                                                             'standard-library data/type/formatting or '
+                                                                             'mode-predicate operation from filesystem '
+                                                                             'reads; nested filesystem calls are '
+                                                                             'classified separately.',
+ "json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(',', ':')).encode": 'I explicitly exclude this '
+                                                                                       'source-bound standard-library '
+                                                                                       'data/type/formatting or '
+                                                                                       'mode-predicate operation from '
+                                                                                       'filesystem reads; nested '
+                                                                                       'filesystem calls are '
+                                                                                       'classified separately.',
+ 'json.loads': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+               'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'os._exit': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+             'behavior remain open.',
+ 'os.close': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+             'behavior remain open.',
+ 'os.dup': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+           'behavior remain open.',
+ 'os.environ.get': 'I exclude this host identity/environment/randomness operation from file reads; host authenticity '
+                   'remains open.',
+ 'os.fchmod': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+              'behavior remain open.',
+ 'os.fsdecode': 'I exclude this lexical path/encoding operation from the read grammar; nested filesystem calls are '
+                'enumerated separately.',
+ 'os.fsencode': 'I exclude this lexical path/encoding operation from the read grammar; nested filesystem calls are '
+                'enumerated separately.',
+ 'os.fsencode(path.resolve(strict=True)).hex': 'I exclude this lexical path/encoding operation from the read grammar; '
+                                               'nested filesystem calls are enumerated separately.',
+ 'os.fspath': 'I exclude this lexical path/encoding operation from the read grammar; nested filesystem calls are '
+              'enumerated separately.',
+ 'os.fsync': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+             'behavior remain open.',
+ 'os.geteuid': 'I exclude this host identity/environment/randomness operation from file reads; host authenticity '
+               'remains open.',
+ 'os.getpid': 'I exclude this host identity/environment/randomness operation from file reads; host authenticity '
+              'remains open.',
+ 'os.link': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+            'behavior remain open.',
+ 'os.mkdir': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+             'behavior remain open.',
+ 'os.path.isabs': 'I exclude this lexical path/encoding operation from the read grammar; nested filesystem calls are '
+                  'enumerated separately.',
+ 'os.path.normpath': 'I exclude this lexical path/encoding operation from the read grammar; nested filesystem calls '
+                     'are enumerated separately.',
+ 'os.rmdir': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+             'behavior remain open.',
+ 'os.set_blocking': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and '
+                    'native behavior remain open.',
+ 'os.unlink': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+              'behavior remain open.',
+ 'os.urandom': 'I exclude this host identity/environment/randomness operation from file reads; host authenticity '
+               'remains open.',
+ 'os.urandom(16).hex': 'I exclude this host identity/environment/randomness operation from file reads; host '
+                       'authenticity remains open.',
+ 'os.write': 'I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native '
+             'behavior remain open.',
+ 'platform.mac_ver': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                     'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'platform.machine': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                     'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'platform.release': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                     'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'platform.system': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                    'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'platform.version': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                     'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 're.compile': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+               'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 're.fullmatch': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                 'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'select.kevent': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                  'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'select.kqueue': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                  'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'selectors.DefaultSelector': 'I explicitly exclude this source-bound standard-library data/type/formatting or '
+                              'mode-predicate operation from filesystem reads; nested filesystem calls are classified '
+                              'separately.',
+ 'shlex.shlex': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'signal.getsignal': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                     'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'signal.pthread_sigmask': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                           'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'signal.signal': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from primitive '
+                  'reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'signal.valid_signals': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                         'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'stat.S_IMODE': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                 'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'stat.S_ISDIR': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                 'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'stat.S_ISREG': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                 'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'struct.unpack_from': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                       'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'subprocess.Popen': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                     'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'subprocess.check_output': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                            'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'sys._current_frames': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                        'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'sys.exc_info': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from primitive '
+                 'reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'sys.version.split': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                      'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'tempfile.NamedTemporaryFile': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation '
+                                'from primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'threading.active_count': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                           'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'threading.current_thread': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation '
+                             'from primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'threading.main_thread': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                          'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'time.clock_gettime_ns': 'I explicitly exclude this source-bound host/process/import/write/lifecycle operation from '
+                          'primitive reads; its trusted-stdlib/native/ownership boundary remains open.',
+ 'types.ModuleType': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+                     'operation from filesystem reads; nested filesystem calls are classified separately.',
+ 'uuid.UUID': 'I explicitly exclude this source-bound standard-library data/type/formatting or mode-predicate '
+              'operation from filesystem reads; nested filesystem calls are classified separately.'}
+
+
+class InventoryRefusal(ValueError):pass
+
+
+def need(value):
+    if not value:raise InventoryRefusal('I refuse my static package inventory.')
+
+
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+
+
+def encode(value):
+    return (json.dumps(value,sort_keys=True,indent=2,ensure_ascii=True,allow_nan=False)+'\n').encode()
+
+
+def unique(pairs):
+    result={}
+    for key,value in pairs:
+        need(key not in result);result[key]=value
+    return result
+
+
+def name(value):
+    need(type(value) is str and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,199}',value) is not None)
+
+
+def sites(filename,raw):
+    """I enumerate a fixed syntax; dynamic loader arguments refuse."""
+    rows=[];tree=ast.parse(raw,filename=filename)
+    helper=HELPERS.get(filename)
+    for node in ast.walk(tree):
+        if not isinstance(node,ast.Call):continue
+        method=node.func.id if isinstance(node.func,ast.Name) else node.func.attr if isinstance(node.func,ast.Attribute) else None
+        if method not in LOADERS|READS:
+            expression=ast.unparse(node.func)
+            if expression=='Path' or expression.startswith(PRIMITIVE_PREFIXES):need(expression in PRIMITIVE_EXCLUSIONS)
+            continue
+        literals=sorted({child.value for child in ast.walk(node) if isinstance(child,ast.Constant) and type(child.value) is str})
+        targets=[];dispatch=None
+        if method in LOADERS:
+            if method=='spec_from_file_location':
+                need(len(node.args)>=2);path=node.args[1]
+                leaf=path.right if isinstance(path,ast.BinOp) and isinstance(path.op,ast.Div) else path.args[0] if isinstance(path,ast.Call) and isinstance(path.func,ast.Attribute) and path.func.attr=='with_name' and len(path.args)==1 else None
+                if isinstance(leaf,ast.Constant) and type(leaf.value) is str:targets=[leaf.value]
+                else:
+                    need(helper is not None and isinstance(leaf,ast.Name) and leaf.id==helper[1])
+                    definitions=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==helper[0]]
+                    need(len(definitions)==1 and any(n is node for n in ast.walk(definitions[0])))
+                    need([n.arg for n in definitions[0].args.args]==['name',helper[1]])
+                    dispatch=filename+'::'+helper[0]
+            else:
+                if filename=='observer_bootstrap.py' and isinstance(node.func,ast.Attribute) and method=='load' and len(node.args)==1:
+                    targets=['native_controller.py']
+                else:
+                    need(len(node.args)==2 and not node.keywords and isinstance(node.args[1],ast.Constant) and type(node.args[1].value) is str)
+                    targets=[node.args[1].value]
+                    if helper is not None and isinstance(node.func,ast.Name) and method==helper[0]:dispatch=filename+'::'+helper[0]
+                    elif filename=='controller_owner.py' and isinstance(node.func,ast.Attribute) and method=='_load':
+                        need(isinstance(node.func.value,ast.Name) and node.func.value.id=='io');dispatch='controller_io.py::_load'
+                for target in targets:name(target);need(target.endswith('.py'))
+        rows.append(dict(file=filename,line=node.lineno,column=node.col_offset,method=method,
+            literals=literals,targets=targets,dispatch=dispatch,ast_sha256=sha(ast.dump(node,include_attributes=False).encode())))
+    return sorted(rows,key=lambda row:(row['line'],row['column']))
+
+
+def dispatches(actual):
+    result=[]
+    for filename,(helper,parameter) in sorted(HELPERS.items()):
+        key=filename+'::'+helper
+        definitions=[row for row in actual if row['dispatch']==key and not row['targets']]
+        callers=[row for row in actual if row['dispatch']==key and row['targets']]
+        need(len(definitions)==1 and callers)
+        result.append(dict(helper=key,parameter=parameter,site=[definitions[0]['file'],definitions[0]['line'],definitions[0]['column']],
+            callers=[[row['file'],row['line'],row['column'],row['targets'][0]] for row in callers]))
+    return result
+
+
+def build(policy,bodies):
+    """I accept exact bytes only; I perform no IO, import or native operation."""
+    need(type(policy) is dict and set(policy)=={'schema','files','sites','boundaries','dispatches','primitive_exclusions'})
+    need(type(policy['schema']) is int and policy['schema']==1)
+    need(policy['primitive_exclusions']==PRIMITIVE_EXCLUSIONS)
+    entries=policy['files'];need(type(entries) is dict and 1<=len(entries)<=MAX_FILES)
+    need(type(bodies) is dict and set(bodies)==set(entries))
+    need(type(policy['boundaries']) is list and len(policy['boundaries'])==len(BOUNDARIES))
+    for row,key in zip(policy['boundaries'],BOUNDARIES):
+        need(type(row) is dict and set(row)=={'name','closed'} and type(row['name']) is str and row['name']==key and row['closed'] is False)
+    code=[];trusted=[];manifest={};total=0
+    for key,row in sorted(entries.items()):
+        name(key);need(type(row) is dict and set(row)=={'role','bytes','sha256','reason'})
+        need(type(row['reason']) is str and 0<len(row['reason'])<=512)
+        need(type(row['role']) is str and row['role'] in ('code','data','trusted-data'))
+        need(type(row['bytes']) is int and 0<row['bytes']<=MAX_FILE)
+        need(type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}',row['sha256']) is not None)
+        raw=bodies[key];need(type(raw) is bytes and len(raw)==row['bytes'] and sha(raw)==row['sha256'])
+        total+=len(raw);need(total<=MAX_TOTAL)
+        if row['role']=='code':need(key.endswith('.py'));code.append(key)
+        if row['role']=='trusted-data':trusted.append(key)
+        manifest[key]=dict(bytes=len(raw),sha256=sha(raw))
+    need(tuple(trusted)==TRUSTED and set(ROOTS)<=set(code))
+    actual=[row for key in sorted([*code,*trusted]) for row in sites(key,bodies[key])]
+    classified=policy['sites'];need(type(classified) is list and len(classified)==len(actual))
+    need(encode(policy['dispatches'])==encode(dispatches(actual)))
+    classification=[[row['file'],row['line'],row['column'],row['domain'],row['boundary']] for row in classified]
+    need(sha(encode(classification))==CLASSIFICATION_SHA)
+    graph={key:set() for key in code}
+    for row,expected in zip(classified,actual):
+        need(type(row) is dict and set(row)==set(expected)|{'domain','note','boundary'})
+        need(type(row['domain']) is str and row['domain'] in DOMAINS)
+        need(type(row['note']) is str and 0<len(row['note'])<=512)
+        need(type(row['boundary']) is str and row['boundary'] in BOUNDARIES)
+        if row['file'] in TRUSTED:need(row['domain']=='trusted' and row['boundary']==BOUNDARIES[0])
+        # I compare encoded data to reject bool/int aliases and other JSON type drift.
+        need(encode({key:row[key] for key in expected})==encode(expected))
+        if row['method'] in LOADERS:
+            if row['file'] not in TRUSTED:need(row['domain']==('bundle-code' if row['targets'] else 'loader-dispatch') and row['boundary']==BOUNDARIES[6])
+            need(set(row['targets'])<=set(code))
+            if row['file'] in graph:graph[row['file']].update(row['targets'])
+        elif row['file'] not in TRUSTED:
+            need(row['domain'] in ('bundle-data','external'))
+            if row['domain']=='bundle-data':need(row['boundary']==BOUNDARIES[5])
+    reached=set(ROOTS);pending=list(ROOTS)
+    while pending:
+        for child in graph[pending.pop()]-reached:reached.add(child);pending.append(child)
+    need(reached==set(code))
+    raw=encode(dict(schema=1,entry='native_controller.py',python_files=code,files=manifest))
+    need(len(raw)<=MAX_MANIFEST)
+    report=dict(kind='static_package_inventory_only',files=len(manifest),code_roles=len(code),
+        trusted_data=list(TRUSTED),total_bytes=total,classified_call_sites=len(actual),
+        ast_call_grammar=sorted(LOADERS|READS),loader_dispatches=policy['dispatches'],literal_loader_arguments_only=True,
+        excluded_primitives=policy['primitive_exclusions'],
+        manifest_bytes=len(raw),manifest_sha256=sha(raw),
+        boundaries=policy['boundaries'],complete_dynamic_read_closure_established=False,
+        whole_main_approved=False,native_execution=False,release_accepted=False)
+    return raw,report
+
+
+def main():
+    base=Path(__file__).resolve().parent
+    policy=json.loads((base/'bundle-closure-policy.json').read_bytes(),object_pairs_hook=unique)
+    # I read only explicitly admitted flat names, even when a policy is malformed.
+    need(type(policy) is dict and type(policy.get('files')) is dict and len(policy['files'])<=MAX_FILES)
+    bodies={}
+    for key in policy['files']:
+        name(key);path=base/key;need(not path.is_symlink() and path.is_file())
+        with path.open('rb') as stream:raw=stream.read(MAX_FILE+1)
+        need(0<len(raw)<=MAX_FILE);bodies[key]=raw
+    raw,report=build(policy,bodies)
+    (base/'static-package-manifest.json').write_bytes(raw)
+    (base/'static-package-report.json').write_bytes(encode(report))
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,60 @@
+from pathlib import Path
+b=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';p=b/'build_observer_inventory.py';s=p.read_text()
+s=s.replace("'access','read_descriptor','tool_snapshot','_initial_snapshot'))","'access','read_descriptor','tool_snapshot','_initial_snapshot','lexists','iterdir','glob','rglob',\n    'ZipFile','fdopen','read1','readinto1','peek','fopen','walk','fwalk'))")
+s=s.replace("DOMAINS=('bundle-code','bundle-data','loader-dispatch','external')","DOMAINS=('bundle-code','bundle-data','loader-dispatch','external','trusted')\nHELPERS={\n    'controller_io.py':('_load','filename'),'exit_window.py':('load','filename'),\n    'forced_sampler.py':('load','file'),'held_writer.py':('load','file'),\n    'native_controller.py':('load','file'),'process_pump.py':('sibling','filename'),\n    'product_controller.py':('load','filename'),'sample_report.py':('_load','filename')}\nCLASSIFICATION_SHA='PENDING_CLASSIFICATION'")
+start=s.index('def sites(');end=s.index('\n\ndef build(',start)
+s=s[:start]+'''def sites(filename,raw):
+    """I enumerate a fixed syntax; dynamic loader arguments refuse."""
+    rows=[];tree=ast.parse(raw,filename=filename)
+    helper=HELPERS.get(filename)
+    for node in ast.walk(tree):
+        if not isinstance(node,ast.Call):continue
+        method=node.func.id if isinstance(node.func,ast.Name) else node.func.attr if isinstance(node.func,ast.Attribute) else None
+        if method not in LOADERS|READS:continue
+        literals=sorted({child.value for child in ast.walk(node) if isinstance(child,ast.Constant) and type(child.value) is str})
+        targets=[];dispatch=None
+        if method in LOADERS:
+            if method=='spec_from_file_location':
+                need(len(node.args)>=2);path=node.args[1]
+                leaf=path.right if isinstance(path,ast.BinOp) and isinstance(path.op,ast.Div) else path.args[0] if isinstance(path,ast.Call) and isinstance(path.func,ast.Attribute) and path.func.attr=='with_name' and len(path.args)==1 else None
+                if isinstance(leaf,ast.Constant) and type(leaf.value) is str:targets=[leaf.value]
+                else:
+                    need(helper is not None and isinstance(leaf,ast.Name) and leaf.id==helper[1])
+                    definitions=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==helper[0]]
+                    need(len(definitions)==1 and any(n is node for n in ast.walk(definitions[0])))
+                    need([n.arg for n in definitions[0].args.args]==['name',helper[1]])
+                    dispatch=filename+'::'+helper[0]
+            else:
+                if filename=='observer_bootstrap.py' and isinstance(node.func,ast.Attribute) and method=='load' and len(node.args)==1:
+                    targets=['native_controller.py']
+                else:
+                    need(len(node.args)==2 and not node.keywords and isinstance(node.args[1],ast.Constant) and type(node.args[1].value) is str)
+                    targets=[node.args[1].value]
+                    if helper is not None and isinstance(node.func,ast.Name) and method==helper[0]:dispatch=filename+'::'+helper[0]
+                    elif filename=='controller_owner.py' and isinstance(node.func,ast.Attribute) and method=='_load':
+                        need(isinstance(node.func.value,ast.Name) and node.func.value.id=='io');dispatch='controller_io.py::_load'
+                for target in targets:name(target);need(target.endswith('.py'))
+        rows.append(dict(file=filename,line=node.lineno,column=node.col_offset,method=method,
+            literals=literals,targets=targets,dispatch=dispatch,ast_sha256=sha(ast.dump(node,include_attributes=False).encode())))
+    return sorted(rows,key=lambda row:(row['line'],row['column']))
+
+
+def dispatches(actual):
+    result=[]
+    for filename,(helper,parameter) in sorted(HELPERS.items()):
+        key=filename+'::'+helper
+        definitions=[row for row in actual if row['dispatch']==key and not row['targets']]
+        callers=[row for row in actual if row['dispatch']==key and row['targets']]
+        need(len(definitions)==1 and callers)
+        result.append(dict(helper=key,parameter=parameter,site=[definitions[0]['file'],definitions[0]['line'],definitions[0]['column']],
+            callers=[[row['file'],row['line'],row['column'],row['targets'][0]] for row in callers]))
+    return result
+''' +s[end:]
+s=s.replace("{'schema','files','sites','boundaries'}","{'schema','files','sites','boundaries','dispatches'}")
+s=s.replace("graph={key:set() for key in code}","need(policy['dispatches']==dispatches(actual))\n    classification=[[row['file'],row['line'],row['column'],row['domain'],row['boundary']] for row in classified]\n    need(sha(encode(classification))==CLASSIFICATION_SHA)\n    graph={key:set() for key in code}")
+s=s.replace("set(expected)|{'domain','note'}","set(expected)|{'domain','note','boundary'}")
+s=s.replace("need(type(row['note']) is str and 0<len(row['note'])<=512)","need(type(row['note']) is str and 0<len(row['note'])<=512)\n        need(type(row['boundary']) is str and row['boundary'] in BOUNDARIES)\n        if row['file'] in TRUSTED:need(row['domain']=='trusted' and row['boundary']==BOUNDARIES[0])")
+s=s.replace("need(row['domain']==('bundle-code' if row['targets'] else 'loader-dispatch'))","if row['file'] not in TRUSTED:need(row['domain']==('bundle-code' if row['targets'] else 'loader-dispatch') and row['boundary']==BOUNDARIES[6])")
+s=s.replace("else:need(row['domain'] in ('bundle-data','external'))","elif row['file'] not in TRUSTED:\n            need(row['domain'] in ('bundle-data','external'))\n            if row['domain']=='bundle-data':need(row['boundary']==BOUNDARIES[5])")
+s=s.replace("ast_call_grammar=sorted(LOADERS|READS),manifest_bytes=len(raw)","ast_call_grammar=sorted(LOADERS|READS),loader_dispatches=policy['dispatches'],literal_loader_arguments_only=True,\n        manifest_bytes=len(raw)")
+p.write_text(s)

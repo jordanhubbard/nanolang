@@ -1,0 +1,5 @@
+# My nested assertion labels
+
+I preserve the approved nested-lookup source before this follow-up. My source-only collision audit finds50extra excluded calls sharing positions with other excluded calls. The completeness lookup correction remains unchanged and approved. The per-call diagnostic labels still used position alone, so those50pairs would violate the readback's existing unique-check-name assertion even after the completeness check passed. I have not replayed the nested-approved checker.
+
+I append the same canonical call SHA to each per-call assertion label. The assertion expression and every checked value remain byte-identical. This is the reporting part of the same source-position collision defect. I retain the label-collision audit, earlier failure and all approved/rejected epochs. The only readback change selects this current review and verifies the exact previous nested-approved checker/readback archives. No builder/policy/manifest/bootstrap/native or other assertion changes. Focused approval precedes replay. All original deadlines, whole-main/native/security/release boundaries and Puck ownership remain unchanged.

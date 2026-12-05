@@ -1,0 +1,20 @@
+{
+  "kind": "exact_nested_lookup_correction",
+  "file": "check_static_package_inventory.py",
+  "before_sha256": "4c3ec2c3fa8621fab0a4f986033a0d2ac74bc219f804d5a14d2901f99ed49494",
+  "after_sha256": "c534f3ddf1b9aa5fd10e5905e146953c67cd60dc78012be1d1853f1ccc613227",
+  "replacements": [
+    {
+      "before": "classified_keys={(r['file'],r['line'],r['column']) for r in policy['sites']}",
+      "after": "classified_keys={(r['file'],r['line'],r['column'],r['ast_sha256']) for r in policy['sites']}"
+    },
+    {
+      "before": "if (name,node.lineno,node.col_offset) not in classified_keys:",
+      "after": "if (name,node.lineno,node.col_offset,module.ast_sha(node)) not in classified_keys:"
+    }
+  ],
+  "added_regression": "    check('nested cwd excluded despite shared position','Path.cwd' in observed_exclusions and any((a['file'],a['line'],a['column'])==(e['file'],e['line'],e['column']) and a['ast_sha256']!=e['ast_sha256'] for a in policy['sites'] for e in policy['excluded_sites'] if e['expression']=='Path.cwd'))\n",
+  "whole_file_inverse_checked": true,
+  "old_assertions_unchanged": true,
+  "native_execution": false
+}

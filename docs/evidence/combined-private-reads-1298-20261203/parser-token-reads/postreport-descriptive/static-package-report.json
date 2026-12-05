@@ -1,0 +1,487 @@
+{
+  "ast_call_grammar": [
+    "ZipFile",
+    "_initial_snapshot",
+    "_load",
+    "absolute",
+    "absolute_snapshot",
+    "access",
+    "exists",
+    "expanduser",
+    "fdopen",
+    "file",
+    "fopen",
+    "fstat",
+    "fstatvfs",
+    "fwalk",
+    "glob",
+    "group",
+    "is_block_device",
+    "is_char_device",
+    "is_dir",
+    "is_fifo",
+    "is_file",
+    "is_mount",
+    "is_socket",
+    "is_symlink",
+    "iterdir",
+    "lexists",
+    "listdir",
+    "load",
+    "lstat",
+    "open",
+    "owner",
+    "peek",
+    "read",
+    "read1",
+    "read_bytes",
+    "read_descriptor",
+    "read_pipe",
+    "read_text",
+    "readinto",
+    "readinto1",
+    "readline",
+    "readlines",
+    "readlink",
+    "resolve",
+    "rglob",
+    "samefile",
+    "scandir",
+    "sibling",
+    "snapshot",
+    "spec_from_file_location",
+    "stat",
+    "statvfs",
+    "tool_snapshot",
+    "verified_bytes",
+    "walk",
+    "which"
+  ],
+  "boundaries": [
+    {
+      "closed": false,
+      "name": "externally-trusted-entry-bootstrap-python-stdlib"
+    },
+    {
+      "closed": false,
+      "name": "repo-root-selector-provider-guard-and-other-admitted-source"
+    },
+    {
+      "closed": false,
+      "name": "SDK-tools-dependencies-and-host-files"
+    },
+    {
+      "closed": false,
+      "name": "provider-entry-inputs"
+    },
+    {
+      "closed": false,
+      "name": "output-artifacts-and-live-private-Git-configuration"
+    },
+    {
+      "closed": false,
+      "name": "unhooked-bundle-data-reads"
+    },
+    {
+      "closed": false,
+      "name": "native-import-binding"
+    },
+    {
+      "closed": false,
+      "name": "normal-owner-closure-and-latched-interrupt-exit"
+    },
+    {
+      "closed": false,
+      "name": "whole-main-native-security-release"
+    }
+  ],
+  "classified_call_sites": 357,
+  "code_roles": 31,
+  "complete_dynamic_read_closure_established": false,
+  "excluded_call_sites": 548,
+  "excluded_primitives": {
+    "Path": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "Path(__file__).with_name": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "Path(path).is_absolute": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "Path.cwd": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "argparse.ArgumentParser": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "ast.Module": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "ast.dump": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "ast.dump(functions[0],include_attributes=False).encode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "ast.get_source_segment": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "ast.get_source_segment(controller_source.decode(),functions[0]).encode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "ast.iter_fields": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "ast.literal_eval": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "ast.parse": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "copy.deepcopy": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "copy.deepcopy(stream).written": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "functools.wraps": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.blake2b": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.blake2b(domain.encode('ascii')+b'\\0'+raw,key=self._key,digest_size=32).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.file_digest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.file_digest(stream,'sha256').hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256((BASE/filename).read_bytes()).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(ast.dump(functions[0],include_attributes=False).encode()).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(ast.get_source_segment(controller_source.decode(),functions[0]).encode()).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(body).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(controller_source).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(generated).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(guard_source).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(line_bytes).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(payload).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(prefix).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(raw).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(self.raw).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "hashlib.sha256(self.tree).hexdigest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "importlib.machinery.ModuleSpec": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "importlib.util.module_from_spec": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.OwnedFixture": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.capture.CaptureIncompleteError": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.capture.now_ns": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.check_owner_manifest": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.collect_query": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.collect_query_after_refusal": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.healthy": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.integer": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.protocol.checks.bind_alarm_lifecycle": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.protocol.checks.bind_negative_lifecycle": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.require": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.wait_for": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "io.write_pipe": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "json.dumps": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "json.dumps(value(node),ensure_ascii=True,separators=(',',':')).encode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "json.dumps(value,sort_keys=True,ensure_ascii=True,separators=(',',':')).encode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "json.loads": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os._exit": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.close": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.dup": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.environ.get": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.fchmod": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.fsdecode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.fsencode": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.fsencode(path.resolve(strict=True)).hex": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.fspath": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.fsync": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.geteuid": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.getpid": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.link": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.mkdir": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.path.isabs": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.path.normpath": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.rmdir": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.set_blocking": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.unlink": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.urandom": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.urandom(16).hex": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "os.write": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "platform.mac_ver": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "platform.machine": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "platform.release": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "platform.system": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "platform.version": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "re.compile": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "re.fullmatch": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "select.kevent": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "select.kqueue": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "selectors.DefaultSelector": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "shlex.shlex": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "signal.getsignal": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "signal.pthread_sigmask": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "signal.signal": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "signal.valid_signals": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "stat.S_IMODE": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "stat.S_ISDIR": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "stat.S_ISREG": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "struct.unpack_from": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "subprocess.Popen": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "subprocess.check_output": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "sys._current_frames": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "sys.exc_info": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "sys.version.split": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "tempfile.NamedTemporaryFile": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "threading.active_count": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "threading.current_thread": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "threading.main_thread": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "time.clock_gettime_ns": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "types.ModuleType": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.",
+    "uuid.UUID": "I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate."
+  },
+  "files": 96,
+  "kind": "static_package_inventory_only",
+  "literal_loader_arguments_only": true,
+  "loader_dispatches": [
+    {
+      "callers": [
+        [
+          "controller_io.py",
+          25,
+          11,
+          "fixture_protocol.py"
+        ],
+        [
+          "controller_io.py",
+          26,
+          10,
+          "process_pump.py"
+        ],
+        [
+          "controller_owner.py",
+          24,
+          12,
+          "publication.py"
+        ]
+      ],
+      "helper": "controller_io.py::_load",
+      "parameter": "filename",
+      "site": [
+        "controller_io.py",
+        19,
+        11
+      ]
+    },
+    {
+      "callers": [
+        [
+          "exit_window.py",
+          14,
+          6,
+          "phase_window.py"
+        ],
+        [
+          "exit_window.py",
+          15,
+          8,
+          "verify-exit-origin-binding.py"
+        ]
+      ],
+      "helper": "exit_window.py::load",
+      "parameter": "filename",
+      "site": [
+        "exit_window.py",
+        9,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "forced_sampler.py",
+          21,
+          7,
+          "sample_status.py"
+        ],
+        [
+          "forced_sampler.py",
+          22,
+          7,
+          "fixture_checks.py"
+        ],
+        [
+          "forced_sampler.py",
+          23,
+          8,
+          "sampler_custody.py"
+        ]
+      ],
+      "helper": "forced_sampler.py::load",
+      "parameter": "file",
+      "site": [
+        "forced_sampler.py",
+        17,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "held_writer.py",
+          28,
+          9,
+          "detached_identity.py"
+        ],
+        [
+          "held_writer.py",
+          31,
+          7,
+          "sample_status.py"
+        ]
+      ],
+      "helper": "held_writer.py::load",
+      "parameter": "file",
+      "site": [
+        "held_writer.py",
+        24,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "native_controller.py",
+          29,
+          8,
+          "product_controller.py"
+        ],
+        [
+          "native_controller.py",
+          30,
+          10,
+          "native_admission.py"
+        ],
+        [
+          "native_controller.py",
+          31,
+          14,
+          "death_sampler.py"
+        ],
+        [
+          "native_controller.py",
+          32,
+          15,
+          "forced_sampler.py"
+        ],
+        [
+          "native_controller.py",
+          33,
+          12,
+          "held_writer.py"
+        ],
+        [
+          "native_controller.py",
+          34,
+          17,
+          "helper_dependencies.py"
+        ],
+        [
+          "native_controller.py",
+          35,
+          11,
+          "helper_build_argv.py"
+        ],
+        [
+          "native_controller.py",
+          36,
+          17,
+          "helper_command_deadline.py"
+        ],
+        [
+          "native_controller.py",
+          37,
+          15,
+          "helper_capture_policy.py"
+        ]
+      ],
+      "helper": "native_controller.py::load",
+      "parameter": "file",
+      "site": [
+        "native_controller.py",
+        25,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "process_pump.py",
+          42,
+          14,
+          "exit_notice.py"
+        ],
+        [
+          "process_pump.py",
+          43,
+          12,
+          "exit_window.py"
+        ]
+      ],
+      "helper": "process_pump.py::sibling",
+      "parameter": "filename",
+      "site": [
+        "process_pump.py",
+        37,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "product_controller.py",
+          24,
+          10,
+          "controller_owner.py"
+        ],
+        [
+          "product_controller.py",
+          29,
+          8,
+          "sample_report.py"
+        ],
+        [
+          "product_controller.py",
+          30,
+          6,
+          "observer_file.py"
+        ],
+        [
+          "product_controller.py",
+          31,
+          7,
+          "sample_status.py"
+        ],
+        [
+          "product_controller.py",
+          32,
+          13,
+          "verify-exit-origin-binding.py"
+        ]
+      ],
+      "helper": "product_controller.py::load",
+      "parameter": "filename",
+      "site": [
+        "product_controller.py",
+        19,
+        9
+      ]
+    },
+    {
+      "callers": [
+        [
+          "sample_report.py",
+          19,
+          11,
+          "identity.py"
+        ],
+        [
+          "sample_report.py",
+          20,
+          8,
+          "macho_image.py"
+        ]
+      ],
+      "helper": "sample_report.py::_load",
+      "parameter": "filename",
+      "site": [
+        "sample_report.py",
+        13,
+        11
+      ]
+    }
+  ],
+  "manifest_bytes": 15560,
+  "manifest_sha256": "008e026ebd99a3cca7a6977dbc71595dcc83716e1d72ba155796f0ca42b46b12",
+  "method_name_overapproximation": true,
+  "native_execution": false,
+  "release_accepted": false,
+  "total_bytes": 1302039,
+  "trusted_data": [
+    "observer_bootstrap.py",
+    "observer_entry.py"
+  ],
+  "whole_main_approved": false
+}

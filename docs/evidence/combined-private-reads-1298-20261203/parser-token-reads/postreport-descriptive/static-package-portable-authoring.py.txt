@@ -1,0 +1,118 @@
+import ast,hashlib,json,pprint,re
+from pathlib import Path
+b=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+for n in ('build_observer_inventory.py','check_static_package_inventory.py','bundle-closure-policy.json','check_static_package_readback.py'):(b/('bundle-closure-before-portable-followup.'+n+'.txt')).write_bytes((b/n).read_bytes())
+p=b/'build_observer_inventory.py';s=p.read_text();s=s.replace("'walk','fwalk','which'))","'walk','fwalk','which','samefile','owner','group','is_mount','is_socket','is_fifo',\n    'is_block_device','is_char_device','expanduser','absolute','read_pipe'))")
+pos=s.index('\n\ndef sites(')
+s=s[:pos]+'''
+
+def ast_sha(node):
+    def value(item):
+        if isinstance(item,ast.AST):return [type(item).__name__,[[key,value(child)] for key,child in ast.iter_fields(item) if child is not None]]
+        if isinstance(item,list):return [value(child) for child in item]
+        if type(item) is bytes:return ['bytes_hex',item.hex()]
+        if type(item) is float:return ['float_hex',item.hex()]
+        if type(item) is complex:return ['complex_hex',item.real.hex(),item.imag.hex()]
+        if item is Ellipsis:return ['ellipsis']
+        return item
+    return sha(json.dumps(value(node),ensure_ascii=True,separators=(',',':')).encode())
+
+
+def primitive(node):
+    while isinstance(node,(ast.Attribute,ast.Call)):node=node.value if isinstance(node,ast.Attribute) else node.func
+    return isinstance(node,ast.Name) and (node.id=='Path' or node.id+'.' in PRIMITIVE_PREFIXES)
+
+
+def imports(tree):
+    for node in ast.walk(tree):
+        if isinstance(node,ast.Import):need(all(row.asname is None for row in node.names))
+        elif isinstance(node,ast.ImportFrom):
+            need(node.level==0 and node.module=='pathlib' and len(node.names)==1 and node.names[0].name=='Path' and node.names[0].asname is None)
+
+
+def exclusions(filename,raw):
+    tree=ast.parse(raw,filename=filename);imports(tree);rows=[]
+    for node in ast.walk(tree):
+        if not isinstance(node,ast.Call):continue
+        method=node.func.id if isinstance(node.func,ast.Name) else node.func.attr if isinstance(node.func,ast.Attribute) else None
+        if method in LOADERS|READS or not primitive(node.func):continue
+        expression=ast.get_source_segment(raw.decode(),node.func);need(expression in PRIMITIVE_EXCLUSIONS)
+        rows.append(dict(file=filename,line=node.lineno,column=node.col_offset,ast_sha256=ast_sha(node),expression=expression))
+    return sorted(rows,key=lambda row:(row['line'],row['column']))
+''' +s[pos:]
+s=s.replace("rows=[];tree=ast.parse(raw,filename=filename)","rows=[];tree=ast.parse(raw,filename=filename);imports(tree)")
+s=s.replace("expression=ast.unparse(node.func)\n            if expression=='Path' or expression.startswith(PRIMITIVE_PREFIXES):need(expression in PRIMITIVE_EXCLUSIONS)","expression=ast.get_source_segment(raw.decode(),node.func)\n            if primitive(node.func):need(expression in PRIMITIVE_EXCLUSIONS)")
+s=s.replace("sha(ast.dump(node,include_attributes=False).encode())","ast_sha(node)")
+s=s.replace("'primitive_exclusions'}","'primitive_exclusions','excluded_sites'}")
+s=s.replace("actual=[row for key", "excluded=[row for key in sorted([*code,*trusted]) for row in exclusions(key,bodies[key])]\n    need(encode(policy['excluded_sites'])==encode(excluded) and sha(encode(excluded))==EXCLUSION_SITES_SHA)\n    actual=[row for key")
+s=s.replace("CLASSIFICATION_SHA=","EXCLUSION_SITES_SHA='PENDING_EXCLUSION_SITES'\nCLASSIFICATION_SHA=",1)
+s=s.replace("excluded_primitives=policy['primitive_exclusions'],","excluded_primitives=policy['primitive_exclusions'],excluded_call_sites=len(excluded),\n        method_name_overapproximation=True,")
+p.write_text(s)
+# Pure stdlib authoring of portable source metadata, no builder or observer execution.
+p=b/'bundle-closure-policy.json';policy=json.loads(p.read_bytes());sources={n:(b/n).read_bytes() for n,r in policy['files'].items() if r['role']in('code','trusted-data')};builder_tree=ast.parse((b/'build_observer_inventory.py').read_bytes())
+# The sets below are literal metadata, not calls into the unreviewed implementation.
+reads=None;prefixes=None
+for n in builder_tree.body:
+ if isinstance(n,ast.Assign):
+  for target in n.targets:
+   if isinstance(target,ast.Name) and target.id=='READS':reads=set(ast.literal_eval(n.value.args[0]))
+   if isinstance(target,ast.Name) and target.id=='PRIMITIVE_PREFIXES':prefixes=ast.literal_eval(n.value)
+loaders={'spec_from_file_location','load','_load','sibling'}
+def canonical(node):
+ def value(x):
+  if isinstance(x,ast.AST):return [type(x).__name__,[[k,value(v)]for k,v in ast.iter_fields(x)if v is not None]]
+  if isinstance(x,list):return [value(v)for v in x]
+  if type(x)is bytes:return ['bytes_hex',x.hex()]
+  if type(x)is float:return ['float_hex',x.hex()]
+  if type(x)is complex:return ['complex_hex',x.real.hex(),x.imag.hex()]
+  if x is Ellipsis:return ['ellipsis']
+  return x
+ return hashlib.sha256(json.dumps(value(node),ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
+def rooted(node):
+ while isinstance(node,(ast.Attribute,ast.Call)):node=node.value if isinstance(node,ast.Attribute)else node.func
+ return isinstance(node,ast.Name) and (node.id=='Path'or node.id+'.'in prefixes)
+old={(r['file'],r['line'],r['column']):r for r in policy['sites']};rows=[];excluded=[];notes={}
+for f,raw in sorted(sources.items()):
+ for n in sorted((x for x in ast.walk(ast.parse(raw))if isinstance(x,ast.Call)),key=lambda n:(n.lineno,n.col_offset)):
+  method=n.func.id if isinstance(n.func,ast.Name)else n.func.attr if isinstance(n.func,ast.Attribute)else None
+  if method in reads|loaders:
+   row=old.get((f,n.lineno,n.col_offset))
+   if row is None:
+    boundary=policy['boundaries'][2]['name'];row=dict(file=f,line=n.lineno,column=n.col_offset,method=method,literals=sorted({x.value for x in ast.walk(n)if isinstance(x,ast.Constant)and type(x.value)is str}),targets=[],dispatch=None,domain='external',boundary=boundary,note='I retain this path/descriptor observation under the open host/tool boundary.')
+   row['ast_sha256']=canonical(n);rows.append(row)
+  elif rooted(n.func):
+   expression=ast.get_source_segment(raw.decode(),n.func);notes[expression]='I explicitly exclude this exact source-bound standard-library/controller/host/write/lifecycle call from primitive reads; nested filesystem calls and all native/ownership boundaries remain separate.'
+   excluded.append(dict(file=f,line=n.lineno,column=n.col_offset,ast_sha256=canonical(n),expression=expression))
+policy['sites']=rows;policy['excluded_sites']=excluded;policy['primitive_exclusions']=dict(sorted(notes.items()));p.write_text(json.dumps(policy,sort_keys=True,indent=2)+'\n')
+p=b/'build_observer_inventory.py';s=p.read_text();a=s.index('PRIMITIVE_EXCLUSIONS=');z=s.index('\n\nclass InventoryRefusal',a);s=s[:a]+'PRIMITIVE_EXCLUSIONS='+pprint.pformat(notes,width=120,sort_dicts=True)+'\n'+s[z:]
+def encoded(v):return(json.dumps(v,sort_keys=True,indent=2,ensure_ascii=True,allow_nan=False)+'\n').encode()
+h=hashlib.sha256(encoded([[r['file'],r['line'],r['column'],r['domain'],r['boundary']]for r in rows])).hexdigest();s=re.sub("CLASSIFICATION_SHA='[0-9a-f]+'","CLASSIFICATION_SHA='"+h+"'",s);s=s.replace('PENDING_EXCLUSION_SITES',hashlib.sha256(encoded(excluded)).hexdigest());p.write_text(s)
+groups={}
+for r in rows:groups.setdefault(r['domain']+'|'+r['boundary'],[]).append((r['file'],r['line'],r['column']))
+oldgroups=(b/'bundle-closure-classification-table.py.txt').read_text();newgroups='CLASSIFICATION_GROUPS='+pprint.pformat(groups,width=120,sort_dicts=True)+'\n';(b/'bundle-closure-classification-table.py.txt').write_text(newgroups)
+p=b/'check_static_package_inventory.py';s=p.read_text().replace(oldgroups,newgroups);s=re.sub(r"report\['classified_call_sites'\]==[0-9]+","report['classified_call_sites']=="+str(len(rows)),s)
+s=s.replace("expression=ast.unparse(node.func)","expression=ast.get_source_segment(bodies[name].decode(),node.func)")
+s=s.replace("if expression=='Path' or expression.startswith(PRIMITIVE_PREFIXES):","root=node.func\n            while isinstance(root,(ast.Attribute,ast.Call)):root=root.value if isinstance(root,ast.Attribute) else root.func\n            if isinstance(root,ast.Name) and (root.id=='Path' or root.id+'.' in PRIMITIVE_PREFIXES):")
+s=s.replace("check('all primitive exclusions exercised',", "check('exclusion sites bound',report['excluded_call_sites']=="+str(len(excluded))+" and len(policy['excluded_sites'])=="+str(len(excluded))+")\n    refuse('from-import filesystem alias',lambda:module.sites('x.py',b'from tempfile import NamedTemporaryFile; NamedTemporaryFile()\\n'),module.InventoryRefusal)\n    refuse('renamed filesystem module',lambda:module.sites('x.py',b'import shutil as sh; sh.copy()\\n'),module.InventoryRefusal)\n    saved_dump=ast.dump\n    try:\n        ast.dump=lambda *a,**k: (_ for _ in ()).throw(RuntimeError('I forbid dump-dependent site digests.'))\n        check('portable site digests ignore ast dump',module.sites('native_controller.py',bodies['native_controller.py'])==[{k:v for k,v in row.items() if k not in ('domain','boundary','note')} for row in policy['sites'] if row['file']=='native_controller.py'])\n    finally:ast.dump=saved_dump\n    check('all primitive exclusions exercised',")
+s=s.replace("old=scanner(before);new=scanner(after);failures=[];seen=[]","old=scanner(before);new=scanner(after);failures=[];seen=[]\n    check('prefix coverage from actual bootstrap allowlist',{m+'.' for m in new['STDLIB_IMPORTS']}<=set(PRIMITIVE_PREFIXES) and set(PRIMITIVE_PREFIXES)-{m+'.' for m in new['STDLIB_IMPORTS']}=={'glob.','fcntl.','mmap.','Path(','Path.'})")
+s=s.replace("changed('new unclassified call',", "changed('duplicate existing tempfile call',lambda p,d:install(p,d,'publication.py',d['publication.py']+b'\\ntempfile.NamedTemporaryFile()\\n',role='code'))\n    changed('duplicate existing OS write',lambda p,d:install(p,d,'process_pump.py',d['process_pump.py']+b\"\\nos.write(2,b'x')\\n\",role='code'))\n    changed('new unclassified call',")
+s=re.sub("BUILDER_SHA='[0-9a-f]+'","BUILDER_SHA='"+hashlib.sha256((b/'build_observer_inventory.py').read_bytes()).hexdigest()+"'",s);s=re.sub("POLICY_SHA='[0-9a-f]+'","POLICY_SHA='"+hashlib.sha256((b/'bundle-closure-policy.json').read_bytes()).hexdigest()+"'",s);p.write_text(s)
+p=b/'check_static_package_readback.py';s=p.read_text();s=re.sub(r"report\['classified_call_sites'\]==[0-9]+","report['classified_call_sites']=="+str(len(rows)),s);s=s.replace("('bundle-closure-design','bundle-closure-implementation-final')","('bundle-closure-design','bundle-closure-implementation-portable')")
+s=s.replace("check(sha((ROOT/'src/module_builder.c')", """for kind,prefix in (('bundle-closure-implementation-revised','bundle-closure-before-primitive-followup.'),('bundle-closure-implementation-final','bundle-closure-before-portable-followup.')):
+        check(document(kind+'-review.json')['structured_output']['verdict']=='reject')
+        for name in ('build_observer_inventory.py','check_static_package_inventory.py','bundle-closure-policy.json','check_static_package_readback.py'):
+            key=str((BASE/name).relative_to(ROOT));check(sha(read(prefix+name+'.txt'))==document(kind+'-invocation.json')['source_before_sha256'][key])
+    check(sha(read('bundle-closure-primitive-followup.md'))==document('bundle-closure-implementation-portable-invocation.json')['source_before_sha256'][str((BASE/'bundle-closure-primitive-followup.md').relative_to(ROOT))])
+    check(sha((ROOT/'src/module_builder.c')""");p.write_text(s)
+for n in ('build_observer_inventory.py','check_static_package_inventory.py','check_static_package_readback.py'):ast.parse((b/n).read_bytes())
+(b/'bundle-closure-portable-followup.md').write_text('''# My portable static call inventory
+
+I preserve my third rejected review and its four exact source archives. I replace site ast.dump hashing with the same explicit iter_fields/JSON canonicalization as bootstrap; a control disables ast.dump while deriving all native-controller site rows. No version-specific digest table or assertion relaxation is allowed. I retain exact scanner mappings.
+
+I refuse aliased imports and from-imports except exact from pathlib import Path in these reviewed roles. I derive primitive roots from AST nodes, with exact source segments as exclusion labels. Every excluded occurrence now has file/line/column/canonical-AST hash, with an independently fixed table digest and full policy equality. Repeating an already excluded tempfile constructor or OS write in a new location refuses the public builder. I add the missing Path methods and read_pipe alias to the conservative method grammar. Method-name overclassification, including ast.walk, is intentional and reported; these rows grant no filesystem semantics.
+
+I independently compare primitive roots with actual bootstrap STDLIB_IMPORTS, and read back all three rejected review/source epochs. Both primitive-followup and this amendment are retained inputs of the corrected review. Approval requires a completed invocation record; an empty/in-progress review file is not approval. All actual observer/native/main/ownership/source-host/security/release boundaries remain open. I close only this static package prerequisite, never whole-main/native/#1298/release. All55commitments33/20/1/1/allthree#1322/current5.1/original9d/failedprovider/limits/Puck remain intact.
+''')
+names=set(json.loads((b/'bundle-closure-implementation-final-inputs.json').read_bytes()));names|={str((b/n).relative_to(Path.cwd()))for n in ('bundle-closure-portable-followup.md','bundle-closure-implementation-final-review.json')};k='bundle-closure-implementation-portable';(b/(k+'-inputs.json')).write_text(json.dumps(sorted(names),indent=2)+'\n')
+(b/(k+'-prompt.txt')).write_text('Review corrected static package code only with Read/Glob/Grep; no execution/agents/edits/network. Read bundle-closure-portable-followup.md and builder/checker/readback/policy. All prior blockers are addressed: canonical iter_fields AST hashes, import aliases refused, exclusions bound per-site plus fixed digest, repeated excluded-call negative controls, full3rejection archive readback, bootstrap allowlist independently compared. Static literal inventory only; no claim of a sound arbitrary-Python analyzer, dynamic read closure or runtime isolation. Review current actual source sites and proposed data. Mechanical replay remains gated. Return approve/reject; preserve exact scanner digests/native deadlines/source ownership. Inputs: '+str((b/(k+'-inputs.json')).relative_to(Path.cwd()))+'\n')
+print('classified',len(rows),'excluded',len(excluded),'exclusion expressions',len(notes))

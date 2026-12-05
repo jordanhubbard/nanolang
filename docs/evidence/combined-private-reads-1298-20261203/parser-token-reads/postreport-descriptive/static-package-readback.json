@@ -1,0 +1,10 @@
+{
+  "checks": 757,
+  "kind": "static_package_evidence_readback",
+  "manifest_sha256": "008e026ebd99a3cca7a6977dbc71595dcc83716e1d72ba155796f0ca42b46b12",
+  "native_execution": false,
+  "observer_imported": false,
+  "passed": true,
+  "release_accepted": false,
+  "whole_main_approved": false
+}

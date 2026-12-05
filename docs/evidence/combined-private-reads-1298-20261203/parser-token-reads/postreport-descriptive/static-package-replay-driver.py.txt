@@ -1,0 +1,27 @@
+import datetime,hashlib,json,subprocess,time
+from pathlib import Path
+B=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+runs=[];semantic=None;digests=None
+for label,python,optimized in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312','/usr/bin/python3.12',False),('312-opt','/usr/bin/python3.12',True)]:
+ flags=['-I','-S','-B']+(['-O'] if optimized else [])
+ version=subprocess.check_output([python,*flags,'-c','import sys; print(".".join(map(str,sys.version_info[:3])))'],text=True).strip()
+ start=time.monotonic();stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
+ out=B/('static-package-'+label+'.stdout.json');err=B/('static-package-'+label+'.stderr.txt')
+ with out.open('wb') as stdout,err.open('wb') as stderr:
+  process=subprocess.Popen([python,*flags,str(B/'check_static_package_inventory.py')],stdout=stdout,stderr=stderr)
+  try:code=process.wait(timeout=120)
+  except subprocess.TimeoutExpired:process.kill();process.wait();raise
+ row=dict(mode=label,python=python,python_version=version,optimized=optimized,argv=[python,*flags,str(B/'check_static_package_inventory.py')],started_at=stamp,seconds=time.monotonic()-start,exit_code=code,stdout=out.name,stderr=err.name,stdout_sha256=hashlib.sha256(out.read_bytes()).hexdigest())
+ result=json.loads(out.read_bytes()) if code==0 else None
+ if result is not None:
+  assert result['runtime']['python_version']==version and result['runtime']['optimized']==int(optimized) and result['runtime']['isolated']==1
+  assert result['checker_sha256']==hashlib.sha256((B/'check_static_package_inventory.py').read_bytes()).hexdigest()
+  normalized=json.dumps({k:v for k,v in result.items() if k!='runtime'},sort_keys=True,separators=(',',':')).encode()
+  current=hashlib.sha256(normalized).hexdigest()
+  if semantic is None:semantic=current;digests=result['exec_digests']
+  assert semantic==current and digests==result['exec_digests']
+  row.update(semantic_sha256=current,exec_digests=result['exec_digests'],checks=result['checks'])
+ runs.append(row);(B/'static-package-replay.json').write_text(json.dumps(dict(kind='isolated_static_source_data_replay',runs=runs,native_execution=False,whole_main_approved=False,release_accepted=False),indent=2)+'\n')
+ print(json.dumps(row),flush=True)
+ if code:raise SystemExit(code)
+ subprocess.run([python,*flags,str(B/'build_observer_inventory.py')],check=True)

@@ -1,0 +1,132 @@
+"""I assemble a static package inventory; I grant no execution approval."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+
+MAX_FILES=512
+MAX_FILE=16*1024**2
+MAX_TOTAL=128*1024**2
+MAX_MANIFEST=1024**2
+ROOTS=('main_git_context.py','native_controller.py','observer_run.py')
+TRUSTED=('observer_bootstrap.py','observer_entry.py')
+LOADERS=frozenset(('spec_from_file_location','load','_load','sibling'))
+READS=frozenset(('open','read','read_bytes','read_text','readline','readlines','readinto',
+    'snapshot','absolute_snapshot','verified_bytes','file','stat','lstat','fstat','statvfs',
+    'fstatvfs','listdir','scandir','readlink','resolve','exists','is_file','is_dir','is_symlink',
+    'access','read_descriptor','tool_snapshot','_initial_snapshot'))
+DOMAINS=('bundle-code','bundle-data','loader-dispatch','external')
+BOUNDARIES=('externally-trusted-entry-bootstrap-python-stdlib',
+    'repo-root-selector-provider-guard-and-other-admitted-source',
+    'SDK-tools-dependencies-and-host-files','provider-entry-inputs',
+    'output-artifacts-and-live-private-Git-configuration',
+    'unhooked-bundle-data-reads','native-import-binding',
+    'normal-owner-closure-and-latched-interrupt-exit','whole-main-native-security-release')
+
+
+class InventoryRefusal(ValueError):pass
+
+
+def need(value):
+    if not value:raise InventoryRefusal('I refuse my static package inventory.')
+
+
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+
+
+def encode(value):
+    return (json.dumps(value,sort_keys=True,indent=2,ensure_ascii=True,allow_nan=False)+'\n').encode()
+
+
+def unique(pairs):
+    result={}
+    for key,value in pairs:
+        need(key not in result);result[key]=value
+    return result
+
+
+def name(value):
+    need(type(value) is str and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,199}',value) is not None)
+
+
+def sites(filename,raw):
+    """I enumerate my declared AST call grammar, including trusted entry data."""
+    rows=[]
+    for node in ast.walk(ast.parse(raw,filename=filename)):
+        if not isinstance(node,ast.Call):continue
+        method=node.func.id if isinstance(node.func,ast.Name) else node.func.attr if isinstance(node.func,ast.Attribute) else None
+        if method not in LOADERS|READS:continue
+        literals=sorted({child.value for child in ast.walk(node) if isinstance(child,ast.Constant) and type(child.value) is str})
+        targets=sorted(x for x in literals if method in LOADERS and x.endswith('.py') and '/' not in x)
+        rows.append(dict(file=filename,line=node.lineno,column=node.col_offset,method=method,
+            literals=literals,targets=targets,ast_sha256=sha(ast.dump(node,include_attributes=False).encode())))
+    return sorted(rows,key=lambda row:(row['line'],row['column']))
+
+
+def build(policy,bodies):
+    """I accept exact bytes only; I perform no IO, import or native operation."""
+    need(type(policy) is dict and set(policy)=={'schema','files','sites','boundaries'})
+    need(type(policy['schema']) is int and policy['schema']==1)
+    entries=policy['files'];need(type(entries) is dict and 1<=len(entries)<=MAX_FILES)
+    need(type(bodies) is dict and set(bodies)==set(entries))
+    need(type(policy['boundaries']) is list and len(policy['boundaries'])==len(BOUNDARIES))
+    for row,key in zip(policy['boundaries'],BOUNDARIES):
+        need(type(row) is dict and set(row)=={'name','closed'} and type(row['name']) is str and row['name']==key and row['closed'] is False)
+    code=[];trusted=[];manifest={};total=0
+    for key,row in sorted(entries.items()):
+        name(key);need(type(row) is dict and set(row)=={'role','bytes','sha256','reason'})
+        need(type(row['reason']) is str and 0<len(row['reason'])<=512)
+        need(type(row['role']) is str and row['role'] in ('code','data','trusted-data'))
+        need(type(row['bytes']) is int and 0<row['bytes']<=MAX_FILE)
+        need(type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}',row['sha256']) is not None)
+        raw=bodies[key];need(type(raw) is bytes and len(raw)==row['bytes'] and sha(raw)==row['sha256'])
+        total+=len(raw);need(total<=MAX_TOTAL)
+        if row['role']=='code':need(key.endswith('.py'));code.append(key)
+        if row['role']=='trusted-data':trusted.append(key)
+        manifest[key]=dict(bytes=len(raw),sha256=sha(raw))
+    need(tuple(trusted)==TRUSTED and set(ROOTS)<=set(code))
+    actual=[row for key in sorted([*code,*trusted]) for row in sites(key,bodies[key])]
+    classified=policy['sites'];need(type(classified) is list and len(classified)==len(actual))
+    graph={key:set() for key in code}
+    for row,expected in zip(classified,actual):
+        need(type(row) is dict and set(row)==set(expected)|{'domain','note'})
+        need(type(row['domain']) is str and row['domain'] in DOMAINS)
+        need(type(row['note']) is str and 0<len(row['note'])<=512)
+        # I compare encoded data to reject bool/int aliases and other JSON type drift.
+        need(encode({key:row[key] for key in expected})==encode(expected))
+        if row['method'] in LOADERS:
+            need(row['domain']==('bundle-code' if row['targets'] else 'loader-dispatch'))
+            need(set(row['targets'])<=set(code))
+            if row['file'] in graph:graph[row['file']].update(row['targets'])
+        else:need(row['domain'] in ('bundle-data','external'))
+    reached=set(ROOTS);pending=list(ROOTS)
+    while pending:
+        for child in graph[pending.pop()]-reached:reached.add(child);pending.append(child)
+    need(reached==set(code))
+    raw=encode(dict(schema=1,entry='native_controller.py',python_files=code,files=manifest))
+    need(len(raw)<=MAX_MANIFEST)
+    report=dict(kind='static_package_inventory_only',files=len(manifest),code_roles=len(code),
+        trusted_data=list(TRUSTED),total_bytes=total,classified_call_sites=len(actual),
+        ast_call_grammar=sorted(LOADERS|READS),manifest_bytes=len(raw),manifest_sha256=sha(raw),
+        boundaries=policy['boundaries'],complete_dynamic_read_closure_established=False,
+        whole_main_approved=False,native_execution=False,release_accepted=False)
+    return raw,report
+
+
+def main():
+    base=Path(__file__).resolve().parent
+    policy=json.loads((base/'bundle-closure-policy.json').read_bytes(),object_pairs_hook=unique)
+    # I read only explicitly admitted flat names, even when a policy is malformed.
+    need(type(policy) is dict and type(policy.get('files')) is dict and len(policy['files'])<=MAX_FILES)
+    bodies={}
+    for key in policy['files']:
+        name(key);path=base/key;need(not path.is_symlink() and path.is_file())
+        with path.open('rb') as stream:raw=stream.read(MAX_FILE+1)
+        need(0<len(raw)<=MAX_FILE);bodies[key]=raw
+    raw,report=build(policy,bodies)
+    (base/'static-package-manifest.json').write_bytes(raw)
+    (base/'static-package-report.json').write_bytes(encode(report))
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,758 @@
+{
+  "kind": "source_only_excluded_call_label_collision_audit",
+  "colliding_positions": 50,
+  "extra_calls": 50,
+  "rows": [
+    {
+      "file": "controller_io.py",
+      "line": 55,
+      "column": 39,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(payload).hexdigest",
+          "ast_sha256": "f35c76bffa66a16e3b09ecd7a2be9a87161369eb06aa564919c3cdcd71f71be2"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "f48a7361ac9c4f785fa9e350ecdbb6efacc3ac0b5ce2dfb809c4ace4d0b83eb6"
+        }
+      ]
+    },
+    {
+      "file": "controller_io.py",
+      "line": 286,
+      "column": 51,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "controller_owner.py",
+      "line": 21,
+      "column": 71,
+      "calls": [
+        {
+          "expression": "Path(__file__).with_name",
+          "ast_sha256": "902f3676d40ee0e49105baefdf198c7a752c8a438fdf102994d4cb91e9188b3a"
+        },
+        {
+          "expression": "Path",
+          "ast_sha256": "2d6b569e7fd9d4ccda9aae9425668fff6405fe3578853f9b1163d574d2a15979"
+        }
+      ]
+    },
+    {
+      "file": "controller_owner.py",
+      "line": 240,
+      "column": 47,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "controller_owner.py",
+      "line": 287,
+      "column": 71,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(prefix).hexdigest",
+          "ast_sha256": "988987dd3a8182fdf22cd8d89e8317fa9f8fb4545557727154540b685f84c44e"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "9e794492c8445cea94e311f561c59e27a276e8e5e9cd47678065c904344402b4"
+        }
+      ]
+    },
+    {
+      "file": "fixture_checks.py",
+      "line": 5,
+      "column": 67,
+      "calls": [
+        {
+          "expression": "Path(__file__).with_name",
+          "ast_sha256": "a2742fd2e6e0150c5422dbf8d98a69e38c9589373295d90ba419b734143e3c21"
+        },
+        {
+          "expression": "Path",
+          "ast_sha256": "2d6b569e7fd9d4ccda9aae9425668fff6405fe3578853f9b1163d574d2a15979"
+        }
+      ]
+    },
+    {
+      "file": "fixture_protocol.py",
+      "line": 17,
+      "column": 74,
+      "calls": [
+        {
+          "expression": "Path(__file__).with_name",
+          "ast_sha256": "cf6f758c6c4d81165d0578a51b7e0d8f4672c453ce9eb29b12816dc3dd70f577"
+        },
+        {
+          "expression": "Path",
+          "ast_sha256": "2d6b569e7fd9d4ccda9aae9425668fff6405fe3578853f9b1163d574d2a15979"
+        }
+      ]
+    },
+    {
+      "file": "fixture_protocol.py",
+      "line": 227,
+      "column": 45,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(line_bytes).hexdigest",
+          "ast_sha256": "79e994ee0be29fe3372eecd459b6ef2e679c6c414b109a9a6a9098093604c4ad"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "ea1bdb0701c9e1f7652f1a4da6fe7655147d1fad3fcebb9c8ac375d3663ec148"
+        }
+      ]
+    },
+    {
+      "file": "fixture_protocol.py",
+      "line": 243,
+      "column": 62,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(self.raw).hexdigest",
+          "ast_sha256": "59d3dc2398177a385fb587e019af5eb160b18e63ad27c0844839e435d9a40904"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "81c38d1c70847c9c91922474bc68e7fa9da234e65f51a319c96821b48da02075"
+        }
+      ]
+    },
+    {
+      "file": "identity.py",
+      "line": 8,
+      "column": 74,
+      "calls": [
+        {
+          "expression": "Path(__file__).with_name",
+          "ast_sha256": "f0c0d085de394b8966a51b8167cf86745dd3f614ec1911416bac6f18635bd821"
+        },
+        {
+          "expression": "Path",
+          "ast_sha256": "2d6b569e7fd9d4ccda9aae9425668fff6405fe3578853f9b1163d574d2a15979"
+        }
+      ]
+    },
+    {
+      "file": "macho_image.py",
+      "line": 14,
+      "column": 74,
+      "calls": [
+        {
+          "expression": "Path(__file__).with_name",
+          "ast_sha256": "a2742fd2e6e0150c5422dbf8d98a69e38c9589373295d90ba419b734143e3c21"
+        },
+        {
+          "expression": "Path",
+          "ast_sha256": "2d6b569e7fd9d4ccda9aae9425668fff6405fe3578853f9b1163d574d2a15979"
+        }
+      ]
+    },
+    {
+      "file": "macho_image.py",
+      "line": 72,
+      "column": 60,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "main_git_context.py",
+      "line": 42,
+      "column": 34,
+      "calls": [
+        {
+          "expression": "Path(path).is_absolute",
+          "ast_sha256": "6615854340e27015850039a70fc73cff50ca1d7b281892a1be1a015030133953"
+        },
+        {
+          "expression": "Path",
+          "ast_sha256": "89b428de25dec9b8f33da6a682796febf3311fcd672fe6136650bb7999e27b9f"
+        }
+      ]
+    },
+    {
+      "file": "main_git_context.py",
+      "line": 83,
+      "column": 82,
+      "calls": [
+        {
+          "expression": "os.urandom(16).hex",
+          "ast_sha256": "09ec29327c4d3fb85358fcdf164023f6668623dd9e28189ad5320c000a30e7c7"
+        },
+        {
+          "expression": "os.urandom",
+          "ast_sha256": "4e876fc8110cf34234739a952ccd7b09e4cf8e402bdbf5404d357464ff360f30"
+        }
+      ]
+    },
+    {
+      "file": "main_git_context.py",
+      "line": 138,
+      "column": 73,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "main_git_context.py",
+      "line": 181,
+      "column": 15,
+      "calls": [
+        {
+          "expression": "hashlib.blake2b(domain.encode('ascii')+b'\\0'+raw,key=self._key,digest_size=32).hexdigest",
+          "ast_sha256": "a86c62da4d53a31852b09977ea03238cbf8cdf4fab57d980c66dece7a7c2cfb1"
+        },
+        {
+          "expression": "hashlib.blake2b",
+          "ast_sha256": "c28333f127f65f2103e8dfa639d14f2ca0c097f9833cdceec925cd6561e09c89"
+        }
+      ]
+    },
+    {
+      "file": "main_git_context.py",
+      "line": 184,
+      "column": 35,
+      "calls": [
+        {
+          "expression": "json.dumps(value,sort_keys=True,ensure_ascii=True,separators=(',',':')).encode",
+          "ast_sha256": "9bca6a4d677e45890d0f952ef61c79ff5e3266208a974a6ea6688f515cf342ea"
+        },
+        {
+          "expression": "json.dumps",
+          "ast_sha256": "4848d6824d9b0d069eb567a50a2ad25c6dfbefe989fd08f43f2c3812d6190fe2"
+        }
+      ]
+    },
+    {
+      "file": "main_git_context.py",
+      "line": 238,
+      "column": 68,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "native_admission.py",
+      "line": 67,
+      "column": 11,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest",
+          "ast_sha256": "605af688bd3372252919bbdcd024bc0c60756c9ccbeeab375514c6c7d32368d2"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "9bc00f725de7a55b972ce5b343e2f1bc750647f122e1f005603cf4824a2789fc"
+        }
+      ]
+    },
+    {
+      "file": "native_admission.py",
+      "line": 67,
+      "column": 26,
+      "calls": [
+        {
+          "expression": "json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode",
+          "ast_sha256": "54c751fd3ea9de2c0fb0ee20fdf6fc195ca3cd3ab1fb8418e29a9009fecd1d57"
+        },
+        {
+          "expression": "json.dumps",
+          "ast_sha256": "610f86d09324a63879b153c12ce469e15da8d3bc492cdc4ef5153a992a600e16"
+        }
+      ]
+    },
+    {
+      "file": "native_admission.py",
+      "line": 95,
+      "column": 32,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(self.tree).hexdigest",
+          "ast_sha256": "fe9076e950646cf8c6d5fb6c75b7a540c754e94c0ac5e42cb9ebe2fb7f189368"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "9c79efaf13dc6c1606c7957939d9d145a291ec87af30f7db78d52137f38147e9"
+        }
+      ]
+    },
+    {
+      "file": "native_controller.py",
+      "line": 54,
+      "column": 20,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "native_controller.py",
+      "line": 343,
+      "column": 15,
+      "calls": [
+        {
+          "expression": "json.dumps(environment,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode",
+          "ast_sha256": "cfa5e547502e783cf079164e12118106b0ab8d936fd494855303e47a1e50bf0d"
+        },
+        {
+          "expression": "json.dumps",
+          "ast_sha256": "24d7047958070008d85de1f658443286ce3d279ef438f652d80043b33a1a7b3e"
+        }
+      ]
+    },
+    {
+      "file": "native_controller.py",
+      "line": 1451,
+      "column": 12,
+      "calls": [
+        {
+          "expression": "copy.deepcopy(stream).written",
+          "ast_sha256": "eec7b8f5e50648bd3275722ae3620c434bc6316f48645cbb3e3e757cb59ae98f"
+        },
+        {
+          "expression": "copy.deepcopy",
+          "ast_sha256": "0145d763ed5d3c0ce0664d8fbfad2120d36222b62e204b27f1d43c1783cb433e"
+        }
+      ]
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 59,
+      "column": 20,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "line": 145,
+      "column": 15,
+      "calls": [
+        {
+          "expression": "json.dumps(value(node),ensure_ascii=True,separators=(',',':')).encode",
+          "ast_sha256": "5528f2c5439afa8318371c50bb547238a1da888ee0655b4dca6c90d7956c5040"
+        },
+        {
+          "expression": "json.dumps",
+          "ast_sha256": "e0c6b665f9c30a9022dc79c6e9a53dc873799a383449fa9e26cd4a3d2b281745"
+        }
+      ]
+    },
+    {
+      "file": "observer_entry.py",
+      "line": 76,
+      "column": 21,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "observer_file.py",
+      "line": 57,
+      "column": 51,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "observer_file.py",
+      "line": 75,
+      "column": 20,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "observer_file.py",
+      "line": 84,
+      "column": 20,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "observer_file.py",
+      "line": 154,
+      "column": 20,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "observer_run.py",
+      "line": 39,
+      "column": 21,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "process_pump.py",
+      "line": 37,
+      "column": 53,
+      "calls": [
+        {
+          "expression": "Path(__file__).with_name",
+          "ast_sha256": "a1a5858d7594bbda807c6e2a754054d6b6c0fce91ffe281dc84e8d6567e44ca4"
+        },
+        {
+          "expression": "Path",
+          "ast_sha256": "2d6b569e7fd9d4ccda9aae9425668fff6405fe3578853f9b1163d574d2a15979"
+        }
+      ]
+    },
+    {
+      "file": "process_pump.py",
+      "line": 560,
+      "column": 55,
+      "calls": [
+        {
+          "expression": "hashlib.file_digest(stream,'sha256').hexdigest",
+          "ast_sha256": "fb5fecdcd5f1a0a670664d8ea66024eb4341c9e7d27f607af4780ed3edebbff3"
+        },
+        {
+          "expression": "hashlib.file_digest",
+          "ast_sha256": "7a5c089a8dcf80506078e0bf4fc3cb21684a011d2f8bb1c3f6c4f54fb6aa6aeb"
+        }
+      ]
+    },
+    {
+      "file": "product_controller.py",
+      "line": 99,
+      "column": 36,
+      "calls": [
+        {
+          "expression": "os.fsencode(path.resolve(strict=True)).hex",
+          "ast_sha256": "e747c48d2e0d021c5ed419746f93b39ab2b2f3de0cd62b0b914632e85420e5c5"
+        },
+        {
+          "expression": "os.fsencode",
+          "ast_sha256": "5b06e0b9ad4d61455b0fdd93758c1d31ff6067539541c03528143a9d3e551940"
+        }
+      ]
+    },
+    {
+      "file": "product_controller.py",
+      "line": 309,
+      "column": 12,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest",
+          "ast_sha256": "c3cdad5f472a45aefe2b056b875e8ce1600c846f30ae007660c9252c701b9e9d"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "98f1458801e0869044bf33710cdb9a29ccc3060655508e63692ca58da5e9ae87"
+        }
+      ]
+    },
+    {
+      "file": "product_controller.py",
+      "line": 309,
+      "column": 27,
+      "calls": [
+        {
+          "expression": "json.dumps(env,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode",
+          "ast_sha256": "bd0541f9cfc77679807a97e2b191612b0d8f6fc3dd378e148c43de2b2983ecc3"
+        },
+        {
+          "expression": "json.dumps",
+          "ast_sha256": "4be5d6cb80addce451de468791fd7a1e1100d73c06f5930d3b997a86a11b7359"
+        }
+      ]
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 42,
+      "column": 53,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(controller_source).hexdigest",
+          "ast_sha256": "416e48c6192f1cba0759c7988c9f1486a88ccff7066507170e7f09dde71363de"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "03428dd7564800f0d3fd5ac79cd83a3ff0ef56b12ad6d032df42eeab89636ca2"
+        }
+      ]
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 44,
+      "column": 48,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(guard_source).hexdigest",
+          "ast_sha256": "d14b9adec9eb6ee90df54b1a78a24399bd87cd111756bd36b53df94d5164cea4"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "caba7b9a6b490c63199da141b71a9976716e7489cb3f365bdb826144f412487f"
+        }
+      ]
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 66,
+      "column": 34,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(ast.dump(functions[0],include_attributes=False).encode()).hexdigest",
+          "ast_sha256": "80ee9a1e4860387649b79ec9f5eea43915c2f372de95cacd67029aec4853b9ec"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "f3bedcbc82b8e51c716a99512dffd08fc485091f14c8918c48352fe7e82ee644"
+        }
+      ]
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 66,
+      "column": 49,
+      "calls": [
+        {
+          "expression": "ast.dump(functions[0],include_attributes=False).encode",
+          "ast_sha256": "a02b55d5e7d0b7720b9717a87a3747ca6381a5adc5ebdce56d457a7b3bb61d3a"
+        },
+        {
+          "expression": "ast.dump",
+          "ast_sha256": "41c3c57577d59631468f6292b724432c08d759924a997449d9ddfcabf10a6f20"
+        }
+      ]
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 67,
+      "column": 37,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(ast.get_source_segment(controller_source.decode(),functions[0]).encode()).hexdigest",
+          "ast_sha256": "c575b3a8b9cd606cb97d873d7f80888fd427d7bf74dfda07d5ba0bc794b31fbb"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "be0f7a6c2e7d09ae4294c05478d51deb9f73251ade02f6ce400a65e2308455ed"
+        }
+      ]
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 67,
+      "column": 52,
+      "calls": [
+        {
+          "expression": "ast.get_source_segment(controller_source.decode(),functions[0]).encode",
+          "ast_sha256": "4075842e415dacc9f834b61813debabee4df5c0597a31da928cf595c170f29fc"
+        },
+        {
+          "expression": "ast.get_source_segment",
+          "ast_sha256": "51c211dd194100543d8e0eec08a2505e8b148b7be645560cba79ac3a6ab93f2c"
+        }
+      ]
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 85,
+      "column": 20,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(generated).hexdigest",
+          "ast_sha256": "bb8c4b9321c0e49ffecfb7992000e26b5726cffc1fb103b5a9a6875da63f9fc0"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "524daf7138d290d3c1cf054545866c01b1db722f60213178e908aba1d2ac058f"
+        }
+      ]
+    },
+    {
+      "file": "publication.py",
+      "line": 19,
+      "column": 49,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(payload).hexdigest",
+          "ast_sha256": "f35c76bffa66a16e3b09ecd7a2be9a87161369eb06aa564919c3cdcd71f71be2"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "f48a7361ac9c4f785fa9e350ecdbb6efacc3ac0b5ce2dfb809c4ace4d0b83eb6"
+        }
+      ]
+    },
+    {
+      "file": "publication.py",
+      "line": 70,
+      "column": 35,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(payload).hexdigest",
+          "ast_sha256": "f35c76bffa66a16e3b09ecd7a2be9a87161369eb06aa564919c3cdcd71f71be2"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "f48a7361ac9c4f785fa9e350ecdbb6efacc3ac0b5ce2dfb809c4ace4d0b83eb6"
+        }
+      ]
+    },
+    {
+      "file": "sample_report.py",
+      "line": 46,
+      "column": 16,
+      "calls": [
+        {
+          "expression": "hashlib.sha256((BASE/filename).read_bytes()).hexdigest",
+          "ast_sha256": "d99191a22c67ce79062eab161a5ee9b7a8ff9dd7361cbdd65a6fe585ce35bce8"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1b85fa878c7a51534b988d9192b4e4a883f20aeaf26e98cb1510c1f65d24c038"
+        }
+      ]
+    },
+    {
+      "file": "sample_report.py",
+      "line": 261,
+      "column": 64,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "sample_status.py",
+      "line": 25,
+      "column": 20,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(raw).hexdigest",
+          "ast_sha256": "5ca0fc072c41a716d1c58e0ea5aaee60569452d28ddb67c5a9867cde95de3cc5"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "1f45059f8feabfe3ff6e5b59dbf34f3ed355bca1e87f8edd04882fb76767ce21"
+        }
+      ]
+    },
+    {
+      "file": "verify-exit-origin-binding.py",
+      "line": 15,
+      "column": 21,
+      "calls": [
+        {
+          "expression": "hashlib.sha256(body).hexdigest",
+          "ast_sha256": "78b8267357be21c3c0af66a0e43ee1f8a984fa46b466aa50ecef3b323f5e4c3a"
+        },
+        {
+          "expression": "hashlib.sha256",
+          "ast_sha256": "0717fb90cb3f9b037f70de9eb94a1b4783d98493775efde1ab204f894cabe739"
+        }
+      ]
+    }
+  ],
+  "native_execution": false
+}

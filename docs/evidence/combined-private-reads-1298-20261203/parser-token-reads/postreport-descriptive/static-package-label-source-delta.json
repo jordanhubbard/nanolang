@@ -1,0 +1,11 @@
+{
+  "kind": "exact_one_line_label_reporting_delta",
+  "file": "check_static_package_inventory.py",
+  "before_sha256": "c534f3ddf1b9aa5fd10e5905e146953c67cd60dc78012be1d1853f1ccc613227",
+  "after_sha256": "55174c4a7ad06c84635c2d29982f1177e4a05d9052e164af27b26837d4bc6e6d",
+  "before": "check('explicit primitive exclusion '+name+':'+str(node.lineno)+':'+str(node.col_offset),expression in policy['primitive_exclusions'])",
+  "after": "check('explicit primitive exclusion '+name+':'+str(node.lineno)+':'+str(node.col_offset)+':'+module.ast_sha(node),expression in policy['primitive_exclusions'])",
+  "whole_file_inverse_checked": true,
+  "assertion_expression_unchanged": true,
+  "native_execution": false
+}

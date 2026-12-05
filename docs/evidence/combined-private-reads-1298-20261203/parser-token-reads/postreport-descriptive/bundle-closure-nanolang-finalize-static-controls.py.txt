@@ -1,0 +1,66 @@
+import ast,hashlib,json,pprint
+from pathlib import Path
+b=Path.cwd()/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';policy=json.loads((b/'bundle-closure-policy.json').read_bytes());inc={(r['file'],r['line'],r['column']) for r in policy['sites']};excluded=set()
+for f,r in policy['files'].items():
+ if r['role'] not in ('code','trusted-data'):continue
+ for n in ast.walk(ast.parse((b/f).read_bytes())):
+  if isinstance(n,ast.Call):
+   func=ast.unparse(n.func)
+   if (func=='Path' or func.startswith(('os.','Path(','Path.','zipfile.','io.'))) and (f,n.lineno,n.col_offset) not in inc:excluded.add(func)
+notes={}
+for f in sorted(excluded):
+ if f=='Path' or f.startswith('Path(') or f in ('os.fsdecode','os.fsencode','os.fsencode(path.resolve(strict=True)).hex','os.fspath','os.path.isabs','os.path.normpath'):reason='I exclude this lexical path/encoding operation from the read grammar; nested filesystem calls are enumerated separately.'
+ elif f.startswith('io.'):reason='I exclude this source-bound controller operation from primitive reads; its code and underlying primitive sites are retained, and native semantics remain unqualified.'
+ elif f in ('os.geteuid','os.getpid','os.environ.get','os.urandom','os.urandom(16).hex'):reason='I exclude this host identity/environment/randomness operation from file reads; host authenticity remains open.'
+ else:reason='I exclude this descriptor/write/mutation/lifecycle operation from reads; normal ownership and native behavior remain open.'
+ notes[f]=reason
+policy['primitive_exclusions']=notes;(b/'bundle-closure-policy.json').write_text(json.dumps(policy,sort_keys=True,indent=2)+'\n')
+p=b/'build_observer_inventory.py';s=p.read_text();pos=s.index('\n\nclass InventoryRefusal');s=s[:pos]+'\nPRIMITIVE_EXCLUSIONS='+pprint.pformat(notes,width=120,sort_dicts=True)+'\n'+s[pos:]
+s=s.replace("if method not in LOADERS|READS:continue","if method not in LOADERS|READS:\n            expression=ast.unparse(node.func)\n            if expression=='Path' or expression.startswith(('os.','Path(','Path.','zipfile.','io.')):need(expression in PRIMITIVE_EXCLUSIONS)\n            continue")
+s=s.replace("{'schema','files','sites','boundaries','dispatches'}","{'schema','files','sites','boundaries','dispatches','primitive_exclusions'}")
+s=s.replace("entries=policy['files'];need", "need(policy['primitive_exclusions']==PRIMITIVE_EXCLUSIONS)\n    entries=policy['files'];need")
+s=s.replace("need(policy['dispatches']==dispatches(actual))","need(encode(policy['dispatches'])==encode(dispatches(actual)))")
+s=s.replace("literal_loader_arguments_only=True,","literal_loader_arguments_only=True,\n        excluded_primitives=policy['primitive_exclusions'],")
+p.write_text(s)
+p=b/'check_static_package_inventory.py';s=p.read_text().replace('import types','import types\nimport sys');pos=s.index('\n\ndef check(');s=s[:pos]+'\n\n'+(b/'bundle-closure-classification-table.py.txt').read_text()+s[pos:]
+s=s.replace("report['classified_call_sites']==326","report['classified_call_sites']==354")
+s=s.replace("check('site count',report['classified_call_sites']==354)","""check('site count',report['classified_call_sites']==354)
+    groups={}
+    for row in policy['sites']:groups.setdefault(row['domain']+'|'+row['boundary'],[]).append((row['file'],row['line'],row['column']))
+    check('independent exact domain boundary site sets',groups==CLASSIFICATION_GROUPS)
+    for key,rows in CLASSIFICATION_GROUPS.items():check('exact boundary count '+key,len(groups[key])==len(rows))
+    check('omitted read primitives now covered',{'lexists','iterdir','glob','rglob','ZipFile','fdopen','read1','readinto1','peek','walk','fwalk'}<=module.READS)
+    observed_exclusions=set()
+    classified_keys={(r['file'],r['line'],r['column']) for r in policy['sites']}
+    for name in (*CODE,*module.TRUSTED):
+        for node in ast.walk(ast.parse(bodies[name])):
+            if not isinstance(node,ast.Call):continue
+            expression=ast.unparse(node.func)
+            if expression=='Path' or expression.startswith(('os.','Path(','Path.','zipfile.','io.')):
+                if (name,node.lineno,node.col_offset) not in classified_keys:
+                    check('explicit primitive exclusion '+name+':'+str(node.lineno)+':'+str(node.col_offset),expression in policy['primitive_exclusions'])
+                    observed_exclusions.add(expression)
+    check('all primitive exclusions exercised',observed_exclusions==set(policy['primitive_exclusions']))
+    check('eight literal dispatch tables',len(report['loader_dispatches'])==8 and all(row['callers'] for row in report['loader_dispatches']))
+    refuse('nonliteral helper call',lambda:module.sites('native_controller.py',bodies['native_controller.py']+b"\\nload('bad', selected)\\n"),module.InventoryRefusal)
+    check('loader alias is not path edge',module.sites('native_controller.py',bodies['native_controller.py']+b"\\nload('fake.py', 'helper_dependencies.py')\\n")[-1]['targets']==['helper_dependencies.py'])
+    refuse('new unclassified OS primitive',lambda:module.sites('helper_dependencies.py',b'os.new_read_primitive()\\n'),module.InventoryRefusal)""")
+old="check('same six unchanged AST digests',len(seen)==6 and {new['EXEC_NODES'][key] for key in seen}==set(old['EXEC_NODES'].values()))"
+original=json.loads((b/'bundle-closure-original-audit.json').read_bytes());expected={(r['file'],r['line'],r['operation']):r['ast_sha256'] for r in original['sites']}
+new="expected="+pprint.pformat(expected,width=120,sort_dicts=True)+"\n    mapped={(name,264 if name=='native_controller.py' else line,operation):digest for (name,line,operation),digest in old['EXEC_NODES'].items()}\n    check('same six unchanged AST digests',new['EXEC_NODES']==mapped==expected and set(seen)==set(expected) and len(seen)==6)\n    def scanner_source(raw):\n        return [ast.get_source_segment(raw.decode(),n) for n in ast.parse(raw).body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name in ('require','sha','ast_pin','scan_python','BootstrapRefusal') or isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='STDLIB_IMPORTS' for t in n.targets)]\n    check('scanner grammar source byte identical',scanner_source(before)==scanner_source(after))"
+assert old in s;s=s.replace(old,new)
+s=s.replace("changed('closed external boundary'", """for domain,replacement,label in (('bundle-data','external','bundle data as external'),('external','bundle-data','external as bundle data'),('trusted','external','trusted as external')):
+        def swap(p,d,domain=domain,replacement=replacement):next(row for row in p['sites'] if row['domain']==domain)['domain']=replacement
+        changed(label,swap)
+    changed('wrong boundary id',lambda p,d:p['sites'][0].update(boundary='not-declared'))
+    changed('wrong valid boundary',lambda p,d:p['sites'][0].update(boundary=module.BOUNDARIES[0]))
+    changed('missing dispatch caller',lambda p,d:p['dispatches'][0]['callers'].pop())
+    changed('wrong dispatch parameter',lambda p,d:p['dispatches'][0].update(parameter='other'))
+    changed('missing primitive exclusion',lambda p,d:p['primitive_exclusions'].pop('os.close'))
+    changed('closed external boundary'""")
+s=s.replace("manifest_sha256=sha(manifest),policy_sha256=sha(policy_raw),report=report,", "manifest_sha256=sha(manifest),policy_sha256=sha(policy_raw),checker_sha256=sha(Path(__file__).read_bytes()),report=report,\n        runtime=dict(version=sys.version,python_version='.'.join(map(str,sys.version_info[:3])),optimized=sys.flags.optimize,isolated=sys.flags.isolated),\n        exec_digests=[dict(file=k[0],line=k[1],operation=k[2],sha256=v) for k,v in sorted(new['EXEC_NODES'].items())],")
+import re
+s=re.sub("BUILDER_SHA='[0-9a-f]+'","BUILDER_SHA='"+hashlib.sha256((b/'build_observer_inventory.py').read_bytes()).hexdigest()+"'",s)
+s=re.sub("POLICY_SHA='[0-9a-f]+'","POLICY_SHA='"+hashlib.sha256((b/'bundle-closure-policy.json').read_bytes()).hexdigest()+"'",s)
+p.write_text(s)
+for n in ('build_observer_inventory.py','check_static_package_inventory.py'):ast.parse((b/n).read_bytes());print(n,'AST parsed')

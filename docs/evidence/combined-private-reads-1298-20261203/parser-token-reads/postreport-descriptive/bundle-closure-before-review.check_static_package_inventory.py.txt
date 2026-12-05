@@ -1,0 +1,154 @@
+"""I check a static source package; I execute no observer, loader or native code."""
+import ast
+import copy
+import hashlib
+import json
+from pathlib import Path
+import types
+
+BASE=Path(__file__).resolve().parent
+CHECKS=[]
+CODE=tuple(sorted(('controller_io controller_owner death_sampler detached_identity exit_notice exit_window '
+    'fixture_checks fixture_protocol forced_sampler guard_commands held_writer identity macho_image '
+    'native_admission native_controller observer_file phase_window process_pump product_controller '
+    'provider_binding publication sample_report sample_status sampler_custody verify-exit-origin-binding '
+    'main_git_context observer_run helper_dependencies helper_build_argv helper_command_deadline helper_capture_policy').split()))
+CODE=tuple(name+'.py' for name in CODE)
+
+
+def check(name,value):
+    if not value:raise RuntimeError('I fail my static package check: '+name)
+    CHECKS.append(name)
+
+
+def refuse(name,action,kind):
+    try:action()
+    except kind as error:check(name,True);return error
+    raise RuntimeError('I miss my static package refusal: '+name)
+
+
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+
+
+def scanner(raw):
+    tree=ast.parse(raw);body=[]
+    for node in tree.body:
+        if isinstance(node,ast.FunctionDef) and node.name in ('require','sha','ast_pin','scan_python'):body.append(node)
+        if isinstance(node,ast.ClassDef) and node.name=='BootstrapRefusal':body.append(node)
+        if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('EXEC_NODES','STDLIB_IMPORTS') for t in node.targets):body.append(node)
+    check('scanner extraction exact definitions '+sha(raw),len(body)==7)
+    ns=dict(ast=ast,hashlib=hashlib,json=json)
+    exec(compile(ast.Module(body=body,type_ignores=[]),'source-only-bootstrap-scanner','exec',dont_inherit=True,optimize=0),ns)
+    return ns
+
+
+def run():
+    raw=(BASE/'build_observer_inventory.py').read_bytes()
+    check('builder source pin',sha(raw)==BUILDER_SHA)
+    module=types.ModuleType('static_package_builder');module.__file__=str(BASE/'build_observer_inventory.py')
+    exec(compile(raw,module.__file__,'exec',dont_inherit=True,optimize=0),module.__dict__)
+    policy_raw=(BASE/'bundle-closure-policy.json').read_bytes()
+    check('policy source pin',sha(policy_raw)==POLICY_SHA)
+    policy=json.loads(policy_raw,object_pairs_hook=module.unique)
+    bodies={key:(BASE/key).read_bytes() for key in policy['files']}
+    check('independent code role list',tuple(key for key in sorted(policy['files']) if policy['files'][key]['role']=='code')==CODE)
+    check('Puck source unchanged',sha((BASE.parents[4]/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+    manifest,report=module.build(policy,bodies);doc=json.loads(manifest)
+    check('all candidate sources bound',set(doc['files'])==set(bodies) and len(bodies)==96)
+    check('manifest exact schema',set(doc)=={'schema','entry','files','python_files'} and doc['schema']==1 and doc['entry']=='native_controller.py')
+    check('all current code roles',doc['python_files']==list(CODE) and len(CODE)==31)
+    check('trusted entry bootstrap data only',not set(module.TRUSTED)&set(doc['python_files']))
+    check('existing caps unchanged',(module.MAX_FILES,module.MAX_FILE,module.MAX_TOTAL,module.MAX_MANIFEST)==(512,16777216,134217728,1048576))
+    check('all external boundaries open',len(report['boundaries'])==9 and all(row['closed'] is False for row in report['boundaries']))
+    for key in ('complete_dynamic_read_closure_established','whole_main_approved','native_execution','release_accepted'):check('no authority '+key,report[key] is False)
+    check('site count',report['classified_call_sites']==326)
+    check('manifest determinism',module.build(copy.deepcopy(policy),dict(reversed(list(bodies.items()))))[0]==manifest)
+    before=(BASE/'bundle-closure-before.observer_bootstrap.py.txt').read_bytes();after=bodies['observer_bootstrap.py']
+    delta=json.loads((BASE/'bundle-closure-source-delta.json').read_bytes())
+    check('old bootstrap git hash',sha(before)==delta['before_sha256'])
+    restored=after
+    for row in reversed(delta['replacements']):
+        check('unique exact source replacement '+row['before'],restored.count(row['after'].encode())==1)
+        restored=restored.replace(row['after'].encode(),row['before'].encode(),1)
+    check('only two literal location edits',restored==before and len(delta['replacements'])==2 and sha(after)==delta['after_sha256'])
+    old=scanner(before);new=scanner(after);failures=[];seen=[]
+    for key in CODE:
+        try:old['scan_python'](key,bodies[key])
+        except old['BootstrapRefusal'] as error:failures.append((key,str(error)))
+        got=new['scan_python'](key,bodies[key]);seen.extend(got);check('current actual scanner '+key,True)
+    check('sole original refusal exact diagnostic',failures==[('native_controller.py','I refuse an unreviewed direct code-execution site.')])
+    check('same six unchanged AST digests',len(seen)==6 and {new['EXEC_NODES'][key] for key in seen}==set(old['EXEC_NODES'].values()))
+    actual_calls=[]
+    for node in ast.walk(ast.parse(bodies['native_controller.py'])):
+        if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in ('exec','compile'):
+            actual_calls.append(('native_controller.py',node.lineno,node.func.id))
+    check('exact old failing key at264',set(actual_calls)=={('native_controller.py',264,'exec'),('native_controller.py',264,'compile')})
+    for label,mutant in (
+        ('moved approved node',b'\n'+bodies['native_controller.py']),
+        ('same line changed approved AST',bodies['native_controller.py'].replace(b"'admitted-ci_select_capture_clang.py'",b"'unreviewed.py'")),
+        ('extra eval',bodies['native_controller.py']+b'\neval("0")\n'),
+        ('extra exec',bodies['native_controller.py']+b'\nexec("pass")\n'),
+        ('extra builtin alias',bodies['native_controller.py']+b'\nx = __import__\n'),
+        ('foreign import',bodies['native_controller.py']+b'\nimport ctypes\n'),
+        ('copied loader alias',bodies['native_controller.py']+b'\nfrom importlib.util import spec_from_file_location\n')):
+        refuse('actual scanner '+label,lambda mutant=mutant:new['scan_python']('native_controller.py',mutant),new['BootstrapRefusal'])
+    original=json.loads((BASE/'bundle-closure-original-audit.json').read_bytes())
+    check('all six original countermodel rows',len(original['sites'])==6 and all(row['same_ast_old_pin'] for row in original['sites']) and sum(row['current_location_pinned'] is False for row in original['sites'])==2)
+    def changed(label,edit):
+        p=copy.deepcopy(policy);d=dict(bodies);edit(p,d)
+        refuse('inventory '+label,lambda:module.build(p,d),module.InventoryRefusal)
+    changed('unknown policy key',lambda p,d:p.update(unknown=0))
+    changed('schema bool',lambda p,d:p.update(schema=True))
+    changed('missing body',lambda p,d:d.pop('native_controller.py'))
+    changed('extra body',lambda p,d:d.update(extra=b'not admitted'))
+    changed('empty body',lambda p,d:d.update({'design.md':b''}))
+    changed('same length corrupt body',lambda p,d:d.update({'design.md':b'X'+d['design.md'][1:]}))
+    changed('bytearray body',lambda p,d:d.update({'design.md':bytearray(d['design.md'])}))
+    changed('unknown file field',lambda p,d:p['files']['design.md'].update(extra=True))
+    changed('bool file size',lambda p,d:p['files']['design.md'].update(bytes=True))
+    changed('wrong digest',lambda p,d:p['files']['design.md'].update(sha256='0'*64))
+    changed('empty reason',lambda p,d:p['files']['design.md'].update(reason=''))
+    changed('unknown role',lambda p,d:p['files']['design.md'].update(role='execute'))
+    changed('demoted helper code',lambda p,d:p['files']['helper_dependencies.py'].update(role='data'))
+    changed('trusted data as code',lambda p,d:p['files']['observer_entry.py'].update(role='code'))
+    changed('missing site',lambda p,d:p['sites'].pop())
+    changed('extra site',lambda p,d:p['sites'].append(copy.deepcopy(p['sites'][0])))
+    changed('moved site',lambda p,d:p['sites'][0].update(line=p['sites'][0]['line']+1))
+    changed('changed site digest',lambda p,d:p['sites'][0].update(ast_sha256='0'*64))
+    changed('unknown site field',lambda p,d:p['sites'][0].update(extra=0))
+    changed('wrong site domain',lambda p,d:p['sites'][0].update(domain='unknown'))
+    changed('closed external boundary',lambda p,d:p['boundaries'][0].update(closed=True))
+    changed('missing external boundary',lambda p,d:p['boundaries'].pop())
+    def install(p,d,key,raw,role='data'):
+        d[key]=raw;p['files'][key]=dict(role=role,bytes=len(raw),sha256=sha(raw),reason='I retain synthetic cap control bytes only.')
+    changed('traversal',lambda p,d:install(p,d,'../outside',b'x'))
+    changed('absolute name',lambda p,d:install(p,d,'/outside',b'x'))
+    changed('orphan code',lambda p,d:install(p,d,'orphan.py',b'\n',role='code'))
+    changed('new unclassified call',lambda p,d:install(p,d,'helper_dependencies.py',d['helper_dependencies.py']+b'\nPath("new").read_bytes()\n',role='code'))
+    changed('moved classified source',lambda p,d:install(p,d,'native_controller.py',b'\n'+d['native_controller.py'],role='code'))
+    refuse('duplicate policy key',lambda:json.loads('{"schema":1,"schema":1}',object_pairs_hook=module.unique),module.InventoryRefusal)
+    for length,valid in ((200,True),(201,False)):
+        p=copy.deepcopy(policy);d=dict(bodies);install(p,d,'x'*length,b'x')
+        if valid:check('name maximum200',module.build(p,d)[1]['files']==97)
+        else:refuse('name over201',lambda:module.build(p,d),module.InventoryRefusal)
+    p=copy.deepcopy(policy);d=dict(bodies)
+    for number in range(512-len(d)):install(p,d,'cap-'+str(number),b'x')
+    check('file count exact512',module.build(p,d)[1]['files']==512)
+    install(p,d,'cap-over',b'x');refuse('file count513',lambda:module.build(p,d),module.InventoryRefusal)
+    # I exercise actual fixed byte caps in memory, without changing a policy constant.
+    maximum=b'x'*module.MAX_FILE;p=copy.deepcopy(policy);d=dict(bodies);install(p,d,'cap.data',maximum)
+    check('file bytes exact16MiB',module.build(p,d)[1]['total_bytes']==sum(map(len,d.values())))
+    install(p,d,'cap.data',maximum+b'x');refuse('file bytes one over',lambda:module.build(p,d),module.InventoryRefusal)
+    p=copy.deepcopy(policy);d=dict(bodies);remaining=module.MAX_TOTAL-sum(map(len,d.values()));number=0
+    while remaining:
+        size=min(remaining,module.MAX_FILE);install(p,d,'total-'+str(number),maximum[:size]);remaining-=size;number+=1
+    check('total bytes exact128MiB',module.build(p,d)[1]['total_bytes']==module.MAX_TOTAL)
+    install(p,d,'total-over',b'x');refuse('total bytes one over',lambda:module.build(p,d),module.InventoryRefusal)
+    return dict(kind='static_package_inventory_source_data_controls',checks=len(CHECKS),passed=CHECKS,
+        manifest_sha256=sha(manifest),policy_sha256=sha(policy_raw),report=report,
+        current_observer_imported=False,loader_executed=False,native_execution=False,whole_main_approved=False,release_accepted=False)
+
+
+BUILDER_SHA='26c9528003fa7ecccfd78affd6a431c0b6fff911e2264d229a7b9c7f59b5be15'
+POLICY_SHA='19df0e37e2561a8f17574b9ff4da10a3a6c8d6a7f02a2c798c599cbac7c689c5'
+if __name__=='__main__':print(json.dumps(run(),sort_keys=True,indent=2))

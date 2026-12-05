@@ -1,0 +1,4506 @@
+{
+  "boundaries": [
+    {
+      "closed": false,
+      "name": "externally-trusted-entry-bootstrap-python-stdlib"
+    },
+    {
+      "closed": false,
+      "name": "repo-root-selector-provider-guard-and-other-admitted-source"
+    },
+    {
+      "closed": false,
+      "name": "SDK-tools-dependencies-and-host-files"
+    },
+    {
+      "closed": false,
+      "name": "provider-entry-inputs"
+    },
+    {
+      "closed": false,
+      "name": "output-artifacts-and-live-private-Git-configuration"
+    },
+    {
+      "closed": false,
+      "name": "unhooked-bundle-data-reads"
+    },
+    {
+      "closed": false,
+      "name": "native-import-binding"
+    },
+    {
+      "closed": false,
+      "name": "normal-owner-closure-and-latched-interrupt-exit"
+    },
+    {
+      "closed": false,
+      "name": "whole-main-native-security-release"
+    }
+  ],
+  "files": {
+    "alarm-control-contract-binding.json": {
+      "bytes": 618,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "d6d13c50ff0fe823de862a3eb7b1802bf6d33e96d5be71125073c75c00e695bf"
+    },
+    "alarm-control-contract.md": {
+      "bytes": 9822,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "8f0f0a2011dfbdcecc44fbbaa5488fe50ff23a5c34e023d106ebeb22b9857925"
+    },
+    "check_control_integration.py": {
+      "bytes": 19086,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "3848200ceade45857ca3adce35be98324486659c749f444235065601584f4334"
+    },
+    "check_control_report_data.py": {
+      "bytes": 6749,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "e22698543d7d91a682dc5e0c2a0dc79f8ffcec30378bd744988e269f9ddb5d13"
+    },
+    "check_held_data.py": {
+      "bytes": 13678,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "e020a757ed3f104c1c816f8a11657e80900de76111bd7d43683b11f647be4f90"
+    },
+    "check_held_gates.py": {
+      "bytes": 10083,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "44545dfd2f270977ae74adc36efdfd17fed08823d8718343ec2a923217708853"
+    },
+    "check_native_alarm_control.py": {
+      "bytes": 22039,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "9e86a318a93fb2446ccd6bf895fb4ef6ecb564272895d88e6dd97f41e2f25b9a"
+    },
+    "check_native_forced_control.py": {
+      "bytes": 32494,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "218bc3abf590c43bfa921726e6882e7cf723298dd9f7eb5770139a6bda136f54"
+    },
+    "check_native_identity_controls.py": {
+      "bytes": 22915,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "0ead10052e636b2f0670ebe5ceb87dc4c4bff83c3738efa3222cb5339f378c8e"
+    },
+    "check_native_live_control.py": {
+      "bytes": 12002,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "99ef61dd54764d5df54a7f0d56f60590a28c096ee03353c0be1ddca22d0908a7"
+    },
+    "control-integration-before-native.py.txt": {
+      "bytes": 74840,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "664752bbf48b1a6c273cb3dad39415b939c1e989e9ca43ff3b280a39a167966d"
+    },
+    "control-integration-clarifications.md": {
+      "bytes": 2789,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "1846495fee338a30ba275f3bd0d0ad44515039eee6c8fdf01db455ee74fdf86f"
+    },
+    "control-integration-plan.md": {
+      "bytes": 5229,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "44e50bcc6737392dd6228ed9d53b560c2b1bbf77adc0f9dc4b57b2990a202d59"
+    },
+    "control-integration-review-fixes.md": {
+      "bytes": 2932,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "4d6851c4dbe9a6f3f5775e1dac3c5ceb2cf7d1d0f4ef1585c8703a8e04eed9f6"
+    },
+    "control-integration-source-delta.json": {
+      "bytes": 106203,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "0a3d6aba923580d52cad6ec68b32a9f8bf39134a78fc589bc4bd5adf69efa710"
+    },
+    "control-integration-source-pins.json": {
+      "bytes": 5849,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "9aef26c3bfb17fdd42a6fcfdde4b6c37b285f44fb034dc7f0741ef70133c737d"
+    },
+    "control_source_inverse.py": {
+      "bytes": 3158,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "e1ac6c068ab4626e95c619e40be8eb123343af4f02b09ef58b88790c1074ee48"
+    },
+    "controller-io.before-held.py.txt": {
+      "bytes": 16124,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "3c2a6f2ec0a36e587e2c3b9e10211ab14169acedd97bfc3f622ed5422f803c81"
+    },
+    "controller_io.py": {
+      "bytes": 17088,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed"
+    },
+    "controller_owner.py": {
+      "bytes": 21343,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545"
+    },
+    "current-postreport-alarm-control-design-fixed-1298-invocation.json": {
+      "bytes": 5652,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "1b6281d51d4ef54b118815d18be817d1f8b3815f84630bc79257e40e6ad29a21"
+    },
+    "current-postreport-alarm-control-design-fixed-1298-review.json": {
+      "bytes": 14740,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "59ff39ac6371510402c5807c4fad98e42035dc24a276dec8239db5576ceccdb5"
+    },
+    "current-postreport-exit-amendment-schema-fixed-1298-invocation.json": {
+      "bytes": 5139,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "017d63d909644327134ed571de9e8a1c8f901cfee62b622fe05b93bb7011b8b5"
+    },
+    "current-postreport-exit-amendment-schema-fixed-1298-review.json": {
+      "bytes": 14165,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "933ffefc712f5ead9628eae6d6e66d52ecab32d12640661686474ffb6e233d66"
+    },
+    "current-postreport-forced-sampler-design-close-fixed-1298-invocation.json": {
+      "bytes": 8425,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "0c43f6cd2d29a9c9413d21e6e701547bbe77fd7c9fc8792ec492d6ac6f9b7955"
+    },
+    "current-postreport-forced-sampler-design-close-fixed-1298-review.json": {
+      "bytes": 8814,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "12ab2c066ee0e53549a5d2559a336c19506190e740a0847058079712f6afe4a2"
+    },
+    "current-postreport-forced-sampler-design-fixed-1298-invocation.json": {
+      "bytes": 7530,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "399491d25774a25cc89014d710726bfbe71f3e38766dbbd2d2c75487567b390c"
+    },
+    "current-postreport-forced-sampler-design-fixed-1298-review.json": {
+      "bytes": 12347,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "dc54bf28a0505cb08f4441126cdfd77705407f693f3f484b1238e4722945a39c"
+    },
+    "current-postreport-held-writer-design-fixed-1298-invocation.json": {
+      "bytes": 6690,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "b6cd7d53a847879d3fda9c606bb8932b839cd420c1ef922ed22c5422c7c08c68"
+    },
+    "current-postreport-held-writer-design-fixed-1298-review.json": {
+      "bytes": 16491,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "8fb0bc5f7da8afb4a1d61f8c088d7cd1580e5807b352af1000699a6af39b1f63"
+    },
+    "current-postreport-held-writer-tick-design-1298-invocation.json": {
+      "bytes": 3341,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "6657a2da0d9a075d05bfa6ae99c334f5cea64b5704dce35cf83f51d82bee4b53"
+    },
+    "current-postreport-held-writer-tick-design-1298-review.json": {
+      "bytes": 9220,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "129778ae643d08b95b3b77d15099b6aada77cd81bc1ae54b3955a7b206158f6d"
+    },
+    "current-postreport-sample-identity-final-design-1298-review.json": {
+      "bytes": 11111,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "2334ff0d7cb677afa286d6eae395cf12265e87af48d0ba1c4aa97d93d6af5a5e"
+    },
+    "current-postreport-sample-status-design-schema-fixed-1298-invocation.json": {
+      "bytes": 4781,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "7db4a6cc9403a5f90f79872f72926d9b37b567f84859f526c6d135ace383b79b"
+    },
+    "current-postreport-sample-status-design-schema-fixed-1298-review.json": {
+      "bytes": 7605,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "9d09f98296800f54949982d78f310c672e121ecf1bfbc11320730d173f516a67"
+    },
+    "death-sampler.before-forced.py.txt": {
+      "bytes": 8797,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "84aee8ae91e8621d3782053f38399697ce9d009e942efd9df0606bb71fa04806"
+    },
+    "death_sampler.py": {
+      "bytes": 7557,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "103b021816606470e85f5e342ecd49749fd40cbb80d6e930dd599f3b844fb8df"
+    },
+    "design-with-exit-origin.md": {
+      "bytes": 18261,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf"
+    },
+    "design-with-exit-origin.proposed.md": {
+      "bytes": 18261,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "29218208806de7bdaf988ac27e35bb40d26804ba0bb3136d59c2695e62a70bdf"
+    },
+    "design.md": {
+      "bytes": 17852,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "5861bcc6b14f8f4e6b3bc46781032e2481492e78638c17006f4b7e10c7a5bc99"
+    },
+    "detached_identity.py": {
+      "bytes": 5710,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "099eb37c40bdbb0e7e7ad9394ffc7c331627497db342774b52e3873d6db43692"
+    },
+    "exit-origin-amendment.md": {
+      "bytes": 12176,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "731943efd8ca9e1e9d6420d65a216b8117605bbf757977ac5f46b566e451ad22"
+    },
+    "exit-origin-design-binding.json": {
+      "bytes": 4118,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "3402b297686d40a94d11088eb2d2dabad8d3a58d95494f2af7d0dd17fcab9600"
+    },
+    "exit-origin-design-binding.proposed.json": {
+      "bytes": 3588,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "7958b8ec061d9670a393cedea8ff0b9ee46828bee490490a4f83cc403a8dcd59"
+    },
+    "exit-origin-design-projection.json": {
+      "bytes": 2186,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "95b00d071aa364c32cbb57a0e0fe1283bc51c99ecd4cc91701e6f44549171d02"
+    },
+    "exit_notice.py": {
+      "bytes": 6994,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef"
+    },
+    "exit_window.py": {
+      "bytes": 10183,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "2b311bb6ad6570fb73d55a565a5c9916b1c9b0bb4c3129d36c1966a99a50a653"
+    },
+    "fixture-checks.before-alarm.py.txt": {
+      "bytes": 10001,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "e990946a163af307d5ba5ae7ea9605465e3e1b0b43a345fe1dac15cfa5994c46"
+    },
+    "fixture_checks.py": {
+      "bytes": 12980,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "3edaef38212906a7e793d943c8efccd9ba3691bf06c4ecb616a227b49729f2e8"
+    },
+    "fixture_protocol.py": {
+      "bytes": 14818,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "7f40699eea091c6a5c56aa07523e073248e92ea16df4872803b96680177a8e72"
+    },
+    "forced-sampler-contract-binding.json": {
+      "bytes": 1035,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "e48476233e8b5b79125e6c10f5c05ab511b273a279474c7bd4b4e5d53f55ae35"
+    },
+    "forced-sampler-contract.before-close-fix.md": {
+      "bytes": 13907,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "a13c8a05e4305100aafbd11f1b57f85237f0d4340a48c12845a1239a5048c045"
+    },
+    "forced-sampler-contract.md": {
+      "bytes": 15304,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "130657e853c6e08d458859b5d836039e37ac9789adb006e9756e5ebdb47122fb"
+    },
+    "forced_sampler.py": {
+      "bytes": 15409,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "1f2c63b44d6b8577a0dd3905865a29c7bd5836079ab628b86fc22b5a0874f325"
+    },
+    "guard_commands.py": {
+      "bytes": 961,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98"
+    },
+    "held-pre-source-pins.json": {
+      "bytes": 1254,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "494f0f7904efa23abe288710a7de929394092cc3c162d7101baa22a681d70321"
+    },
+    "held-writer-clarifications.md": {
+      "bytes": 2046,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "75923292c78b61cb37fb7fb6030c1b7e53d255a8389913db7235352ad7e71797"
+    },
+    "held-writer-contract-binding.json": {
+      "bytes": 1690,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "35b81c9abe4de8b1b94e823389dee7e3e801f78c4f2b60ad0b66f392e0c12456"
+    },
+    "held-writer-contract.md": {
+      "bytes": 16679,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "4411a340da6842410f75d2f0c4d2aa7307ac216426181d967beadb27a591652d"
+    },
+    "held-writer-tick-clarification.md": {
+      "bytes": 2151,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "aa7f9794035353a33dfabab648a54b0020b630bc29369ee14ba7c9c1c4c1f8b9"
+    },
+    "held_writer.py": {
+      "bytes": 23712,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "bfa8427bf666dd9ff479f43a19c07cb026e195c95eb3278bcd0c6d49d43f3465"
+    },
+    "helper_build_argv.py": {
+      "bytes": 1847,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+    },
+    "helper_capture_policy.py": {
+      "bytes": 526,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "b7d7f6094f8a56c00b61b2d772fe5e45c050a47ab1b70fdc99859bed3669a6a0"
+    },
+    "helper_command_deadline.py": {
+      "bytes": 1006,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "64c547c88ac7141146ce76f44b098555a1145743ca5a6d6e0e022c7945bea54a"
+    },
+    "helper_dependencies.py": {
+      "bytes": 2482,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9"
+    },
+    "identity.before-held.py.txt": {
+      "bytes": 16337,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "f7f8772a2064556a1f00627c804b7ca8faa5648e8892e0ea84a2c4367ffeeec7"
+    },
+    "identity.py": {
+      "bytes": 16970,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "a139d02c420256991abf439288e49e409fd065e04ffe186cae1a9f2ab361ab00"
+    },
+    "macho_image.py": {
+      "bytes": 5087,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "418d12b839289efe9a23250a13322ccd006d5c493527df00b196ef77732b8e5f"
+    },
+    "main_git_context.py": {
+      "bytes": 17732,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "c9a9478bf0be5918ac67a30c6564ea21830a5c1ce12690b46c66ed90b23beb51"
+    },
+    "native-controller.before-held.py.txt": {
+      "bytes": 61924,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "b14f379290e4dc1ed3b649663a7fbef538f00236d0e11e04096c9b9a0d6f5038"
+    },
+    "native_admission.py": {
+      "bytes": 6274,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327"
+    },
+    "native_controller.py": {
+      "bytes": 115506,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "1bbe4e39ea183a7fe248bad23caef122bef66969edad8d1444ac6319bb586347"
+    },
+    "observer-file.before-alarm.py.txt": {
+      "bytes": 4199,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "4893d7b692af5e957856cc9bd772cc394dda8056ecd1c0460033d3818951c659"
+    },
+    "observer-file.before-forced.py.txt": {
+      "bytes": 5630,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "b4ce636bf7d93785b3f9a3d1fcdabb3760da8e453172572cce10a4bb18f31e38"
+    },
+    "observer_bootstrap.py": {
+      "bytes": 20507,
+      "reason": "I retain externally trusted launcher/bootstrap bytes as data only.",
+      "role": "trusted-data",
+      "sha256": "f842921b98d9f8f21eb2280e066f584238198def965d424b824204ddf3ff2a3f"
+    },
+    "observer_entry.py": {
+      "bytes": 19568,
+      "reason": "I retain externally trusted launcher/bootstrap bytes as data only.",
+      "role": "trusted-data",
+      "sha256": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64"
+    },
+    "observer_file.py": {
+      "bytes": 6931,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e"
+    },
+    "observer_run.py": {
+      "bytes": 23192,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b"
+    },
+    "owned_fixture.c": {
+      "bytes": 10200,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "99793b1f63bec59f0e9ac16acbb36eb8b0a6f056073d11b229fe30ac51ec9667"
+    },
+    "owned_held_writer.c": {
+      "bytes": 4261,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "f6bac6a68225e3e6ee161628ddfbb7cfaedcce9d470c6e7e5ea265d4eb8aabd1"
+    },
+    "phase_window.py": {
+      "bytes": 15568,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "b6f05f895c6699608533fdd1f1c570fb371100268415ce06f77dd18af31a5f9f"
+    },
+    "process_pump.py": {
+      "bytes": 33006,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752"
+    },
+    "product-controller.before-alarm-launch.py.txt": {
+      "bytes": 24449,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "368567d8b18d850aa5991c5141f6d56ee1e36736d3859116e346e2f362fe9e18"
+    },
+    "product_controller.py": {
+      "bytes": 24866,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104"
+    },
+    "provider_binding.py": {
+      "bytes": 5950,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a"
+    },
+    "publication.py": {
+      "bytes": 5348,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71"
+    },
+    "query_identity.c": {
+      "bytes": 5301,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "f5a90a5eb1023d682a85a2bf33220935e61f57a515339eaf0926877e59eb2e53"
+    },
+    "sample-identity-amendment.md": {
+      "bytes": 10275,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "9df2f628d94837d00d8e1d7f5ff133667283d930fb141fbe766eb7b9b4072622"
+    },
+    "sample-identity-design-binding.json": {
+      "bytes": 1952,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "83f0c12fcb439c52ffd64053092f89bee82c048d9b5a2dacc856132ef45db6e3"
+    },
+    "sample-status-clarifications.md": {
+      "bytes": 545,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "aebbd08708e5ec1e14175c0e05b4ed0d807f86c99a0be33fd17b430780e052b7"
+    },
+    "sample-status-contract-binding.json": {
+      "bytes": 734,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "a755775701371b3e3ca45dae95e76062cf8a2696341a83a8f1b70c4cffe765f7"
+    },
+    "sample-status-contract.md": {
+      "bytes": 9553,
+      "reason": "I retain observer_paths/design-binding/source-proof data; I do not execute this data role.",
+      "role": "data",
+      "sha256": "545b20125e9a5614accaafda4f169911a886268f84c050627a51f139c0f4a1dc"
+    },
+    "sample_report.py": {
+      "bytes": 16793,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "6484af99801a226f9584d2a91b178329b13fccfdce932ad8b5ba5afe918a9e85"
+    },
+    "sample_status.py": {
+      "bytes": 9685,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "31dbfa8c520e09c91659bc8a0dde54ca9e15f4e156ec9dbc7bcc661eef15e1c0"
+    },
+    "sampler_custody.py": {
+      "bytes": 1809,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "d3e0ae63f30881dfa0658001eb0d167c3bb5fc13f66bb45c1d14aa5e85969bf4"
+    },
+    "verify-exit-origin-binding.py": {
+      "bytes": 7304,
+      "reason": "I retain an explicit local runtime code role.",
+      "role": "code",
+      "sha256": "de99f51576dc8a6441e340fd2693625f4c27f1e820731e1bca74fff2389cc671"
+    }
+  },
+  "schema": 1,
+  "sites": [
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 7,
+      "domain": "external",
+      "file": "controller_io.py",
+      "line": 15,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "40bdb39a25faa59762afd76f67b08d80f47dc4294bb34df556bf73b3c056a438",
+      "column": 11,
+      "domain": "loader-dispatch",
+      "file": "controller_io.py",
+      "line": 19,
+      "literals": [],
+      "method": "spec_from_file_location",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "835f3a2cc46fc5b520f7cc949c63447bf9ee70908984ff0909c6b87309e31496",
+      "column": 11,
+      "domain": "bundle-code",
+      "file": "controller_io.py",
+      "line": 25,
+      "literals": [
+        "controller_fixture_protocol",
+        "fixture_protocol.py"
+      ],
+      "method": "_load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "fixture_protocol.py"
+      ]
+    },
+    {
+      "ast_sha256": "0d65784df4ab79a7cda3992f306801fc392b734283f534a606a59a39ab7fe9b6",
+      "column": 10,
+      "domain": "bundle-code",
+      "file": "controller_io.py",
+      "line": 26,
+      "literals": [
+        "controller_owned_pump",
+        "process_pump.py"
+      ],
+      "method": "_load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "process_pump.py"
+      ]
+    },
+    {
+      "ast_sha256": "34e00686afc3fe8db5e87787bd531b64330f85ec7e308562f86343f72ed3240e",
+      "column": 23,
+      "domain": "external",
+      "file": "controller_io.py",
+      "line": 58,
+      "literals": [
+        "path"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4a83d3c3dfbd1cb2166522826502f81c828a225350266fdcedf6abc525e673d9",
+      "column": 19,
+      "domain": "external",
+      "file": "controller_io.py",
+      "line": 62,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1f9cf26023348b4cdf5611813be53cd01c64cdc62b23d1d15146c328136824ba",
+      "column": 19,
+      "domain": "external",
+      "file": "controller_io.py",
+      "line": 67,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a255f1eedeaefaba38263ee2c7298a2fd73b8a0469c4b9790d225625bd4ce3ba",
+      "column": 30,
+      "domain": "external",
+      "file": "controller_io.py",
+      "line": 109,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "56436a9ba28eb739528ecd7ce9ee1894e45df1ed598a05a8b5fd1e2f2be05e26",
+      "column": 67,
+      "domain": "external",
+      "file": "controller_io.py",
+      "line": 261,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "cf2984cb08c691f2c9c1f8bae5b41cfff4de4e7a17dbea14d92d2e0c1b1b6ab3",
+      "column": 9,
+      "domain": "external",
+      "file": "controller_io.py",
+      "line": 281,
+      "literals": [
+        "rb"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1b9fe1d2347b734880b0f218b44826cd6e792eb23407bbce1a478d5e5029e492",
+      "column": 12,
+      "domain": "external",
+      "file": "controller_io.py",
+      "line": 282,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "70ded37a03298f19e57a025d29da18bbf3457a65480c8b41c4523277d5579c2e",
+      "column": 5,
+      "domain": "bundle-code",
+      "file": "controller_owner.py",
+      "line": 21,
+      "literals": [
+        "controller_io.py",
+        "standalone_controller_io"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "controller_io.py"
+      ]
+    },
+    {
+      "ast_sha256": "358465824aeab146d3eee1cd807ab050b08526eab32b428a039c54ecdf9705e1",
+      "column": 12,
+      "domain": "bundle-code",
+      "file": "controller_owner.py",
+      "line": 24,
+      "literals": [
+        "owned_capture_publication",
+        "publication.py"
+      ],
+      "method": "_load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "publication.py"
+      ]
+    },
+    {
+      "ast_sha256": "cf2984cb08c691f2c9c1f8bae5b41cfff4de4e7a17dbea14d92d2e0c1b1b6ab3",
+      "column": 21,
+      "domain": "external",
+      "file": "controller_owner.py",
+      "line": 239,
+      "literals": [
+        "rb"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e7e60ce27c9d36370a9c7300183eed226042c73d1e59d873b2ae0cac31bb09ff",
+      "column": 51,
+      "domain": "external",
+      "file": "controller_owner.py",
+      "line": 239,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4ad13a92d4c0491c8737b8fcfacd38c225911ac2f24bdb5ec5c2f1fd76d4a178",
+      "column": 25,
+      "domain": "external",
+      "file": "controller_owner.py",
+      "line": 282,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "cf2984cb08c691f2c9c1f8bae5b41cfff4de4e7a17dbea14d92d2e0c1b1b6ab3",
+      "column": 25,
+      "domain": "external",
+      "file": "controller_owner.py",
+      "line": 286,
+      "literals": [
+        "rb"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ebb136574e34869afe211ad6c971af18ea31f9d36c5b5ec80456246c4811ea61",
+      "column": 58,
+      "domain": "external",
+      "file": "controller_owner.py",
+      "line": 286,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "death_sampler.py",
+      "line": 8,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a90691e8cc9fb878c6c3bbab36ba726f6418678583187e6eaaa297ffdd307f6a",
+      "column": 6,
+      "domain": "bundle-code",
+      "file": "death_sampler.py",
+      "line": 10,
+      "literals": [
+        "death_control_strict_status",
+        "sample_status.py"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "sample_status.py"
+      ]
+    },
+    {
+      "ast_sha256": "4d49c0efbd1dd1e44317f4fc41c5c4d156126248539de4daf20e1e7e52906088",
+      "column": 13,
+      "domain": "bundle-code",
+      "file": "death_sampler.py",
+      "line": 13,
+      "literals": [
+        "negative_sampler_stream_custody",
+        "sampler_custody.py"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "sampler_custody.py"
+      ]
+    },
+    {
+      "ast_sha256": "d2081c59f0765455ac12b468dbfc8371bdf81a7d49d474e10d779496c1e121ac",
+      "column": 16,
+      "domain": "external",
+      "file": "death_sampler.py",
+      "line": 21,
+      "literals": [],
+      "method": "is_file",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "59b1c604985dcd3e66bb0b7ae49c367ee9372b6c297d22636b1ad06e54b90bcc",
+      "column": 39,
+      "domain": "external",
+      "file": "death_sampler.py",
+      "line": 21,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f35916bc21a833a57a0dd89398b2dab5479cd1f3ef04b46f456d03ce95b67eac",
+      "column": 15,
+      "domain": "external",
+      "file": "death_sampler.py",
+      "line": 22,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "aab437672696a187b7259134fd83ee81423d336aba9ce3a2754ed1afb5b18792",
+      "column": 51,
+      "domain": "external",
+      "file": "death_sampler.py",
+      "line": 103,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "detached_identity.py",
+      "line": 6,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "9ff908d3638b00bf746b61bd6f282e30c5d6dd52529fc87bf0ed5a58cbae9849",
+      "column": 6,
+      "domain": "bundle-code",
+      "file": "detached_identity.py",
+      "line": 7,
+      "literals": [
+        "held_detached_identity",
+        "identity.py"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "identity.py"
+      ]
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "exit_window.py",
+      "line": 5,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "40bdb39a25faa59762afd76f67b08d80f47dc4294bb34df556bf73b3c056a438",
+      "column": 9,
+      "domain": "loader-dispatch",
+      "file": "exit_window.py",
+      "line": 9,
+      "literals": [],
+      "method": "spec_from_file_location",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "edea6792279475a0b9337cff6f063f2a10310750f818ab391c3b721fb4b25582",
+      "column": 6,
+      "domain": "bundle-code",
+      "file": "exit_window.py",
+      "line": 14,
+      "literals": [
+        "exit_window_product_phase",
+        "phase_window.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "phase_window.py"
+      ]
+    },
+    {
+      "ast_sha256": "bf9157f3309ad9921dabeb87fa12f4ae8c9fb3a8fa7c2fcded718a2b878b2f11",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "exit_window.py",
+      "line": 15,
+      "literals": [
+        "exit_window_design_binding",
+        "verify-exit-origin-binding.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "verify-exit-origin-binding.py"
+      ]
+    },
+    {
+      "ast_sha256": "504bfad3de7f96a435afdd2d8d44a72e32aa1d6d8bb963c4dbf34f597a81bdff",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "fixture_checks.py",
+      "line": 5,
+      "literals": [
+        "fixture_identity",
+        "identity.py"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "identity.py"
+      ]
+    },
+    {
+      "ast_sha256": "d39a08f2c4316544fe02156b8c9759abc301b36891cb2ac6a00eb3b4f171c1dc",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "fixture_protocol.py",
+      "line": 17,
+      "literals": [
+        "fixture_checks.py",
+        "protocol_fixture_checks"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "fixture_checks.py"
+      ]
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "forced_sampler.py",
+      "line": 7,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e5231a5ec4e71c7935bac643b6e387899c9879a26ff74c1257309c9427796ef2",
+      "column": 9,
+      "domain": "loader-dispatch",
+      "file": "forced_sampler.py",
+      "line": 17,
+      "literals": [],
+      "method": "spec_from_file_location",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "0f462235d5e4e370e95b8820a48cb8756b88b5301a3d8438d249f4b9607949d1",
+      "column": 7,
+      "domain": "bundle-code",
+      "file": "forced_sampler.py",
+      "line": 21,
+      "literals": [
+        "forced_strict_status",
+        "sample_status.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "sample_status.py"
+      ]
+    },
+    {
+      "ast_sha256": "f5d4567686329254c61cfd29a460079486f3a477059b68507fe19299231b0eb8",
+      "column": 7,
+      "domain": "bundle-code",
+      "file": "forced_sampler.py",
+      "line": 22,
+      "literals": [
+        "fixture_checks.py",
+        "forced_fixture_checks"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "fixture_checks.py"
+      ]
+    },
+    {
+      "ast_sha256": "094503d0140ec5b46211cdf0d63e257eb2d7dd2a31f4d8b6a6e58bb76232149b",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "forced_sampler.py",
+      "line": 23,
+      "literals": [
+        "forced_stream_custody",
+        "sampler_custody.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "sampler_custody.py"
+      ]
+    },
+    {
+      "ast_sha256": "d2081c59f0765455ac12b468dbfc8371bdf81a7d49d474e10d779496c1e121ac",
+      "column": 31,
+      "domain": "external",
+      "file": "forced_sampler.py",
+      "line": 29,
+      "literals": [],
+      "method": "is_file",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "59b1c604985dcd3e66bb0b7ae49c367ee9372b6c297d22636b1ad06e54b90bcc",
+      "column": 54,
+      "domain": "external",
+      "file": "forced_sampler.py",
+      "line": 29,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f35916bc21a833a57a0dd89398b2dab5479cd1f3ef04b46f456d03ce95b67eac",
+      "column": 15,
+      "domain": "external",
+      "file": "forced_sampler.py",
+      "line": 30,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "aab437672696a187b7259134fd83ee81423d336aba9ce3a2754ed1afb5b18792",
+      "column": 76,
+      "domain": "external",
+      "file": "forced_sampler.py",
+      "line": 137,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 9,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e5231a5ec4e71c7935bac643b6e387899c9879a26ff74c1257309c9427796ef2",
+      "column": 9,
+      "domain": "loader-dispatch",
+      "file": "held_writer.py",
+      "line": 24,
+      "literals": [],
+      "method": "spec_from_file_location",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e207ebc3710d731be940594f8aff2925ced6fb75166e6625446ce3acea5dd314",
+      "column": 9,
+      "domain": "bundle-code",
+      "file": "held_writer.py",
+      "line": 28,
+      "literals": [
+        "detached_identity.py",
+        "held_detached_queries"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "detached_identity.py"
+      ]
+    },
+    {
+      "ast_sha256": "ccd40c63d973bb9d3ec98dd9f89348405607bd9c62bdf99e68e8ffd6caac65db",
+      "column": 7,
+      "domain": "bundle-code",
+      "file": "held_writer.py",
+      "line": 31,
+      "literals": [
+        "held_status_binding",
+        "sample_status.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "sample_status.py"
+      ]
+    },
+    {
+      "ast_sha256": "d2081c59f0765455ac12b468dbfc8371bdf81a7d49d474e10d779496c1e121ac",
+      "column": 31,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 37,
+      "literals": [],
+      "method": "is_file",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "59b1c604985dcd3e66bb0b7ae49c367ee9372b6c297d22636b1ad06e54b90bcc",
+      "column": 54,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 37,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f35916bc21a833a57a0dd89398b2dab5479cd1f3ef04b46f456d03ce95b67eac",
+      "column": 15,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 38,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b74294f26b696db6936e883ac3a25ecae83c0b8643e2301abbc1126d13244d42",
+      "column": 27,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 271,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4a83d3c3dfbd1cb2166522826502f81c828a225350266fdcedf6abc525e673d9",
+      "column": 23,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 272,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b750e2cf73cd765536bf8180c5e8169fd19ca6e31424c059338a401238e0dea3",
+      "column": 20,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 274,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4a83d3c3dfbd1cb2166522826502f81c828a225350266fdcedf6abc525e673d9",
+      "column": 47,
+      "domain": "external",
+      "file": "held_writer.py",
+      "line": 274,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "93e229c31ee9c1605ac21f86c569f73eb38df870dfed047dfb95f66720f1b82d",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "identity.py",
+      "line": 8,
+      "literals": [
+        "identity_phase_boundary",
+        "phase_window.py"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "phase_window.py"
+      ]
+    },
+    {
+      "ast_sha256": "933480c076b9787bba644b5683a825d45ead58f79300c69cad7840d58085d6b8",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "macho_image.py",
+      "line": 14,
+      "literals": [
+        "identity.py",
+        "macho_identity_boundary"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "identity.py"
+      ]
+    },
+    {
+      "ast_sha256": "c1e4aa2395332f590a1c85406d3a784c8639dc760827d7f98f58d9ee1abaf7ac",
+      "column": 40,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 44,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 11,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 49,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ea8f452ae2319292517e158039fbb35d9c6dbb302f61c24589052edc52ee6baa",
+      "column": 27,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 91,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "cd4b898410d2e6d2e6d9de67d265fee93e4ba01fdabd3315287b1e1408ff23a1",
+      "column": 26,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 92,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "af322794dd23a228a71daf9ea8d2ad577970b338daa2ca5aef690bf0705b38a6",
+      "column": 28,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 94,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "da4526a4c82fce447d97239864967db7d0cc7bf180efea28ec5c47407f48d1d9",
+      "column": 28,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 95,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "fba8c53e7d63aa38ac9f4759f95a5eb24359e65d6345fd09782fb335c587f559",
+      "column": 65,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 102,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "cd4b898410d2e6d2e6d9de67d265fee93e4ba01fdabd3315287b1e1408ff23a1",
+      "column": 65,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 103,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "da4526a4c82fce447d97239864967db7d0cc7bf180efea28ec5c47407f48d1d9",
+      "column": 33,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 105,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8fe2524711faa6cebcb72812c7ae6496c0c35a5a327ab2833b2d466a7405832e",
+      "column": 18,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 106,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f65e75c2f11e6f029d1146d85186bfc6fd7efecec1aab6d631ac954851597d33",
+      "column": 24,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 119,
+      "literals": [],
+      "method": "listdir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6c98b95b2f58a3e9a3e164ad7a901cc5fb7d0bb2a2b248094fbafe66b3ead653",
+      "column": 18,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 120,
+      "literals": [
+        "capture"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "44c4283881576643ea83ad5d6b264cfacce56f202915b84db1141b618786136c",
+      "column": 29,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 121,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6ebd1b45366ba8b2ba128786948e2ac4c47e18aa4086087db44977c6e99936fe",
+      "column": 56,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 122,
+      "literals": [],
+      "method": "listdir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "9c5c6c66775f105aaf8d73f4775c2062b1ff5826a7a1b3ddb9391e0b3b16b6be",
+      "column": 27,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 126,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "439a5c8bf077aa1a8f4bf0e7703027fd2ebf4db5064ead8abc257ad44ab1adde",
+      "column": 27,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 134,
+      "literals": [
+        "git-config."
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 63,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 136,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8d8bea745f966c8fc9a2c5633316bd3d47d076763127c08707053c211234cdf1",
+      "column": 24,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 137,
+      "literals": [],
+      "method": "read_descriptor",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "258a89544293eac7147a18e8dd8ad4c607d4fea9151958d5971b814e800130e4",
+      "column": 38,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 142,
+      "literals": [
+        "capture"
+      ],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "258a89544293eac7147a18e8dd8ad4c607d4fea9151958d5971b814e800130e4",
+      "column": 38,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 145,
+      "literals": [
+        "capture"
+      ],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b4e394e97bba83cb875e10cfaec965ec7ef0dd39347d02fd7e94d9b604dfe6e9",
+      "column": 13,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 193,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "59b1c604985dcd3e66bb0b7ae49c367ee9372b6c297d22636b1ad06e54b90bcc",
+      "column": 20,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 202,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 15,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 203,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d8810bdf6bb1f553f059e56bb2aba41a4705ef67a607b64624f9eee2f8dd6df2",
+      "column": 52,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 203,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 19,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 205,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "22eaa75129661314398bdc04f5ec91537c5b7c2d1e40e97e1d494eb24c237a54",
+      "column": 20,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 214,
+      "literals": [],
+      "method": "read_descriptor",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 26,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 216,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "59b1c604985dcd3e66bb0b7ae49c367ee9372b6c297d22636b1ad06e54b90bcc",
+      "column": 66,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 216,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 88,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 216,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 22,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 217,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a732e6d3cf4e4bb93af488b3ce072d7599d3e782bd7cd061dccc5afc59399570",
+      "column": 30,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 256,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f77dff4314b7a260860efb8d1ee9bc0a5dd31aade0547639d056fbe2eeabd578",
+      "column": 31,
+      "domain": "external",
+      "file": "main_git_context.py",
+      "line": 257,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "native_admission.py",
+      "line": 16,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "af13bd475be08ee5e4e69523df0422e93f92b84fcef8c37f9e03a6fed987cb79",
+      "column": 5,
+      "domain": "bundle-code",
+      "file": "native_admission.py",
+      "line": 17,
+      "literals": [
+        "native_source_provider_binding",
+        "provider_binding.py"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "provider_binding.py"
+      ]
+    },
+    {
+      "ast_sha256": "5210c027aab2a6b9731ae85abe11302f58e6c2d743cbab5454a6179634cacceb",
+      "column": 11,
+      "domain": "bundle-code",
+      "file": "native_admission.py",
+      "line": 19,
+      "literals": [
+        "guard_commands.py",
+        "native_pinned_guard_commands"
+      ],
+      "method": "spec_from_file_location",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "guard_commands.py"
+      ]
+    },
+    {
+      "ast_sha256": "590a6a39b7a99ac34351d249d869f5ea139c2dcbbae0e7820f7578ca9521a4b2",
+      "column": 47,
+      "domain": "external",
+      "file": "native_admission.py",
+      "line": 81,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d1bf30b174ea1ae964e087979358626028194473c8ade1ba77251aaede3d6735",
+      "column": 46,
+      "domain": "external",
+      "file": "native_admission.py",
+      "line": 86,
+      "literals": [
+        "scripts/ci_current_emitter_cpu.py"
+      ],
+      "method": "read_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f36a4f6c3496d89fd9e0e9dcb20feb442ab54a4a0d35afa192dc8f7a60f34cdd",
+      "column": 46,
+      "domain": "external",
+      "file": "native_admission.py",
+      "line": 87,
+      "literals": [
+        "scripts/ci_selfhosted_compound_audit.py"
+      ],
+      "method": "read_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e1df8ff26e398a5d231155ec0496722e8e2bbdb13d449cefeb5a41df1c14625a",
+      "column": 16,
+      "domain": "external",
+      "file": "native_admission.py",
+      "line": 109,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 21,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e5231a5ec4e71c7935bac643b6e387899c9879a26ff74c1257309c9427796ef2",
+      "column": 9,
+      "domain": "loader-dispatch",
+      "file": "native_controller.py",
+      "line": 25,
+      "literals": [],
+      "method": "spec_from_file_location",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "3ec12a07455a8a3bcd419ce71e971f775d672cecb4869ba0c05e4b45c0cef96d",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 29,
+      "literals": [
+        "native_preparation_product",
+        "product_controller.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "product_controller.py"
+      ]
+    },
+    {
+      "ast_sha256": "2c02a9afca820cae5058e08d587acd2f22f81572d080eecb37d8122985f6907a",
+      "column": 10,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 30,
+      "literals": [
+        "native_admission.py",
+        "native_preparation_admission"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "native_admission.py"
+      ]
+    },
+    {
+      "ast_sha256": "19c558780a0f4d5d137352b86a72cdf49f120265a6fd283927d13aa18947f158",
+      "column": 14,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 31,
+      "literals": [
+        "death_sampler.py",
+        "native_death_sampler"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "death_sampler.py"
+      ]
+    },
+    {
+      "ast_sha256": "28312939db354b8df0ec1c74eb3e215b3d0ce06a0d96a72864ca719053c55aee",
+      "column": 15,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 32,
+      "literals": [
+        "forced_sampler.py",
+        "native_forced_sampler"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "forced_sampler.py"
+      ]
+    },
+    {
+      "ast_sha256": "ab6ede85b0a5f0e8338b79c7c5e0c342d64ec9efefcf9deafd12c5588c84c6ee",
+      "column": 12,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 33,
+      "literals": [
+        "held_writer.py",
+        "native_held_writer"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "held_writer.py"
+      ]
+    },
+    {
+      "ast_sha256": "0180f125ce7dd8c3eb0093afbd92d038cd15e5e562c641b3b7d5f4c628995c79",
+      "column": 17,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 34,
+      "literals": [
+        "helper_dependencies.py",
+        "native_dependency_words"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "helper_dependencies.py"
+      ]
+    },
+    {
+      "ast_sha256": "2ad3d89cbf2d0b9755486515585492574d8b99a129df74d37367ce75b7f61b3b",
+      "column": 11,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 35,
+      "literals": [
+        "helper_build_argv.py",
+        "native_helper_build_argv"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "helper_build_argv.py"
+      ]
+    },
+    {
+      "ast_sha256": "d3916b77f20c0523e80ec4509ed6e7aedb2b65e5bd513b47cfed018efee7c2d3",
+      "column": 17,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 36,
+      "literals": [
+        "helper_command_deadline.py",
+        "native_helper_command_deadline"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "helper_command_deadline.py"
+      ]
+    },
+    {
+      "ast_sha256": "44f596b859ffc68126970cb9a60192c2bc9df7249e334a38b9ec0b1f6b676fbd",
+      "column": 15,
+      "domain": "bundle-code",
+      "file": "native_controller.py",
+      "line": 37,
+      "literals": [
+        "helper_capture_policy.py",
+        "native_helper_capture_policy"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "helper_capture_policy.py"
+      ]
+    },
+    {
+      "ast_sha256": "642566af8354fcb190f661f8b48a961a538f73576a9ddb98113369c10cc938a8",
+      "column": 25,
+      "domain": "bundle-data",
+      "file": "native_controller.py",
+      "line": 71,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain observer_paths bindings, observer input copies and the three helper C source files; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a30a48f723ad0ad4235809ecc57630c8bbff0687f58102b9562b35a4b8f2e1a7",
+      "column": 28,
+      "domain": "bundle-data",
+      "file": "native_controller.py",
+      "line": 76,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain observer_paths bindings, observer input copies and the three helper C source files; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "38b69e2b49d1d9b5175cc45082e343245d325de13a69b01af326b51adfdebbe8",
+      "column": 12,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 91,
+      "literals": [],
+      "method": "is_dir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "56ce091af63844ee93125714af2e994600b88740aa8b9bf3bb1ba7526dba15a7",
+      "column": 36,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 91,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b553a3abce84b02aa63ceeece2a58456e1337fc8082530ea4523d799c66c623",
+      "column": 24,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 95,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6966f2b551de5e27527a8880eaedee2dce172fd8b5f212483c0e998aeb873769",
+      "column": 53,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 95,
+      "literals": [],
+      "method": "exists",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "41f57b5cbdfd095800c98f122d01ae97ffcf914bcc26e6231735c50fa14f708c",
+      "column": 72,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 95,
+      "literals": [],
+      "method": "is_dir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4592038546de905b702870cc462c37037d0a1005a51be6815a5ef36154083122",
+      "column": 23,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 136,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 23,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 138,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b2df0f01818918f80516d6911639a25a4c53bac730070afeac95f928d74cb9fa",
+      "column": 25,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 151,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b2df0f01818918f80516d6911639a25a4c53bac730070afeac95f928d74cb9fa",
+      "column": 25,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 162,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 17,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 190,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6697221a945282e9e780c66645c79e51d2e4d83d9dccadfe1642efbe34909a04",
+      "column": 19,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 253,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "cdcfd08b5c6f3ec8210a60f5c35987155c22bae53e464d6fe3a5af6c69e5c593",
+      "column": 58,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 261,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "fde8278cb86b8f63b5a8ce64d9ee919276bff34ec2b2bf7720598f22b7d993da",
+      "column": 35,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 267,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "3df0d8ce17777d14d0afd1f83383cc4055f7ed1eda0f20e3b5d480edd2e2d044",
+      "column": 92,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 272,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f8d3688b8d19c1936ce36704842173449b23f126ba2e967078c94424a4e2dc83",
+      "column": 43,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 283,
+      "literals": [
+        "Toolchains/XcodeDefault.xctoolchain/usr/bin"
+      ],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "0d99a012953a02d0086cd28cd5b650fa2e5b4f845f8431865dcc31da21632074",
+      "column": 21,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 285,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "da9daf4868186cb0894a42ad62ad53066d6d61b573292bfde16add5ccb7d990c",
+      "column": 25,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 292,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4388bc876233c6364355119ce2e05a1328bd55f8c52ad8ca21dd7b93db279d13",
+      "column": 35,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 299,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "5f41923554329cc483504ae85d1c4dcbd2a1230e4485d9a595e644dc86c7f3ef",
+      "column": 57,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 299,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6581f68541cd00ff5b060fc5bb0d432606c2bb41ebd5d75879cd4e9c718ec4cd",
+      "column": 38,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 301,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "7332a22bfcd74fb5cd022af2fd8854331f04404c40d5958aa3a3bf941d893fb4",
+      "column": 60,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 301,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "44d611fd7fed0d9f66a03032a697b9480653f26cd36d7a379aa423fc6b8f4422",
+      "column": 27,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 302,
+      "literals": [
+        "/usr/bin/sample"
+      ],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "197d4617b19c64320e2d37a9455220cde22cc0cb7f73aae25a001cf5a6ea46b4",
+      "column": 20,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 304,
+      "literals": [
+        "ld"
+      ],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ed2761ba9a564c2a6a3793188e888de2f13574ceaae2209f08967d485e24ba3e",
+      "column": 32,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 305,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e9f3cc0d9960844aa737c4747947913ebd60bd27ffbb8f83a9481fecf0646441",
+      "column": 39,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 307,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "069fbdf23580ff955972a9f8cd2eef9a53ba73e1a87264003ec9106fc7855f6e",
+      "column": 23,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 313,
+      "literals": [
+        "developer_dir"
+      ],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "56302132e1a701cceac3e389ab9d7191570ad1be658b22e78fdd9e357feab99a",
+      "column": 16,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 318,
+      "literals": [
+        "sdk_root"
+      ],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "33ce6ce921f517f42c646baa0f05673fef59674b53920b3c4ccb16af63bd366d",
+      "column": 16,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 319,
+      "literals": [
+        "developer_dir"
+      ],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "5f41923554329cc483504ae85d1c4dcbd2a1230e4485d9a595e644dc86c7f3ef",
+      "column": 47,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 322,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d936406b69b05e2a84eb501754cee375f130c294ffc551bccc552e914ff1f407",
+      "column": 26,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 325,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "72560590586f196bb849c7250bf12e0c08d5c2e3a6fc5d1afa1a7d07d1aa0e7b",
+      "column": 23,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 328,
+      "literals": [
+        "path"
+      ],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b74294f26b696db6936e883ac3a25ecae83c0b8643e2301abbc1126d13244d42",
+      "column": 15,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 352,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 30,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 354,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "2bfa3349c7c0d6ca5e8f05f0bf2e3af3cacdfdab7277fa8e7902a7a1712161c6",
+      "column": 18,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 358,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 60,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 362,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "13ce4686cc06e9750f1581d776ca154d485232df10383ca426a96476a5b65781",
+      "column": 13,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 600,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1c9d95234405ace5624ede855b60a44472d527e54f14db18a68ce0eefbb4d978",
+      "column": 13,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 614,
+      "literals": [
+        ".c"
+      ],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "90859ee08b107929f2af2efe2cd8a6b3b04206380fb8b85c1a1201ce1b441a48",
+      "column": 67,
+      "domain": "bundle-data",
+      "file": "native_controller.py",
+      "line": 614,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain observer_paths bindings, observer input copies and the three helper C source files; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "19d4f00960ce2c2268f44ac3a6fad127597857745a3df98eb6eef25c0634ef98",
+      "column": 19,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 619,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "888e953aaf854f0faa1ed4bbfa5dcdaa66a1854fdcd7983e1103394bad32c459",
+      "column": 18,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 629,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "90859ee08b107929f2af2efe2cd8a6b3b04206380fb8b85c1a1201ce1b441a48",
+      "column": 16,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 636,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "0e91c1f515465fe373c7e89c35dd181b70706d813b4432443f21d2399f3d036e",
+      "column": 23,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 637,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "72560590586f196bb849c7250bf12e0c08d5c2e3a6fc5d1afa1a7d07d1aa0e7b",
+      "column": 20,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 671,
+      "literals": [
+        "path"
+      ],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6697221a945282e9e780c66645c79e51d2e4d83d9dccadfe1642efbe34909a04",
+      "column": 24,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 678,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6697221a945282e9e780c66645c79e51d2e4d83d9dccadfe1642efbe34909a04",
+      "column": 55,
+      "domain": "bundle-data",
+      "file": "native_controller.py",
+      "line": 684,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain observer_paths bindings, observer input copies and the three helper C source files; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "715f469ab7e96dbcf1dd6595d7daa578cb69d8db9f4492b943ef8d7ca0521376",
+      "column": 41,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 717,
+      "literals": [
+        "admission.json"
+      ],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "715f469ab7e96dbcf1dd6595d7daa578cb69d8db9f4492b943ef8d7ca0521376",
+      "column": 16,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 735,
+      "literals": [
+        "admission.json"
+      ],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a1e3cd0731ef063c305f5881976e9b403f7a710d78c56f55e54df06ebf6d079d",
+      "column": 16,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 803,
+      "literals": [
+        ".",
+        ".d"
+      ],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e287192573332155ec5402cc9b01b9839d5f5276175d8d8eb4041887da985780",
+      "column": 19,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 811,
+      "literals": [
+        "path"
+      ],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4807c1e8ac0f9b0106a9f94f0734238c49da4f676d53a23c22a2af738c7aa9d4",
+      "column": 10,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 856,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "3b6c3c53ec066c506cf491af2185c520b1c3fc210f8cf9f89a7e78f4bc5ec0c5",
+      "column": 12,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 900,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "61cf9490f172036247854c678637561cbadadbc8a2c50ee027b300de615f8756",
+      "column": 52,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1024,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6c7f272437c3886715cb49ca5b65ab6e10a97917ad30b540edb6691a49c9d959",
+      "column": 20,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1031,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "007ce9f26ced9d80570aacee049a16f3d842700acde62728948e3e4306481a52",
+      "column": 59,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1066,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4807c1e8ac0f9b0106a9f94f0734238c49da4f676d53a23c22a2af738c7aa9d4",
+      "column": 10,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1100,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4807c1e8ac0f9b0106a9f94f0734238c49da4f676d53a23c22a2af738c7aa9d4",
+      "column": 10,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1206,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "61cf9490f172036247854c678637561cbadadbc8a2c50ee027b300de615f8756",
+      "column": 52,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1308,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4807c1e8ac0f9b0106a9f94f0734238c49da4f676d53a23c22a2af738c7aa9d4",
+      "column": 10,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1314,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e83501112afc649aa48ad4c19891332acedaad5f3a283f22fbc630bafa14f722",
+      "column": 24,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1399,
+      "literals": [],
+      "method": "listdir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "070e2fea4c7608ce747c7a584386fac99928e703e81b07500f32bdd5c0079625",
+      "column": 24,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1402,
+      "literals": [],
+      "method": "listdir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "61cf9490f172036247854c678637561cbadadbc8a2c50ee027b300de615f8756",
+      "column": 72,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1422,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4807c1e8ac0f9b0106a9f94f0734238c49da4f676d53a23c22a2af738c7aa9d4",
+      "column": 10,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1426,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e83501112afc649aa48ad4c19891332acedaad5f3a283f22fbc630bafa14f722",
+      "column": 24,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1552,
+      "literals": [],
+      "method": "listdir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "070e2fea4c7608ce747c7a584386fac99928e703e81b07500f32bdd5c0079625",
+      "column": 81,
+      "domain": "external",
+      "file": "native_controller.py",
+      "line": 1552,
+      "literals": [],
+      "method": "listdir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b366d76876017e6cc88052b73bd714becb84721452ee4ecd63b7f2aa333ae185",
+      "column": 67,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 81,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d4e0ca26ec6af5f181931de583a301a12c4b016b8fd0aa9a1db465b2f7fa8721",
+      "column": 15,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 97,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 15,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 99,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "fa748e95a65b977266f44db905514b57c8c7b5ba31efdbdefcc5d3bd9beee932",
+      "column": 16,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 105,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 14,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 109,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "cb897c0764ab68117d3204c898b454a2712a5395468fe4ab105865d06b6a3898",
+      "column": 11,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 117,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1791feace13efe238ace371f33fabfe13828e1f56cefbd968afc72327f7fc2f6",
+      "column": 34,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 119,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "46d5bd296864c5d194278410f87e0b2a6dcfd1a81538f4cac65028b03e9c7cd4",
+      "column": 65,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 119,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1791feace13efe238ace371f33fabfe13828e1f56cefbd968afc72327f7fc2f6",
+      "column": 43,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 120,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "7e95dc3aeb840d4ff342a187a046fd6127cf3372e09a4ee63f69345b7ab19abe",
+      "column": 81,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 120,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "9b2957608c07b723c504384837c700dede1ab32c2122e18af5ca66575fea0ab8",
+      "column": 26,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 215,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e4feeaab2dd81f2162ebfcfa894d8830556bb1f7388d3c6addfe7b669bc46cd0",
+      "column": 19,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 216,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "9255604c3f6692e5ed6946d46ea4ff8fc5c9e1b5967685d6010c2fa29c2f8f3a",
+      "column": 62,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 219,
+      "literals": [],
+      "method": "absolute_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ec8e40654ea4600d95f47e8b9e376b95dce1258e4951c658004269519396c44e",
+      "column": 30,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 239,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "590a6a39b7a99ac34351d249d869f5ea139c2dcbbae0e7820f7578ca9521a4b2",
+      "column": 27,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 262,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e4feeaab2dd81f2162ebfcfa894d8830556bb1f7388d3c6addfe7b669bc46cd0",
+      "column": 102,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 262,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d7f2b07b7b43e90c4731d2dec7c1da1f55d8c78d9a610961982a7f06390243d5",
+      "column": 33,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 263,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "9255604c3f6692e5ed6946d46ea4ff8fc5c9e1b5967685d6010c2fa29c2f8f3a",
+      "column": 28,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 264,
+      "literals": [],
+      "method": "absolute_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ec8e40654ea4600d95f47e8b9e376b95dce1258e4951c658004269519396c44e",
+      "column": 25,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 268,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d6615f5473ba6bde33a8577922aead014692caa551c6a49743a20c089b2270d9",
+      "column": 16,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 294,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ce35d150f9ba02d770ffb8ebac5804dd4d938521ac6293d02237ff42262a2c52",
+      "column": 15,
+      "domain": "loader-dispatch",
+      "file": "observer_bootstrap.py",
+      "line": 298,
+      "literals": [
+        "verified_native_controller"
+      ],
+      "method": "load",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 74,
+      "domain": "external",
+      "file": "observer_bootstrap.py",
+      "line": 302,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "80c5a3a01f601e3dcd9d9c38b8880e17ec4f024ca9bc9b2e68694252b9a06ba8",
+      "column": 30,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 19,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a74f8b05c6cf61bdca58ec200327222c989b114dd545479189e9b67635e428d6",
+      "column": 11,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 20,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a74f8b05c6cf61bdca58ec200327222c989b114dd545479189e9b67635e428d6",
+      "column": 19,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 33,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a318e86deb61c1e7b5b119007f70fe763c3761476bb80b8880628afe2d59a7d1",
+      "column": 71,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 85,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "9c98f78e1c1a07e0b3ffc0f64befa7930d313aa251dc67253efa4a90aa6495ad",
+      "column": 8,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 86,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e84e7904f20cee2ff65de8ae519bfa899ad0157411d03a308c9942657130df70",
+      "column": 33,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 87,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 41,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 120,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 11,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 121,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 61,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 129,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "cb897c0764ab68117d3204c898b454a2712a5395468fe4ab105865d06b6a3898",
+      "column": 11,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 131,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1791feace13efe238ace371f33fabfe13828e1f56cefbd968afc72327f7fc2f6",
+      "column": 30,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 133,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b50b092d3751d02cecc394fb9659b531f47559fd96afdabef6825b2959d71549",
+      "column": 19,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 134,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 19,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 136,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "fa748e95a65b977266f44db905514b57c8c7b5ba31efdbdefcc5d3bd9beee932",
+      "column": 20,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 140,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 75,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 144,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 108,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 144,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 56,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 146,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1791feace13efe238ace371f33fabfe13828e1f56cefbd968afc72327f7fc2f6",
+      "column": 30,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 147,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b48371935139f0f5944eb5a02a1a7160490a155bc06fe3c00a6986e5d1b517b6",
+      "column": 13,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 153,
+      "literals": [
+        "manifest"
+      ],
+      "method": "_initial_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a6204116e82be3524aa4046f29b934b7215f64739aea0e7cd2610b8469c48588",
+      "column": 47,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 155,
+      "literals": [],
+      "method": "_initial_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "9b885b90f347ebe2e8a8402e5867fe22337d3eaa7e56c6e08ec55217f105f738",
+      "column": 14,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 201,
+      "literals": [],
+      "method": "absolute_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 22,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 203,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 79,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 203,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e827e0ede49b0737883c838312bf0ce9838c3f32fad48f30fee0a78be25e3c57",
+      "column": 54,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 211,
+      "literals": [
+        "observer_bootstrap.py"
+      ],
+      "method": "verified_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "73bf27dab30ddac0bf3e63887fab8a16296a7ebc29b33988b11e590c3522167d",
+      "column": 103,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 213,
+      "literals": [
+        "observer_entry.py"
+      ],
+      "method": "verified_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6a59f224a555089cdaf680e5389eb36a733a81fabf940115bb51afa1fa298838",
+      "column": 24,
+      "domain": "bundle-code",
+      "file": "observer_entry.py",
+      "line": 255,
+      "literals": [
+        "observer_run.py",
+        "verified_entry_run"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "observer_run.py"
+      ]
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 14,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 268,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1c2090d04abb6ab074da67554ed575a506dca73808b9191e66e2f59a75bca027",
+      "column": 18,
+      "domain": "external",
+      "file": "observer_entry.py",
+      "line": 273,
+      "literals": [],
+      "method": "statvfs",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b74294f26b696db6936e883ac3a25ecae83c0b8643e2301abbc1126d13244d42",
+      "column": 15,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 31,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 15,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 33,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 21,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 45,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b750e2cf73cd765536bf8180c5e8169fd19ca6e31424c059338a401238e0dea3",
+      "column": 27,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 47,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 59,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 48,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d6cd0fbf19fb5825b7cff076a394d6b9ba14dc7beca0c48649d8cb6960d832c7",
+      "column": 12,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 55,
+      "literals": [],
+      "method": "read_descriptor",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f06b3637671f9b56773947d0010ec1feacb2310378a0d98a82aeaa4d7498eab8",
+      "column": 12,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 74,
+      "literals": [],
+      "method": "read_descriptor",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "5a1f39265249179eea8228660ee1acd56cddccabc761fb9c0086756ab500446e",
+      "column": 16,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 83,
+      "literals": [],
+      "method": "read_descriptor",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a6cd88d33383d245bb90e4e5f924f99f090d6bd29a5c43fab9e8ffb18d19d91",
+      "column": 49,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 118,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b612d498b522016a57878629cf4fedb78b8eb493a0ae71e152a8088ed3723fd0",
+      "column": 19,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 135,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 18,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 137,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "5a1f39265249179eea8228660ee1acd56cddccabc761fb9c0086756ab500446e",
+      "column": 16,
+      "domain": "external",
+      "file": "observer_file.py",
+      "line": 153,
+      "literals": [],
+      "method": "read_descriptor",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "621b856d8ea42c8cfca60bd9fd6fd5bf73b4ab19e09668fe5c49f72892e25b02",
+      "column": 17,
+      "domain": "bundle-data",
+      "file": "observer_run.py",
+      "line": 90,
+      "literals": [],
+      "method": "verified_bytes",
+      "note": "I read the exact preverified bundle bytes for retained source custody.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 14,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 104,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 22,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 105,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "93c8a89fc26b46f0663fd50bd1a4148ee16f90b8abb954b1dab70bc70c15f9e1",
+      "column": 14,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 110,
+      "literals": [],
+      "method": "statvfs",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "35391e252a0ca8016ae3edb87b2acf43611aff6ebccbcb66aecda399e5471e4e",
+      "column": 19,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 116,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "bda45ae0fe4155746a30eda442e4172cb0a1276f48f4dcba92d3b6201f79aec2",
+      "column": 15,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 118,
+      "literals": [
+        "RUNNER_TEMP"
+      ],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 15,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 167,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b2730d87df94b7e187a7f5a1b07e8e549ac2af5b0b224d5b02b373cdb2b7f86b",
+      "column": 25,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 203,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b2730d87df94b7e187a7f5a1b07e8e549ac2af5b0b224d5b02b373cdb2b7f86b",
+      "column": 24,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 210,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b2730d87df94b7e187a7f5a1b07e8e549ac2af5b0b224d5b02b373cdb2b7f86b",
+      "column": 53,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 231,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b2730d87df94b7e187a7f5a1b07e8e549ac2af5b0b224d5b02b373cdb2b7f86b",
+      "column": 24,
+      "domain": "external",
+      "file": "observer_run.py",
+      "line": 272,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "c96077a35b78b6e3597123df57a30f06ebc40211e06236e0eb42ddaabb310142",
+      "column": 47,
+      "domain": "bundle-code",
+      "file": "observer_run.py",
+      "line": 278,
+      "literals": [
+        "fixed_run_git",
+        "main_git_context.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "main_git_context.py"
+      ]
+    },
+    {
+      "ast_sha256": "66dc82132f019c1e6bbfbaa1c2c708dde9b461a0f10f8c34b443a8882145e920",
+      "column": 9,
+      "domain": "loader-dispatch",
+      "file": "process_pump.py",
+      "line": 37,
+      "literals": [],
+      "method": "spec_from_file_location",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e840ee33ed2fa8107a05f9f978300abebe6820e84efb43586bbb70a4604c78bd",
+      "column": 14,
+      "domain": "bundle-code",
+      "file": "process_pump.py",
+      "line": 42,
+      "literals": [
+        "exit_notice.py",
+        "pump_native_exit_notice"
+      ],
+      "method": "sibling",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "exit_notice.py"
+      ]
+    },
+    {
+      "ast_sha256": "b2c1eb9f3d2fb59e500d32e35d8a35ba78f4fa74e6e0be2a4a82f6d71e23c4f3",
+      "column": 12,
+      "domain": "bundle-code",
+      "file": "process_pump.py",
+      "line": 43,
+      "literals": [
+        "exit_window.py",
+        "pump_exit_window"
+      ],
+      "method": "sibling",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "exit_window.py"
+      ]
+    },
+    {
+      "ast_sha256": "14e787059aeac1e55e52a0b0fdea3f7f2934ac68285855361df99d82cf47c791",
+      "column": 42,
+      "domain": "external",
+      "file": "process_pump.py",
+      "line": 125,
+      "literals": [
+        ".",
+        "xb"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6bfee28b463d5391aec37f60d0ead52ec68e75d1f6aef128f61ba73e570add56",
+      "column": 47,
+      "domain": "external",
+      "file": "process_pump.py",
+      "line": 223,
+      "literals": [
+        "outputs"
+      ],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "cf2984cb08c691f2c9c1f8bae5b41cfff4de4e7a17dbea14d92d2e0c1b1b6ab3",
+      "column": 21,
+      "domain": "external",
+      "file": "process_pump.py",
+      "line": 560,
+      "literals": [
+        "rb"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4ad13a92d4c0491c8737b8fcfacd38c225911ac2f24bdb5ec5c2f1fd76d4a178",
+      "column": 67,
+      "domain": "external",
+      "file": "process_pump.py",
+      "line": 561,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6b3ce31c7b7f421ddb6c9f396cee6fa1e1f5f724a5edfee95b96671e40223816",
+      "column": 17,
+      "domain": "external",
+      "file": "process_pump.py",
+      "line": 567,
+      "literals": [
+        "x"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 15,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "40bdb39a25faa59762afd76f67b08d80f47dc4294bb34df556bf73b3c056a438",
+      "column": 9,
+      "domain": "loader-dispatch",
+      "file": "product_controller.py",
+      "line": 19,
+      "literals": [],
+      "method": "spec_from_file_location",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6c504126cf76fb06552de35c5d0d304c825944fbc638e2f54462e0b4196fbb9e",
+      "column": 10,
+      "domain": "bundle-code",
+      "file": "product_controller.py",
+      "line": 24,
+      "literals": [
+        "controller_owner.py",
+        "product_capture_ownership"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "controller_owner.py"
+      ]
+    },
+    {
+      "ast_sha256": "f81f582ae9132425c134475942d5d8664ec59e62c1abbdd9f507436c46bd7e5e",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "product_controller.py",
+      "line": 29,
+      "literals": [
+        "product_capture_report",
+        "sample_report.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "sample_report.py"
+      ]
+    },
+    {
+      "ast_sha256": "c0d076b1a559519fd3afa86b84e7efdb17c3021ddbf54d8c9274925500c04d9d",
+      "column": 6,
+      "domain": "bundle-code",
+      "file": "product_controller.py",
+      "line": 30,
+      "literals": [
+        "observer_file.py",
+        "product_observer_files"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "observer_file.py"
+      ]
+    },
+    {
+      "ast_sha256": "f86f5aea7287b30481608d18b2f0f88295c2a05772ce34882c1dfd9eef1681bf",
+      "column": 7,
+      "domain": "bundle-code",
+      "file": "product_controller.py",
+      "line": 31,
+      "literals": [
+        "product_sample_status",
+        "sample_status.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "sample_status.py"
+      ]
+    },
+    {
+      "ast_sha256": "eb32f33070494f521e52461e347b5e459cc0a89f83d174f4e94d65b70302588d",
+      "column": 13,
+      "domain": "bundle-code",
+      "file": "product_controller.py",
+      "line": 32,
+      "literals": [
+        "product_exit_binding",
+        "verify-exit-origin-binding.py"
+      ],
+      "method": "load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "verify-exit-origin-binding.py"
+      ]
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 25,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 90,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 24,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 91,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "da9daf4868186cb0894a42ad62ad53066d6d61b573292bfde16add5ccb7d990c",
+      "column": 17,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 92,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 48,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 99,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "60dfa074c012c3dd3d21f124d0794eff906b87ba8582db9c31bc1d382bdecdc4",
+      "column": 12,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 101,
+      "literals": [
+        "size"
+      ],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "1a16b2bd53a983bcc5031f30a9a1dc7d5aac796d63f545cb3b1d99e954c660fc",
+      "column": 47,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 240,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "a0ab2158357367786cc0073d290cef704d3ae679351d70a20e60e3e751a62d26",
+      "column": 15,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 241,
+      "literals": [],
+      "method": "snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "c730489059afc3f4aef1c52b1968dce819ad8d18695e9c28c3f4518931ce9791",
+      "column": 9,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 284,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ada09bf585d35618249219e74f8a8516a8d048db57e34c718f5f0908d98223df",
+      "column": 48,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 284,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ec0d0963e89dbe8ed8a969e329f9b3b4958cb06f7816b3a238b915b573943af3",
+      "column": 49,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 291,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "c99b1fa2ec2dcf74e39882848d13fe8cbcbbc7393b5d2b33a96f9eba0f137126",
+      "column": 87,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 291,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "9f8c4caa31e11c7e207a480032663264175661e5764c5487091affd1d48e50ab",
+      "column": 22,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 293,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "98cbe41c6dd40ca62665c9728e4c3193186ca36f38e033772612dba1d76fcd8b",
+      "column": 48,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 293,
+      "literals": [],
+      "method": "exists",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "fcd54d2cab693882cb38f1d33e6a240043714bbdd62dca2e52eaf90305e0c4bf",
+      "column": 64,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 293,
+      "literals": [],
+      "method": "is_dir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "917f35565fa16baae519a3dbb84fa4fe4d05d522aa7414e9d2003a899b2f0dab",
+      "column": 22,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 295,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "c1e27b8323662418e372c62a0f5d8931cf2fa24ecb6ff5ef9b1098be22477f6a",
+      "column": 50,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 295,
+      "literals": [],
+      "method": "exists",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "996d3d2a049680041af3db443bc3fb79621412724742c991e4a914ff0a0ae322",
+      "column": 69,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 295,
+      "literals": [],
+      "method": "is_dir",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ec0d0963e89dbe8ed8a969e329f9b3b4958cb06f7816b3a238b915b573943af3",
+      "column": 22,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 355,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "c99b1fa2ec2dcf74e39882848d13fe8cbcbbc7393b5d2b33a96f9eba0f137126",
+      "column": 64,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 355,
+      "literals": [],
+      "method": "tool_snapshot",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "3b6c3c53ec066c506cf491af2185c520b1c3fc210f8cf9f89a7e78f4bc5ec0c5",
+      "column": 12,
+      "domain": "external",
+      "file": "product_controller.py",
+      "line": 357,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ca3cee6c79213836cfdcd850e26137ded16b4fb5b9931b98aa037809e7f2e553",
+      "column": 17,
+      "domain": "external",
+      "file": "provider_binding.py",
+      "line": 76,
+      "literals": [
+        "rb"
+      ],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "0dfd8a1f4a28138250f32e85c67852793b700fb855ced7dd5e4fa0aab97cd658",
+      "column": 57,
+      "domain": "external",
+      "file": "provider_binding.py",
+      "line": 76,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "5b996f50eb7e17998780b3b9793d08654e8baadbb98cd6c58132daac44078054",
+      "column": 30,
+      "domain": "external",
+      "file": "provider_binding.py",
+      "line": 84,
+      "literals": [
+        "modules/index.json"
+      ],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4a83d3c3dfbd1cb2166522826502f81c828a225350266fdcedf6abc525e673d9",
+      "column": 19,
+      "domain": "external",
+      "file": "publication.py",
+      "line": 25,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 25,
+      "domain": "external",
+      "file": "publication.py",
+      "line": 30,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "8b2c6e71d248ac83cb1291a44c8dc82cbc754bb421ea493ccd813307a14d71b9",
+      "column": 41,
+      "domain": "external",
+      "file": "publication.py",
+      "line": 45,
+      "literals": [],
+      "method": "stat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "673e224a7ab9c1f381a27494058673aad42caab4dfb6191942dc7ca3151601f6",
+      "column": 15,
+      "domain": "external",
+      "file": "publication.py",
+      "line": 74,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 15,
+      "domain": "external",
+      "file": "publication.py",
+      "line": 78,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "2bfa3349c7c0d6ca5e8f05f0bf2e3af3cacdfdab7277fa8e7902a7a1712161c6",
+      "column": 18,
+      "domain": "external",
+      "file": "publication.py",
+      "line": 84,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "824248eb982dcde05f9e52123c85c2eddb69151859236d83df1e56830174f92d",
+      "column": 55,
+      "domain": "external",
+      "file": "publication.py",
+      "line": 87,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 7,
+      "domain": "external",
+      "file": "sample_report.py",
+      "line": 9,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "40bdb39a25faa59762afd76f67b08d80f47dc4294bb34df556bf73b3c056a438",
+      "column": 11,
+      "domain": "loader-dispatch",
+      "file": "sample_report.py",
+      "line": 13,
+      "literals": [],
+      "method": "spec_from_file_location",
+      "note": "I retain the source-pinned loader helper dispatch; its literal callers supply local targets, or trusted bootstrap supplies the entry.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "97f2ad2b403bee855ab58b7e9ee4fa436dbbe6c7e42eb2b83d8920179f1418a0",
+      "column": 11,
+      "domain": "bundle-code",
+      "file": "sample_report.py",
+      "line": 19,
+      "literals": [
+        "identity.py",
+        "sample_identity_boundary"
+      ],
+      "method": "_load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "identity.py"
+      ]
+    },
+    {
+      "ast_sha256": "11da24a908bd7c4eab55fa2ad475e3037618735d32f7905ea23f0248a8377f3d",
+      "column": 8,
+      "domain": "bundle-code",
+      "file": "sample_report.py",
+      "line": 20,
+      "literals": [
+        "macho_image.py",
+        "sample_macho_metadata"
+      ],
+      "method": "_load",
+      "note": "I bind literal local targets to code roles.",
+      "targets": [
+        "macho_image.py"
+      ]
+    },
+    {
+      "ast_sha256": "8a01d29814169935509345db7f491ba8b4a61e25e9b16d856f41f13cd721e774",
+      "column": 25,
+      "domain": "bundle-data",
+      "file": "sample_report.py",
+      "line": 43,
+      "literals": [
+        "sample-identity-design-binding.json"
+      ],
+      "method": "read_bytes",
+      "note": "I retain the sample identity binding and its two fixed design files; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "fc389d8b0b08e44575b69611b1271f9be42923be9b312a4d1b53b5f05ab2ded9",
+      "column": 31,
+      "domain": "bundle-data",
+      "file": "sample_report.py",
+      "line": 46,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain the sample identity binding and its two fixed design files; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 8,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d2081c59f0765455ac12b468dbfc8371bdf81a7d49d474e10d779496c1e121ac",
+      "column": 16,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 46,
+      "literals": [],
+      "method": "is_file",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "59b1c604985dcd3e66bb0b7ae49c367ee9372b6c297d22636b1ad06e54b90bcc",
+      "column": 39,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 46,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f35916bc21a833a57a0dd89398b2dab5479cd1f3ef04b46f456d03ce95b67eac",
+      "column": 15,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 47,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d3b209e84980fbe90105ffd574f61e68cdd54ec37783a4eb8acedb057c57a79b",
+      "column": 8,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 48,
+      "literals": [
+        "sample-status-contract-binding.json"
+      ],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "c348bd8af03f2de63ec92792111ef9c7fa77e95de193e143be1cb1fe86e12716",
+      "column": 60,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 51,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ef329b2c27db8048a95efecf36f66e1d2bfe27c5d17be9de02ce698501ad2317",
+      "column": 22,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 53,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "3e44e380fff2c82c40e1bd5ccfdf5d1b423d4b80bec6f0bcf02ce78c48dcc6e1",
+      "column": 26,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 54,
+      "literals": [
+        "-invocation.json",
+        "-review.json"
+      ],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "c348bd8af03f2de63ec92792111ef9c7fa77e95de193e143be1cb1fe86e12716",
+      "column": 30,
+      "domain": "external",
+      "file": "sample_status.py",
+      "line": 61,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "b74294f26b696db6936e883ac3a25ecae83c0b8643e2301abbc1126d13244d42",
+      "column": 23,
+      "domain": "external",
+      "file": "sampler_custody.py",
+      "line": 18,
+      "literals": [],
+      "method": "open",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4a83d3c3dfbd1cb2166522826502f81c828a225350266fdcedf6abc525e673d9",
+      "column": 19,
+      "domain": "external",
+      "file": "sampler_custody.py",
+      "line": 19,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "07d20c45b0dc6a35562faed54d980be222624c4429dd8881d284d71b9f0b335c",
+      "column": 16,
+      "domain": "external",
+      "file": "sampler_custody.py",
+      "line": 22,
+      "literals": [],
+      "method": "read",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "4a83d3c3dfbd1cb2166522826502f81c828a225350266fdcedf6abc525e673d9",
+      "column": 50,
+      "domain": "external",
+      "file": "sampler_custody.py",
+      "line": 22,
+      "literals": [],
+      "method": "fstat",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d44e7d02687cdbf8fc79685a0d804e563813f4a84f2eb0ac60318cd0b1739a48",
+      "column": 5,
+      "domain": "external",
+      "file": "verify-exit-origin-binding.py",
+      "line": 8,
+      "literals": [],
+      "method": "resolve",
+      "note": "I retain this dynamic path or descriptor boundary for whole-main review; flat package bytes do not admit it.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d2081c59f0765455ac12b468dbfc8371bdf81a7d49d474e10d779496c1e121ac",
+      "column": 12,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 22,
+      "literals": [],
+      "method": "is_file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "59b1c604985dcd3e66bb0b7ae49c367ee9372b6c297d22636b1ad06e54b90bcc",
+      "column": 35,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 22,
+      "literals": [],
+      "method": "is_symlink",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f35916bc21a833a57a0dd89398b2dab5479cd1f3ef04b46f456d03ce95b67eac",
+      "column": 11,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 23,
+      "literals": [],
+      "method": "read_bytes",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "e4216b59a65041c0392ccaecdc83c2efe49b8b78b7e7ed688823afbcd4a50097",
+      "column": 21,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 47,
+      "literals": [
+        "exit-origin-design-projection.json"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "6347ca60be9ae23c50fee81ce72b12d9270b7356b0d05ca05d5a1d9a7ce6c62c",
+      "column": 15,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 48,
+      "literals": [
+        "exit-origin-design-binding.proposed.json"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "26140a07f46b5ed4d3737ab8514c487d8084d9b434001436f066672ef4074fd7",
+      "column": 11,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 53,
+      "literals": [
+        "design.md"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "3b13009b8fe79adcff23b2cb752d0037130ec5a6748c4d0b024599b7fb700e99",
+      "column": 55,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 53,
+      "literals": [
+        "sample-identity-design-binding.json"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "42c63ece2240a893f74723b9cc792490a68247841fa4eff389e88ad4c6de585b",
+      "column": 59,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 54,
+      "literals": [
+        "sample-identity-amendment.md"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "fab6461fceb80ee336daeb8c697f33df0919675c6aa6a13f8d49ebae0e813d84",
+      "column": 14,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 63,
+      "literals": [
+        "exit-origin-amendment.md"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "40b1528d45ed33e2c9c1a42ca904bcd8577f53f70432c9c65c3a0acdb3b445c2",
+      "column": 61,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 63,
+      "literals": [
+        "design-with-exit-origin.proposed.md"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "01b440b4d258ad18666ad07f719c59b9fa1d6953f0770f1011322c682fad029f",
+      "column": 21,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 89,
+      "literals": [
+        "exit-origin-design-binding.json"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "f33056870e871cfa977b2ec3d302bd7604c6e5bc31564667310b52564210ce29",
+      "column": 17,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 92,
+      "literals": [],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "0777f328851bcbb71bef4faac970f08741aff3686ffa9c242945a177ee8e1735",
+      "column": 21,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 93,
+      "literals": [],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "ba8f6936bdcea953a6b0d9c9a18f0ae84f331b1634967077cc4301f19d80903a",
+      "column": 30,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 106,
+      "literals": [],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "d4cd742497af8b87db4050d27ecacf537251b3e09406850a4b2d0a75e03aff35",
+      "column": 12,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 112,
+      "literals": [
+        "bound_design"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    },
+    {
+      "ast_sha256": "01b440b4d258ad18666ad07f719c59b9fa1d6953f0770f1011322c682fad029f",
+      "column": 72,
+      "domain": "bundle-data",
+      "file": "verify-exit-origin-binding.py",
+      "line": 113,
+      "literals": [
+        "exit-origin-design-binding.json"
+      ],
+      "method": "file",
+      "note": "I retain the bound design/projection/binding/review/invocation file set; ordinary reads remain unhooked.",
+      "targets": []
+    }
+  ]
+}

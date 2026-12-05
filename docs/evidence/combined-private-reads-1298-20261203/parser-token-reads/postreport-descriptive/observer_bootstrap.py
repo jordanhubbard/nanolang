@@ -32,8 +32,8 @@ STDLIB_IMPORTS=frozenset(('argparse','ast','contextlib','copy','errno','functool
     'sys','tempfile','threading','time','types','uuid','zipfile'))
 # I pin six AST nodes inside three separately admitted exec(compile(...)) statements.
 EXEC_NODES={
-    ('native_controller.py',207,'exec'):'924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2',
-    ('native_controller.py',207,'compile'):'29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090',
+    ('native_controller.py',264,'exec'):'924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2',
+    ('native_controller.py',264,'compile'):'29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090',
     ('provider_binding.py',49,'exec'):'8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad',
     ('provider_binding.py',49,'compile'):'2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a',
     ('provider_binding.py',63,'exec'):'3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528',

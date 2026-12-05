@@ -1,0 +1,15 @@
+{
+  "file": "observer_bootstrap.py",
+  "before_sha256": "f6446f6e029f19e64c66cd70661fed2ce2d776e96f3b6c80868eba38360fac45",
+  "after_sha256": "f842921b98d9f8f21eb2280e066f584238198def965d424b824204ddf3ff2a3f",
+  "replacements": [
+    {
+      "before": "('native_controller.py',207,'exec')",
+      "after": "('native_controller.py',264,'exec')"
+    },
+    {
+      "before": "('native_controller.py',207,'compile')",
+      "after": "('native_controller.py',264,'compile')"
+    }
+  ]
+}

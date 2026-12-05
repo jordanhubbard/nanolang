@@ -1,0 +1,29 @@
+{
+  "kind": "static_package_developer_review_correction_hashes",
+  "files": [
+    {
+      "file": "build_observer_inventory.py",
+      "before_archive": "bundle-closure-before-review.build_observer_inventory.py.txt",
+      "before_sha256": "26c9528003fa7ecccfd78affd6a431c0b6fff911e2264d229a7b9c7f59b5be15",
+      "after_sha256": "13b2f377a08dd7f5fe2dbd81b29858e101318fc3e067fbea6f7f54aade44e5e5"
+    },
+    {
+      "file": "check_static_package_inventory.py",
+      "before_archive": "bundle-closure-before-review.check_static_package_inventory.py.txt",
+      "before_sha256": "f9091185a2f6b23d5848d22c6ea4741936614bdd116802a21ad9b3bdc7a5586f",
+      "after_sha256": "e873b5a2008309270cfbe08d80ea35ceb01d5b2904dbb1329cf361f2a23e43e5"
+    },
+    {
+      "file": "bundle-closure-policy.json",
+      "before_archive": "bundle-closure-before-review.bundle-closure-policy.json.txt",
+      "before_sha256": "19df0e37e2561a8f17574b9ff4da10a3a6c8d6a7f02a2c798c599cbac7c689c5",
+      "after_sha256": "f9f6b3fca40a1eca4e006903a93a697fd8e789c18b658bc1647b0739d5eb24c3"
+    },
+    {
+      "file": "check_static_package_readback.py",
+      "before_archive": "bundle-closure-before-review.check_static_package_readback.py.txt",
+      "before_sha256": "27ce886996036cb7cc4fcefd64b99aef0d42c6b2950350ba322b858b4a7eb41b",
+      "after_sha256": "fd88a17f072386a18e09baa4b3f3d6d17724aecf77a1ae8ad67fef1611b16fcf"
+    }
+  ]
+}

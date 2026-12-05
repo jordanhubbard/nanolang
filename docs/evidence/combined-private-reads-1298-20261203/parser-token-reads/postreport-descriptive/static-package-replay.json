@@ -1,0 +1,246 @@
+{
+  "kind": "isolated_static_source_data_replay",
+  "runs": [
+    {
+      "mode": "315",
+      "python": "/home/linuxbrew/.linuxbrew/bin/python3.15",
+      "python_version": "3.15.2",
+      "optimized": false,
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_static_package_inventory.py"
+      ],
+      "started_at": "2026-12-05T18:15:54.398317+00:00",
+      "seconds": 50.8628649170023,
+      "exit_code": 0,
+      "stdout": "static-package-315.stdout.json",
+      "stderr": "static-package-315.stderr.txt",
+      "stdout_sha256": "7ba40df48b50e5a147c71f5580a7d8d282d7352e2f9d31b505195759c9a12701",
+      "semantic_sha256": "c21f443881c8a28b11b2e26201b90dca7889b3abc44937ccece33e06c5af70e7",
+      "exec_digests": [
+        {
+          "file": "native_controller.py",
+          "line": 264,
+          "operation": "compile",
+          "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+        },
+        {
+          "file": "native_controller.py",
+          "line": 264,
+          "operation": "exec",
+          "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 49,
+          "operation": "compile",
+          "sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 49,
+          "operation": "exec",
+          "sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 63,
+          "operation": "compile",
+          "sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 63,
+          "operation": "exec",
+          "sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+        }
+      ],
+      "checks": 686
+    },
+    {
+      "mode": "315-opt",
+      "python": "/home/linuxbrew/.linuxbrew/bin/python3.15",
+      "python_version": "3.15.2",
+      "optimized": true,
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_static_package_inventory.py"
+      ],
+      "started_at": "2026-12-05T18:16:47.581622+00:00",
+      "seconds": 51.26403054500042,
+      "exit_code": 0,
+      "stdout": "static-package-315-opt.stdout.json",
+      "stderr": "static-package-315-opt.stderr.txt",
+      "stdout_sha256": "0984535672e7023e63a6f90b1b0b9a6e8802b5e27b65358bafbbe4848ef5ca53",
+      "semantic_sha256": "c21f443881c8a28b11b2e26201b90dca7889b3abc44937ccece33e06c5af70e7",
+      "exec_digests": [
+        {
+          "file": "native_controller.py",
+          "line": 264,
+          "operation": "compile",
+          "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+        },
+        {
+          "file": "native_controller.py",
+          "line": 264,
+          "operation": "exec",
+          "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 49,
+          "operation": "compile",
+          "sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 49,
+          "operation": "exec",
+          "sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 63,
+          "operation": "compile",
+          "sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 63,
+          "operation": "exec",
+          "sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+        }
+      ],
+      "checks": 686
+    },
+    {
+      "mode": "312",
+      "python": "/usr/bin/python3.12",
+      "python_version": "3.12.3",
+      "optimized": false,
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_static_package_inventory.py"
+      ],
+      "started_at": "2026-12-05T18:17:41.023117+00:00",
+      "seconds": 50.470302755999,
+      "exit_code": 0,
+      "stdout": "static-package-312.stdout.json",
+      "stderr": "static-package-312.stderr.txt",
+      "stdout_sha256": "91d54214459291c224129780a538bd2956e4c8f7397427984876af0142602913",
+      "semantic_sha256": "c21f443881c8a28b11b2e26201b90dca7889b3abc44937ccece33e06c5af70e7",
+      "exec_digests": [
+        {
+          "file": "native_controller.py",
+          "line": 264,
+          "operation": "compile",
+          "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+        },
+        {
+          "file": "native_controller.py",
+          "line": 264,
+          "operation": "exec",
+          "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 49,
+          "operation": "compile",
+          "sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 49,
+          "operation": "exec",
+          "sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 63,
+          "operation": "compile",
+          "sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 63,
+          "operation": "exec",
+          "sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+        }
+      ],
+      "checks": 686
+    },
+    {
+      "mode": "312-opt",
+      "python": "/usr/bin/python3.12",
+      "python_version": "3.12.3",
+      "optimized": true,
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_static_package_inventory.py"
+      ],
+      "started_at": "2026-12-05T18:18:33.695631+00:00",
+      "seconds": 49.258471506000205,
+      "exit_code": 0,
+      "stdout": "static-package-312-opt.stdout.json",
+      "stderr": "static-package-312-opt.stderr.txt",
+      "stdout_sha256": "025253095144f959b95ef61e0d4f3c77ac6a998ee91f28f7347a29df7d084ced",
+      "semantic_sha256": "c21f443881c8a28b11b2e26201b90dca7889b3abc44937ccece33e06c5af70e7",
+      "exec_digests": [
+        {
+          "file": "native_controller.py",
+          "line": 264,
+          "operation": "compile",
+          "sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+        },
+        {
+          "file": "native_controller.py",
+          "line": 264,
+          "operation": "exec",
+          "sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 49,
+          "operation": "compile",
+          "sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 49,
+          "operation": "exec",
+          "sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 63,
+          "operation": "compile",
+          "sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+        },
+        {
+          "file": "provider_binding.py",
+          "line": 63,
+          "operation": "exec",
+          "sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+        }
+      ],
+      "checks": 686
+    }
+  ],
+  "native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

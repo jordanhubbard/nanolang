@@ -1,0 +1,19 @@
+{
+  "kind": "current_static_package_checkpoint_only",
+  "source_parent": "1adaa864d48952f54f138cc82e8651aa9f41a78a",
+  "manifest_sha256": "008e026ebd99a3cca7a6977dbc71595dcc83716e1d72ba155796f0ca42b46b12",
+  "files": 96,
+  "code_roles": 31,
+  "total_bytes": 1302039,
+  "classified_call_sites": 357,
+  "excluded_call_sites": 548,
+  "modes": 4,
+  "checks_per_mode": 686,
+  "repeated_check_observations": 2744,
+  "semantic_sha256": "c21f443881c8a28b11b2e26201b90dca7889b3abc44937ccece33e06c5af70e7",
+  "readback_checks": 757,
+  "native_execution": false,
+  "whole_main_approved": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}
