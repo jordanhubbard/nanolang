@@ -1,0 +1,83 @@
+"""I read back the source reader's reviewed bytes and original data independently."""
+import hashlib,importlib.util,io,json,os,subprocess,sys,zipfile
+from pathlib import Path
+ROOT=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+BASE=ROOT/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+ANCHOR='90ef32f0b5533d70074269f61afdffadc749b089'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def need(value):
+    if not value:raise RuntimeError('I refuse my source-reader readback.')
+def data(name):return json.loads((BASE/name).read_bytes())
+need(os.statvfs(BASE).f_favail>1000)
+archive_index=data('reader-source-before-isolation-index.json')
+for item in archive_index.values():need(sha((BASE/item['path']).read_bytes())==item['sha256'])
+need((BASE/'reader_source.py').read_bytes()==(BASE/archive_index['reader_source.py']['path']).read_bytes())
+proof=data('reader-source-source-verification.json')
+for name,digest in proof['source_sha256'].items():need(sha((BASE/name).read_bytes())==digest)
+replay=data('reader-source-replay.json');need(len(replay['runs'])==8 and replay['total_checks']==3920)
+for name,digest in replay['source_sha256'].items():need(sha((BASE/name).read_bytes())==digest)
+total=0;arrays={};real=None;source_runs=0
+for row in replay['runs']:
+    raw=(BASE/row['stdout']).read_bytes();value=json.loads(raw);total+=row['count']
+    need(sha(raw)==row['stdout_sha256'] and not (BASE/row['stderr']).read_bytes() and row['exit_code']==0)
+    need(value['count']==row['count']==len(value['controls']) and all(c['passed'] is True for c in value['controls']))
+    if row['checker'] in arrays:need(arrays[row['checker']]==value['controls'])
+    arrays[row['checker']]=value['controls']
+    if row['checker']=='check_reader_source.py':
+        need(row['count']==584 and value['negative_model_git_gate_explicitly_mocked'] is True and value['actual_catalog_derived_source_records_modeled'] is True and value['actual_original_commit_tree_gate_executed_once'] is True and value['actual_original_commit_tree_gate_calls']==1)
+        if real is not None:need(real==value['real_original_tree_result'])
+        real=value['real_original_tree_result'];source_runs+=1
+    else:need(row['checker']=='check_reader_git_tree.py' and row['count']==396)
+need(total==3920 and source_runs==4)
+need(real['root_oid']=='b1c806d7b08aae74c908de94859d82bcddac6c2e' and real['tree_rows']==678632)
+need(real['source_records']==5465 and real['bootstrap_git_records']==1394 and real['catalog_source_bytes']==57208909)
+for key in ('original_commit_checked','original_tree_checked','reported_sources_match_original','reported_bootstrap_sources_match_original','generated_index_bytes_checked'):need(real[key] is True)
+for key in ('transported_source_contents_checked','full_producer_documents_checked','provider_packet_checked','trusted_outcome_checked','independent_full_reader_checked','whole_main_approved','native_execution','release_accepted'):need(real[key] is False)
+catalog_raw=(BASE/'reader-source-catalog.json').read_bytes();policy_raw=(BASE/'reader-source-provider-sources.json').read_bytes();index=(BASE/'reader-source-generated-index.json').read_bytes()
+need(sha(catalog_raw)==real['catalog_sha256']=='32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a')
+need(sha(policy_raw)==real['bootstrap_policy_sha256']=='e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182')
+need(len(index)==63328 and sha(index)==real['generated_index_sha256']=='8c4632b348792b1cf589b8b98fa963fc4ff52e781f91fc692a8907022ccf3145')
+rows=json.loads(catalog_raw)['sources'];policy=json.loads(policy_raw)
+records={name:{k:v[k] for k in ('git_blob','sha256','size')} for name,v in rows.items()};reported=json.dumps(records,sort_keys=True,separators=(',',':')).encode()
+need(sha(reported)==real['source_records_sha256'] and real['bootstrap_records_sha256']==sha(policy_raw))
+provider=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183/15830416017.zip').read_bytes()
+need(len(provider)==73993603 and sha(provider)=='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3')
+with zipfile.ZipFile(io.BytesIO(provider)) as archive:
+    markers=[n for n in archive.namelist() if n.endswith('/bin/nanoc_bootstrap.json')];need(len(markers)==1)
+    need(archive.getinfo(markers[0]).file_size<1024*1024)
+    bootstrap=json.loads(archive.read(markers[0]));need(bootstrap['sources']==policy)
+    prefix=markers[0][:-len('bin/nanoc_bootstrap.json')];need(archive.read(prefix+'modules/index.json')==index)
+reviews=[]
+for kind,verdict in [('current-postreport-reader-source-design-1298','approve'),('current-postreport-reader-source-implementation-1298','changes_requested'),('current-postreport-reader-source-isolation-1298','approve')]:
+    invocation=data(kind+'-invocation.json');review=data(kind+'-review.json');result=review.get('structured_output')
+    if result is None:result=json.loads(review['result'])
+    need(result['verdict']==verdict and invocation['exit_code']==0 and invocation['timed_out'] is False and invocation['sources_unchanged'] is True)
+    need(invocation['tools']==['Read','Glob','Grep'] and invocation['mcp_servers']==[] and invocation['nested_agents_allowed'] is False)
+    need(invocation['source_before_sha256']==invocation['source_after_sha256'] and invocation['prompt_sha256']==sha((BASE/(kind+'-prompt.txt')).read_bytes()))
+    for name,digest in invocation['source_before_sha256'].items():
+        contents=(ROOT/name).read_bytes()
+        if sha(contents)!=digest and kind.endswith('implementation-1298'):
+            archived=archive_index.get(Path(name).name);need(archived is not None and archived['sha256']==digest);contents=(BASE/archived['path']).read_bytes()
+        need(sha(contents)==digest)
+    reviews.append(dict(kind=kind,verdict=verdict,invocation_sha256=sha((BASE/(kind+'-invocation.json')).read_bytes()),review_sha256=sha((BASE/(kind+'-review.json')).read_bytes())))
+# I execute only these separately reviewed checkout modules; no artifact code is loaded.
+for name in ('reader_git_tree','reader_source'):
+    spec=importlib.util.spec_from_file_location(name,BASE/(name+'.py'));module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module)
+authority=data('reader-source-authority.json');tree=Path(authority['source_tree_retained_private_path']).read_bytes();commit=(BASE/'reader-original-product.commit.txt').read_bytes()
+need(len(tree)==118559218 and sha(tree)==real['tree_sha256']=='54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4')
+observed=sys.modules['reader_source'].verify_original(tree,commit,catalog_raw,policy_raw,reported,policy_raw,index)
+from dataclasses import asdict
+need(asdict(observed)==real)
+changed=subprocess.check_output(['git','diff','--name-only','--diff-filter=CDMRTUXB',ANCHOR,'--'],cwd=ROOT).decode().splitlines();need(not set(changed)-{'docs/ROADMAP.md'})
+need(sha((ROOT/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+subprocess.run(['git','diff','--check'],cwd=ROOT,check=True)
+value=dict(kind='reported_source_reader_independent_readback',anchor=ANCHOR,source_data_runs=8,total_checks=total,
+    source_binding_checks_per_mode=584,unchanged_git_dependency_checks_per_mode=396,actual_full_tree_runs_in_matrix=4,additional_independent_original_data_invocations=1,
+    all_four_control_arrays_equal_per_checker=True,all_four_real_results_equal=True,all_source_output_input_and_review_hashes_checked=True,
+    source_reader_sha256=sha((BASE/'reader_source.py').read_bytes()),checker_sha256=sha((BASE/'check_reader_source.py').read_bytes()),
+    root_oid=real['root_oid'],tree_rows=real['tree_rows'],source_records=5465,bootstrap_git_records=1394,
+    actual_provider_index_and_subset_readback_from_pinned_zip=True,reported_source_records_are_catalog_derived_models=True,
+    existing_runtime_native_c_and_puck_unchanged=True,reader_runtime_unchanged_after_first_implementation_review=True,rejected_parser_test_inputs_retained=True,reviews=reviews,transported_source_contents_checked=False,
+    full_producer_documents_checked=False,provider_packet_checked=False,trusted_outcome_checked=False,
+    independent_full_reader_checked=False,whole_main_approved=False,native_execution=False,release_accepted=False)
+(BASE/'reader-source-endpoint-verification.json').write_text(json.dumps(value,indent=2)+'\n');print(json.dumps({k:v for k,v in value.items() if k!='reviews'}))

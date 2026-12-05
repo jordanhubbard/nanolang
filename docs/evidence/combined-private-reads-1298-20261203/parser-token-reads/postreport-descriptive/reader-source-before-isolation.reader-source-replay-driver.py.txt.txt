@@ -1,0 +1,37 @@
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+ROOT=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+BASE=ROOT/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+INPUTS=['reader_source.py','check_reader_source.py','reader_git_tree.py','check_reader_git_tree.py',
+        'reader-source-catalog.json','reader-source-provider-sources.json','reader-source-generated-index.json','reader-original-product.commit.txt',
+        'reader-git-oracles.json','reader-git-e2e-oracle.json']
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def hashes():return {name:sha((BASE/name).read_bytes()) for name in INPUTS}
+before=hashes();runs=[];controls={};real=None
+for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),
+                         ('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+    for checker in ('check_reader_source.py','check_reader_git_tree.py'):
+        if os.statvfs(BASE).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+        argv=[python,'-I','-S','-B']+(['-O'] if opt else [])+[str(BASE/checker)]
+        started=time.monotonic();process=subprocess.run(argv,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
+        stem='reader-source-'+('binding' if checker=='check_reader_source.py' else 'git-dependency')+'-'+label
+        (BASE/(stem+'.stdout.json')).write_bytes(process.stdout);(BASE/(stem+'.stderr.txt')).write_bytes(process.stderr)
+        if process.returncode or process.stderr:raise RuntimeError((checker,label,process.returncode,process.stderr[-3000:].decode(errors='replace')))
+        data=json.loads(process.stdout)
+        if data['count']!=len(data['controls']) or not all(row['passed'] is True for row in data['controls']):raise RuntimeError('I lose controls.')
+        if checker in controls and controls[checker]!=data['controls']:raise RuntimeError('I change control arrays across Python modes.')
+        controls[checker]=data['controls']
+        if checker=='check_reader_source.py':
+            if real is not None and real!=data['real_original_tree_result']:raise RuntimeError('I change the real data result.')
+            real=data['real_original_tree_result']
+        runs.append(dict(label=label,checker=checker,argv=argv,exit_code=process.returncode,count=data['count'],seconds=time.monotonic()-started,
+            stdout=stem+'.stdout.json',stderr=stem+'.stderr.txt',stdout_sha256=sha(process.stdout),stderr_bytes=0))
+        print(label,checker,data['count'],flush=True)
+if before!=hashes():raise RuntimeError('I change my source inputs.')
+value=dict(kind='reported_source_reader_source_data_replay',runs=runs,total_checks=sum(row['count'] for row in runs),source_sha256=before,sources_unchanged=True,
+    all_four_control_arrays_equal_per_checker=True,all_four_actual_tree_results_equal=True,actual_full_original_tree_runs=4,
+    actual_catalog_derived_source_records_modeled=True,negative_model_git_gate_explicitly_mocked=True,
+    native_product_or_helper_execution=False,independent_full_reader_checked=False,release_accepted=False)
+(BASE/'reader-source-replay.json').write_text(json.dumps(value,indent=2)+'\n')
+(BASE/'reader-source-replay-driver.py.txt').write_bytes(Path(__file__).read_bytes())
+print('TOTAL',value['total_checks'])

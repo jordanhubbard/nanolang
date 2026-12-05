@@ -1,0 +1,15 @@
+{
+  "kind": "independent_readback_tool_failure_before_publication",
+  "driver_sha256": "f0cd8abb2c683a5ebba24dccef188ba535253a17e3c6c1072ec8892e66ed87c4",
+  "exception_type": "RuntimeError",
+  "exception_message": "I refuse my source-reader readback.",
+  "cause": "A broad test-count replacement changed digits inside my embedded protected-source hash.",
+  "bad_expected_sha256": "bb1485f6d941ee5847b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "restored_original_expected_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "actual_puck_source_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "puck_source_bytes_equal_anchor": true,
+  "endpoint_output_published": false,
+  "product_runtime_changed": false,
+  "native_execution": false,
+  "release_accepted": false
+}

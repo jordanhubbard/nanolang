@@ -1,0 +1,2376 @@
+{
+  "kind": "reported_source_reader_source_data_controls",
+  "count": 584,
+  "controls": [
+    {
+      "name": "modeled pass calls Git gate exactly once",
+      "passed": true
+    },
+    {
+      "name": "modeled pass performs no IO",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) frozen slots",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) exact counts",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) exact scalar types",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) original_commit_checked true",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) original_tree_checked true",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) reported_sources_match_original true",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) reported_bootstrap_sources_match_original true",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) generated_index_bytes_checked true",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) transported_source_contents_checked false",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) full_producer_documents_checked false",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) provider_packet_checked false",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) trusted_outcome_checked false",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) independent_full_reader_checked false",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) whole_main_approved false",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) native_execution false",
+      "passed": true
+    },
+    {
+      "name": "modeled (no root claim) release_accepted false",
+      "passed": true
+    },
+    {
+      "name": "public signature has seven required bytes inputs and no widening",
+      "passed": true
+    },
+    {
+      "name": "input0 text paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input0 text refusal",
+      "passed": true
+    },
+    {
+      "name": "input0 text fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input0 text external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input0 bytearray paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input0 bytearray refusal",
+      "passed": true
+    },
+    {
+      "name": "input0 bytearray fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input0 bytearray external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input0 None paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input0 None refusal",
+      "passed": true
+    },
+    {
+      "name": "input0 None fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input0 None external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input1 text paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input1 text refusal",
+      "passed": true
+    },
+    {
+      "name": "input1 text fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input1 text external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input1 bytearray paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input1 bytearray refusal",
+      "passed": true
+    },
+    {
+      "name": "input1 bytearray fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input1 bytearray external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input1 None paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input1 None refusal",
+      "passed": true
+    },
+    {
+      "name": "input1 None fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input1 None external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input2 text paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input2 text refusal",
+      "passed": true
+    },
+    {
+      "name": "input2 text fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input2 text external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input2 bytearray paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input2 bytearray refusal",
+      "passed": true
+    },
+    {
+      "name": "input2 bytearray fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input2 bytearray external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input2 None paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input2 None refusal",
+      "passed": true
+    },
+    {
+      "name": "input2 None fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input2 None external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input3 text paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input3 text refusal",
+      "passed": true
+    },
+    {
+      "name": "input3 text fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input3 text external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input3 bytearray paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input3 bytearray refusal",
+      "passed": true
+    },
+    {
+      "name": "input3 bytearray fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input3 bytearray external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input3 None paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input3 None refusal",
+      "passed": true
+    },
+    {
+      "name": "input3 None fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input3 None external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input4 text paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input4 text refusal",
+      "passed": true
+    },
+    {
+      "name": "input4 text fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input4 text external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input4 bytearray paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input4 bytearray refusal",
+      "passed": true
+    },
+    {
+      "name": "input4 bytearray fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input4 bytearray external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input4 None paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input4 None refusal",
+      "passed": true
+    },
+    {
+      "name": "input4 None fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input4 None external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input5 text paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input5 text refusal",
+      "passed": true
+    },
+    {
+      "name": "input5 text fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input5 text external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input5 bytearray paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input5 bytearray refusal",
+      "passed": true
+    },
+    {
+      "name": "input5 bytearray fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input5 bytearray external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input5 None paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input5 None refusal",
+      "passed": true
+    },
+    {
+      "name": "input5 None fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input5 None external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input6 text paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input6 text refusal",
+      "passed": true
+    },
+    {
+      "name": "input6 text fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input6 text external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input6 bytearray paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input6 bytearray refusal",
+      "passed": true
+    },
+    {
+      "name": "input6 bytearray fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input6 bytearray external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "input6 None paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "input6 None refusal",
+      "passed": true
+    },
+    {
+      "name": "input6 None fixed private error",
+      "passed": true
+    },
+    {
+      "name": "input6 None external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize2 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize2 refusal",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize2 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize3 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize3 refusal",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize3 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize4 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize4 refusal",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize4 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize5 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize5 refusal",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize5 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "JSON oversize5 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "production JSON byte cap exact succeeds",
+      "passed": true
+    },
+    {
+      "name": "reported JSON valid escaped names preserve byte bindings",
+      "passed": true
+    },
+    {
+      "name": "tree input cap before Git refusal",
+      "passed": true
+    },
+    {
+      "name": "tree input cap before Git fixed private error",
+      "passed": true
+    },
+    {
+      "name": "oversize tree skips Git",
+      "passed": true
+    },
+    {
+      "name": "wrong catalog pin paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "wrong catalog pin refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong catalog pin fixed private error",
+      "passed": true
+    },
+    {
+      "name": "wrong catalog pin external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "wrong policy pin paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "wrong policy pin refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong policy pin fixed private error",
+      "passed": true
+    },
+    {
+      "name": "wrong policy pin external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "short commit paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "short commit refusal",
+      "passed": true
+    },
+    {
+      "name": "short commit fixed private error",
+      "passed": true
+    },
+    {
+      "name": "short commit external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "short generated index paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "short generated index refusal",
+      "passed": true
+    },
+    {
+      "name": "short generated index fixed private error",
+      "passed": true
+    },
+    {
+      "name": "short generated index external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "changed same-size generated index paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "changed same-size generated index refusal",
+      "passed": true
+    },
+    {
+      "name": "changed same-size generated index fixed private error",
+      "passed": true
+    },
+    {
+      "name": "changed same-size generated index external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "missing source paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "missing source refusal",
+      "passed": true
+    },
+    {
+      "name": "missing source fixed private error",
+      "passed": true
+    },
+    {
+      "name": "missing source external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "extra source paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "extra source refusal",
+      "passed": true
+    },
+    {
+      "name": "extra source fixed private error",
+      "passed": true
+    },
+    {
+      "name": "extra source external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "case alias source paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "case alias source refusal",
+      "passed": true
+    },
+    {
+      "name": "case alias source fixed private error",
+      "passed": true
+    },
+    {
+      "name": "case alias source external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation0 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation0 refusal",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation0 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation1 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation1 refusal",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation1 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation2 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation2 refusal",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation2 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation3 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation3 refusal",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation3 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation4 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation4 refusal",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source git_blob mutation4 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation0 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation0 refusal",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation0 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation1 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation1 refusal",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation1 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation2 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation2 refusal",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source sha256 mutation2 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source size mutation0 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source size mutation0 refusal",
+      "passed": true
+    },
+    {
+      "name": "source size mutation0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source size mutation0 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source size mutation1 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source size mutation1 refusal",
+      "passed": true
+    },
+    {
+      "name": "source size mutation1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source size mutation1 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source size mutation2 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source size mutation2 refusal",
+      "passed": true
+    },
+    {
+      "name": "source size mutation2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source size mutation2 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source size mutation3 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source size mutation3 refusal",
+      "passed": true
+    },
+    {
+      "name": "source size mutation3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source size mutation3 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source size mutation4 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source size mutation4 refusal",
+      "passed": true
+    },
+    {
+      "name": "source size mutation4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source size mutation4 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source size mutation5 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source size mutation5 refusal",
+      "passed": true
+    },
+    {
+      "name": "source size mutation5 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source size mutation5 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source extra mutation0 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source extra mutation0 refusal",
+      "passed": true
+    },
+    {
+      "name": "source extra mutation0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source extra mutation0 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source missing field paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source missing field refusal",
+      "passed": true
+    },
+    {
+      "name": "source missing field fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source missing field external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "missing bootstrap paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "missing bootstrap refusal",
+      "passed": true
+    },
+    {
+      "name": "missing bootstrap fixed private error",
+      "passed": true
+    },
+    {
+      "name": "missing bootstrap external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "extra bootstrap paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "extra bootstrap refusal",
+      "passed": true
+    },
+    {
+      "name": "extra bootstrap fixed private error",
+      "passed": true
+    },
+    {
+      "name": "extra bootstrap external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "wrong bootstrap hash paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "wrong bootstrap hash refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong bootstrap hash fixed private error",
+      "passed": true
+    },
+    {
+      "name": "wrong bootstrap hash external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source duplicate JSON key paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source duplicate JSON key refusal",
+      "passed": true
+    },
+    {
+      "name": "source duplicate JSON key fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source duplicate JSON key external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source nested duplicate JSON key paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source nested duplicate JSON key refusal",
+      "passed": true
+    },
+    {
+      "name": "source nested duplicate JSON key fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source nested duplicate JSON key external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate source record paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate source record refusal",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate source record fixed private error",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate source record external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate size field paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate size field refusal",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate size field fixed private error",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate size field external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "array injected into otherwise valid source body paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "array injected into otherwise valid source body refusal",
+      "passed": true
+    },
+    {
+      "name": "array injected into otherwise valid source body fixed private error",
+      "passed": true
+    },
+    {
+      "name": "array injected into otherwise valid source body external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source invalid UTF8 paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source invalid UTF8 refusal",
+      "passed": true
+    },
+    {
+      "name": "source invalid UTF8 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source invalid UTF8 external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source surrogate name paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source surrogate name refusal",
+      "passed": true
+    },
+    {
+      "name": "source surrogate name fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source surrogate name external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "bootstrap true digest paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "bootstrap true digest refusal",
+      "passed": true
+    },
+    {
+      "name": "bootstrap true digest fixed private error",
+      "passed": true
+    },
+    {
+      "name": "bootstrap true digest external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source JSON float paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source JSON float refusal",
+      "passed": true
+    },
+    {
+      "name": "source JSON float fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source JSON float external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source JSON nonfinite paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source JSON nonfinite refusal",
+      "passed": true
+    },
+    {
+      "name": "source JSON nonfinite fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source JSON nonfinite external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source JSON large integer paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source JSON large integer refusal",
+      "passed": true
+    },
+    {
+      "name": "source JSON large integer fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source JSON large integer external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source JSON array paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source JSON array refusal",
+      "passed": true
+    },
+    {
+      "name": "source JSON array fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source JSON array external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source JSON syntax paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source JSON syntax refusal",
+      "passed": true
+    },
+    {
+      "name": "source JSON syntax fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source JSON syntax external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "source JSON primitive paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "source JSON primitive refusal",
+      "passed": true
+    },
+    {
+      "name": "source JSON primitive fixed private error",
+      "passed": true
+    },
+    {
+      "name": "source JSON primitive external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing valid mode mismatch paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing valid mode mismatch refusal",
+      "passed": true
+    },
+    {
+      "name": "listing valid mode mismatch fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing valid mode mismatch external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing valid blob mismatch paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing valid blob mismatch refusal",
+      "passed": true
+    },
+    {
+      "name": "listing valid blob mismatch fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing valid blob mismatch external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing truncated paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing truncated refusal",
+      "passed": true
+    },
+    {
+      "name": "listing truncated fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing truncated external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing invalid mode paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing invalid mode refusal",
+      "passed": true
+    },
+    {
+      "name": "listing invalid mode fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing invalid mode external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing invalid oid paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing invalid oid refusal",
+      "passed": true
+    },
+    {
+      "name": "listing invalid oid fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing invalid oid external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing bad separator paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing bad separator refusal",
+      "passed": true
+    },
+    {
+      "name": "listing bad separator fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing bad separator external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing duplicate first paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing duplicate first refusal",
+      "passed": true
+    },
+    {
+      "name": "listing duplicate first fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing duplicate first external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing dot path paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing dot path refusal",
+      "passed": true
+    },
+    {
+      "name": "listing dot path fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing dot path external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing missing one non-evidence row paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing missing one non-evidence row refusal",
+      "passed": true
+    },
+    {
+      "name": "listing missing one non-evidence row fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing missing one non-evidence row external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "listing case-swapped path paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "listing case-swapped path refusal",
+      "passed": true
+    },
+    {
+      "name": "listing case-swapped path fixed private error",
+      "passed": true
+    },
+    {
+      "name": "listing case-swapped path external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "row count differs from Git result refusal",
+      "passed": true
+    },
+    {
+      "name": "row count differs from Git result fixed private error",
+      "passed": true
+    },
+    {
+      "name": "row count gate called",
+      "passed": true
+    },
+    {
+      "name": "foreign result refusal",
+      "passed": true
+    },
+    {
+      "name": "foreign result fixed private error",
+      "passed": true
+    },
+    {
+      "name": "foreign result gate called",
+      "passed": true
+    },
+    {
+      "name": "wrong root refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong root fixed private error",
+      "passed": true
+    },
+    {
+      "name": "wrong root gate called",
+      "passed": true
+    },
+    {
+      "name": "unchecked result refusal",
+      "passed": true
+    },
+    {
+      "name": "unchecked result fixed private error",
+      "passed": true
+    },
+    {
+      "name": "unchecked result gate called",
+      "passed": true
+    },
+    {
+      "name": "JSON parser valid0",
+      "passed": true
+    },
+    {
+      "name": "JSON parser valid1",
+      "passed": true
+    },
+    {
+      "name": "JSON parser valid2",
+      "passed": true
+    },
+    {
+      "name": "JSON parser valid3",
+      "passed": true
+    },
+    {
+      "name": "JSON parser valid4",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid0 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid1 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid2 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid3 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid4 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid5 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid6 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid7 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid8 refusal",
+      "passed": true
+    },
+    {
+      "name": "private JSON parser invalid9 refusal",
+      "passed": true
+    },
+    {
+      "name": "isolated parser paired success0",
+      "passed": true
+    },
+    {
+      "name": "isolated parser refusal0 refusal",
+      "passed": true
+    },
+    {
+      "name": "isolated parser paired success1",
+      "passed": true
+    },
+    {
+      "name": "isolated parser refusal1 refusal",
+      "passed": true
+    },
+    {
+      "name": "isolated parser paired success2",
+      "passed": true
+    },
+    {
+      "name": "isolated parser refusal2 refusal",
+      "passed": true
+    },
+    {
+      "name": "isolated parser paired success3",
+      "passed": true
+    },
+    {
+      "name": "isolated parser refusal3 refusal",
+      "passed": true
+    },
+    {
+      "name": "isolated parser paired success4",
+      "passed": true
+    },
+    {
+      "name": "isolated parser refusal4 refusal",
+      "passed": true
+    },
+    {
+      "name": "isolated parser paired success5",
+      "passed": true
+    },
+    {
+      "name": "isolated parser refusal5 refusal",
+      "passed": true
+    },
+    {
+      "name": "reduced MAX_DEPTH exact",
+      "passed": true
+    },
+    {
+      "name": "reduced MAX_DEPTH over refusal",
+      "passed": true
+    },
+    {
+      "name": "reduced MAX_TOKENS exact",
+      "passed": true
+    },
+    {
+      "name": "reduced MAX_TOKENS over refusal",
+      "passed": true
+    },
+    {
+      "name": "reduced MAX_STRING exact",
+      "passed": true
+    },
+    {
+      "name": "reduced MAX_STRING over refusal",
+      "passed": true
+    },
+    {
+      "name": "reduced object key exact",
+      "passed": true
+    },
+    {
+      "name": "reduced object key over refusal",
+      "passed": true
+    },
+    {
+      "name": "decoded UTF8 one-byte exact",
+      "passed": true
+    },
+    {
+      "name": "decoded UTF8 two-byte over refusal",
+      "passed": true
+    },
+    {
+      "name": "4096byte escaped valid path exceeds encoded cap",
+      "passed": true
+    },
+    {
+      "name": "escaped4096name encoded-token refusal refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_JSON0",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_JSON1",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_JSON2",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_JSON3",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_JSON4",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DEPTH0",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DEPTH1",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DEPTH2",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DEPTH3",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DEPTH4",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_TOKENS0",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_TOKENS1",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_TOKENS2",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_TOKENS3",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_TOKENS4",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_STRING0",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_STRING1",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_STRING2",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_STRING3",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_STRING4",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DECODED0",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DECODED1",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DECODED2",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DECODED3",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DECODED4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_DECODED4",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_RECORDS0",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_RECORDS1",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_RECORDS2",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_RECORDS3",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_RECORDS4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_RECORDS4",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB0 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB0 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_BLOB0",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB1 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB1 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_BLOB1",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB2 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB2 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_BLOB2",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB3 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB3 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_BLOB3",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB4 refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BLOB4 fixed private error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap no Git MAX_BLOB4",
+      "passed": true
+    },
+    {
+      "name": "re-pinned extra root paired model",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog extra root refusal",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog extra root fixed private error",
+      "passed": true
+    },
+    {
+      "name": "re-pinned extra root no Git",
+      "passed": true
+    },
+    {
+      "name": "re-pinned wrong kind paired model",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog wrong kind refusal",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog wrong kind fixed private error",
+      "passed": true
+    },
+    {
+      "name": "re-pinned wrong kind no Git",
+      "passed": true
+    },
+    {
+      "name": "re-pinned wrong product paired model",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog wrong product refusal",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog wrong product fixed private error",
+      "passed": true
+    },
+    {
+      "name": "re-pinned wrong product no Git",
+      "passed": true
+    },
+    {
+      "name": "re-pinned wrong tree paired model",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog wrong tree refusal",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog wrong tree fixed private error",
+      "passed": true
+    },
+    {
+      "name": "re-pinned wrong tree no Git",
+      "passed": true
+    },
+    {
+      "name": "re-pinned generated index in catalog paired model",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog generated index in catalog refusal",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog generated index in catalog fixed private error",
+      "passed": true
+    },
+    {
+      "name": "re-pinned generated index in catalog no Git",
+      "passed": true
+    },
+    {
+      "name": "re-pinned excluded evidence in catalog paired model",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog excluded evidence in catalog refusal",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned catalog excluded evidence in catalog fixed private error",
+      "passed": true
+    },
+    {
+      "name": "re-pinned excluded evidence in catalog no Git",
+      "passed": true
+    },
+    {
+      "name": "re-pinned subset paired model",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned subset conflicts with catalog refusal",
+      "passed": true
+    },
+    {
+      "name": "privately re-pinned subset conflicts with catalog fixed private error",
+      "passed": true
+    },
+    {
+      "name": "subset conflict no Git",
+      "passed": true
+    },
+    {
+      "name": "bare evidence boundary names included",
+      "passed": true
+    },
+    {
+      "name": "slash evidence child excluded",
+      "passed": true
+    },
+    {
+      "name": "generated index cannot enter Git cohort paired model succeeds",
+      "passed": true
+    },
+    {
+      "name": "generated index cannot enter Git cohort refusal",
+      "passed": true
+    },
+    {
+      "name": "generated index cannot enter Git cohort fixed private error",
+      "passed": true
+    },
+    {
+      "name": "generated index cannot enter Git cohort external Git gate count",
+      "passed": true
+    },
+    {
+      "name": "decoded helper drift refusal",
+      "passed": true
+    },
+    {
+      "name": "decoded helper drift fixed private error",
+      "passed": true
+    },
+    {
+      "name": "decoded helper drift exact external Git count",
+      "passed": true
+    },
+    {
+      "name": "parts helper drift refusal",
+      "passed": true
+    },
+    {
+      "name": "parts helper drift fixed private error",
+      "passed": true
+    },
+    {
+      "name": "parts helper drift exact external Git count",
+      "passed": true
+    },
+    {
+      "name": "second pass MAX_ROWS refusal",
+      "passed": true
+    },
+    {
+      "name": "second pass MAX_ROWS fixed private error",
+      "passed": true
+    },
+    {
+      "name": "second pass cap after gate MAX_ROWS",
+      "passed": true
+    },
+    {
+      "name": "second pass MAX_LINE refusal",
+      "passed": true
+    },
+    {
+      "name": "second pass MAX_LINE fixed private error",
+      "passed": true
+    },
+    {
+      "name": "second pass cap after gate MAX_LINE",
+      "passed": true
+    },
+    {
+      "name": "private payload normalization refusal",
+      "passed": true
+    },
+    {
+      "name": "private payload normalization fixed private error",
+      "passed": true
+    },
+    {
+      "name": "private payload absent from formatted traceback",
+      "passed": true
+    },
+    {
+      "name": "caller exception context cleared refusal",
+      "passed": true
+    },
+    {
+      "name": "caller exception context cleared fixed private error",
+      "passed": true
+    },
+    {
+      "name": "caller context cleared explicitly",
+      "passed": true
+    },
+    {
+      "name": "interrupt identity KeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "name": "interrupt identity SystemExit",
+      "passed": true
+    },
+    {
+      "name": "best effort memory refusal refusal",
+      "passed": true
+    },
+    {
+      "name": "best effort memory refusal fixed private error",
+      "passed": true
+    },
+    {
+      "name": "actual Git wrong commit gate refusal",
+      "passed": true
+    },
+    {
+      "name": "actual Git wrong commit gate fixed private error",
+      "passed": true
+    },
+    {
+      "name": "actual Git wrong commit refuses before derivation",
+      "passed": true
+    },
+    {
+      "name": "negative source path performs no IO refusal",
+      "passed": true
+    },
+    {
+      "name": "negative source path performs no IO fixed private error",
+      "passed": true
+    },
+    {
+      "name": "negative source external no IO counts",
+      "passed": true
+    },
+    {
+      "name": "single guard mutant source digest comparator",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes source digest comparator",
+      "passed": true
+    },
+    {
+      "name": "single guard mutant bootstrap comparator",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes bootstrap comparator",
+      "passed": true
+    },
+    {
+      "name": "single guard mutant mode comparator",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes mode comparator",
+      "passed": true
+    },
+    {
+      "name": "single guard mutant duplicate source record guard",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes duplicate source record guard",
+      "passed": true
+    },
+    {
+      "name": "single guard mutant duplicate row field guard",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes duplicate row field guard",
+      "passed": true
+    },
+    {
+      "name": "single guard mutant selected completeness guard",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes selected completeness guard",
+      "passed": true
+    },
+    {
+      "name": "single parser guard mutant array parser guard",
+      "passed": true
+    },
+    {
+      "name": "disabled parser guard exposes array parser guard",
+      "passed": true
+    },
+    {
+      "name": "single parser guard mutant NaN parser guard",
+      "passed": true
+    },
+    {
+      "name": "disabled parser guard exposes NaN parser guard",
+      "passed": true
+    },
+    {
+      "name": "single parser guard mutant float parser guard",
+      "passed": true
+    },
+    {
+      "name": "disabled parser guard exposes float parser guard",
+      "passed": true
+    },
+    {
+      "name": "actual original gate measured exactly once",
+      "passed": true
+    },
+    {
+      "name": "actual full tree integration performs no IO",
+      "passed": true
+    },
+    {
+      "name": "actual original tree and complete rows",
+      "passed": true
+    },
+    {
+      "name": "actual full tree input pin",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) frozen slots",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) exact counts",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) exact scalar types",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) original_commit_checked true",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) original_tree_checked true",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) reported_sources_match_original true",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) reported_bootstrap_sources_match_original true",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) generated_index_bytes_checked true",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) transported_source_contents_checked false",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) full_producer_documents_checked false",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) provider_packet_checked false",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) trusted_outcome_checked false",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) independent_full_reader_checked false",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) whole_main_approved false",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) native_execution false",
+      "passed": true
+    },
+    {
+      "name": "actual tree (reported records modeled) release_accepted false",
+      "passed": true
+    }
+  ],
+  "real_original_tree_result": {
+    "root_oid": "b1c806d7b08aae74c908de94859d82bcddac6c2e",
+    "tree_rows": 678632,
+    "source_records": 5465,
+    "bootstrap_git_records": 1394,
+    "catalog_source_bytes": 57208909,
+    "tree_sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4",
+    "catalog_sha256": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+    "bootstrap_policy_sha256": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "source_records_sha256": "ea6abfdadc04af439986e3788f232615029de2096806f04a4dc1a4d0cca1d62b",
+    "bootstrap_records_sha256": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "generated_index_sha256": "8c4632b348792b1cf589b8b98fa963fc4ff52e781f91fc692a8907022ccf3145",
+    "original_commit_checked": true,
+    "original_tree_checked": true,
+    "reported_sources_match_original": true,
+    "reported_bootstrap_sources_match_original": true,
+    "generated_index_bytes_checked": true,
+    "transported_source_contents_checked": false,
+    "full_producer_documents_checked": false,
+    "provider_packet_checked": false,
+    "trusted_outcome_checked": false,
+    "independent_full_reader_checked": false,
+    "whole_main_approved": false,
+    "native_execution": false,
+    "release_accepted": false
+  },
+  "negative_model_git_gate_explicitly_mocked": true,
+  "actual_catalog_derived_source_records_modeled": true,
+  "actual_original_commit_tree_gate_executed_once": true,
+  "actual_original_commit_tree_gate_calls": 1,
+  "artifact_source_files_retained": false,
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

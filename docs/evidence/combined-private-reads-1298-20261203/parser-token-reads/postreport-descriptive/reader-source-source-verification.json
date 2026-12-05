@@ -1,0 +1,20 @@
+{
+  "kind": "reported_source_reader_scope",
+  "anchor": "90ef32f0b5533d70074269f61afdffadc749b089",
+  "existing_tracked_changes": [],
+  "all_existing_runtime_native_and_c_unchanged": true,
+  "source_sha256": {
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "check_reader_source.py": "38408a561e9000d3711c344cf964da6b2d751aaf7347c36ec9b2179c4640375b",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader-source-catalog.json": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+    "reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "reader-source-generated-index.json": "8c4632b348792b1cf589b8b98fa963fc4ff52e781f91fc692a8907022ccf3145",
+    "reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4"
+  },
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false,
+  "reader_runtime_unchanged_after_first_implementation_review": true
+}

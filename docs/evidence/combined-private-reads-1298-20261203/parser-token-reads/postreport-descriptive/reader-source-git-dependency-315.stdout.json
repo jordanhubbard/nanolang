@@ -1,0 +1,1594 @@
+{
+  "kind": "git_tree_correspondence_source_data_controls",
+  "count": 396,
+  "controls": [
+    {
+      "name": "oracle empty zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle empty",
+      "passed": true
+    },
+    {
+      "name": "raw SHA empty",
+      "passed": true
+    },
+    {
+      "name": "oracle single zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle single",
+      "passed": true
+    },
+    {
+      "name": "raw SHA single",
+      "passed": true
+    },
+    {
+      "name": "oracle executable-data zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle executable-data",
+      "passed": true
+    },
+    {
+      "name": "raw SHA executable-data",
+      "passed": true
+    },
+    {
+      "name": "oracle directory-aware-siblings zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle directory-aware-siblings",
+      "passed": true
+    },
+    {
+      "name": "raw SHA directory-aware-siblings",
+      "passed": true
+    },
+    {
+      "name": "oracle nested zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle nested",
+      "passed": true
+    },
+    {
+      "name": "raw SHA nested",
+      "passed": true
+    },
+    {
+      "name": "oracle spaces zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle spaces",
+      "passed": true
+    },
+    {
+      "name": "raw SHA spaces",
+      "passed": true
+    },
+    {
+      "name": "oracle quote zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle quote",
+      "passed": true
+    },
+    {
+      "name": "raw SHA quote",
+      "passed": true
+    },
+    {
+      "name": "oracle backslash zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle backslash",
+      "passed": true
+    },
+    {
+      "name": "raw SHA backslash",
+      "passed": true
+    },
+    {
+      "name": "oracle bell zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle bell",
+      "passed": true
+    },
+    {
+      "name": "raw SHA bell",
+      "passed": true
+    },
+    {
+      "name": "oracle backspace zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle backspace",
+      "passed": true
+    },
+    {
+      "name": "raw SHA backspace",
+      "passed": true
+    },
+    {
+      "name": "oracle tab zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle tab",
+      "passed": true
+    },
+    {
+      "name": "raw SHA tab",
+      "passed": true
+    },
+    {
+      "name": "oracle newline zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle newline",
+      "passed": true
+    },
+    {
+      "name": "raw SHA newline",
+      "passed": true
+    },
+    {
+      "name": "oracle vertical-tab zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle vertical-tab",
+      "passed": true
+    },
+    {
+      "name": "raw SHA vertical-tab",
+      "passed": true
+    },
+    {
+      "name": "oracle formfeed zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle formfeed",
+      "passed": true
+    },
+    {
+      "name": "raw SHA formfeed",
+      "passed": true
+    },
+    {
+      "name": "oracle carriage-return zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle carriage-return",
+      "passed": true
+    },
+    {
+      "name": "raw SHA carriage-return",
+      "passed": true
+    },
+    {
+      "name": "oracle octal-low zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle octal-low",
+      "passed": true
+    },
+    {
+      "name": "raw SHA octal-low",
+      "passed": true
+    },
+    {
+      "name": "oracle octal-del zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle octal-del",
+      "passed": true
+    },
+    {
+      "name": "raw SHA octal-del",
+      "passed": true
+    },
+    {
+      "name": "oracle octal-high zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle octal-high",
+      "passed": true
+    },
+    {
+      "name": "raw SHA octal-high",
+      "passed": true
+    },
+    {
+      "name": "oracle utf8-pi zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "hash-object oracle utf8-pi",
+      "passed": true
+    },
+    {
+      "name": "raw SHA utf8-pi",
+      "passed": true
+    },
+    {
+      "name": "actual ls-tree byte-files-and-ordering zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "actual ls-tree root byte-files-and-ordering",
+      "passed": true
+    },
+    {
+      "name": "e2e byte-files-and-ordering directories",
+      "passed": true
+    },
+    {
+      "name": "e2e byte-files-and-ordering quoted_paths",
+      "passed": true
+    },
+    {
+      "name": "e2e byte-files-and-ordering max_depth",
+      "passed": true
+    },
+    {
+      "name": "e2e byte-files-and-ordering max_encoded_path",
+      "passed": true
+    },
+    {
+      "name": "actual ls-tree byte-directories zero process/filesystem calls",
+      "passed": true
+    },
+    {
+      "name": "actual ls-tree root byte-directories",
+      "passed": true
+    },
+    {
+      "name": "e2e byte-directories directories",
+      "passed": true
+    },
+    {
+      "name": "e2e byte-directories quoted_paths",
+      "passed": true
+    },
+    {
+      "name": "e2e byte-directories max_depth",
+      "passed": true
+    },
+    {
+      "name": "e2e byte-directories max_encoded_path",
+      "passed": true
+    },
+    {
+      "name": "all byte values exercised",
+      "passed": true
+    },
+    {
+      "name": "exact frozen result",
+      "passed": true
+    },
+    {
+      "name": "result type root_oid",
+      "passed": true
+    },
+    {
+      "name": "result type raw_sha256",
+      "passed": true
+    },
+    {
+      "name": "result type rows",
+      "passed": true
+    },
+    {
+      "name": "result type directories",
+      "passed": true
+    },
+    {
+      "name": "result type quoted_paths",
+      "passed": true
+    },
+    {
+      "name": "result type max_depth",
+      "passed": true
+    },
+    {
+      "name": "result type max_encoded_path",
+      "passed": true
+    },
+    {
+      "name": "result type input_bytes",
+      "passed": true
+    },
+    {
+      "name": "result type hashed_tree_bytes",
+      "passed": true
+    },
+    {
+      "name": "result type peak_live_body_bytes",
+      "passed": true
+    },
+    {
+      "name": "result type original_commit_checked",
+      "passed": true
+    },
+    {
+      "name": "result type source_tree_git_correspondence_checked",
+      "passed": true
+    },
+    {
+      "name": "result type blob_bytes_checked",
+      "passed": true
+    },
+    {
+      "name": "result type provider_packet_checked",
+      "passed": true
+    },
+    {
+      "name": "result type independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "result type whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "result type native_execution",
+      "passed": true
+    },
+    {
+      "name": "result type release_accepted",
+      "passed": true
+    },
+    {
+      "name": "root hex",
+      "passed": true
+    },
+    {
+      "name": "raw hex",
+      "passed": true
+    },
+    {
+      "name": "original flags scoped",
+      "passed": true
+    },
+    {
+      "name": "all acceptance flags false",
+      "passed": true
+    },
+    {
+      "name": "result assignment refuses",
+      "passed": true
+    },
+    {
+      "name": "public API no limit override",
+      "passed": true
+    },
+    {
+      "name": "empty tree ID",
+      "passed": true
+    },
+    {
+      "name": "empty listing pinned root fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "empty listing pinned root no context",
+      "passed": true
+    },
+    {
+      "name": "empty tree actually derived before pinned refusal",
+      "passed": true
+    },
+    {
+      "name": "exact frozen result",
+      "passed": true
+    },
+    {
+      "name": "result type root_oid",
+      "passed": true
+    },
+    {
+      "name": "result type raw_sha256",
+      "passed": true
+    },
+    {
+      "name": "result type rows",
+      "passed": true
+    },
+    {
+      "name": "result type directories",
+      "passed": true
+    },
+    {
+      "name": "result type quoted_paths",
+      "passed": true
+    },
+    {
+      "name": "result type max_depth",
+      "passed": true
+    },
+    {
+      "name": "result type max_encoded_path",
+      "passed": true
+    },
+    {
+      "name": "result type input_bytes",
+      "passed": true
+    },
+    {
+      "name": "result type hashed_tree_bytes",
+      "passed": true
+    },
+    {
+      "name": "result type peak_live_body_bytes",
+      "passed": true
+    },
+    {
+      "name": "result type original_commit_checked",
+      "passed": true
+    },
+    {
+      "name": "result type source_tree_git_correspondence_checked",
+      "passed": true
+    },
+    {
+      "name": "result type blob_bytes_checked",
+      "passed": true
+    },
+    {
+      "name": "result type provider_packet_checked",
+      "passed": true
+    },
+    {
+      "name": "result type independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "result type whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "result type native_execution",
+      "passed": true
+    },
+    {
+      "name": "result type release_accepted",
+      "passed": true
+    },
+    {
+      "name": "root hex",
+      "passed": true
+    },
+    {
+      "name": "raw hex",
+      "passed": true
+    },
+    {
+      "name": "original flags scoped",
+      "passed": true
+    },
+    {
+      "name": "all acceptance flags false",
+      "passed": true
+    },
+    {
+      "name": "result assignment refuses",
+      "passed": true
+    },
+    {
+      "name": "grammar 0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 0 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 1 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 2 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 2 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 3 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 3 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 4 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 4 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 5 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 5 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 6 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 6 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 7 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 7 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 8 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 8 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 9 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 9 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 10 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 10 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 11 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 11 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 12 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 12 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 13 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 13 no context",
+      "passed": true
+    },
+    {
+      "name": "grammar 14 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "grammar 14 no context",
+      "passed": true
+    },
+    {
+      "name": "input type 0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "input type 0 no context",
+      "passed": true
+    },
+    {
+      "name": "input type 1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "input type 1 no context",
+      "passed": true
+    },
+    {
+      "name": "input type 2 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "input type 2 no context",
+      "passed": true
+    },
+    {
+      "name": "input type 3 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "input type 3 no context",
+      "passed": true
+    },
+    {
+      "name": "input type 4 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "input type 4 no context",
+      "passed": true
+    },
+    {
+      "name": "path  fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path  no context",
+      "passed": true
+    },
+    {
+      "name": "path 2f61 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 2f61 no context",
+      "passed": true
+    },
+    {
+      "name": "path 612f fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 612f no context",
+      "passed": true
+    },
+    {
+      "name": "path 612f2f62 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 612f2f62 no context",
+      "passed": true
+    },
+    {
+      "name": "path 2e fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 2e no context",
+      "passed": true
+    },
+    {
+      "name": "path 2e2e fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 2e2e no context",
+      "passed": true
+    },
+    {
+      "name": "path 612f2e2e2f62 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 612f2e2e2f62 no context",
+      "passed": true
+    },
+    {
+      "name": "path 612f2e2f62 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 612f2e2f62 no context",
+      "passed": true
+    },
+    {
+      "name": "path 225c30303022 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 225c30303022 no context",
+      "passed": true
+    },
+    {
+      "name": "path 7f fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 7f no context",
+      "passed": true
+    },
+    {
+      "name": "path 1b fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 1b no context",
+      "passed": true
+    },
+    {
+      "name": "path 610d fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 610d no context",
+      "passed": true
+    },
+    {
+      "name": "path 22610d22 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path 22610d22 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 0 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 1 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 2 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 2 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 3 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 3 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 4 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 4 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 5 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 5 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 6 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 6 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 7 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 7 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 8 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 8 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 9 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 9 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 10 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 10 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 11 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 11 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 12 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 12 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 13 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 13 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 14 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 14 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 15 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 15 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 16 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 16 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 17 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 17 no context",
+      "passed": true
+    },
+    {
+      "name": "quote alias 18 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "quote alias 18 no context",
+      "passed": true
+    },
+    {
+      "name": "duplicate fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "duplicate no context",
+      "passed": true
+    },
+    {
+      "name": "reversed fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "reversed no context",
+      "passed": true
+    },
+    {
+      "name": "reopened fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "reopened no context",
+      "passed": true
+    },
+    {
+      "name": "file then directory fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "file then directory no context",
+      "passed": true
+    },
+    {
+      "name": "directory then file fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "directory then file no context",
+      "passed": true
+    },
+    {
+      "name": "MAX_INPUT reduced exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_INPUT reduced over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_INPUT reduced over no context",
+      "passed": true
+    },
+    {
+      "name": "MAX_ROWS reduced exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_ROWS reduced over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_ROWS reduced over no context",
+      "passed": true
+    },
+    {
+      "name": "MAX_DIRS reduced exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_DIRS reduced over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_DIRS reduced over no context",
+      "passed": true
+    },
+    {
+      "name": "MAX_LINE reduced exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_LINE reduced over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_LINE reduced over no context",
+      "passed": true
+    },
+    {
+      "name": "MAX_LIVE reduced exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_LIVE reduced over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_LIVE reduced over no context",
+      "passed": true
+    },
+    {
+      "name": "MAX_HASH_WORK reduced exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_HASH_WORK reduced over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_HASH_WORK reduced over no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUTFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUTFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUT0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUT0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUT-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUT-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUT1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUT1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUT'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_INPUT'1' no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWSFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWSFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWS0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWS0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWS-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWS-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWS1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWS1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWS'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_ROWS'1' no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRSFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRSFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRS0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRS0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRS-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRS-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRS1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRS1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRS'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DIRS'1' no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTHFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTHFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH'1' no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENTFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENTFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENT0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENT0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENT-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENT-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENT1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENT1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENT'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_COMPONENT'1' no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATHFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATHFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATH0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATH0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATH-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATH-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATH1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATH1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATH'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_PATH'1' no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINEFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINEFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINE0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINE0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINE-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINE-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINE1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINE1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINE'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LINE'1' no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVEFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVEFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVE0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVE0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVE-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVE-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVE1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVE1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVE'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_LIVE'1' no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORKFalse fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORKFalse no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORK0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORK0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORK-1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORK-1 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORK1.0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORK1.0 no context",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORK'1' fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_HASH_WORK'1' no context",
+      "passed": true
+    },
+    {
+      "name": "depth64 production exact",
+      "passed": true
+    },
+    {
+      "name": "depth64 production over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "depth64 production over no context",
+      "passed": true
+    },
+    {
+      "name": "component255 production exact",
+      "passed": true
+    },
+    {
+      "name": "component255 production over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "component255 production over no context",
+      "passed": true
+    },
+    {
+      "name": "path4096 production exact",
+      "passed": true
+    },
+    {
+      "name": "path4096 production over fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "path4096 production over no context",
+      "passed": true
+    },
+    {
+      "name": "child body released before compact parent",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 0 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 0 no context",
+      "passed": true
+    },
+    {
+      "name": "wrong commit no derive 0",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 1 no context",
+      "passed": true
+    },
+    {
+      "name": "wrong commit no derive 1",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 2 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 2 no context",
+      "passed": true
+    },
+    {
+      "name": "wrong commit no derive 2",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 3 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 3 no context",
+      "passed": true
+    },
+    {
+      "name": "wrong commit no derive 3",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 4 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 4 no context",
+      "passed": true
+    },
+    {
+      "name": "wrong commit no derive 4",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 5 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "wrong commit 5 no context",
+      "passed": true
+    },
+    {
+      "name": "wrong commit no derive 5",
+      "passed": true
+    },
+    {
+      "name": "isolated commit tree header fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "isolated commit tree header no context",
+      "passed": true
+    },
+    {
+      "name": "wrong tree line no derive",
+      "passed": true
+    },
+    {
+      "name": "verify wrong root protocol hashing fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "verify wrong root protocol hashing no context",
+      "passed": true
+    },
+    {
+      "name": "all commit and tree hash calls use protocol flag",
+      "passed": true
+    },
+    {
+      "name": "unavailable SHA1 fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "unavailable SHA1 no context",
+      "passed": true
+    },
+    {
+      "name": "SHA1 explicit protocol flag",
+      "passed": true
+    },
+    {
+      "name": "fixed SHA error traceback",
+      "passed": true
+    },
+    {
+      "name": "caller handler context fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "caller handler context no context",
+      "passed": true
+    },
+    {
+      "name": "private paths not in traceback",
+      "passed": true
+    },
+    {
+      "name": "non-Exception propagated KeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "name": "non-Exception propagated SystemExit",
+      "passed": true
+    },
+    {
+      "name": "allocation best effort fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "allocation best effort no context",
+      "passed": true
+    },
+    {
+      "name": "private sibling key rejects with no leaf guard",
+      "passed": true
+    },
+    {
+      "name": "leaf guard mutation exact",
+      "passed": true
+    },
+    {
+      "name": "sibling guard rejects reopened without leaf guard fixed refusal",
+      "passed": true
+    },
+    {
+      "name": "sibling guard rejects reopened without leaf guard no context",
+      "passed": true
+    },
+    {
+      "name": "removing both ordering layers exposes invalid listing",
+      "passed": true
+    },
+    {
+      "name": "duplicate basename mutation exposes prefix conflict",
+      "passed": true
+    }
+  ],
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

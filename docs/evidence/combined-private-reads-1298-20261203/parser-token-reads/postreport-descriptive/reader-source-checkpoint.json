@@ -1,0 +1,54 @@
+{
+  "kind": "reported_source_reader_checkpoint",
+  "anchor": "90ef32f0b5533d70074269f61afdffadc749b089",
+  "source_data_runs": 8,
+  "total_checks": 3920,
+  "source_binding_checks_per_mode": 584,
+  "unchanged_git_dependency_checks_per_mode": 396,
+  "actual_full_tree_runs_in_matrix": 4,
+  "additional_independent_original_data_invocations": 1,
+  "all_four_control_arrays_equal_per_checker": true,
+  "all_four_real_results_equal": true,
+  "all_source_output_input_and_review_hashes_checked": true,
+  "source_reader_sha256": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+  "checker_sha256": "38408a561e9000d3711c344cf964da6b2d751aaf7347c36ec9b2179c4640375b",
+  "root_oid": "b1c806d7b08aae74c908de94859d82bcddac6c2e",
+  "tree_rows": 678632,
+  "source_records": 5465,
+  "bootstrap_git_records": 1394,
+  "actual_provider_index_and_subset_readback_from_pinned_zip": true,
+  "reported_source_records_are_catalog_derived_models": true,
+  "existing_runtime_native_c_and_puck_unchanged": true,
+  "reader_runtime_unchanged_after_first_implementation_review": true,
+  "rejected_parser_test_inputs_retained": true,
+  "reviews": [
+    {
+      "kind": "current-postreport-reader-source-design-1298",
+      "verdict": "approve",
+      "invocation_sha256": "26e4e0ccf1c3851889fcd123b23a8dc974317e662b9f2d9475c9f13f0a69fb12",
+      "review_sha256": "e2bb9b729edafc07698a241567d2bd2f8a5d1512ca24290a069b2d119ac95fe4"
+    },
+    {
+      "kind": "current-postreport-reader-source-implementation-1298",
+      "verdict": "changes_requested",
+      "invocation_sha256": "57fdab82c95b2bca4ce36b4120658043d99cbe65fa5e6724970ed24fcb345ba1",
+      "review_sha256": "181de0c2cefa52efccdfb6c40f4a815a98ba400dc746f5447ee248dfe20abab8"
+    },
+    {
+      "kind": "current-postreport-reader-source-isolation-1298",
+      "verdict": "approve",
+      "invocation_sha256": "7135bf38d3b33f589265827c564afe1339ca671e0e48f9bd397ce5446fb5a57b",
+      "review_sha256": "9015c018e99030a54d257012ef74543e4f689ff0b3384458144e41cfe31efeb3"
+    }
+  ],
+  "transported_source_contents_checked": false,
+  "full_producer_documents_checked": false,
+  "provider_packet_checked": false,
+  "trusted_outcome_checked": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "native_execution": false,
+  "release_accepted": false,
+  "checkpoint_markdown_sha256": "f9c4b962c59df3ee6a113a368d76ed0c2fb12105ecba6325045aa0a239c4dd3f",
+  "readback_tool_failures_retained_and_corrected": true
+}

@@ -1,0 +1,175 @@
+{
+  "kind": "reported_source_reader_source_data_replay",
+  "runs": [
+    {
+      "label": "315",
+      "checker": "check_reader_source.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_source.py"
+      ],
+      "exit_code": 0,
+      "count": 584,
+      "seconds": 38.495239481009776,
+      "stdout": "reader-source-binding-315.stdout.json",
+      "stderr": "reader-source-binding-315.stderr.txt",
+      "stdout_sha256": "45dabc5fdb3b3600816eb47b194b7aaad7afd39ca08396a78e7712226be9ef15",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315",
+      "checker": "check_reader_git_tree.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_git_tree.py"
+      ],
+      "exit_code": 0,
+      "count": 396,
+      "seconds": 0.12028614900191315,
+      "stdout": "reader-source-git-dependency-315.stdout.json",
+      "stderr": "reader-source-git-dependency-315.stderr.txt",
+      "stdout_sha256": "3437e1bedb1d7594112eacb10a0a6bf9dabbd8bfc6ec5abdf9d27d8b108df74d",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "checker": "check_reader_source.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_source.py"
+      ],
+      "exit_code": 0,
+      "count": 584,
+      "seconds": 34.42433942397474,
+      "stdout": "reader-source-binding-312.stdout.json",
+      "stderr": "reader-source-binding-312.stderr.txt",
+      "stdout_sha256": "45dabc5fdb3b3600816eb47b194b7aaad7afd39ca08396a78e7712226be9ef15",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "checker": "check_reader_git_tree.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_git_tree.py"
+      ],
+      "exit_code": 0,
+      "count": 396,
+      "seconds": 0.13747054699342698,
+      "stdout": "reader-source-git-dependency-312.stdout.json",
+      "stderr": "reader-source-git-dependency-312.stderr.txt",
+      "stdout_sha256": "3437e1bedb1d7594112eacb10a0a6bf9dabbd8bfc6ec5abdf9d27d8b108df74d",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "checker": "check_reader_source.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_source.py"
+      ],
+      "exit_code": 0,
+      "count": 584,
+      "seconds": 37.845443963014986,
+      "stdout": "reader-source-binding-315-opt.stdout.json",
+      "stderr": "reader-source-binding-315-opt.stderr.txt",
+      "stdout_sha256": "45dabc5fdb3b3600816eb47b194b7aaad7afd39ca08396a78e7712226be9ef15",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "checker": "check_reader_git_tree.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_git_tree.py"
+      ],
+      "exit_code": 0,
+      "count": 396,
+      "seconds": 0.2865845409978647,
+      "stdout": "reader-source-git-dependency-315-opt.stdout.json",
+      "stderr": "reader-source-git-dependency-315-opt.stderr.txt",
+      "stdout_sha256": "3437e1bedb1d7594112eacb10a0a6bf9dabbd8bfc6ec5abdf9d27d8b108df74d",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "checker": "check_reader_source.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_source.py"
+      ],
+      "exit_code": 0,
+      "count": 584,
+      "seconds": 33.95671477299766,
+      "stdout": "reader-source-binding-312-opt.stdout.json",
+      "stderr": "reader-source-binding-312-opt.stderr.txt",
+      "stdout_sha256": "45dabc5fdb3b3600816eb47b194b7aaad7afd39ca08396a78e7712226be9ef15",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "checker": "check_reader_git_tree.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_git_tree.py"
+      ],
+      "exit_code": 0,
+      "count": 396,
+      "seconds": 0.348905910999747,
+      "stdout": "reader-source-git-dependency-312-opt.stdout.json",
+      "stderr": "reader-source-git-dependency-312-opt.stderr.txt",
+      "stdout_sha256": "3437e1bedb1d7594112eacb10a0a6bf9dabbd8bfc6ec5abdf9d27d8b108df74d",
+      "stderr_bytes": 0
+    }
+  ],
+  "total_checks": 3920,
+  "source_sha256": {
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "check_reader_source.py": "38408a561e9000d3711c344cf964da6b2d751aaf7347c36ec9b2179c4640375b",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "check_reader_git_tree.py": "bd0d46e80302e2cbf112363cee89c6f9cb3edf5512324f96ca4dcd5373ee8e0a",
+    "reader-source-catalog.json": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+    "reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "reader-source-generated-index.json": "8c4632b348792b1cf589b8b98fa963fc4ff52e781f91fc692a8907022ccf3145",
+    "reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4",
+    "reader-git-oracles.json": "0bc0fec90aa3917f0b865f85dc0ef609f7daa9109e84ff231c5af30e502ccff8",
+    "reader-git-e2e-oracle.json": "6c4aa92d6d8c74f2ffb21d64de6d74c55e0239452858137bcb2ac129c9b5b50d"
+  },
+  "sources_unchanged": true,
+  "all_four_control_arrays_equal_per_checker": true,
+  "all_four_actual_tree_results_equal": true,
+  "actual_full_original_tree_runs": 4,
+  "actual_catalog_derived_source_records_modeled": true,
+  "negative_model_git_gate_explicitly_mocked": true,
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

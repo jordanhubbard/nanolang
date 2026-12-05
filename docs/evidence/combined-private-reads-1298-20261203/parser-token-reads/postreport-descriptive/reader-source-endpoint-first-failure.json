@@ -1,0 +1,11 @@
+{
+  "kind": "independent_readback_tool_failure_before_publication",
+  "driver_sha256": "0340f6974de16f243d835ccc301d398a34acbc8a52292a1b616300d543da5975",
+  "exception_type": "AttributeError",
+  "exception_message": "'ZipFile' object has no attribute 'get'",
+  "cause": "I reused archive for both the input snapshot index and a closed ZipFile handle.",
+  "endpoint_output_published": false,
+  "product_runtime_changed": false,
+  "native_execution": false,
+  "release_accepted": false
+}
