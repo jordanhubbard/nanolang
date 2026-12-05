@@ -1,0 +1,13 @@
+{
+  "kind": "successor_reader_refuses_legacy_prepared_fixture",
+  "refused": true,
+  "prepared_sha256": "b8cf9d9190b48a280bf8000ed06ed6838e85f1c39567e99591f79960ff022412",
+  "reader_sha256": "b1f3c66e341554ad1b7fd35b3f7bfbeaef97b3d8fd4f516329e46fa393d992a3",
+  "manifest_sha256": "372bc5c5927e80f1b5c65b5ba4e461e1688e7e4d2b5eeb5deaee3f42360e6705",
+  "script_sha256": "d4ec82078047bca17b884f635b6fbba4ff3426fb0e1683c41b1b365077b70c07",
+  "error": "I refuse my prepared input correspondence.",
+  "downstream_FD_controls_executed": false,
+  "full_controller_import_executed": false,
+  "native_execution": false,
+  "release_accepted": false
+}

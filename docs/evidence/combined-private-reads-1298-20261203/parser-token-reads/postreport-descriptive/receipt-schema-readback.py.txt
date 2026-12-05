@@ -1,0 +1,69 @@
+"""I independently bind schema source/replay/review and construct a separate data case."""
+import ast,dataclasses,hashlib,importlib.util,json,os,subprocess,sys
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=B.parents[4];checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,ok):
+ if not ok:raise RuntimeError('I refuse receipt schema readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+def body(value):return (json.dumps(value,indent=2)+'\n').encode()
+def load(name):
+ spec=importlib.util.spec_from_file_location(name,B/(name+'.py'));m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+script_sha=sha(Path(__file__).read_bytes());check('free evidence inodes',os.statvfs(B).f_favail>1000)
+r=read('receipt-schema-replay.json');values=[]
+check('four exact isolated modes',[(x['label'],x['argv'][0],'-O' in x['argv']) for x in r['runs']]==[('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)])
+for run in r['runs']:
+ raw=(B/run['stdout']).read_bytes();out=json.loads(raw);values.append(out)
+ check('actual output '+run['label'],sha(raw)==run['stdout_sha256'] and (B/run['stderr']).read_bytes()==b'' and run['exit_code']==0)
+ check('exact argv '+run['label'],run['argv'][1:4]==['-I','-S','-B'] and run['argv'][-1]==str(B/'check_receipt_schema.py'))
+ check('all counted controls '+run['label'],out['count']==run['count']==len(out['checks']) and all(x['passed'] is True for x in out['checks']))
+ check('honest data scope '+run['label'],out['fixture_transformed_only_in_memory'] is True and out['reference_bytes_synthetic'] is True and all(out[k] is False for k in ('receipt_body_semantics_checked','temporary_FD_models_created','source_host_authenticated','full_controller_import_executed','full_reader_caller_integrated','composition_optimized_modes_accepted','native_execution','release_accepted')))
+check('identical complete outputs',all(x==values[0] for x in values));check('exact control sum',r['total_checks']==sum(x['count'] for x in values))
+for name,digest in r['source_sha256'].items():check('replayed input unchanged '+name,sha((B/name).read_bytes())==digest)
+prefix='current-postreport-receipt-schema-1298';inv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')['structured_output']
+check('actual restricted review',inv['exit_code']==0 and inv['timed_out'] is False and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+check('actual source/control approval',review['verdict']=='approve' and not any(x['severity']=='blocking' for x in review['findings']))
+check('prompt exact bytes',sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256']);check('review source snapshots equal',inv['source_before_sha256']==inv['source_after_sha256'] and inv['sources_unchanged'] is True)
+for name,digest in inv['source_before_sha256'].items():check('reviewed input unchanged '+name,sha((R/name).read_bytes())==digest)
+delta=read('receipt-schema-delta.json');raw=(B/'reader_inputs.py').read_bytes();before=(B/delta['archive']).read_bytes()
+original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/'reader_inputs.py').relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+check('original Git bytes and source epochs',original==before and sha(before)==delta['before_sha256'] and sha(raw)==delta['after_sha256'])
+inverse=raw.decode()
+for i,row in enumerate(reversed(delta['replacements'])):check('unique inverse '+str(i),inverse.count(row['after'])==1);inverse=inverse.replace(row['after'],row['before'])
+check('full byte inverse',inverse.encode()==before)
+defs={n.name:n for n in ast.parse(raw).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+for n in ast.parse(before).body:
+ if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name not in ('Result','_verify'):check('other reader AST unchanged '+n.name,ast.dump(n,include_attributes=False)==ast.dump(defs[n.name],include_attributes=False))
+for name in ('reader_git_tree','reader_source','reader_roots','reader_admission','reader_inputs'):m=load(name)
+model=read('reader-inputs-model.json');root=Path(model['root']);prepared=json.loads((root/'documents/prepared.json').read_bytes());index={p:(row['bytes'],row['sha256']) for p,row in model['files'].items()};corpus=[]
+# I construct references independently of the checker, with separate synthetic bytes/identities.
+for helper,row in prepared['helpers'].items():
+ folder='held-helper' if helper=='owned_held_writer' else 'helpers';row['compiler_resource_root']=row['argv'][row['argv'].index('-resource-dir')+1];refs={}
+ for stage,suffix in [('preprocess','before'),('compile','after')]:
+  artifact='fixed-preparation/'+folder+'/'+helper+'.'+suffix+'.resolution.json';source=m.OUTPUT+'/'+artifact;payload=body({'independent_reference_only':[helper,stage]});ref=dict(path=source,published=True,error=None,temporary_path=source.rpartition('/')[0]+'/.owned-capture-independent_'+str(len(corpus)),temporary_removed=True,nlink=1,bytes=len(payload),sha256=sha(payload),device=1<<100,inode=len(corpus)+1)
+  refs[stage]=ref;index[artifact]=(len(payload),sha(payload));check('independent ref parser '+helper+':'+stage,m._resolution_reference(ref,source)==(1<<100,len(corpus)+1));corpus.append(dict(helper=helper,stage=stage,path=artifact,sha256=sha(payload)))
+ row['dependency_resolution']=refs
+documents=tuple((name,(root/'fixed-preparation/inputs'/(name+'.json')).read_bytes()) for name in m.DOCS);policy=(B/'reader-admission-restore-policy.json').read_bytes();intent=(root/'fixed-preparation/restore-intent.json').read_bytes();resource=(root/'fixed-preparation/admission.json').read_bytes()
+def args():
+ raw=body(prepared);index['documents/prepared.json']=(len(raw),sha(raw));return raw,documents,tuple((p,*row) for p,row in sorted(index.items())),policy,intent,resource
+result=m.verify(*args());paths=tuple(sorted(row['path'] for row in corpus))
+check('independent complete schema positive',result.dependency_resolution_documents==6 and result.dependency_resolution_paths==paths and len(result.references)==141)
+check('independent frontier and input closure',set(paths)<=set(result.remaining_preparation_paths) and not set(paths)&set(result.closed_input_paths) and len(result.closed_input_paths)==120)
+for name,value in dataclasses.asdict(result).items():
+ if type(value) is bool:check('independent flag '+name,value is (name=='reported_copy_relations_match'))
+ref=prepared['helpers']['query_identity']['dependency_resolution']['preprocess'];saved=dict(ref);later_image=prepared['helpers']['owned_held_writer']['image'];ref.update(device=later_image['device'],inode=later_image['inode']);caught=None
+try:m.verify(*args())
+except m.InputsRefusal as e:caught=e
+check('independent later-image alias refusal',caught is not None and caught.args==('I refuse my prepared input correspondence.',));ref.clear();ref.update(saved)
+ref['published']=1;caught=None
+try:m.verify(*args())
+except m.InputsRefusal as e:caught=e
+check('independent boolean type refusal',caught is not None);ref['published']=True
+check('independent restoration passes again',m.verify(*args()).dependency_resolution_paths==paths)
+for name in ('native_controller.py','helper_dependencies.py','reader_dependency_resolution.py','reader_preparation.py','reader_roots.py','reader_admission.py','publication.py','check_reader_inputs.py'):
+ original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/name).relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+ check('existing source/test unchanged '+name,original==(B/name).read_bytes())
+check('Puck unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc');check('readback script stable',sha(Path(__file__).read_bytes())==script_sha)
+record=dict(kind='independent_prepared_receipt_schema_readback',count=len(checks),checks=checks,corpus=corpus,readback_script_sha256=script_sha,replay_sha256=sha((B/'receipt-schema-replay.json').read_bytes()),review_sha256=sha((B/(prefix+'-review.json')).read_bytes()),reference_bytes_synthetic=True,receipt_body_semantics_checked=False,source_host_authenticated=False,temporary_FD_models_created=False,full_reader_caller_integrated=False,composition_optimized_modes_accepted=False,native_execution=False,release_accepted=False)
+(B/'receipt-schema-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k not in ('checks','corpus')}))

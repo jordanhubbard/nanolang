@@ -1,0 +1,483 @@
+{
+  "kind": "independent_prepared_receipt_schema_readback",
+  "count": 107,
+  "checks": [
+    {
+      "name": "free evidence inodes",
+      "passed": true
+    },
+    {
+      "name": "four exact isolated modes",
+      "passed": true
+    },
+    {
+      "name": "actual output 315",
+      "passed": true
+    },
+    {
+      "name": "exact argv 315",
+      "passed": true
+    },
+    {
+      "name": "all counted controls 315",
+      "passed": true
+    },
+    {
+      "name": "honest data scope 315",
+      "passed": true
+    },
+    {
+      "name": "actual output 312",
+      "passed": true
+    },
+    {
+      "name": "exact argv 312",
+      "passed": true
+    },
+    {
+      "name": "all counted controls 312",
+      "passed": true
+    },
+    {
+      "name": "honest data scope 312",
+      "passed": true
+    },
+    {
+      "name": "actual output 315-opt",
+      "passed": true
+    },
+    {
+      "name": "exact argv 315-opt",
+      "passed": true
+    },
+    {
+      "name": "all counted controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "honest data scope 315-opt",
+      "passed": true
+    },
+    {
+      "name": "actual output 312-opt",
+      "passed": true
+    },
+    {
+      "name": "exact argv 312-opt",
+      "passed": true
+    },
+    {
+      "name": "all counted controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "honest data scope 312-opt",
+      "passed": true
+    },
+    {
+      "name": "identical complete outputs",
+      "passed": true
+    },
+    {
+      "name": "exact control sum",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_git_tree.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader-inputs-model.json",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader-admission-restore-policy.json",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged check_reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged check_receipt_schema.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged receipt-schema-delta.json",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged receipt-schema-before.reader_inputs.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged receipt-schema-plan.md",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review",
+      "passed": true
+    },
+    {
+      "name": "actual source/control approval",
+      "passed": true
+    },
+    {
+      "name": "prompt exact bytes",
+      "passed": true
+    },
+    {
+      "name": "review source snapshots equal",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-before.reader_inputs.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-delta.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-plan.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_schema.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-checkpoint.md",
+      "passed": true
+    },
+    {
+      "name": "original Git bytes and source epochs",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 0",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 1",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 2",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 3",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 4",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 5",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 6",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 7",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 8",
+      "passed": true
+    },
+    {
+      "name": "unique inverse 9",
+      "passed": true
+    },
+    {
+      "name": "full byte inverse",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged InputsRefusal",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _Invalid",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _need",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _sha",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _same",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _encode",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _scan",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _json",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _text",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _absolute",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _metadata",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _source",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _tools",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged _custody",
+      "passed": true
+    },
+    {
+      "name": "other reader AST unchanged verify",
+      "passed": true
+    },
+    {
+      "name": "independent ref parser query_identity:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent ref parser query_identity:compile",
+      "passed": true
+    },
+    {
+      "name": "independent ref parser owned_fixture:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent ref parser owned_fixture:compile",
+      "passed": true
+    },
+    {
+      "name": "independent ref parser owned_held_writer:preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent ref parser owned_held_writer:compile",
+      "passed": true
+    },
+    {
+      "name": "independent complete schema positive",
+      "passed": true
+    },
+    {
+      "name": "independent frontier and input closure",
+      "passed": true
+    },
+    {
+      "name": "independent flag reported_copy_relations_match",
+      "passed": true
+    },
+    {
+      "name": "independent flag source_host_contents_checked",
+      "passed": true
+    },
+    {
+      "name": "independent flag source_uid_checked",
+      "passed": true
+    },
+    {
+      "name": "independent flag resource_observation_authenticated",
+      "passed": true
+    },
+    {
+      "name": "independent flag tool_sdk_authenticated",
+      "passed": true
+    },
+    {
+      "name": "independent flag manifest_pin_authenticated",
+      "passed": true
+    },
+    {
+      "name": "independent flag full_preparation_semantics_checked",
+      "passed": true
+    },
+    {
+      "name": "independent flag full_artifact_reference_closure_checked",
+      "passed": true
+    },
+    {
+      "name": "independent flag trusted_outcome_checked",
+      "passed": true
+    },
+    {
+      "name": "independent flag independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "independent flag whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "independent flag native_execution",
+      "passed": true
+    },
+    {
+      "name": "independent flag release_accepted",
+      "passed": true
+    },
+    {
+      "name": "independent later-image alias refusal",
+      "passed": true
+    },
+    {
+      "name": "independent boolean type refusal",
+      "passed": true
+    },
+    {
+      "name": "independent restoration passes again",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged publication.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged check_reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "Puck unchanged",
+      "passed": true
+    },
+    {
+      "name": "readback script stable",
+      "passed": true
+    }
+  ],
+  "corpus": [
+    {
+      "helper": "query_identity",
+      "stage": "preprocess",
+      "path": "fixed-preparation/helpers/query_identity.before.resolution.json",
+      "sha256": "c9a0f687fce9f7ce9d29e03410bb0f334a3e6a608ceb54bbee3f0ecbef491497"
+    },
+    {
+      "helper": "query_identity",
+      "stage": "compile",
+      "path": "fixed-preparation/helpers/query_identity.after.resolution.json",
+      "sha256": "e4c3c7db7400edef0e7417db396d36718f1209b28d8754092e5252bf96c99167"
+    },
+    {
+      "helper": "owned_fixture",
+      "stage": "preprocess",
+      "path": "fixed-preparation/helpers/owned_fixture.before.resolution.json",
+      "sha256": "74cefa6ddc70212b6da3be59f114e08b3ee3b8386512bf8d3e6241499f092312"
+    },
+    {
+      "helper": "owned_fixture",
+      "stage": "compile",
+      "path": "fixed-preparation/helpers/owned_fixture.after.resolution.json",
+      "sha256": "2a82c7f7dfa000e42e85e1764a4e933c3bedc0ac5c4aa386057c57bbe7437ad3"
+    },
+    {
+      "helper": "owned_held_writer",
+      "stage": "preprocess",
+      "path": "fixed-preparation/held-helper/owned_held_writer.before.resolution.json",
+      "sha256": "b990b6653cd825d0d2b03034220cdee07ac87e5bda1d8e85a2ebec61e59071d3"
+    },
+    {
+      "helper": "owned_held_writer",
+      "stage": "compile",
+      "path": "fixed-preparation/held-helper/owned_held_writer.after.resolution.json",
+      "sha256": "8f37fbe00eadf89f29e1ada6e7fa60e58cf89bbca80eb0624ce3cd7ac7d982a6"
+    }
+  ],
+  "readback_script_sha256": "697bf130c27f86ae9a7714d21943e395c4171cf005da245273087dff361f7105",
+  "replay_sha256": "c5b394630d7b769eeae4274c6591d852bb320f55bd774a7e6ac04bd0e7511491",
+  "review_sha256": "77bd7b3b277d47a36875219c4eebddf87dc5b88c1cc452db655f736ba2779ec7",
+  "reference_bytes_synthetic": true,
+  "receipt_body_semantics_checked": false,
+  "source_host_authenticated": false,
+  "temporary_FD_models_created": false,
+  "full_reader_caller_integrated": false,
+  "composition_optimized_modes_accepted": false,
+  "native_execution": false,
+  "release_accepted": false
+}

@@ -1,0 +1,14 @@
+"""I demonstrate the old-fixture refusal without running downstream FD controls."""
+from pathlib import Path
+import hashlib,importlib.util,json,os,sys
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inodes.')
+for name in ('reader_git_tree','reader_source','reader_roots','reader_admission','reader_inputs'):
+ spec=importlib.util.spec_from_file_location(name,B/(name+'.py'));m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m)
+model=json.loads((B/'reader-inputs-model.json').read_bytes());root=Path(model['root']);prepared=(root/'documents/prepared.json').read_bytes();documents=tuple((n,(root/'fixed-preparation/inputs'/(n+'.json')).read_bytes()) for n in m.DOCS);index=tuple((p,r['bytes'],r['sha256']) for p,r in sorted(model['files'].items()));caught=None
+try:m.verify(prepared,documents,index,(B/'reader-admission-restore-policy.json').read_bytes(),(root/'fixed-preparation/restore-intent.json').read_bytes(),(root/'fixed-preparation/admission.json').read_bytes())
+except m.InputsRefusal as e:caught=e
+if caught is None or caught.args!=('I refuse my prepared input correspondence.',):raise RuntimeError('I lost the old-fixture refusal.')
+sha=lambda raw:hashlib.sha256(raw).hexdigest()
+record=dict(kind='successor_reader_refuses_legacy_prepared_fixture',refused=True,prepared_sha256=sha(prepared),reader_sha256=sha((B/'reader_inputs.py').read_bytes()),manifest_sha256=sha((B/'reader-inputs-model.json').read_bytes()),script_sha256=sha(Path(__file__).read_bytes()),error=str(caught),downstream_FD_controls_executed=False,full_controller_import_executed=False,native_execution=False,release_accepted=False)
+(B/'receipt-schema-legacy-refusal.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(record))

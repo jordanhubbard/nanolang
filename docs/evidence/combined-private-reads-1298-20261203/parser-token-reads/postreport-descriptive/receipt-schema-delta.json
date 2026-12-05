@@ -1,0 +1,48 @@
+{
+  "base_commit": "0bf3e353800e83bf0f242c80a86edb7c3875b743",
+  "archive": "receipt-schema-before.reader_inputs.py.txt",
+  "before_sha256": "569f2ecba3c23a3994d3f420156b8c7707d3b32b3617a6e30f72da605db30be9",
+  "after_sha256": "b1f3c66e341554ad1b7fd35b3f7bfbeaef97b3d8fd4f516329e46fa393d992a3",
+  "replacements": [
+    {
+      "before": "MAX_PREPARED=64*1024**2\n",
+      "after": "MAX_PREPARED=64*1024**2\nMAX_RESOLUTION_RECEIPT=32*1024**2\n"
+    },
+    {
+      "before": "    prepared_sha256:str\n",
+      "after": "    prepared_sha256:str\n    dependency_resolution_documents:int\n    dependency_resolution_paths:tuple\n"
+    },
+    {
+      "before": "def _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_raw):",
+      "after": "def _resolution_reference(row,absolute):\n    roots._keys(row,('path','published','error','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode'))\n    _need(row['path']==absolute);_absolute(row['path'])\n    temporary=row['temporary_path'];_absolute(temporary)\n    prefix=absolute.rpartition('/')[0]+'/.owned-capture-'\n    _need(temporary.startswith(prefix) and re.fullmatch(r'[A-Za-z0-9_-]{1,200}',temporary[len(prefix):]) is not None)\n    _need(row['published'] is True and row['error'] is None and row['temporary_removed'] is True)\n    roots._int(row['nlink'],1,1);roots._int(row['bytes'],1,MAX_RESOLUTION_RECEIPT)\n    roots._hex(row['sha256']);roots._int(row['device']);roots._int(row['inode'],1)\n    return (row['device'],row['inode'])\n\ndef _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_raw):"
+    },
+    {
+      "before": "for cap in (MAX_DEPENDENCIES,MAX_OBSERVER,MAX_ARGV):",
+      "after": "for cap in (MAX_DEPENDENCIES,MAX_OBSERVER,MAX_ARGV,MAX_RESOLUTION_RECEIPT):"
+    },
+    {
+      "before": "    _need(len(parents)==1);base=next(iter(parents));dependencies={};helpers=prepared['helpers'];roots._keys(helpers,HELPERS)\n",
+      "after": "    _need(len(parents)==1);base=next(iter(parents));dependencies={};helpers=prepared['helpers'];roots._keys(helpers,HELPERS)\n    resolution_identities=[];resolution_paths=[];helper_identities=set()\n"
+    },
+    {
+      "before": "        roots._keys(row,('path','image','source','dependencies','preprocess_dep_sha256','compile_dep_sha256','argv'))",
+      "after": "        roots._keys(row,('path','image','source','dependencies','preprocess_dep_sha256','compile_dep_sha256','argv','compiler_resource_root','dependency_resolution'))"
+    },
+    {
+      "before": "        bind('helper-image:'+name,relative,row['image']['size'],row['image']['sha256'])",
+      "after": "        bind('helper-image:'+name,relative,row['image']['size'],row['image']['sha256'])\n        helper_identities.add((row['image']['device'],row['image']['inode']))"
+    },
+    {
+      "before": "        _need(argv[0]==record['tools']['clang']['path'])",
+      "after": "        _need(argv[0]==record['tools']['clang']['path'])\n        resource=row['compiler_resource_root'];_absolute(resource)\n        resource_parent=record['tools']['clang']['path'].rsplit('/',2)[0]+'/lib/clang'\n        _need(resource.startswith(resource_parent+'/'))\n        for flag,operand in (('-isysroot',record['sdk_resolved']),('-resource-dir',resource)):\n            _need(argv.count(flag)==1 and argv.index(flag)+1<len(argv) and argv[argv.index(flag)+1]==operand)\n        resolution=row['dependency_resolution'];roots._keys(resolution,('preprocess','compile'))\n        for stage,suffix in (('preprocess','.before.resolution.json'),('compile','.after.resolution.json')):\n            ref=resolution[stage];identity=_resolution_reference(ref,absolute+suffix)\n            path=relative+suffix;bind('dependency_resolution:'+name+':'+stage,path,ref['bytes'],ref['sha256'])\n            resolution_identities.append(identity);resolution_paths.append(path)"
+    },
+    {
+      "before": "    closed=tuple(sorted({'fixed-preparation/inputs/'+path",
+      "after": "    for identity in resolution_identities:\n        _need(identity not in identities and identity not in helper_identities);identities.add(identity)\n    closed=tuple(sorted({'fixed-preparation/inputs/'+path"
+    },
+    {
+      "before": "len(observer),_sha(prepared_raw))",
+      "after": "len(observer),_sha(prepared_raw),len(resolution_paths),tuple(sorted(resolution_paths)))"
+    }
+  ]
+}

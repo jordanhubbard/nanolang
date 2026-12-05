@@ -1,0 +1,44 @@
+{
+  "kind": "current-postreport-receipt-schema-1298",
+  "started_at": "2026-12-05T08:27:27.966395+00:00",
+  "seconds": 95.49740447002114,
+  "pid": 777448,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "8c100dc1d504bbbce4d2168bee1538713ecd79d5b1f9639919142d5d48ff7712",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py": "b1f3c66e341554ad1b7fd35b3f7bfbeaef97b3d8fd4f516329e46fa393d992a3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-before.reader_inputs.py.txt": "569f2ecba3c23a3994d3f420156b8c7707d3b32b3617a6e30f72da605db30be9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-delta.json": "07d0f48e1d12ed34a5737e50723e74106a2c2e46659b63823740982509fd2a72",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-plan.md": "c1cf0193695368e11f7b6b81a21b6c6b7e7fb892d4da3871c26e450ac41fce95",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_schema.py": "45a5b58ed0385c5f192b8ad66944aa2ececbd93c6730dd9e4ead26c8c0dad256",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md": "7d917db147b0f57583e026bf248528c5225afc3cedaa298b549e6dc5ab02294c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_inputs.py": "a20ca7077809cbfb4c2f9f3ddb8b085ea0374b02a03ad8b6e43f141ce3f314e9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-checkpoint.md": "4764d761c99cdc01410ba12dd7245c456664be324fd7df3654d1a657e14557be"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py": "b1f3c66e341554ad1b7fd35b3f7bfbeaef97b3d8fd4f516329e46fa393d992a3",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-before.reader_inputs.py.txt": "569f2ecba3c23a3994d3f420156b8c7707d3b32b3617a6e30f72da605db30be9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-delta.json": "07d0f48e1d12ed34a5737e50723e74106a2c2e46659b63823740982509fd2a72",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-schema-plan.md": "c1cf0193695368e11f7b6b81a21b6c6b7e7fb892d4da3871c26e450ac41fce95",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_receipt_schema.py": "45a5b58ed0385c5f192b8ad66944aa2ececbd93c6730dd9e4ead26c8c0dad256",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md": "7d917db147b0f57583e026bf248528c5225afc3cedaa298b549e6dc5ab02294c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_admission.py": "830b5a489f71ade7714446dd93d4de7c5f13e6b59ceeb89efbec6599cac6605e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_inputs.py": "a20ca7077809cbfb4c2f9f3ddb8b085ea0374b02a03ad8b6e43f141ce3f314e9",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/receipt-wiring-checkpoint.md": "4764d761c99cdc01410ba12dd7245c456664be324fd7df3654d1a657e14557be"
+  },
+  "sources_unchanged": true
+}

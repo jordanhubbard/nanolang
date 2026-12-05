@@ -17,6 +17,7 @@ TREE_BYTES=118559218
 BOOTSTRAP_BYTES=159675
 BOOTSTRAP_SHA='031ad984074e3508466fbbf8ab277d4e08cefc2b091de7a91777d6a4482045e7'
 MAX_PREPARED=64*1024**2
+MAX_RESOLUTION_RECEIPT=32*1024**2
 MAX_DEPTH=16
 MAX_STRING=4096
 MAX_TOKENS=400000
@@ -45,6 +46,8 @@ class Result:
     helper_dependencies:int
     observer_files:int
     prepared_sha256:str
+    dependency_resolution_documents:int
+    dependency_resolution_paths:tuple
     reported_copy_relations_match:bool=True
     source_host_contents_checked:bool=False
     source_uid_checked:bool=False
@@ -158,8 +161,19 @@ def _custody(value,policy):
     for name in flags:_need(value[name] is True)
     roots._false(value,false)
 
+def _resolution_reference(row,absolute):
+    roots._keys(row,('path','published','error','temporary_path','temporary_removed','nlink','bytes','sha256','device','inode'))
+    _need(row['path']==absolute);_absolute(row['path'])
+    temporary=row['temporary_path'];_absolute(temporary)
+    prefix=absolute.rpartition('/')[0]+'/.owned-capture-'
+    _need(temporary.startswith(prefix) and re.fullmatch(r'[A-Za-z0-9_-]{1,200}',temporary[len(prefix):]) is not None)
+    _need(row['published'] is True and row['error'] is None and row['temporary_removed'] is True)
+    roots._int(row['nlink'],1,1);roots._int(row['bytes'],1,MAX_RESOLUTION_RECEIPT)
+    roots._hex(row['sha256']);roots._int(row['device']);roots._int(row['inode'],1)
+    return (row['device'],row['inode'])
+
 def _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_raw):
-    for cap in (MAX_DEPENDENCIES,MAX_OBSERVER,MAX_ARGV):_need(type(cap) is int and cap>0)
+    for cap in (MAX_DEPENDENCIES,MAX_OBSERVER,MAX_ARGV,MAX_RESOLUTION_RECEIPT):_need(type(cap) is int and cap>0)
     index=roots._index(index_entries);prepared=_json(prepared_raw,MAX_PREPARED)
     roots._keys(prepared,('source','retained_inputs','observer','tools','restored','helpers'));_need(prepared_raw==_encode(prepared))
     _need(type(documents) is tuple and len(documents)==len(DOCS));parsed={};raw_docs={};refs=[]
@@ -194,11 +208,13 @@ def _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_
         _need(re.fullmatch(r'[A-Za-z0-9_.-]+',name) is not None and name not in basenames);roots._path(name);_need('/' not in name)
         parents.add(parent);basenames.add(name);role('observer:'+name,'observer/'+name,row['size'],row['sha256'])
     _need(len(parents)==1);base=next(iter(parents));dependencies={};helpers=prepared['helpers'];roots._keys(helpers,HELPERS)
+    resolution_identities=[];resolution_paths=[];helper_identities=set()
     for name,row in helpers.items():
-        roots._keys(row,('path','image','source','dependencies','preprocess_dep_sha256','compile_dep_sha256','argv'))
+        roots._keys(row,('path','image','source','dependencies','preprocess_dep_sha256','compile_dep_sha256','argv','compiler_resource_root','dependency_resolution'))
         folder='held-helper' if name=='owned_held_writer' else 'helpers';relative='fixed-preparation/'+folder+'/'+name;absolute=PREPARATION+'/'+folder+'/'+name
         _need(row['path']==absolute);_metadata(row['image'],seen);_need(row['image']['path']==absolute)
         bind('helper-image:'+name,relative,row['image']['size'],row['image']['sha256'])
+        helper_identities.add((row['image']['device'],row['image']['inode']))
         _metadata(row['source'],seen);source_path=base+'/'+name+'.c';_need(row['source']['path']==source_path and source_path in observer and _same(row['source'],observer[source_path]))
         deps=row['dependencies'];_need(type(deps) is dict and 1<=len(deps)<=MAX_DEPENDENCIES and source_path in deps and _same(deps[source_path],row['source']))
         for path,metadata in deps.items():
@@ -208,6 +224,16 @@ def _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_
         argv=row['argv'];_need(type(argv) is list and 1<=len(argv)<=MAX_ARGV)
         for argument in argv:_text(argument)
         _need(argv[0]==record['tools']['clang']['path'])
+        resource=row['compiler_resource_root'];_absolute(resource)
+        resource_parent=record['tools']['clang']['path'].rsplit('/',2)[0]+'/lib/clang'
+        _need(resource.startswith(resource_parent+'/'))
+        for flag,operand in (('-isysroot',record['sdk_resolved']),('-resource-dir',resource)):
+            _need(argv.count(flag)==1 and argv.index(flag)+1<len(argv) and argv[argv.index(flag)+1]==operand)
+        resolution=row['dependency_resolution'];roots._keys(resolution,('preprocess','compile'))
+        for stage,suffix in (('preprocess','.before.resolution.json'),('compile','.after.resolution.json')):
+            ref=resolution[stage];identity=_resolution_reference(ref,absolute+suffix)
+            path=relative+suffix;bind('dependency_resolution:'+name+':'+stage,path,ref['bytes'],ref['sha256'])
+            resolution_identities.append(identity);resolution_paths.append(path)
     for path,row in dependencies.items():role('dependency:'+path,'dependencies/'+row['sha256'],row['size'],row['sha256'])
     roles=parsed['roles'];_need(_same(roles,expected))
     _need(type(parsed['bootstrap'].get('sources')) is dict and parsed['bootstrap']['sources'].get('modules/index.json')==expected['generated-index']['sha256'])
@@ -226,10 +252,12 @@ def _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_
         metadata=row['metadata'];_metadata(metadata,seen)
         _need(metadata['path']==absolute and metadata['links']==1 and metadata['mode']==(stat.S_IFREG|0o600) and metadata['size']==expected_row['bytes'] and metadata['sha256']==expected_row['sha256'] and (metadata['device'],metadata['inode'])==(row['device'],row['inode']))
         identity=(row['device'],row['inode']);_need(identity not in identities);identities.add(identity)
+    for identity in resolution_identities:
+        _need(identity not in identities and identity not in helper_identities);identities.add(identity)
     closed=tuple(sorted({'fixed-preparation/inputs/'+path for path in destinations}|{'fixed-preparation/inputs/'+name+'.json' for name in DOCS}))
     _need({path for path in index if path.startswith('fixed-preparation/inputs/')}==set(closed))
     remaining=tuple(sorted(path for path in index if path.startswith('fixed-preparation/') and path not in closed))
-    return Result(tuple(refs),closed,remaining,PENDING,len(roles),len(destinations),len(dependencies),len(observer),_sha(prepared_raw))
+    return Result(tuple(refs),closed,remaining,PENDING,len(roles),len(destinations),len(dependencies),len(observer),_sha(prepared_raw),len(resolution_paths),tuple(sorted(resolution_paths)))
 
 def verify(prepared_raw,documents,index_entries,restoration_policy_raw,restore_intent_raw,original_resource_raw):
     ok=False;result=None
