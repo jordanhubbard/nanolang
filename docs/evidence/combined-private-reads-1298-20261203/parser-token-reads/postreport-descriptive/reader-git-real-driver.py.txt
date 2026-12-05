@@ -1,0 +1,20 @@
+import dataclasses,hashlib,importlib.util,json,os,subprocess,time
+from pathlib import Path
+from unittest.mock import patch
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+def load(name,file):
+    spec=importlib.util.spec_from_file_location(name,b/file);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+m=load('reader_git_real_model','reader_git_tree.py');store=load('reader_git_real_store','reader_tree.py')
+a=json.loads((b/'reader-source-authority.json').read_bytes());path=Path(a['source_tree_retained_private_path']).resolve(strict=True)
+with store.Tree(str(path.parent)) as tree:
+    tree.index();raw=tree.read(path.name,m.MAX_INPUT);tree.verify()
+commit=(b/'reader-original-product.commit.txt').read_bytes()
+start=time.monotonic()
+with patch.object(subprocess,'Popen',side_effect=AssertionError('I forbid process/native launches.')):result=m.verify_original(raw,commit)
+data=dataclasses.asdict(result)
+if not (result.root_oid==a['tree'] and result.rows==678632 and result.quoted_paths==19 and result.input_bytes==118559218 and result.max_encoded_path==394 and result.max_depth==11 and result.raw_sha256==a['source_tree_sha256']):raise RuntimeError('I lose original-tree correspondence.')
+if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+receipt=dict(kind='actual_original_git_tree_correspondence_data',reader_sha256=hashlib.sha256((b/'reader_git_tree.py').read_bytes()).hexdigest(),
+    result=data,seconds=time.monotonic()-start,source_tree_semantics_scope='mode/name/blob-ID tree structure, not blob contents',
+    native_product_or_helper_execution=False,provider_packet_checked=False,independent_full_reader_checked=False,release_accepted=False)
+(b/'reader-git-real-probe.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))

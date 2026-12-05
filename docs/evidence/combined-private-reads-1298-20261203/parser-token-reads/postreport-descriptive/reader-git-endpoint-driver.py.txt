@@ -1,0 +1,64 @@
+import hashlib,json,os,subprocess
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+replay=json.loads((b/'reader-git-replay.json').read_bytes());first=None
+if len(replay['runs'])!=4 or replay['total_checks']!=1584:raise RuntimeError('I change my checker totals.')
+for name,digest in replay['source_sha256'].items():
+    if sha((b/name).read_bytes())!=digest:raise RuntimeError(name)
+for row in replay['runs']:
+    raw=(b/('reader-git-'+row['label']+'.stdout.json')).read_bytes();err=(b/('reader-git-'+row['label']+'.stderr.txt')).read_bytes();data=json.loads(raw)
+    if sha(raw)!=row['stdout_sha256'] or err or row['exit_code'] or data['count']!=396 or len(data['controls'])!=396 or not all(c['passed'] for c in data['controls']):raise RuntimeError(row['label'])
+    if first is not None and first!=data['controls']:raise RuntimeError('I change controls across modes.')
+    first=data['controls']
+real=json.loads((b/'reader-git-real-replay.json').read_bytes());first=None;real_outputs=[];result_hashes={}
+if len(real['runs'])!=4:raise RuntimeError('I lose real data modes.')
+for name,digest in real['source_sha256'].items():
+    if sha((b/name).read_bytes())!=digest:raise RuntimeError(name)
+for row in real['runs']:
+    raw=(b/('reader-git-real-'+row['label']+'.stdout.json')).read_bytes();err=(b/('reader-git-real-'+row['label']+'.stderr.txt')).read_bytes();data=json.loads(raw);result=data['result']
+    if sha(raw)!=row['stdout_sha256'] or err or row['exit_code'] or data['reader_sha256']!=sha((b/'reader_git_tree.py').read_bytes()):raise RuntimeError(row['label'])
+    if first is not None and first!=result:raise RuntimeError('I change real results across modes.')
+    first=result;real_outputs.append(data);result_hashes[row['label']]=sha(json.dumps(result,sort_keys=True,separators=(',',':')).encode())
+if len(set(result_hashes.values()))!=1 or {k for k in real_outputs[0] if any(x[k]!=real_outputs[0][k] for x in real_outputs[1:])}!={'seconds'}:raise RuntimeError('I change more than elapsed time.')
+if not (first['root_oid']=='b1c806d7b08aae74c908de94859d82bcddac6c2e' and first['rows']==678632 and first['directories']==5985 and first['quoted_paths']==19 and first['input_bytes']==118559218 and first['max_depth']==11 and first['max_encoded_path']==394 and first['hashed_tree_bytes']==50250083 and first['peak_live_body_bytes']==2747169 and first['original_commit_checked'] is True and first['source_tree_git_correspondence_checked'] is True):raise RuntimeError('I lose original structure correspondence.')
+if any(first[k] is not False for k in ('blob_bytes_checked','provider_packet_checked','independent_full_reader_checked','whole_main_approved','native_execution','release_accepted')):raise RuntimeError('I inflate acceptance.')
+authority=json.loads((b/'reader-source-authority.json').read_bytes());h=hashlib.sha256();lines=0
+with Path(authority['source_tree_retained_private_path']).open('rb') as stream:
+    while True:
+        chunk=stream.read(65536)
+        if not chunk:break
+        h.update(chunk);lines+=chunk.count(b'\n')
+if h.hexdigest()!=first['raw_sha256'] or lines!=first['rows']:raise RuntimeError('I change retained input.')
+e2e=json.loads((b/'reader-git-e2e-oracle.json').read_bytes())
+if sha((b/'reader-git-e2e-generator.py.txt').read_bytes())!=e2e['generator_sha256'] or not e2e['scratch_repository_removed'] or not e2e['writes_objects'] or e2e['byte_values']!=[i for i in range(1,256) if i!=47] or len(e2e['trees'])!=2:raise RuntimeError('I lose end-to-end oracle provenance.')
+proof=json.loads((b/'reader-git-source-verification.json').read_bytes())
+for name,digest in proof['source_sha256'].items():
+    if sha((b/name).read_bytes())!=digest:raise RuntimeError(name)
+archive=json.loads((b/'reader-git-before-advisories-index.json').read_bytes())
+for item in archive.values():
+    if sha((b/item['path']).read_bytes())!=item['sha256']:raise RuntimeError('I change advisory archive.')
+reviews=[]
+for kind,verdict in [('current-postreport-reader-git-design-1298','changes_requested'),('current-postreport-reader-git-design-v2-1298','approve'),('current-postreport-reader-git-implementation-1298','approve'),('current-postreport-reader-git-advisories-1298','approve')]:
+    inv=json.loads((b/(kind+'-invocation.json')).read_bytes());review=json.loads((b/(kind+'-review.json')).read_bytes());out=review.get('structured_output')
+    if out is None:out=json.loads(review['result'])
+    if out['verdict']!=verdict or inv['exit_code'] or inv['timed_out'] or not inv['sources_unchanged'] or inv['tools']!=['Read','Glob','Grep'] or inv['mcp_servers']!=[] or inv['nested_agents_allowed']:raise RuntimeError(kind)
+    if inv['source_before_sha256']!=inv['source_after_sha256'] or sha((b/(kind+'-prompt.txt')).read_bytes())!=inv['prompt_sha256']:raise RuntimeError(kind)
+    if kind.endswith(('implementation-1298','advisories-1298')):
+        for name,digest in inv['source_before_sha256'].items():
+            if sha((root/name).read_bytes())!=digest:
+                saved=archive.get(Path(name).name) if kind.endswith('implementation-1298') else None
+                if saved is None or saved['sha256']!=digest:raise RuntimeError(('review input',name))
+    reviews.append(dict(kind=kind,verdict=verdict,invocation_sha256=sha((b/(kind+'-invocation.json')).read_bytes()),review_sha256=sha((b/(kind+'-review.json')).read_bytes())))
+changed=subprocess.check_output(['git','diff','--name-only','--diff-filter=CDMRTUXB','98c8d447071633869ef51e0abbce688794e2dbd8','--'],cwd=root).decode().splitlines()
+if set(changed)-{'docs/ROADMAP.md'}:raise RuntimeError(changed)
+if sha((root/'src/module_builder.c').read_bytes())!='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc':raise RuntimeError('I change Puck code.')
+subprocess.run(['git','diff','--check'],cwd=root,check=True)
+if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+value=dict(kind='git_reader_independent_source_data_review_readback',checker_runs=4,checker_controls=1584,real_data_runs=4,
+    all_four_checker_arrays_equal=True,all_four_real_results_equal=True,real_result_canonical_json_sha256=result_hashes,real_stdout_differing_fields=['seconds'],source_stdout_input_and_review_hashes_checked=True,
+    actual_original_tree_structure_correspondence=True,root_oid=first['root_oid'],rows=first['rows'],directories=first['directories'],
+    hashed_tree_bytes=first['hashed_tree_bytes'],peak_live_body_bytes=first['peak_live_body_bytes'],reviews=reviews,
+    existing_runtime_and_c_unchanged=True,native_product_or_helper_execution=False,blob_bytes_checked=False,provider_packet_checked=False,
+    independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
+(b/'reader-git-endpoint-verification.json').write_text(json.dumps(value,indent=2)+'\n');print(json.dumps({k:v for k,v in value.items() if k!='reviews'}))

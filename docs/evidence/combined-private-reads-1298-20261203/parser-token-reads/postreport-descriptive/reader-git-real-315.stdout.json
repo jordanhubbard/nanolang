@@ -1,0 +1,30 @@
+{
+  "kind": "actual_original_git_tree_correspondence_data",
+  "reader_sha256": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+  "result": {
+    "root_oid": "b1c806d7b08aae74c908de94859d82bcddac6c2e",
+    "raw_sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4",
+    "rows": 678632,
+    "directories": 5985,
+    "quoted_paths": 19,
+    "max_depth": 11,
+    "max_encoded_path": 394,
+    "input_bytes": 118559218,
+    "hashed_tree_bytes": 50250083,
+    "peak_live_body_bytes": 2747169,
+    "original_commit_checked": true,
+    "source_tree_git_correspondence_checked": true,
+    "blob_bytes_checked": false,
+    "provider_packet_checked": false,
+    "independent_full_reader_checked": false,
+    "whole_main_approved": false,
+    "native_execution": false,
+    "release_accepted": false
+  },
+  "seconds": 2.0067592629930004,
+  "source_tree_semantics_scope": "mode/name/blob-ID tree structure, not blob contents",
+  "native_product_or_helper_execution": false,
+  "provider_packet_checked": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

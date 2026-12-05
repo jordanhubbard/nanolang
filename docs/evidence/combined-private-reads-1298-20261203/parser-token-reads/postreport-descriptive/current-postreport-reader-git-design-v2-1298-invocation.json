@@ -1,0 +1,42 @@
+{
+  "kind": "current-postreport-reader-git-design-v2-1298",
+  "started_at": "2026-12-05T03:30:03.628545+00:00",
+  "seconds": 61.93109644300421,
+  "pid": 191788,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "92264fd3aa7feea0dfb9f7c6bc0706c879797c59d8eb4f73ab0898eb77d596af",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-git-plan-v2.md": "09c0ad729438cc985d47086325c2852a263ef28c4aa170c376add982c33b48e1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-git-design-1298-review.json": "413b3562f6e7d3f3315ecbdf07915be89aafbae15245800077e55b37891b0fac",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-git-plan.md": "33f291acba00b0facc1f3d9566021822b070a45671f6f67aa390e63961bff651",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-plan.md": "abc313a7b38a3016add182010b489eb5ed89d6e33d7037a26da90b91f21fae6a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-tree-checkpoint.md": "297e24808f8aa11cb4cd66ed71a8c6150e452cbd9114b69dc3db11959dae0de7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-authority.json": "a847dcd6ad1085a7c60e8f894839cbd7905406cc204f7c88e89dd12445d5b1a8",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-git-plan-v2.md": "09c0ad729438cc985d47086325c2852a263ef28c4aa170c376add982c33b48e1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-git-design-1298-review.json": "413b3562f6e7d3f3315ecbdf07915be89aafbae15245800077e55b37891b0fac",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-git-plan.md": "33f291acba00b0facc1f3d9566021822b070a45671f6f67aa390e63961bff651",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-plan.md": "abc313a7b38a3016add182010b489eb5ed89d6e33d7037a26da90b91f21fae6a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-tree-checkpoint.md": "297e24808f8aa11cb4cd66ed71a8c6150e452cbd9114b69dc3db11959dae0de7",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-authority.json": "a847dcd6ad1085a7c60e8f894839cbd7905406cc204f7c88e89dd12445d5b1a8",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87"
+  },
+  "sources_unchanged": true
+}

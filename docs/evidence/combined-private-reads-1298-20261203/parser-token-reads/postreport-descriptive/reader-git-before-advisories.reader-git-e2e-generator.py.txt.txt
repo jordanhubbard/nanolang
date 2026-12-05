@@ -1,0 +1,41 @@
+import hashlib,json,os,subprocess,tempfile
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+if not os.path.ismount('/dev/shm'):raise RuntimeError('I require mounted private tmpfs.')
+with tempfile.TemporaryDirectory(prefix='nanolang-git-oracle-',dir='/dev/shm') as directory:
+    work=Path(directory);repo=work/'objects.git';home=work/'home';xdg=work/'xdg';template=work/'template';hooks=work/'hooks'
+    for path in (home,xdg,template,hooks):path.mkdir(mode=0o700)
+    env=dict(PATH='/usr/bin:/bin',HOME=str(home),XDG_CONFIG_HOME=str(xdg),GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_SYSTEM='/dev/null',GIT_CONFIG_GLOBAL='/dev/null',
+        GIT_ATTR_NOSYSTEM='1',GIT_NO_REPLACE_OBJECTS='1',LANG='C',LC_ALL='C',TMPDIR=str(work))
+    commands=[]
+    def call(args,data=None,initial=False):
+        argv=['/usr/bin/git',*args] if initial else ['/usr/bin/git','--git-dir',str(repo),'-c','core.hooksPath='+str(hooks),'-c','core.fsmonitor=false','-c','core.quotePath=true',*args]
+        value=subprocess.run(argv,cwd=work,env=env,input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+        if value.returncode or value.stderr:raise RuntimeError((args,value.returncode,value.stderr))
+        commands.append(dict(argv=argv,arguments=args,stdin_bytes=0 if data is None else len(data),stdout_sha256=hashlib.sha256(value.stdout).hexdigest(),exit_code=0))
+        return value.stdout
+    call(['init','--bare','--object-format=sha1','--quiet','--template='+str(template),str(repo)],initial=True)
+    def entry(mode,kind,oid,name):return mode+b' '+kind+b' '+oid+b'\t'+name+b'\0'
+    oid=call(['mktree','--missing','-z'],entry(b'100644',b'blob',b'2'*40,b'x')).strip()
+    names=[b'n'+bytes([v])+b'x' for v in range(1,256) if v!=47]
+    records=[entry(b'100755' if i%2 else b'100644',b'blob',b'1'*40,name) for i,name in enumerate(names)]
+    records.extend([entry(b'100644',b'blob',b'3'*40,b'a.b'),entry(b'040000',b'tree',oid,b'a'),entry(b'100644',b'blob',b'4'*40,b'a-'),entry(b'100755',b'blob',b'5'*40,b'a0')])
+    top=call(['mktree','--missing','-z'],b''.join(reversed(records))).strip()
+    listing=call(['ls-tree','-r','--full-tree',top.decode()])
+    shared=call(['mktree','--missing','-z'],entry(b'100644',b'blob',b'6'*40,b'leaf')).strip()
+    directory_top=call(['mktree','--missing','-z'],b''.join(entry(b'040000',b'tree',shared,name) for name in reversed(names))).strip()
+    directory_listing=call(['ls-tree','-r','--full-tree',directory_top.decode()])
+    version=call(['--version']).decode().strip()
+    result=dict(kind='real_git_ls_tree_end_to_end_oracle',git_version=version,root_oid=top.decode(),listing_hex=listing.hex(),
+        byte_name_hex=[n.hex() for n in names],byte_values=[v for v in range(1,256) if v!=47],
+        trees=[dict(name='byte-files-and-ordering',root_oid=top.decode(),listing_hex=listing.hex(),rows=258),dict(name='byte-directories',root_oid=directory_top.decode(),listing_hex=directory_listing.hex(),rows=254)],
+        environment_allowlist=env,writes_objects=True,blob_contents_present=False,rows=len(listing.splitlines()),expected_blob_rows=258,commands=commands,
+        writes_only_throwaway_bare_objects=True,global_and_system_config_disabled=True,empty_template_and_hooks=True,inherited_git_environment_removed=True,
+        native_product_or_helper_execution=False,independent_full_reader_checked=False,release_accepted=False)
+if work.exists():raise RuntimeError('I leave my scratch repository.')
+result['scratch_repository_removed']=True
+if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+result['generator_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+(b/'reader-git-e2e-oracle.json').write_text(json.dumps(result,indent=2)+'\n')
+(b/'reader-git-e2e-generator.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps(dict(byte_names=len(names),rows=result['rows'],root_oid=result['root_oid'],scratch_removed=True)))

@@ -1,0 +1,80 @@
+{
+  "kind": "git_tree_source_data_replay",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_git_tree.py"
+      ],
+      "exit_code": 0,
+      "count": 346,
+      "stderr_bytes": 0,
+      "seconds": 0.09085937999770977,
+      "stdout_sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_git_tree.py"
+      ],
+      "exit_code": 0,
+      "count": 346,
+      "stderr_bytes": 0,
+      "seconds": 0.07133877300657332,
+      "stdout_sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_git_tree.py"
+      ],
+      "exit_code": 0,
+      "count": 346,
+      "stderr_bytes": 0,
+      "seconds": 0.2162802200182341,
+      "stdout_sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_git_tree.py"
+      ],
+      "exit_code": 0,
+      "count": 346,
+      "stderr_bytes": 0,
+      "seconds": 0.2272576279938221,
+      "stdout_sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c"
+    }
+  ],
+  "total_checks": 1384,
+  "source_sha256": {
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "check_reader_git_tree.py": "c1624b85b56d8bb060a96bc1c343b89d445683c18f0f315425876a0726515c52",
+    "reader-git-oracles.json": "0bc0fec90aa3917f0b865f85dc0ef609f7daa9109e84ff231c5af30e502ccff8",
+    "reader-git-e2e-oracle.json": "e43b8dc2a403d3e457a06a3ef99faaa15b651cd9df3dda3d417e3021e873f353",
+    "reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4"
+  },
+  "sources_unchanged": true,
+  "all_four_control_arrays_equal": true,
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "original_git_tree_real_data_replay",
+  "runs": [
+    {
+      "label": "315",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "45f86b360f2cd37fb37d0c8c8f69127d5516264bcc27b7dff34a58a3b4d5f3e1",
+      "seconds": 2.0067592629930004
+    },
+    {
+      "label": "312",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "c9c763ed92f1280aa148e8d5464dbc4eebbe1d8a8633472c59ff6be8ef8d69b7",
+      "seconds": 2.104052112001227
+    },
+    {
+      "label": "315-opt",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "7eec76e7d2ca5842c2716c533972f4d00fa1a399ecb06a0b4efa334444d6d15f",
+      "seconds": 2.0303278529900126
+    },
+    {
+      "label": "312-opt",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "857abceb327dfdd6aa724292b07491d3561aa0535d2948a1a5a4062a5b9e623f",
+      "seconds": 2.110834451013943
+    }
+  ],
+  "source_sha256": {
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "reader-original-product.commit.txt": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4"
+  },
+  "driver_sha256": "a8c5db29062e2cf5d79483067cd83076cccd05c9207393fd5e6eff236979429b",
+  "all_four_results_equal": true,
+  "result": {
+    "root_oid": "b1c806d7b08aae74c908de94859d82bcddac6c2e",
+    "raw_sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4",
+    "rows": 678632,
+    "directories": 5985,
+    "quoted_paths": 19,
+    "max_depth": 11,
+    "max_encoded_path": 394,
+    "input_bytes": 118559218,
+    "hashed_tree_bytes": 50250083,
+    "peak_live_body_bytes": 2747169,
+    "original_commit_checked": true,
+    "source_tree_git_correspondence_checked": true,
+    "blob_bytes_checked": false,
+    "provider_packet_checked": false,
+    "independent_full_reader_checked": false,
+    "whole_main_approved": false,
+    "native_execution": false,
+    "release_accepted": false
+  },
+  "native_product_or_helper_execution": false,
+  "blob_bytes_checked": false,
+  "provider_packet_checked": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

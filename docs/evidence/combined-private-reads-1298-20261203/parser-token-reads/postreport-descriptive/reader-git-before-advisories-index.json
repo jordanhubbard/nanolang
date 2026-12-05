@@ -1,0 +1,58 @@
+{
+  "reader_git_tree.py": {
+    "path": "reader-git-before-advisories.reader_git_tree.py.txt",
+    "sha256": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093"
+  },
+  "check_reader_git_tree.py": {
+    "path": "reader-git-before-advisories.check_reader_git_tree.py.txt",
+    "sha256": "c1624b85b56d8bb060a96bc1c343b89d445683c18f0f315425876a0726515c52"
+  },
+  "reader-git-replay.json": {
+    "path": "reader-git-before-advisories.reader-git-replay.json.txt",
+    "sha256": "f30329927b733242e151258764d87f7a7bd10243c21d3a84f759c2591a9c559c"
+  },
+  "reader-git-source-verification.json": {
+    "path": "reader-git-before-advisories.reader-git-source-verification.json.txt",
+    "sha256": "4839c7ba6644c85da15bf9cf95a5a6658ae8f266002c9d6944613a7ad3125a8f"
+  },
+  "reader-git-e2e-oracle.json": {
+    "path": "reader-git-before-advisories.reader-git-e2e-oracle.json.txt",
+    "sha256": "e43b8dc2a403d3e457a06a3ef99faaa15b651cd9df3dda3d417e3021e873f353"
+  },
+  "reader-git-e2e-generator.py.txt": {
+    "path": "reader-git-before-advisories.reader-git-e2e-generator.py.txt.txt",
+    "sha256": "c4a116e419e355a979ceae5e5790004009989875db86a55805aa3c4a47b7847f"
+  },
+  "reader-git-315.stdout.json": {
+    "path": "reader-git-before-advisories.reader-git-315.stdout.json.txt",
+    "sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c"
+  },
+  "reader-git-315.stderr.txt": {
+    "path": "reader-git-before-advisories.reader-git-315.stderr.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reader-git-312.stdout.json": {
+    "path": "reader-git-before-advisories.reader-git-312.stdout.json.txt",
+    "sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c"
+  },
+  "reader-git-312.stderr.txt": {
+    "path": "reader-git-before-advisories.reader-git-312.stderr.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reader-git-315-opt.stdout.json": {
+    "path": "reader-git-before-advisories.reader-git-315-opt.stdout.json.txt",
+    "sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c"
+  },
+  "reader-git-315-opt.stderr.txt": {
+    "path": "reader-git-before-advisories.reader-git-315-opt.stderr.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reader-git-312-opt.stdout.json": {
+    "path": "reader-git-before-advisories.reader-git-312-opt.stdout.json.txt",
+    "sha256": "a4568926bc52a3daaa318dacd8a5c0d48a6443edfd94a95173eb6e437d35366c"
+  },
+  "reader-git-312-opt.stderr.txt": {
+    "path": "reader-git-before-advisories.reader-git-312-opt.stderr.txt.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

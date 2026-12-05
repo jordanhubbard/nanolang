@@ -1,0 +1,21 @@
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+inputs=('reader_git_tree.py','check_reader_git_tree.py','reader-git-oracles.json','reader-git-e2e-oracle.json','reader-original-product.commit.txt')
+def hashes():return {n:hashlib.sha256((b/n).read_bytes()).hexdigest() for n in inputs}
+before=hashes();runs=[];first=None
+for label,python,flags in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',[]),('312','/bin/python3.12',[]),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',['-O']),('312-opt','/bin/python3.12',['-O'])]:
+    argv=[python,'-I','-S','-B',*flags,str(b/'check_reader_git_tree.py')];start=time.monotonic()
+    value=subprocess.run(argv,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
+    if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+    (b/('reader-git-'+label+'.stdout.json')).write_bytes(value.stdout);(b/('reader-git-'+label+'.stderr.txt')).write_bytes(value.stderr)
+    if value.returncode or value.stderr:raise RuntimeError((label,value.returncode,value.stderr))
+    data=json.loads(value.stdout)
+    if len(data['controls'])!=data['count'] or not all(r['passed'] for r in data['controls']):raise RuntimeError(label)
+    if first is not None and first!=data['controls']:raise RuntimeError('I change controls across interpreters.')
+    first=data['controls'];runs.append(dict(label=label,argv=argv,exit_code=0,count=data['count'],stderr_bytes=0,seconds=time.monotonic()-start,stdout_sha256=hashlib.sha256(value.stdout).hexdigest()))
+    print('PASS',label,data['count'],flush=True)
+if before!=hashes():raise RuntimeError('I change my sources.')
+(b/'reader-git-replay.json').write_text(json.dumps(dict(kind='git_tree_source_data_replay',runs=runs,total_checks=sum(r['count'] for r in runs),source_sha256=before,
+    sources_unchanged=True,all_four_control_arrays_equal=True,native_product_or_helper_execution=False,independent_full_reader_checked=False,release_accepted=False),indent=2)+'\n')
+print('TOTAL',sum(r['count'] for r in runs))

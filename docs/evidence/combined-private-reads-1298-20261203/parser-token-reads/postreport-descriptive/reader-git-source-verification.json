@@ -1,0 +1,16 @@
+{
+  "kind": "git_reader_source_scope",
+  "anchor": "98c8d447071633869ef51e0abbce688794e2dbd8",
+  "existing_tracked_changes": [
+    "docs/ROADMAP.md"
+  ],
+  "all_existing_runtime_and_c_unchanged": true,
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "source_sha256": {
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "check_reader_git_tree.py": "bd0d46e80302e2cbf112363cee89c6f9cb3edf5512324f96ca4dcd5373ee8e0a"
+  },
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

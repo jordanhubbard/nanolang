@@ -1,0 +1,35 @@
+import hashlib,json,os,subprocess
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+def oracle(kind,body):
+    value=subprocess.run(['/usr/bin/git','hash-object','-t',kind,'--stdin'],cwd=root,input=body,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=True)
+    oid=value.stdout.strip()
+    if len(oid)!=40 or value.stderr:raise RuntimeError('I fail my Git data oracle.')
+    return oid
+ids=[oracle('blob',data) for data in (b'one\n',b'two\n',b'three\n',b'data only, never executed\n')]
+def entry(mode,name,oid):return mode+b' '+name+b'\0'+bytes.fromhex(oid.decode())
+def line(mode,path,oid):return mode+b' blob '+oid+b'\t'+path+b'\n'
+rows=[]
+def add(name,listing,body):rows.append(dict(name=name,listing_hex=listing.hex(),tree_body_hex=body.hex(),expected_tree_oid=oracle('tree',body).decode()))
+add('empty',b'',b'')
+add('single',line(b'100644',b'a',ids[0]),entry(b'100644',b'a',ids[0]))
+add('executable-data',line(b'100755',b'run',ids[3]),entry(b'100755',b'run',ids[3]))
+child=oracle('tree',entry(b'100644',b'z',ids[2]))
+add('directory-aware-siblings',b''.join((line(b'100644',b'a-',ids[0]),line(b'100644',b'a.',ids[1]),line(b'100644',b'a/z',ids[2]),line(b'100755',b'a0',ids[3]))),
+    b''.join((entry(b'100644',b'a-',ids[0]),entry(b'100644',b'a.',ids[1]),entry(b'40000',b'a',child),entry(b'100755',b'a0',ids[3]))))
+leaf=oracle('tree',entry(b'100644',b'f',ids[0]));middle=oracle('tree',entry(b'40000',b'e',leaf))
+add('nested',line(b'100644',b'd/e/f',ids[0]),entry(b'40000',b'd',middle))
+for name,raw,encoded in [('spaces',b' a ',b' a '),('quote',b'"',b'"\\\""'),('backslash',b'\\',b'"\\\\"'),
+    ('bell',b'\a',b'"\\a"'),('backspace',b'\b',b'"\\b"'),('tab',b'\t',b'"\\t"'),('newline',b'\n',b'"\\n"'),
+    ('vertical-tab',b'\v',b'"\\v"'),('formfeed',b'\f',b'"\\f"'),('carriage-return',b'\r',b'"\\r"'),
+    ('octal-low',b'\x01',b'"\\001"'),('octal-del',b'\x7f',b'"\\177"'),('octal-high',b'\xff',b'"\\377"'),
+    ('utf8-pi',b'\xcf\x80',b'"\\317\\200"')]:
+    add(name,line(b'100644',encoded,ids[0]),entry(b'100644',raw,ids[0]))
+if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+value=dict(kind='independent_git_hash_object_data_oracles',git_version=subprocess.check_output(['/usr/bin/git','--version']).decode().strip(),
+    command=['/usr/bin/git','hash-object','-t','TYPE','--stdin'],writes_objects=False,expected_values_from_git=True,fixtures=rows,
+    fixture_encoding='I hand specify byte names and quote fields; Git hashes independently specified binary tree bodies.',
+    native_product_or_helper_execution=False,independent_full_reader_checked=False,release_accepted=False)
+(b/'reader-git-oracles.json').write_text(json.dumps(value,indent=2)+'\n')
+(b/'reader-git-oracle-generator.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps(dict(fixtures=len(rows),git_version=value['git_version'],writes_objects=False)))

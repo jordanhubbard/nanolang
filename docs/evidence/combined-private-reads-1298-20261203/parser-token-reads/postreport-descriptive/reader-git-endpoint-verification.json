@@ -1,0 +1,57 @@
+{
+  "kind": "git_reader_independent_source_data_review_readback",
+  "checker_runs": 4,
+  "checker_controls": 1584,
+  "real_data_runs": 4,
+  "all_four_checker_arrays_equal": true,
+  "all_four_real_results_equal": true,
+  "real_result_canonical_json_sha256": {
+    "315": "5499ec0b4541125b11c4a67625525da364894798eea857a95b6d454ad7c8055f",
+    "312": "5499ec0b4541125b11c4a67625525da364894798eea857a95b6d454ad7c8055f",
+    "315-opt": "5499ec0b4541125b11c4a67625525da364894798eea857a95b6d454ad7c8055f",
+    "312-opt": "5499ec0b4541125b11c4a67625525da364894798eea857a95b6d454ad7c8055f"
+  },
+  "real_stdout_differing_fields": [
+    "seconds"
+  ],
+  "source_stdout_input_and_review_hashes_checked": true,
+  "actual_original_tree_structure_correspondence": true,
+  "root_oid": "b1c806d7b08aae74c908de94859d82bcddac6c2e",
+  "rows": 678632,
+  "directories": 5985,
+  "hashed_tree_bytes": 50250083,
+  "peak_live_body_bytes": 2747169,
+  "reviews": [
+    {
+      "kind": "current-postreport-reader-git-design-1298",
+      "verdict": "changes_requested",
+      "invocation_sha256": "654558ffc3fc346e972dce44732d60c801e9327cffbdb09c037627b9186e1406",
+      "review_sha256": "413b3562f6e7d3f3315ecbdf07915be89aafbae15245800077e55b37891b0fac"
+    },
+    {
+      "kind": "current-postreport-reader-git-design-v2-1298",
+      "verdict": "approve",
+      "invocation_sha256": "d92bb2593939b812448e9f6551d5fc6346323963984e6b6346810839091fa826",
+      "review_sha256": "891a0d42806eed13e8629739be1248380cc833b36d431ebbc233f129fe77e3a4"
+    },
+    {
+      "kind": "current-postreport-reader-git-implementation-1298",
+      "verdict": "approve",
+      "invocation_sha256": "d8718255366a14c5a0f11574819586dc28c57982f5412d9c089a9fea4cbadca8",
+      "review_sha256": "b020d1a444908d7618ee96ca47868a9a88d5a87ff27ae4c1d70e1d979cf3a972"
+    },
+    {
+      "kind": "current-postreport-reader-git-advisories-1298",
+      "verdict": "approve",
+      "invocation_sha256": "5f5867bd6e4f725d352faf35fbc57a5efe0f8e9857eeb50f44ec03a7e8b9a3ea",
+      "review_sha256": "8312372aad8dd47a143945bb0e048fdf907b92c1e42aa265cec7390757702588"
+    }
+  ],
+  "existing_runtime_and_c_unchanged": true,
+  "native_product_or_helper_execution": false,
+  "blob_bytes_checked": false,
+  "provider_packet_checked": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

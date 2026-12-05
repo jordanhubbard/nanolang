@@ -1,0 +1,19 @@
+import hashlib,json,os,subprocess
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+script=Path('/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/probe-reader-git-real.py');records=[];expected=None
+for label,python,flags in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',[]),('312','/bin/python3.12',[]),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',['-O']),('312-opt','/bin/python3.12',['-O'])]:
+    run=subprocess.run([python,'-I','-S','-B',*flags,str(script)],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
+    if run.returncode or run.stderr:raise RuntimeError((label,run.returncode,run.stderr))
+    data=json.loads(run.stdout)
+    if expected is not None and expected!=data['result']:raise RuntimeError('I change real-data results by Python mode.')
+    expected=data['result']
+    if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+    (b/('reader-git-real-'+label+'.stdout.json')).write_bytes(run.stdout);(b/('reader-git-real-'+label+'.stderr.txt')).write_bytes(run.stderr)
+    records.append(dict(label=label,exit_code=0,stderr_bytes=0,stdout_sha256=hashlib.sha256(run.stdout).hexdigest(),seconds=data['seconds']))
+    print('PASS real',label,data['result']['rows'],flush=True)
+(b/'reader-git-real-replay.json').write_text(json.dumps(dict(kind='original_git_tree_real_data_replay',runs=records,
+    source_sha256={n:hashlib.sha256((b/n).read_bytes()).hexdigest() for n in ('reader_git_tree.py','reader_tree.py','reader-original-product.commit.txt')},
+    driver_sha256=hashlib.sha256(script.read_bytes()).hexdigest(),all_four_results_equal=True,result=expected,
+    native_product_or_helper_execution=False,blob_bytes_checked=False,provider_packet_checked=False,independent_full_reader_checked=False,release_accepted=False),indent=2)+'\n')
+(b/'reader-git-real-driver.py.txt').write_bytes(script.read_bytes())
