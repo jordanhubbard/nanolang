@@ -6,6 +6,8 @@ The positive live fixture control still needs actual hosted qualification.
 """
 import hashlib
 import importlib.util
+import importlib.machinery
+import inspect
 import json
 import os
 from pathlib import Path
@@ -24,6 +26,10 @@ mach=load('native_preparation_macho_data','check_macho_image.py')
 models=load('native_preparation_pipe_models','check_watched_pump.py')
 integration=load('native_preparation_fixture_models','check_owner_fixture_integration.py')
 results=[]
+_REAL_OWNED_SIGNATURE=inspect.signature(n.owned_command)
+LEDGER_HISTORY=[]
+ADAPTER_CHECKS=[]
+_CAPTURE_MODEL=None
 
 
 def equal(a,b):
@@ -74,6 +80,100 @@ def tool_fixture(root):
     env=dict(PATH=str(root/'path-tools'),SDKROOT=str(sdk),DEVELOPER_DIR=str(developer),GH_TOKEN='synthetic-non-secret')
     return SimpleNamespace(source=source,record=record,record_path=record_path,paths=paths,sample=sample,
         environment=env,resource=resource,sdk=sdk,compiler=compiler)
+
+
+
+def _must(value,message):
+    if not value:raise RuntimeError('I fail my current preparation adapter: '+message)
+    ADAPTER_CHECKS.append(message)
+
+
+def helper_ledgers():
+    value=dict(resolution_values={},resolution_storage={},command_values={},command_storage={},
+        command_attempts={},resource_values={},resource_storage={},resource_attempts={})
+    _must(len({id(row) for row in value.values()})==8 and all(type(row) is dict and not row for row in value.values()),'eight fresh distinct ledgers')
+    _must(all(not any(row is old for old in prior.values()) for row in value.values() for prior in LEDGER_HISTORY),'ledger maps never reused')
+    LEDGER_HISTORY.append(value);return value
+
+
+def _checked_owned(function):
+    _must(inspect.signature(function)==_REAL_OWNED_SIGNATURE,'installed command signature '+function.__name__)
+    return function
+
+
+def _capture_model():
+    global _CAPTURE_MODEL
+    if _CAPTURE_MODEL is None:
+        path=BASE/'command-producer-capture-model.py.txt';alias='current_preparation_capture_data'
+        loader=importlib.machinery.SourceFileLoader(alias,str(path))
+        spec=importlib.util.spec_from_file_location(alias,path,loader=loader)
+        _CAPTURE_MODEL=importlib.util.module_from_spec(spec);spec.loader.exec_module(_CAPTURE_MODEL)
+    _must(_CAPTURE_MODEL.SOURCE_HASHES=={name:n.sha((BASE/name).read_bytes()) for name in ('process_pump.py','controller_owner.py')},'capture model binds sealed current serializer source')
+    return _CAPTURE_MODEL
+
+
+def modeled_command_result(directory,label,argv,*,cwd,environment,custody,seconds,stdout,stderr):
+    n.require(type(seconds) is int and 0<seconds<=60,'an invalid preparatory command deadline')
+    n.require(type(custody) is dict and not custody,'a reused preparatory owner custody slot')
+    _must(type(stdout) is bytes and type(stderr) is bytes,'synthetic compiler channels are bytes')
+    capture=Path(directory)/'capture';capture.mkdir(mode=0o700)
+    packet=_capture_model().model(stdout,stderr,label=label,argv=tuple(argv),cwd=str(cwd),capture=str(capture))
+    manifest=json.loads(packet[0]);row=manifest['processes'][0]
+    _must((row['label'],row['argv'],row['cwd'])==(label,list(argv),str(cwd)),'synthetic manifest binds caller identity')
+    for channel,body in (('stdout',stdout),('stderr',stderr)):
+        path=capture/(label+'.'+channel);path.write_bytes(body);path.chmod(0o600)
+        _must(row['files'][channel]['path']==str(path) and row['files'][channel]['bytes']==len(body) and row['files'][channel]['sha256']==n.sha(body),'synthetic stream binds '+channel)
+    storage={};path=Path(directory)/'manifest.json';n.publication.publish(manifest,path,storage);n.publication.readback(manifest,path,storage)
+    n.completed_capture_reference(storage,n.capture_policy.MAX_MANIFEST)
+    completion=n.command_deadline.verify(row['spawn_start_ns'],row['spawn_returned_ns'],row['terminal_ns'],
+        row['channels']['stdout']['eof_processing_complete_ns'],row['channels']['stderr']['eof_processing_complete_ns'],seconds)
+    custody.update(stage='returned',owner_finalized=True,owner_manifest_storage=storage)
+    value=dict(stdout=stdout,stderr=stderr,manifest=manifest,storage=storage,wait_completion=completion)
+    _must(set(value)=={'stdout','stderr','manifest','storage','wait_completion'} and type(completion) is tuple and all(type(t) is int for t in completion),'exact synthetic owned-command return')
+    _must(set(custody)=={'stage','owner_finalized','owner_manifest_storage'} and custody['owner_manifest_storage'] is value['storage'],'exact synthetic custody and storage identity')
+    return value
+
+
+def current_command(compiler_data):
+    def command(directory,label,argv,*,cwd,environment,custody,seconds=60):
+        n.require(type(seconds) is int and 0<seconds<=60,'an invalid preparatory command deadline')
+        n.require(type(custody) is dict and not custody,'a reused preparatory owner custody slot')
+        data=compiler_data(directory,label,argv,cwd=cwd,environment=environment)
+        return modeled_command_result(directory,label,argv,cwd=cwd,environment=environment,custody=custody,seconds=seconds,**data)
+    return _checked_owned(command)
+
+
+def validate_current_adapters(fixture,tools,compiler_data,root):
+    source=root/'adapter-extra-source';source.mkdir()
+    for name in ('query_identity','owned_fixture','owned_held_writer'):(source/(name+'.c')).write_text('modeled '+name+' source')
+    maps=helper_ledgers();command=current_command(compiler_data)
+    with patch.object(n,'BASE',source),patch.object(n,'owned_command',_checked_owned(command)):
+        n.build_helpers(fixture.source,tools,root/'adapter-extra-helpers',observer=n.snapshots(list(source.glob('*.c'))),**maps)
+        n.build_held_writer(fixture.source,tools,root/'adapter-extra-held',observer=n.snapshots(list(source.glob('*.c'))),**maps)
+    n.completed_command_entries(maps['command_values'],maps['command_storage'],maps['command_attempts'],maps['resource_values'],maps['resource_storage'],maps['resource_attempts'])
+    _must(len(maps['command_values'])==10,'independent completed ten-command contract')
+    first=maps['command_values']['helpers:compiler-version']['outcome'];slot=maps['command_attempts']['helpers:compiler-version']['owner']
+    for label,kwargs in [('non-dict',dict(custody=[])),('reused',dict(custody=slot)),('bool seconds',dict(custody={},seconds=True)),('zero seconds',dict(custody={},seconds=0)),('over seconds',dict(custody={},seconds=61))]:
+        try:command(root/'unused-invalid', 'invalid', [],cwd=fixture.source.root,environment={},**kwargs)
+        except n.admission.AdmissionRefusal as error:
+            expected='a reused preparatory owner custody slot' if label in ('non-dict','reused') else 'an invalid preparatory command deadline'
+            _must(str(error)=='I refuse '+expected+'.','precise adapter precondition '+label)
+        else:raise RuntimeError('I accepted an invalid synthetic command invocation.')
+    for label in ('keys','identity','publication'):
+        import copy
+        old_outcome=maps['command_values']['helpers:compiler-version']['outcome'];old_storage=slot['owner_manifest_storage']
+        try:
+            if label=='keys':maps['command_values']['helpers:compiler-version']['outcome']=dict(first,extra=1)
+            elif label=='identity':slot['owner_manifest_storage']=copy.deepcopy(first['storage'])
+            else:maps['command_storage']['helpers:compiler-version']['nlink']=2
+            try:n.completed_command_entries(maps['command_values'],maps['command_storage'],maps['command_attempts'],maps['resource_values'],maps['resource_storage'],maps['resource_attempts'])
+            except n.admission.AdmissionRefusal as error:
+                expected={'keys':'incomplete completed command outcome','identity':'changed original completed command objects','publication':'an unclean completed capture reference'}[label]
+                _must(str(error)=='I refuse '+expected+'.','precise independent adapter mutation '+label)
+            else:raise RuntimeError('I accepted a corrupt modeled command outcome.')
+        finally:
+            maps['command_values']['helpers:compiler-version']['outcome']=old_outcome;slot['owner_manifest_storage']=old_storage
+            if label=='publication':maps['command_storage']['helpers:compiler-version']['nlink']=1
 
 
 def main():
@@ -155,7 +255,7 @@ def main():
             fake_sources=root/'helper-sources';fake_sources.mkdir()
             for name in ('query_identity','owned_fixture'):(fake_sources/(name+'.c')).write_text('modeled '+name+' source')
             calls=[]
-            def command(directory,label,argv,*,cwd,environment,**kwargs):
+            def compiler_data(directory,label,argv,*,cwd,environment,**kwargs):
                 calls.append(dict(label=label,argv=list(argv),environment=dict(environment)))
                 if label=='compiler-version':return dict(stdout=tools.record['version'].encode(),stderr=b'')
                 if label=='compiler-resources':return dict(stdout=(str(fixture.resource)+'\n').encode(),stderr=b'')
@@ -164,8 +264,9 @@ def main():
                 if '-o' in argv:
                     executable(Path(argv[argv.index('-o')+1]),bytes(mach.fixture()))
                 return dict(stdout=b'',stderr=b'')
-            with patch.object(n,'BASE',fake_sources),patch.object(n,'owned_command',command):
-                helpers=n.build_helpers(fixture.source,tools,root/'built-model',observer=n.snapshots(list(fake_sources.glob('*.c'))))
+            command=current_command(compiler_data)
+            with patch.object(n,'BASE',fake_sources),patch.object(n,'owned_command',_checked_owned(command)):
+                helpers=n.build_helpers(fixture.source,tools,root/'built-model',observer=n.snapshots(list(fake_sources.glob('*.c'))),**helper_ledgers())
             class BuildProcess(models.legacy.SimulatedPopen):
                 def __init__(self,argv,**kwargs):
                     super().__init__(argv,**kwargs)
@@ -174,7 +275,7 @@ def main():
                     else:
                         source_path=next(Path(arg) for arg in argv if arg.endswith('.c'))
                         label=source_path.stem.replace('_','-')+('-dependencies' if '-M' in argv else '-build')
-                    value=command(root,label,argv,cwd=fixture.source.root,environment=kwargs['env'])
+                    value=compiler_data(root,label,argv,cwd=fixture.source.root,environment=kwargs['env'])
                     if value['stdout']:self.write('stdout',value['stdout'])
                     if value['stderr']:self.write('stderr',value['stderr'])
                     self.finish()
@@ -182,7 +283,7 @@ def main():
                  patch.object(n.capture,'get_process_group',lambda pid:pid),\
                  patch.object(n.capture,'signal_group',lambda pid,sig:models.legacy.SimulatedPopen.instances[pid].kill()):
                 real_capture=n.build_helpers(fixture.source,tools,root/'built-real-capture-model',
-                                            observer=n.snapshots(list(fake_sources.glob('*.c'))))
+                                            observer=n.snapshots(list(fake_sources.glob('*.c'))),**helper_ledgers())
             labels=[]
             for manifest in sorted((root/'built-real-capture-model').glob('*/manifest.json')):
                 labels.append(json.loads(manifest.read_bytes())['processes'][0]['label'])
@@ -209,21 +310,23 @@ def main():
             check('retained role document requires clean exact publication readback',lambda:n.publication.readback(
                 retained['documents']['roles'],Path(retained['root'])/'roles.json',retained['storage']['roles']))
             original_header=(fixture.sdk/'header.h').read_bytes()
-            def changed_header(*args,**kwargs):
-                value=command(*args,**kwargs)
-                if args[1]=='query-identity-build':(fixture.sdk/'header.h').write_bytes(b'changed during build')
+            def changed_header(directory,label,argv,*,cwd,environment,custody,seconds=60):
+                value=command(directory,label,argv,cwd=cwd,environment=environment,custody=custody,seconds=seconds)
+                if label=='query-identity-build':(fixture.sdk/'header.h').write_bytes(b'changed during build')
                 return value
-            with patch.object(n,'BASE',fake_sources),patch.object(n,'owned_command',changed_header):
-                check('header changed between preprocessing and compile closure refuses',lambda:n.build_helpers(fixture.source,tools,root/'changed-header-model',observer=n.snapshots(list(fake_sources.glob('*.c')))),True)
+            with patch.object(n,'BASE',fake_sources),patch.object(n,'owned_command',_checked_owned(changed_header)):
+                check('header changed between preprocessing and compile closure refuses',lambda:n.build_helpers(fixture.source,tools,root/'changed-header-model',observer=n.snapshots(list(fake_sources.glob('*.c'))),**helper_ledgers()),True)
             (fixture.sdk/'header.h').write_bytes(original_header)
-            def changed_version(directory,label,argv,**kwargs):
-                if label=='compiler-version':return dict(stdout=b'foreign compiler version\n',stderr=b'')
-                return command(directory,label,argv,**kwargs)
-            with patch.object(n,'BASE',fake_sources),patch.object(n,'owned_command',changed_version):
-                check('actual compiler version output mismatch blocks helper plans',lambda:n.build_helpers(fixture.source,tools,root/'wrong-version-model',observer=n.snapshots(list(fake_sources.glob('*.c')))),True)
+            def changed_version(directory,label,argv,*,cwd,environment,custody,seconds=60):
+                if label=='compiler-version':return modeled_command_result(directory,label,argv,cwd=cwd,environment=environment,custody=custody,seconds=seconds,stdout=b'foreign compiler version\n',stderr=b'')
+                return command(directory,label,argv,cwd=cwd,environment=environment,custody=custody,seconds=seconds)
+            with patch.object(n,'BASE',fake_sources),patch.object(n,'owned_command',_checked_owned(changed_version)):
+                check('actual compiler version output mismatch blocks helper plans',lambda:n.build_helpers(fixture.source,tools,root/'wrong-version-model',observer=n.snapshots(list(fake_sources.glob('*.c'))),**helper_ledgers()),True)
+            validate_current_adapters(fixture,tools,compiler_data,root)
             sdk_settings=fixture.sdk/'SDKSettings.json';sdk_settings.write_text('{"Version":"different"}')
             check('post-build SDK settings mutation refuses',tools.verify,True)
-    with patch.object(n,'build_helpers') as build,patch.object(n.admission.platform,'system',return_value='Linux'):
+    canonical_job=dict(GITHUB_ACTIONS='true',GITHUB_REPOSITORY='jordanhubbard/nanolang',GITHUB_RUN_ID='1',GITHUB_RUN_ATTEMPT='1',GITHUB_JOB='synthetic_fixture',GITHUB_SHA='a'*40)
+    with patch.dict(n.os.environ,canonical_job,clear=True),patch.object(n,'build_helpers') as build,patch.object(n.admission.platform,'system',return_value='Linux'):
         check('actual unadmitted local prepare refuses before any helper build',lambda:n.prepare(archive='/missing',metadata={},job={},output='/missing'),True)
         check('local refusal invokes no helper build',lambda:equal(build.call_count,0))
         try:n.prepare(archive='/missing',metadata={},job={},output='/missing')
@@ -277,9 +380,9 @@ def main():
                 with patch.object(n.capture.subprocess,'Popen',Process),patch.object(n.owner,'OwnedPump',make):
                     try:
                         if code==0:
-                            value=n.owned_command(directory,'command',['not-executed'],cwd=m.root,environment={})
+                            value=n.owned_command(directory,'command',['not-executed'],cwd=m.root,environment={},custody={})
                             check('owned preparatory capture retains exact stdout',lambda:equal(value['stdout'],b'modeled command\n'))
-                        else:check('owned preparatory nonzero command refuses',lambda:n.owned_command(directory,'command',['not-executed'],cwd=m.root,environment={}),True)
+                        else:check('owned preparatory nonzero command refuses',lambda:n.owned_command(directory,'command',['not-executed'],cwd=m.root,environment={},custody={}),True)
                     finally:m.finalized=m.pump._owner_closed
         with models.model(pump_type=n.owner.OwnedPump) as m:
             executable_path=Path(m.root)/'owned_fixture';executable_path.write_bytes(b'unexecuted control fixture')

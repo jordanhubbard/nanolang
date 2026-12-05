@@ -1,0 +1,23 @@
+{
+  "kind": "static_preservation_parent_interpreter_preflight",
+  "observed_at": "2026-12-05T19:33:45.379138+00:00",
+  "supervisor_started": false,
+  "target_imports_started": false,
+  "matrix_evidence_directory_exists": false,
+  "generator_executable": "/home/jkh/.local/bin/python3",
+  "generator_version": "3.14.7 (main, Sep  1 2026, 14:16:03) [Clang 22.1.3 ]",
+  "generator_sha256": "088ab609cb7433b189a75cc8c355b6b5b91352d3ed4ba3bac8402c3e3bea68d6",
+  "compatibility_observations": [
+    {
+      "version": "3.15.2",
+      "exit_code": 1,
+      "refusal": "I refuse my harness preservation: an unmatched full-AST difference"
+    },
+    {
+      "version": "3.12.3",
+      "exit_code": 1,
+      "refusal": "I refuse my harness preservation: an unmatched full-AST difference"
+    }
+  ],
+  "correction": "I preserve two static preflight refusals from the tool transcript. The source whitelist was actually generated and already passed under Python3.14.7, not3.15 as the review advisory assumed. No target or supervisor attempt occurred. I use the original generator interpreter solely for the trusted static parent; all target/probe children remain the approved3.15.2/3.12.3normal/optimized modes. I do not regenerate a whitelist to hide a changed AST or retry a target failure. Cross-version whitelist serialization portability stays explicit follow-up."
+}

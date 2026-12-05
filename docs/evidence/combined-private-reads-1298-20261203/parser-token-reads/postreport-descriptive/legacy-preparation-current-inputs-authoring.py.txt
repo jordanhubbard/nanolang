@@ -1,0 +1,15 @@
+from pathlib import Path
+import ast,hashlib,json
+r=Path.cwd();b=r/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+# Reuse only the static closure portion; never overwrite the reviewed old audit.
+s=Path('/tmp/nanolang-legacy-plan-revise.py').read_text().split("p=b/'legacy-preparation-adapter-plan.md'")[0].replace("b/'legacy-preparation-import-audit.json'","b/'legacy-preparation-import-current.json'")
+exec(compile(s,'<static-current-import-scan>','exec'))
+audit=json.loads((b/'legacy-preparation-import-current.json').read_bytes())
+extra=['legacy-preparation-ast-whitelist.json','run_legacy_preparation_model.py','replay_legacy_preparation_models.py','check_legacy_preparation_preservation.py','legacy-preparation-before.check_native_controller.py.txt','legacy-preparation-harness-delta.json','control-tail-315-check_native_controller.stdout.json','source-cohort-source-verification.json','legacy-preparation-import-current.json']
+names=sorted(set(audit['inputs'])|set(extra))
+files={name:dict(bytes=len((b/name).read_bytes()),sha256=hashlib.sha256((b/name).read_bytes()).hexdigest()) for name in names}
+tree=ast.parse((b/'command-producer-capture-model.py.txt').read_bytes())
+fragments=sorted({n.args[1].value for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='compile' and len(n.args)>1 and isinstance(n.args[1],ast.Constant)})
+(b/'legacy-preparation-current-inputs.json').write_text(json.dumps(dict(kind='sealed_current_legacy_preparation_model_inputs',files=files,import_files=audit['import_files'],capture_fragment_names=fragments),indent=2)+'\n')
+for name in ['check_native_controller.py','run_legacy_preparation_model.py','replay_legacy_preparation_models.py','check_legacy_preparation_preservation.py']:ast.parse((b/name).read_bytes(),filename=name)
+print(json.dumps(dict(sealed_files=len(files),import_files=len(audit['import_files']),fragments=fragments)))

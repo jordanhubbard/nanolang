@@ -1,0 +1,1360 @@
+{
+  "kind": "reviewed_exact_full_ast_adapter_edit_whitelist",
+  "scope": "I allow only these exact before/after AST patterns at these exact structural positions. Every unmatched edit refuses, including original assertions, responders, data, patch contexts and else-raise guards. Added helper bodies are exact reviewed patterns, not arbitrary extensions.",
+  "exact_ast_edits": [
+    {
+      "path": [
+        "body"
+      ],
+      "old_range": [
+        3,
+        3
+      ],
+      "new_range": [
+        3,
+        5
+      ],
+      "before": [],
+      "after": [
+        "Import(names=[alias(name='importlib.machinery')])",
+        "Import(names=[alias(name='inspect')])"
+      ]
+    },
+    {
+      "path": [
+        "body"
+      ],
+      "old_range": [
+        16,
+        16
+      ],
+      "new_range": [
+        18,
+        22
+      ],
+      "before": [],
+      "after": [
+        "Assign(targets=[Name(id='_REAL_OWNED_SIGNATURE', ctx=Store())], value=Call(func=Attribute(value=Name(id='inspect', ctx=Load()), attr='signature', ctx=Load()), args=[Attribute(value=Name(id='n', ctx=Load()), attr='owned_command', ctx=Load())]))",
+        "Assign(targets=[Name(id='LEDGER_HISTORY', ctx=Store())], value=List(ctx=Load()))",
+        "Assign(targets=[Name(id='ADAPTER_CHECKS', ctx=Store())], value=List(ctx=Load()))",
+        "Assign(targets=[Name(id='_CAPTURE_MODEL', ctx=Store())], value=Constant(value=None))"
+      ]
+    },
+    {
+      "path": [
+        "body"
+      ],
+      "old_range": [
+        20,
+        20
+      ],
+      "new_range": [
+        26,
+        33
+      ],
+      "before": [],
+      "after": [
+        "FunctionDef(name='_must', args=arguments(args=[arg(arg='value'), arg(arg='message')]), body=[If(test=UnaryOp(op=Not(), operand=Name(id='value', ctx=Load())), body=[Raise(exc=Call(func=Name(id='RuntimeError', ctx=Load()), args=[BinOp(left=Constant(value='I fail my current preparation adapter: '), op=Add(), right=Name(id='message', ctx=Load()))]))]), Expr(value=Call(func=Attribute(value=Name(id='ADAPTER_CHECKS', ctx=Load()), attr='append', ctx=Load()), args=[Name(id='message', ctx=Load())]))])",
+        "FunctionDef(name='helper_ledgers', args=arguments(), body=[Assign(targets=[Name(id='value', ctx=Store())], value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='resolution_values', value=Dict()), keyword(arg='resolution_storage', value=Dict()), keyword(arg='command_values', value=Dict()), keyword(arg='command_storage', value=Dict()), keyword(arg='command_attempts', value=Dict()), keyword(arg='resource_values', value=Dict()), keyword(arg='resource_storage', value=Dict()), keyword(arg='resource_attempts', value=Dict())])), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[SetComp(elt=Call(func=Name(id='id', ctx=Load()), args=[Name(id='row', ctx=Load())]), generators=[comprehension(target=Name(id='row', ctx=Store()), iter=Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='values', ctx=Load())), is_async=0)])]), ops=[Eq()], comparators=[Constant(value=8)]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='row', ctx=Load())]), ops=[Is()], comparators=[Name(id='dict', ctx=Load())]), UnaryOp(op=Not(), operand=Name(id='row', ctx=Load()))]), generators=[comprehension(target=Name(id='row', ctx=Store()), iter=Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='values', ctx=Load())), is_async=0)])])]), Constant(value='eight fresh distinct ledgers')])), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=UnaryOp(op=Not(), operand=Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Name(id='row', ctx=Load()), ops=[Is()], comparators=[Name(id='old', ctx=Load())]), generators=[comprehension(target=Name(id='old', ctx=Store()), iter=Call(func=Attribute(value=Name(id='prior', ctx=Load()), attr='values', ctx=Load())), is_async=0)])])), generators=[comprehension(target=Name(id='row', ctx=Store()), iter=Call(func=Attribute(value=Name(id='value', ctx=Load()), attr='values', ctx=Load())), is_async=0), comprehension(target=Name(id='prior', ctx=Store()), iter=Name(id='LEDGER_HISTORY', ctx=Load()), is_async=0)])]), Constant(value='ledger maps never reused')])), Expr(value=Call(func=Attribute(value=Name(id='LEDGER_HISTORY', ctx=Load()), attr='append', ctx=Load()), args=[Name(id='value', ctx=Load())])), Return(value=Name(id='value', ctx=Load()))])",
+        "FunctionDef(name='_checked_owned', args=arguments(args=[arg(arg='function')]), body=[Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[Compare(left=Call(func=Attribute(value=Name(id='inspect', ctx=Load()), attr='signature', ctx=Load()), args=[Name(id='function', ctx=Load())]), ops=[Eq()], comparators=[Name(id='_REAL_OWNED_SIGNATURE', ctx=Load())]), BinOp(left=Constant(value='installed command signature '), op=Add(), right=Attribute(value=Name(id='function', ctx=Load()), attr='__name__', ctx=Load()))])), Return(value=Name(id='function', ctx=Load()))])",
+        "FunctionDef(name='_capture_model', args=arguments(), body=[Global(names=['_CAPTURE_MODEL']), If(test=Compare(left=Name(id='_CAPTURE_MODEL', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), body=[Assign(targets=[Name(id='path', ctx=Store())], value=BinOp(left=Name(id='BASE', ctx=Load()), op=Div(), right=Constant(value='command-producer-capture-model.py.txt'))), Assign(targets=[Name(id='alias', ctx=Store())], value=Constant(value='current_preparation_capture_data')), Assign(targets=[Name(id='loader', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='importlib', ctx=Load()), attr='machinery', ctx=Load()), attr='SourceFileLoader', ctx=Load()), args=[Name(id='alias', ctx=Load()), Call(func=Name(id='str', ctx=Load()), args=[Name(id='path', ctx=Load())])])), Assign(targets=[Name(id='spec', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='importlib', ctx=Load()), attr='util', ctx=Load()), attr='spec_from_file_location', ctx=Load()), args=[Name(id='alias', ctx=Load()), Name(id='path', ctx=Load())], keywords=[keyword(arg='loader', value=Name(id='loader', ctx=Load()))])), Assign(targets=[Name(id='_CAPTURE_MODEL', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='importlib', ctx=Load()), attr='util', ctx=Load()), attr='module_from_spec', ctx=Load()), args=[Name(id='spec', ctx=Load())])), Expr(value=Call(func=Attribute(value=Attribute(value=Name(id='spec', ctx=Load()), attr='loader', ctx=Load()), attr='exec_module', ctx=Load()), args=[Name(id='_CAPTURE_MODEL', ctx=Load())]))]), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[Compare(left=Attribute(value=Name(id='_CAPTURE_MODEL', ctx=Load()), attr='SOURCE_HASHES', ctx=Load()), ops=[Eq()], comparators=[DictComp(key=Name(id='name', ctx=Load()), value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='sha', ctx=Load()), args=[Call(func=Attribute(value=BinOp(left=Name(id='BASE', ctx=Load()), op=Div(), right=Name(id='name', ctx=Load())), attr='read_bytes', ctx=Load()))]), generators=[comprehension(target=Name(id='name', ctx=Store()), iter=Tuple(elts=[Constant(value='process_pump.py'), Constant(value='controller_owner.py')], ctx=Load()), is_async=0)])]), Constant(value='capture model binds sealed current serializer source')])), Return(value=Name(id='_CAPTURE_MODEL', ctx=Load()))])",
+        "FunctionDef(name='modeled_command_result', args=arguments(args=[arg(arg='directory'), arg(arg='label'), arg(arg='argv')], kwonlyargs=[arg(arg='cwd'), arg(arg='environment'), arg(arg='custody'), arg(arg='seconds'), arg(arg='stdout'), arg(arg='stderr')], kw_defaults=[None, None, None, None, None, None]), body=[Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='require', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='seconds', ctx=Load())]), ops=[Is()], comparators=[Name(id='int', ctx=Load())]), Compare(left=Constant(value=0), ops=[Lt(), LtE()], comparators=[Name(id='seconds', ctx=Load()), Constant(value=60)])]), Constant(value='an invalid preparatory command deadline')])), Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='require', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='custody', ctx=Load())]), ops=[Is()], comparators=[Name(id='dict', ctx=Load())]), UnaryOp(op=Not(), operand=Name(id='custody', ctx=Load()))]), Constant(value='a reused preparatory owner custody slot')])), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='stdout', ctx=Load())]), ops=[Is()], comparators=[Name(id='bytes', ctx=Load())]), Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='stderr', ctx=Load())]), ops=[Is()], comparators=[Name(id='bytes', ctx=Load())])]), Constant(value='synthetic compiler channels are bytes')])), Assign(targets=[Name(id='capture', ctx=Store())], value=BinOp(left=Call(func=Name(id='Path', ctx=Load()), args=[Name(id='directory', ctx=Load())]), op=Div(), right=Constant(value='capture'))), Expr(value=Call(func=Attribute(value=Name(id='capture', ctx=Load()), attr='mkdir', ctx=Load()), keywords=[keyword(arg='mode', value=Constant(value=448))])), Assign(targets=[Name(id='packet', ctx=Store())], value=Call(func=Attribute(value=Call(func=Name(id='_capture_model', ctx=Load())), attr='model', ctx=Load()), args=[Name(id='stdout', ctx=Load()), Name(id='stderr', ctx=Load())], keywords=[keyword(arg='label', value=Name(id='label', ctx=Load())), keyword(arg='argv', value=Call(func=Name(id='tuple', ctx=Load()), args=[Name(id='argv', ctx=Load())])), keyword(arg='cwd', value=Call(func=Name(id='str', ctx=Load()), args=[Name(id='cwd', ctx=Load())])), keyword(arg='capture', value=Call(func=Name(id='str', ctx=Load()), args=[Name(id='capture', ctx=Load())]))])), Assign(targets=[Name(id='manifest', ctx=Store())], value=Call(func=Attribute(value=Name(id='json', ctx=Load()), attr='loads', ctx=Load()), args=[Subscript(value=Name(id='packet', ctx=Load()), slice=Constant(value=0), ctx=Load())])), Assign(targets=[Name(id='row', ctx=Store())], value=Subscript(value=Subscript(value=Name(id='manifest', ctx=Load()), slice=Constant(value='processes'), ctx=Load()), slice=Constant(value=0), ctx=Load())), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[Compare(left=Tuple(elts=[Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='label'), ctx=Load()), Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='argv'), ctx=Load()), Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='cwd'), ctx=Load())], ctx=Load()), ops=[Eq()], comparators=[Tuple(elts=[Name(id='label', ctx=Load()), Call(func=Name(id='list', ctx=Load()), args=[Name(id='argv', ctx=Load())]), Call(func=Name(id='str', ctx=Load()), args=[Name(id='cwd', ctx=Load())])], ctx=Load())]), Constant(value='synthetic manifest binds caller identity')])), For(target=Tuple(elts=[Name(id='channel', ctx=Store()), Name(id='body', ctx=Store())], ctx=Store()), iter=Tuple(elts=[Tuple(elts=[Constant(value='stdout'), Name(id='stdout', ctx=Load())], ctx=Load()), Tuple(elts=[Constant(value='stderr'), Name(id='stderr', ctx=Load())], ctx=Load())], ctx=Load()), body=[Assign(targets=[Name(id='path', ctx=Store())], value=BinOp(left=Name(id='capture', ctx=Load()), op=Div(), right=BinOp(left=BinOp(left=Name(id='label', ctx=Load()), op=Add(), right=Constant(value='.')), op=Add(), right=Name(id='channel', ctx=Load())))), Expr(value=Call(func=Attribute(value=Name(id='path', ctx=Load()), attr='write_bytes', ctx=Load()), args=[Name(id='body', ctx=Load())])), Expr(value=Call(func=Attribute(value=Name(id='path', ctx=Load()), attr='chmod', ctx=Load()), args=[Constant(value=384)])), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Subscript(value=Subscript(value=Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='files'), ctx=Load()), slice=Name(id='channel', ctx=Load()), ctx=Load()), slice=Constant(value='path'), ctx=Load()), ops=[Eq()], comparators=[Call(func=Name(id='str', ctx=Load()), args=[Name(id='path', ctx=Load())])]), Compare(left=Subscript(value=Subscript(value=Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='files'), ctx=Load()), slice=Name(id='channel', ctx=Load()), ctx=Load()), slice=Constant(value='bytes'), ctx=Load()), ops=[Eq()], comparators=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='body', ctx=Load())])]), Compare(left=Subscript(value=Subscript(value=Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='files'), ctx=Load()), slice=Name(id='channel', ctx=Load()), ctx=Load()), slice=Constant(value='sha256'), ctx=Load()), ops=[Eq()], comparators=[Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='sha', ctx=Load()), args=[Name(id='body', ctx=Load())])])]), BinOp(left=Constant(value='synthetic stream binds '), op=Add(), right=Name(id='channel', ctx=Load()))]))]), Assign(targets=[Name(id='storage', ctx=Store())], value=Dict()), Assign(targets=[Name(id='path', ctx=Store())], value=BinOp(left=Call(func=Name(id='Path', ctx=Load()), args=[Name(id='directory', ctx=Load())]), op=Div(), right=Constant(value='manifest.json'))), Expr(value=Call(func=Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='publication', ctx=Load()), attr='publish', ctx=Load()), args=[Name(id='manifest', ctx=Load()), Name(id='path', ctx=Load()), Name(id='storage', ctx=Load())])), Expr(value=Call(func=Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='publication', ctx=Load()), attr='readback', ctx=Load()), args=[Name(id='manifest', ctx=Load()), Name(id='path', ctx=Load()), Name(id='storage', ctx=Load())])), Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='completed_capture_reference', ctx=Load()), args=[Name(id='storage', ctx=Load()), Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='capture_policy', ctx=Load()), attr='MAX_MANIFEST', ctx=Load())])), Assign(targets=[Name(id='completion', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='command_deadline', ctx=Load()), attr='verify', ctx=Load()), args=[Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='spawn_start_ns'), ctx=Load()), Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='spawn_returned_ns'), ctx=Load()), Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='terminal_ns'), ctx=Load()), Subscript(value=Subscript(value=Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='channels'), ctx=Load()), slice=Constant(value='stdout'), ctx=Load()), slice=Constant(value='eof_processing_complete_ns'), ctx=Load()), Subscript(value=Subscript(value=Subscript(value=Name(id='row', ctx=Load()), slice=Constant(value='channels'), ctx=Load()), slice=Constant(value='stderr'), ctx=Load()), slice=Constant(value='eof_processing_complete_ns'), ctx=Load()), Name(id='seconds', ctx=Load())])), Expr(value=Call(func=Attribute(value=Name(id='custody', ctx=Load()), attr='update', ctx=Load()), keywords=[keyword(arg='stage', value=Constant(value='returned')), keyword(arg='owner_finalized', value=Constant(value=True)), keyword(arg='owner_manifest_storage', value=Name(id='storage', ctx=Load()))])), Assign(targets=[Name(id='value', ctx=Store())], value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='stdout', value=Name(id='stdout', ctx=Load())), keyword(arg='stderr', value=Name(id='stderr', ctx=Load())), keyword(arg='manifest', value=Name(id='manifest', ctx=Load())), keyword(arg='storage', value=Name(id='storage', ctx=Load())), keyword(arg='wait_completion', value=Name(id='completion', ctx=Load()))])), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='value', ctx=Load())]), ops=[Eq()], comparators=[Set(elts=[Constant(value='stdout'), Constant(value='stderr'), Constant(value='manifest'), Constant(value='storage'), Constant(value='wait_completion')])]), Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='completion', ctx=Load())]), ops=[Is()], comparators=[Name(id='tuple', ctx=Load())]), Call(func=Name(id='all', ctx=Load()), args=[GeneratorExp(elt=Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='t', ctx=Load())]), ops=[Is()], comparators=[Name(id='int', ctx=Load())]), generators=[comprehension(target=Name(id='t', ctx=Store()), iter=Name(id='completion', ctx=Load()), is_async=0)])])]), Constant(value='exact synthetic owned-command return')])), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='custody', ctx=Load())]), ops=[Eq()], comparators=[Set(elts=[Constant(value='stage'), Constant(value='owner_finalized'), Constant(value='owner_manifest_storage')])]), Compare(left=Subscript(value=Name(id='custody', ctx=Load()), slice=Constant(value='owner_manifest_storage'), ctx=Load()), ops=[Is()], comparators=[Subscript(value=Name(id='value', ctx=Load()), slice=Constant(value='storage'), ctx=Load())])]), Constant(value='exact synthetic custody and storage identity')])), Return(value=Name(id='value', ctx=Load()))])",
+        "FunctionDef(name='current_command', args=arguments(args=[arg(arg='compiler_data')]), body=[FunctionDef(name='command', args=arguments(args=[arg(arg='directory'), arg(arg='label'), arg(arg='argv')], kwonlyargs=[arg(arg='cwd'), arg(arg='environment'), arg(arg='custody'), arg(arg='seconds')], kw_defaults=[None, None, None, Constant(value=60)]), body=[Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='require', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='seconds', ctx=Load())]), ops=[Is()], comparators=[Name(id='int', ctx=Load())]), Compare(left=Constant(value=0), ops=[Lt(), LtE()], comparators=[Name(id='seconds', ctx=Load()), Constant(value=60)])]), Constant(value='an invalid preparatory command deadline')])), Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='require', ctx=Load()), args=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='custody', ctx=Load())]), ops=[Is()], comparators=[Name(id='dict', ctx=Load())]), UnaryOp(op=Not(), operand=Name(id='custody', ctx=Load()))]), Constant(value='a reused preparatory owner custody slot')])), Assign(targets=[Name(id='data', ctx=Store())], value=Call(func=Name(id='compiler_data', ctx=Load()), args=[Name(id='directory', ctx=Load()), Name(id='label', ctx=Load()), Name(id='argv', ctx=Load())], keywords=[keyword(arg='cwd', value=Name(id='cwd', ctx=Load())), keyword(arg='environment', value=Name(id='environment', ctx=Load()))])), Return(value=Call(func=Name(id='modeled_command_result', ctx=Load()), args=[Name(id='directory', ctx=Load()), Name(id='label', ctx=Load()), Name(id='argv', ctx=Load())], keywords=[keyword(arg='cwd', value=Name(id='cwd', ctx=Load())), keyword(arg='environment', value=Name(id='environment', ctx=Load())), keyword(arg='custody', value=Name(id='custody', ctx=Load())), keyword(arg='seconds', value=Name(id='seconds', ctx=Load())), keyword(value=Name(id='data', ctx=Load()))]))]), Return(value=Call(func=Name(id='_checked_owned', ctx=Load()), args=[Name(id='command', ctx=Load())]))])",
+        "FunctionDef(name='validate_current_adapters', args=arguments(args=[arg(arg='fixture'), arg(arg='tools'), arg(arg='compiler_data'), arg(arg='root')]), body=[Assign(targets=[Name(id='source', ctx=Store())], value=BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='adapter-extra-source'))), Expr(value=Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='mkdir', ctx=Load()))), For(target=Name(id='name', ctx=Store()), iter=Tuple(elts=[Constant(value='query_identity'), Constant(value='owned_fixture'), Constant(value='owned_held_writer')], ctx=Load()), body=[Expr(value=Call(func=Attribute(value=BinOp(left=Name(id='source', ctx=Load()), op=Div(), right=BinOp(left=Name(id='name', ctx=Load()), op=Add(), right=Constant(value='.c'))), attr='write_text', ctx=Load()), args=[BinOp(left=BinOp(left=Constant(value='modeled '), op=Add(), right=Name(id='name', ctx=Load())), op=Add(), right=Constant(value=' source'))]))]), Assign(targets=[Name(id='maps', ctx=Store())], value=Call(func=Name(id='helper_ledgers', ctx=Load()))), Assign(targets=[Name(id='command', ctx=Store())], value=Call(func=Name(id='current_command', ctx=Load()), args=[Name(id='compiler_data', ctx=Load())])), With(items=[withitem(context_expr=Call(func=Attribute(value=Name(id='patch', ctx=Load()), attr='object', ctx=Load()), args=[Name(id='n', ctx=Load()), Constant(value='BASE'), Name(id='source', ctx=Load())])), withitem(context_expr=Call(func=Attribute(value=Name(id='patch', ctx=Load()), attr='object', ctx=Load()), args=[Name(id='n', ctx=Load()), Constant(value='owned_command'), Call(func=Name(id='_checked_owned', ctx=Load()), args=[Name(id='command', ctx=Load())])]))], body=[Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='build_helpers', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='adapter-extra-helpers'))], keywords=[keyword(arg='observer', value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])), keyword(value=Name(id='maps', ctx=Load()))])), Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='build_held_writer', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='adapter-extra-held'))], keywords=[keyword(arg='observer', value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])), keyword(value=Name(id='maps', ctx=Load()))]))]), Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='completed_command_entries', ctx=Load()), args=[Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_values'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_storage'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_attempts'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='resource_values'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='resource_storage'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='resource_attempts'), ctx=Load())])), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_values'), ctx=Load())]), ops=[Eq()], comparators=[Constant(value=10)]), Constant(value='independent completed ten-command contract')])), Assign(targets=[Name(id='first', ctx=Store())], value=Subscript(value=Subscript(value=Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_values'), ctx=Load()), slice=Constant(value='helpers:compiler-version'), ctx=Load()), slice=Constant(value='outcome'), ctx=Load())), Assign(targets=[Name(id='slot', ctx=Store())], value=Subscript(value=Subscript(value=Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_attempts'), ctx=Load()), slice=Constant(value='helpers:compiler-version'), ctx=Load()), slice=Constant(value='owner'), ctx=Load())), For(target=Tuple(elts=[Name(id='label', ctx=Store()), Name(id='kwargs', ctx=Store())], ctx=Store()), iter=List(elts=[Tuple(elts=[Constant(value='non-dict'), Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='custody', value=List(ctx=Load()))])], ctx=Load()), Tuple(elts=[Constant(value='reused'), Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='custody', value=Name(id='slot', ctx=Load()))])], ctx=Load()), Tuple(elts=[Constant(value='bool seconds'), Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='custody', value=Dict()), keyword(arg='seconds', value=Constant(value=True))])], ctx=Load()), Tuple(elts=[Constant(value='zero seconds'), Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='custody', value=Dict()), keyword(arg='seconds', value=Constant(value=0))])], ctx=Load()), Tuple(elts=[Constant(value='over seconds'), Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='custody', value=Dict()), keyword(arg='seconds', value=Constant(value=61))])], ctx=Load())], ctx=Load()), body=[Try(body=[Expr(value=Call(func=Name(id='command', ctx=Load()), args=[BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='unused-invalid')), Constant(value='invalid'), List(ctx=Load())], keywords=[keyword(arg='cwd', value=Attribute(value=Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), attr='root', ctx=Load())), keyword(arg='environment', value=Dict()), keyword(value=Name(id='kwargs', ctx=Load()))]))], handlers=[ExceptHandler(type=Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='admission', ctx=Load()), attr='AdmissionRefusal', ctx=Load()), name='error', body=[Assign(targets=[Name(id='expected', ctx=Store())], value=IfExp(test=Compare(left=Name(id='label', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value='non-dict'), Constant(value='reused')], ctx=Load())]), body=Constant(value='a reused preparatory owner custody slot'), orelse=Constant(value='an invalid preparatory command deadline'))), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[Compare(left=Call(func=Name(id='str', ctx=Load()), args=[Name(id='error', ctx=Load())]), ops=[Eq()], comparators=[BinOp(left=BinOp(left=Constant(value='I refuse '), op=Add(), right=Name(id='expected', ctx=Load())), op=Add(), right=Constant(value='.'))]), BinOp(left=Constant(value='precise adapter precondition '), op=Add(), right=Name(id='label', ctx=Load()))]))])], orelse=[Raise(exc=Call(func=Name(id='RuntimeError', ctx=Load()), args=[Constant(value='I accepted an invalid synthetic command invocation.')]))])]), For(target=Name(id='label', ctx=Store()), iter=Tuple(elts=[Constant(value='keys'), Constant(value='identity'), Constant(value='publication')], ctx=Load()), body=[Import(names=[alias(name='copy')]), Assign(targets=[Name(id='old_outcome', ctx=Store())], value=Subscript(value=Subscript(value=Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_values'), ctx=Load()), slice=Constant(value='helpers:compiler-version'), ctx=Load()), slice=Constant(value='outcome'), ctx=Load())), Assign(targets=[Name(id='old_storage', ctx=Store())], value=Subscript(value=Name(id='slot', ctx=Load()), slice=Constant(value='owner_manifest_storage'), ctx=Load())), Try(body=[If(test=Compare(left=Name(id='label', ctx=Load()), ops=[Eq()], comparators=[Constant(value='keys')]), body=[Assign(targets=[Subscript(value=Subscript(value=Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_values'), ctx=Load()), slice=Constant(value='helpers:compiler-version'), ctx=Load()), slice=Constant(value='outcome'), ctx=Store())], value=Call(func=Name(id='dict', ctx=Load()), args=[Name(id='first', ctx=Load())], keywords=[keyword(arg='extra', value=Constant(value=1))]))], orelse=[If(test=Compare(left=Name(id='label', ctx=Load()), ops=[Eq()], comparators=[Constant(value='identity')]), body=[Assign(targets=[Subscript(value=Name(id='slot', ctx=Load()), slice=Constant(value='owner_manifest_storage'), ctx=Store())], value=Call(func=Attribute(value=Name(id='copy', ctx=Load()), attr='deepcopy', ctx=Load()), args=[Subscript(value=Name(id='first', ctx=Load()), slice=Constant(value='storage'), ctx=Load())]))], orelse=[Assign(targets=[Subscript(value=Subscript(value=Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_storage'), ctx=Load()), slice=Constant(value='helpers:compiler-version'), ctx=Load()), slice=Constant(value='nlink'), ctx=Store())], value=Constant(value=2))])]), Try(body=[Expr(value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='completed_command_entries', ctx=Load()), args=[Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_values'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_storage'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_attempts'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='resource_values'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='resource_storage'), ctx=Load()), Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='resource_attempts'), ctx=Load())]))], handlers=[ExceptHandler(type=Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='admission', ctx=Load()), attr='AdmissionRefusal', ctx=Load()), name='error', body=[Assign(targets=[Name(id='expected', ctx=Store())], value=Subscript(value=Dict(keys=[Constant(value='keys'), Constant(value='identity'), Constant(value='publication')], values=[Constant(value='incomplete completed command outcome'), Constant(value='changed original completed command objects'), Constant(value='an unclean completed capture reference')]), slice=Name(id='label', ctx=Load()), ctx=Load())), Expr(value=Call(func=Name(id='_must', ctx=Load()), args=[Compare(left=Call(func=Name(id='str', ctx=Load()), args=[Name(id='error', ctx=Load())]), ops=[Eq()], comparators=[BinOp(left=BinOp(left=Constant(value='I refuse '), op=Add(), right=Name(id='expected', ctx=Load())), op=Add(), right=Constant(value='.'))]), BinOp(left=Constant(value='precise independent adapter mutation '), op=Add(), right=Name(id='label', ctx=Load()))]))])], orelse=[Raise(exc=Call(func=Name(id='RuntimeError', ctx=Load()), args=[Constant(value='I accepted a corrupt modeled command outcome.')]))])], finalbody=[Assign(targets=[Subscript(value=Subscript(value=Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_values'), ctx=Load()), slice=Constant(value='helpers:compiler-version'), ctx=Load()), slice=Constant(value='outcome'), ctx=Store())], value=Name(id='old_outcome', ctx=Load())), Assign(targets=[Subscript(value=Name(id='slot', ctx=Load()), slice=Constant(value='owner_manifest_storage'), ctx=Store())], value=Name(id='old_storage', ctx=Load())), If(test=Compare(left=Name(id='label', ctx=Load()), ops=[Eq()], comparators=[Constant(value='publication')]), body=[Assign(targets=[Subscript(value=Subscript(value=Subscript(value=Name(id='maps', ctx=Load()), slice=Constant(value='command_storage'), ctx=Load()), slice=Constant(value='helpers:compiler-version'), ctx=Load()), slice=Constant(value='nlink'), ctx=Store())], value=Constant(value=1))])])])])"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body"
+      ],
+      "old_range": [
+        11,
+        12
+      ],
+      "new_range": [
+        11,
+        13
+      ],
+      "before": [
+        "FunctionDef(name='command', args=arguments(args=[arg(arg='directory'), arg(arg='label'), arg(arg='argv')], kwonlyargs=[arg(arg='cwd'), arg(arg='environment')], kw_defaults=[None, None], kwarg=arg(arg='kwargs')), body=[Expr(value=Call(func=Attribute(value=Name(id='calls', ctx=Load()), attr='append', ctx=Load()), args=[Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='label', value=Name(id='label', ctx=Load())), keyword(arg='argv', value=Call(func=Name(id='list', ctx=Load()), args=[Name(id='argv', ctx=Load())])), keyword(arg='environment', value=Call(func=Name(id='dict', ctx=Load()), args=[Name(id='environment', ctx=Load())]))])])), If(test=Compare(left=Name(id='label', ctx=Load()), ops=[Eq()], comparators=[Constant(value='compiler-version')]), body=[Return(value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='stdout', value=Call(func=Attribute(value=Subscript(value=Attribute(value=Name(id='tools', ctx=Load()), attr='record', ctx=Load()), slice=Constant(value='version'), ctx=Load()), attr='encode', ctx=Load()))), keyword(arg='stderr', value=Constant(value=b''))]))]), If(test=Compare(left=Name(id='label', ctx=Load()), ops=[Eq()], comparators=[Constant(value='compiler-resources')]), body=[Return(value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='stdout', value=Call(func=Attribute(value=BinOp(left=Call(func=Name(id='str', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='resource', ctx=Load())]), op=Add(), right=Constant(value='\\n')), attr='encode', ctx=Load()))), keyword(arg='stderr', value=Constant(value=b''))]))]), Assign(targets=[Name(id='path', ctx=Store())], value=Call(func=Name(id='Path', ctx=Load()), args=[Subscript(value=Name(id='argv', ctx=Load()), slice=BinOp(left=Call(func=Attribute(value=Name(id='argv', ctx=Load()), attr='index', ctx=Load()), args=[Constant(value='-MF')]), op=Add(), right=Constant(value=1)), ctx=Load())])), Assign(targets=[Name(id='source', ctx=Store())], value=Call(func=Name(id='next', ctx=Load()), args=[GeneratorExp(elt=Call(func=Name(id='Path', ctx=Load()), args=[Name(id='arg', ctx=Load())]), generators=[comprehension(target=Name(id='arg', ctx=Store()), iter=Name(id='argv', ctx=Load()), ifs=[Call(func=Attribute(value=Name(id='arg', ctx=Load()), attr='endswith', ctx=Load()), args=[Constant(value='.c')])], is_async=0)])])), Expr(value=Call(func=Attribute(value=Name(id='path', ctx=Load()), attr='write_text', ctx=Load()), args=[BinOp(left=BinOp(left=BinOp(left=BinOp(left=BinOp(left=BinOp(left=Constant(value='owned-helper: '), op=Add(), right=Call(func=Name(id='str', ctx=Load()), args=[Name(id='source', ctx=Load())])), op=Add(), right=Constant(value=' ')), op=Add(), right=Call(func=Name(id='str', ctx=Load()), args=[BinOp(left=Attribute(value=Name(id='fixture', ctx=Load()), attr='sdk', ctx=Load()), op=Div(), right=Constant(value='header.h'))])), op=Add(), right=Constant(value=' ')), op=Add(), right=Call(func=Name(id='str', ctx=Load()), args=[BinOp(left=Attribute(value=Name(id='fixture', ctx=Load()), attr='resource', ctx=Load()), op=Div(), right=Constant(value='resource.h'))])), op=Add(), right=Constant(value='\\n'))])), If(test=Compare(left=Constant(value='-o'), ops=[In()], comparators=[Name(id='argv', ctx=Load())]), body=[Expr(value=Call(func=Name(id='executable', ctx=Load()), args=[Call(func=Name(id='Path', ctx=Load()), args=[Subscript(value=Name(id='argv', ctx=Load()), slice=BinOp(left=Call(func=Attribute(value=Name(id='argv', ctx=Load()), attr='index', ctx=Load()), args=[Constant(value='-o')]), op=Add(), right=Constant(value=1)), ctx=Load())]), Call(func=Name(id='bytes', ctx=Load()), args=[Call(func=Attribute(value=Name(id='mach', ctx=Load()), attr='fixture', ctx=Load()))])]))]), Return(value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='stdout', value=Constant(value=b'')), keyword(arg='stderr', value=Constant(value=b''))]))])"
+      ],
+      "after": [
+        "FunctionDef(name='compiler_data', args=arguments(args=[arg(arg='directory'), arg(arg='label'), arg(arg='argv')], kwonlyargs=[arg(arg='cwd'), arg(arg='environment')], kw_defaults=[None, None], kwarg=arg(arg='kwargs')), body=[Expr(value=Call(func=Attribute(value=Name(id='calls', ctx=Load()), attr='append', ctx=Load()), args=[Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='label', value=Name(id='label', ctx=Load())), keyword(arg='argv', value=Call(func=Name(id='list', ctx=Load()), args=[Name(id='argv', ctx=Load())])), keyword(arg='environment', value=Call(func=Name(id='dict', ctx=Load()), args=[Name(id='environment', ctx=Load())]))])])), If(test=Compare(left=Name(id='label', ctx=Load()), ops=[Eq()], comparators=[Constant(value='compiler-version')]), body=[Return(value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='stdout', value=Call(func=Attribute(value=Subscript(value=Attribute(value=Name(id='tools', ctx=Load()), attr='record', ctx=Load()), slice=Constant(value='version'), ctx=Load()), attr='encode', ctx=Load()))), keyword(arg='stderr', value=Constant(value=b''))]))]), If(test=Compare(left=Name(id='label', ctx=Load()), ops=[Eq()], comparators=[Constant(value='compiler-resources')]), body=[Return(value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='stdout', value=Call(func=Attribute(value=BinOp(left=Call(func=Name(id='str', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='resource', ctx=Load())]), op=Add(), right=Constant(value='\\n')), attr='encode', ctx=Load()))), keyword(arg='stderr', value=Constant(value=b''))]))]), Assign(targets=[Name(id='path', ctx=Store())], value=Call(func=Name(id='Path', ctx=Load()), args=[Subscript(value=Name(id='argv', ctx=Load()), slice=BinOp(left=Call(func=Attribute(value=Name(id='argv', ctx=Load()), attr='index', ctx=Load()), args=[Constant(value='-MF')]), op=Add(), right=Constant(value=1)), ctx=Load())])), Assign(targets=[Name(id='source', ctx=Store())], value=Call(func=Name(id='next', ctx=Load()), args=[GeneratorExp(elt=Call(func=Name(id='Path', ctx=Load()), args=[Name(id='arg', ctx=Load())]), generators=[comprehension(target=Name(id='arg', ctx=Store()), iter=Name(id='argv', ctx=Load()), ifs=[Call(func=Attribute(value=Name(id='arg', ctx=Load()), attr='endswith', ctx=Load()), args=[Constant(value='.c')])], is_async=0)])])), Expr(value=Call(func=Attribute(value=Name(id='path', ctx=Load()), attr='write_text', ctx=Load()), args=[BinOp(left=BinOp(left=BinOp(left=BinOp(left=BinOp(left=BinOp(left=Constant(value='owned-helper: '), op=Add(), right=Call(func=Name(id='str', ctx=Load()), args=[Name(id='source', ctx=Load())])), op=Add(), right=Constant(value=' ')), op=Add(), right=Call(func=Name(id='str', ctx=Load()), args=[BinOp(left=Attribute(value=Name(id='fixture', ctx=Load()), attr='sdk', ctx=Load()), op=Div(), right=Constant(value='header.h'))])), op=Add(), right=Constant(value=' ')), op=Add(), right=Call(func=Name(id='str', ctx=Load()), args=[BinOp(left=Attribute(value=Name(id='fixture', ctx=Load()), attr='resource', ctx=Load()), op=Div(), right=Constant(value='resource.h'))])), op=Add(), right=Constant(value='\\n'))])), If(test=Compare(left=Constant(value='-o'), ops=[In()], comparators=[Name(id='argv', ctx=Load())]), body=[Expr(value=Call(func=Name(id='executable', ctx=Load()), args=[Call(func=Name(id='Path', ctx=Load()), args=[Subscript(value=Name(id='argv', ctx=Load()), slice=BinOp(left=Call(func=Attribute(value=Name(id='argv', ctx=Load()), attr='index', ctx=Load()), args=[Constant(value='-o')]), op=Add(), right=Constant(value=1)), ctx=Load())]), Call(func=Name(id='bytes', ctx=Load()), args=[Call(func=Attribute(value=Name(id='mach', ctx=Load()), attr='fixture', ctx=Load()))])]))]), Return(value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='stdout', value=Constant(value=b'')), keyword(arg='stderr', value=Constant(value=b''))]))])",
+        "Assign(targets=[Name(id='command', ctx=Store())], value=Call(func=Name(id='current_command', ctx=Load()), args=[Name(id='compiler_data', ctx=Load())]))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        12,
+        "items",
+        1,
+        "context_expr",
+        "args"
+      ],
+      "old_range": [
+        2,
+        3
+      ],
+      "new_range": [
+        2,
+        3
+      ],
+      "before": [
+        "Name(id='command', ctx=Load())"
+      ],
+      "after": [
+        "Call(func=Name(id='_checked_owned', ctx=Load()), args=[Name(id='command', ctx=Load())])"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        12,
+        "body",
+        0,
+        "value",
+        "keywords"
+      ],
+      "old_range": [
+        1,
+        1
+      ],
+      "new_range": [
+        1,
+        2
+      ],
+      "before": [],
+      "after": [
+        "keyword(value=Call(func=Name(id='helper_ledgers', ctx=Load())))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        13,
+        "body",
+        0,
+        "body",
+        2,
+        "value",
+        "func",
+        "id"
+      ],
+      "before": "command",
+      "after": "compiler_data"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        14,
+        "body",
+        0,
+        "value",
+        "keywords"
+      ],
+      "old_range": [
+        1,
+        1
+      ],
+      "new_range": [
+        1,
+        2
+      ],
+      "before": [],
+      "after": [
+        "keyword(value=Call(func=Name(id='helper_ledgers', ctx=Load())))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "args",
+        "args"
+      ],
+      "old_range": [
+        0,
+        0
+      ],
+      "new_range": [
+        0,
+        3
+      ],
+      "before": [],
+      "after": [
+        "arg(arg='directory')",
+        "arg(arg='label')",
+        "arg(arg='argv')"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "args",
+        "vararg"
+      ],
+      "before": "arg(arg='args')",
+      "after": null
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "args",
+        "kwonlyargs"
+      ],
+      "old_range": [
+        0,
+        0
+      ],
+      "new_range": [
+        0,
+        4
+      ],
+      "before": [],
+      "after": [
+        "arg(arg='cwd')",
+        "arg(arg='environment')",
+        "arg(arg='custody')",
+        "arg(arg='seconds')"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "args",
+        "kw_defaults"
+      ],
+      "old_range": [
+        0,
+        0
+      ],
+      "new_range": [
+        0,
+        4
+      ],
+      "before": [],
+      "after": [
+        null,
+        null,
+        null,
+        "Constant(value=60)"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "args",
+        "kwarg"
+      ],
+      "before": "arg(arg='kwargs')",
+      "after": null
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "body",
+        0,
+        "value",
+        "args"
+      ],
+      "old_range": [
+        0,
+        1
+      ],
+      "new_range": [
+        0,
+        3
+      ],
+      "before": [
+        "Starred(value=Name(id='args', ctx=Load()), ctx=Load())"
+      ],
+      "after": [
+        "Name(id='directory', ctx=Load())",
+        "Name(id='label', ctx=Load())",
+        "Name(id='argv', ctx=Load())"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "body",
+        0,
+        "value",
+        "keywords",
+        0,
+        "arg"
+      ],
+      "before": null,
+      "after": "cwd"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "body",
+        0,
+        "value",
+        "keywords",
+        0,
+        "value",
+        "id"
+      ],
+      "before": "kwargs",
+      "after": "cwd"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "body",
+        0,
+        "value",
+        "keywords"
+      ],
+      "old_range": [
+        1,
+        1
+      ],
+      "new_range": [
+        1,
+        4
+      ],
+      "before": [],
+      "after": [
+        "keyword(arg='environment', value=Name(id='environment', ctx=Load()))",
+        "keyword(arg='custody', value=Name(id='custody', ctx=Load()))",
+        "keyword(arg='seconds', value=Name(id='seconds', ctx=Load()))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        32,
+        "body",
+        1,
+        "test",
+        "left"
+      ],
+      "before": "Subscript(value=Name(id='args', ctx=Load()), slice=Constant(value=1), ctx=Load())",
+      "after": "Name(id='label', ctx=Load())"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        33,
+        "items",
+        1,
+        "context_expr",
+        "args"
+      ],
+      "old_range": [
+        2,
+        3
+      ],
+      "new_range": [
+        2,
+        3
+      ],
+      "before": [
+        "Name(id='changed_header', ctx=Load())"
+      ],
+      "after": [
+        "Call(func=Name(id='_checked_owned', ctx=Load()), args=[Name(id='changed_header', ctx=Load())])"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        33,
+        "body",
+        0,
+        "value",
+        "args",
+        1,
+        "body",
+        "keywords"
+      ],
+      "old_range": [
+        1,
+        1
+      ],
+      "new_range": [
+        1,
+        2
+      ],
+      "before": [],
+      "after": [
+        "keyword(value=Call(func=Name(id='helper_ledgers', ctx=Load())))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "args",
+        "kwonlyargs"
+      ],
+      "old_range": [
+        0,
+        0
+      ],
+      "new_range": [
+        0,
+        4
+      ],
+      "before": [],
+      "after": [
+        "arg(arg='cwd')",
+        "arg(arg='environment')",
+        "arg(arg='custody')",
+        "arg(arg='seconds')"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "args",
+        "kw_defaults"
+      ],
+      "old_range": [
+        0,
+        0
+      ],
+      "new_range": [
+        0,
+        4
+      ],
+      "before": [],
+      "after": [
+        null,
+        null,
+        null,
+        "Constant(value=60)"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "args",
+        "kwarg"
+      ],
+      "before": "arg(arg='kwargs')",
+      "after": null
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        0,
+        "body",
+        0,
+        "value",
+        "func",
+        "id"
+      ],
+      "before": "dict",
+      "after": "modeled_command_result"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        0,
+        "body",
+        0,
+        "value",
+        "args"
+      ],
+      "old_range": [
+        0,
+        0
+      ],
+      "new_range": [
+        0,
+        3
+      ],
+      "before": [],
+      "after": [
+        "Name(id='directory', ctx=Load())",
+        "Name(id='label', ctx=Load())",
+        "Name(id='argv', ctx=Load())"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        0,
+        "body",
+        0,
+        "value",
+        "keywords",
+        0,
+        "arg"
+      ],
+      "before": "stdout",
+      "after": "cwd"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        0,
+        "body",
+        0,
+        "value",
+        "keywords",
+        0,
+        "value"
+      ],
+      "before": "Constant(value=b'foreign compiler version\\n')",
+      "after": "Name(id='cwd', ctx=Load())"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        0,
+        "body",
+        0,
+        "value",
+        "keywords",
+        1,
+        "arg"
+      ],
+      "before": "stderr",
+      "after": "environment"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        0,
+        "body",
+        0,
+        "value",
+        "keywords",
+        1,
+        "value"
+      ],
+      "before": "Constant(value=b'')",
+      "after": "Name(id='environment', ctx=Load())"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        0,
+        "body",
+        0,
+        "value",
+        "keywords"
+      ],
+      "old_range": [
+        2,
+        2
+      ],
+      "new_range": [
+        2,
+        6
+      ],
+      "before": [],
+      "after": [
+        "keyword(arg='custody', value=Name(id='custody', ctx=Load()))",
+        "keyword(arg='seconds', value=Name(id='seconds', ctx=Load()))",
+        "keyword(arg='stdout', value=Constant(value=b'foreign compiler version\\n'))",
+        "keyword(arg='stderr', value=Constant(value=b''))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        1,
+        "value",
+        "keywords",
+        0,
+        "arg"
+      ],
+      "before": null,
+      "after": "cwd"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        1,
+        "value",
+        "keywords",
+        0,
+        "value",
+        "id"
+      ],
+      "before": "kwargs",
+      "after": "cwd"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        35,
+        "body",
+        1,
+        "value",
+        "keywords"
+      ],
+      "old_range": [
+        1,
+        1
+      ],
+      "new_range": [
+        1,
+        4
+      ],
+      "before": [],
+      "after": [
+        "keyword(arg='environment', value=Name(id='environment', ctx=Load()))",
+        "keyword(arg='custody', value=Name(id='custody', ctx=Load()))",
+        "keyword(arg='seconds', value=Name(id='seconds', ctx=Load()))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        36,
+        "items",
+        1,
+        "context_expr",
+        "args"
+      ],
+      "old_range": [
+        2,
+        3
+      ],
+      "new_range": [
+        2,
+        3
+      ],
+      "before": [
+        "Name(id='changed_version', ctx=Load())"
+      ],
+      "after": [
+        "Call(func=Name(id='_checked_owned', ctx=Load()), args=[Name(id='changed_version', ctx=Load())])"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body",
+        36,
+        "body",
+        0,
+        "value",
+        "args",
+        1,
+        "body",
+        "keywords"
+      ],
+      "old_range": [
+        1,
+        1
+      ],
+      "new_range": [
+        1,
+        2
+      ],
+      "before": [],
+      "after": [
+        "keyword(value=Call(func=Name(id='helper_ledgers', ctx=Load())))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        0,
+        "body",
+        59,
+        "body"
+      ],
+      "old_range": [
+        37,
+        37
+      ],
+      "new_range": [
+        38,
+        39
+      ],
+      "before": [],
+      "after": [
+        "Expr(value=Call(func=Name(id='validate_current_adapters', ctx=Load()), args=[Name(id='fixture', ctx=Load()), Name(id='tools', ctx=Load()), Name(id='compiler_data', ctx=Load()), Name(id='root', ctx=Load())]))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body"
+      ],
+      "old_range": [
+        1,
+        1
+      ],
+      "new_range": [
+        1,
+        2
+      ],
+      "before": [],
+      "after": [
+        "Assign(targets=[Name(id='canonical_job', ctx=Store())], value=Call(func=Name(id='dict', ctx=Load()), keywords=[keyword(arg='GITHUB_ACTIONS', value=Constant(value='true')), keyword(arg='GITHUB_REPOSITORY', value=Constant(value='jordanhubbard/nanolang')), keyword(arg='GITHUB_RUN_ID', value=Constant(value='1')), keyword(arg='GITHUB_RUN_ATTEMPT', value=Constant(value='1')), keyword(arg='GITHUB_JOB', value=Constant(value='synthetic_fixture')), keyword(arg='GITHUB_SHA', value=BinOp(left=Constant(value='a'), op=Mult(), right=Constant(value=40)))]))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        0,
+        "context_expr",
+        "func",
+        "attr"
+      ],
+      "before": "object",
+      "after": "dict"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        0,
+        "context_expr",
+        "args"
+      ],
+      "old_range": [
+        0,
+        0
+      ],
+      "new_range": [
+        0,
+        1
+      ],
+      "before": [],
+      "after": [
+        "Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='os', ctx=Load()), attr='environ', ctx=Load())"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        0,
+        "context_expr",
+        "args",
+        0,
+        "id"
+      ],
+      "before": "n",
+      "after": "canonical_job"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        0,
+        "context_expr",
+        "args"
+      ],
+      "old_range": [
+        1,
+        2
+      ],
+      "new_range": [
+        2,
+        2
+      ],
+      "before": [
+        "Constant(value='build_helpers')"
+      ],
+      "after": []
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        0,
+        "context_expr",
+        "keywords"
+      ],
+      "old_range": [
+        0,
+        0
+      ],
+      "new_range": [
+        0,
+        1
+      ],
+      "before": [],
+      "after": [
+        "keyword(arg='clear', value=Constant(value=True))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        0,
+        "optional_vars"
+      ],
+      "before": "Name(id='build', ctx=Store())",
+      "after": null
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        1,
+        "context_expr",
+        "args"
+      ],
+      "old_range": [
+        0,
+        1
+      ],
+      "new_range": [
+        0,
+        1
+      ],
+      "before": [
+        "Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='admission', ctx=Load()), attr='platform', ctx=Load())"
+      ],
+      "after": [
+        "Name(id='n', ctx=Load())"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        1,
+        "context_expr",
+        "args",
+        1,
+        "value"
+      ],
+      "before": "system",
+      "after": "build_helpers"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        1,
+        "context_expr",
+        "keywords"
+      ],
+      "old_range": [
+        0,
+        1
+      ],
+      "new_range": [
+        0,
+        0
+      ],
+      "before": [
+        "keyword(arg='return_value', value=Constant(value='Linux'))"
+      ],
+      "after": []
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items",
+        1,
+        "optional_vars"
+      ],
+      "before": null,
+      "after": "Name(id='build', ctx=Store())"
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        1,
+        "items"
+      ],
+      "old_range": [
+        2,
+        2
+      ],
+      "new_range": [
+        2,
+        3
+      ],
+      "before": [],
+      "after": [
+        "withitem(context_expr=Call(func=Attribute(value=Name(id='patch', ctx=Load()), attr='object', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='n', ctx=Load()), attr='admission', ctx=Load()), attr='platform', ctx=Load()), Constant(value='system')], keywords=[keyword(arg='return_value', value=Constant(value='Linux'))]))"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        5,
+        "body",
+        0,
+        "body",
+        0,
+        "body",
+        5,
+        "body",
+        0,
+        "body",
+        0,
+        "body",
+        0,
+        "value",
+        "keywords"
+      ],
+      "old_range": [
+        2,
+        2
+      ],
+      "new_range": [
+        2,
+        3
+      ],
+      "before": [],
+      "after": [
+        "keyword(arg='custody', value=Dict())"
+      ]
+    },
+    {
+      "path": [
+        "body",
+        20,
+        "body",
+        5,
+        "body",
+        0,
+        "body",
+        0,
+        "body",
+        5,
+        "body",
+        0,
+        "body",
+        0,
+        "orelse",
+        0,
+        "value",
+        "args",
+        1,
+        "body",
+        "keywords"
+      ],
+      "old_range": [
+        2,
+        2
+      ],
+      "new_range": [
+        2,
+        3
+      ],
+      "before": [],
+      "after": [
+        "keyword(arg='custody', value=Dict())"
+      ]
+    }
+  ],
+  "current_api_sites": [
+    {
+      "line": 151,
+      "function": "n.build_helpers",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='build_helpers', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='adapter-extra-helpers'))], keywords=[keyword(arg='observer', value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])), keyword(value=Name(id='maps', ctx=Load()))])",
+      "keywords": [
+        {
+          "name": "observer",
+          "value": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])"
+        },
+        {
+          "name": null,
+          "value": "Name(id='maps', ctx=Load())"
+        }
+      ]
+    },
+    {
+      "line": 152,
+      "function": "n.build_held_writer",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='build_held_writer', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='adapter-extra-held'))], keywords=[keyword(arg='observer', value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])), keyword(value=Name(id='maps', ctx=Load()))])",
+      "keywords": [
+        {
+          "name": "observer",
+          "value": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='source', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])"
+        },
+        {
+          "name": null,
+          "value": "Name(id='maps', ctx=Load())"
+        }
+      ]
+    },
+    {
+      "line": 269,
+      "function": "n.build_helpers",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='build_helpers', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='built-model'))], keywords=[keyword(arg='observer', value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fake_sources', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])), keyword(value=Call(func=Name(id='helper_ledgers', ctx=Load())))])",
+      "keywords": [
+        {
+          "name": "observer",
+          "value": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fake_sources', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])"
+        },
+        {
+          "name": null,
+          "value": "Call(func=Name(id='helper_ledgers', ctx=Load()))"
+        }
+      ]
+    },
+    {
+      "line": 285,
+      "function": "n.build_helpers",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='build_helpers', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='built-real-capture-model'))], keywords=[keyword(arg='observer', value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fake_sources', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])), keyword(value=Call(func=Name(id='helper_ledgers', ctx=Load())))])",
+      "keywords": [
+        {
+          "name": "observer",
+          "value": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fake_sources', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])"
+        },
+        {
+          "name": null,
+          "value": "Call(func=Name(id='helper_ledgers', ctx=Load()))"
+        }
+      ]
+    },
+    {
+      "line": 304,
+      "function": "n.retain_inputs",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='retain_inputs', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), Name(id='payload', ctx=Load()), Name(id='helpers', ctx=Load()), Name(id='observer', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='retained-inputs'))], keywords=[keyword(arg='resource_raw', value=Constant(value=b'{\"modeled_resource_admission\":true}\\n'))])",
+      "keywords": [
+        {
+          "name": "resource_raw",
+          "value": "Constant(value=b'{\"modeled_resource_admission\":true}\\n')"
+        }
+      ]
+    },
+    {
+      "line": 318,
+      "function": "n.build_helpers",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='build_helpers', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='changed-header-model'))], keywords=[keyword(arg='observer', value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fake_sources', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])), keyword(value=Call(func=Name(id='helper_ledgers', ctx=Load())))])",
+      "keywords": [
+        {
+          "name": "observer",
+          "value": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fake_sources', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])"
+        },
+        {
+          "name": null,
+          "value": "Call(func=Name(id='helper_ledgers', ctx=Load()))"
+        }
+      ]
+    },
+    {
+      "line": 324,
+      "function": "n.build_helpers",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='build_helpers', ctx=Load()), args=[Attribute(value=Name(id='fixture', ctx=Load()), attr='source', ctx=Load()), Name(id='tools', ctx=Load()), BinOp(left=Name(id='root', ctx=Load()), op=Div(), right=Constant(value='wrong-version-model'))], keywords=[keyword(arg='observer', value=Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fake_sources', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])), keyword(value=Call(func=Name(id='helper_ledgers', ctx=Load())))])",
+      "keywords": [
+        {
+          "name": "observer",
+          "value": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='snapshots', ctx=Load()), args=[Call(func=Name(id='list', ctx=Load()), args=[Call(func=Attribute(value=Name(id='fake_sources', ctx=Load()), attr='glob', ctx=Load()), args=[Constant(value='*.c')])])])"
+        },
+        {
+          "name": null,
+          "value": "Call(func=Name(id='helper_ledgers', ctx=Load()))"
+        }
+      ]
+    },
+    {
+      "line": 383,
+      "function": "n.owned_command",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='owned_command', ctx=Load()), args=[Name(id='directory', ctx=Load()), Constant(value='command'), List(elts=[Constant(value='not-executed')], ctx=Load())], keywords=[keyword(arg='cwd', value=Attribute(value=Name(id='m', ctx=Load()), attr='root', ctx=Load())), keyword(arg='environment', value=Dict()), keyword(arg='custody', value=Dict())])",
+      "keywords": [
+        {
+          "name": "cwd",
+          "value": "Attribute(value=Name(id='m', ctx=Load()), attr='root', ctx=Load())"
+        },
+        {
+          "name": "environment",
+          "value": "Dict()"
+        },
+        {
+          "name": "custody",
+          "value": "Dict()"
+        }
+      ]
+    },
+    {
+      "line": 385,
+      "function": "n.owned_command",
+      "call": "Call(func=Attribute(value=Name(id='n', ctx=Load()), attr='owned_command', ctx=Load()), args=[Name(id='directory', ctx=Load()), Constant(value='command'), List(elts=[Constant(value='not-executed')], ctx=Load())], keywords=[keyword(arg='cwd', value=Attribute(value=Name(id='m', ctx=Load()), attr='root', ctx=Load())), keyword(arg='environment', value=Dict()), keyword(arg='custody', value=Dict())])",
+      "keywords": [
+        {
+          "name": "cwd",
+          "value": "Attribute(value=Name(id='m', ctx=Load()), attr='root', ctx=Load())"
+        },
+        {
+          "name": "environment",
+          "value": "Dict()"
+        },
+        {
+          "name": "custody",
+          "value": "Dict()"
+        }
+      ]
+    }
+  ],
+  "eight_ledger_names": [
+    "resolution_values",
+    "resolution_storage",
+    "command_values",
+    "command_storage",
+    "command_attempts",
+    "resource_values",
+    "resource_storage",
+    "resource_attempts"
+  ]
+}

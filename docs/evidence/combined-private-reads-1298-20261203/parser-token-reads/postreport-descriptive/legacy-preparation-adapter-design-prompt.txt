@@ -1,0 +1,15 @@
+Review the explicitly named legacy-preparation-adapter-plan.md amendment and adapter repair before edits/execution. Only Read/Glob/Grep; no commands/edits/network/agents. Decide approve/reject of a narrow isolated fake-process real-file/pipe data-harness exception to prior no-actual-owner/FD/producer execution. No native/compiler/helper/product/job/observer execution permitted. Inspect original harness, current eight-ledger/owned result APIs, imported models and proposed process/signal audit refusal/tempfile scratch controls. Preserve ALL original assertions/data/deadlines. Require meaningful exact return/custody and failure-cause controls; no generic **kwargs signature masking. This is source/data qualification only and grants no whole-main/native/release acceptance. Inputs:
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-adapter-plan.md
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-producer-capture-model.py.txt
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/git-command-binding-checkpoint.md
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-integration-plan.md
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-plan.md
+docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-tree-fd-plan.md

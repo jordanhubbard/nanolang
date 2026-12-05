@@ -1,0 +1,51 @@
+{
+  "kind": "legacy-preparation-adapter-design",
+  "started_at": "2026-12-05T18:56:16.786009+00:00",
+  "seconds": 118.33847366799819,
+  "pid": 839067,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "27da5a1acaa0ba644c43d96fab700d24a92118f446a5667f40606c73e5565e72",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-adapter-plan.md": "d773819836ecccd92bdbb88f7bee75e2f06beea6a1b4304574de7257d34a846d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-producer-capture-model.py.txt": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "1bbe4e39ea183a7fe248bad23caef122bef66969edad8d1444ac6319bb586347",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/git-command-binding-checkpoint.md": "bf36ce59f217b5845ea8e9a0377bf8b64bd7e85b40df36eb34c75113ae8e2185",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-integration-plan.md": "86dcd12edb579dd90b31e3f8c7e699bf7b9f2268636169d51c208451d3f389d0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-plan.md": "d66b1964e2f430eac4b4c439abab73668ea5cc89585fcbc920836dffb66d22e1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-tree-fd-plan.md": "087c4a042c822c0b987827f76c8609dd7a6ea9cfdebc027a96d433b84de984c2"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/legacy-preparation-adapter-plan.md": "d773819836ecccd92bdbb88f7bee75e2f06beea6a1b4304574de7257d34a846d",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py": "b1ce43a664133281d66a55b10aed4feddb8282dc1be057cc24c490122c7cd97c",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py": "1830afb29c58a054e143b5016d7cc90da86df855995bbaaf1de983da666b00a6",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py": "c94c591954991fa33b3927c28be800ac0667adb87445e919094ee340ff1047fa",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-producer-capture-model.py.txt": "bb766bd18150368bca314cc7c38cbecb3fd1bc3e11ecf97c01566696d023d502",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "1bbe4e39ea183a7fe248bad23caef122bef66969edad8d1444ac6319bb586347",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/git-command-binding-checkpoint.md": "bf36ce59f217b5845ea8e9a0377bf8b64bd7e85b40df36eb34c75113ae8e2185",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-integration-plan.md": "86dcd12edb579dd90b31e3f8c7e699bf7b9f2268636169d51c208451d3f389d0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-plan.md": "d66b1964e2f430eac4b4c439abab73668ea5cc89585fcbc920836dffb66d22e1",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-tree-fd-plan.md": "087c4a042c822c0b987827f76c8609dd7a6ea9cfdebc027a96d433b84de984c2"
+  },
+  "sources_unchanged": true
+}

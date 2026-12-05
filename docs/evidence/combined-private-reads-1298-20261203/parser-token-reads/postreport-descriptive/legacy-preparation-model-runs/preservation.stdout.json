@@ -1,0 +1,15 @@
+{
+  "kind": "original_preparation_assertion_preservation",
+  "call_count": 83,
+  "full_ast_exact_edits": 50,
+  "current_api_sites": 9,
+  "negative_controls_refused": [
+    "predicate",
+    "expected literal",
+    "removed else raise",
+    "responder body"
+  ],
+  "before_sha256": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+  "after_sha256": "92ebb9800e6258bc0d4ece7d27b7b873dbee073d16f5dc903f758114ef047ba8",
+  "exact_delta_sealed": true
+}

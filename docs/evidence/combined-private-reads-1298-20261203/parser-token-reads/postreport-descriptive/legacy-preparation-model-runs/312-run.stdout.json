@@ -1,0 +1,2195 @@
+{
+  "actual_native_tools": false,
+  "actual_product": false,
+  "adapter_checks": [
+    "installed command signature command",
+    "installed command signature command",
+    "eight fresh distinct ledgers",
+    "ledger maps never reused",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "eight fresh distinct ledgers",
+    "ledger maps never reused",
+    "installed command signature changed_header",
+    "eight fresh distinct ledgers",
+    "ledger maps never reused",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "installed command signature changed_version",
+    "eight fresh distinct ledgers",
+    "ledger maps never reused",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "eight fresh distinct ledgers",
+    "ledger maps never reused",
+    "installed command signature command",
+    "installed command signature command",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "synthetic compiler channels are bytes",
+    "capture model binds sealed current serializer source",
+    "synthetic manifest binds caller identity",
+    "synthetic stream binds stdout",
+    "synthetic stream binds stderr",
+    "exact synthetic owned-command return",
+    "exact synthetic custody and storage identity",
+    "independent completed ten-command contract",
+    "precise adapter precondition non-dict",
+    "precise adapter precondition reused",
+    "precise adapter precondition bool seconds",
+    "precise adapter precondition zero seconds",
+    "precise adapter precondition over seconds",
+    "precise independent adapter mutation keys",
+    "precise independent adapter mutation identity",
+    "precise independent adapter mutation publication"
+  ],
+  "audit_bytes": 0,
+  "case_causes": [
+    {
+      "case": "header changed between preprocessing and compile closure refuses",
+      "last_key": "helpers:query_identity-build",
+      "last_stage": "complete",
+      "message": "I refuse changed helper header/source closure.",
+      "type": "AdmissionRefusal"
+    },
+    {
+      "case": "actual compiler version output mismatch blocks helper plans",
+      "last_key": "helpers:compiler-version",
+      "last_stage": "complete",
+      "message": "I refuse a changed actual compiler version report.",
+      "type": "AdmissionRefusal"
+    },
+    {
+      "case": "actual unadmitted local prepare refuses before any helper build",
+      "message": "I refuse a non-Darwin-ARM64 controller host.",
+      "platform_guard_reached": true,
+      "type": "AdmissionRefusal"
+    }
+  ],
+  "exec_origins": [
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/inspect.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/dis.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/opcode.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/collections/abc.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/linecache.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/tokenize.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/token.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/__init__.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/result.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/traceback.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/textwrap.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/util.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/case.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/difflib.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/heapq.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/pprint.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/dataclasses.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/copy.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/suite.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/loader.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/main.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/argparse.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/gettext.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/runner.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/signals.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/unittest/mock.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/__init__.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/base_events.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/concurrent/__init__.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/concurrent/futures/__init__.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/concurrent/futures/_base.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/logging/__init__.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/string.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/socket.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/selectors.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/subprocess.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/locale.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/ssl.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/base64.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/struct.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/constants.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/coroutines.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/events.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/contextvars.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/format_helpers.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/base_futures.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/exceptions.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/base_tasks.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/futures.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/protocols.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/sslproto.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/transports.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/log.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/staggered.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/typing.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/locks.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/mixins.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/tasks.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/timeouts.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/trsock.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/runners.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/queues.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/streams.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/subprocess.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/taskgroups.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/threads.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/unix_events.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/base_subprocess.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/asyncio/selector_events.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/pkgutil.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/shlex.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_protocol.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/verify-exit-origin-binding.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_report.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/macho_image.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/uuid.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/platform.py"
+    },
+    {
+      "category": "trusted-stdlib-generated",
+      "origin": "<string>"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/verify-exit-origin-binding.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/zipfile/__init__.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/zipfile/_path/__init__.py"
+    },
+    {
+      "category": "trusted-stdlib",
+      "origin": "/usr/lib/python3.12/zipfile/_path/glob.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/guard_commands.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/death_sampler.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler_custody.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/forced_sampler.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sampler_custody.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/held_writer.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/detached_identity.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/sample_status.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_build_argv.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_command_deadline.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_capture_policy.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_macho_image.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/macho_image.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_watched_pump.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/verify-exit-origin-binding.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/verify-exit-origin-binding.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_fixture_integration.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_io.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_protocol.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixture_checks.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/identity.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/verify-exit-origin-binding.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_process_pump.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/phase_window.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/verify-exit-origin-binding.py"
+    },
+    {
+      "category": "synthetic-fixture-selector",
+      "origin": "admitted-ci_select_capture_clang.py"
+    },
+    {
+      "category": "sealed-local-source",
+      "origin": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/command-producer-capture-model.py.txt"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-capture-methods-with-modeled-IO>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-spawn-row-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-channel-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-owner-evidence-construction>"
+    },
+    {
+      "category": "sealed-capture-AST-fragment",
+      "origin": "<trusted-finalization-assignment>"
+    }
+  ],
+  "final_signals_match": true,
+  "initial_signals": {
+    "handlers": {
+      "1": "SIG_DFL",
+      "10": "SIG_DFL",
+      "11": "SIG_DFL",
+      "12": "SIG_DFL",
+      "13": "SIG_IGN",
+      "14": "SIG_DFL",
+      "15": "SIG_DFL",
+      "16": "SIG_DFL",
+      "17": "SIG_DFL",
+      "18": "SIG_DFL",
+      "19": "SIG_DFL",
+      "2": "default_int_handler",
+      "20": "SIG_DFL",
+      "21": "SIG_DFL",
+      "22": "SIG_DFL",
+      "23": "SIG_DFL",
+      "24": "SIG_DFL",
+      "25": "SIG_IGN",
+      "26": "SIG_DFL",
+      "27": "SIG_DFL",
+      "28": "SIG_DFL",
+      "29": "SIG_DFL",
+      "3": "SIG_DFL",
+      "30": "SIG_DFL",
+      "31": "SIG_DFL",
+      "34": "SIG_DFL",
+      "35": "SIG_DFL",
+      "36": "SIG_DFL",
+      "37": "SIG_DFL",
+      "38": "SIG_DFL",
+      "39": "SIG_DFL",
+      "4": "SIG_DFL",
+      "40": "SIG_DFL",
+      "41": "SIG_DFL",
+      "42": "SIG_DFL",
+      "43": "SIG_DFL",
+      "44": "SIG_DFL",
+      "45": "SIG_DFL",
+      "46": "SIG_DFL",
+      "47": "SIG_DFL",
+      "48": "SIG_DFL",
+      "49": "SIG_DFL",
+      "5": "SIG_DFL",
+      "50": "SIG_DFL",
+      "51": "SIG_DFL",
+      "52": "SIG_DFL",
+      "53": "SIG_DFL",
+      "54": "SIG_DFL",
+      "55": "SIG_DFL",
+      "56": "SIG_DFL",
+      "57": "SIG_DFL",
+      "58": "SIG_DFL",
+      "59": "SIG_DFL",
+      "6": "SIG_DFL",
+      "60": "SIG_DFL",
+      "61": "SIG_DFL",
+      "62": "SIG_DFL",
+      "63": "SIG_DFL",
+      "64": "SIG_DFL",
+      "7": "SIG_DFL",
+      "8": "SIG_DFL",
+      "9": "SIG_DFL"
+    },
+    "mask": []
+  },
+  "kind": "isolated_current_preparation_data_model",
+  "loaded_sources": [
+    {
+      "alias": "current_preparation_harness",
+      "file": "check_native_controller.py"
+    },
+    {
+      "alias": "native_preparation_controls",
+      "file": "native_controller.py"
+    },
+    {
+      "alias": "native_preparation_product",
+      "file": "product_controller.py"
+    },
+    {
+      "alias": "product_capture_ownership",
+      "file": "controller_owner.py"
+    },
+    {
+      "alias": "standalone_controller_io",
+      "file": "controller_io.py"
+    },
+    {
+      "alias": "controller_fixture_protocol",
+      "file": "fixture_protocol.py"
+    },
+    {
+      "alias": "protocol_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "controller_owned_pump",
+      "file": "process_pump.py"
+    },
+    {
+      "alias": "pump_native_exit_notice",
+      "file": "exit_notice.py"
+    },
+    {
+      "alias": "pump_exit_window",
+      "file": "exit_window.py"
+    },
+    {
+      "alias": "exit_window_product_phase",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "exit_window_design_binding",
+      "file": "verify-exit-origin-binding.py"
+    },
+    {
+      "alias": "owned_capture_publication",
+      "file": "publication.py"
+    },
+    {
+      "alias": "product_capture_report",
+      "file": "sample_report.py"
+    },
+    {
+      "alias": "sample_identity_boundary",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "sample_macho_metadata",
+      "file": "macho_image.py"
+    },
+    {
+      "alias": "macho_identity_boundary",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "product_observer_files",
+      "file": "observer_file.py"
+    },
+    {
+      "alias": "product_sample_status",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "product_exit_binding",
+      "file": "verify-exit-origin-binding.py"
+    },
+    {
+      "alias": "native_preparation_admission",
+      "file": "native_admission.py"
+    },
+    {
+      "alias": "native_source_provider_binding",
+      "file": "provider_binding.py"
+    },
+    {
+      "alias": "native_pinned_guard_commands",
+      "file": "guard_commands.py"
+    },
+    {
+      "alias": "native_death_sampler",
+      "file": "death_sampler.py"
+    },
+    {
+      "alias": "death_control_strict_status",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "negative_sampler_stream_custody",
+      "file": "sampler_custody.py"
+    },
+    {
+      "alias": "native_forced_sampler",
+      "file": "forced_sampler.py"
+    },
+    {
+      "alias": "forced_strict_status",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "forced_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "forced_stream_custody",
+      "file": "sampler_custody.py"
+    },
+    {
+      "alias": "native_held_writer",
+      "file": "held_writer.py"
+    },
+    {
+      "alias": "held_detached_queries",
+      "file": "detached_identity.py"
+    },
+    {
+      "alias": "held_detached_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "held_status_binding",
+      "file": "sample_status.py"
+    },
+    {
+      "alias": "native_dependency_words",
+      "file": "helper_dependencies.py"
+    },
+    {
+      "alias": "native_helper_build_argv",
+      "file": "helper_build_argv.py"
+    },
+    {
+      "alias": "native_helper_command_deadline",
+      "file": "helper_command_deadline.py"
+    },
+    {
+      "alias": "native_helper_capture_policy",
+      "file": "helper_capture_policy.py"
+    },
+    {
+      "alias": "native_preparation_macho_data",
+      "file": "check_macho_image.py"
+    },
+    {
+      "alias": "macho_metadata_boundary",
+      "file": "macho_image.py"
+    },
+    {
+      "alias": "macho_identity_boundary",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "native_preparation_pipe_models",
+      "file": "check_watched_pump.py"
+    },
+    {
+      "alias": "watched_pump_controls",
+      "file": "process_pump.py"
+    },
+    {
+      "alias": "pump_native_exit_notice",
+      "file": "exit_notice.py"
+    },
+    {
+      "alias": "pump_exit_window",
+      "file": "exit_window.py"
+    },
+    {
+      "alias": "exit_window_product_phase",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "exit_window_design_binding",
+      "file": "verify-exit-origin-binding.py"
+    },
+    {
+      "alias": "watched_legacy_simulated_process",
+      "file": "check_process_pump.py"
+    },
+    {
+      "alias": "owned_pipe_pump",
+      "file": "process_pump.py"
+    },
+    {
+      "alias": "pump_native_exit_notice",
+      "file": "exit_notice.py"
+    },
+    {
+      "alias": "pump_exit_window",
+      "file": "exit_window.py"
+    },
+    {
+      "alias": "exit_window_product_phase",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "exit_window_design_binding",
+      "file": "verify-exit-origin-binding.py"
+    },
+    {
+      "alias": "watched_legacy_phase_fixture",
+      "file": "check_phase_window.py"
+    },
+    {
+      "alias": "phase_window",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "native_preparation_fixture_models",
+      "file": "check_owner_fixture_integration.py"
+    },
+    {
+      "alias": "integrated_standalone_owner",
+      "file": "controller_owner.py"
+    },
+    {
+      "alias": "standalone_controller_io",
+      "file": "controller_io.py"
+    },
+    {
+      "alias": "controller_fixture_protocol",
+      "file": "fixture_protocol.py"
+    },
+    {
+      "alias": "protocol_fixture_checks",
+      "file": "fixture_checks.py"
+    },
+    {
+      "alias": "fixture_identity",
+      "file": "identity.py"
+    },
+    {
+      "alias": "identity_phase_boundary",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "controller_owned_pump",
+      "file": "process_pump.py"
+    },
+    {
+      "alias": "pump_native_exit_notice",
+      "file": "exit_notice.py"
+    },
+    {
+      "alias": "pump_exit_window",
+      "file": "exit_window.py"
+    },
+    {
+      "alias": "exit_window_product_phase",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "exit_window_design_binding",
+      "file": "verify-exit-origin-binding.py"
+    },
+    {
+      "alias": "owned_capture_publication",
+      "file": "publication.py"
+    },
+    {
+      "alias": "threadfree_simulated_owner",
+      "file": "check_process_pump.py"
+    },
+    {
+      "alias": "owned_pipe_pump",
+      "file": "process_pump.py"
+    },
+    {
+      "alias": "pump_native_exit_notice",
+      "file": "exit_notice.py"
+    },
+    {
+      "alias": "pump_exit_window",
+      "file": "exit_window.py"
+    },
+    {
+      "alias": "exit_window_product_phase",
+      "file": "phase_window.py"
+    },
+    {
+      "alias": "exit_window_design_binding",
+      "file": "verify-exit-origin-binding.py"
+    },
+    {
+      "alias": "current_preparation_capture_data",
+      "file": "command-producer-capture-model.py.txt"
+    }
+  ],
+  "original": {
+    "C_preprocessing_executed": false,
+    "controls": [
+      {
+        "name": "exclusive restore retains exact bodies and modes",
+        "passed": true
+      },
+      {
+        "name": "restored image and generated index bind independently",
+        "passed": true
+      },
+      {
+        "name": "unchanged restore verifies actual files",
+        "passed": true
+      },
+      {
+        "name": "restore cannot repeat",
+        "passed": true
+      },
+      {
+        "name": "same-byte foreign image refuses before overwrite",
+        "passed": true
+      },
+      {
+        "name": "restore path refuses '/absolute'",
+        "passed": true
+      },
+      {
+        "name": "restore path refuses '../escape'",
+        "passed": true
+      },
+      {
+        "name": "restore path refuses 'bin/../escape'",
+        "passed": true
+      },
+      {
+        "name": "restore path refuses './spelling'",
+        "passed": true
+      },
+      {
+        "name": "restore path refuses 'bin//double'",
+        "passed": true
+      },
+      {
+        "name": "restore path refuses 'bad\\npath'",
+        "passed": true
+      },
+      {
+        "name": "restore path refuses '.'",
+        "passed": true
+      },
+      {
+        "name": "duplicate restore destinations refuse before any write",
+        "passed": true
+      },
+      {
+        "name": "invalid boolean restore mode refuses",
+        "passed": true
+      },
+      {
+        "name": "empty restore body refuses",
+        "passed": true
+      },
+      {
+        "name": "symlink parent refuses without touching foreign file",
+        "passed": true
+      },
+      {
+        "name": "foreign bytes preserved",
+        "passed": true
+      },
+      {
+        "name": "dangling destination refuses",
+        "passed": true
+      },
+      {
+        "name": "parent symlink introduced after planning refuses",
+        "passed": true
+      },
+      {
+        "name": "restored generated index mutation refuses",
+        "passed": true
+      },
+      {
+        "name": "late foreign collision refuses without rollback deletion",
+        "passed": true
+      },
+      {
+        "name": "partial restore exception carries actual owned records and plan",
+        "passed": true
+      },
+      {
+        "name": "partial own output and foreign collision remain reviewable",
+        "passed": true
+      },
+      {
+        "name": "observer custody includes contracts and their approved reviews",
+        "passed": true
+      },
+      {
+        "name": "one fixed-target dependency rule binds actual source and SDK header",
+        "passed": true
+      },
+      {
+        "name": "admitted SDK alias resolves to the same physical header",
+        "passed": true
+      },
+      {
+        "name": "dependency refusal wrong target",
+        "passed": true
+      },
+      {
+        "name": "dependency refusal no source",
+        "passed": true
+      },
+      {
+        "name": "dependency refusal relative header",
+        "passed": true
+      },
+      {
+        "name": "dependency refusal duplicate header",
+        "passed": true
+      },
+      {
+        "name": "dependency refusal variable",
+        "passed": true
+      },
+      {
+        "name": "dependency refusal comment",
+        "passed": true
+      },
+      {
+        "name": "dependency refusal missing LF",
+        "passed": true
+      },
+      {
+        "name": "dependency refusal foreign header",
+        "passed": true
+      },
+      {
+        "name": "selected-tool data model verifies immutable files",
+        "passed": true
+      },
+      {
+        "name": "qualified tool data cannot silently change",
+        "passed": true
+      },
+      {
+        "name": "PATH redirection refuses even when the old selected tool survives",
+        "passed": true
+      },
+      {
+        "name": "actual helper labels pass real owned-pump validation with modeled compiler",
+        "passed": true
+      },
+      {
+        "name": "full real-pump build model creates both final helper records",
+        "passed": true
+      },
+      {
+        "name": "both helper plans produce guarded synthetic Mach-O metadata",
+        "passed": true
+      },
+      {
+        "name": "all build plans use fixed architecture strict flags and dependency output",
+        "passed": true
+      },
+      {
+        "name": "build plans never pass inherited tokens",
+        "passed": true
+      },
+      {
+        "name": "each helper retains complete source/SDK/resource dependency data",
+        "passed": true
+      },
+      {
+        "name": "helper query_identity target bytes match its retained hash",
+        "passed": true
+      },
+      {
+        "name": "helper owned_fixture target bytes match its retained hash",
+        "passed": true
+      },
+      {
+        "name": "all provider inputs and index remain separate retained roles",
+        "passed": true
+      },
+      {
+        "name": "retained selected compiler byte copy matches its admitted digest",
+        "passed": true
+      },
+      {
+        "name": "retained input file ledger verifies real bytes",
+        "passed": true
+      },
+      {
+        "name": "retained role document requires clean exact publication readback",
+        "passed": true
+      },
+      {
+        "name": "header changed between preprocessing and compile closure refuses",
+        "passed": true
+      },
+      {
+        "name": "actual compiler version output mismatch blocks helper plans",
+        "passed": true
+      },
+      {
+        "name": "post-build SDK settings mutation refuses",
+        "passed": true
+      },
+      {
+        "name": "actual unadmitted local prepare refuses before any helper build",
+        "passed": true
+      },
+      {
+        "name": "local refusal invokes no helper build",
+        "passed": true
+      },
+      {
+        "name": "prepare exception retains stage and no-product state",
+        "passed": true
+      },
+      {
+        "name": "mid-prepare failure blocks every helper build",
+        "passed": true
+      },
+      {
+        "name": "provider cohort validates before evaluating the selector",
+        "passed": true
+      },
+      {
+        "name": "restore intent precedes all created-file records",
+        "passed": true
+      },
+      {
+        "name": "mid-prepare failure reports exact active/completed stage",
+        "passed": true
+      },
+      {
+        "name": "mid-prepare propagates partial and nested restore ownership",
+        "passed": true
+      },
+      {
+        "name": "mid-prepare preserves the colliding foreign bytes",
+        "passed": true
+      },
+      {
+        "name": "owned preparatory capture retains exact stdout",
+        "passed": true
+      },
+      {
+        "name": "owned preparatory nonzero command refuses",
+        "passed": true
+      },
+      {
+        "name": "fixture opt-in stores independent exit registration before commands",
+        "passed": true
+      },
+      {
+        "name": "watched fixture protocol still binds finalized owner bytes",
+        "passed": true
+      },
+      {
+        "name": "watched fixture retains native-notice model and later reap",
+        "passed": true
+      }
+    ],
+    "count": 66,
+    "kind": "native_preparation_source_data_models",
+    "native_live_control_executed": false,
+    "native_tools_or_helpers_executed": false,
+    "release_accepted": false,
+    "toolchain_and_build_positive_paths_modeled": true
+  },
+  "original_names": [
+    "exclusive restore retains exact bodies and modes",
+    "restored image and generated index bind independently",
+    "unchanged restore verifies actual files",
+    "restore cannot repeat",
+    "same-byte foreign image refuses before overwrite",
+    "restore path refuses '/absolute'",
+    "restore path refuses '../escape'",
+    "restore path refuses 'bin/../escape'",
+    "restore path refuses './spelling'",
+    "restore path refuses 'bin//double'",
+    "restore path refuses 'bad\\npath'",
+    "restore path refuses '.'",
+    "duplicate restore destinations refuse before any write",
+    "invalid boolean restore mode refuses",
+    "empty restore body refuses",
+    "symlink parent refuses without touching foreign file",
+    "foreign bytes preserved",
+    "dangling destination refuses",
+    "parent symlink introduced after planning refuses",
+    "restored generated index mutation refuses",
+    "late foreign collision refuses without rollback deletion",
+    "partial restore exception carries actual owned records and plan",
+    "partial own output and foreign collision remain reviewable",
+    "observer custody includes contracts and their approved reviews",
+    "one fixed-target dependency rule binds actual source and SDK header",
+    "admitted SDK alias resolves to the same physical header",
+    "dependency refusal wrong target",
+    "dependency refusal no source",
+    "dependency refusal relative header",
+    "dependency refusal duplicate header",
+    "dependency refusal variable",
+    "dependency refusal comment",
+    "dependency refusal missing LF",
+    "dependency refusal foreign header",
+    "selected-tool data model verifies immutable files",
+    "qualified tool data cannot silently change",
+    "PATH redirection refuses even when the old selected tool survives",
+    "actual helper labels pass real owned-pump validation with modeled compiler",
+    "full real-pump build model creates both final helper records",
+    "both helper plans produce guarded synthetic Mach-O metadata",
+    "all build plans use fixed architecture strict flags and dependency output",
+    "build plans never pass inherited tokens",
+    "each helper retains complete source/SDK/resource dependency data",
+    "helper query_identity target bytes match its retained hash",
+    "helper owned_fixture target bytes match its retained hash",
+    "all provider inputs and index remain separate retained roles",
+    "retained selected compiler byte copy matches its admitted digest",
+    "retained input file ledger verifies real bytes",
+    "retained role document requires clean exact publication readback",
+    "header changed between preprocessing and compile closure refuses",
+    "actual compiler version output mismatch blocks helper plans",
+    "post-build SDK settings mutation refuses",
+    "actual unadmitted local prepare refuses before any helper build",
+    "local refusal invokes no helper build",
+    "prepare exception retains stage and no-product state",
+    "mid-prepare failure blocks every helper build",
+    "provider cohort validates before evaluating the selector",
+    "restore intent precedes all created-file records",
+    "mid-prepare failure reports exact active/completed stage",
+    "mid-prepare propagates partial and nested restore ownership",
+    "mid-prepare preserves the colliding foreign bytes",
+    "owned preparatory capture retains exact stdout",
+    "owned preparatory nonzero command refuses",
+    "fixture opt-in stores independent exit registration before commands",
+    "watched fixture protocol still binds finalized owner bytes",
+    "watched fixture retains native-notice model and later reap"
+  ],
+  "release_accepted": false,
+  "runtime": {
+    "isolated": 1,
+    "optimize": 0,
+    "version": "3.12.3"
+  },
+  "source_hashes_unchanged": true,
+  "storage_admission": {
+    "executable": "/usr/bin/python3.12",
+    "executable_bytes": 7845048,
+    "input_bytes": 1652287,
+    "observed_free_bytes": 65330180096,
+    "observed_free_inodes": 15949798,
+    "required_bytes": 105098204,
+    "required_free_inodes": 3008,
+    "safety_factor": 4,
+    "synthetic_allowance": 16777216
+  },
+  "synthetic_selector_compile_hashes": [
+    "71c64cc6b4631b43ed1ca4b956e9448f1d77821797e1537a75c79cff25ff069c"
+  ],
+  "whole_main_approved": false
+}

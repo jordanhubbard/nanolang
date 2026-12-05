@@ -1,0 +1,9 @@
+from pathlib import Path
+import ast,hashlib,importlib.util,json
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive').resolve()
+spec=importlib.util.spec_from_file_location('pure_ast_preservation',b/'check_legacy_preparation_preservation.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+d=json.loads((b/'legacy-preparation-harness-delta.json').read_bytes());raw=(b/'check_native_controller.py').read_bytes();d.update(after=raw.decode(),after_sha256=hashlib.sha256(raw).hexdigest());(b/'legacy-preparation-harness-delta.json').write_text(json.dumps(d,indent=2)+'\n')
+a,c=ast.parse(d['before']),ast.parse(raw)
+rows=m.exact_delta(a,c)
+x=dict(kind='reviewed_exact_full_ast_adapter_edit_whitelist',scope='I allow only these exact before/after AST patterns at these exact structural positions. Every unmatched edit refuses, including original assertions, responders, data, patch contexts and else-raise guards. Added helper bodies are exact reviewed patterns, not arbitrary extensions.',exact_ast_edits=rows,current_api_sites=m.sites(c),eight_ledger_names=['resolution_values','resolution_storage','command_values','command_storage','command_attempts','resource_values','resource_storage','resource_attempts'])
+(b/'legacy-preparation-ast-whitelist.json').write_text(json.dumps(x,indent=2)+'\n');print('exact edits',len(rows),'sites',len(x['current_api_sites']))

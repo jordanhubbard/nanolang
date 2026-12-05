@@ -1,0 +1,12 @@
+{
+  "kind": "reviewed_legacy_preparation_models",
+  "modes": 4,
+  "probe_children": 116,
+  "model_children": 4,
+  "original_controls_per_mode": 66,
+  "input_sha256": "f9ff2e3de770284c373f07245e06e6fcb9ac5b2959236781ed199b8930e77c0f",
+  "no_retries": true,
+  "actual_native": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

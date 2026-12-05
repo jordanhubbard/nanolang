@@ -1,0 +1,11 @@
+{
+  "kind": "audit_and_scratch_filesystem_observation",
+  "observed_at": "2026-12-05T19:26:22.414374+00:00",
+  "worktree_audit_parent": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive",
+  "audit_filesystem": "/dev/nvme0n1p2 ext4 /",
+  "scratch_filesystem": "tmpfs tmpfs /dev/shm",
+  "persistent_free_bytes": 1579605630976,
+  "persistent_free_inodes": 197713444,
+  "correction": "I correct the reviewed plan prose that called the worktree audit directory mounted fleet-volume storage. It is persistent root ext4 on /dev/nvme0n1p2, outside /dev/shm; the fleet volume is separately mounted on /dev/loop26. The approved worktree audit path, source code, append-only0600log design, supervisor independent readback and scratch guards are unchanged. These small review/test artifacts use the authorized existing worktree; large build outputs remain on the fleet volume.",
+  "actual_native": false
+}

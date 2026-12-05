@@ -1,0 +1,52 @@
+from pathlib import Path
+import ast,hashlib,json,subprocess,sys
+r=Path.cwd();b=r/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';d=b/'legacy-preparation-model-runs'
+checks=[]
+def need(value,name):
+ if not value:raise RuntimeError(name)
+ checks.append(name)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+pins=json.loads((b/'legacy-preparation-current-inputs.json').read_bytes())
+for name,row in pins['files'].items():
+ raw=(b/name).read_bytes();need(len(raw)==row['bytes'] and sha(raw)==row['sha256'],'sealed '+name)
+review_name=sys.argv[1]
+review=json.loads((b/(review_name+'-review.json')).read_bytes());iv=json.loads((b/(review_name+'-invocation.json')).read_bytes())
+need(review['structured_output']['verdict']=='approve' and iv['exit_code']==0 and iv['sources_unchanged'] and not iv['timed_out'],'actual implementation approval')
+for name,digest in iv['source_before_sha256'].items():need(sha((r/name).read_bytes())==digest==iv['source_after_sha256'][name],'review unchanged '+name)
+status=json.loads((d/'status.json').read_bytes());need(status['input_sha256']==sha((b/'legacy-preparation-current-inputs.json').read_bytes()),'same input cohort')
+rows=status['rows'];modes=['315','315-O','312','312-O'];need(len(rows)==120,'120 nonrepeated children')
+expected=json.loads((b/'control-tail-315-check_native_controller.stdout.json').read_bytes())['controls'];summaries=[]
+for mode in modes:
+ subset=[v for v in rows if v['mode']==mode];need(len(subset)==30 and len({v['probe'] for v in subset})==30,mode+' exact30 children')
+ for v in subset:
+  log=d/(mode+'-'+v['probe'].replace('.','_')+'.audit.txt');raw=log.read_bytes()
+  need(not v['timed_out'] and v['exit_code']==v['expected_exit_code'] and len(raw)==v['audit_bytes'] and sha(raw)==v['audit_sha256'],mode+' status audit '+v['probe'])
+  need((d/v['stderr']).read_bytes()==b'',mode+' empty stderr '+v['probe'])
+  if v['probe']!='run':
+   label={'enospc':'ENOSPC','signal-pid':'os.kill','signal-group':'os.killpg','trace-replacement':'sys.settrace','profile-replacement':'sys.setprofile','thread-trace-replacement':'threading.settrace','unsealed-code':'unsealed-exec','unsealed-loader':'unsealed-loader','unsealed-import':'unsealed-import','unraisable':'unraisable-error'}.get(v['probe'],v['probe'])
+   need(raw==(label+'\n').encode() and (d/v['stdout']).read_bytes()==b'',mode+' exact hardstop '+v['probe'])
+   continue
+  need(raw==b'',mode+' zero real-run audit')
+  result=json.loads((d/v['stdout']).read_bytes());need(result['original']['controls']==expected and result['original_names']==[c['name']for c in expected] and result['original']['count']==66,mode+' original66 exact')
+  need(result['final_signals_match'] is True and result['source_hashes_unchanged'] is True,mode+' signals and source')
+  need(result['runtime']==dict(version='3.15.2'if mode.startswith('315')else'3.12.3',optimize=int(mode.endswith('-O')),isolated=1),mode+' exact runtime')
+  causes=result['case_causes'];need(len(causes)==3 and all(x['type']=='AdmissionRefusal' for x in causes),mode+' three exact refusal types')
+  need(causes[0]['message']=='I refuse changed helper header/source closure.' and causes[0]['last_stage']=='complete',mode+' header cause stage')
+  need(causes[1]['message']=='I refuse a changed actual compiler version report.' and causes[1]['last_stage']=='complete',mode+' version cause stage')
+  local='I refuse optimized native source admission.'if mode.endswith('-O')else'I refuse a non-Darwin-ARM64 controller host.'
+  need(causes[2]['message']==local and causes[2]['platform_guard_reached']==(not mode.endswith('-O')),mode+' normal optimized distinction')
+  allowed=set(pins['import_files']);need(all(x['file']in allowed for x in result['loaded_sources']),mode+' sealed loader targets')
+  need(set(x['category']for x in result['exec_origins'])<={'sealed-local-source','sealed-launcher','trusted-frozen-interpreter','trusted-stdlib','trusted-stdlib-generated','sealed-capture-AST-fragment','synthetic-fixture-selector'},mode+' explicit exec origin categories')
+  need(all(result[k] is False for k in ('actual_native_tools','actual_product','whole_main_approved','release_accepted')),mode+' bounded scope')
+  storage=result['storage_admission'];need(storage['required_bytes']==max(8192,4*(storage['input_bytes']+storage['executable_bytes']+16*1024**2)) and storage['observed_free_bytes']>=storage['required_bytes'] and storage['observed_free_inodes']>storage['required_free_inodes'],mode+' storage admission')
+  extra=result['adapter_checks'];need('independent completed ten-command contract'in extra and all('precise independent adapter mutation '+label in extra for label in ('keys','identity','publication')),mode+' current shape identity publication negatives')
+  need(all('precise adapter precondition '+label in extra for label in ('non-dict','reused','bool seconds','zero seconds','over seconds')),mode+' adapter precondition controls')
+  required={'eight fresh distinct ledgers','ledger maps never reused','installed command signature command','installed command signature changed_header','installed command signature changed_version','exact synthetic custody and storage identity','exact synthetic owned-command return','capture model binds sealed current serializer source','synthetic compiler channels are bytes','synthetic manifest binds caller identity','synthetic stream binds stdout','synthetic stream binds stderr'}
+  need(required<=set(extra) and len(extra)==172 and len(set(extra))==21,mode+' all adapter names and172 assertions')
+
+  summaries.append(dict(mode=mode,original_controls=66,adapter_assertions=len(extra),unique_adapter_assertions=len(set(extra)),source_loads=len(result['loaded_sources']),exec_origins=len(result['exec_origins']),selector_compile_hashes=result['synthetic_selector_compile_hashes'],case_causes=causes,audit_bytes=0,signals_restored=True))
+old=subprocess.check_output(['git','show','bce85e80c8cc04dc8c2e5c5f8f3f68671a465d63:'+str((b/'check_native_controller.py').relative_to(r))])
+need(old==(b/'legacy-preparation-before.check_native_controller.py.txt').read_bytes(),'original fixture matches pushed Git anchor')
+need(sha((r/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc','protected Puck owner source unchanged')
+value=dict(kind='independent_legacy_preparation_model_readback',checks=len(checks),check_names=checks,modes=summaries,source_files=len(pins['files']),probe_children=116,model_children=4,implementation_review=review_name,no_retries=True,actual_native=False,whole_main_approved=False,release_accepted=False)
+(b/'legacy-preparation-independent-readback.json').write_text(json.dumps(value,indent=2)+'\n');print(json.dumps({k:v for k,v in value.items()if k not in ('check_names','modes')},indent=2));print(json.dumps(summaries,indent=2))
