@@ -1,0 +1,1224 @@
+{
+  "kind": "current_exact_head_GitGuardian_inventory",
+  "captured_from": "2026-12-05T06:27:27.135239+00:00",
+  "captured_through": "2026-12-05T06:27:32.340429+00:00",
+  "repository": "jordanhubbard/nanolang",
+  "open_prs": 44,
+  "stable_open_PR_heads_before_after": true,
+  "conclusions": {
+    "success": 28,
+    "neutral": 8,
+    "failure": 8
+  },
+  "explicit_oversized_skip_PRs": [
+    1330,
+    1297,
+    1176,
+    1168,
+    1126,
+    1052,
+    1040,
+    1035
+  ],
+  "prs": [
+    {
+      "number": 1344,
+      "head": "ee67213b94c5f0b242aec5b2c84a6454f10a4c88",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1344",
+      "check_query_sha256": "572b8272cf974fff070433cdcbc4a32ae21efe3728614eed4e3271cf510aeb09",
+      "checks": [
+        {
+          "id": 144882353270,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "ee67213b94c5f0b242aec5b2c84a6454f10a4c88",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/144882353270",
+          "started_at": "2026-12-04T07:01:34Z",
+          "completed_at": "2026-12-04T07:01:36Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 60,
+          "output_text_bytes": 536,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "f9de136517bc9fd12a7b29be0d61f4576dac8a6f5dca943c5869cfc160f08cb6",
+          "output_text_sha256": "e04a9f58943239f9a381f7c42bcf47d1632e91afbb91efdd9f54def8c4e95997",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1338,
+      "head": "c7141aa8ac91570e3668bea19d3d8f69bed5a78a",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1338",
+      "check_query_sha256": "ac9c29d0c7550045916c2587292a91d4f047780e661b78fb05bb26f63f354054",
+      "checks": [
+        {
+          "id": 144773548416,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "c7141aa8ac91570e3668bea19d3d8f69bed5a78a",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/144773548416",
+          "started_at": "2026-12-04T02:38:05Z",
+          "completed_at": "2026-12-04T02:38:09Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 60,
+          "output_text_bytes": 534,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "32b89d844f9a99faa4bde23fe57933981b734756c5956f554925b5355ec8a95b",
+          "output_text_sha256": "7f877a8d15b1d1beea0406a493a49a461c8fe1fd51033a271b9a7ac978d9b43b",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1336,
+      "head": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1336",
+      "check_query_sha256": "7994f88c37ce71280e3ac694856c23d5b72d436f7be048ea82852376244beb15",
+      "checks": [
+        {
+          "id": 144486536708,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/144486536708",
+          "started_at": "2026-12-03T18:15:25Z",
+          "completed_at": "2026-12-03T18:15:26Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 531,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "054c9e7518ad01a64a2492d77f8d69b45c54bc1ed8d1f245c9db0da23dd48cd5",
+          "output_text_sha256": "483746591652857cfe66e371085eedb531280192e8ae3cae91e8f953e160b6ae",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1331,
+      "head": "4f9d3994785e5f86298211ba5fc2f0d6cd3e28fb",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1331",
+      "check_query_sha256": "1c2f3d01123439e7af8e38d190f0858f8ef2836ca1149a7224682e1b603b52f4",
+      "checks": [
+        {
+          "id": 144562443916,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "4f9d3994785e5f86298211ba5fc2f0d6cd3e28fb",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/144562443916",
+          "started_at": "2026-12-03T20:08:48Z",
+          "completed_at": "2026-12-03T20:08:49Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 60,
+          "output_text_bytes": 533,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "c0521742f4b54b49a1bdb99097f2ccb2fc86799c6c389ee4e62938a945522622",
+          "output_text_sha256": "03793cd42c0d89d6858b690401674f1ac3ac5a890b02f3b604106b8ad1a17824",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1330,
+      "head": "95e13b7962f7daf619a637ac060d21f222baa65c",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1330",
+      "check_query_sha256": "dd8caee7f859cd9cd6235b174d70fc9da938b101d0408c408b14dcb7cc13ef53",
+      "checks": [
+        {
+          "id": 144782642472,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "95e13b7962f7daf619a637ac060d21f222baa65c",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/144782642472",
+          "started_at": "2026-12-04T02:59:44Z",
+          "completed_at": "2026-12-04T02:59:47Z",
+          "oversized_scan_explicitly_skipped": true,
+          "output_title_bytes": 43,
+          "output_summary_bytes": 205,
+          "output_text_bytes": 381,
+          "output_title_sha256": "eef71f81cc0188f47d777cdefaea83182e04a93a40950464b7152c6806b7cad3",
+          "output_summary_sha256": "8352a9ab8f338e9907f8b4b4b4c2ea9f04fd1e7f3d67159699369704930bded6",
+          "output_text_sha256": "7428088ede92218bab115c2da92e30503f8ef3f9536f276f84d5b8e5a7af0ff8",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1329,
+      "head": "a41113f04b02f658f866770323f91ae24994de39",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1329",
+      "check_query_sha256": "708ff2fdd472852d0b401490529a1fe073650cb5f668b52059b2b035a0fbafc4",
+      "checks": [
+        {
+          "id": 144029276285,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "a41113f04b02f658f866770323f91ae24994de39",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/144029276285",
+          "started_at": "2026-12-03T05:14:09Z",
+          "completed_at": "2026-12-03T05:14:09Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 538,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "47885d8b7de0465b6ea3d7f4bc2623a61cd912a3e1ecdd6bdad0ce754f40a7bc",
+          "output_text_sha256": "542fd8bb3c01f5df48392a626c865000dda54b51547a39f43c46e1ec6826895c",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1328,
+      "head": "f1abb20cf5012a585485f98a5de9e31db268d243",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1328",
+      "check_query_sha256": "9a617a3220c85d216606516ed10af962363553fa5efd46cd56b287be38964895",
+      "checks": [
+        {
+          "id": 144016055795,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "f1abb20cf5012a585485f98a5de9e31db268d243",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/144016055795",
+          "started_at": "2026-12-03T04:41:49Z",
+          "completed_at": "2026-12-03T04:41:50Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 538,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "47885d8b7de0465b6ea3d7f4bc2623a61cd912a3e1ecdd6bdad0ce754f40a7bc",
+          "output_text_sha256": "ab164541c89b623536353200490b701926a6fa9b25de68620e69252265853821",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1325,
+      "head": "5cc975383194a87e8c5ffd660c1195cf45b29121",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1325",
+      "check_query_sha256": "cece8b5b023de0ef5ba1bed5740e229183d23a13a334deb1ce15617712b272e1",
+      "checks": [
+        {
+          "id": 143931126417,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "5cc975383194a87e8c5ffd660c1195cf45b29121",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143931126417",
+          "started_at": "2026-12-03T01:27:55Z",
+          "completed_at": "2026-12-03T01:27:56Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 60,
+          "output_text_bytes": 542,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "144932894fc9989bb376c7f21c90b19c67e3be94ea2e1220b26c908986d6424a",
+          "output_text_sha256": "aad65022d1b64bc34266ad734e5b98916b6abd4f0c875e1db5a338c7dee9aa73",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1324,
+      "head": "a65bc2be65543cced0294fe9baacf565a0cde025",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1324",
+      "check_query_sha256": "b78c945f25dd77bd04dfecf206037208264599bd334b2b0b9f6d51e55b0d716e",
+      "checks": [
+        {
+          "id": 143791805444,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "a65bc2be65543cced0294fe9baacf565a0cde025",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143791805444",
+          "started_at": "2026-12-02T21:17:47Z",
+          "completed_at": "2026-12-02T21:17:48Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 530,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "c303503219a3b50898a3e701c78e9cc2fa8fd24aac1a2b67a54fb96fdb0b8a30",
+          "output_text_sha256": "535c5b3c6d0ec84d99ca44a33add818899b68b7f9c92f1bc7be64be04accc3cf",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1323,
+      "head": "8a0f8841d7d8061ab41f0afbcc31554e27163b6d",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1323",
+      "check_query_sha256": "f68b21531f5ef6e41160925c1af863cacbbfbe48c0a28cec85662fbe725a9f76",
+      "checks": [
+        {
+          "id": 143741633199,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "8a0f8841d7d8061ab41f0afbcc31554e27163b6d",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143741633199",
+          "started_at": "2026-12-02T20:03:52Z",
+          "completed_at": "2026-12-02T20:03:53Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 536,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "a466082cd11dcd0d54491077dd253336e7546d1ac78d18ef6051478519c911da",
+          "output_text_sha256": "55ef40eadc956fd863ebd4bf93bed4265dcc8bdd033aa98ddded0a773969b7e0",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1319,
+      "head": "2332535accb3f5149c068d2c90af26dc8ad156ce",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1319",
+      "check_query_sha256": "23490055bfec2f244a37a017c1fd55de414e7a793bb0c65fc3aeaa24b23d4016",
+      "checks": [
+        {
+          "id": 143288429850,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "2332535accb3f5149c068d2c90af26dc8ad156ce",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143288429850",
+          "started_at": "2026-12-02T07:15:42Z",
+          "completed_at": "2026-12-02T07:15:44Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 60,
+          "output_text_bytes": 534,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "79d0eece42e6e3a9cc039b8147aae33059d7d7b0f94ff6f78d25b0f22b1d4f94",
+          "output_text_sha256": "f9fdeea987f58c0b71418b31e844ada3477c1288b975a8391699dbc4a6e6eda7",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1317,
+      "head": "9ac9a8ca77d9fab0584608fa38873c534bfef65c",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1317",
+      "check_query_sha256": "1e78aff2542567104568832b713ef89f59df099b1c38e3293d8b7050e19c48ef",
+      "checks": [
+        {
+          "id": 143186363849,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "9ac9a8ca77d9fab0584608fa38873c534bfef65c",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143186363849",
+          "started_at": "2026-12-02T03:12:01Z",
+          "completed_at": "2026-12-02T03:12:08Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 535,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "054c9e7518ad01a64a2492d77f8d69b45c54bc1ed8d1f245c9db0da23dd48cd5",
+          "output_text_sha256": "9d81bc563c1969773bfc1b77c7381ed90a3e04b7b175585acb9a2eeb14b263d7",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1315,
+      "head": "30996ea94e04c442c24dacbaf59fd5d668a5c790",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1315",
+      "check_query_sha256": "f2b09a0b4e898efb7cdd4c478633efabe15f90ca8731c4b9f57801a7fdb5822f",
+      "checks": [
+        {
+          "id": 143173707999,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "30996ea94e04c442c24dacbaf59fd5d668a5c790",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143173707999",
+          "started_at": "2026-12-02T02:42:26Z",
+          "completed_at": "2026-12-02T02:42:26Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 536,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "915f3018382b4c0bb85badccf0d5bf9e96ef147f10ae6645c652bdacc10fd330",
+          "output_text_sha256": "43551ffc9299e6d9856743131b56cd0671a4ec9b0a4b669feba5132cc2985a84",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1314,
+      "head": "01cdb33ce37c0924bb17799b13bf53e3513b451c",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1314",
+      "check_query_sha256": "91dd5360b8cb7e297a080e3eab6e1a5c44de3904623d2a66061e195e32ece115",
+      "checks": [
+        {
+          "id": 143169425064,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "01cdb33ce37c0924bb17799b13bf53e3513b451c",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143169425064",
+          "started_at": "2026-12-02T02:32:10Z",
+          "completed_at": "2026-12-02T02:32:11Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 533,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "054c9e7518ad01a64a2492d77f8d69b45c54bc1ed8d1f245c9db0da23dd48cd5",
+          "output_text_sha256": "6eb597de772a3d903fb23612e5de0913cc99a4fc7da0620b1eb4508b67051be2",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1313,
+      "head": "a56be401b4249c1e3cea76e81a2b124b564c2e45",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1313",
+      "check_query_sha256": "b9ce68f5feddd09d872160aebb0b2339d19dbec35eca11e218aac5d444beb419",
+      "checks": [
+        {
+          "id": 143163216572,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "a56be401b4249c1e3cea76e81a2b124b564c2e45",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143163216572",
+          "started_at": "2026-12-02T02:17:52Z",
+          "completed_at": "2026-12-02T02:18:25Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 532,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "915f3018382b4c0bb85badccf0d5bf9e96ef147f10ae6645c652bdacc10fd330",
+          "output_text_sha256": "efc77da13d7678845dd46291b702c39511c09bec503707f2753b07ef49335c1e",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1312,
+      "head": "b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1312",
+      "check_query_sha256": "dcca6e490fcf2640a93b06b3b1ceb43f9e7a14a9e3f7ed837c8f6a08036d467f",
+      "checks": [
+        {
+          "id": 143143531316,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143143531316",
+          "started_at": "2026-12-02T01:33:42Z",
+          "completed_at": "2026-12-02T01:33:43Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 57,
+          "output_text_bytes": 529,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "e9e156ebd2432dce4ba3ddf77062870aacabfc57c7b504b16ed30414aa58efd5",
+          "output_text_sha256": "6bbad4f9effe5e19fa45723caba7e14e2060d69ca43ecf22d0d0ad0a245efa29",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1311,
+      "head": "c0c1fffd087d08601dfd44f36a281fe369cd3856",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1311",
+      "check_query_sha256": "5fd45a6431de2e1454ce2413d7f39d782b42dec0afe4614ded0be1bc12453630",
+      "checks": [
+        {
+          "id": 143138807838,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "c0c1fffd087d08601dfd44f36a281fe369cd3856",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143138807838",
+          "started_at": "2026-12-02T01:23:29Z",
+          "completed_at": "2026-12-02T01:23:31Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 531,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "054c9e7518ad01a64a2492d77f8d69b45c54bc1ed8d1f245c9db0da23dd48cd5",
+          "output_text_sha256": "91a76a9be2d3e81b2c37f5cd6bd78a2833bdf13887255fe3f8a37c086cd5766e",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1310,
+      "head": "428f6a2d1c347e1c696230da3ea71895ff64e744",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1310",
+      "check_query_sha256": "ba74a961f0c7394ac747d1781ff62b5fd12d3deb3c9ba636a3afcfba8665715d",
+      "checks": [
+        {
+          "id": 143084170217,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "428f6a2d1c347e1c696230da3ea71895ff64e744",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143084170217",
+          "started_at": "2026-12-01T23:34:05Z",
+          "completed_at": "2026-12-01T23:34:05Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 535,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "054c9e7518ad01a64a2492d77f8d69b45c54bc1ed8d1f245c9db0da23dd48cd5",
+          "output_text_sha256": "5f0460ac52776184e3d7dcbc92a2b37187616497512c04b2aa861a5ca8e0db2d",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1309,
+      "head": "c1ae09557e03dc9b58d86bc7d7378d7597f5ff7f",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1309",
+      "check_query_sha256": "b042b0ad77d610b353fc6e3df1576972499542e1c16487186d6251ab7301ed10",
+      "checks": [
+        {
+          "id": 143030359429,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "c1ae09557e03dc9b58d86bc7d7378d7597f5ff7f",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143030359429",
+          "started_at": "2026-12-01T22:03:34Z",
+          "completed_at": "2026-12-01T22:04:07Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 57,
+          "output_text_bytes": 541,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "e9e156ebd2432dce4ba3ddf77062870aacabfc57c7b504b16ed30414aa58efd5",
+          "output_text_sha256": "f2e3c30c514c10b83e5433b12668d1197a47dc8dc73f21528c791aad456d6ca4",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1308,
+      "head": "f895a8f9368c0ead738c15dc8fd63106d0fd6370",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1308",
+      "check_query_sha256": "a6232fd26538e148a38023fe5fa50529e406219a9154fb8e1eac7fcbb7c472ec",
+      "checks": [
+        {
+          "id": 143021023774,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "f895a8f9368c0ead738c15dc8fd63106d0fd6370",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/143021023774",
+          "started_at": "2026-12-01T21:49:01Z",
+          "completed_at": "2026-12-01T21:49:03Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 57,
+          "output_text_bytes": 539,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "e9e156ebd2432dce4ba3ddf77062870aacabfc57c7b504b16ed30414aa58efd5",
+          "output_text_sha256": "27aae64788f09a8f3973f6569cd7bb6384119d981e5b15683fd8a31d8f5f981d",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1307,
+      "head": "8470eb88ad0fbfeb35971c29b073de2eb4eb4035",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1307",
+      "check_query_sha256": "aaf25a72bb349782333b392f3ccb84f539a777f05ccd7f3dcfafc6a302a1f814",
+      "checks": [
+        {
+          "id": 142959638635,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "8470eb88ad0fbfeb35971c29b073de2eb4eb4035",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/142959638635",
+          "started_at": "2026-12-01T20:16:58Z",
+          "completed_at": "2026-12-01T20:16:59Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 57,
+          "output_text_bytes": 533,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "e9e156ebd2432dce4ba3ddf77062870aacabfc57c7b504b16ed30414aa58efd5",
+          "output_text_sha256": "95d9f5f579d15bd8a03d384bf5f0a160999e15bd3c46f2ad45dc6244836233b4",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1305,
+      "head": "b3ee980983bb1f3e0a2a36587be887143c73eec9",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1305",
+      "check_query_sha256": "553e49154b6ba878469e37b7120a80b5df0df7db545208216677e21164474972",
+      "checks": [
+        {
+          "id": 142949680025,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "b3ee980983bb1f3e0a2a36587be887143c73eec9",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/142949680025",
+          "started_at": "2026-12-01T20:02:23Z",
+          "completed_at": "2026-12-01T20:02:24Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 57,
+          "output_text_bytes": 532,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "e9e156ebd2432dce4ba3ddf77062870aacabfc57c7b504b16ed30414aa58efd5",
+          "output_text_sha256": "1d5abc6fef62317e3abf2b7cd96ee6927f6610b59604159122f1313acd567bcd",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1304,
+      "head": "d9ee0eff698bdb7795219c756e7c33ea07089216",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1304",
+      "check_query_sha256": "c76e0e4ee94cac62f5f742d1eef410365948bfca02fefa023f48e8884a2e12bd",
+      "checks": [
+        {
+          "id": 142872075231,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "d9ee0eff698bdb7795219c756e7c33ea07089216",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/142872075231",
+          "started_at": "2026-12-01T18:09:59Z",
+          "completed_at": "2026-12-01T18:10:00Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 57,
+          "output_text_bytes": 534,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "e9e156ebd2432dce4ba3ddf77062870aacabfc57c7b504b16ed30414aa58efd5",
+          "output_text_sha256": "be9c2f76b6fa339e81062062c3b7c872984024af39e6edcdd05a1c62941935da",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1302,
+      "head": "77cd8090f95e00bc8327f42064f928cc1484e36d",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1302",
+      "check_query_sha256": "cd9cb9c6d63ab3313e323ffc9384b72f57bf7304acd98a91aff3c13a7f1015d8",
+      "checks": [
+        {
+          "id": 142859993308,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "77cd8090f95e00bc8327f42064f928cc1484e36d",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/142859993308",
+          "started_at": "2026-12-01T17:52:20Z",
+          "completed_at": "2026-12-01T17:52:20Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 57,
+          "output_text_bytes": 538,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "e9e156ebd2432dce4ba3ddf77062870aacabfc57c7b504b16ed30414aa58efd5",
+          "output_text_sha256": "2973952eb53faa4e5fc2b225eb4cd50a04fc07458a54eaba136791b3e3620fb4",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1301,
+      "head": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1301",
+      "check_query_sha256": "65d7a509824570ca0c2155d1fd8db42418e84646accd7c537490ce6db4137e09",
+      "checks": [
+        {
+          "id": 142733025415,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/142733025415",
+          "started_at": "2026-12-01T14:55:31Z",
+          "completed_at": "2026-12-01T14:58:02Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 20,
+          "output_summary_bytes": 171,
+          "output_text_bytes": 5044,
+          "output_title_sha256": "857e1e1e43bbb19bda85c62c7085b9b0003913e33d92b3ffef5bd453f6f36b5e",
+          "output_summary_sha256": "cd463a7607738ba6da171cf14e690f1d78a7619c1d4729d3d25a446a7c88da58",
+          "output_text_sha256": "ff925e529c63f2f84a0e1f3a54913381ad4a119bbb7c331219f18a934e36971f",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1300,
+      "head": "0ca18774a99b2806d85596d9f73847c890d0dcc3",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1300",
+      "check_query_sha256": "de8ffb8a161d911d9c3f890ffd9ffa58b4f9da79ce8e3c56d2fc1c4da86742b7",
+      "checks": [
+        {
+          "id": 142699345447,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "0ca18774a99b2806d85596d9f73847c890d0dcc3",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/142699345447",
+          "started_at": "2026-12-01T14:06:17Z",
+          "completed_at": "2026-12-01T14:07:13Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 538,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "054c9e7518ad01a64a2492d77f8d69b45c54bc1ed8d1f245c9db0da23dd48cd5",
+          "output_text_sha256": "23f455d11db03f19dd616711571daf94727c1be44def7465f9f93362008daf1c",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1299,
+      "head": "44f108bfffcaa52ae572479be900722125913a55",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1299",
+      "check_query_sha256": "74ae7c7f7afd36b9888e83a17f8a45bc1f5a6286575118084838a4b7b96e8a8d",
+      "checks": [
+        {
+          "id": 142668025155,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "44f108bfffcaa52ae572479be900722125913a55",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/142668025155",
+          "started_at": "2026-12-01T13:17:18Z",
+          "completed_at": "2026-12-01T13:17:20Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 20,
+          "output_summary_bytes": 171,
+          "output_text_bytes": 5021,
+          "output_title_sha256": "857e1e1e43bbb19bda85c62c7085b9b0003913e33d92b3ffef5bd453f6f36b5e",
+          "output_summary_sha256": "cd463a7607738ba6da171cf14e690f1d78a7619c1d4729d3d25a446a7c88da58",
+          "output_text_sha256": "52958c4e7f8c375661a74b10f58b4e7a7984d29a64ae12426503ad8e52767e51",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1297,
+      "head": "5be26e7477bbca021c9d37b459a835bf267773c5",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1297",
+      "check_query_sha256": "a1a645e36ab85de4b177d8fb50c27cebfc4d39368923d9b9eb4279fdc7261c49",
+      "checks": [
+        {
+          "id": 142639174604,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "5be26e7477bbca021c9d37b459a835bf267773c5",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/142639174604",
+          "started_at": "2026-12-01T12:28:51Z",
+          "completed_at": "2026-12-01T12:28:56Z",
+          "oversized_scan_explicitly_skipped": true,
+          "output_title_bytes": 43,
+          "output_summary_bytes": 205,
+          "output_text_bytes": 381,
+          "output_title_sha256": "eef71f81cc0188f47d777cdefaea83182e04a93a40950464b7152c6806b7cad3",
+          "output_summary_sha256": "8352a9ab8f338e9907f8b4b4b4c2ea9f04fd1e7f3d67159699369704930bded6",
+          "output_text_sha256": "7428088ede92218bab115c2da92e30503f8ef3f9536f276f84d5b8e5a7af0ff8",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1176,
+      "head": "e07b984a75d36e1401b29b02d5d310e0a1b10e98",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1176",
+      "check_query_sha256": "17fd03d960063667153ff1d2b814d244a2eff14fee6071f8451e549c6c19d59b",
+      "checks": [
+        {
+          "id": 137530003615,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "e07b984a75d36e1401b29b02d5d310e0a1b10e98",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/137530003615",
+          "started_at": "2026-11-23T06:42:11Z",
+          "completed_at": "2026-11-23T06:42:13Z",
+          "oversized_scan_explicitly_skipped": true,
+          "output_title_bytes": 43,
+          "output_summary_bytes": 205,
+          "output_text_bytes": 381,
+          "output_title_sha256": "eef71f81cc0188f47d777cdefaea83182e04a93a40950464b7152c6806b7cad3",
+          "output_summary_sha256": "8352a9ab8f338e9907f8b4b4b4c2ea9f04fd1e7f3d67159699369704930bded6",
+          "output_text_sha256": "7428088ede92218bab115c2da92e30503f8ef3f9536f276f84d5b8e5a7af0ff8",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1168,
+      "head": "17eb29a50bcde959a9d0d7186d32d7db6d72f6c0",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1168",
+      "check_query_sha256": "67e4d0d8ee25ac2c5d2649009ea8c2ac40065e90250c604777efc697a504044e",
+      "checks": [
+        {
+          "id": 141931388272,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "17eb29a50bcde959a9d0d7186d32d7db6d72f6c0",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/141931388272",
+          "started_at": "2026-11-30T14:45:59Z",
+          "completed_at": "2026-11-30T14:46:01Z",
+          "oversized_scan_explicitly_skipped": true,
+          "output_title_bytes": 43,
+          "output_summary_bytes": 205,
+          "output_text_bytes": 381,
+          "output_title_sha256": "eef71f81cc0188f47d777cdefaea83182e04a93a40950464b7152c6806b7cad3",
+          "output_summary_sha256": "8352a9ab8f338e9907f8b4b4b4c2ea9f04fd1e7f3d67159699369704930bded6",
+          "output_text_sha256": "7428088ede92218bab115c2da92e30503f8ef3f9536f276f84d5b8e5a7af0ff8",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1144,
+      "head": "74644c29fb62b54fc3b1b519cfa91144cec0caaa",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1144",
+      "check_query_sha256": "63457f7b8a928908a0a43b95e2e8ae2a61ef445c021fb4e80a88a1691b39b3f1",
+      "checks": [
+        {
+          "id": 136945768591,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "74644c29fb62b54fc3b1b519cfa91144cec0caaa",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/136945768591",
+          "started_at": "2026-11-21T18:42:54Z",
+          "completed_at": "2026-11-21T18:42:57Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 60,
+          "output_text_bytes": 509,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "3f8763b6fdaa84c819940aeeab5d7d2f63210753e664a845b4867e93a25ca3d4",
+          "output_text_sha256": "12e654cd9b4f4f00808c77154ce280052763380a3c5a56ae5810a41a6c222e0d",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1143,
+      "head": "02a4f6501f724c9b2b7df964fa347c8af1b7a60e",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1143",
+      "check_query_sha256": "5fd8e84e6f19566f99ca7045e0aa29cb1ddd84b0403fd08d173edb681367cca9",
+      "checks": [
+        {
+          "id": 136400050969,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "02a4f6501f724c9b2b7df964fa347c8af1b7a60e",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/136400050969",
+          "started_at": "2026-11-20T15:58:40Z",
+          "completed_at": "2026-11-20T15:58:41Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 507,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "054c9e7518ad01a64a2492d77f8d69b45c54bc1ed8d1f245c9db0da23dd48cd5",
+          "output_text_sha256": "11a37fc6d44bc282a239b48c79f6d57d827a21df071d7fa21c6254f091f822a5",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1141,
+      "head": "3405117b9a9d62fb84db3cb6da03d3a7b4a29d9b",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1141",
+      "check_query_sha256": "b3e3b67f4c92ed4b675d1ad7842bfeca06ccfaf949eaf30c981f5ab8adfe1990",
+      "checks": [
+        {
+          "id": 129140872337,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "3405117b9a9d62fb84db3cb6da03d3a7b4a29d9b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/129140872337",
+          "started_at": "2026-11-09T11:45:23Z",
+          "completed_at": "2026-11-09T11:45:37Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 59,
+          "output_text_bytes": 506,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "94d003c6f680e029f829dfe9b48c0ae88b7f851daeb2cd4a0bcfbde9e3d43436",
+          "output_text_sha256": "c26b16046a2a097514c70fc2b1b5ce4215309dfa6931b57e6d01f2c354a4b31e",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1132,
+      "head": "391ddafa0b3ffb7bf0ab5a97e950d737896b04c7",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1132",
+      "check_query_sha256": "6ca846dbde7fe558ea6c8733c1d1529ae4914ff35f1666b3fa1a2ecff7b1b9e8",
+      "checks": [
+        {
+          "id": 129110952892,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "391ddafa0b3ffb7bf0ab5a97e950d737896b04c7",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/129110952892",
+          "started_at": "2026-11-09T10:41:21Z",
+          "completed_at": "2026-11-09T10:41:24Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 20,
+          "output_summary_bytes": 174,
+          "output_text_bytes": 3548,
+          "output_title_sha256": "56d52d4291c864fb509f830d7793df3a3705fbc93b72d1d7f133293854457222",
+          "output_summary_sha256": "cd128e90b785c51062c94795d025e7a0a2ae7e89c3c3a73799efd4f03c2b2cc0",
+          "output_text_sha256": "102a85758a95c37549042dabf0710ce9e3d66804951d4a7785e80c67a5f03203",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1126,
+      "head": "cc77b2d41a5189b712bb29d4d3cf5f818e94fa63",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1126",
+      "check_query_sha256": "45ba279df3954ebf5665631eb41e6db50ce84443b9f70397335c71fff76c248a",
+      "checks": [
+        {
+          "id": 129010039054,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "cc77b2d41a5189b712bb29d4d3cf5f818e94fa63",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/129010039054",
+          "started_at": "2026-11-09T06:12:15Z",
+          "completed_at": "2026-11-09T06:12:16Z",
+          "oversized_scan_explicitly_skipped": true,
+          "output_title_bytes": 43,
+          "output_summary_bytes": 205,
+          "output_text_bytes": 381,
+          "output_title_sha256": "eef71f81cc0188f47d777cdefaea83182e04a93a40950464b7152c6806b7cad3",
+          "output_summary_sha256": "8352a9ab8f338e9907f8b4b4b4c2ea9f04fd1e7f3d67159699369704930bded6",
+          "output_text_sha256": "7428088ede92218bab115c2da92e30503f8ef3f9536f276f84d5b8e5a7af0ff8",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1124,
+      "head": "48016fec4bc56daffa2d90a60de36399c4f9b453",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1124",
+      "check_query_sha256": "9c8178887a96d4c0a91adf522ebad93beab7828c20b4d5d6886bac77e24adc51",
+      "checks": [
+        {
+          "id": 128945088175,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "48016fec4bc56daffa2d90a60de36399c4f9b453",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/128945088175",
+          "started_at": "2026-11-09T02:22:50Z",
+          "completed_at": "2026-11-09T02:22:53Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 20,
+          "output_summary_bytes": 174,
+          "output_text_bytes": 4881,
+          "output_title_sha256": "857e1e1e43bbb19bda85c62c7085b9b0003913e33d92b3ffef5bd453f6f36b5e",
+          "output_summary_sha256": "624fa43635ead696df4c55875c9e4808933146dd8b3e94ca9b0ce4d928765c76",
+          "output_text_sha256": "05341b9c50bdc0d295f307f5b289ad92a46147bfe4ff00d306456682fb848039",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1122,
+      "head": "d896dff6b33eea74f0739a9337562559b95dcee7",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1122",
+      "check_query_sha256": "a77e6b1d6c6820095167be6ef088eed8bf0511c6cb729c86e5380438ce5ad9c4",
+      "checks": [
+        {
+          "id": 128966401811,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "d896dff6b33eea74f0739a9337562559b95dcee7",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/128966401811",
+          "started_at": "2026-11-09T03:38:23Z",
+          "completed_at": "2026-11-09T03:38:24Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 19,
+          "output_summary_bytes": 173,
+          "output_text_bytes": 2651,
+          "output_title_sha256": "4abdffb7807005256f423860e7f10798ab2a1ec9326e1cc781ca0f4edffecd4e",
+          "output_summary_sha256": "fdb418b83eee0bb02973d07000e00fd28b9d3c047cecd5f34089de463f4c8bfb",
+          "output_text_sha256": "936168641258b8b4d18049b200ab3943afd997e55337af4a0426cf4de8259532",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1120,
+      "head": "ce338d09913074f19aa9bf95bce061b528eb2fd0",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1120",
+      "check_query_sha256": "f7b01076be1ef5a6b8590485f244bc216799afeedd28a83fe6a9873425aaf5e4",
+      "checks": [
+        {
+          "id": 128922135718,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "ce338d09913074f19aa9bf95bce061b528eb2fd0",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/128922135718",
+          "started_at": "2026-11-09T00:59:00Z",
+          "completed_at": "2026-11-09T00:59:04Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 19,
+          "output_summary_bytes": 172,
+          "output_text_bytes": 2652,
+          "output_title_sha256": "4abdffb7807005256f423860e7f10798ab2a1ec9326e1cc781ca0f4edffecd4e",
+          "output_summary_sha256": "3b375698f738e99099a870661e1034656dba509bfda494a943820467b2a981f4",
+          "output_text_sha256": "fb8f1c0bc60e6fc862cee81d9f91b59ff839a2a70a19f99311e4191cc8bbeb95",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1111,
+      "head": "7a709ee6b6c49d3e0680efd7077164072b96a380",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1111",
+      "check_query_sha256": "e24a4eac92537dd0e24d272ac9b1c9913581acc1eefd4dbd2a24c565a2369eb8",
+      "checks": [
+        {
+          "id": 128905210594,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "7a709ee6b6c49d3e0680efd7077164072b96a380",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/128905210594",
+          "started_at": "2026-11-08T23:56:50Z",
+          "completed_at": "2026-11-08T23:56:54Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 20,
+          "output_summary_bytes": 175,
+          "output_text_bytes": 3104,
+          "output_title_sha256": "16860e9a21d5b4374bd55657a5a7bd1d2ef9641528c638ae88aaee60ef0b116e",
+          "output_summary_sha256": "8331ca5f2033038120a6456419d4cee443f3c7dc91274f38206831277f9f4352",
+          "output_text_sha256": "8fa1b914fb647cd8f512d1a0fc91f76bbb7e8f465d21916b2ee2be42a28b0829",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1080,
+      "head": "7c4c015b4c3214dd659236958cb3a50fc05b1e0a",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1080",
+      "check_query_sha256": "3b911b176eb00b2a4fa35ea8ecebede24eb5606772777b5e16bf8d0feae10e34",
+      "checks": [
+        {
+          "id": 128523045484,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "7c4c015b4c3214dd659236958cb3a50fc05b1e0a",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/128523045484",
+          "started_at": "2026-11-07T20:42:47Z",
+          "completed_at": "2026-11-07T20:42:49Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 23,
+          "output_summary_bytes": 60,
+          "output_text_bytes": 517,
+          "output_title_sha256": "66dcdb44ff120982e73f9d5acefb96c4c1901ba70a3a1c59caa9649c09332703",
+          "output_summary_sha256": "9a543dfc87ab1abf02c2376e87f4e60277a9332f40418992208eb6823b82819f",
+          "output_text_sha256": "c7519ba4e6ff52329e053fd7c7f1576c217eb87dad9711118c9186620f3e0ae2",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1068,
+      "head": "435dae34cc2ce74d5210806d26ef1ebb9f9e4b7a",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1068",
+      "check_query_sha256": "cd53de8efa159845a39d2320db2468317da1b96c3a5becbbf95a4afd9b1cd0e8",
+      "checks": [
+        {
+          "id": 128477245738,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "435dae34cc2ce74d5210806d26ef1ebb9f9e4b7a",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/128477245738",
+          "started_at": "2026-11-07T17:38:05Z",
+          "completed_at": "2026-11-07T17:38:08Z",
+          "oversized_scan_explicitly_skipped": false,
+          "output_title_bytes": 22,
+          "output_summary_bytes": 177,
+          "output_text_bytes": 37494,
+          "output_title_sha256": "474fca0346589391abe5614855dfdc4b2cce30defe34e21ce121f71da07876b6",
+          "output_summary_sha256": "89a70b863948c02e56d291f1ab3a6cf1b11da3fa652c6df161705e536c37cbdb",
+          "output_text_sha256": "5f4b4b0fcf2d896d9efd056c9705f596b1c3186eb0976805da2927461f922c9b",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1052,
+      "head": "c23f90213a9a5946198f736d0e22833b50a209d6",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1052",
+      "check_query_sha256": "8b2b63a0f88659dc53d839b2299e0b20f027f87201eadc6be9f101cd6c2ef283",
+      "checks": [
+        {
+          "id": 124579271347,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "c23f90213a9a5946198f736d0e22833b50a209d6",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/124579271347",
+          "started_at": "2026-10-31T15:35:24Z",
+          "completed_at": "2026-10-31T15:35:27Z",
+          "oversized_scan_explicitly_skipped": true,
+          "output_title_bytes": 43,
+          "output_summary_bytes": 205,
+          "output_text_bytes": 381,
+          "output_title_sha256": "eef71f81cc0188f47d777cdefaea83182e04a93a40950464b7152c6806b7cad3",
+          "output_summary_sha256": "8352a9ab8f338e9907f8b4b4b4c2ea9f04fd1e7f3d67159699369704930bded6",
+          "output_text_sha256": "7428088ede92218bab115c2da92e30503f8ef3f9536f276f84d5b8e5a7af0ff8",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1040,
+      "head": "4374043878a89549755e694fbc1db762170240d4",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1040",
+      "check_query_sha256": "f6ba8482dc9c29ccdbc52c72b5e30217b9e22349bd7250256a42422375bd29a9",
+      "checks": [
+        {
+          "id": 128432636498,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "4374043878a89549755e694fbc1db762170240d4",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/128432636498",
+          "started_at": "2026-11-07T14:36:47Z",
+          "completed_at": "2026-11-07T14:36:49Z",
+          "oversized_scan_explicitly_skipped": true,
+          "output_title_bytes": 43,
+          "output_summary_bytes": 205,
+          "output_text_bytes": 381,
+          "output_title_sha256": "eef71f81cc0188f47d777cdefaea83182e04a93a40950464b7152c6806b7cad3",
+          "output_summary_sha256": "8352a9ab8f338e9907f8b4b4b4c2ea9f04fd1e7f3d67159699369704930bded6",
+          "output_text_sha256": "7428088ede92218bab115c2da92e30503f8ef3f9536f276f84d5b8e5a7af0ff8",
+          "annotations_count": 0
+        }
+      ]
+    },
+    {
+      "number": 1035,
+      "head": "bf2fb83492d0b32e0afe930f1126009417708466",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1035",
+      "check_query_sha256": "e8714f433de7e8f5532a2b9d0dd963f775421dcc543997578a0240b43fedf49f",
+      "checks": [
+        {
+          "id": 128858925025,
+          "name": "GitGuardian Security Checks",
+          "app_slug": "gitguardian",
+          "head_sha": "bf2fb83492d0b32e0afe930f1126009417708466",
+          "status": "completed",
+          "conclusion": "neutral",
+          "html_url": "https://github.com/jordanhubbard/nanolang/runs/128858925025",
+          "started_at": "2026-11-08T20:55:03Z",
+          "completed_at": "2026-11-08T20:55:06Z",
+          "oversized_scan_explicitly_skipped": true,
+          "output_title_bytes": 43,
+          "output_summary_bytes": 205,
+          "output_text_bytes": 381,
+          "output_title_sha256": "eef71f81cc0188f47d777cdefaea83182e04a93a40950464b7152c6806b7cad3",
+          "output_summary_sha256": "8352a9ab8f338e9907f8b4b4b4c2ea9f04fd1e7f3d67159699369704930bded6",
+          "output_text_sha256": "7428088ede92218bab115c2da92e30503f8ef3f9536f276f84d5b8e5a7af0ff8",
+          "annotations_count": 0
+        }
+      ]
+    }
+  ],
+  "initial_PR_query_sha256": "56f874b309425136a8c1155469af211aa495514061c9df911b8f5cdd8e5e57e7",
+  "final_PR_query_sha256": "56f874b309425136a8c1155469af211aa495514061c9df911b8f5cdd8e5e57e7",
+  "full_234_finding_report_obtained": false,
+  "GitGuardian_authenticated_API_attempted": false,
+  "GitGuardian_API_authentication_failure_established": false,
+  "original_failed_check": 128450637568,
+  "original_reported_findings": 234,
+  "original_GitHub_exposed_annotations": 80,
+  "full_security_accepted": false,
+  "release_accepted": false,
+  "collector_sha256": "045d2eede4e17ff2a16db21e5cd9767feea21068a9efbc4fe956b7cebd774d16"
+}

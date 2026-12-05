@@ -1,0 +1,37 @@
+"""I verify a redacted exact-head inventory against private captured API responses."""
+from pathlib import Path
+import collections,hashlib,json,os,re,urllib.parse
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');E=R/'docs/evidence/security-access-1076-20261205';P=Path('/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/security-1076-refresh')
+if os.statvfs(E).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+checks=[]
+def need(name,value):
+ if not value:raise RuntimeError(name)
+ checks.append(name)
+x=json.loads((E/'inventory.json').read_bytes());access=json.loads((E/'access.json').read_bytes());before=(P/'prs-before.json').read_bytes();after=(P/'prs-after.json').read_bytes();b=json.loads(before);a=json.loads(after)
+need('before and after exact hashes',sha(before)==x['initial_PR_query_sha256'] and sha(after)==x['final_PR_query_sha256'])
+need('stable exact PR heads',{p['number']:p['headRefOid'] for p in a}=={p['number']:p['headRefOid'] for p in b}=={p['number']:p['head'] for p in x['prs']})
+counts=collections.Counter();skips=[]
+for row in x['prs']:
+ need('PR URL '+str(row['number']),row['url']=='https://github.com/jordanhubbard/nanolang/pull/'+str(row['number']) and re.fullmatch('[0-9a-f]{40}',row['head']) is not None)
+ raw=(P/('checks-'+row['head']+'.json')).read_bytes();data=json.loads(raw)
+ need('check response hash '+str(row['number']),sha(raw)==row['check_query_sha256'] and len(data['check_runs'])==data['total_count'])
+ matches=[c for c in data['check_runs'] if 'gitguardian' in (c['name']+' '+c['app']['slug']).lower()]
+ need('one original exact-head check '+str(row['number']),len(matches)==len(row['checks'])==1)
+ c=matches[0];retained=row['checks'][0]
+ need('check identity and status '+str(row['number']),c['head_sha']==retained['head_sha']==row['head'] and c['id']==retained['id'] and c['name']==retained['name']=='GitGuardian Security Checks' and c['app']['slug']==retained['app_slug']=='gitguardian' and c['status']==retained['status']=='completed' and c['conclusion']==retained['conclusion'])
+ for field in ('title','summary','text'):
+  original=(c.get('output',{}).get(field) or '').encode();need('redacted output binding '+str(row['number'])+field,sha(original)==retained['output_'+field+'_sha256'] and len(original)==retained['output_'+field+'_bytes'])
+ u=urllib.parse.urlsplit(retained['html_url']);need('public check link '+str(row['number']),u.scheme=='https' and u.hostname=='github.com' and u.path.startswith('/jordanhubbard/nanolang/') and set(urllib.parse.parse_qs(u.query))<= {'check_suite_focus'} and not u.fragment and not u.username)
+ message='\n'.join(c.get('output',{}).get(k) or '' for k in ('title','summary','text')).lower();skip=any(s in message for s in ('skip','not scanned','not scan')) and any(s in message for s in ('too large','large','size','limit'))
+ need('skip classification '+str(row['number']),skip is retained['oversized_scan_explicitly_skipped'])
+ if skip:skips.append(row['number'])
+ counts[c['conclusion']]+=1
+need('44 complete status records',len(x['prs'])==x['open_prs']==44 and dict(counts)==x['conclusions']=={'success':28,'neutral':8,'failure':8})
+need('all eight neutral checks are explicit skips',sorted(skips)==sorted(x['explicit_oversized_skip_PRs'])==[1035,1040,1052,1126,1168,1176,1297,1330] and {r['number'] for r in x['prs'] if r['checks'][0]['conclusion']=='neutral'}==set(skips))
+need('collector bytes pinned',sha((E/'collector.py.txt').read_bytes())==x['collector_sha256'])
+need('route observation precise',len(access['hosts'])==3 and all(not r['matching_server_names'] and not r['GitGuardian_text_mentions_in_standard_configs'] for r in access['hosts']) and access['nonstandard_or_managed_client_profile_routes_not_proven_absent'] is True)
+need('no authentication failure inferred',access['GitGuardian_findings_API_request_sent'] is False and access['GitGuardian_API_authentication_failure_established'] is False and access['credential_values_retained'] is False)
+need('security and report still incomplete',x['full_234_finding_report_obtained'] is False and x['full_security_accepted'] is False and x['release_accepted'] is False and access['security_accepted'] is False and access['release_accepted'] is False)
+record=dict(kind='exact_head_security_inventory_independent_readback',checks=len(checks),controls=checks,open_prs=44,conclusions=dict(counts),all_neutral_checks_explicitly_skipped=True,all_before_after_heads_equal=True,original_full_234_report_obtained=False,full_security_accepted=False,release_accepted=False,verifier_sha256=sha(Path(__file__).read_bytes()),source_files_sha256={p.name:sha(p.read_bytes()) for p in E.iterdir() if p.is_file() and p.name not in ('readback.json','verifier.py.txt')})
+(E/'readback.json').write_text(json.dumps(record,indent=2)+'\n');(E/'verifier.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps({k:v for k,v in record.items() if k not in ('controls','source_files_sha256')}))

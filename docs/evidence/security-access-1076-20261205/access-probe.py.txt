@@ -1,0 +1,34 @@
+"""I record GitGuardian registration metadata without exporting credential values."""
+import datetime,json,os,re,subprocess
+from pathlib import Path
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');E=R/'docs/evidence/security-access-1076-20261205'
+if os.statvfs(E).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+common=r'''
+from pathlib import Path
+import json,re
+home=Path.home();checked=[];matches=[];mentions=[]
+for p in [home/'.codex/config.toml',home/'.claude.json',home/'.claude/.claude.json',home/'Src/nanolang/.mcp.json']:
+ if not p.exists():continue
+ raw=p.read_text();checked.append(str(p));text=raw.lower().replace('-','').replace('_','').replace(' ','')
+ if 'gitguardian' in text or 'ggshield' in text:mentions.append(str(p))
+ if p.suffix=='.toml':
+  for name in re.findall(r'^\[mcp_servers\.([^\]]+)\]',raw,re.M):
+   if 'gitguardian' in name.lower().replace('-','').replace('_','').replace(' ',''):matches.append(name)
+ else:
+  try:x=json.loads(raw)
+  except Exception:continue
+  groups=[x.get('mcpServers',{})]+[v.get('mcpServers',{}) for v in x.get('projects',{}).values() if isinstance(v,dict)]
+  for group in groups:
+   for name,v in group.items():
+    words=(name+' '+str(v.get('command',''))+' '+str(v.get('url',''))).lower().replace('-','').replace('_','').replace(' ','')
+    if 'gitguardian' in words or 'ggshield' in words:matches.append(name)
+print(json.dumps(dict(checked=checked,GitGuardian_text_mentions_in_standard_configs=mentions,matching_server_names=matches)))
+'''
+records=[]
+for host in ('local','puck.local','madmax.local'):
+ argv=['python3','-I','-S','-B','-'] if host=='local' else ['ssh','-o','BatchMode=yes','-o','ConnectTimeout=5','jkh@'+host,'python3','-']
+ p=subprocess.run(argv,input=common.encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20)
+ if p.returncode:raise RuntimeError('I refuse incomplete metadata probe for '+host)
+ value=json.loads(p.stdout);value['host']=host;records.append(value)
+record=dict(kind='GitGuardian_standard_config_route_observation',captured_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),hosts=records,session_GitGuardian_tool_metadata_matches=0,local_ggshield_command_available=False,local_GitGuardian_env_key_names_present=[],bounded_CLI_discovery_attempts=[dict(client='/home/jkh/.local/bin/claude',timeout_seconds=45,result='TimeoutExpired'),dict(client='WebMux claude wrapper',timeout_seconds=45,result='TimeoutExpired')],client_discovery_timeout_is_not_authentication_failure=True,GitGuardian_findings_API_request_sent=False,GitGuardian_API_authentication_failure_established=False,credential_values_retained=False,nonstandard_or_managed_client_profile_routes_not_proven_absent=True,full_234_report_obtained=False,original_failed_check=128450637568,security_accepted=False,release_accepted=False)
+(E/'access.json').write_text(json.dumps(record,indent=2)+'\n');(E/'access-probe.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps(dict(hosts=len(records),matches=sum(len(r['matching_server_names']) for r in records),text_mentions=sum(len(r['GitGuardian_text_mentions_in_standard_configs']) for r in records))))

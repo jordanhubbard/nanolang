@@ -1,0 +1,61 @@
+{
+  "kind": "GitGuardian_standard_config_route_observation",
+  "captured_at": "2026-12-05T06:29:23.583682+00:00",
+  "hosts": [
+    {
+      "checked": [
+        "/home/jkh/.codex/config.toml",
+        "/home/jkh/.claude.json",
+        "/home/jkh/.claude/.claude.json",
+        "/home/jkh/Src/nanolang/.mcp.json"
+      ],
+      "GitGuardian_text_mentions_in_standard_configs": [],
+      "matching_server_names": [],
+      "host": "local"
+    },
+    {
+      "checked": [
+        "/Users/jkh/.codex/config.toml",
+        "/Users/jkh/.claude.json",
+        "/Users/jkh/Src/nanolang/.mcp.json"
+      ],
+      "GitGuardian_text_mentions_in_standard_configs": [],
+      "matching_server_names": [],
+      "host": "puck.local"
+    },
+    {
+      "checked": [
+        "/home/jkh/.codex/config.toml",
+        "/home/jkh/.claude.json",
+        "/home/jkh/Src/nanolang/.mcp.json"
+      ],
+      "GitGuardian_text_mentions_in_standard_configs": [],
+      "matching_server_names": [],
+      "host": "madmax.local"
+    }
+  ],
+  "session_GitGuardian_tool_metadata_matches": 0,
+  "local_ggshield_command_available": false,
+  "local_GitGuardian_env_key_names_present": [],
+  "bounded_CLI_discovery_attempts": [
+    {
+      "client": "/home/jkh/.local/bin/claude",
+      "timeout_seconds": 45,
+      "result": "TimeoutExpired"
+    },
+    {
+      "client": "WebMux claude wrapper",
+      "timeout_seconds": 45,
+      "result": "TimeoutExpired"
+    }
+  ],
+  "client_discovery_timeout_is_not_authentication_failure": true,
+  "GitGuardian_findings_API_request_sent": false,
+  "GitGuardian_API_authentication_failure_established": false,
+  "credential_values_retained": false,
+  "nonstandard_or_managed_client_profile_routes_not_proven_absent": true,
+  "full_234_report_obtained": false,
+  "original_failed_check": 128450637568,
+  "security_accepted": false,
+  "release_accepted": false
+}

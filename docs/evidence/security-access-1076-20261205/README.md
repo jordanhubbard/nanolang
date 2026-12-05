@@ -1,0 +1,58 @@
+# My security access and exact-head check inventory
+
+I keep #1076 open. My original234finding report is still incomplete; GitHub's80exposed annotations do not replace it. I change no scan limit, setting, incident disposition or check status.
+
+I captured all44open PR heads from2026-12-05T06:27:27Z through06:27:32Z. The before/after PR/head maps agree. Their exact-head GitGuardian checks report28success,8failure and8neutral. Every neutral explicitly skipped an oversized scan: #1330, #1297, #1176, #1168, #1126, #1052, #1040 and #1035. I do not count those skips as completed coverage. This is a time-bounded observation, not acceptance of later heads or a passing release gate. My earlier December1inventory of20PRs remains historical evidence.
+
+My [inventory](inventory.json) retains full head SHAs, official check IDs/app/status, public check links and hashes/lengths of output text. It exports no finding values or raw scanner text. The raw API responses remain in private mode0600files outsideGit. My [independent readback](readback.json) passes404checks against those captures: stable head sets, all44exact-head/app identities, response/output hashes, every skip classification and all conclusion totals. The [collector](collector.py.txt) and [verifier](verifier.py.txt) are retained for review.
+
+My [route observation](access.json) checks the standard Codex/Claude/project configuration locations on this host, Puck and Madmax, including project-local registrations and raw text mentions. I find no GitGuardian/ggshield entry or text mention there. The active session exposes no GitGuardian tool; local ggshield and GitGuardian environment key names are absent. Two45second client-list attempts time out. This does not establish an authentication failure, and it does not prove that a nonstandard or managed client profile lacks the user's registration. I send no deliberate GitGuardian findings-API request and retain no credential values. I ask for no repeated authentication approval.
+
+The new #1330skip and the unchanged eight failed heads stay visible in the release gate. Complete234finding acquisition, provenance/classification/remediation or supported false-positive disposition, complete scan coverage and a passing exact-head security result remain required before security acceptance. All55commitments and allthree#1322paths remain in5.1. Native/full-reader/platform/adoption/release acceptance is unchanged.
+
+| PR | Exact captured head | GitGuardian result | Check |
+| --- | --- | --- | --- |
+| [#1344](https://github.com/jordanhubbard/nanolang/pull/1344) | `ee67213b94c5f0b242aec5b2c84a6454f10a4c88` | success | [check 144882353270](https://github.com/jordanhubbard/nanolang/runs/144882353270) |
+| [#1338](https://github.com/jordanhubbard/nanolang/pull/1338) | `c7141aa8ac91570e3668bea19d3d8f69bed5a78a` | success | [check 144773548416](https://github.com/jordanhubbard/nanolang/runs/144773548416) |
+| [#1336](https://github.com/jordanhubbard/nanolang/pull/1336) | `08e38a2a83a6981ababd0f587c5d19676a07e0c6` | success | [check 144486536708](https://github.com/jordanhubbard/nanolang/runs/144486536708) |
+| [#1331](https://github.com/jordanhubbard/nanolang/pull/1331) | `4f9d3994785e5f86298211ba5fc2f0d6cd3e28fb` | success | [check 144562443916](https://github.com/jordanhubbard/nanolang/runs/144562443916) |
+| [#1330](https://github.com/jordanhubbard/nanolang/pull/1330) | `95e13b7962f7daf619a637ac060d21f222baa65c` | neutral (oversized scan skipped) | [check 144782642472](https://github.com/jordanhubbard/nanolang/runs/144782642472) |
+| [#1329](https://github.com/jordanhubbard/nanolang/pull/1329) | `a41113f04b02f658f866770323f91ae24994de39` | success | [check 144029276285](https://github.com/jordanhubbard/nanolang/runs/144029276285) |
+| [#1328](https://github.com/jordanhubbard/nanolang/pull/1328) | `f1abb20cf5012a585485f98a5de9e31db268d243` | success | [check 144016055795](https://github.com/jordanhubbard/nanolang/runs/144016055795) |
+| [#1325](https://github.com/jordanhubbard/nanolang/pull/1325) | `5cc975383194a87e8c5ffd660c1195cf45b29121` | success | [check 143931126417](https://github.com/jordanhubbard/nanolang/runs/143931126417) |
+| [#1324](https://github.com/jordanhubbard/nanolang/pull/1324) | `a65bc2be65543cced0294fe9baacf565a0cde025` | success | [check 143791805444](https://github.com/jordanhubbard/nanolang/runs/143791805444) |
+| [#1323](https://github.com/jordanhubbard/nanolang/pull/1323) | `8a0f8841d7d8061ab41f0afbcc31554e27163b6d` | success | [check 143741633199](https://github.com/jordanhubbard/nanolang/runs/143741633199) |
+| [#1319](https://github.com/jordanhubbard/nanolang/pull/1319) | `2332535accb3f5149c068d2c90af26dc8ad156ce` | success | [check 143288429850](https://github.com/jordanhubbard/nanolang/runs/143288429850) |
+| [#1317](https://github.com/jordanhubbard/nanolang/pull/1317) | `9ac9a8ca77d9fab0584608fa38873c534bfef65c` | success | [check 143186363849](https://github.com/jordanhubbard/nanolang/runs/143186363849) |
+| [#1315](https://github.com/jordanhubbard/nanolang/pull/1315) | `30996ea94e04c442c24dacbaf59fd5d668a5c790` | success | [check 143173707999](https://github.com/jordanhubbard/nanolang/runs/143173707999) |
+| [#1314](https://github.com/jordanhubbard/nanolang/pull/1314) | `01cdb33ce37c0924bb17799b13bf53e3513b451c` | success | [check 143169425064](https://github.com/jordanhubbard/nanolang/runs/143169425064) |
+| [#1313](https://github.com/jordanhubbard/nanolang/pull/1313) | `a56be401b4249c1e3cea76e81a2b124b564c2e45` | success | [check 143163216572](https://github.com/jordanhubbard/nanolang/runs/143163216572) |
+| [#1312](https://github.com/jordanhubbard/nanolang/pull/1312) | `b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288` | success | [check 143143531316](https://github.com/jordanhubbard/nanolang/runs/143143531316) |
+| [#1311](https://github.com/jordanhubbard/nanolang/pull/1311) | `c0c1fffd087d08601dfd44f36a281fe369cd3856` | success | [check 143138807838](https://github.com/jordanhubbard/nanolang/runs/143138807838) |
+| [#1310](https://github.com/jordanhubbard/nanolang/pull/1310) | `428f6a2d1c347e1c696230da3ea71895ff64e744` | success | [check 143084170217](https://github.com/jordanhubbard/nanolang/runs/143084170217) |
+| [#1309](https://github.com/jordanhubbard/nanolang/pull/1309) | `c1ae09557e03dc9b58d86bc7d7378d7597f5ff7f` | success | [check 143030359429](https://github.com/jordanhubbard/nanolang/runs/143030359429) |
+| [#1308](https://github.com/jordanhubbard/nanolang/pull/1308) | `f895a8f9368c0ead738c15dc8fd63106d0fd6370` | success | [check 143021023774](https://github.com/jordanhubbard/nanolang/runs/143021023774) |
+| [#1307](https://github.com/jordanhubbard/nanolang/pull/1307) | `8470eb88ad0fbfeb35971c29b073de2eb4eb4035` | success | [check 142959638635](https://github.com/jordanhubbard/nanolang/runs/142959638635) |
+| [#1305](https://github.com/jordanhubbard/nanolang/pull/1305) | `b3ee980983bb1f3e0a2a36587be887143c73eec9` | success | [check 142949680025](https://github.com/jordanhubbard/nanolang/runs/142949680025) |
+| [#1304](https://github.com/jordanhubbard/nanolang/pull/1304) | `d9ee0eff698bdb7795219c756e7c33ea07089216` | success | [check 142872075231](https://github.com/jordanhubbard/nanolang/runs/142872075231) |
+| [#1302](https://github.com/jordanhubbard/nanolang/pull/1302) | `77cd8090f95e00bc8327f42064f928cc1484e36d` | success | [check 142859993308](https://github.com/jordanhubbard/nanolang/runs/142859993308) |
+| [#1301](https://github.com/jordanhubbard/nanolang/pull/1301) | `1a1a03fd7c414ed6cc14e01560a94170d8b3bec5` | failure | [check 142733025415](https://github.com/jordanhubbard/nanolang/runs/142733025415) |
+| [#1300](https://github.com/jordanhubbard/nanolang/pull/1300) | `0ca18774a99b2806d85596d9f73847c890d0dcc3` | success | [check 142699345447](https://github.com/jordanhubbard/nanolang/runs/142699345447) |
+| [#1299](https://github.com/jordanhubbard/nanolang/pull/1299) | `44f108bfffcaa52ae572479be900722125913a55` | failure | [check 142668025155](https://github.com/jordanhubbard/nanolang/runs/142668025155) |
+| [#1297](https://github.com/jordanhubbard/nanolang/pull/1297) | `5be26e7477bbca021c9d37b459a835bf267773c5` | neutral (oversized scan skipped) | [check 142639174604](https://github.com/jordanhubbard/nanolang/runs/142639174604) |
+| [#1176](https://github.com/jordanhubbard/nanolang/pull/1176) | `e07b984a75d36e1401b29b02d5d310e0a1b10e98` | neutral (oversized scan skipped) | [check 137530003615](https://github.com/jordanhubbard/nanolang/runs/137530003615) |
+| [#1168](https://github.com/jordanhubbard/nanolang/pull/1168) | `17eb29a50bcde959a9d0d7186d32d7db6d72f6c0` | neutral (oversized scan skipped) | [check 141931388272](https://github.com/jordanhubbard/nanolang/runs/141931388272) |
+| [#1144](https://github.com/jordanhubbard/nanolang/pull/1144) | `74644c29fb62b54fc3b1b519cfa91144cec0caaa` | success | [check 136945768591](https://github.com/jordanhubbard/nanolang/runs/136945768591) |
+| [#1143](https://github.com/jordanhubbard/nanolang/pull/1143) | `02a4f6501f724c9b2b7df964fa347c8af1b7a60e` | success | [check 136400050969](https://github.com/jordanhubbard/nanolang/runs/136400050969) |
+| [#1141](https://github.com/jordanhubbard/nanolang/pull/1141) | `3405117b9a9d62fb84db3cb6da03d3a7b4a29d9b` | success | [check 129140872337](https://github.com/jordanhubbard/nanolang/runs/129140872337) |
+| [#1132](https://github.com/jordanhubbard/nanolang/pull/1132) | `391ddafa0b3ffb7bf0ab5a97e950d737896b04c7` | failure | [check 129110952892](https://github.com/jordanhubbard/nanolang/runs/129110952892) |
+| [#1126](https://github.com/jordanhubbard/nanolang/pull/1126) | `cc77b2d41a5189b712bb29d4d3cf5f818e94fa63` | neutral (oversized scan skipped) | [check 129010039054](https://github.com/jordanhubbard/nanolang/runs/129010039054) |
+| [#1124](https://github.com/jordanhubbard/nanolang/pull/1124) | `48016fec4bc56daffa2d90a60de36399c4f9b453` | failure | [check 128945088175](https://github.com/jordanhubbard/nanolang/runs/128945088175) |
+| [#1122](https://github.com/jordanhubbard/nanolang/pull/1122) | `d896dff6b33eea74f0739a9337562559b95dcee7` | failure | [check 128966401811](https://github.com/jordanhubbard/nanolang/runs/128966401811) |
+| [#1120](https://github.com/jordanhubbard/nanolang/pull/1120) | `ce338d09913074f19aa9bf95bce061b528eb2fd0` | failure | [check 128922135718](https://github.com/jordanhubbard/nanolang/runs/128922135718) |
+| [#1111](https://github.com/jordanhubbard/nanolang/pull/1111) | `7a709ee6b6c49d3e0680efd7077164072b96a380` | failure | [check 128905210594](https://github.com/jordanhubbard/nanolang/runs/128905210594) |
+| [#1080](https://github.com/jordanhubbard/nanolang/pull/1080) | `7c4c015b4c3214dd659236958cb3a50fc05b1e0a` | success | [check 128523045484](https://github.com/jordanhubbard/nanolang/runs/128523045484) |
+| [#1068](https://github.com/jordanhubbard/nanolang/pull/1068) | `435dae34cc2ce74d5210806d26ef1ebb9f9e4b7a` | failure | [check 128477245738](https://github.com/jordanhubbard/nanolang/runs/128477245738) |
+| [#1052](https://github.com/jordanhubbard/nanolang/pull/1052) | `c23f90213a9a5946198f736d0e22833b50a209d6` | neutral (oversized scan skipped) | [check 124579271347](https://github.com/jordanhubbard/nanolang/runs/124579271347) |
+| [#1040](https://github.com/jordanhubbard/nanolang/pull/1040) | `4374043878a89549755e694fbc1db762170240d4` | neutral (oversized scan skipped) | [check 128432636498](https://github.com/jordanhubbard/nanolang/runs/128432636498) |
+| [#1035](https://github.com/jordanhubbard/nanolang/pull/1035) | `bf2fb83492d0b32e0afe930f1126009417708466` | neutral (oversized scan skipped) | [check 128858925025](https://github.com/jordanhubbard/nanolang/runs/128858925025) |

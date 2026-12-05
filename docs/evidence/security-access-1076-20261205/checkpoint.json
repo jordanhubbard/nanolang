@@ -1,0 +1,23 @@
+{
+  "kind": "security_access_and_exact_head_refresh_checkpoint",
+  "files_sha256": {
+    "access.json": "8f73f0913ada218218c9480bb754554a6d3bb87befcc2ecd626925a7be7391eb",
+    "verifier.py.txt": "b677e43d7954a6aa616a1b5b3535933f80ef215b0a14fdf825063a6290ce7e1e",
+    "collector.py.txt": "045d2eede4e17ff2a16db21e5cd9767feea21068a9efbc4fe956b7cebd774d16",
+    "inventory.json": "57ba6596bdfe25eaacfe9062bf7fce21f1064a896f63ee042520be685d4c780b",
+    "README.md": "d338e840e56c04e3d88bdecbb8777c2c01f11996180b81395534b2ae8245547e",
+    "access-probe.py.txt": "48ac0f1689b5a5968e982e78bda37da7e48f3eafb91f5f3094495652608cfb4e",
+    "readback.json": "945e6626b32f32438772177dd30df1b48deac1056ad5bd7ade864f853dac2cac"
+  },
+  "open_prs": 44,
+  "conclusions": {
+    "success": 28,
+    "neutral": 8,
+    "failure": 8
+  },
+  "readback_checks": 404,
+  "full_234_report_obtained": false,
+  "full_security_accepted": false,
+  "native_execution": false,
+  "release_accepted": false
+}

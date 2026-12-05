@@ -1,0 +1,39 @@
+"""I retain exact-head security status without exporting findings or credentials."""
+from pathlib import Path
+import concurrent.futures,datetime,hashlib,json,os,re,subprocess,urllib.parse
+R=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');E=R/'docs/evidence/security-access-1076-20261205';PRIVATE=Path('/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/security-1076-refresh')
+if os.statvfs(R/'docs/evidence').f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+E.mkdir(exist_ok=True);PRIVATE.mkdir(exist_ok=True,mode=0o700)
+def stamp():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def fetch(args):return subprocess.run(['gh',*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60,check=True).stdout
+def private(name,raw):
+ p=PRIVATE/name;fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600)
+ try:
+  with os.fdopen(fd,'wb') as f:f.write(raw)
+ except BaseException:raise
+ return p
+started=stamp();raw=fetch(['pr','list','--repo','jordanhubbard/nanolang','--state','open','--limit','1000','--json','number,headRefOid,url']);private('prs-before.json',raw);prs=json.loads(raw)
+def collect(pr):
+ data=fetch(['api','repos/jordanhubbard/nanolang/commits/'+pr['headRefOid']+'/check-runs','--paginate']);parsed=json.loads(data)
+ if parsed['total_count']>100:raise RuntimeError('I require explicit check pagination composition.')
+ private('checks-'+pr['headRefOid']+'.json',data);rows=[]
+ for c in parsed['check_runs']:
+  if 'gitguardian' not in c['name'].lower() and 'gitguardian' not in c['app']['slug'].lower():continue
+  if c['head_sha']!=pr['headRefOid']:raise RuntimeError('I refuse a different check head.')
+  summary=c.get('output',{}).get('summary') or '';title=c.get('output',{}).get('title') or '';text=c.get('output',{}).get('text') or '';combined=(title+'\n'+summary+'\n'+text).lower()
+  skipped=any(s in combined for s in ('skip','not scanned','not scan')) and any(s in combined for s in ('too large','size','limit','large'))
+  rows.append(dict(id=c['id'],name=c['name'],app_slug=c['app']['slug'],head_sha=c['head_sha'],status=c['status'],conclusion=c['conclusion'],html_url=c['html_url'],started_at=c.get('started_at'),completed_at=c.get('completed_at'),oversized_scan_explicitly_skipped=skipped,output_title_bytes=len(title.encode()),output_summary_bytes=len(summary.encode()),output_text_bytes=len(text.encode()),output_title_sha256=sha(title.encode()),output_summary_sha256=sha(summary.encode()),output_text_sha256=sha(text.encode()),annotations_count=c.get('output',{}).get('annotations_count')))
+ return dict(number=pr['number'],head=pr['headRefOid'],url=pr['url'],check_query_sha256=sha(data),checks=rows)
+with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:rows=list(pool.map(collect,prs))
+end_raw=fetch(['pr','list','--repo','jordanhubbard/nanolang','--state','open','--limit','1000','--json','number,headRefOid,url']);private('prs-after.json',end_raw);after=json.loads(end_raw)
+if {p['number']:p['headRefOid'] for p in prs}!={p['number']:p['headRefOid'] for p in after}:raise RuntimeError('I retain a changed inventory and require a fresh bounded snapshot.')
+counts={};skip=[]
+for row in rows:
+ if len(row['checks'])!=1:raise RuntimeError('I require one unambiguous GitGuardian check per exact head.')
+ c=row['checks'][0]
+ if c['app_slug'].lower()!='gitguardian':raise RuntimeError('I refuse an unrecognized check app.')
+ key=c['conclusion'] or c['status'];counts[key]=counts.get(key,0)+1
+ if c['oversized_scan_explicitly_skipped']:skip.append(row['number'])
+record=dict(kind='current_exact_head_GitGuardian_inventory',captured_from=started,captured_through=stamp(),repository='jordanhubbard/nanolang',open_prs=len(rows),stable_open_PR_heads_before_after=True,conclusions=counts,explicit_oversized_skip_PRs=skip,prs=rows,initial_PR_query_sha256=sha(raw),final_PR_query_sha256=sha(end_raw),full_234_finding_report_obtained=False,GitGuardian_authenticated_API_attempted=False,GitGuardian_API_authentication_failure_established=False,original_failed_check=128450637568,original_reported_findings=234,original_GitHub_exposed_annotations=80,full_security_accepted=False,release_accepted=False,collector_sha256=sha(Path(__file__).read_bytes()))
+(E/'inventory.json').write_text(json.dumps(record,indent=2)+'\n');(E/'collector.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps({k:v for k,v in record.items() if k!='prs'}))
