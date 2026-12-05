@@ -1,0 +1,105 @@
+"""I independently read my pure kernel, reviews, corpus and mode outputs."""
+import ast,hashlib,importlib.util,json,os,subprocess,sys
+from dataclasses import asdict,fields
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=B.parents[4]
+SCRIPT_SHA=hashlib.sha256(Path(__file__).read_bytes()).hexdigest();checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,value):
+ if not value:raise RuntimeError('I refuse dependency kernel readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+def load(name):
+ spec=importlib.util.spec_from_file_location(name,B/(name+'.py'));module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);return module
+check('free evidence inodes',os.statvfs(B).f_favail>1000)
+w=load('helper_dependencies');m=load('reader_dependency_resolution');replay=read('dependency-kernel-final-replay.json');outputs=[]
+expected_modes=[('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]
+check('four exact modes',[(x['label'],x['argv'][0],'-O' in x['argv']) for x in replay['runs']]==expected_modes)
+for run in replay['runs']:
+ raw=(B/run['stdout']).read_bytes();value=json.loads(raw);outputs.append(value)
+ check('retained stdout '+run['label'],sha(raw)==run['stdout_sha256'])
+ check('successful exact argv '+run['label'],run['exit_code']==0 and (B/run['stderr']).read_bytes()==b'' and run['argv'][1:4]==['-I','-S','-B'] and run['argv'][-1]==str(B/'check_dependency_resolution.py'))
+ check('all counted controls '+run['label'],run['count']==value['count']==len(value['checks']) and all(x['passed'] is True for x in value['checks']))
+ check('model boundary '+run['label'],value['modeled_resolver_only'] is True and value['producer_or_full_helper_caller_implemented'] is False and value['temporary_FD_models_created'] is False)
+ check('scope remains partial '+run['label'],all(value[k] is False for k in ('source_host_resolution_authenticated','composition_optimized_modes_accepted','native_execution','independent_full_reader_checked','release_accepted')))
+ result=value['result'];check('exact sole descriptive True '+run['label'],{k for k,v in result.items() if type(v) is bool and v}=={'reported_token_path_relations_match'} and len(result['semantic_obligations'])==6)
+normalized=[{k:v for k,v in out.items() if k!='evidence_free_inodes'} for out in outputs]
+check('all four results and control arrays equal',all(x==normalized[0] for x in normalized))
+check('counted total',replay['total_checks']==sum(x['count'] for x in replay['runs']))
+for name,digest in replay['source_sha256'].items():check('replayed current source '+name,sha((B/name).read_bytes())==digest)
+reviews=[]
+archives={'check_dependency_resolution.py':'dependency-kernel-before-controls.check_dependency_resolution.py.txt','dependency-kernel-notes.md':'dependency-kernel-before-controls.notes.md'}
+for prefix in ('current-postreport-dependency-kernel-1298','current-postreport-dependency-kernel-controls-1298'):
+ inv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')
+ check('actual restricted review '+prefix,inv['exit_code']==0 and inv['timed_out'] is False and inv['restricted'] is True and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+ check('actual approval '+prefix,review['structured_output']['verdict']=='approve' and not any(x['severity']=='blocking' for x in review['structured_output']['findings']))
+ check('prompt bytes '+prefix,sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256'])
+ check('review snapshots equal '+prefix,inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256'])
+ for name,digest in inv['source_before_sha256'].items():
+  path=R/name
+  if prefix=='current-postreport-dependency-kernel-1298' and path.name in archives:path=B/archives[path.name]
+  check('exact reviewed current-or-archived bytes '+prefix+' '+name,sha(path.read_bytes())==digest)
+ reviews.append(dict(label=prefix,review_sha256=sha((B/(prefix+'-review.json')).read_bytes()),invocation_sha256=sha((B/(prefix+'-invocation.json')).read_bytes())))
+projection=read('dependency-kernel-design-approval.json');design=read(projection['source_file'])
+check('actual original design approval',projection['source_file']=='current-postreport-reader-helper-resolution-v2-1298-review.json' and sha((B/projection['source_file']).read_bytes())==projection['source_sha256'] and projection['structured_output']==design['structured_output'] and design['structured_output']['verdict']=='approve')
+original=read('dependency-kernel-replay.json');original_outputs=[]
+for run in original['runs']:
+ raw=(B/run['stdout']).read_bytes();value=json.loads(raw);original_outputs.append(value)
+ check('original approved replay retained '+run['label'],sha(raw)==run['stdout_sha256'] and run['exit_code']==0 and (B/run['stderr']).read_bytes()==b'' and len(value['checks'])==value['count']==run['count'] and all(x['passed'] is True for x in value['checks']))
+for name,digest in original['source_sha256'].items():check('original source retained '+name,sha((B/archives.get(name,name)).read_bytes())==digest)
+for old,new in zip(original_outputs,outputs):
+ stream=iter(new['checks']);check('all original controls retained in order',all(any(candidate==control for candidate in stream) for control in old['checks']))
+old_tree=ast.parse((B/archives['check_dependency_resolution.py']).read_bytes());new_tree=ast.parse((B/'check_dependency_resolution.py').read_bytes());old_defs={n.name:n for n in old_tree.body if isinstance(n,ast.FunctionDef)};new_defs={n.name:n for n in new_tree.body if isinstance(n,ast.FunctionDef)}
+for name,node in old_defs.items():
+ if name!='boundaries':check('original test function preserved '+name,ast.dump(node,include_attributes=False)==ast.dump(new_defs[name],include_attributes=False))
+ else:
+  stream=iter(ast.dump(x,include_attributes=False) for x in new_defs[name].body)
+  check('original boundary statements preserved',all(any(candidate==ast.dump(statement,include_attributes=False) for candidate in stream) for statement in node.body))
+# My independent cases construct different caller/source/helper/stage records.
+def data(helper,stage,tokens,resolved,source='/code/source.c',sdk='/SDK',resource='/Resource'):
+ import shlex
+ raw=('owned-helper: '+' '.join(shlex.quote(x) for x in tokens)+'\n').encode()
+ value=dict(kind='helper_dependency_resolution',version=1,helper=helper,stage=stage,raw_bytes=len(raw),raw_sha256=sha(raw),source=source,allowed_roots=[sdk,resource],tokens=[dict(raw=a,resolved=b) for a,b in zip(tokens,resolved)])
+ encoded=(json.dumps(value,indent=2)+'\n').encode()
+ return raw,encoded,helper,stage,source,sdk,resource,tuple(sorted(set(resolved)))
+corpus=[]
+for helper in ('query_identity','owned_fixture','owned_held_writer'):
+ for stage in ('preprocess','compile'):
+  args=data(helper,stage,['/code/./source.c','/SDK/a/../header.h','//SDK/alias.h','/Resource/é.h'],['/code/source.c','/SDK/header.h','/SDK/header.h','/Resource/header.h'])
+  result=m.verify(*args);check('independent aliases '+helper+' '+stage,(result.raw_tokens,result.unique_dependencies,result.resolved_paths)==(4,3,('/Resource/header.h','/SDK/header.h','/code/source.c')))
+  check('independent immutable result '+helper+' '+stage,result.__dataclass_params__.frozen and not hasattr(result,'__dict__') and {f.name for f in fields(result) if f.type is bool and getattr(result,f.name)}=={'reported_token_path_relations_match'})
+  # Expected resource roots are caller data, not a checked compiler lib/clang assertion.
+  check('caller/index/command boundaries '+helper+' '+stage,not result.prepared_caller_binding_checked and not result.artifact_inventory_checked and not result.compiler_resource_capture_checked and not result.source_host_authenticated)
+  corpus.append(dict(helper=helper,stage=stage,raw_sha256=result.raw_sha256,receipt_sha256=result.receipt_sha256))
+def refused(name,args):
+ caught=None
+ try:m.verify(*args)
+ except Exception as error:caught=error
+ check(name,type(caught) is m.ResolutionRefusal and caught.args==('I refuse my reported dependency resolution.',) and caught.__cause__ is None and caught.__context__ is None and caught.__suppress_context__ is False)
+args=data('query_identity','compile',['/code/source.c','/SDK/head.h'],['/code/source.c','/SDK/head.h']);receipt=json.loads(args[1])
+for field,value in [('version',True),('helper','other'),('source','/wrong.c'),('raw_sha256','0'*64),('allowed_roots',['/Other','/Resource'])]:
+ copy=dict(receipt);copy[field]=value;changed=list(args);changed[1]=(json.dumps(copy)+'\n').encode();refused('independent receipt refusal '+field,changed)
+for path in ['/SDK/./header.h','/SDK/../header.h','//SDK/header.h','/SDK/é.h']:
+ check('independent raw spelling '+path,w.raw_path(path)==path)
+ caught=None
+ try:w.canonical_path(path)
+ except w.DependencyRefusal as error:caught=error
+ check('independent canonical refusal '+path,caught is not None)
+class Poison:
+ called=False
+ def __getattribute__(self,name):type(self).called=True;raise RuntimeError('I forbid data callbacks.')
+for position in range(8):
+ poison=Poison();changed=list(args);changed[position]=poison;refused('exact-data types before callbacks '+str(position),changed);check('no foreign callback '+str(position),Poison.called is False)
+# This validates frozen oracle custody without importing artifact or native controller code.
+oracle=read('reader-helper-resolution-oracle.json');oracle_raw=(B/oracle['oracle_file']).read_bytes()
+check('frozen oracle bytes',sha(oracle_raw)==oracle['oracle_source_sha256'])
+check('mode outputs use same oracle',all(out['frozen_oracle_source_sha256']==oracle['oracle_source_sha256'] for out in outputs))
+for name in ('native_controller.py','reader_inputs.py','reader_preparation.py','reader_source.py','reader_provider.py','publication.py'):
+ relative=str((B/name).relative_to(R));old=subprocess.run(['git','show','23b603f434496eda04cee68a5318403ba9610b98:'+relative],cwd=R,check=True,stdout=subprocess.PIPE).stdout
+ check('parent/native producer unchanged '+name,old==(B/name).read_bytes())
+check('Puck source unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+for file in ('helper_dependencies.py','reader_dependency_resolution.py'):
+ tree=ast.parse((B/file).read_bytes());check('no explicit runtime IO '+file,not any(isinstance(n,ast.Name) and n.id in ('open','exec','eval','__name__') or isinstance(n,ast.Attribute) and n.attr in ('resolve','read_bytes','open','Popen') for n in ast.walk(tree)))
+check('readback source unchanged',sha(Path(__file__).read_bytes())==SCRIPT_SHA)
+record=dict(kind='independent_pure_dependency_kernel_readback',readback_script_sha256=SCRIPT_SHA,count=len(checks),checks=checks,corpus=corpus,reviews=reviews,design_approval_sha256=projection['source_sha256'],replay_sha256=sha((B/'dependency-kernel-final-replay.json').read_bytes()),pure_model_verification_only=True,producer_or_full_helper_caller_implemented=False,temporary_FD_models_created=False,composition_optimized_modes_accepted=False,independent_full_reader_checked=False,native_execution=False,release_accepted=False)
+(B/'dependency-kernel-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))

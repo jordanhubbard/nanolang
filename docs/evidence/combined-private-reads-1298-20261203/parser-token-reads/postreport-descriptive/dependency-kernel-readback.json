@@ -1,0 +1,702 @@
+{
+  "kind": "independent_pure_dependency_kernel_readback",
+  "readback_script_sha256": "c27242fefcaf9ce36b66435c981537a3214331fcf50ee54c196ff2d8a020ae22",
+  "count": 159,
+  "checks": [
+    {
+      "name": "free evidence inodes",
+      "passed": true
+    },
+    {
+      "name": "four exact modes",
+      "passed": true
+    },
+    {
+      "name": "retained stdout 315",
+      "passed": true
+    },
+    {
+      "name": "successful exact argv 315",
+      "passed": true
+    },
+    {
+      "name": "all counted controls 315",
+      "passed": true
+    },
+    {
+      "name": "model boundary 315",
+      "passed": true
+    },
+    {
+      "name": "scope remains partial 315",
+      "passed": true
+    },
+    {
+      "name": "exact sole descriptive True 315",
+      "passed": true
+    },
+    {
+      "name": "retained stdout 312",
+      "passed": true
+    },
+    {
+      "name": "successful exact argv 312",
+      "passed": true
+    },
+    {
+      "name": "all counted controls 312",
+      "passed": true
+    },
+    {
+      "name": "model boundary 312",
+      "passed": true
+    },
+    {
+      "name": "scope remains partial 312",
+      "passed": true
+    },
+    {
+      "name": "exact sole descriptive True 312",
+      "passed": true
+    },
+    {
+      "name": "retained stdout 315-opt",
+      "passed": true
+    },
+    {
+      "name": "successful exact argv 315-opt",
+      "passed": true
+    },
+    {
+      "name": "all counted controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "model boundary 315-opt",
+      "passed": true
+    },
+    {
+      "name": "scope remains partial 315-opt",
+      "passed": true
+    },
+    {
+      "name": "exact sole descriptive True 315-opt",
+      "passed": true
+    },
+    {
+      "name": "retained stdout 312-opt",
+      "passed": true
+    },
+    {
+      "name": "successful exact argv 312-opt",
+      "passed": true
+    },
+    {
+      "name": "all counted controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "model boundary 312-opt",
+      "passed": true
+    },
+    {
+      "name": "scope remains partial 312-opt",
+      "passed": true
+    },
+    {
+      "name": "exact sole descriptive True 312-opt",
+      "passed": true
+    },
+    {
+      "name": "all four results and control arrays equal",
+      "passed": true
+    },
+    {
+      "name": "counted total",
+      "passed": true
+    },
+    {
+      "name": "replayed current source helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current source reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current source check_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current source dependency-kernel-notes.md",
+      "passed": true
+    },
+    {
+      "name": "replayed current source reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "replayed current source reader-helper-resolution-oracle.json",
+      "passed": true
+    },
+    {
+      "name": "replayed current source reader-helper-resolution-oracle.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed current source native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current source reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "replayed current source reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review current-postreport-dependency-kernel-1298",
+      "passed": true
+    },
+    {
+      "name": "actual approval current-postreport-dependency-kernel-1298",
+      "passed": true
+    },
+    {
+      "name": "prompt bytes current-postreport-dependency-kernel-1298",
+      "passed": true
+    },
+    {
+      "name": "review snapshots equal current-postreport-dependency-kernel-1298",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-kernel-notes.md",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-oracle.py.txt",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-oracle.json",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-helper-resolution-v2-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review current-postreport-dependency-kernel-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "actual approval current-postreport-dependency-kernel-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "prompt bytes current-postreport-dependency-kernel-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "review snapshots equal current-postreport-dependency-kernel-controls-1298",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-kernel-before-controls.check_dependency_resolution.py.txt",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-kernel-notes.md",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-kernel-before-controls.notes.md",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-kernel-design-approval.json",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-dependency-kernel-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-dependency-kernel-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-kernel-replay.json",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-kernel-final-replay.json",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/dependency-kernel-readback.py.txt",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed current-or-archived bytes current-postreport-dependency-kernel-controls-1298 docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-oracle.json",
+      "passed": true
+    },
+    {
+      "name": "actual original design approval",
+      "passed": true
+    },
+    {
+      "name": "original approved replay retained 315",
+      "passed": true
+    },
+    {
+      "name": "original approved replay retained 312",
+      "passed": true
+    },
+    {
+      "name": "original approved replay retained 315-opt",
+      "passed": true
+    },
+    {
+      "name": "original approved replay retained 312-opt",
+      "passed": true
+    },
+    {
+      "name": "original source retained helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "original source retained reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "original source retained check_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "original source retained dependency-kernel-notes.md",
+      "passed": true
+    },
+    {
+      "name": "original source retained reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "original source retained reader-helper-resolution-oracle.json",
+      "passed": true
+    },
+    {
+      "name": "original source retained reader-helper-resolution-oracle.py.txt",
+      "passed": true
+    },
+    {
+      "name": "original source retained native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "original source retained reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "original source retained reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "all original controls retained in order",
+      "passed": true
+    },
+    {
+      "name": "all original controls retained in order",
+      "passed": true
+    },
+    {
+      "name": "all original controls retained in order",
+      "passed": true
+    },
+    {
+      "name": "all original controls retained in order",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved load",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved check",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved sha",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved encode",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved refusal",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved good",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved basic_and_mutations",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved require",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved project",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved differential",
+      "passed": true
+    },
+    {
+      "name": "original boundary statements preserved",
+      "passed": true
+    },
+    {
+      "name": "original test function preserved privacy_and_authored",
+      "passed": true
+    },
+    {
+      "name": "independent aliases query_identity preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent immutable result query_identity preprocess",
+      "passed": true
+    },
+    {
+      "name": "caller/index/command boundaries query_identity preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent aliases query_identity compile",
+      "passed": true
+    },
+    {
+      "name": "independent immutable result query_identity compile",
+      "passed": true
+    },
+    {
+      "name": "caller/index/command boundaries query_identity compile",
+      "passed": true
+    },
+    {
+      "name": "independent aliases owned_fixture preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent immutable result owned_fixture preprocess",
+      "passed": true
+    },
+    {
+      "name": "caller/index/command boundaries owned_fixture preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent aliases owned_fixture compile",
+      "passed": true
+    },
+    {
+      "name": "independent immutable result owned_fixture compile",
+      "passed": true
+    },
+    {
+      "name": "caller/index/command boundaries owned_fixture compile",
+      "passed": true
+    },
+    {
+      "name": "independent aliases owned_held_writer preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent immutable result owned_held_writer preprocess",
+      "passed": true
+    },
+    {
+      "name": "caller/index/command boundaries owned_held_writer preprocess",
+      "passed": true
+    },
+    {
+      "name": "independent aliases owned_held_writer compile",
+      "passed": true
+    },
+    {
+      "name": "independent immutable result owned_held_writer compile",
+      "passed": true
+    },
+    {
+      "name": "caller/index/command boundaries owned_held_writer compile",
+      "passed": true
+    },
+    {
+      "name": "independent receipt refusal version",
+      "passed": true
+    },
+    {
+      "name": "independent receipt refusal helper",
+      "passed": true
+    },
+    {
+      "name": "independent receipt refusal source",
+      "passed": true
+    },
+    {
+      "name": "independent receipt refusal raw_sha256",
+      "passed": true
+    },
+    {
+      "name": "independent receipt refusal allowed_roots",
+      "passed": true
+    },
+    {
+      "name": "independent raw spelling /SDK/./header.h",
+      "passed": true
+    },
+    {
+      "name": "independent canonical refusal /SDK/./header.h",
+      "passed": true
+    },
+    {
+      "name": "independent raw spelling /SDK/../header.h",
+      "passed": true
+    },
+    {
+      "name": "independent canonical refusal /SDK/../header.h",
+      "passed": true
+    },
+    {
+      "name": "independent raw spelling //SDK/header.h",
+      "passed": true
+    },
+    {
+      "name": "independent canonical refusal //SDK/header.h",
+      "passed": true
+    },
+    {
+      "name": "independent raw spelling /SDK/\u00e9.h",
+      "passed": true
+    },
+    {
+      "name": "independent canonical refusal /SDK/\u00e9.h",
+      "passed": true
+    },
+    {
+      "name": "exact-data types before callbacks 0",
+      "passed": true
+    },
+    {
+      "name": "no foreign callback 0",
+      "passed": true
+    },
+    {
+      "name": "exact-data types before callbacks 1",
+      "passed": true
+    },
+    {
+      "name": "no foreign callback 1",
+      "passed": true
+    },
+    {
+      "name": "exact-data types before callbacks 2",
+      "passed": true
+    },
+    {
+      "name": "no foreign callback 2",
+      "passed": true
+    },
+    {
+      "name": "exact-data types before callbacks 3",
+      "passed": true
+    },
+    {
+      "name": "no foreign callback 3",
+      "passed": true
+    },
+    {
+      "name": "exact-data types before callbacks 4",
+      "passed": true
+    },
+    {
+      "name": "no foreign callback 4",
+      "passed": true
+    },
+    {
+      "name": "exact-data types before callbacks 5",
+      "passed": true
+    },
+    {
+      "name": "no foreign callback 5",
+      "passed": true
+    },
+    {
+      "name": "exact-data types before callbacks 6",
+      "passed": true
+    },
+    {
+      "name": "no foreign callback 6",
+      "passed": true
+    },
+    {
+      "name": "exact-data types before callbacks 7",
+      "passed": true
+    },
+    {
+      "name": "no foreign callback 7",
+      "passed": true
+    },
+    {
+      "name": "frozen oracle bytes",
+      "passed": true
+    },
+    {
+      "name": "mode outputs use same oracle",
+      "passed": true
+    },
+    {
+      "name": "parent/native producer unchanged native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "parent/native producer unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "parent/native producer unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "parent/native producer unchanged reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "parent/native producer unchanged reader_provider.py",
+      "passed": true
+    },
+    {
+      "name": "parent/native producer unchanged publication.py",
+      "passed": true
+    },
+    {
+      "name": "Puck source unchanged",
+      "passed": true
+    },
+    {
+      "name": "no explicit runtime IO helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "no explicit runtime IO reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "readback source unchanged",
+      "passed": true
+    }
+  ],
+  "corpus": [
+    {
+      "helper": "query_identity",
+      "stage": "preprocess",
+      "raw_sha256": "1df09a14fd01824e5b58d58ad072afa3e490a3bb2ef7c95ca6e89dfb77787ac5",
+      "receipt_sha256": "b997a04d60594406c41a5d5f4746d78e2461ac0e11237651740d1dedcd80e405"
+    },
+    {
+      "helper": "query_identity",
+      "stage": "compile",
+      "raw_sha256": "1df09a14fd01824e5b58d58ad072afa3e490a3bb2ef7c95ca6e89dfb77787ac5",
+      "receipt_sha256": "3215ef6a83d5c7f83f53ccfc44870e48f6c8205b1a33cca51b4df0a52cd147c8"
+    },
+    {
+      "helper": "owned_fixture",
+      "stage": "preprocess",
+      "raw_sha256": "1df09a14fd01824e5b58d58ad072afa3e490a3bb2ef7c95ca6e89dfb77787ac5",
+      "receipt_sha256": "d9502d24990eec11a92e5592544fb57353fcd21dd49ae80457d721c61cc5d259"
+    },
+    {
+      "helper": "owned_fixture",
+      "stage": "compile",
+      "raw_sha256": "1df09a14fd01824e5b58d58ad072afa3e490a3bb2ef7c95ca6e89dfb77787ac5",
+      "receipt_sha256": "fefb3b184f4cb500002aec8fe6930eb8d3c8201d75949ec3e6bbaba2b942ce0c"
+    },
+    {
+      "helper": "owned_held_writer",
+      "stage": "preprocess",
+      "raw_sha256": "1df09a14fd01824e5b58d58ad072afa3e490a3bb2ef7c95ca6e89dfb77787ac5",
+      "receipt_sha256": "66b37ee324d3e60957a9f0ea28baa61bcd1f3467fdd59316c0174af7db5a775d"
+    },
+    {
+      "helper": "owned_held_writer",
+      "stage": "compile",
+      "raw_sha256": "1df09a14fd01824e5b58d58ad072afa3e490a3bb2ef7c95ca6e89dfb77787ac5",
+      "receipt_sha256": "8d078ea9e8a0ab1676eb08bdca51623e08e8de828e436865f3177ef5d0721dee"
+    }
+  ],
+  "reviews": [
+    {
+      "label": "current-postreport-dependency-kernel-1298",
+      "review_sha256": "d872b7bb9b6aba8ff430a2b8fdcd14c9267d4c891104f6159f4d1311b25e810d",
+      "invocation_sha256": "2c0a1a1461a7cb336ad15db7864d44451c7867d69e75dbd5965214a8d41be705"
+    },
+    {
+      "label": "current-postreport-dependency-kernel-controls-1298",
+      "review_sha256": "9cdfd037ff6aec16b1f2fda6da62dde437522319a7b8ac96927b8bd0b1221b42",
+      "invocation_sha256": "f985781895e20cdbc8f5b2f1326f6d7265149512c62ed5553f3ed72d0e9e630a"
+    }
+  ],
+  "design_approval_sha256": "51c0a61e56fd488053d351754572524631082783200d7818158d29d2763e597d",
+  "replay_sha256": "09dedeb0074bd9fe4962933fa65d8396e86c4f8521db4920074813870b5c1c38",
+  "pure_model_verification_only": true,
+  "producer_or_full_helper_caller_implemented": false,
+  "temporary_FD_models_created": false,
+  "composition_optimized_modes_accepted": false,
+  "independent_full_reader_checked": false,
+  "native_execution": false,
+  "release_accepted": false
+}

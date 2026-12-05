@@ -1,0 +1,93 @@
+{
+  "kind": "pure_dependency_kernel_four_mode_replay",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_dependency_resolution.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.299821497988887,
+      "count": 627,
+      "stdout": "dependency-kernel-315.stdout.json",
+      "stderr": "dependency-kernel-315.stderr.txt",
+      "stdout_sha256": "6f5449d4af8f46ab67de5b77a1c06a32fa4dbdbd8d0ef95133e05e4e1f6177fc"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_dependency_resolution.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.8491920229862444,
+      "count": 627,
+      "stdout": "dependency-kernel-312.stdout.json",
+      "stderr": "dependency-kernel-312.stderr.txt",
+      "stdout_sha256": "0dedf74da8c584aa24a2a3db550426191c14981ac98c7e4f95f75e5488bfa8df"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_dependency_resolution.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.493395914003486,
+      "count": 627,
+      "stdout": "dependency-kernel-315-opt.stdout.json",
+      "stderr": "dependency-kernel-315-opt.stderr.txt",
+      "stdout_sha256": "a79bd515687a91fb5b69634233c233f2b828a6dca99c06f15072429155455709"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_dependency_resolution.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.2429022480209824,
+      "count": 627,
+      "stdout": "dependency-kernel-312-opt.stdout.json",
+      "stderr": "dependency-kernel-312-opt.stderr.txt",
+      "stdout_sha256": "74e61708bd1b94d7b732a459e16f68b2a5577e36b339a29d1f6f68c8cbd36761"
+    }
+  ],
+  "total_checks": 2508,
+  "source_sha256": {
+    "helper_dependencies.py": "de9de8ba0e7741fd192879b3184db38c113d21f28d27ff253f09765b7a343cd9",
+    "reader_dependency_resolution.py": "15e65a647bf71c79db1c13393013b7e9f1bc0ed7d3f9f61e142b01528cef8f64",
+    "check_dependency_resolution.py": "65a879294b993600f87db16e934c0e05831b04dd44bb2c1fe824e5e09ec648e6",
+    "dependency-kernel-notes.md": "706bc1bb9c2ac7a0ad687ad666b64251a5588c9a295a34f10f5b6829247d553c",
+    "reader-helper-resolution-plan-v2.md": "7d917db147b0f57583e026bf248528c5225afc3cedaa298b549e6dc5ab02294c",
+    "reader-helper-resolution-oracle.json": "971be681aa2d31f25603fefe5f530aabb281d7c6be86113bcf96100cb23456a3",
+    "reader-helper-resolution-oracle.py.txt": "46d73bd9e4eeae6f24da512f6968a4dbf2a0daef794d97a8e2dc5f53d1c6bb85",
+    "native_controller.py": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+    "reader_inputs.py": "569f2ecba3c23a3994d3f420156b8c7707d3b32b3617a6e30f72da605db30be9",
+    "reader_preparation.py": "b76979867019c8d4f1be7487db549bc5051a0b5ce202063c98d78bf38e94e901"
+  },
+  "sources_unchanged": true,
+  "all_four_normalized_outputs_equal": true,
+  "modeled_resolver_only": true,
+  "temporary_FD_models_created": false,
+  "producer_or_full_helper_caller_implemented": false,
+  "composition_optimized_modes_accepted": false,
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

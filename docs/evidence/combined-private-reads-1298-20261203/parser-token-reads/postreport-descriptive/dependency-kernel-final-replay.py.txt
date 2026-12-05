@@ -1,0 +1,23 @@
+"""I replay pure byte controls; I grant no producer or native acceptance."""
+import hashlib,json,os,subprocess,time
+from pathlib import Path
+B=Path(__file__).resolve().parent
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require evidence inodes.')
+sha=lambda b:hashlib.sha256(b).hexdigest()
+names=['helper_dependencies.py','reader_dependency_resolution.py','check_dependency_resolution.py','dependency-kernel-notes.md','reader-helper-resolution-plan-v2.md','reader-helper-resolution-oracle.json','reader-helper-resolution-oracle.py.txt','native_controller.py','reader_inputs.py','reader_preparation.py']
+def hashes():return {n:sha((B/n).read_bytes()) for n in names}
+before=hashes();runs=[];values=[]
+for label,python,opt in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)]:
+ argv=[python,'-I','-S','-B']+(['-O'] if opt else [])+[str(B/'check_dependency_resolution.py')]
+ out='dependency-kernel-final-'+label+'.stdout.json';err='dependency-kernel-final-'+label+'.stderr.txt'
+ if (B/out).exists() or (B/err).exists():raise RuntimeError('I refuse to overwrite kernel evidence.')
+ start=time.monotonic();done=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=900,check=False)
+ (B/out).write_bytes(done.stdout);(B/err).write_bytes(done.stderr)
+ if done.returncode or done.stderr:raise RuntimeError('I refuse a failed byte-kernel replay: '+label)
+ value=json.loads(done.stdout)
+ if value['count']!=len(value['checks']) or not all(x['passed'] is True for x in value['checks']) or value['evidence_free_inodes']<=1000:raise RuntimeError('I refuse incomplete controls.')
+ runs.append(dict(label=label,argv=argv,exit_code=done.returncode,seconds=time.monotonic()-start,count=value['count'],stdout=out,stderr=err,stdout_sha256=sha(done.stdout)));value.pop('evidence_free_inodes');values.append(value);print(json.dumps(runs[-1]),flush=True)
+after=hashes()
+if before!=after or not all(x==values[0] for x in values):raise RuntimeError('I refuse changed source or differing controls.')
+record=dict(kind='pure_dependency_kernel_four_mode_replay',runs=runs,total_checks=sum(r['count'] for r in runs),source_sha256=before,sources_unchanged=True,all_four_normalized_outputs_equal=True,modeled_resolver_only=True,temporary_FD_models_created=False,producer_or_full_helper_caller_implemented=False,composition_optimized_modes_accepted=False,native_execution=False,independent_full_reader_checked=False,release_accepted=False)
+(B/'dependency-kernel-final-replay.json').write_text(json.dumps(record,indent=2)+'\n')
