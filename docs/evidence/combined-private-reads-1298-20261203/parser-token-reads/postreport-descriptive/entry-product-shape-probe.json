@@ -1,0 +1,22 @@
+{
+  "kind": "actual_product_controller_model_return_shape",
+  "actual_product_function_executed": true,
+  "actual_run_normalizer_accepted": true,
+  "packet_matches_actual_publication": true,
+  "packet_kind": "single_original_product_capture_data_only",
+  "classification": "product_capture_data_valid",
+  "product_attempt_count": 1,
+  "sample_attempt_count": 1,
+  "all_false_claims_preserved": true,
+  "simulated_owner_closed": true,
+  "source_sha256": {
+    "product_controller.py": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+    "check_product_controller.py": "ad680e23e6ff1545e29bde6779c6b680eed9f1f4bf3d7d053761845f80881c1d",
+    "observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b"
+  },
+  "Popen_PIDs_queues_signals_modelled": true,
+  "real_pipes_and_data_readers": true,
+  "actual_native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

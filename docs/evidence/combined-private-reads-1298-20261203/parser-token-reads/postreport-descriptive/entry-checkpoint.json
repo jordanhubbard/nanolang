@@ -1,0 +1,23 @@
+{
+  "kind": "trusted_observer_entry_source_model_checkpoint",
+  "anchor": "f1896682286a5ce464d04f20d883ed7cfa507846",
+  "issue": 1298,
+  "entry_sha256": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+  "replay_sha256": "4deb8eb8456d7a622554e1513ac3f224d32cb067bc2310d58389940d970e5c21",
+  "endpoint_verification_sha256": "00a8498c543415f34ee6c3b81bf0cfa0b80f2ffb025ebd9a3c49aba0431addee",
+  "runs": 9,
+  "checks": 802,
+  "design_v4_approved": true,
+  "implementation_approved": true,
+  "final_advisories_approved": true,
+  "existing_runtime_files_unchanged": 91,
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "runtime_entry_unchanged_after_first_approval": true,
+  "source_verification_files": 95,
+  "native_execution": false,
+  "workflow_installed": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "original_darwin_bootstrap_gate_passed": false,
+  "release_accepted": false
+}

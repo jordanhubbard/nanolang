@@ -1,0 +1,935 @@
+{
+  "kind": "trusted_entry_source_data_controls",
+  "count": 231,
+  "controls": [
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "success code",
+      "passed": true
+    },
+    {
+      "name": "exact entry stage order",
+      "passed": true
+    },
+    {
+      "name": "sole body and nonnested stages",
+      "passed": true
+    },
+    {
+      "name": "source inventory floor 92 27",
+      "passed": true
+    },
+    {
+      "name": "receipt no private token",
+      "passed": true
+    },
+    {
+      "name": "all acceptance false",
+      "passed": true
+    },
+    {
+      "name": "body false inventory flags preserved",
+      "passed": true
+    },
+    {
+      "name": "entry consistency flags scoped",
+      "passed": true
+    },
+    {
+      "name": "private directories",
+      "passed": true
+    },
+    {
+      "name": "exact retained provider.zip",
+      "passed": true
+    },
+    {
+      "name": "exact retained provider-metadata.json",
+      "passed": true
+    },
+    {
+      "name": "exact retained provider-job.json",
+      "passed": true
+    },
+    {
+      "name": "second attempt code",
+      "passed": true
+    },
+    {
+      "name": "second attempt no new phase",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "existing 0755 parent",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "ordinary code",
+      "passed": true
+    },
+    {
+      "name": "ordinary no real exit",
+      "passed": true
+    },
+    {
+      "name": "ordinary no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "ordinary ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "keyboard code",
+      "passed": true
+    },
+    {
+      "name": "keyboard no real exit",
+      "passed": true
+    },
+    {
+      "name": "keyboard no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "keyboard ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "interrupt code",
+      "passed": true
+    },
+    {
+      "name": "interrupt no real exit",
+      "passed": true
+    },
+    {
+      "name": "interrupt no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "interrupt ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "enum code",
+      "passed": true
+    },
+    {
+      "name": "enum no real exit",
+      "passed": true
+    },
+    {
+      "name": "enum no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "enum ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "bad-signum code",
+      "passed": true
+    },
+    {
+      "name": "bad-signum no real exit",
+      "passed": true
+    },
+    {
+      "name": "bad-signum no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "bad-signum ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "rebound code",
+      "passed": true
+    },
+    {
+      "name": "rebound no real exit",
+      "passed": true
+    },
+    {
+      "name": "rebound no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "rebound ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "two-owners code",
+      "passed": true
+    },
+    {
+      "name": "two-owners no real exit",
+      "passed": true
+    },
+    {
+      "name": "two-owners no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "two-owners ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "inflated code",
+      "passed": true
+    },
+    {
+      "name": "inflated no real exit",
+      "passed": true
+    },
+    {
+      "name": "inflated no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "inflated ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "envelope-bytes code",
+      "passed": true
+    },
+    {
+      "name": "envelope-bytes no real exit",
+      "passed": true
+    },
+    {
+      "name": "envelope-bytes no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "envelope-bytes ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "input-change code",
+      "passed": true
+    },
+    {
+      "name": "input-change no real exit",
+      "passed": true
+    },
+    {
+      "name": "input-change no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "input-change ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "swap-restore code",
+      "passed": true
+    },
+    {
+      "name": "swap-restore no real exit",
+      "passed": true
+    },
+    {
+      "name": "swap-restore no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "swap-restore ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "metadata-mutation code",
+      "passed": true
+    },
+    {
+      "name": "metadata-mutation no real exit",
+      "passed": true
+    },
+    {
+      "name": "metadata-mutation no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "metadata-mutation ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "subclass code",
+      "passed": true
+    },
+    {
+      "name": "subclass no real exit",
+      "passed": true
+    },
+    {
+      "name": "subclass no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "subclass ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "retained-existing code",
+      "passed": true
+    },
+    {
+      "name": "retained-existing no real exit",
+      "passed": true
+    },
+    {
+      "name": "retained-existing no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "retained-existing ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "parent-replace code",
+      "passed": true
+    },
+    {
+      "name": "parent-replace no real exit",
+      "passed": true
+    },
+    {
+      "name": "parent-replace no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "parent-replace ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "environment code",
+      "passed": true
+    },
+    {
+      "name": "environment no real exit",
+      "passed": true
+    },
+    {
+      "name": "environment no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "environment ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "late-exit code",
+      "passed": true
+    },
+    {
+      "name": "late-exit no real exit",
+      "passed": true
+    },
+    {
+      "name": "late-exit no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "late-exit ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "narrow-retained code",
+      "passed": true
+    },
+    {
+      "name": "narrow-retained no real exit",
+      "passed": true
+    },
+    {
+      "name": "narrow-retained no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "narrow-retained ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "ready-postlink code",
+      "passed": true
+    },
+    {
+      "name": "ready-postlink no real exit",
+      "passed": true
+    },
+    {
+      "name": "ready-postlink no private diagnostic",
+      "passed": true
+    },
+    {
+      "name": "ready-postlink ready custody",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "fatal exact fatal class",
+      "passed": true
+    },
+    {
+      "name": "fatal single exit",
+      "passed": true
+    },
+    {
+      "name": "fatal matched owner",
+      "passed": true
+    },
+    {
+      "name": "fatal no diagnostics",
+      "passed": true
+    },
+    {
+      "name": "fatal no later phase",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "two-owners-fatal exact fatal class",
+      "passed": true
+    },
+    {
+      "name": "two-owners-fatal single exit",
+      "passed": true
+    },
+    {
+      "name": "two-owners-fatal matched owner",
+      "passed": true
+    },
+    {
+      "name": "two-owners-fatal no diagnostics",
+      "passed": true
+    },
+    {
+      "name": "two-owners-fatal no later phase",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "foreign same-name unchanged",
+      "passed": true
+    },
+    {
+      "name": "foreign no diagnostics",
+      "passed": true
+    },
+    {
+      "name": "foreign no later phase",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "unexpected SystemExit0 explicitly propagates",
+      "passed": true
+    },
+    {
+      "name": "system-exit no diagnostics",
+      "passed": true
+    },
+    {
+      "name": "system-exit no later phase",
+      "passed": true
+    },
+    {
+      "name": "duplicate-json refuses",
+      "passed": true
+    },
+    {
+      "name": "duplicate-json no body",
+      "passed": true
+    },
+    {
+      "name": "nonfinite refuses",
+      "passed": true
+    },
+    {
+      "name": "nonfinite no body",
+      "passed": true
+    },
+    {
+      "name": "overflow refuses",
+      "passed": true
+    },
+    {
+      "name": "overflow no body",
+      "passed": true
+    },
+    {
+      "name": "utf16 refuses",
+      "passed": true
+    },
+    {
+      "name": "utf16 no body",
+      "passed": true
+    },
+    {
+      "name": "bom refuses",
+      "passed": true
+    },
+    {
+      "name": "bom no body",
+      "passed": true
+    },
+    {
+      "name": "root-list refuses",
+      "passed": true
+    },
+    {
+      "name": "root-list no body",
+      "passed": true
+    },
+    {
+      "name": "metadata-mode refuses",
+      "passed": true
+    },
+    {
+      "name": "metadata-mode no body",
+      "passed": true
+    },
+    {
+      "name": "metadata-hardlink refuses",
+      "passed": true
+    },
+    {
+      "name": "metadata-hardlink no body",
+      "passed": true
+    },
+    {
+      "name": "zip-digest refuses",
+      "passed": true
+    },
+    {
+      "name": "zip-digest no body",
+      "passed": true
+    },
+    {
+      "name": "zip-oversize refuses",
+      "passed": true
+    },
+    {
+      "name": "zip-oversize no body",
+      "passed": true
+    },
+    {
+      "name": "same-input refuses",
+      "passed": true
+    },
+    {
+      "name": "same-input no body",
+      "passed": true
+    },
+    {
+      "name": "parent-mode refuses",
+      "passed": true
+    },
+    {
+      "name": "parent-mode no body",
+      "passed": true
+    },
+    {
+      "name": "parent-symlink refuses",
+      "passed": true
+    },
+    {
+      "name": "parent-symlink no body",
+      "passed": true
+    },
+    {
+      "name": "bootstrap-pin refuses",
+      "passed": true
+    },
+    {
+      "name": "bootstrap-pin no body",
+      "passed": true
+    },
+    {
+      "name": "entry-pin refuses",
+      "passed": true
+    },
+    {
+      "name": "entry-pin no body",
+      "passed": true
+    },
+    {
+      "name": "manifest-pin refuses",
+      "passed": true
+    },
+    {
+      "name": "manifest-pin no body",
+      "passed": true
+    },
+    {
+      "name": "narrow parent umask refuses",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 0",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 1",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 2",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 3",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 4",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 5",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 6",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 7",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 8",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 9",
+      "passed": true
+    },
+    {
+      "name": "CLI refusal 10",
+      "passed": true
+    },
+    {
+      "name": "bad CLI never consumes attempt",
+      "passed": true
+    },
+    {
+      "name": "execute outside entry stage",
+      "passed": true
+    },
+    {
+      "name": "actual fixed run constructor class",
+      "passed": true
+    },
+    {
+      "name": "exact parsed body inputs",
+      "passed": true
+    },
+    {
+      "name": "valid after bad CLI",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "body_execution": "modeled; actual FixedRun constructor, bootstrap and file publication",
+  "whole_main_approved": false,
+  "independent_reader_checked": false,
+  "release_accepted": false
+}

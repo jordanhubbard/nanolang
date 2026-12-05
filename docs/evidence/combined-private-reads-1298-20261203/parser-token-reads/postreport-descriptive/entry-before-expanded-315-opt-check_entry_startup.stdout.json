@@ -1,0 +1,174 @@
+{
+  "kind": "actual_entry_startup_controls",
+  "count": 41,
+  "controls": [
+    {
+      "name": "no arguments code",
+      "passed": true
+    },
+    {
+      "name": "no arguments literal stderr",
+      "passed": true
+    },
+    {
+      "name": "no arguments no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "no arguments stdout empty",
+      "passed": true
+    },
+    {
+      "name": "private bad argument code",
+      "passed": true
+    },
+    {
+      "name": "private bad argument literal stderr",
+      "passed": true
+    },
+    {
+      "name": "private bad argument no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "private bad argument stdout empty",
+      "passed": true
+    },
+    {
+      "name": "unsafe code",
+      "passed": true
+    },
+    {
+      "name": "unsafe literal stderr",
+      "passed": true
+    },
+    {
+      "name": "unsafe no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "unsafe stdout empty",
+      "passed": true
+    },
+    {
+      "name": "site code",
+      "passed": true
+    },
+    {
+      "name": "site literal stderr",
+      "passed": true
+    },
+    {
+      "name": "site no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "site stdout empty",
+      "passed": true
+    },
+    {
+      "name": "bytecode code",
+      "passed": true
+    },
+    {
+      "name": "bytecode literal stderr",
+      "passed": true
+    },
+    {
+      "name": "bytecode no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "bytecode stdout empty",
+      "passed": true
+    },
+    {
+      "name": "optimized code",
+      "passed": true
+    },
+    {
+      "name": "optimized literal stderr",
+      "passed": true
+    },
+    {
+      "name": "optimized no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "optimized stdout empty",
+      "passed": true
+    },
+    {
+      "name": "closed stdin code",
+      "passed": true
+    },
+    {
+      "name": "closed stdin literal stderr",
+      "passed": true
+    },
+    {
+      "name": "closed stdin no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "closed stdin stdout empty",
+      "passed": true
+    },
+    {
+      "name": "closed stdout code",
+      "passed": true
+    },
+    {
+      "name": "closed stdout literal stderr",
+      "passed": true
+    },
+    {
+      "name": "closed stdout no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "closed stdout stdout empty",
+      "passed": true
+    },
+    {
+      "name": "closed stderr code",
+      "passed": true
+    },
+    {
+      "name": "closed stderr literal stderr",
+      "passed": true
+    },
+    {
+      "name": "closed stderr no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "closed stderr stdout empty",
+      "passed": true
+    },
+    {
+      "name": "static help code",
+      "passed": true
+    },
+    {
+      "name": "static help literal stderr",
+      "passed": true
+    },
+    {
+      "name": "static help no private text/trace",
+      "passed": true
+    },
+    {
+      "name": "static help contract",
+      "passed": true
+    },
+    {
+      "name": "regular stderr silent70",
+      "passed": true
+    }
+  ],
+  "positive_observer_run": false,
+  "native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

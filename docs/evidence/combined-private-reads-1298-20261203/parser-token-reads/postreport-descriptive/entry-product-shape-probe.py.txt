@@ -1,0 +1,19 @@
+import hashlib,importlib.util,json,os,tempfile
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+b=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+def load(alias,name):
+ spec=importlib.util.spec_from_file_location(alias,b/name);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
+producer=load('entry_product_real_shape_model','check_product_controller.py');runner=load('entry_run_real_shape_normalizer','observer_run.py')
+model_temp=tempfile.TemporaryDirectory(prefix='nanolang-entry-product-shape-',dir='/dev/shm')
+with model_temp as directory,patch.dict(os.environ,{'TMPDIR':directory}),patch.object(producer.d.capture.subprocess,'Popen',side_effect=AssertionError('I forbid an actual process.')):
+ result=producer.run_case();assert result['error'] is None and result['closed']
+ obj=runner.FixedRun.__new__(runner.FixedRun);obj._core=SimpleNamespace(product=SimpleNamespace(phase=producer.d.phase))
+ packet=obj._normalize(result['packet']);assert packet==result['packet_disk']
+ value=dict(kind='actual_product_controller_model_return_shape',actual_product_function_executed=True,actual_run_normalizer_accepted=True,packet_matches_actual_publication=True,
+  packet_kind=packet['kind'],classification=packet['classification'],product_attempt_count=packet['attempt_count'],sample_attempt_count=packet['sample_attempt_count'],
+  all_false_claims_preserved=all(packet[n] is False for n in producer.d.phase.FALSE_CLAIMS),simulated_owner_closed=result['closed'],
+  source_sha256={name:hashlib.sha256((b/name).read_bytes()).hexdigest() for name in ('product_controller.py','check_product_controller.py','observer_run.py')},
+  Popen_PIDs_queues_signals_modelled=True,real_pipes_and_data_readers=True,actual_native_execution=False,whole_main_approved=False,release_accepted=False)
+(b/'entry-product-shape-probe.json').write_text(json.dumps(value,indent=2)+'\n');print(json.dumps(value,indent=2))

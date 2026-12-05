@@ -1,0 +1,56 @@
+{
+  "kind": "entry_current_source_replay_and_review_readback",
+  "runs": 9,
+  "checks": 802,
+  "stdout_and_source_hashes_checked": true,
+  "normal_interpreter_control_arrays_equal": true,
+  "design_v4_approved": true,
+  "implementation_approved": true,
+  "final_advisories_approved": true,
+  "runtime_entry_unchanged_after_approval": true,
+  "first_implementation_sources_preserved": true,
+  "existing_runtime_files_unchanged": 91,
+  "source_verification_files": 95,
+  "reviews": [
+    {
+      "kind": "current-postreport-entry-design-1298",
+      "verdict": "changes_requested",
+      "invocation_sha256": "52566edf9608902def9d68e741203ecc895d629ae5f666e394ff60c3c0128ab6",
+      "review_sha256": "675fd67110ae06b373ae5d393df6ba341c3c79c39141ed2d9d9276a313e28629"
+    },
+    {
+      "kind": "current-postreport-entry-design-fixed-1298",
+      "verdict": "changes_requested",
+      "invocation_sha256": "0bc2dee1e366a10fabf4d533213f64b3d1f6e59efce4c2b08b4e05f67eeb435b",
+      "review_sha256": "35dbc01d7ceb220aadf88b9191de1018bd8e47ca04ac41449e3da2bfde2db2e7"
+    },
+    {
+      "kind": "current-postreport-entry-design-v3-1298",
+      "verdict": "changes_requested",
+      "invocation_sha256": "09033003508681076d3da7d044a248409e3f1d10bb0a870ad0035ba152bec74d",
+      "review_sha256": "d0c1ba19933e98550035bbfe30e437c68ee086306c784be92b2db877e1b35dfa"
+    },
+    {
+      "kind": "current-postreport-entry-design-v4-1298",
+      "verdict": "approve",
+      "invocation_sha256": "fa4d5a7d424eb69f9fad9c98fa0c14d4b59cf375b792d8158f7cb7725e180ab4",
+      "review_sha256": "23455f16fd2475a8089f45d2ae209d07ae76e042297306baba99687091ed622e"
+    },
+    {
+      "kind": "current-postreport-entry-implementation-1298",
+      "verdict": "approve",
+      "invocation_sha256": "40dd82d370e728833baf2403c1833344fb63abbbe386c526e63a35307e14ea2a",
+      "review_sha256": "b4ac0a3b401601840da645962fe37b8dcfb6b7db35eed4b7fc059c288a613b6b"
+    },
+    {
+      "kind": "current-postreport-entry-advisories-1298",
+      "verdict": "approve",
+      "invocation_sha256": "6ad797212e0e2bd5418bea46446f69ec4e5dd5870e99171bead0f0e5507a3a24",
+      "review_sha256": "b3e2f9e8517221a57c0355fccb42920af22dadcaa490fc5ae42b7acd3aa5cb82"
+    }
+  ],
+  "native_execution": false,
+  "whole_main_approved": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

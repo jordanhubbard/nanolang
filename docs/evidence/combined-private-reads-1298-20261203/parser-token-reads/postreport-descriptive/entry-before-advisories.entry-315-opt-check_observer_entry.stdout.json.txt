@@ -1,0 +1,15 @@
+{
+  "kind": "trusted_entry_source_data_controls",
+  "count": 1,
+  "controls": [
+    {
+      "name": "optimized startup silent70",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "body_execution": "modeled; actual FixedRun constructor, bootstrap and file publication",
+  "whole_main_approved": false,
+  "independent_reader_checked": false,
+  "release_accepted": false
+}

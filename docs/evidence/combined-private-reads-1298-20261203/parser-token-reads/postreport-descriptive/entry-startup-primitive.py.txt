@@ -1,0 +1,33 @@
+import sys
+f=sys.flags
+if not (f.isolated==f.no_site==f.no_user_site==f.ignore_environment==f.dont_write_bytecode==f.safe_path==1 and f.optimize==0 and not f.inspect and not f.interactive and 'site' not in sys.modules):
+    raise SystemExit(70)
+if 'posix' not in sys.builtin_module_names:raise SystemExit(70)
+try:import posix
+except BaseException:raise SystemExit(70)
+def diagnostic():
+    raw=b'I refuse my trusted entry.\n'
+    try:
+        while raw:
+            count=posix.write(2,raw)
+            if type(count) is not int or not 0<count<=len(raw):break
+            raw=raw[count:]
+    except BaseException:pass
+def hook(kind,error,trace):diagnostic()
+sys.excepthook=hook
+mode=sys.argv[1]
+if mode=='closed':posix.close(2)
+if mode=='raising':
+    def fail(*args):raise KeyboardInterrupt('PRIVATE_DIAGNOSTIC_TOKEN')
+    posix.write=fail
+if mode=='short':
+    original=posix.write
+    def short(fd,raw):return original(fd,raw[:1])
+    posix.write=short
+if mode=='uncaught':raise RuntimeError('PRIVATE_DIAGNOSTIC_TOKEN')
+try:
+    import hashlib
+    raise RuntimeError('PRIVATE_DIAGNOSTIC_TOKEN')
+except Exception:
+    diagnostic()
+    raise SystemExit(70)

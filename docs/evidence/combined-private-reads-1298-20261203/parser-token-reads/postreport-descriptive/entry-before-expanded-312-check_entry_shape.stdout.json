@@ -1,0 +1,16 @@
+{
+  "kind": "trusted_entry_suite_source_controls",
+  "count": 27,
+  "negative_fixtures": 26,
+  "actual_entry_exists": true,
+  "actual_entry_checked": true,
+  "native_execution": false,
+  "whole_main_approved": false,
+  "release_accepted": false,
+  "suite_sha256": "57a16d62c43b7fec1a280db62468f61ab127f5215e630810f748759ae8aa6bb9",
+  "entry_stage_count": 8,
+  "single_unwrapped_execute": true,
+  "bootstrap_loader_ast_sha256": "22845271c7ba7d8a294fa01fcee83c03fd70eb0535880e9d53e7dcfd7df832a8",
+  "entry_exec_compile_ast_sha256": "d5d4221e7cb579a106e9aad3881e917d723a547062c71284d1e468c6de630fc8",
+  "bootstrap_manifest_hash_before_compile": true
+}

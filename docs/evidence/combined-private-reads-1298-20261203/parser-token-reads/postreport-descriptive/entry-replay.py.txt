@@ -1,0 +1,29 @@
+import datetime,hashlib,json,os,subprocess,tempfile,time
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+names=('check_entry_shape','check_entry_startup','check_observer_entry')
+inputs=('observer_entry.py',*[n+'.py' for n in names],'observer_bootstrap.py','observer_run.py','native_controller.py','main_git_context.py')
+def hashes():return {n:hashlib.sha256((b/n).read_bytes()).hexdigest() for n in inputs}
+before=hashes();runs=[]
+with tempfile.TemporaryDirectory(prefix='nanolang-entry-replay-',dir='/dev/shm') as directory:
+    for version,python,flags in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',[]),('312','/bin/python3.12',[]),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',['-O'])]:
+        for name in names:
+            label=version+'-'+name;argv=[python,'-I','-S','-B',*flags,str(b/(name+'.py'))]
+            print('START',label,flush=True);start=time.monotonic()
+            value=subprocess.run(argv,cwd=root,env=dict(os.environ,TMPDIR=directory),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600)
+            assert os.statvfs(b).f_favail>1000
+            (b/('entry-'+label+'.stdout.json')).write_bytes(value.stdout)
+            (b/('entry-'+label+'.stderr.txt')).write_bytes(value.stderr)
+            if value.returncode:raise RuntimeError((label,value.returncode,value.stderr.decode()))
+            data=json.loads(value.stdout);count=data['count'];assert type(count) is int and count>0 and not value.stderr
+            runs.append(dict(label=label,argv=argv,exit_code=0,seconds=time.monotonic()-start,count=count,
+                stdout_sha256=hashlib.sha256(value.stdout).hexdigest(),stderr_bytes=0))
+            print('PASS',label,count,flush=True)
+    assert not list(Path(directory).iterdir())
+assert before==hashes()
+receipt=dict(kind='trusted_entry_source_data_replay',at=datetime.datetime.now(datetime.timezone.utc).isoformat(),source_sha256=before,
+    sources_unchanged=True,runs=runs,total_checks=sum(r['count'] for r in runs),temporary_root_removed=True,
+    temporary_backend='bounded tmpfs',native_execution=False,whole_main_approved=False,independent_reader_checked=False,release_accepted=False)
+(b/'entry-replay.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print('TOTAL',receipt['total_checks'],flush=True)

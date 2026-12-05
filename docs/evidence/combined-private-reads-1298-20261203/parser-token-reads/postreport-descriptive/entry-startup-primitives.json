@@ -1,0 +1,136 @@
+{
+  "kind": "trusted_entry_startup_primitives_only",
+  "source_sha256": "b55522b368aba9640efea8a8e721482f39c4ab9954ab16376ca278813bc7463b",
+  "runs": [
+    {
+      "version": "315",
+      "label": "fixed",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 27,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "315",
+      "label": "closed-fd2",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "315",
+      "label": "raising-write",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "315",
+      "label": "short-writes",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 27,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "315",
+      "label": "uncaught-hook",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 27,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "315",
+      "label": "unsafe-startup",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "315",
+      "label": "optimized",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "312",
+      "label": "fixed",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 27,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "312",
+      "label": "closed-fd2",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "312",
+      "label": "raising-write",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "312",
+      "label": "short-writes",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 27,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "312",
+      "label": "uncaught-hook",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 27,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "312",
+      "label": "unsafe-startup",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "private_text_absent": true,
+      "traceback_absent": true
+    },
+    {
+      "version": "312",
+      "label": "optimized",
+      "exit_code": 70,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "private_text_absent": true,
+      "traceback_absent": true
+    }
+  ],
+  "count": 14,
+  "native_execution": false,
+  "actual_entry_implemented": false,
+  "scope": "I test isolated startup and builtin unbuffered diagnostics in small Python processes; I run no observer or native code."
+}

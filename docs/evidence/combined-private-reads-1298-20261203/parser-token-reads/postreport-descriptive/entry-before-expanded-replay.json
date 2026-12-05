@@ -1,0 +1,162 @@
+{
+  "kind": "trusted_entry_source_data_replay",
+  "at": "2026-12-05T02:18:43.507425+00:00",
+  "source_sha256": {
+    "observer_entry.py": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+    "check_entry_shape.py": "d8d1fc510f157488facd8b9168d9d9541fe89136b25b4a19d51787bebbd2649c",
+    "check_entry_startup.py": "81fae2539c38a776ccab932699ce91ec2279ed4d3e44e8d8deb6b90da60ef577",
+    "check_observer_entry.py": "5c384815c9b4a1de833e97da87636ef4f22650a70af04ef9ad0cfe43bfa2cc19",
+    "observer_bootstrap.py": "f6446f6e029f19e64c66cd70661fed2ce2d776e96f3b6c80868eba38360fac45",
+    "observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "native_controller.py": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+    "main_git_context.py": "c9a9478bf0be5918ac67a30c6564ea21830a5c1ce12690b46c66ed90b23beb51"
+  },
+  "sources_unchanged": true,
+  "runs": [
+    {
+      "label": "315-check_entry_shape",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_entry_shape.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.044258313020691276,
+      "count": 27,
+      "stdout_sha256": "11ed4c721ce97c4ec747ac3575b5a0409bcc61400ad19ed61653d7626173d64b",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_entry_startup",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_entry_startup.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.39174642201396637,
+      "count": 56,
+      "stdout_sha256": "7ccc29df037f6633bb06a66fe4df44b7cc1d6bb7346f25b3bc906d52e12144c6",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-check_observer_entry",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_entry.py"
+      ],
+      "exit_code": 0,
+      "seconds": 10.0491117950005,
+      "count": 231,
+      "stdout_sha256": "a9549ce9223afcac3605e5ae064708a25a0ea8eb5a1e565535e7715e474e93dd",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_entry_shape",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_entry_shape.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.052884586999425665,
+      "count": 27,
+      "stdout_sha256": "644203d81205ed3e544d8d42db5c22263873cfabeb90255ca01eb8639f22ccba",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_entry_startup",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_entry_startup.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.39024812798015773,
+      "count": 56,
+      "stdout_sha256": "7ccc29df037f6633bb06a66fe4df44b7cc1d6bb7346f25b3bc906d52e12144c6",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-check_observer_entry",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_entry.py"
+      ],
+      "exit_code": 0,
+      "seconds": 8.234709031006787,
+      "count": 231,
+      "stdout_sha256": "a9549ce9223afcac3605e5ae064708a25a0ea8eb5a1e565535e7715e474e93dd",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_entry_shape",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_entry_shape.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.07284530700417235,
+      "count": 27,
+      "stdout_sha256": "11ed4c721ce97c4ec747ac3575b5a0409bcc61400ad19ed61653d7626173d64b",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_entry_startup",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_entry_startup.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.485051311989082,
+      "count": 41,
+      "stdout_sha256": "a1c30498b3d814ecf594f075f226912defdf4552da8e0f44ca45741dfaf62f15",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt-check_observer_entry",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_entry.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1835289169976022,
+      "count": 1,
+      "stdout_sha256": "f4f62925b4ef88b5fa2d7f53edb8a90baffd5bcd3d0b0a88f2f03307b8d3d7b4",
+      "stderr_bytes": 0
+    }
+  ],
+  "total_checks": 697,
+  "temporary_root_removed": true,
+  "temporary_backend": "bounded tmpfs",
+  "native_execution": false,
+  "whole_main_approved": false,
+  "independent_reader_checked": false,
+  "release_accepted": false
+}
