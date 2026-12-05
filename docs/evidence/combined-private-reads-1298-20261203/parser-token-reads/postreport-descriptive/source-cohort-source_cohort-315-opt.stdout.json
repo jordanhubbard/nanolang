@@ -1,0 +1,20 @@
+{
+  "kind": "original_source_cohort_source_data_controls",
+  "count": 2,
+  "controls": [
+    {
+      "name": "optimized admission still refuses",
+      "passed": true
+    },
+    {
+      "name": "optimized refusal before any Git",
+      "passed": true
+    }
+  ],
+  "source_guard_and_native_OS_Git_queries_modeled": true,
+  "actual_original_provider_data_read": false,
+  "native_positive_path_executed": false,
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

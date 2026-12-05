@@ -1,0 +1,45 @@
+{
+  "kind": "source_cohort_independent_readback",
+  "anchor": "c743b1a6f1dcae4d8f7260dba316f7753e65ef02",
+  "source_data_runs": 22,
+  "total_checks": 3862,
+  "all_same_checker_and_optimization_control_arrays_equal": true,
+  "source_output_input_and_review_hashes_checked": true,
+  "catalog_bytes_sha256": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+  "complete_tree_root": "b1c806d7b08aae74c908de94859d82bcddac6c2e",
+  "complete_tree_rows": 678632,
+  "complete_non_evidence_blob_rows": 5465,
+  "source_bytes_hashed_during_catalog_generation": 57208909,
+  "actual_provider_subset_rows": 1394,
+  "provider_subset_readback_from_exact_pinned_zip": true,
+  "additional_non_bootstrap_rows": 4071,
+  "original_blob_ids_match_verified_tree": true,
+  "old_native_source_pinned_to_committed_anchor": true,
+  "pre_fix_native_admission_git_blob": "42241720aed1eea16e4a643c868d133cabf0eb87",
+  "pre_fix_native_admission_sha256": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+  "census_expected_count_is_pre_fix_observation": true,
+  "only_native_runtime_delta": "count1394to5465 plus comment",
+  "all_prior_checkers_and_frozen_provider_unchanged": true,
+  "protected_puck_source_unchanged": true,
+  "reviews": [
+    {
+      "kind": "current-postreport-source-cohort-design-1298",
+      "invocation_sha256": "3a97320c10ba73c9f92eb4b27978fb71e1b1712262f61186d1dffe91d5bcf348",
+      "review_sha256": "f74c7576d8f8a58ba8390aa642cb1eb72bae1b1417b4cc3fbfcc39e1f1bd3c5a",
+      "verdict": "approve"
+    },
+    {
+      "kind": "current-postreport-source-cohort-implementation-1298",
+      "invocation_sha256": "680008ba3097d037dd87025370b8df2424c455801f6852a9e0bb0e9716f85eb1",
+      "review_sha256": "dd8efe384c88ae0c4dee29e4874598d9da2063b8d8deb31e86097bc1d63c2153",
+      "verdict": "approve"
+    }
+  ],
+  "native_positive_path_executed": false,
+  "native_product_or_helper_execution": false,
+  "artifact_source_files_retained": false,
+  "provider_full_reader_packet_checked": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

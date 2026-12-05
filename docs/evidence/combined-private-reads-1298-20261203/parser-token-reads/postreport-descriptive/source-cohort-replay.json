@@ -1,0 +1,432 @@
+{
+  "kind": "source_cohort_and_dependency_source_data_replay",
+  "runs": [
+    {
+      "label": "315",
+      "checker": "check_source_cohort.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_source_cohort.py"
+      ],
+      "count": 88,
+      "exit_code": 0,
+      "seconds": 0.8576065269880928,
+      "stdout": "source-cohort-source_cohort-315.stdout.json",
+      "stderr": "source-cohort-source_cohort-315.stderr.txt",
+      "stdout_sha256": "258e233e90db0ba2ef3bccc9da7b965b9cd3c7923deae1b95dce14305e84d2ae",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315",
+      "checker": "check_native_admission.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_admission.py"
+      ],
+      "count": 53,
+      "exit_code": 0,
+      "seconds": 0.047749764984473586,
+      "stdout": "source-cohort-native_admission-315.stdout.json",
+      "stderr": "source-cohort-native_admission-315.stderr.txt",
+      "stdout_sha256": "778fc730d019708b6cafdce0be4909fb030ff01d4d358bfbabec6764e36809a8",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315",
+      "checker": "check_native_controller.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py"
+      ],
+      "count": 66,
+      "exit_code": 0,
+      "seconds": 0.28613490401767194,
+      "stdout": "source-cohort-native_controller-315.stdout.json",
+      "stderr": "source-cohort-native_controller-315.stderr.txt",
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315",
+      "checker": "check_observer_bootstrap.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_bootstrap.py"
+      ],
+      "count": 365,
+      "exit_code": 0,
+      "seconds": 0.35611053797765635,
+      "stdout": "source-cohort-observer_bootstrap-315.stdout.json",
+      "stderr": "source-cohort-observer_bootstrap-315.stderr.txt",
+      "stdout_sha256": "7ac1287e1eca1423d7002b9f378f59b33e58e5a3730bff68ea322d35a40e6e73",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315",
+      "checker": "check_observer_run.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "count": 974,
+      "exit_code": 0,
+      "seconds": 66.92976575801731,
+      "stdout": "source-cohort-observer_run-315.stdout.json",
+      "stderr": "source-cohort-observer_run-315.stderr.txt",
+      "stdout_sha256": "c5f5b9471ab673552b9d57f0d618a4df413de9badba80009e16a59adbc6be6f7",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315",
+      "checker": "check_observer_entry.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_entry.py"
+      ],
+      "count": 258,
+      "exit_code": 0,
+      "seconds": 9.372767243010458,
+      "stdout": "source-cohort-observer_entry-315.stdout.json",
+      "stderr": "source-cohort-observer_entry-315.stderr.txt",
+      "stdout_sha256": "7bb16c20e74a20dc36c853a09eaf47f7252c807ce334a9f4ea79e3aa44062eee",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "checker": "check_source_cohort.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_source_cohort.py"
+      ],
+      "count": 88,
+      "exit_code": 0,
+      "seconds": 0.9337681269971654,
+      "stdout": "source-cohort-source_cohort-312.stdout.json",
+      "stderr": "source-cohort-source_cohort-312.stderr.txt",
+      "stdout_sha256": "258e233e90db0ba2ef3bccc9da7b965b9cd3c7923deae1b95dce14305e84d2ae",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "checker": "check_native_admission.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_admission.py"
+      ],
+      "count": 53,
+      "exit_code": 0,
+      "seconds": 0.06141361402114853,
+      "stdout": "source-cohort-native_admission-312.stdout.json",
+      "stderr": "source-cohort-native_admission-312.stderr.txt",
+      "stdout_sha256": "778fc730d019708b6cafdce0be4909fb030ff01d4d358bfbabec6764e36809a8",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "checker": "check_native_controller.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py"
+      ],
+      "count": 66,
+      "exit_code": 0,
+      "seconds": 0.51115441400907,
+      "stdout": "source-cohort-native_controller-312.stdout.json",
+      "stderr": "source-cohort-native_controller-312.stderr.txt",
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "checker": "check_observer_bootstrap.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_bootstrap.py"
+      ],
+      "count": 365,
+      "exit_code": 0,
+      "seconds": 0.31764112602104433,
+      "stdout": "source-cohort-observer_bootstrap-312.stdout.json",
+      "stderr": "source-cohort-observer_bootstrap-312.stderr.txt",
+      "stdout_sha256": "66790dff1826dc14eb4b5e643f5a87da933ec71013434cb047ddffb5df74144b",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "checker": "check_observer_run.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "count": 974,
+      "exit_code": 0,
+      "seconds": 60.989486101985676,
+      "stdout": "source-cohort-observer_run-312.stdout.json",
+      "stderr": "source-cohort-observer_run-312.stderr.txt",
+      "stdout_sha256": "c5f5b9471ab673552b9d57f0d618a4df413de9badba80009e16a59adbc6be6f7",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "checker": "check_observer_entry.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_entry.py"
+      ],
+      "count": 258,
+      "exit_code": 0,
+      "seconds": 7.845132607995765,
+      "stdout": "source-cohort-observer_entry-312.stdout.json",
+      "stderr": "source-cohort-observer_entry-312.stderr.txt",
+      "stdout_sha256": "7bb16c20e74a20dc36c853a09eaf47f7252c807ce334a9f4ea79e3aa44062eee",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "checker": "check_source_cohort.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_source_cohort.py"
+      ],
+      "count": 2,
+      "exit_code": 0,
+      "seconds": 0.18530777699197643,
+      "stdout": "source-cohort-source_cohort-315-opt.stdout.json",
+      "stderr": "source-cohort-source_cohort-315-opt.stderr.txt",
+      "stdout_sha256": "03a02b19a0a35e835de4f6aa8d6af44ddcbee547d2ad6a2f7eb123e2dbcb2a31",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "checker": "check_native_admission.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_admission.py"
+      ],
+      "count": 53,
+      "exit_code": 0,
+      "seconds": 0.19524238799931481,
+      "stdout": "source-cohort-native_admission-315-opt.stdout.json",
+      "stderr": "source-cohort-native_admission-315-opt.stderr.txt",
+      "stdout_sha256": "778fc730d019708b6cafdce0be4909fb030ff01d4d358bfbabec6764e36809a8",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "checker": "check_native_controller.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py"
+      ],
+      "count": 66,
+      "exit_code": 0,
+      "seconds": 0.39079609399777837,
+      "stdout": "source-cohort-native_controller-315-opt.stdout.json",
+      "stderr": "source-cohort-native_controller-315-opt.stderr.txt",
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "checker": "check_observer_bootstrap.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_bootstrap.py"
+      ],
+      "count": 5,
+      "exit_code": 0,
+      "seconds": 0.16832878399873152,
+      "stdout": "source-cohort-observer_bootstrap-315-opt.stdout.json",
+      "stderr": "source-cohort-observer_bootstrap-315-opt.stderr.txt",
+      "stdout_sha256": "5c65596a4a9952d4258b061d87fcaeafdeeb726c79af1798d9567bb94cddf214",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "checker": "check_observer_run.py",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "count": 1,
+      "exit_code": 0,
+      "seconds": 0.18523033798555844,
+      "stdout": "source-cohort-observer_run-315-opt.stdout.json",
+      "stderr": "source-cohort-observer_run-315-opt.stderr.txt",
+      "stdout_sha256": "cd135e2d1071225fd78bc587ba67d9e66e162cf03e03ae72d33c56a9baaa9963",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "checker": "check_source_cohort.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_source_cohort.py"
+      ],
+      "count": 2,
+      "exit_code": 0,
+      "seconds": 0.23750875500263646,
+      "stdout": "source-cohort-source_cohort-312-opt.stdout.json",
+      "stderr": "source-cohort-source_cohort-312-opt.stderr.txt",
+      "stdout_sha256": "03a02b19a0a35e835de4f6aa8d6af44ddcbee547d2ad6a2f7eb123e2dbcb2a31",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "checker": "check_native_admission.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_admission.py"
+      ],
+      "count": 53,
+      "exit_code": 0,
+      "seconds": 0.2406939790234901,
+      "stdout": "source-cohort-native_admission-312-opt.stdout.json",
+      "stderr": "source-cohort-native_admission-312-opt.stderr.txt",
+      "stdout_sha256": "778fc730d019708b6cafdce0be4909fb030ff01d4d358bfbabec6764e36809a8",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "checker": "check_native_controller.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_controller.py"
+      ],
+      "count": 66,
+      "exit_code": 0,
+      "seconds": 0.7034032850060612,
+      "stdout": "source-cohort-native_controller-312-opt.stdout.json",
+      "stderr": "source-cohort-native_controller-312-opt.stderr.txt",
+      "stdout_sha256": "e3c6cfe879d4f24df7847940a19742e55d88c27b2f0a6c0c1e3c2b09f4570b86",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "checker": "check_observer_bootstrap.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_bootstrap.py"
+      ],
+      "count": 5,
+      "exit_code": 0,
+      "seconds": 0.2316197759937495,
+      "stdout": "source-cohort-observer_bootstrap-312-opt.stdout.json",
+      "stderr": "source-cohort-observer_bootstrap-312-opt.stderr.txt",
+      "stdout_sha256": "02d61feaf61a3f30bba0d96b1221112134447669dd8fd0336f4bbda94de83be0",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "checker": "check_observer_run.py",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "count": 1,
+      "exit_code": 0,
+      "seconds": 0.21934142097597942,
+      "stdout": "source-cohort-observer_run-312-opt.stdout.json",
+      "stderr": "source-cohort-observer_run-312-opt.stderr.txt",
+      "stdout_sha256": "cd135e2d1071225fd78bc587ba67d9e66e162cf03e03ae72d33c56a9baaa9963",
+      "stderr_bytes": 0
+    }
+  ],
+  "total_checks": 3862,
+  "source_sha256": {
+    "native_admission.py": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+    "check_source_cohort.py": "d0394485fb44321c09c373203ffeb10a32fa511db74b0dee4303303e3ed5bc25",
+    "reader-source-catalog.json": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+    "reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "source-cohort-before-native_admission.py.txt": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+    "reader-source-cohort-census.json": "b4616d56b7bfc647b927d71e308f16a40a56cec52b9ea9dfba615a8965442029",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "check_native_admission.py": "c829dfcb557608f52c30492c5500aece4bb208d4d009f7958a72f19e4e564223",
+    "check_native_controller.py": "c030246a7f2988ff341c9a150f50753cf30fe7ed2fb44f4fe6caf9799455a06a",
+    "check_observer_bootstrap.py": "7627870b9b326765957d5e8231cc474b9789fedec9bd26d3c7759f5db2cecab9",
+    "check_observer_run.py": "09344f18019b839a33181e9231bf5b89d18ce3a3c39f907fae866249b8cee51f",
+    "check_observer_entry.py": "d9d1c1589f4254a700b4956ebd4a34fbaea40aa9d7af35591f022674150c269f"
+  },
+  "sources_unchanged": true,
+  "model_temporary_filesystem": "/dev/shm",
+  "actual_original_provider_full_cohort_reads": 2,
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

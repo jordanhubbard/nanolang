@@ -1,0 +1,24 @@
+{
+  "kind": "source_cohort_scope_and_delta",
+  "anchor": "c743b1a6f1dcae4d8f7260dba316f7753e65ef02",
+  "tracked_changes": [
+    "docs/ROADMAP.md",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py"
+  ],
+  "old_native_admission_sha256": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+  "pre_fix_committed_bytes_verified": true,
+  "source_sha256": {
+    "native_admission.py": "41960459cc2ecee75a190983e57219197ca36d0bfedbe160db57196bb94e4327",
+    "check_source_cohort.py": "d0394485fb44321c09c373203ffeb10a32fa511db74b0dee4303303e3ed5bc25",
+    "provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "reader-source-catalog.json": "32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a",
+    "reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "source-cohort-before-native_admission.py.txt": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87"
+  },
+  "native_delta": "one cohort count literal1394to5465 plus comment",
+  "frozen_guard_provider_and_prior_checkers_unchanged": true,
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

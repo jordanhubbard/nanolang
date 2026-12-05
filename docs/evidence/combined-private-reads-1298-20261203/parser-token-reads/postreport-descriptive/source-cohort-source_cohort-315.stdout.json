@@ -1,0 +1,364 @@
+{
+  "kind": "original_source_cohort_source_data_controls",
+  "count": 88,
+  "controls": [
+    {
+      "name": "actual catalog externally pinned",
+      "passed": true
+    },
+    {
+      "name": "actual distinct source cohorts",
+      "passed": true
+    },
+    {
+      "name": "pre-fix source exact committed c743 bytes",
+      "passed": true
+    },
+    {
+      "name": "one old count site",
+      "passed": true
+    },
+    {
+      "name": "exact one-literal-plus-comment runtime delta",
+      "passed": true
+    },
+    {
+      "name": "old source complete5465 exact cohort refusal",
+      "passed": true
+    },
+    {
+      "name": "old source complete5465 full guard ran once",
+      "passed": true
+    },
+    {
+      "name": "old source complete5465 two fixed Git reads",
+      "passed": true
+    },
+    {
+      "name": "old source complete5465 no subsequent publication or recheck",
+      "passed": true
+    },
+    {
+      "name": "modeled constructor launches no process",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 all actual catalog records retained",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 constructor full guard once",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 frozen guard command adapter installed",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 exact modeled tree retained",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 unchanged rechecks actual record set",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 unchanged rechecks fixed Git head/tree",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 custody is not host attestation",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 keeps tools_SDK_admitted false",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 keeps provider_restored false",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 keeps native_controls_qualified false",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 keeps native_execution_approved false",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 keeps descriptive_raw_report_valid false",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 keeps original_gate_passed false",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 keeps adopted false",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 keeps release_accepted false",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 read forwards full cohort unchanged",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 provider bracket full guard four calls",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 changed native OS custody exact refusal",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 host change stops before Git/source guard",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 changed job or environment custody exact refusal",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 environment change stops before Git/source guard",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 changed original product Git custody exact refusal",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 wrong HEAD invokes no source guard",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 changed original product Git custody exact refusal",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 wrong tree invokes no source guard",
+      "passed": true
+    },
+    {
+      "name": "old source bootstrap1394 changed source record still refuses",
+      "passed": true
+    },
+    {
+      "name": "modeled constructor launches no process",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 all actual catalog records retained",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 constructor full guard once",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 frozen guard command adapter installed",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 exact modeled tree retained",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 unchanged rechecks actual record set",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 unchanged rechecks fixed Git head/tree",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 custody is not host attestation",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 keeps tools_SDK_admitted false",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 keeps provider_restored false",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 keeps native_controls_qualified false",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 keeps native_execution_approved false",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 keeps descriptive_raw_report_valid false",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 keeps original_gate_passed false",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 keeps adopted false",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 keeps release_accepted false",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 read forwards full cohort unchanged",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 provider bracket full guard four calls",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 changed native OS custody exact refusal",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 host change stops before Git/source guard",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 changed job or environment custody exact refusal",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 environment change stops before Git/source guard",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 changed original product Git custody exact refusal",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 wrong HEAD invokes no source guard",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 changed original product Git custody exact refusal",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 wrong tree invokes no source guard",
+      "passed": true
+    },
+    {
+      "name": "corrected complete5465 changed source record still refuses",
+      "passed": true
+    },
+    {
+      "name": "modeled constructor launches no process",
+      "passed": true
+    },
+    {
+      "name": "corrected bootstrap1394 exact cohort refusal",
+      "passed": true
+    },
+    {
+      "name": "corrected bootstrap1394 full guard ran once",
+      "passed": true
+    },
+    {
+      "name": "corrected bootstrap1394 two fixed Git reads",
+      "passed": true
+    },
+    {
+      "name": "corrected bootstrap1394 no subsequent publication or recheck",
+      "passed": true
+    },
+    {
+      "name": "modeled constructor launches no process",
+      "passed": true
+    },
+    {
+      "name": "count mutations change exactly one record",
+      "passed": true
+    },
+    {
+      "name": "corrected missing5464 exact cohort refusal",
+      "passed": true
+    },
+    {
+      "name": "corrected missing5464 full guard ran once",
+      "passed": true
+    },
+    {
+      "name": "corrected missing5464 two fixed Git reads",
+      "passed": true
+    },
+    {
+      "name": "corrected missing5464 no subsequent publication or recheck",
+      "passed": true
+    },
+    {
+      "name": "modeled constructor launches no process",
+      "passed": true
+    },
+    {
+      "name": "corrected extra5466 exact cohort refusal",
+      "passed": true
+    },
+    {
+      "name": "corrected extra5466 full guard ran once",
+      "passed": true
+    },
+    {
+      "name": "corrected extra5466 two fixed Git reads",
+      "passed": true
+    },
+    {
+      "name": "corrected extra5466 no subsequent publication or recheck",
+      "passed": true
+    },
+    {
+      "name": "modeled constructor launches no process",
+      "passed": true
+    },
+    {
+      "name": "real provider expected tree byte pin",
+      "passed": true
+    },
+    {
+      "name": "real provider launches no process",
+      "passed": true
+    },
+    {
+      "name": "real provider accepts complete5465superset",
+      "passed": true
+    },
+    {
+      "name": "real provider retains six images and six hosts",
+      "passed": true
+    },
+    {
+      "name": "real provider raw tree equality",
+      "passed": true
+    },
+    {
+      "name": "real provider generated index custody",
+      "passed": true
+    },
+    {
+      "name": "real provider failed original outcome preserved",
+      "passed": true
+    },
+    {
+      "name": "real provider no native/release acceptance",
+      "passed": true
+    }
+  ],
+  "source_guard_and_native_OS_Git_queries_modeled": true,
+  "actual_original_provider_data_read": true,
+  "native_positive_path_executed": false,
+  "native_product_or_helper_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

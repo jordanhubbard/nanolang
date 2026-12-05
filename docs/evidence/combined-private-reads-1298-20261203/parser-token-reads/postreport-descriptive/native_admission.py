@@ -90,7 +90,8 @@ class SourceAdmission:
         # I reuse the frozen full non-evidence Git/blob source guard verbatim.
         self.sources=self.binding.guard.source_guard(self.root)
         self.tree=git(self.root,'ls-tree','-r',PRODUCT)
-        require(bool(self.tree) and len(self.sources)==1394,'an incomplete original source snapshot')
+        # I guard all5465non-evidence files;1394is only my provider bootstrap subset.
+        require(bool(self.tree) and len(self.sources)==5465,'an incomplete original source snapshot')
         self.source_tree_sha256=hashlib.sha256(self.tree).hexdigest()
 
     def unchanged(self):

@@ -1,0 +1,82 @@
+"""I retain original Git blob identities as separately pinned reader policy data."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+ROOT=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+BASE=ROOT/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+PRODUCT='9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3'
+TREE='b1c806d7b08aae74c908de94859d82bcddac6c2e'
+GIT='/usr/bin/git'
+
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+
+def main():
+    if os.statvfs(BASE).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+    started=time.monotonic()
+    # I use only known Git objects and names, never check out or execute their source.
+    environment={key:os.environ[key] for key in ('PATH','HOME')}
+    environment.update(LANG='C',LC_ALL='C',GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_SYSTEM='/dev/null',
+                       GIT_CONFIG_GLOBAL='/dev/null',GIT_NO_REPLACE_OBJECTS='1',GIT_ATTR_NOSYSTEM='1')
+    prefix=[GIT,'--no-replace-objects','-c','core.fsmonitor=false','-c','core.hooksPath=/dev/null']
+    def output(*argv):return subprocess.check_output(prefix+list(argv),cwd=ROOT,env=environment,timeout=60)
+    git_before=sha(Path(GIT).read_bytes())
+    if output('rev-parse',PRODUCT+'^{tree}')!=TREE.encode()+b'\n':raise RuntimeError('I change my original tree.')
+    listing_argv=prefix+['ls-tree','-r','-z',PRODUCT]
+    listing=subprocess.check_output(listing_argv,cwd=ROOT,env=environment,timeout=60)
+    rows={}
+    position=0
+    while position<len(listing):
+        end=listing.find(b'\0',position)
+        if end<0:raise RuntimeError('I lose my tree delimiter.')
+        row=listing[position:end];position=end+1
+        metadata,name=row.split(b'\t',1);mode,kind,oid=metadata.split(b' ')
+        if kind!=b'blob' or mode not in (b'100644',b'100755'):raise RuntimeError('I refuse a foreign source kind.')
+        if name.startswith(b'docs/evidence/'):continue
+        decoded=name.decode('ascii')
+        if decoded in rows:raise RuntimeError('I refuse a duplicate source.')
+        rows[decoded]=dict(mode=mode.decode(),git_blob=oid.decode())
+    if not listing.endswith(b'\0') or len(rows)!=5465 or 'modules/index.json' in rows:raise RuntimeError('I change my source cohort.')
+    batch_argv=prefix+['cat-file','--batch']
+    count=0;total=0;maximum=0
+    # One request/response at a time keeps the bidirectional pipe bounded.
+    with subprocess.Popen(batch_argv,cwd=ROOT,env=environment,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE) as batch:
+        try:
+            for name,row in sorted(rows.items()):
+                batch.stdin.write(row['git_blob'].encode()+b'\n');batch.stdin.flush()
+                header=batch.stdout.readline(200)
+                expected,kind,raw_size=header.rstrip(b'\n').split(b' ')
+                size=int(raw_size)
+                if expected.decode()!=row['git_blob'] or kind!=b'blob' or not 0<=size<=64*1024**2:raise RuntimeError('I refuse a blob header.')
+                total+=size
+                if total>256*1024**2:raise RuntimeError('I exceed my source-byte cap.')
+                identity=hashlib.sha1(b'blob '+str(size).encode()+b'\0',usedforsecurity=False);digest=hashlib.sha256();remaining=size
+                while remaining:
+                    chunk=batch.stdout.read(min(65536,remaining))
+                    if not chunk:raise RuntimeError('I lose a blob body.')
+                    identity.update(chunk);digest.update(chunk);remaining-=len(chunk)
+                if batch.stdout.read(1)!=b'\n' or identity.hexdigest()!=row['git_blob']:raise RuntimeError('I change Git blob bytes.')
+                row.update(sha256=digest.hexdigest(),size=size);count+=1;maximum=max(maximum,size)
+            batch.stdin.close();batch.stdin=None
+            if batch.stdout.read(1) or batch.stderr.read(4096) or batch.wait(timeout=60):raise RuntimeError('I lose a clean Git batch completion.')
+        except BaseException:
+            batch.kill();batch.wait(timeout=10);raise
+    if sha(Path(GIT).read_bytes())!=git_before:raise RuntimeError('I change my Git executable.')
+    catalog=dict(kind='original_product_non_evidence_source_catalog',product=PRODUCT,tree=TREE,sources=dict(sorted(rows.items())))
+    raw=(json.dumps(catalog,sort_keys=True,separators=(',',':'))+'\n').encode('ascii')
+    (BASE/'reader-source-catalog.json').write_bytes(raw)
+    (BASE/'reader-source-catalog-generator.py.txt').write_bytes(Path(__file__).read_bytes())
+    receipt=dict(kind='original_git_blob_source_catalog_generation',product=PRODUCT,tree=TREE,sources=count,total_source_bytes=total,max_source_bytes=maximum,
+        catalog_bytes=len(raw),catalog_sha256=sha(raw),listing_sha256=sha(listing),listing_bytes=len(listing),listing_argv=listing_argv,
+        batch_argv=batch_argv,git_version=output('--version').decode().strip(),git_executable_sha256=git_before,
+        explicit_environment=environment,generator_sha256=sha(Path(__file__).read_bytes()),seconds=time.monotonic()-started,
+        every_blob_git_sha1_recomputed=True,sha1_usedforsecurity=False,all_sources_sha256_recomputed=True,
+        blob_bytes_from_git_object_database=True,working_tree_source_files_opened=False,source_code_executed=False,
+        artifact_source_files_retained=False,native_execution=False,provider_packet_checked=False,independent_full_reader_checked=False,release_accepted=False)
+    (BASE/'reader-source-catalog-generation.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    print(json.dumps({k:v for k,v in receipt.items() if k not in ('listing_argv','batch_argv','explicit_environment')}))
+
+if __name__=='__main__':main()

@@ -1,0 +1,3909 @@
+{
+  "kind": "fixed_observer_run_source_data_controls",
+  "mode": "isolated-source-data-model-only",
+  "count": 974,
+  "controls": [
+    {
+      "name": "actual manifest graph 91 27 42",
+      "passed": true
+    },
+    {
+      "name": "fixed stage order",
+      "passed": true
+    },
+    {
+      "name": "sole Git preparation product",
+      "passed": true
+    },
+    {
+      "name": "every boundary nonnested",
+      "passed": true
+    },
+    {
+      "name": "Git prepared resources immediately precede live",
+      "passed": true
+    },
+    {
+      "name": "Git prepared resources immediately precede wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "Git prepared resources immediately precede nonfatal",
+      "passed": true
+    },
+    {
+      "name": "Git prepared resources immediately precede alarm",
+      "passed": true
+    },
+    {
+      "name": "Git prepared resources immediately precede forced",
+      "passed": true
+    },
+    {
+      "name": "Git prepared resources immediately precede held-writer",
+      "passed": true
+    },
+    {
+      "name": "Git prepared resources immediately precede product",
+      "passed": true
+    },
+    {
+      "name": "original preparation references retained",
+      "passed": true
+    },
+    {
+      "name": "all seven resource labels",
+      "passed": true
+    },
+    {
+      "name": "tuple normalized at both sides",
+      "passed": true
+    },
+    {
+      "name": "public packet never exports token",
+      "passed": true
+    },
+    {
+      "name": "completed after clean publication",
+      "passed": true
+    },
+    {
+      "name": "pending reader classification",
+      "passed": true
+    },
+    {
+      "name": "bootstrap binding explicitly unestablished",
+      "passed": true
+    },
+    {
+      "name": "all forbidden flags remain false",
+      "passed": true
+    },
+    {
+      "name": "retained manifest bytes exact",
+      "passed": true
+    },
+    {
+      "name": "retained complete declared input inventory",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes alarm-control-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes alarm-control-contract.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes check_control_integration.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes check_control_report_data.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes check_held_data.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes check_held_gates.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes check_native_alarm_control.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes check_native_forced_control.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes check_native_identity_controls.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes check_native_live_control.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes control-integration-before-native.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes control-integration-clarifications.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes control-integration-plan.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes control-integration-review-fixes.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes control-integration-source-delta.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes control-integration-source-pins.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes control_source_inverse.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes controller-io.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes controller_io.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes controller_owner.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-alarm-control-design-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-alarm-control-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-exit-amendment-schema-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-exit-amendment-schema-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-forced-sampler-design-close-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-forced-sampler-design-close-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-forced-sampler-design-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-forced-sampler-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-held-writer-design-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-held-writer-design-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-held-writer-tick-design-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-held-writer-tick-design-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-sample-identity-final-design-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-sample-status-design-schema-fixed-1298-invocation.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes current-postreport-sample-status-design-schema-fixed-1298-review.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes death-sampler.before-forced.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes death_sampler.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes design-with-exit-origin.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes design-with-exit-origin.proposed.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes design.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes detached_identity.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes exit-origin-amendment.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes exit-origin-design-binding.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes exit-origin-design-binding.proposed.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes exit-origin-design-projection.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes exit_notice.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes exit_window.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes fixture-checks.before-alarm.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes fixture_checks.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes fixture_protocol.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes forced-sampler-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes forced-sampler-contract.before-close-fix.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes forced-sampler-contract.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes forced_sampler.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes guard_commands.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes held-pre-source-pins.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes held-writer-clarifications.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes held-writer-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes held-writer-contract.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes held-writer-tick-clarification.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes held_writer.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes identity.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes identity.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes macho_image.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes main_git_context.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes native-controller.before-held.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes native_admission.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes observer-file.before-alarm.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes observer-file.before-forced.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes observer_bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes observer_file.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes observer_run.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes owned_fixture.c",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes owned_held_writer.c",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes phase_window.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes process_pump.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes product-controller.before-alarm-launch.py.txt",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes product_controller.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes provider_binding.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes publication.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes query_identity.c",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes sample-identity-amendment.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes sample-identity-design-binding.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes sample-status-clarifications.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes sample-status-contract-binding.json",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes sample-status-contract.md",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes sample_report.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes sample_status.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes sampler_custody.py",
+      "passed": true
+    },
+    {
+      "name": "retained exact mode and bytes verify-exit-origin-binding.py",
+      "passed": true
+    },
+    {
+      "name": "exact independent whole trace",
+      "passed": true
+    },
+    {
+      "name": "every recorded action enters actual boundary",
+      "passed": true
+    },
+    {
+      "name": "second execute refuses exact type",
+      "passed": true
+    },
+    {
+      "name": "reinit refuses exact type",
+      "passed": true
+    },
+    {
+      "name": "reuse starts no further phase",
+      "passed": true
+    },
+    {
+      "name": "before stage manifest exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary manifest",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume manifest exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase manifest",
+      "passed": true
+    },
+    {
+      "name": "before stage layout exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary layout",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume layout exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase layout",
+      "passed": true
+    },
+    {
+      "name": "before stage git-module exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary git-module",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume git-module exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase git-module",
+      "passed": true
+    },
+    {
+      "name": "before stage git-context exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary git-context",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume git-context exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase git-context",
+      "passed": true
+    },
+    {
+      "name": "before stage git-evidence exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary git-evidence",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume git-evidence exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase git-evidence",
+      "passed": true
+    },
+    {
+      "name": "before stage prepare exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary prepare",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume prepare exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase prepare",
+      "passed": true
+    },
+    {
+      "name": "before stage prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "before stage baseline-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary baseline-resources",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume baseline-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase baseline-resources",
+      "passed": true
+    },
+    {
+      "name": "before stage prepared-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary prepared-document",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume prepared-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase prepared-document",
+      "passed": true
+    },
+    {
+      "name": "before stage bundle-retention exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary bundle-retention",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume bundle-retention exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase bundle-retention",
+      "passed": true
+    },
+    {
+      "name": "before stage live-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary live-output",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume live-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase live-output",
+      "passed": true
+    },
+    {
+      "name": "before stage live-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary live-git",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume live-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase live-git",
+      "passed": true
+    },
+    {
+      "name": "before stage live-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary live-prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume live-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase live-prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage live-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary live-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume live-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase live-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "before stage live-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary live-resources",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume live-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase live-resources",
+      "passed": true
+    },
+    {
+      "name": "before stage live exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary live",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume live exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase live",
+      "passed": true
+    },
+    {
+      "name": "before stage live-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary live-document",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume live-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase live-document",
+      "passed": true
+    },
+    {
+      "name": "before stage wrong-parent-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary wrong-parent-output",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume wrong-parent-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase wrong-parent-output",
+      "passed": true
+    },
+    {
+      "name": "before stage wrong-parent-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary wrong-parent-git",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume wrong-parent-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase wrong-parent-git",
+      "passed": true
+    },
+    {
+      "name": "before stage wrong-parent-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary wrong-parent-prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume wrong-parent-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase wrong-parent-prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage wrong-parent-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary wrong-parent-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume wrong-parent-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase wrong-parent-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "before stage wrong-parent-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary wrong-parent-resources",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume wrong-parent-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase wrong-parent-resources",
+      "passed": true
+    },
+    {
+      "name": "before stage wrong-parent exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume wrong-parent exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "before stage wrong-parent-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary wrong-parent-document",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume wrong-parent-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase wrong-parent-document",
+      "passed": true
+    },
+    {
+      "name": "before stage nonfatal-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary nonfatal-output",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume nonfatal-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase nonfatal-output",
+      "passed": true
+    },
+    {
+      "name": "before stage nonfatal-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary nonfatal-git",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume nonfatal-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase nonfatal-git",
+      "passed": true
+    },
+    {
+      "name": "before stage nonfatal-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary nonfatal-prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume nonfatal-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase nonfatal-prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage nonfatal-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary nonfatal-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume nonfatal-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase nonfatal-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "before stage nonfatal-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary nonfatal-resources",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume nonfatal-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase nonfatal-resources",
+      "passed": true
+    },
+    {
+      "name": "before stage nonfatal exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary nonfatal",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume nonfatal exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase nonfatal",
+      "passed": true
+    },
+    {
+      "name": "before stage nonfatal-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary nonfatal-document",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume nonfatal-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase nonfatal-document",
+      "passed": true
+    },
+    {
+      "name": "before stage alarm-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary alarm-output",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume alarm-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase alarm-output",
+      "passed": true
+    },
+    {
+      "name": "before stage alarm-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary alarm-git",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume alarm-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase alarm-git",
+      "passed": true
+    },
+    {
+      "name": "before stage alarm-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary alarm-prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume alarm-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase alarm-prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage alarm-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary alarm-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume alarm-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase alarm-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "before stage alarm-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary alarm-resources",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume alarm-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase alarm-resources",
+      "passed": true
+    },
+    {
+      "name": "before stage alarm exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary alarm",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume alarm exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase alarm",
+      "passed": true
+    },
+    {
+      "name": "before stage alarm-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary alarm-document",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume alarm-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase alarm-document",
+      "passed": true
+    },
+    {
+      "name": "before stage forced-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary forced-output",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume forced-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase forced-output",
+      "passed": true
+    },
+    {
+      "name": "before stage forced-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary forced-git",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume forced-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase forced-git",
+      "passed": true
+    },
+    {
+      "name": "before stage forced-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary forced-prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume forced-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase forced-prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage forced-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary forced-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume forced-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase forced-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "before stage forced-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary forced-resources",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume forced-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase forced-resources",
+      "passed": true
+    },
+    {
+      "name": "before stage forced exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary forced",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume forced exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase forced",
+      "passed": true
+    },
+    {
+      "name": "before stage forced-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary forced-document",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume forced-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase forced-document",
+      "passed": true
+    },
+    {
+      "name": "before stage held-writer-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary held-writer-output",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume held-writer-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase held-writer-output",
+      "passed": true
+    },
+    {
+      "name": "before stage held-writer-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary held-writer-git",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume held-writer-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase held-writer-git",
+      "passed": true
+    },
+    {
+      "name": "before stage held-writer-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary held-writer-prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume held-writer-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase held-writer-prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage held-writer-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary held-writer-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume held-writer-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase held-writer-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "before stage held-writer-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary held-writer-resources",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume held-writer-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase held-writer-resources",
+      "passed": true
+    },
+    {
+      "name": "before stage held-writer exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary held-writer",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume held-writer exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase held-writer",
+      "passed": true
+    },
+    {
+      "name": "before stage held-writer-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary held-writer-document",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume held-writer-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase held-writer-document",
+      "passed": true
+    },
+    {
+      "name": "before stage product-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary product-output",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume product-output exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase product-output",
+      "passed": true
+    },
+    {
+      "name": "before stage product-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary product-git",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume product-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase product-git",
+      "passed": true
+    },
+    {
+      "name": "before stage product-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary product-prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume product-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase product-prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage product-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary product-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume product-preparation-inputs exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase product-preparation-inputs",
+      "passed": true
+    },
+    {
+      "name": "before stage product-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary product-resources",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume product-resources exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase product-resources",
+      "passed": true
+    },
+    {
+      "name": "before stage product exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary product",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume product exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase product",
+      "passed": true
+    },
+    {
+      "name": "before stage product-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary product-document",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume product-document exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase product-document",
+      "passed": true
+    },
+    {
+      "name": "before stage final-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary final-git",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume final-git exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase final-git",
+      "passed": true
+    },
+    {
+      "name": "before stage final-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary final-prepared",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume final-prepared exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase final-prepared",
+      "passed": true
+    },
+    {
+      "name": "before stage final-readback exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary final-readback",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume final-readback exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase final-readback",
+      "passed": true
+    },
+    {
+      "name": "before stage envelope exact type",
+      "passed": true
+    },
+    {
+      "name": "failure preserves exact primary envelope",
+      "passed": true
+    },
+    {
+      "name": "failed run cannot resume envelope exact type",
+      "passed": true
+    },
+    {
+      "name": "failure starts no later phase envelope",
+      "passed": true
+    },
+    {
+      "name": "after stage prepare exact type",
+      "passed": true
+    },
+    {
+      "name": "post-action refusal prevents completion prepare",
+      "passed": true
+    },
+    {
+      "name": "after stage bundle-retention exact type",
+      "passed": true
+    },
+    {
+      "name": "post-action refusal prevents completion bundle-retention",
+      "passed": true
+    },
+    {
+      "name": "after stage live exact type",
+      "passed": true
+    },
+    {
+      "name": "post-action refusal prevents completion live",
+      "passed": true
+    },
+    {
+      "name": "after stage held-writer exact type",
+      "passed": true
+    },
+    {
+      "name": "post-action refusal prevents completion held-writer",
+      "passed": true
+    },
+    {
+      "name": "after stage product exact type",
+      "passed": true
+    },
+    {
+      "name": "post-action refusal prevents completion product",
+      "passed": true
+    },
+    {
+      "name": "after stage final-readback exact type",
+      "passed": true
+    },
+    {
+      "name": "post-action refusal prevents completion final-readback",
+      "passed": true
+    },
+    {
+      "name": "after stage envelope exact type",
+      "passed": true
+    },
+    {
+      "name": "post-action refusal prevents completion envelope",
+      "passed": true
+    },
+    {
+      "name": "file alone never completes caller",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix manifest False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit manifest False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage manifest False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace manifest False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix manifest True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit manifest True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage manifest True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace manifest True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix layout False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit layout False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage layout False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace layout False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix layout True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit layout True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage layout True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace layout True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix git-module False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit git-module False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage git-module False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace git-module False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix git-module True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit git-module True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage git-module True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace git-module True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix git-context False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit git-context False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage git-context False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace git-context False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix git-context True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit git-context True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage git-context True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace git-context True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix git-evidence False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit git-evidence False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage git-evidence False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace git-evidence False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix git-evidence True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit git-evidence True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage git-evidence True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace git-evidence True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix prepare False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit prepare False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage prepare False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace prepare False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix prepare True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit prepare True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage prepare True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace prepare True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix preparation-inputs False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix preparation-inputs True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix baseline-resources False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit baseline-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage baseline-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace baseline-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix baseline-resources True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit baseline-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage baseline-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace baseline-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix prepared-document False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit prepared-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage prepared-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace prepared-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix prepared-document True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit prepared-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage prepared-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace prepared-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix bundle-retention False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit bundle-retention False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage bundle-retention False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace bundle-retention False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix bundle-retention True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit bundle-retention True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage bundle-retention True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace bundle-retention True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-output False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-output True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-git False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-git True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-preparation-inputs False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-preparation-inputs True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-resources False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-resources True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-document False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix live-document True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit live-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage live-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace live-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-output False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-output True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-git False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-git True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-preparation-inputs False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-preparation-inputs True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-resources False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-resources True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-document False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix wrong-parent-document True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit wrong-parent-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage wrong-parent-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace wrong-parent-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-output False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-output True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-git False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-git True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-preparation-inputs False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-preparation-inputs True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-resources False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-resources True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-document False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix nonfatal-document True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit nonfatal-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage nonfatal-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace nonfatal-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-output False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-output True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-git False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-git True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-preparation-inputs False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-preparation-inputs True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-resources False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-resources True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-document False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix alarm-document True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit alarm-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage alarm-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace alarm-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-output False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-output True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-git False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-git True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-preparation-inputs False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-preparation-inputs True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-resources False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-resources True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-document False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix forced-document True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit forced-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage forced-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace forced-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-output False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-output True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-git False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-git True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-preparation-inputs False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-preparation-inputs True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-resources False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-resources True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-document False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix held-writer-document True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit held-writer-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage held-writer-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace held-writer-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-output False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-output False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-output True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-output True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-git False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-git True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-preparation-inputs False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-preparation-inputs False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-preparation-inputs True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-preparation-inputs True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-resources False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-resources False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-resources True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-resources True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-document False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-document False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix product-document True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit product-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage product-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace product-document True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix final-git False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit final-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage final-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace final-git False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix final-git True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit final-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage final-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace final-git True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix final-prepared False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit final-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage final-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace final-prepared False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix final-prepared True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit final-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage final-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace final-prepared True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix final-readback False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit final-readback False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage final-readback False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace final-readback False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix final-readback True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit final-readback True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage final-readback True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace final-readback True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix envelope False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit envelope False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage envelope False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace envelope False",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix envelope True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exact owner and sole exit envelope True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix stops current stage envelope True",
+      "passed": true
+    },
+    {
+      "name": "fatal matrix boundaries cover trace envelope True",
+      "passed": true
+    },
+    {
+      "name": "fatal after document publication exact type",
+      "passed": true
+    },
+    {
+      "name": "post-publication fatal preserves exact owner",
+      "passed": true
+    },
+    {
+      "name": "published document cannot grant continuation",
+      "passed": true
+    },
+    {
+      "name": "post-publication fatal boundaries exact",
+      "passed": true
+    },
+    {
+      "name": "zero bundle before side effects exact type",
+      "passed": true
+    },
+    {
+      "name": "zero starts no Git or prepare",
+      "passed": true
+    },
+    {
+      "name": "bootstrap code role rejected before imports exact type",
+      "passed": true
+    },
+    {
+      "name": "wrong kind live exact type",
+      "passed": true
+    },
+    {
+      "name": "malformed result leaves no final envelope live",
+      "passed": true
+    },
+    {
+      "name": "wrong kind wrong-parent exact type",
+      "passed": true
+    },
+    {
+      "name": "malformed result leaves no final envelope wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "wrong kind nonfatal exact type",
+      "passed": true
+    },
+    {
+      "name": "malformed result leaves no final envelope nonfatal",
+      "passed": true
+    },
+    {
+      "name": "wrong kind alarm exact type",
+      "passed": true
+    },
+    {
+      "name": "malformed result leaves no final envelope alarm",
+      "passed": true
+    },
+    {
+      "name": "wrong kind forced exact type",
+      "passed": true
+    },
+    {
+      "name": "malformed result leaves no final envelope forced",
+      "passed": true
+    },
+    {
+      "name": "wrong kind held-writer exact type",
+      "passed": true
+    },
+    {
+      "name": "malformed result leaves no final envelope held-writer",
+      "passed": true
+    },
+    {
+      "name": "wrong kind product exact type",
+      "passed": true
+    },
+    {
+      "name": "malformed result leaves no final envelope product",
+      "passed": true
+    },
+    {
+      "name": "wrong identity label wrong-parent exact type",
+      "passed": true
+    },
+    {
+      "name": "wrong identity label nonfatal exact type",
+      "passed": true
+    },
+    {
+      "name": "preexisting control live exact type",
+      "passed": true
+    },
+    {
+      "name": "existing path never invoked live",
+      "passed": true
+    },
+    {
+      "name": "preexisting control wrong-parent exact type",
+      "passed": true
+    },
+    {
+      "name": "existing path never invoked wrong-parent",
+      "passed": true
+    },
+    {
+      "name": "preexisting control nonfatal exact type",
+      "passed": true
+    },
+    {
+      "name": "existing path never invoked nonfatal",
+      "passed": true
+    },
+    {
+      "name": "preexisting control alarm exact type",
+      "passed": true
+    },
+    {
+      "name": "existing path never invoked alarm",
+      "passed": true
+    },
+    {
+      "name": "preexisting control forced exact type",
+      "passed": true
+    },
+    {
+      "name": "existing path never invoked forced",
+      "passed": true
+    },
+    {
+      "name": "preexisting control held-writer exact type",
+      "passed": true
+    },
+    {
+      "name": "existing path never invoked held-writer",
+      "passed": true
+    },
+    {
+      "name": "resource disk exact type",
+      "passed": true
+    },
+    {
+      "name": "resource refusal prevents first control disk",
+      "passed": true
+    },
+    {
+      "name": "resource memory exact type",
+      "passed": true
+    },
+    {
+      "name": "resource refusal prevents first control memory",
+      "passed": true
+    },
+    {
+      "name": "resource path exact type",
+      "passed": true
+    },
+    {
+      "name": "resource refusal prevents first control path",
+      "passed": true
+    },
+    {
+      "name": "resource schema exact type",
+      "passed": true
+    },
+    {
+      "name": "resource refusal prevents first control schema",
+      "passed": true
+    },
+    {
+      "name": "NaN is not normalized exact type",
+      "passed": true
+    },
+    {
+      "name": "NaN stops before controls",
+      "passed": true
+    },
+    {
+      "name": "changed document mode exact type",
+      "passed": true
+    },
+    {
+      "name": "source mutation at boundary exact type",
+      "passed": true
+    },
+    {
+      "name": "source mutation starts no next control",
+      "passed": true
+    },
+    {
+      "name": "retained source mutation refuses exact type",
+      "passed": true
+    },
+    {
+      "name": "original preparation mutation restore-intent.json exact type",
+      "passed": true
+    },
+    {
+      "name": "preparation mutation starts no next control restore-intent.json",
+      "passed": true
+    },
+    {
+      "name": "original preparation mutation inputs/resource-admission.original.json exact type",
+      "passed": true
+    },
+    {
+      "name": "preparation mutation starts no next control inputs/resource-admission.original.json",
+      "passed": true
+    },
+    {
+      "name": "inode floor exact1000 refuses exact type",
+      "passed": true
+    },
+    {
+      "name": "inode refusal before Git preparation",
+      "passed": true
+    },
+    {
+      "name": "source inventory wrong mode exact type",
+      "passed": true
+    },
+    {
+      "name": "bad inventory prevents first control",
+      "passed": true
+    },
+    {
+      "name": "duplicate actual core registry exact type",
+      "passed": true
+    },
+    {
+      "name": "duplicate core starts no stages",
+      "passed": true
+    },
+    {
+      "name": "caller cannot select stages exact type",
+      "passed": true
+    },
+    {
+      "name": "foreign callback rejected before authorization",
+      "passed": true
+    },
+    {
+      "name": "actual suppressed Git fatal exact type",
+      "passed": true
+    },
+    {
+      "name": "actual Git fatal matches exact owner",
+      "passed": true
+    },
+    {
+      "name": "fatal Git starts no native control or product",
+      "passed": true
+    },
+    {
+      "name": "native fatal False exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exit preserves owner False",
+      "passed": true
+    },
+    {
+      "name": "native fatal True exact type",
+      "passed": true
+    },
+    {
+      "name": "fatal exit preserves owner True",
+      "passed": true
+    },
+    {
+      "name": "ordinary cancellation aborts exact type",
+      "passed": true
+    },
+    {
+      "name": "cancellation identity and no later native",
+      "passed": true
+    },
+    {
+      "name": "inflated control claim exact type",
+      "passed": true
+    },
+    {
+      "name": "boolean product attempt count exact type",
+      "passed": true
+    },
+    {
+      "name": "actual final readback failure exact type",
+      "passed": true
+    },
+    {
+      "name": "published file after readback failure not completed",
+      "passed": true
+    }
+  ],
+  "real_files_and_publication": true,
+  "native_stages_and_Git_context_modeled": true,
+  "actual_processes_or_native_helpers": false,
+  "all_exits_mocked": true,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

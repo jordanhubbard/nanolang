@@ -1,0 +1,44 @@
+{
+  "kind": "current-postreport-source-cohort-design-1298",
+  "started_at": "2026-12-05T03:49:13.171226+00:00",
+  "seconds": 27.68790700097452,
+  "pid": 747534,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "ba29413382cb6df02a1602fae6a04406dadf4eb2b774226eaf1b759dde41b41e",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_admission.py": "c829dfcb557608f52c30492c5500aece4bb208d4d009f7958a72f19e4e564223",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_provider_binding.py": "e99e341bbafef362408cfe3db1638d20d2c64f4eb8461d6ced24073a7ffae8ad",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-cohort-plan.md": "9cb263880eda2c6d9e6d66907052bea56fef73552489787bf80448b12e4f1684",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-cohort-census.json": "b4616d56b7bfc647b927d71e308f16a40a56cec52b9ea9dfba615a8965442029",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-catalog-generation.json": "b0303ffb9c43ab9c8f647c58115af03ebd0bf5e79fcc702126407eed99ff0a1f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-catalog-generator.py.txt": "6ee29053d98deae85132c895b5c813f2e4ebee5b01fed50209e45a8e829b9d2a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_native_admission.py": "c829dfcb557608f52c30492c5500aece4bb208d4d009f7958a72f19e4e564223",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/provider_binding.py": "3b7cf67bef4b8d1b7f785bb0cabf8bda54ab8f5d6e1567fd13e861cc7c05a07a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_provider_binding.py": "e99e341bbafef362408cfe3db1638d20d2c64f4eb8461d6ced24073a7ffae8ad",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-cohort-plan.md": "9cb263880eda2c6d9e6d66907052bea56fef73552489787bf80448b12e4f1684",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-cohort-census.json": "b4616d56b7bfc647b927d71e308f16a40a56cec52b9ea9dfba615a8965442029",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-catalog-generation.json": "b0303ffb9c43ab9c8f647c58115af03ebd0bf5e79fcc702126407eed99ff0a1f",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-catalog-generator.py.txt": "6ee29053d98deae85132c895b5c813f2e4ebee5b01fed50209e45a8e829b9d2a",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-source-provider-sources.json": "e405c4d19db345add21f9305fb2861fa7d08e3a364f1dced450a25a6a10ab182",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093"
+  },
+  "sources_unchanged": true
+}

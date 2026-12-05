@@ -1,0 +1,17 @@
+{
+  "kind": "fixed_observer_run_source_data_controls",
+  "mode": "optimized-admission-refusal-only",
+  "count": 1,
+  "controls": [
+    {
+      "name": "optimized startup refuses exact type",
+      "passed": true
+    }
+  ],
+  "real_files_and_publication": true,
+  "native_stages_and_Git_context_modeled": true,
+  "actual_processes_or_native_helpers": false,
+  "all_exits_mocked": true,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

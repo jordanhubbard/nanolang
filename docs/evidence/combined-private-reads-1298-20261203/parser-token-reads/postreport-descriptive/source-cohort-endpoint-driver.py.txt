@@ -1,0 +1,89 @@
+"""I independently read back the source cohort, correction, checks and review custody."""
+import hashlib,importlib.util,io,json,os,subprocess,sys,zipfile
+from pathlib import Path
+ROOT=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+BASE=ROOT/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+ANCHOR='c743b1a6f1dcae4d8f7260dba316f7753e65ef02'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def need(value):
+    if not value:raise RuntimeError('I refuse my source-cohort readback.')
+def data(name):return json.loads((BASE/name).read_bytes())
+need(os.statvfs(BASE).f_favail>1000)
+catalog_raw=(BASE/'reader-source-catalog.json').read_bytes()
+need(sha(catalog_raw)=='32d5042253e52b271429289bf7c4cf87cb3e68d567fa7d011edb05c0daefc02a')
+catalog=json.loads(catalog_raw);rows=catalog['sources'];need(len(rows)==5465)
+need(catalog['product']=='9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3' and catalog['tree']=='b1c806d7b08aae74c908de94859d82bcddac6c2e')
+need(sum(row['size'] for row in rows.values())==57208909 and max(row['size'] for row in rows.values())==3211550)
+provider=data('reader-source-provider-sources.json');need(len(provider)==1395)
+need(set(provider)-set(rows)=={'modules/index.json'} and all(provider[n]==rows[n]['sha256'] for n in set(provider)&set(rows)))
+need(provider['modules/index.json']=='8c4632b348792b1cf589b8b98fa963fc4ff52e781f91fc692a8907022ccf3145')
+provider_raw=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183/15830416017.zip').read_bytes()
+need(len(provider_raw)==73993603 and sha(provider_raw)=='f2b8ca59e9a943d4f28d46808cb66af62fd2fce5ddd9ea76560ebcfd804cdca3')
+with zipfile.ZipFile(io.BytesIO(provider_raw)) as archive:
+    markers=[name for name in archive.namelist() if name.endswith('/bin/nanoc_bootstrap.json')];need(len(markers)==1)
+    need(archive.getinfo(markers[0]).file_size<1024*1024)
+    bootstrap=json.loads(archive.read(markers[0]));need(bootstrap['sources']==provider)
+    prefix=markers[0][:-len('bin/nanoc_bootstrap.json')];generated=archive.read(prefix+'modules/index.json')
+    need(len(generated)==63328 and sha(generated)==provider['modules/index.json'])
+
+generation=data('reader-source-catalog-generation.json')
+need(generation['catalog_sha256']==sha(catalog_raw) and generation['generator_sha256']==sha((BASE/'reader-source-catalog-generator.py.txt').read_bytes()))
+need(generation['sources']==5465 and generation['total_source_bytes']==57208909 and generation['every_blob_git_sha1_recomputed'] is True and generation['all_sources_sha256_recomputed'] is True)
+spec=importlib.util.spec_from_file_location('readback_git_tree',BASE/'reader_git_tree.py');git_tree=importlib.util.module_from_spec(spec);sys.modules[spec.name]=git_tree;spec.loader.exec_module(git_tree)
+authority=data('reader-source-authority.json');raw=Path(authority['source_tree_retained_private_path']).read_bytes()
+result=git_tree.verify_original(raw,(BASE/'reader-original-product.commit.txt').read_bytes());need(result.rows==678632 and result.root_oid==catalog['tree'])
+seen={};position=0
+while position<len(raw):
+    end=raw.index(b'\n',position);row=raw[position:end];position=end+1;path,_=git_tree._decode(row[53:])
+    if path.startswith(b'docs/evidence/'):continue
+    name=path.decode('ascii');need(name not in seen);seen[name]=(row[:6].decode(),row[12:52].decode())
+need(set(seen)==set(rows) and all(seen[n]==(rows[n]['mode'],rows[n]['git_blob']) for n in rows))
+census=data('reader-source-cohort-census.json')
+need(census['catalog_sha256']==sha(catalog_raw) and census['provider_sources_sha256']==sha((BASE/'reader-source-provider-sources.json').read_bytes()))
+need(census['non_evidence_git_blob_rows']==5465 and census['provider_bootstrap_git_source_rows']==1394 and census['non_bootstrap_non_evidence_rows']==4071)
+old=(BASE/'source-cohort-before-native_admission.py.txt').read_bytes();current=(BASE/'native_admission.py').read_bytes()
+need(sha(old)=='b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87')
+old_git_blob=subprocess.check_output(['git','rev-parse',ANCHOR+':'+str((BASE/'native_admission.py').relative_to(ROOT))],cwd=ROOT).decode().strip()
+need(hashlib.sha1(b'blob '+str(len(old)).encode()+b'\0'+old,usedforsecurity=False).hexdigest()==old_git_blob)
+need(old==subprocess.check_output(['git','show',ANCHOR+':'+str((BASE/'native_admission.py').relative_to(ROOT))],cwd=ROOT))
+needle=b"        require(bool(self.tree) and len(self.sources)==1394,'an incomplete original source snapshot')"
+need(old.count(needle)==1 and current==old.replace(needle,b'        # I guard all5465non-evidence files;1394is only my provider bootstrap subset.\n'+needle.replace(b'==1394',b'==5465')))
+proof=data('source-cohort-source-verification.json')
+for name,digest in proof['source_sha256'].items():need(sha((BASE/name).read_bytes())==digest)
+changed=subprocess.check_output(['git','diff','--name-only','--diff-filter=CDMRTUXB',ANCHOR,'--'],cwd=ROOT).decode().splitlines()
+need(set(changed)=={'docs/ROADMAP.md',str((BASE/'native_admission.py').relative_to(ROOT))})
+need(sha((ROOT/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+replay=data('source-cohort-replay.json');need(len(replay['runs'])==22 and replay['sources_unchanged'] is True)
+for name,digest in replay['source_sha256'].items():need(sha((BASE/name).read_bytes())==digest)
+total=0;arrays={}
+for run in replay['runs']:
+    raw=(BASE/run['stdout']).read_bytes();value=json.loads(raw);total+=run['count']
+    need(sha(raw)==run['stdout_sha256'] and not (BASE/run['stderr']).read_bytes() and run['exit_code']==0)
+    need(value['count']==run['count']==len(value['controls']) and all(row['passed'] is True for row in value['controls']))
+    key=(run['checker'],run['label'].endswith('-opt'))
+    if key in arrays:need(arrays[key]==value['controls'])
+    arrays[key]=value['controls']
+need(total==replay['total_checks']==3862)
+reviews=[]
+for kind in ['current-postreport-source-cohort-design-1298','current-postreport-source-cohort-implementation-1298']:
+    invocation=data(kind+'-invocation.json');review=data(kind+'-review.json');value=review.get('structured_output')
+    if value is None:value=json.loads(review['result'])
+    need(value['verdict']=='approve' and invocation['exit_code']==0 and invocation['timed_out'] is False and invocation['sources_unchanged'] is True)
+    need(invocation['tools']==['Read','Glob','Grep'] and invocation['mcp_servers']==[] and invocation['nested_agents_allowed'] is False)
+    need(invocation['source_before_sha256']==invocation['source_after_sha256'] and sha((BASE/(kind+'-prompt.txt')).read_bytes())==invocation['prompt_sha256'])
+    for name,digest in invocation['source_before_sha256'].items():
+        contents=(ROOT/name).read_bytes()
+        if kind.endswith('design-1298') and Path(name).name=='native_admission.py':contents=old
+        need(sha(contents)==digest)
+    reviews.append(dict(kind=kind,invocation_sha256=sha((BASE/(kind+'-invocation.json')).read_bytes()),review_sha256=sha((BASE/(kind+'-review.json')).read_bytes()),verdict='approve'))
+subprocess.run(['git','diff','--check'],cwd=ROOT,check=True)
+value=dict(kind='source_cohort_independent_readback',anchor=ANCHOR,source_data_runs=22,total_checks=total,
+    all_same_checker_and_optimization_control_arrays_equal=True,source_output_input_and_review_hashes_checked=True,
+    catalog_bytes_sha256=sha(catalog_raw),complete_tree_root=result.root_oid,complete_tree_rows=result.rows,
+    complete_non_evidence_blob_rows=5465,source_bytes_hashed_during_catalog_generation=57208909,
+    actual_provider_subset_rows=1394,provider_subset_readback_from_exact_pinned_zip=True,additional_non_bootstrap_rows=4071,original_blob_ids_match_verified_tree=True,
+    old_native_source_pinned_to_committed_anchor=True,pre_fix_native_admission_git_blob=old_git_blob,pre_fix_native_admission_sha256=sha(old),census_expected_count_is_pre_fix_observation=True,only_native_runtime_delta='count1394to5465 plus comment',
+    all_prior_checkers_and_frozen_provider_unchanged=True,protected_puck_source_unchanged=True,reviews=reviews,
+    native_positive_path_executed=False,native_product_or_helper_execution=False,artifact_source_files_retained=False,
+    provider_full_reader_packet_checked=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
+(BASE/'source-cohort-endpoint-verification.json').write_text(json.dumps(value,indent=2)+'\n');print(json.dumps({k:v for k,v in value.items() if k!='reviews'}))
