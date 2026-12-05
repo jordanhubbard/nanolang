@@ -1,0 +1,67 @@
+"""I independently bind fixed argument source, review and actual replay records."""
+import ast,hashlib,importlib.util,json,os,subprocess,sys,types
+from pathlib import Path,PurePosixPath
+B=Path(__file__).resolve().parent;R=B.parents[4];checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,ok):
+ if not ok:raise RuntimeError('I refuse helper argv readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+check('free evidence inodes',os.statvfs(B).f_favail>1000);script_sha=sha(Path(__file__).read_bytes());r=read('helper-argv-replay.json');outputs=[]
+check('four exact modes',[(x['label'],x['argv'][0],'-O' in x['argv']) for x in r['runs']]==[('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)])
+for run in r['runs']:
+ raw=(B/run['stdout']).read_bytes();out=json.loads(raw);outputs.append(out);reg=out['unchanged_regression']
+ check('mode custody '+run['label'],sha(raw)==run['stdout_sha256'] and run['exit_code']==0 and (B/run['stderr']).read_bytes()==b'' and run['argv'][1:4]==['-I','-S','-B'] and run['argv'][-1]==str(B/'check_helper_argv.py'))
+ check('438direct controls '+run['label'],out['count']==run['count']==len(out['checks'])==438 and all(x['passed'] is True for x in out['checks']))
+ check('917unchanged regression controls '+run['label'],reg['count']==len(reg['checks'])==917 and all(x['passed'] is True for x in reg['checks']) and out['regression_checker_sha256']==sha((B/'check_resolution_caller.py').read_bytes()))
+ check('both actual pure producer variants '+run['label'],reg['actual_pure_compositions']==2 and [x['producer_python_version'] for x in reg['results']]==['3.15.2','3.12.3'] and all(x['original_provider_conclusion']=='failure' and x['helper_resolution_documents']==6 for x in reg['results']))
+ check('native and FD boundaries '+run['label'],all(out[k] is False and reg[k] is False for k in ('temporary_FD_models_created','full_controller_import_executed','native_execution','release_accepted')))
+check('four complete outputs identical',all(x==outputs[0] for x in outputs));check('direct control sum',r['total_checks']==1752==sum(x['count'] for x in outputs))
+for name,digest in r['source_sha256'].items():check('replayed input unchanged '+name,sha((B/name).read_bytes())==digest)
+prefix='current-postreport-helper-argv-1298';inv=read(prefix+'-invocation.json');review=read(prefix+'-review.json')['structured_output']
+check('actual restricted review',inv['exit_code']==0 and inv['timed_out'] is False and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+check('actual source/control approval',review['verdict']=='approve' and not any(x['severity']=='blocking' for x in review['findings']))
+check('prompt custody',sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256']);check('review source snapshots equal',inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256'])
+for name,digest in inv['source_before_sha256'].items():check('reviewed input unchanged '+name,sha((R/name).read_bytes())==digest)
+delta=read('helper-argv-delta.json');check('new pure module hash',sha((B/'helper_build_argv.py').read_bytes())==delta['new_module_sha256'])
+for record in delta['files']:
+ path=B/record['file'];raw=path.read_bytes();before=(B/record['archive']).read_bytes();original=subprocess.run(['git','show',delta['base_commit']+':'+str(path.relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout
+ check('original Git epochs '+record['file'],before==original and sha(before)==record['before_sha256'] and sha(raw)==record['after_sha256']);inverse=raw.decode()
+ for i,row in enumerate(reversed(record['replacements'])):check('unique inverse '+record['file']+str(i),inverse.count(row['after'])==1);inverse=inverse.replace(row['after'],row['before'])
+ check('complete source inverse '+record['file'],inverse.encode()==before)
+ defs={n.name:n for n in ast.parse(raw).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))};changed={'_build_helpers_for','prepared_unchanged'} if record['file']=='native_controller.py' else {'_verify'}
+ for n in ast.parse(before).body:
+  if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name not in changed:check('other AST unchanged '+record['file']+'/'+n.name,ast.dump(n,include_attributes=False)==ast.dump(defs[n.name],include_attributes=False))
+ if record['file']=='native_controller.py':
+  assignment=next(n for n in ast.parse(raw).body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='RUNTIME_FILES' for t in n.targets));check('explicit shared utility inventory',ast.literal_eval(assignment.value).count('helper_build_argv.py')==1)
+spec=importlib.util.spec_from_file_location('independent_helper_argv',B/'helper_build_argv.py');w=importlib.util.module_from_spec(spec);spec.loader.exec_module(w)
+native_defs={n.name:n for n in ast.parse((B/'native_controller.py').read_bytes()).body if isinstance(n,ast.FunctionDef)}
+loop=next(n for n in native_defs['_build_helpers_for'].body if isinstance(n,ast.For))
+compile_expr=next(n.value for n in loop.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='argv' for t in n.targets))
+dep_expr=next(n.args[1] for n in ast.walk(loop) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='command' and isinstance(n.args[0],ast.BinOp) and isinstance(n.args[0].right,ast.Constant) and n.args[0].right.value=='-dependencies')
+readback_expr=next(n for n in ast.walk(native_defs['prepared_unchanged']) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='build_argv' and n.func.attr=='verify_compile')
+reader_tree=ast.parse((B/'reader_inputs.py').read_bytes());reader_expr=next(n for n in ast.walk(reader_tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='build_argv' and n.func.attr=='verify_compile')
+flags=['--no-default-config','-arch','arm64','-std=c11','-Wall','-Wextra','-Werror','-O1','-g','-fno-omit-frame-pointer','-fno-optimize-sibling-calls','-isysroot','/S','-resource-dir','/R']
+for helper in ('query_identity','owned_fixture','owned_held_writer'):
+ values=dict(helper=helper,compiler='/C/clang',source='/O/'+helper+'.c',sdk='/S',resource='/R',linker='/C/real-ld',output='/P/'+helper,depfile='/P/'+helper+'.after.d')
+ expected=['/C/clang',*flags,'-MD','-MF',values['depfile'],'-MT','owned-helper','-fuse-ld=/C/real-ld',values['source'],'-o',values['output']]+(['-lproc'] if helper=='query_identity' else [])
+ check('independent literal compile plan '+helper,w.compile_argv(**values)==expected and w.verify_compile(expected,**values) is None)
+ check('independent literal dependency plan '+helper,w.dependency_argv(compiler=values['compiler'],source=values['source'],sdk='/S',resource='/R',depfile='/P/before.d')==['/C/clang',*flags,'-M','-MF','/P/before.d','-MT','owned-helper',values['source']])
+ env=dict(build_argv=w,name=helper,toolchain=types.SimpleNamespace(compiler=PurePosixPath(values['compiler']),sdk=PurePosixPath('/S'),linker=PurePosixPath(values['linker'])),resource=PurePosixPath('/R'),path=PurePosixPath(values['source']),target=PurePosixPath(values['output']),after_dep=PurePosixPath(values['depfile']),before_dep=PurePosixPath('/P/before.d'))
+ def evaluate(node):return eval(compile(ast.Expression(body=node),'<trusted-new-integration-expression>','eval'),env)
+ check('actual new producer compile expression '+helper,evaluate(compile_expr)==expected)
+ check('actual new producer dependency expression '+helper,evaluate(dep_expr)==['/C/clang',*flags,'-M','-MF','/P/before.d','-MT','owned-helper',values['source']])
+ env.update(context={'toolchain':env['toolchain']},argv=expected,row={'source':{'path':values['source']},'path':values['output']},sdk='/S',resource='/R',folder=PurePosixPath('/P'))
+ check('actual new producer readback expression '+helper,evaluate(readback_expr) is None)
+ env.update(record={'tools':{'clang':{'path':values['compiler']}},'sdk_resolved':'/S'},source_path=values['source'],selected={'compiler-ld':{'path':values['linker']}},absolute=values['output'])
+ check('actual new reader expression '+helper,evaluate(reader_expr) is None)
+ for bad in (expected+['-resource-dir=/foreign'],expected+['--sysroot=/foreign'],tuple(expected),['wrong']*100000):
+  caught=None
+  try:w.verify_compile(bad,**values)
+  except w.ArgumentRefusal as e:caught=e
+  check('independent exact option/container refusal '+helper,caught is not None and caught.args==('I refuse my helper build arguments.',))
+for name in ('reader_preparation.py','reader_helper_resolutions.py','reader_dependency_resolution.py','helper_dependencies.py','reader_roots.py','reader_admission.py','reader_source.py','reader_provider.py','check_resolution_caller.py'):
+ original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/name).relative_to(R))],cwd=R,stdout=subprocess.PIPE,check=True).stdout;check('existing source/test unchanged '+name,original==(B/name).read_bytes())
+check('Puck unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc');check('readback script stable',sha(Path(__file__).read_bytes())==script_sha)
+record=dict(kind='independent_fixed_helper_argv_readback',count=len(checks),checks=checks,readback_script_sha256=script_sha,replay_sha256=sha((B/'helper-argv-replay.json').read_bytes()),review_sha256=sha((B/(prefix+'-review.json')).read_bytes()),direct_controls=1752,nested_unchanged_composition_controls=3668,temporary_FD_models_created=False,full_controller_import_executed=False,native_execution=False,release_accepted=False)
+(B/'helper-argv-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))

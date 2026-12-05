@@ -7,6 +7,7 @@ import re
 import stat
 import reader_roots as roots
 import reader_admission as admission
+import helper_build_argv as build_argv
 
 SOURCE_ROOT='/Users/runner/work/nanolang/nanolang'
 OUTPUT=SOURCE_ROOT+'/.test_output/postreport-descriptive-native'
@@ -229,6 +230,9 @@ def _verify(prepared_raw,documents,index_entries,policy_raw,intent_raw,resource_
         _need(resource.startswith(resource_parent+'/'))
         for flag,operand in (('-isysroot',record['sdk_resolved']),('-resource-dir',resource)):
             _need(argv.count(flag)==1 and argv.index(flag)+1<len(argv) and argv[argv.index(flag)+1]==operand)
+        build_argv.verify_compile(argv,helper=name,compiler=record['tools']['clang']['path'],source=source_path,
+            sdk=record['sdk_resolved'],resource=resource,linker=selected['compiler-ld']['path'],
+            output=absolute,depfile=absolute+'.after.d')
         resolution=row['dependency_resolution'];roots._keys(resolution,('preprocess','compile'))
         for stage,suffix in (('preprocess','.before.resolution.json'),('compile','.after.resolution.json')):
             ref=resolution[stage];identity=_resolution_reference(ref,absolute+suffix)

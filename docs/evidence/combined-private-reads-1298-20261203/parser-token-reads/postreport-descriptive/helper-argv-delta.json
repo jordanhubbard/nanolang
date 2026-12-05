@@ -1,0 +1,54 @@
+{
+  "base_commit": "0fdebb2c1096431578ae6c24c667defd9cc22a7a",
+  "files": [
+    {
+      "file": "native_controller.py",
+      "archive": "helper-argv-before.native_controller.py.txt",
+      "before_sha256": "a0d9385261378f080637606b55e028420c6a029255912e710c7ae5728c9c0f3c",
+      "after_sha256": "26eb63372422e3207787c8106dd247cb3752207282be4ee516d38ba834e43d8b",
+      "replacements": [
+        {
+          "before": "dependency_words=load('native_dependency_words','helper_dependencies.py')",
+          "after": "dependency_words=load('native_dependency_words','helper_dependencies.py')\nbuild_argv=load('native_helper_build_argv','helper_build_argv.py')"
+        },
+        {
+          "before": "RUNTIME_FILES=('helper_dependencies.py'",
+          "after": "RUNTIME_FILES=('helper_build_argv.py','helper_dependencies.py'"
+        },
+        {
+          "before": "        flags=['--no-default-config','-arch','arm64','-std=c11','-Wall','-Wextra','-Werror','-O1','-g',\n               '-fno-omit-frame-pointer','-fno-optimize-sibling-calls','-isysroot',str(toolchain.sdk),\n               '-resource-dir',str(resource)]\n        require(not any(os.path.lexists(p) for p in (target,before_dep,after_dep)),'stale helper build outputs')\n",
+          "after": "        require(not any(os.path.lexists(p) for p in (target,before_dep,after_dep)),'stale helper build outputs')\n"
+        },
+        {
+          "before": "command(name+'-dependencies',[str(toolchain.compiler),*flags,'-M','-MF',str(before_dep),'-MT','owned-helper',str(path)])",
+          "after": "command(name+'-dependencies',build_argv.dependency_argv(compiler=str(toolchain.compiler),source=str(path),\n            sdk=str(toolchain.sdk),resource=str(resource),depfile=str(before_dep)))"
+        },
+        {
+          "before": "        argv=[str(toolchain.compiler),*flags,'-MD','-MF',str(after_dep),'-MT','owned-helper',\n              '-fuse-ld='+str(toolchain.linker),str(path),'-o',str(target)]\n        if name=='query_identity':argv.append('-lproc')",
+          "after": "        argv=build_argv.compile_argv(helper=name,compiler=str(toolchain.compiler),source=str(path),\n            sdk=str(toolchain.sdk),resource=str(resource),linker=str(toolchain.linker),output=str(target),depfile=str(after_dep))"
+        },
+        {
+          "before": "        refs=row['dependency_resolution']",
+          "after": "        build_argv.verify_compile(argv,helper=name,compiler=str(context['toolchain'].compiler),\n            source=row['source']['path'],sdk=sdk,resource=resource,linker=str(context['toolchain'].linker),\n            output=row['path'],depfile=str(folder/(name+'.after.d')))\n        refs=row['dependency_resolution']"
+        }
+      ]
+    },
+    {
+      "file": "reader_inputs.py",
+      "archive": "helper-argv-before.reader_inputs.py.txt",
+      "before_sha256": "b1f3c66e341554ad1b7fd35b3f7bfbeaef97b3d8fd4f516329e46fa393d992a3",
+      "after_sha256": "394cc0d2bc0fd81d11d24f804897c39896c10689358da0bfbeb042979931dca9",
+      "replacements": [
+        {
+          "before": "import reader_admission as admission",
+          "after": "import reader_admission as admission\nimport helper_build_argv as build_argv"
+        },
+        {
+          "before": "        resolution=row['dependency_resolution'];roots._keys(resolution,('preprocess','compile'))",
+          "after": "        build_argv.verify_compile(argv,helper=name,compiler=record['tools']['clang']['path'],source=source_path,\n            sdk=record['sdk_resolved'],resource=resource,linker=selected['compiler-ld']['path'],\n            output=absolute,depfile=absolute+'.after.d')\n        resolution=row['dependency_resolution'];roots._keys(resolution,('preprocess','compile'))"
+        }
+      ]
+    }
+  ],
+  "new_module_sha256": "b5021fa7bbb9de8b11b9f0e1cc3431a28eb1ddc03b011e1502d017650e57cdf3"
+}

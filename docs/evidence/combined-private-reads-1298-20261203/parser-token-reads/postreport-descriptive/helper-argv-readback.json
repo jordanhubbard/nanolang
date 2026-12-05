@@ -1,0 +1,691 @@
+{
+  "kind": "independent_fixed_helper_argv_readback",
+  "count": 169,
+  "checks": [
+    {
+      "name": "free evidence inodes",
+      "passed": true
+    },
+    {
+      "name": "four exact modes",
+      "passed": true
+    },
+    {
+      "name": "mode custody 315",
+      "passed": true
+    },
+    {
+      "name": "438direct controls 315",
+      "passed": true
+    },
+    {
+      "name": "917unchanged regression controls 315",
+      "passed": true
+    },
+    {
+      "name": "both actual pure producer variants 315",
+      "passed": true
+    },
+    {
+      "name": "native and FD boundaries 315",
+      "passed": true
+    },
+    {
+      "name": "mode custody 312",
+      "passed": true
+    },
+    {
+      "name": "438direct controls 312",
+      "passed": true
+    },
+    {
+      "name": "917unchanged regression controls 312",
+      "passed": true
+    },
+    {
+      "name": "both actual pure producer variants 312",
+      "passed": true
+    },
+    {
+      "name": "native and FD boundaries 312",
+      "passed": true
+    },
+    {
+      "name": "mode custody 315-opt",
+      "passed": true
+    },
+    {
+      "name": "438direct controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "917unchanged regression controls 315-opt",
+      "passed": true
+    },
+    {
+      "name": "both actual pure producer variants 315-opt",
+      "passed": true
+    },
+    {
+      "name": "native and FD boundaries 315-opt",
+      "passed": true
+    },
+    {
+      "name": "mode custody 312-opt",
+      "passed": true
+    },
+    {
+      "name": "438direct controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "917unchanged regression controls 312-opt",
+      "passed": true
+    },
+    {
+      "name": "both actual pure producer variants 312-opt",
+      "passed": true
+    },
+    {
+      "name": "native and FD boundaries 312-opt",
+      "passed": true
+    },
+    {
+      "name": "four complete outputs identical",
+      "passed": true
+    },
+    {
+      "name": "direct control sum",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_helper_resolutions.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_git_tree.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader_provider.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged check_helper_argv.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged check_resolution_caller.py",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper-argv-delta.json",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper-argv-before.native_controller.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper-argv-before.reader_inputs.py.txt",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged helper-argv-plan.md",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader-preparation-model.json",
+      "passed": true
+    },
+    {
+      "name": "replayed input unchanged reader-preparation-provenance.json",
+      "passed": true
+    },
+    {
+      "name": "actual restricted review",
+      "passed": true
+    },
+    {
+      "name": "actual source/control approval",
+      "passed": true
+    },
+    {
+      "name": "prompt custody",
+      "passed": true
+    },
+    {
+      "name": "review source snapshots equal",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper_build_argv.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper-argv-delta.json",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper-argv-before.native_controller.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper-argv-before.reader_inputs.py.txt",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/helper-argv-plan.md",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_helper_argv.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_resolution_caller.py",
+      "passed": true
+    },
+    {
+      "name": "reviewed input unchanged docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-helper-resolution-plan-v2.md",
+      "passed": true
+    },
+    {
+      "name": "new pure module hash",
+      "passed": true
+    },
+    {
+      "name": "original Git epochs native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "unique inverse native_controller.py0",
+      "passed": true
+    },
+    {
+      "name": "unique inverse native_controller.py1",
+      "passed": true
+    },
+    {
+      "name": "unique inverse native_controller.py2",
+      "passed": true
+    },
+    {
+      "name": "unique inverse native_controller.py3",
+      "passed": true
+    },
+    {
+      "name": "unique inverse native_controller.py4",
+      "passed": true
+    },
+    {
+      "name": "unique inverse native_controller.py5",
+      "passed": true
+    },
+    {
+      "name": "complete source inverse native_controller.py",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/load",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/sha",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/observer_paths",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/local_path",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/RestoredFiles",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/provider_entries",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/dependency_resolution",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/dep_paths",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/helper_resolution_value",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/publish_helper_resolution",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/snapshots",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/Toolchain",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/owned_command",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/build_helpers",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/build_held_writer",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/retain_inputs",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/prepare",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/expected_refusal",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/live_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/ControlUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/LiveSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/AlarmSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_control_error_text",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_retain_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_sampler_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_raise_control_error",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_control_output",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_created_control_output",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_nonfatal_fixture_policy",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_sampler_report_argv",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_identity_packet_facts",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/_identity_retained_queries",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/default_alarm_policy",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/identity_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/alarm_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/ForcedSamplerUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/forced_fixture_control",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/HeldWriterUnresolved",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged native_controller.py/held_writer_control",
+      "passed": true
+    },
+    {
+      "name": "explicit shared utility inventory",
+      "passed": true
+    },
+    {
+      "name": "original Git epochs reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "unique inverse reader_inputs.py0",
+      "passed": true
+    },
+    {
+      "name": "unique inverse reader_inputs.py1",
+      "passed": true
+    },
+    {
+      "name": "complete source inverse reader_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/InputsRefusal",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_Invalid",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/Result",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_need",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_sha",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_same",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_encode",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_scan",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_json",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_text",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_absolute",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_metadata",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_source",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_tools",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_custody",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/_resolution_reference",
+      "passed": true
+    },
+    {
+      "name": "other AST unchanged reader_inputs.py/verify",
+      "passed": true
+    },
+    {
+      "name": "independent literal compile plan query_identity",
+      "passed": true
+    },
+    {
+      "name": "independent literal dependency plan query_identity",
+      "passed": true
+    },
+    {
+      "name": "actual new producer compile expression query_identity",
+      "passed": true
+    },
+    {
+      "name": "actual new producer dependency expression query_identity",
+      "passed": true
+    },
+    {
+      "name": "actual new producer readback expression query_identity",
+      "passed": true
+    },
+    {
+      "name": "actual new reader expression query_identity",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal query_identity",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal query_identity",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal query_identity",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal query_identity",
+      "passed": true
+    },
+    {
+      "name": "independent literal compile plan owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "independent literal dependency plan owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "actual new producer compile expression owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "actual new producer dependency expression owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "actual new producer readback expression owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "actual new reader expression owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal owned_fixture",
+      "passed": true
+    },
+    {
+      "name": "independent literal compile plan owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "independent literal dependency plan owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "actual new producer compile expression owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "actual new producer dependency expression owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "actual new producer readback expression owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "actual new reader expression owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "independent exact option/container refusal owned_held_writer",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_preparation.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_helper_resolutions.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_dependency_resolution.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged helper_dependencies.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_roots.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_admission.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_source.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged reader_provider.py",
+      "passed": true
+    },
+    {
+      "name": "existing source/test unchanged check_resolution_caller.py",
+      "passed": true
+    },
+    {
+      "name": "Puck unchanged",
+      "passed": true
+    },
+    {
+      "name": "readback script stable",
+      "passed": true
+    }
+  ],
+  "readback_script_sha256": "619031394f714824279e540ffcf50b5d49851997f4f630831fc8a46019696154",
+  "replay_sha256": "17bfb9a6f7d2c1e06d986da5a13335d6a566030de5ac544f7b5e33049632b1ce",
+  "review_sha256": "26bc43980ac58b301b6680f5929bc0f16adcccb37550d7610fae7f4e3f93a330",
+  "direct_controls": 1752,
+  "nested_unchanged_composition_controls": 3668,
+  "temporary_FD_models_created": false,
+  "full_controller_import_executed": false,
+  "native_execution": false,
+  "release_accepted": false
+}

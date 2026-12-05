@@ -32,6 +32,7 @@ death_sampler=load('native_death_sampler','death_sampler.py')
 forced_sampler=load('native_forced_sampler','forced_sampler.py')
 held_writer=load('native_held_writer','held_writer.py')
 dependency_words=load('native_dependency_words','helper_dependencies.py')
+build_argv=load('native_helper_build_argv','helper_build_argv.py')
 owner=product.ownership
 io=owner.io
 capture=io.capture
@@ -42,7 +43,7 @@ NS=1_000_000_000
 MAX_FILE=1024*1024*1024
 MAX_HELPER_DEPENDENCIES=512
 MAX_RESOLUTION_RECEIPT=32*1024*1024
-RUNTIME_FILES=('helper_dependencies.py','held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
+RUNTIME_FILES=('helper_build_argv.py','helper_dependencies.py','held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
  'controller_owner.py','controller_io.py','process_pump.py','exit_notice.py','exit_window.py','phase_window.py',
  'identity.py','fixture_protocol.py','fixture_checks.py','sample_report.py','macho_image.py','sample_status.py',
  'observer_file.py','publication.py','verify-exit-origin-binding.py','query_identity.c','owned_fixture.c')
@@ -389,11 +390,9 @@ def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_value
     for name in names:
         path=(BASE/(name+'.c')).resolve(strict=True);before_source=files.snapshot(path,1024*1024)[1]
         target=output/name;before_dep=output/(name+'.before.d');after_dep=output/(name+'.after.d')
-        flags=['--no-default-config','-arch','arm64','-std=c11','-Wall','-Wextra','-Werror','-O1','-g',
-               '-fno-omit-frame-pointer','-fno-optimize-sibling-calls','-isysroot',str(toolchain.sdk),
-               '-resource-dir',str(resource)]
         require(not any(os.path.lexists(p) for p in (target,before_dep,after_dep)),'stale helper build outputs')
-        command(name+'-dependencies',[str(toolchain.compiler),*flags,'-M','-MF',str(before_dep),'-MT','owned-helper',str(path)])
+        command(name+'-dependencies',build_argv.dependency_argv(compiler=str(toolchain.compiler),source=str(path),
+            sdk=str(toolchain.sdk),resource=str(resource),depfile=str(before_dep)))
         before_raw=files.snapshot(before_dep,8*1024*1024)[0]
         dependencies,before_rows=dependency_resolution(before_raw,source=path,allowed_roots=[toolchain.sdk,resource])
         before_ref=publish_helper_resolution(before_raw,before_rows,helper=name,stage='preprocess',
@@ -401,9 +400,8 @@ def _build_helpers_for(source,toolchain,output,*,observer,names,resolution_value
             dependencies=tuple(sorted(map(str,dependencies))),output=output,
             resolution_values=resolution_values,resolution_storage=resolution_storage)
         before=snapshots(dependencies)
-        argv=[str(toolchain.compiler),*flags,'-MD','-MF',str(after_dep),'-MT','owned-helper',
-              '-fuse-ld='+str(toolchain.linker),str(path),'-o',str(target)]
-        if name=='query_identity':argv.append('-lproc')
+        argv=build_argv.compile_argv(helper=name,compiler=str(toolchain.compiler),source=str(path),
+            sdk=str(toolchain.sdk),resource=str(resource),linker=str(toolchain.linker),output=str(target),depfile=str(after_dep))
         command(name+'-build',argv)
         after_raw=files.snapshot(after_dep,8*1024*1024)[0]
         after_paths,after_rows=dependency_resolution(after_raw,source=path,allowed_roots=[toolchain.sdk,resource])
@@ -558,6 +556,9 @@ def prepared_unchanged(context):
         for flag,operand in (('-isysroot',sdk),('-resource-dir',resource)):
             require(type(argv) is list and argv.count(flag)==1 and argv.index(flag)+1<len(argv) and
                     argv[argv.index(flag)+1]==operand,'changed prepared helper root argv')
+        build_argv.verify_compile(argv,helper=name,compiler=str(context['toolchain'].compiler),
+            source=row['source']['path'],sdk=sdk,resource=resource,linker=str(context['toolchain'].linker),
+            output=row['path'],depfile=str(folder/(name+'.after.d')))
         refs=row['dependency_resolution']
         require(type(refs) is dict and set(refs)==set(stages),'incomplete helper resolution references')
         for stage,suffix in (('preprocess','before'),('compile','after')):
