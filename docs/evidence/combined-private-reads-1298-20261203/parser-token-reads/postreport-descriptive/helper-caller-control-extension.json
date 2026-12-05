@@ -1,0 +1,17 @@
+{
+  "kind": "additive_helper_caller_control_extension",
+  "archives": {
+    "check_helper_caller.py": "helper-caller-initial.check_helper_caller.py.txt",
+    "helper_caller_model.py": "helper-caller-initial.helper_caller_model.py.txt"
+  },
+  "before_sha256": {
+    "check_helper_caller.py": "d8c1a08b12599e82b5357ddde49b2ccb5ae6efc90d3a3ae8cb98cc65ff89277a",
+    "helper_caller_model.py": "519a67fe752438fc540210993489ccf327c1e3d8af60bc7972048513452f2d4c"
+  },
+  "after_sha256": {
+    "check_helper_caller.py": "081164d9466096615e837711113db3a57fb6a57d46a0644a25f165d44e026d41",
+    "helper_caller_model.py": "288415640a6a7f3986838e20a2b27d950c66a79d3faa7b33d270d76ba22a0276"
+  },
+  "purpose": "I add fixed fixture/policy/schema pins, missing resource-field controls and a targeted ordinary-group root refusal after actual prefix/capture passes. Original assertions remain.",
+  "implementation_sha256": "85dc53237f8e83b9fcfed48b553e96c559ea8a121b1d5b1873a72ac807487af9"
+}

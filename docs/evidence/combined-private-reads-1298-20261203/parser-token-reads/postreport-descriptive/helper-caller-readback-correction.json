@@ -1,0 +1,9 @@
+{
+  "kind": "independent_readback_output_schema_correction",
+  "observed": "KeyError: preparation_composition_integrated on the focused gate-audit output",
+  "cause": "I initially applied the larger suite output key set to the smaller audit.",
+  "correction": "I check the three common False fields for every suite and the composition field separately for main and supplement. The audit has its own explicit required fields.",
+  "caller_or_replay_sources_changed": false,
+  "full_original_stderr_in_repository": false,
+  "private_original_stderr": "helper-caller-readback-first.stderr.txt"
+}
