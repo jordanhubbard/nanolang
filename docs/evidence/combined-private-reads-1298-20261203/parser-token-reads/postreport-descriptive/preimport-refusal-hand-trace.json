@@ -1,0 +1,47 @@
+{
+  "kind": "manual_source_hand_trace_not_candidate_execution",
+  "source_guard_changed": false,
+  "groups": [
+    {
+      "group": "structural/flags/path/mode/ownership/machinery/hooks/cache/baseline mutations",
+      "expected": "EntryRefusal",
+      "reason": "I trace each changed predicate to require(False) with all other fake fields present."
+    },
+    {
+      "group": "missing stdlib/dynamic/ZIP-parent and lstat FNF at source/cwd/executable-ancestor/cache directory",
+      "expected": "EntryRefusal",
+      "reason": "My walker catches only FileNotFoundError and requires final and missing before admitting it."
+    },
+    {
+      "group": "missing sys._stdlib_dir",
+      "expected": "AttributeError",
+      "reason": "The direct attribute access precedes the lexical helper."
+    },
+    {
+      "group": "getcwd/readlink injected FileNotFoundError and all injected PermissionError/OSError/NotADirectoryError/RuntimeError",
+      "expected": "exact injected type",
+      "reason": "No walker FileNotFoundError handler encloses these direct operations; non-FNF lstat errors propagate."
+    },
+    {
+      "group": "optional ZIP final FileNotFoundError",
+      "expected": "success/absence mark",
+      "reason": "Its existing parents pass, final=True and missing=True; its outer guard requires None."
+    },
+    {
+      "group": "exact 0775 probe fixtures and model root/euid/foreign-install-owner cases",
+      "expected": "success only for clean and group-writable allowed-owner ancestors",
+      "reason": "I trace the final/ancestor split; individual foreign-owner/other-write/symlink/file mutations refuse."
+    },
+    {
+      "group": "startup, operational builtin swaps and single-new-guard-disabled copies",
+      "expected": "clean success, swapped refuse70, disabled swap success, missing builtin/optimized refuse70",
+      "reason": "Fake statuses now include st_rdev; only the post-import identity statement is removed in the countermodel."
+    },
+    {
+      "group": "stdlib/runtime/main/interrupt/fatal/bootstrap controls",
+      "expected": "existing exact imports/exit/type contracts",
+      "reason": "Main actions are explicit stubs; fake cwd is independent of source, fake Path resolves without IO; old bootstrap alone accepts safe_path0."
+    }
+  ],
+  "limits": "I hand trace the whole case list; this is not execution or proof. Host-dependent frozen FileFinder shape remains subject to the reviewed finite modes."
+}

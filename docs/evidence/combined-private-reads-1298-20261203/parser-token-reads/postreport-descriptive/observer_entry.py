@@ -14,8 +14,12 @@ try:
         and f.optimize==0 and not f.inspect and not f.interactive and 'site' not in sys.modules):
         raise SystemExit(70)
     if 'posix' not in sys.builtin_module_names or '_thread' not in sys.builtin_module_names:raise SystemExit(70)
+    if type(sys.modules) is not dict:raise SystemExit(70)
+    _PRELOADED_POSIX=sys.modules.get('posix');_PRELOADED_THREAD=sys.modules.get('_thread')
+    if _PRELOADED_POSIX is None or _PRELOADED_THREAD is None:raise SystemExit(70)
     import posix
     import _thread
+    if posix is not _PRELOADED_POSIX or _thread is not _PRELOADED_THREAD:raise SystemExit(70)
     for descriptor in (0,1,2):posix.fstat(descriptor)
     status=posix.fstat(2)
     if status.st_mode&0o170000 not in (0o010000,0o020000,0o140000):raise SystemExit(70)
@@ -55,6 +59,7 @@ class ParseRefusal(ValueError):pass
 
 
 def _stdlib():
+    _preimport()
     global argparse,copy,hashlib,json,math,os,Path,re,stat,threading,types
     import argparse
     import copy
@@ -73,6 +78,140 @@ def require(value):
     if not value:raise EntryRefusal('I refuse my trusted observer entry.')
 
 
+_PREIMPORT_BASELINE=None
+
+
+def _preimport_parts(text):
+    require(type(text) is str and 0<len(text)<=4096 and text.startswith('/') and '\0' not in text)
+    if text=='/':return ()
+    parts=text[1:].split('/')
+    require(len(parts)<=256 and all(part and part not in ('.','..') for part in parts))
+    return tuple(parts)
+
+
+def _preimport_mark(status):
+    mark=tuple(getattr(status,key) for key in ('st_dev','st_ino','st_mode','st_uid','st_gid'))
+    require(all(type(value) is int for value in mark))
+    return mark
+
+
+def _preimport_record(marks,text,status):
+    mark=None if status is None else _preimport_mark(status)
+    if text in marks:require(marks[text]==mark)
+    marks[text]=mark
+
+
+def _preimport_walk(text,kind,owners,marks,*,missing=False,final_strict=True):
+    parts=_preimport_parts(text)
+    paths=['/']+['/'+ '/'.join(parts[:end]) for end in range(1,len(parts)+1)]
+    for index,path in enumerate(paths):
+        final=index==len(paths)-1
+        try:status=posix.lstat(path)
+        except FileNotFoundError:
+            require(final and missing)
+            _preimport_record(marks,path,None)
+            return None
+        require(status.st_mode&0o170000==(kind if final else 0o040000))
+        if owners is not None:
+            require(status.st_uid in owners and not status.st_mode&(0o022 if final and final_strict else 0o002))
+        _preimport_record(marks,path,status)
+    return status
+
+
+def _preimport_below(text,root):return text==root or text.startswith(root.rstrip('/')+'/')
+
+
+def _preimport():
+    # I check one import window against an externally trusted stable installation.
+    # I do not authenticate Python, class methods, stdlib bytes or later imports.
+    global _PREIMPORT_BASELINE
+    f=sys.flags
+    require(sys.version_info>=(3,11) and
+        f.isolated==f.no_site==f.no_user_site==f.ignore_environment==f.dont_write_bytecode==f.safe_path==1
+        and f.optimize==0 and not f.inspect and not f.interactive and 'site' not in sys.modules)
+    require(type(sys.modules) is dict and sys.modules.get('posix') is posix is _PRELOADED_POSIX and
+        sys.modules.get('_thread') is _thread is _PRELOADED_THREAD)
+    require(set(sys._current_frames())=={_thread.get_ident()} and _thread._count()==0)
+    require(type(sys.path) is list and len(sys.path)==3 and type(sys.meta_path) is list and len(sys.meta_path)==3 and
+        type(sys.path_hooks) is list and len(sys.path_hooks)==2 and type(sys.path_importer_cache) is dict and len(sys.path_importer_cache)<=4096)
+    marks={};source=__file__;_preimport_parts(source)
+    require(source!='/')
+    parent=source.rsplit('/',1)[0] or '/';cwd=posix.getcwd()
+    _preimport_walk(source,0o100000,None,marks)
+    _preimport_walk(cwd,0o040000,None,marks)
+    executable=sys.executable;_preimport_parts(executable);require(executable!='/')
+    target=posix.stat(executable);target_mark=_preimport_mark(target)
+    require(target.st_mode&0o170000==0o100000 and target.st_mode&0o111 and not target.st_mode&0o022)
+    euid=posix.geteuid();require(type(euid) is int)
+    owners=frozenset((0,euid,target.st_uid))
+    _preimport_walk(executable.rsplit('/',1)[0] or '/',0o040000,owners,marks,final_strict=False)
+    anchor=posix.lstat(executable)
+    require(anchor.st_uid in owners and anchor.st_mode&0o170000 in (0o100000,0o120000))
+    _preimport_record(marks,executable,anchor)
+    link=None
+    if anchor.st_mode&0o170000==0o120000:
+        link=posix.readlink(executable)
+        require(type(link) is str and 0<len(link)<=4096 and '\0' not in link)
+    else:require(not anchor.st_mode&0o022 and _preimport_mark(anchor)==target_mark)
+    stdlib=sys._stdlib_dir;parts=_preimport_parts(stdlib);require(bool(parts))
+    zip_path=(stdlib.rsplit('/',1)[0] or '')+'/python'+str(sys.version_info[0])+str(sys.version_info[1])+'.zip'
+    dynamic=stdlib+'/lib-dynload'
+    require(all(type(item) is str for item in sys.path) and sys.path==[zip_path,stdlib,dynamic])
+    for root in sys.path:
+        require(not _preimport_below(parent,root) and not _preimport_below(cwd,root))
+    # My ZIP must stay absent; only its final FileNotFoundError is admissible.
+    require(_preimport_walk(zip_path,0o100000,owners,marks,missing=True) is None)
+    _preimport_walk(stdlib,0o040000,owners,marks)
+    _preimport_walk(dynamic,0o040000,owners,marks)
+    core=sys.modules.get('_frozen_importlib');external=sys.modules.get('_frozen_importlib_external');zip_module=sys.modules.get('zipimport')
+    for module,name in ((core,'_frozen_importlib'),(external,'_frozen_importlib_external'),(zip_module,'zipimport')):
+        require(type(module) is type(sys) and module.__spec__.name==name and module.__spec__.origin=='frozen')
+    meta=(core.BuiltinImporter,core.FrozenImporter,external.PathFinder)
+    require(all(actual is expected for actual,expected in zip(sys.meta_path,meta)))
+    require(sys.path_hooks[0] is zip_module.zipimporter)
+    details=external._get_supported_file_loaders()
+    require(type(details) is list and 0<len(details)<=16)
+    loaders=[]
+    for row in details:
+        require(type(row) is tuple and len(row)==2 and type(row[0]) is type and type(row[1]) is list and 0<len(row[1])<=32)
+        for suffix in row[1]:
+            require(type(suffix) is str and 0<len(suffix)<=128)
+            loaders.append((suffix,row[0]))
+    reference=external.FileFinder.path_hook(*details);hook=sys.path_hooks[1]
+    require(type(hook) is type(_preimport) and hook.__code__ is reference.__code__ and hook.__globals__ is external.__dict__ and
+        hook.__defaults__ is reference.__defaults__ is None and hook.__kwdefaults__ is reference.__kwdefaults__ is None)
+    closure=hook.__closure__
+    require(type(closure) is tuple and len(closure)==2 and closure[0].cell_contents is external.FileFinder)
+    closed=closure[1].cell_contents
+    require(type(closed) is tuple and len(closed)==len(details))
+    for actual,expected in zip(closed,details):
+        require(type(actual) is tuple and len(actual)==2 and actual[0] is expected[0] and type(actual[1]) is list and
+            len(actual[1])==len(expected[1]) and all(type(suffix) is str for suffix in actual[1]) and actual[1]==expected[1])
+    for key,finder in sys.path_importer_cache.items():
+        _preimport_parts(key)
+        if key==source:require(finder is None);continue
+        if key==zip_path:require(finder is None);continue
+        require(_preimport_below(key,stdlib) and type(finder) is external.FileFinder and type(finder.path) is str and finder.path==key)
+        _preimport_walk(key,0o040000,owners,marks)
+        actual=finder._loaders
+        require(type(actual) is list and len(actual)==len(loaders))
+        for row,expected in zip(actual,loaders):
+            require(type(row) is tuple and len(row)==2 and type(row[0]) is str and row[0]==expected[0] and row[1] is expected[1])
+    primitive=(source,cwd,executable,stdlib,tuple(sys.path),owners,target_mark,link)
+    critical=(core,external,zip_module,*meta,zip_module.zipimporter,external.FileFinder,hook,hook.__code__,hook.__globals__,
+        *(row[0] for row in details))
+    if _PREIMPORT_BASELINE is not None:
+        previous,objects,seen=_PREIMPORT_BASELINE
+        require(primitive==previous and len(critical)==len(objects) and all(a is b for a,b in zip(critical,objects)))
+        # Removed cache keys still have their retained directory identities checked.
+        for path,mark in seen.items():
+            if path not in marks:
+                require(mark is not None)
+                _preimport_walk(path,0o040000,owners,marks)
+            require(marks[path]==mark)
+    _PREIMPORT_BASELINE=(primitive,critical,marks)
+
+
 def _sha(raw):return hashlib.sha256(raw).hexdigest()
 
 
@@ -80,6 +219,7 @@ def _environment():return dict(os.environ)
 
 
 def _runtime():
+    _preimport()
     require(threading.current_thread() is threading.main_thread() and threading.active_count()==1)
     source=Path(__file__)
     require(source.is_absolute() and str(source)==__file__ and source==source.resolve(strict=True) and source.name=='observer_entry.py')

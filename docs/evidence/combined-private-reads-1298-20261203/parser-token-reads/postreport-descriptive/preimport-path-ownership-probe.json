@@ -1,0 +1,569 @@
+{
+  "kind": "trusted_tooling_python_permission_and_import_state_probe",
+  "target_module_imported": false,
+  "rows": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "-c",
+        "import sys,posix\nrows=[]\nfor text in [sys.executable,*sys.path]:\n marks=[];parts=text.split('/');path=''\n for part in parts[1:]:\n  path+='/'+part\n  try:\n   s=posix.lstat(path);marks.append(dict(path=path,uid=s.st_uid,gid=s.st_gid,mode=oct(s.st_mode),link=posix.readlink(path)if s.st_mode&0o170000==0o120000 else None))\n  except FileNotFoundError:marks.append(dict(path=path,missing=True));break\n rows.append(dict(path=text,marks=marks))\ne=sys.modules['_frozen_importlib_external'];f=sys.modules['_frozen_importlib'];z=sys.modules['zipimport']\nreference=e.FileFinder.path_hook(*e._get_supported_file_loaders());hook=sys.path_hooks[1]\nresult=dict(version=list(sys.version_info[:3]),executable_owner=posix.stat(sys.executable).st_uid,euid=posix.geteuid(),stdlib_dir=getattr(sys,'_stdlib_dir',None),base_prefix=sys.base_prefix,base_exec_prefix=sys.base_exec_prefix,platlibdir=sys.platlibdir,xoptions=dict(sys._xoptions),paths=rows,critical_specs={n:(getattr(sys.modules[n].__spec__,'origin',None),getattr(sys.modules[n].__spec__,'name',None))for n in('_frozen_importlib','_frozen_importlib_external','zipimport')},hook_code_matches=hook.__code__ is reference.__code__,hook_globals_matches=hook.__globals__ is e.__dict__,closure_equal=[a.cell_contents==b.cell_contents for a,b in zip(hook.__closure__,reference.__closure__)],finder_loaders=[(k,[(suffix,loader.__name__)for suffix,loader in v._loaders])for k,v in sys.path_importer_cache.items()if type(v)is e.FileFinder])\nimport json\nprint(json.dumps(result,sort_keys=True,indent=2))\n"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "base_exec_prefix": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+        "base_prefix": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+        "closure_equal": [
+          true,
+          true
+        ],
+        "critical_specs": {
+          "_frozen_importlib": [
+            "frozen",
+            "_frozen_importlib"
+          ],
+          "_frozen_importlib_external": [
+            "frozen",
+            "_frozen_importlib_external"
+          ],
+          "zipimport": [
+            "frozen",
+            "zipimport"
+          ]
+        },
+        "euid": 1000,
+        "executable_owner": 1000,
+        "finder_loaders": [
+          [
+            "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+            [
+              [
+                ".cpython-315-aarch64-linux-gnu.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3-aarch64-linux-gnu.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3t-aarch64-linux-gnu.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3t.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".py",
+                "SourceFileLoader"
+              ],
+              [
+                ".pyc",
+                "SourcelessFileLoader"
+              ]
+            ]
+          ],
+          [
+            "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/encodings",
+            [
+              [
+                ".cpython-315-aarch64-linux-gnu.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3-aarch64-linux-gnu.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3t-aarch64-linux-gnu.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3t.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".py",
+                "SourceFileLoader"
+              ],
+              [
+                ".pyc",
+                "SourcelessFileLoader"
+              ]
+            ]
+          ]
+        ],
+        "hook_code_matches": true,
+        "hook_globals_matches": true,
+        "paths": [
+          {
+            "marks": [
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew",
+                "uid": 0
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40775",
+                "path": "/home/linuxbrew/.linuxbrew/bin",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": "../Cellar/python@3.15/3.15.2/bin/python3.15",
+                "mode": "0o120777",
+                "path": "/home/linuxbrew/.linuxbrew/bin/python3.15",
+                "uid": 1000
+              }
+            ],
+            "path": "/home/linuxbrew/.linuxbrew/bin/python3.15"
+          },
+          {
+            "marks": [
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew",
+                "uid": 0
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40775",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40775",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib",
+                "uid": 1000
+              },
+              {
+                "missing": true,
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python315.zip"
+              }
+            ],
+            "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python315.zip"
+          },
+          {
+            "marks": [
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew",
+                "uid": 0
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40775",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40775",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+                "uid": 1000
+              }
+            ],
+            "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15"
+          },
+          {
+            "marks": [
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew",
+                "uid": 0
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40775",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40775",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+                "uid": 1000
+              },
+              {
+                "gid": 1000,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/lib-dynload",
+                "uid": 1000
+              }
+            ],
+            "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/lib-dynload"
+          }
+        ],
+        "platlibdir": "lib",
+        "stdlib_dir": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+        "version": [
+          3,
+          15,
+          2
+        ],
+        "xoptions": {}
+      }
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "-c",
+        "import sys,posix\nrows=[]\nfor text in [sys.executable,*sys.path]:\n marks=[];parts=text.split('/');path=''\n for part in parts[1:]:\n  path+='/'+part\n  try:\n   s=posix.lstat(path);marks.append(dict(path=path,uid=s.st_uid,gid=s.st_gid,mode=oct(s.st_mode),link=posix.readlink(path)if s.st_mode&0o170000==0o120000 else None))\n  except FileNotFoundError:marks.append(dict(path=path,missing=True));break\n rows.append(dict(path=text,marks=marks))\ne=sys.modules['_frozen_importlib_external'];f=sys.modules['_frozen_importlib'];z=sys.modules['zipimport']\nreference=e.FileFinder.path_hook(*e._get_supported_file_loaders());hook=sys.path_hooks[1]\nresult=dict(version=list(sys.version_info[:3]),executable_owner=posix.stat(sys.executable).st_uid,euid=posix.geteuid(),stdlib_dir=getattr(sys,'_stdlib_dir',None),base_prefix=sys.base_prefix,base_exec_prefix=sys.base_exec_prefix,platlibdir=sys.platlibdir,xoptions=dict(sys._xoptions),paths=rows,critical_specs={n:(getattr(sys.modules[n].__spec__,'origin',None),getattr(sys.modules[n].__spec__,'name',None))for n in('_frozen_importlib','_frozen_importlib_external','zipimport')},hook_code_matches=hook.__code__ is reference.__code__,hook_globals_matches=hook.__globals__ is e.__dict__,closure_equal=[a.cell_contents==b.cell_contents for a,b in zip(hook.__closure__,reference.__closure__)],finder_loaders=[(k,[(suffix,loader.__name__)for suffix,loader in v._loaders])for k,v in sys.path_importer_cache.items()if type(v)is e.FileFinder])\nimport json\nprint(json.dumps(result,sort_keys=True,indent=2))\n"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "result": {
+        "base_exec_prefix": "/usr",
+        "base_prefix": "/usr",
+        "closure_equal": [
+          true,
+          true
+        ],
+        "critical_specs": {
+          "_frozen_importlib": [
+            "frozen",
+            "_frozen_importlib"
+          ],
+          "_frozen_importlib_external": [
+            "frozen",
+            "_frozen_importlib_external"
+          ],
+          "zipimport": [
+            "frozen",
+            "zipimport"
+          ]
+        },
+        "euid": 1000,
+        "executable_owner": 0,
+        "finder_loaders": [
+          [
+            "/usr/lib/python3.12",
+            [
+              [
+                ".cpython-312-aarch64-linux-gnu.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".py",
+                "SourceFileLoader"
+              ],
+              [
+                ".pyc",
+                "SourcelessFileLoader"
+              ]
+            ]
+          ],
+          [
+            "/usr/lib/python3.12/encodings",
+            [
+              [
+                ".cpython-312-aarch64-linux-gnu.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".abi3.so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".so",
+                "ExtensionFileLoader"
+              ],
+              [
+                ".py",
+                "SourceFileLoader"
+              ],
+              [
+                ".pyc",
+                "SourcelessFileLoader"
+              ]
+            ]
+          ]
+        ],
+        "hook_code_matches": true,
+        "hook_globals_matches": true,
+        "paths": [
+          {
+            "marks": [
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr/bin",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o100755",
+                "path": "/usr/bin/python3.12",
+                "uid": 0
+              }
+            ],
+            "path": "/usr/bin/python3.12"
+          },
+          {
+            "marks": [
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr/lib",
+                "uid": 0
+              },
+              {
+                "missing": true,
+                "path": "/usr/lib/python312.zip"
+              }
+            ],
+            "path": "/usr/lib/python312.zip"
+          },
+          {
+            "marks": [
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr/lib",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr/lib/python3.12",
+                "uid": 0
+              }
+            ],
+            "path": "/usr/lib/python3.12"
+          },
+          {
+            "marks": [
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr/lib",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr/lib/python3.12",
+                "uid": 0
+              },
+              {
+                "gid": 0,
+                "link": null,
+                "mode": "0o40755",
+                "path": "/usr/lib/python3.12/lib-dynload",
+                "uid": 0
+              }
+            ],
+            "path": "/usr/lib/python3.12/lib-dynload"
+          }
+        ],
+        "platlibdir": "lib",
+        "stdlib_dir": "/usr/lib/python3.12",
+        "version": [
+          3,
+          12,
+          3
+        ],
+        "xoptions": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "interrupted_review_not_approval",
+  "controller_session_exit": 143,
+  "controller_invocation_receipt_written": false,
+  "candidate_executed": false,
+  "cause": "unknown",
+  "observed_at": "2026-12-05T22:42:59.671954+00:00",
+  "child_pid": 3010513,
+  "child_still_present": true,
+  "child_pgid": 3010513,
+  "prompt_sha256": "5135d8b8da62d49923ab58dafb32e7ee506f06b92d9b3e764b40c660d993f6a5",
+  "owned_child_group_killed": true,
+  "review.json": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr.txt": {
+    "bytes": 276,
+    "sha256": "1996b75d43b7aca212ef9e60d32be18a38592190a2001370bfe5d31a6e1fd2f8"
+  }
+}

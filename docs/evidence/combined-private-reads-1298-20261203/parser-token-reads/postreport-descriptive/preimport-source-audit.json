@@ -1,0 +1,148 @@
+{
+  "kind": "source_only_preimport_order_audit",
+  "anchor": "2238707d7604965d75d4864aea6b8e61ea655d47",
+  "files": [
+    {
+      "file": "observer_entry.py",
+      "sha256": "8158aa778ca9b726475a396f3074691767c54f5dca06fb02e5e35b93ed58d799",
+      "imports": [
+        {
+          "line": 7,
+          "source": "import sys"
+        },
+        {
+          "line": 17,
+          "source": "import posix"
+        },
+        {
+          "line": 18,
+          "source": "import _thread"
+        },
+        {
+          "line": 59,
+          "source": "import argparse"
+        },
+        {
+          "line": 60,
+          "source": "import copy"
+        },
+        {
+          "line": 61,
+          "source": "import hashlib"
+        },
+        {
+          "line": 62,
+          "source": "import json"
+        },
+        {
+          "line": 63,
+          "source": "import math"
+        },
+        {
+          "line": 64,
+          "source": "import os"
+        },
+        {
+          "line": 65,
+          "source": "from pathlib import Path"
+        },
+        {
+          "line": 66,
+          "source": "import re"
+        },
+        {
+          "line": 67,
+          "source": "import stat"
+        },
+        {
+          "line": 68,
+          "source": "import threading"
+        },
+        {
+          "line": 69,
+          "source": "import types"
+        }
+      ],
+      "relevant_functions": [
+        {
+          "name": "_stdlib",
+          "line": 57,
+          "source": "def _stdlib():\n    global argparse,copy,hashlib,json,math,os,Path,re,stat,threading,types\n    import argparse\n    import copy\n    import hashlib\n    import json\n    import math\n    import os\n    from pathlib import Path\n    import re\n    import stat\n    import threading\n    import types"
+        },
+        {
+          "name": "_runtime",
+          "line": 82,
+          "source": "def _runtime():\n    require(threading.current_thread() is threading.main_thread() and threading.active_count()==1)\n    source=Path(__file__)\n    require(source.is_absolute() and str(source)==__file__ and source==source.resolve(strict=True) and source.name=='observer_entry.py')\n    cwd=Path.cwd().resolve(strict=True)\n    for item in sys.path:require(Path(item).resolve(strict=False) not in (source.parent,cwd))"
+        },
+        {
+          "name": "main",
+          "line": 369,
+          "source": "def main(argv=None):\n    global _ATTEMPTED\n    kinds={'fatal':(),'interrupt':(),'records':[]}\n    try:\n        _stdlib();_runtime()\n        options=_parse(list(sys.argv[1:]) if argv is None else argv)\n        if options is None:return 0\n        require(not _ATTEMPTED);_ATTEMPTED=True\n        return _execute(options,kinds)\n    except kinds['fatal']:raise\n    except KeyboardInterrupt:\n        _diagnostic(b'I interrupt my trusted observer entry.\\n');return 130\n    except kinds['interrupt'] as error:\n        matched=False\n        try:matched=_interrupt_types(kinds['records'])==kinds['interrupt']\n        except Exception:pass\n        signum=None\n        if matched:\n            try:signum=error.signum\n            except Exception:pass\n        if matched and type(signum) is int and signum in (1,2,15):\n            _diagnostic(b'I interrupt my trusted observer entry.\\n');return 128+signum\n        _diagnostic(b'I refuse my trusted observer entry.\\n');return 70\n    except ParseRefusal:\n        _diagnostic(b'I refuse my entry arguments.\\n');return 2\n    except Exception:\n        _diagnostic(b'I refuse my trusted observer entry.\\n');return 70"
+        }
+      ]
+    },
+    {
+      "file": "observer_bootstrap.py",
+      "sha256": "6df402acd74e773a147d8f78a199993160f46d3cd61e4cda3f9a32794d863686",
+      "imports": [
+        {
+          "line": 7,
+          "source": "import ast"
+        },
+        {
+          "line": 8,
+          "source": "import hashlib"
+        },
+        {
+          "line": 9,
+          "source": "import importlib.machinery"
+        },
+        {
+          "line": 10,
+          "source": "import importlib.util"
+        },
+        {
+          "line": 11,
+          "source": "import json"
+        },
+        {
+          "line": 12,
+          "source": "import os"
+        },
+        {
+          "line": 13,
+          "source": "from pathlib import Path"
+        },
+        {
+          "line": 14,
+          "source": "import re"
+        },
+        {
+          "line": 15,
+          "source": "import stat"
+        },
+        {
+          "line": 16,
+          "source": "import sys"
+        },
+        {
+          "line": 17,
+          "source": "import threading"
+        },
+        {
+          "line": 18,
+          "source": "import types"
+        }
+      ],
+      "relevant_functions": [
+        {
+          "name": "runtime",
+          "line": 57,
+          "source": "def runtime():\n    flags=sys.flags\n    require(threading.current_thread() is threading.main_thread() and threading.active_count()==1,\n        'a bootstrap outside my sole Python main thread')\n    require(flags.isolated==flags.no_site==flags.no_user_site==flags.ignore_environment==flags.dont_write_bytecode==1\n        and flags.optimize==0 and not flags.inspect and not flags.interactive and 'site' not in sys.modules,\n        'a bootstrap without real isolated no-site no-bytecode unoptimized startup')"
+        }
+      ]
+    }
+  ],
+  "runtime_edits": false,
+  "actual_target_execution": false
+}

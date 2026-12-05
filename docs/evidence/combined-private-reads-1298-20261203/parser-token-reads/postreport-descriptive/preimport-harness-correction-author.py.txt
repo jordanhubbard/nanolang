@@ -1,0 +1,60 @@
+from pathlib import Path
+import ast
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+p=B/'check_preimport.py';s=p.read_text().replace('import ast,copy,hashlib,json,re,sys,types','import ast,collections,copy,hashlib,json,re,sys,types')
+s=s.replace("self.errors={};self.cwd='/work';", "self.errors={};self.cwd='/cwd';")
+s=s.replace("self.add('/',0o040755,0);self.add(self.source,0o100600,euid);", "self.add('/',0o040755,0);self.add(self.cwd,0o040755,euid);self.add(self.source,0o100600,euid);")
+s=s.replace("m.add('/',0o040755,0);m.add(m.source,0o100600,1000)", "m.add('/',0o040755,0);m.add(m.cwd,0o040755,1000);m.add(m.source,0o100600,1000)")
+s=s.replace("def refuses(m,label,action=None):", "def refuses(m,label,action=None,expected=None):")
+s=s.replace("except Exception as error:check(isinstance(error,(m.ns['EntryRefusal'],OSError,RuntimeError,AttributeError,TypeError,ValueError)),label+' refusal type')", "except Exception as error:check(type(error) is (m.ns['EntryRefusal'] if expected is None else expected),label+' exact refusal type')")
+s=s.replace("m=Model();change(m);refuses(m,label)", "m=Model();change(m);expected=AttributeError if label=='missing stdlib attr' else FileNotFoundError if label in ('missing stdlib','missing dynamic','missing zip parent') else None;refuses(m,label,expected=expected)")
+s=s.replace("'cwd symlink':lambda m:setattr(m.files[m.cwd],'st_mode',0o120777),", "'cwd symlink':lambda m:setattr(m.files[m.cwd],'st_mode',0o120777),\n        'cwd nondirectory':lambda m:setattr(m.files[m.cwd],'st_mode',0o100755),")
+s=s.replace("('lstat','/work'),('lstat','/trusted/lib/python3.12/encodings')", "('lstat','/work'),('lstat','/cwd'),('lstat','/trusted/lib/python3.12/encodings')")
+s=s.replace("refuses(m,method+path+error.__name__)", "refuses(m,method+path+error.__name__,expected=error)")
+needle="    m=Model(2000);m.symlink();m.guard();"
+i=s.index(needle)
+s=s[:i]+'''    for error in (PermissionError,OSError,NotADirectoryError,RuntimeError):
+        m=Model();m.errors[('lstat',m.sys.path[0])]=error;refuses(m,'ZIP exact error '+error.__name__,expected=error)
+    m=Model();m.errors[('lstat',m.sys.path[0])]=FileNotFoundError;m.guard();case('ZIP final missing accepted');check(not m.imports,'ZIP final absence zero imports')
+    m=Model();m.files.pop('/trusted/lib');m.errors[('lstat',m.sys.path[0])]=FileNotFoundError
+    refuses(m,'missing ZIP parent beats final exception',expected=FileNotFoundError);check(('lstat',m.sys.path[0]) not in m.metadata,'missing ZIP parent checked before final')
+''' +s[i:]
+# Old runtime countermodel demonstrates the missing safe_path check.
+needle='\ndef static():'
+i=s.index(needle)
+s=s[:i]+'''    old_boot=ast.parse((B/'preimport-before.observer_bootstrap.py.txt').read_bytes());old_runtime=selected(old_boot,{'runtime'})
+    m=Model();m.sys.flags.safe_path=0;ns=dict(sys=m.sys,threading=m.fake_imports['threading'],require=lambda value,message:check(value,'old bootstrap accepts missing safe_path'))
+    exec(compile(old_runtime,'<old-bootstrap-runtime-countermodel>','exec',dont_inherit=True,optimize=0),ns);ns['runtime']();case('old bootstrap safe_path missing accepted')
+''' +s[i:]
+needle="    scanner=ast.parse((B/'build_observer_inventory.py').read_bytes());"
+i=s.index(needle)
+s=s[:i]+'''    previous=json.loads((B/'verified-read-successor-policy.json').read_bytes());extra={'sys.modules.get','sys.path_importer_cache.items'}
+    check(set(previous['primitive_exclusions'])<=set(policy['primitive_exclusions']),'all predecessor exclusions preserved')
+    check(set(policy['primitive_exclusions'])-set(previous['primitive_exclusions'])==extra==set(pins['new_primitive_exclusions']),'exact two new container expressions')
+    def identity(row):return (row['file'],row['method'],row['ast_sha256'],row['domain'],row['boundary'],tuple(row['targets']),row['dispatch'],tuple(row['literals']))
+    old=collections.Counter(identity(r) for r in previous['sites']);new=collections.Counter(identity(r) for r in policy['sites'])
+    review=json.loads((B/'preimport-new-io-review.json').read_bytes());reviewed=[r['site'] for r in review['sites']]
+    check(not(old-new) and new-old==collections.Counter(identity(r) for r in reviewed) and len(reviewed)==4,'exact four classified IO additions no removed/other-file sites')
+    for row in reviewed:
+        key=(row['file'],row['line'],row['column'],row['method'],row['ast_sha256'])
+        check(sum((r['file'],r['line'],r['column'],r['method'],r['ast_sha256'])==key for r in policy['sites'])==1,'reviewed IO unique policy '+str(key))
+        check(sum((r['line'],r['column'],r['ast_sha256'])==(row['line'],row['column'],row['ast_sha256']) for r in census[row['file']])==1,'reviewed IO unique census '+str(key))
+''' +s[i:]
+needle="    manifest,report=ns['build'](policy,{name:(B/name).read_bytes() for name in policy['files']})"
+i=s.index(needle)
+s=s[:i]+'''    for method in ('getcwd','geteuid'):
+        nodes=[n for n in ast.walk(ENTRY) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='posix' and n.func.attr==method]
+        check(len(nodes)==1 and method not in ns['READS'],'metadata outside unchanged grammar '+method)
+        node=nodes[0];key=(node.lineno,node.col_offset,ast_sha(node))
+        check(sum((r['line'],r['column'],r['ast_sha256'])==key for r in census['observer_entry.py'])==1 and not any((r['line'],r['column'],r['ast_sha256'])==key for r in policy['sites'] if r['file']=='observer_entry.py'),'metadata complete census not classified '+method)
+''' +s[i:]
+s=s.replace("    check(manifest==(B/'preimport-successor-manifest.json').read_bytes(),'unchanged scanner manifest reproduction');", "    check(pins['manifest_sha256']==sha(manifest)==report['manifest_sha256'],'scanner/author/report manifest SHA equality')\n    check(manifest==(B/'preimport-successor-manifest.json').read_bytes(),'unchanged scanner manifest reproduction');")
+ast.parse(s);p.write_text(s)
+# Current notes now accurately limit dynamic spies and inverse execution.
+for name in ('preimport-design-conditions.md','preimport-implementation-notes.md'):
+ p=B/name;s=p.read_text()
+ s=s.replace('Model spies count import attempts and non-admitted module accesses:', 'My selected-namespace spy counts explicit import attempts only. I drop the claim of dynamic non-admitted-module-access spying because the guard requires an exact dict, which rejects recording dict subclasses. My AST/source review records the fixed preloaded-module accesses:')
+ s+='''
+I preserve the rejected encoder cohort before correction. My author now uses the unchanged scanner's exact indented/newline encoder and runs its pure build at authoring time, as explicitly permitted by the complete review. This executes no candidate guard/model. The checker separately binds the exact two-expression/four-IO-site deltas to the predecessor and the individual IO review/census; getcwd/geteuid remain recorded outside the unchanged method grammar. I require exact refusal exception types, with AttributeError admitted only for the explicit missing-_stdlib_dir control. I separate cwd=/cwd from source parent=/work and exercise both metadata walks. ZIP PermissionError/OSError/NotADirectoryError/RuntimeError refuse, while only its final FileNotFoundError is admitted; a missing parent refuses first. Full source inverses remain authoring plus independent readback, not a checker replay. The old bootstrap runtime countermodel admits safe_path0. Dynamic non-admitted-module-access spying is not claimed; the selected namespace __import__ spy does not intercept trusted frozen helper internals. All original source checks/deadlines and native/FD/security/release limits remain intact.
+''';p.write_text(s)
+print('authored stricter harness without execution')

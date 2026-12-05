@@ -58,7 +58,7 @@ def runtime():
     flags=sys.flags
     require(threading.current_thread() is threading.main_thread() and threading.active_count()==1,
         'a bootstrap outside my sole Python main thread')
-    require(flags.isolated==flags.no_site==flags.no_user_site==flags.ignore_environment==flags.dont_write_bytecode==1
+    require(flags.isolated==flags.no_site==flags.no_user_site==flags.ignore_environment==flags.dont_write_bytecode==flags.safe_path==1
         and flags.optimize==0 and not flags.inspect and not flags.interactive and 'site' not in sys.modules,
         'a bootstrap without real isolated no-site no-bytecode unoptimized startup')
 

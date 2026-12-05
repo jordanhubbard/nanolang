@@ -1,0 +1,7 @@
+{
+  "kind": "authoring_only_not_candidate_run",
+  "exit_code": 1,
+  "stage": "old duplicate-AST classification note equality",
+  "problem": "I compared all rows sharing an AST digest, including separate source positions whose historical prose notes differ. No candidate executed or output policy was written.",
+  "correction": "I retain exact positions for unchanged files and compare structural classification fields for moved trusted calls; trusted notes explicitly describe the common external boundary."
+}

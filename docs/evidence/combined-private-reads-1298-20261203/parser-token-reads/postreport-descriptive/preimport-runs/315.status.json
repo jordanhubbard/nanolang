@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/bin/python3.15",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_preimport.py"
+  ],
+  "exit_code": 0,
+  "expected_exit": 0,
+  "label": "315",
+  "pid": 3175381,
+  "retry": false,
+  "seconds": 3.3715353179941303,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 33075,
+  "stdout_sha256": "260804e4c79a0745ced7be2a9f8ea3b9fc732ff8e99a7dcda60f6a4699f3cea3",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

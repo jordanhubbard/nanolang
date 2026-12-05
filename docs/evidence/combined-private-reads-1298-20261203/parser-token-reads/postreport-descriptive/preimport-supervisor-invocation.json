@@ -1,0 +1,21 @@
+{
+  "kind": "actual_one_pass_supervisor_invocation",
+  "argv": [
+    "/home/jkh/.local/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/replay_preimport.py"
+  ],
+  "started": "2026-12-05T23:04:59.826634+00:00",
+  "complete": true,
+  "supervisor_sha256": "1454f290bc9ccf3f83054e18cc27b3e14b5ef05333ab6a4b79c41d56ffdaaafa",
+  "pid": 3175380,
+  "exit_code": 0,
+  "seconds": 13.473570942005608,
+  "stdout_bytes": 178,
+  "stdout_sha256": "c1a85436a89501eed74aea5777bef80564cfa22dcb6b745adc9b77cc05803856",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

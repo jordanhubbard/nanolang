@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-reviewed-tooling-9yblxa1e/guard_probe.py"
+  ],
+  "exit_code": 0,
+  "expected_exit": 0,
+  "label": "tooling-312",
+  "pid": 3188540,
+  "retry": false,
+  "seconds": 0.03149818399833748,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 346,
+  "stdout_sha256": "37ad92a5299f5debf7161a000a8b343242279c5b261435373233820f86becc2d",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

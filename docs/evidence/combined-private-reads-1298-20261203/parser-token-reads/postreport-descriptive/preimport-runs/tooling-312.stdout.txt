@@ -1,0 +1,2 @@
+qualified-entry-stdlib-window
+('/usr/lib/python312.zip', '/usr/lib/python3.12', '/usr/lib/python3.12/encodings', '/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-reviewed-tooling-9yblxa1e/guard_probe.py', '/usr/lib/python3.12/re', '/usr/lib/python3.12/lib-dynload', '/usr/lib/python3.12/json', '/usr/lib/python3.12/urllib')

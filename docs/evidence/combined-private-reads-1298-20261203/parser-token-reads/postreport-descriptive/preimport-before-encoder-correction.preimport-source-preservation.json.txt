@@ -1,0 +1,57 @@
+{
+  "kind": "authoring_ast_only_no_candidate_execution",
+  "source": {
+    "observer_entry.py": {
+      "before_sha256": "8158aa778ca9b726475a396f3074691767c54f5dca06fb02e5e35b93ed58d799",
+      "after_sha256": "b9da5e623c381ce8f862bbba06dc2fac1dea845d271a2ee2c46161a7b3be409d",
+      "complete_ast_inverse": true
+    },
+    "observer_bootstrap.py": {
+      "before_sha256": "6df402acd74e773a147d8f78a199993160f46d3cd61e4cda3f9a32794d863686",
+      "after_sha256": "f712738429b19dfaae860022ba8f12b58010da4ce9215556b070d2e6449fb188",
+      "complete_ast_inverse": true
+    }
+  },
+  "code_roles_unchanged": true,
+  "scanner_unchanged": true,
+  "execution_ast_sources_unchanged": true,
+  "execution_rows": [
+    {
+      "file": "native_controller.py",
+      "line": 287,
+      "method": "compile",
+      "ast_sha256": "29e34f5995aefa3e8677e3a1a96dec4037c4f7d1af952ce61710fbe0028b5090"
+    },
+    {
+      "file": "native_controller.py",
+      "line": 287,
+      "method": "exec",
+      "ast_sha256": "924392fe3df0a9739a1d4ed79e57ad008e6f0e7303b26237deca0f6b6d1d56e2"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 58,
+      "method": "compile",
+      "ast_sha256": "2a095f6b7d4a7f0373b9b353467460b4888aaaee6c724f2e72c70223cce0a39a"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 58,
+      "method": "exec",
+      "ast_sha256": "8aeb2fd149b306235674cc0408fa0c69e93702c35f4284f91aa3f632af8c86ad"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 72,
+      "method": "compile",
+      "ast_sha256": "fb085cf3ab4f261339010a71ff1559e7d587e9d2e62db90143c17d36d2f9c2b0"
+    },
+    {
+      "file": "provider_binding.py",
+      "line": 72,
+      "method": "exec",
+      "ast_sha256": "3b544c8e38ec8269a681c11df871eb572650c088699fd2a49667e8f3df77b528"
+    }
+  ],
+  "receipt_correction": "I compute these values rather than retaining the original author hardcoded booleans; the former receipt and author are archived."
+}

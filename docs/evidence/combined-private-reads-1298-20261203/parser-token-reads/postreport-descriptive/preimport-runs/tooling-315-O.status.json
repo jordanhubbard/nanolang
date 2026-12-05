@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/home/linuxbrew/.linuxbrew/bin/python3.15",
+    "-I",
+    "-S",
+    "-B",
+    "-P",
+    "-O",
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-reviewed-tooling-9yblxa1e/guard_probe.py"
+  ],
+  "exit_code": 70,
+  "expected_exit": 70,
+  "label": "tooling-315-O",
+  "pid": 3188521,
+  "retry": false,
+  "seconds": 0.01554981899971608,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 25,
+  "stdout_sha256": "9d983aaebe21861a1eac57a282dcc6ec6560627af6c15680ef1f58e12d01d27e",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

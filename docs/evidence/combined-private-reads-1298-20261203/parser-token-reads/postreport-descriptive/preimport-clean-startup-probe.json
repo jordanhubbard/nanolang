@@ -1,0 +1,322 @@
+{
+  "kind": "trusted_tooling_python_startup_inventory",
+  "target_module_imported": false,
+  "rows": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "-c",
+        "import sys, posix\ns=dict(version=sys.version,executable=sys.executable,prefix=sys.prefix,base_prefix=sys.base_prefix,path=list(sys.path),builtin_modules=list(sys.builtin_module_names),modules=sorted(sys.modules),meta=[(type(v).__name__,getattr(v,'__module__',None),getattr(v,'__name__',None))for v in sys.meta_path],hooks=[(type(v).__name__,getattr(v,'__module__',None),getattr(v,'__qualname__',None),getattr(getattr(v,'__code__',None),'co_filename',None),[repr(c.cell_contents)for c in(getattr(v,'__closure__',None)or())])for v in sys.path_hooks],cache=[(k,type(v).__name__,getattr(v,'path',None),getattr(v,'archive',None))for k,v in sys.path_importer_cache.items()],cwd=posix.getcwd(),euid=posix.geteuid())\nimport json\nprint(json.dumps(s,sort_keys=True,indent=2))\n"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "snapshot": {
+        "base_prefix": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+        "builtin_modules": [
+          "_abc",
+          "_ast",
+          "_asyncio",
+          "_codecs",
+          "_collections",
+          "_contextvars",
+          "_datetime",
+          "_functools",
+          "_imp",
+          "_io",
+          "_locale",
+          "_opcode",
+          "_operator",
+          "_signal",
+          "_sre",
+          "_stat",
+          "_string",
+          "_suggestions",
+          "_symtable",
+          "_sysconfig",
+          "_thread",
+          "_tokenize",
+          "_tracemalloc",
+          "_types",
+          "_typing",
+          "_warnings",
+          "_weakref",
+          "atexit",
+          "builtins",
+          "errno",
+          "faulthandler",
+          "gc",
+          "itertools",
+          "marshal",
+          "posix",
+          "pwd",
+          "sys",
+          "time"
+        ],
+        "cache": [
+          [
+            "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python315.zip",
+            "NoneType",
+            null,
+            null
+          ],
+          [
+            "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+            "FileFinder",
+            "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+            null
+          ],
+          [
+            "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/encodings",
+            "FileFinder",
+            "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/encodings",
+            null
+          ]
+        ],
+        "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+        "euid": 1000,
+        "executable": "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "hooks": [
+          [
+            "type",
+            "zipimport",
+            "zipimporter",
+            null,
+            []
+          ],
+          [
+            "function",
+            "_frozen_importlib_external",
+            "FileFinder.path_hook.<locals>.path_hook_for_FileFinder",
+            "<frozen importlib._bootstrap_external>",
+            [
+              "<class '_frozen_importlib_external.FileFinder'>",
+              "((<class '_frozen_importlib_external.ExtensionFileLoader'>, ['.cpython-315-aarch64-linux-gnu.so', '.abi3-aarch64-linux-gnu.so', '.abi3.so', '.abi3t-aarch64-linux-gnu.so', '.abi3t.so', '.so']), (<class '_frozen_importlib_external.SourceFileLoader'>, ['.py']), (<class '_frozen_importlib_external.SourcelessFileLoader'>, ['.pyc']))"
+            ]
+          ]
+        ],
+        "meta": [
+          [
+            "type",
+            "_frozen_importlib",
+            "BuiltinImporter"
+          ],
+          [
+            "type",
+            "_frozen_importlib",
+            "FrozenImporter"
+          ],
+          [
+            "type",
+            "_frozen_importlib_external",
+            "PathFinder"
+          ]
+        ],
+        "modules": [
+          "__main__",
+          "_codecs",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_imp",
+          "_io",
+          "_signal",
+          "_thread",
+          "_warnings",
+          "_weakref",
+          "builtins",
+          "codecs",
+          "encodings",
+          "encodings.aliases",
+          "encodings.utf_8",
+          "linecache",
+          "marshal",
+          "posix",
+          "sys",
+          "time",
+          "zipimport"
+        ],
+        "path": [
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python315.zip",
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/lib-dynload"
+        ],
+        "prefix": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+        "version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+      }
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "-c",
+        "import sys, posix\ns=dict(version=sys.version,executable=sys.executable,prefix=sys.prefix,base_prefix=sys.base_prefix,path=list(sys.path),builtin_modules=list(sys.builtin_module_names),modules=sorted(sys.modules),meta=[(type(v).__name__,getattr(v,'__module__',None),getattr(v,'__name__',None))for v in sys.meta_path],hooks=[(type(v).__name__,getattr(v,'__module__',None),getattr(v,'__qualname__',None),getattr(getattr(v,'__code__',None),'co_filename',None),[repr(c.cell_contents)for c in(getattr(v,'__closure__',None)or())])for v in sys.path_hooks],cache=[(k,type(v).__name__,getattr(v,'path',None),getattr(v,'archive',None))for k,v in sys.path_importer_cache.items()],cwd=posix.getcwd(),euid=posix.geteuid())\nimport json\nprint(json.dumps(s,sort_keys=True,indent=2))\n"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "snapshot": {
+        "base_prefix": "/usr",
+        "builtin_modules": [
+          "_abc",
+          "_ast",
+          "_bisect",
+          "_blake2",
+          "_codecs",
+          "_collections",
+          "_csv",
+          "_datetime",
+          "_elementtree",
+          "_functools",
+          "_heapq",
+          "_imp",
+          "_io",
+          "_locale",
+          "_md5",
+          "_opcode",
+          "_operator",
+          "_pickle",
+          "_posixsubprocess",
+          "_random",
+          "_sha1",
+          "_sha2",
+          "_sha3",
+          "_signal",
+          "_socket",
+          "_sre",
+          "_stat",
+          "_statistics",
+          "_string",
+          "_struct",
+          "_symtable",
+          "_thread",
+          "_tokenize",
+          "_tracemalloc",
+          "_typing",
+          "_warnings",
+          "_weakref",
+          "array",
+          "atexit",
+          "binascii",
+          "builtins",
+          "cmath",
+          "errno",
+          "faulthandler",
+          "fcntl",
+          "gc",
+          "grp",
+          "itertools",
+          "marshal",
+          "math",
+          "posix",
+          "pwd",
+          "pyexpat",
+          "select",
+          "spwd",
+          "sys",
+          "syslog",
+          "time",
+          "unicodedata",
+          "zlib"
+        ],
+        "cache": [
+          [
+            "/usr/lib/python312.zip",
+            "NoneType",
+            null,
+            null
+          ],
+          [
+            "/usr/lib/python3.12",
+            "FileFinder",
+            "/usr/lib/python3.12",
+            null
+          ],
+          [
+            "/usr/lib/python3.12/encodings",
+            "FileFinder",
+            "/usr/lib/python3.12/encodings",
+            null
+          ]
+        ],
+        "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+        "euid": 1000,
+        "executable": "/usr/bin/python3.12",
+        "hooks": [
+          [
+            "type",
+            "zipimport",
+            "zipimporter",
+            null,
+            []
+          ],
+          [
+            "function",
+            "_frozen_importlib_external",
+            "FileFinder.path_hook.<locals>.path_hook_for_FileFinder",
+            "<frozen importlib._bootstrap_external>",
+            [
+              "<class '_frozen_importlib_external.FileFinder'>",
+              "((<class '_frozen_importlib_external.ExtensionFileLoader'>, ['.cpython-312-aarch64-linux-gnu.so', '.abi3.so', '.so']), (<class '_frozen_importlib_external.SourceFileLoader'>, ['.py']), (<class '_frozen_importlib_external.SourcelessFileLoader'>, ['.pyc']))"
+            ]
+          ]
+        ],
+        "meta": [
+          [
+            "type",
+            "_frozen_importlib",
+            "BuiltinImporter"
+          ],
+          [
+            "type",
+            "_frozen_importlib",
+            "FrozenImporter"
+          ],
+          [
+            "type",
+            "_frozen_importlib_external",
+            "PathFinder"
+          ]
+        ],
+        "modules": [
+          "__main__",
+          "_abc",
+          "_codecs",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_imp",
+          "_io",
+          "_signal",
+          "_thread",
+          "_warnings",
+          "_weakref",
+          "abc",
+          "builtins",
+          "codecs",
+          "encodings",
+          "encodings.aliases",
+          "encodings.utf_8",
+          "io",
+          "marshal",
+          "posix",
+          "sys",
+          "time",
+          "zipimport"
+        ],
+        "path": [
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload"
+        ],
+        "prefix": "/usr",
+        "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      }
+    }
+  ]
+}

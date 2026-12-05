@@ -1,0 +1,74 @@
+{
+  "kind": "explicit_source_site_adjudication_not_execution",
+  "sites": [
+    {
+      "site": {
+        "ast_sha256": "01f49b0a2f94e32c5a964d4485317360c9e1f863e3cb922376a9d83835e12745",
+        "boundary": "externally-trusted-entry-bootstrap-python-stdlib",
+        "column": 19,
+        "dispatch": null,
+        "domain": "trusted",
+        "file": "observer_entry.py",
+        "line": 109,
+        "literals": [],
+        "method": "lstat",
+        "note": "I retain this builtin metadata consistency read inside my externally trusted startup window; it grants no interpreter, stdlib or native security authentication.",
+        "targets": []
+      },
+      "reviewed_purpose": "I inspect no-follow component or final executable-anchor identity. I refuse symlinks except the explicitly launcher-pinned final executable anchor."
+    },
+    {
+      "site": {
+        "ast_sha256": "386bea59a3650c558db948b1bba0a44ad849174f22b8f90a3ab4d2b39cba6841",
+        "boundary": "externally-trusted-entry-bootstrap-python-stdlib",
+        "column": 11,
+        "dispatch": null,
+        "domain": "trusted",
+        "file": "observer_entry.py",
+        "line": 143,
+        "literals": [],
+        "method": "stat",
+        "note": "I retain this builtin metadata consistency read inside my externally trusted startup window; it grants no interpreter, stdlib or native security authentication.",
+        "targets": []
+      },
+      "reviewed_purpose": "I follow only the externally trusted executable anchor and retain its target owner/identity, not target-only ancestor isolation."
+    },
+    {
+      "site": {
+        "ast_sha256": "2bc376657ce0fff3f6ec28fc9c72363ae6283593baab3f571356b8a6bf1d9e33",
+        "boundary": "externally-trusted-entry-bootstrap-python-stdlib",
+        "column": 11,
+        "dispatch": null,
+        "domain": "trusted",
+        "file": "observer_entry.py",
+        "line": 148,
+        "literals": [],
+        "method": "lstat",
+        "note": "I retain this builtin metadata consistency read inside my externally trusted startup window; it grants no interpreter, stdlib or native security authentication.",
+        "targets": []
+      },
+      "reviewed_purpose": "I inspect no-follow component or final executable-anchor identity. I refuse symlinks except the explicitly launcher-pinned final executable anchor."
+    },
+    {
+      "site": {
+        "ast_sha256": "03a06138b4018516cf479641f67b25db0635d857e278294863eedf56af770fbb",
+        "boundary": "externally-trusted-entry-bootstrap-python-stdlib",
+        "column": 13,
+        "dispatch": null,
+        "domain": "trusted",
+        "file": "observer_entry.py",
+        "line": 153,
+        "literals": [],
+        "method": "readlink",
+        "note": "I retain this builtin metadata consistency read inside my externally trusted startup window; it grants no interpreter, stdlib or native security authentication.",
+        "targets": []
+      },
+      "reviewed_purpose": "I retain the literal final executable symlink text, not a proof of target hierarchy or content."
+    }
+  ],
+  "outside_unchanged_scanner_grammar": [
+    "posix.getcwd: I read canonical cwd metadata before imports; present in the complete AST call census, not developer READS.",
+    "posix.geteuid: I read current uid metadata for the trusted owner set; present in complete census, not developer READS."
+  ],
+  "closure": false
+}

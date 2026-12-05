@@ -1,0 +1,97 @@
+import ast,collections,hashlib,json
+from pathlib import Path
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def canonical(n):
+ if isinstance(n,ast.AST):return [type(n).__name__,[[k,canonical(v)] for k,v in ast.iter_fields(n) if v is not None]]
+ if isinstance(n,list):return [canonical(v) for v in n]
+ if type(n) is bytes:return ['bytes_hex',n.hex()]
+ if type(n) is float:return ['float_hex',n.hex()]
+ if type(n) is complex:return ['complex_hex',n.real.hex(),n.imag.hex()]
+ if n is Ellipsis:return ['ellipsis']
+ return n
+def encode(v):return json.dumps(v,ensure_ascii=True,sort_keys=True,separators=(',',':')).encode()
+def ast_sha(n):return sha(json.dumps(canonical(n),ensure_ascii=True,separators=(',',':')).encode())
+policy=json.loads((B/'verified-read-successor-policy.json').read_bytes())
+scanner=ast.parse((B/'build_observer_inventory.py').read_bytes());constants={}
+for n in scanner.body:
+ if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name):
+  try:constants[n.targets[0].id]=ast.literal_eval(n.value)
+  except (ValueError,TypeError):pass
+prefixes=constants['PRIMITIVE_PREFIXES'];grammar=set(json.loads((B/'verified-read-successor-inventory.json').read_bytes())['ast_call_grammar'])
+old_sites=collections.defaultdict(list)
+for row in policy['sites']:old_sites[(row['file'],row['ast_sha256'])].append(row)
+all_sites=[];excluded=[];census={};additions={}
+for name,row in sorted(policy['files'].items()):
+ raw=(B/name).read_bytes();row['bytes']=len(raw);row['sha256']=sha(raw)
+ if row['role'] not in ('code','trusted-data'):continue
+ tree=ast.parse(raw);calls=[n for n in ast.walk(tree) if isinstance(n,ast.Call)]
+ full=[dict(line=n.lineno,column=n.col_offset,ast_sha256=ast_sha(n)) for n in calls];full.sort(key=lambda v:(v['line'],v['column'],v['ast_sha256']))
+ assert len({(v['line'],v['column'],v['ast_sha256']) for v in full})==len(full)
+ census[name]=full
+ sites=[];ex=[]
+ for n in calls:
+  method=n.func.id if isinstance(n.func,ast.Name) else n.func.attr if isinstance(n.func,ast.Attribute) else None
+  key=dict(file=name,line=n.lineno,column=n.col_offset,ast_sha256=ast_sha(n))
+  if method in grammar:
+   matches=old_sites[(name,key['ast_sha256'])]
+   if matches:
+    prior=next((r for r in matches if r['line']==key['line'] and r['column']==key['column']),matches[0]);site={**prior,**key}
+    if name in ('observer_entry.py','observer_bootstrap.py'):
+     assert all({k:v for k,v in p.items() if k not in ('line','column','note')}=={k:v for k,v in prior.items() if k not in ('line','column','note')} for p in matches)
+     site['note']='I retain this entry/bootstrap read under external launcher/interpreter/stdlib trust; static classification does not establish native security closure.'
+    else:assert prior['line']==key['line'] and prior['column']==key['column']
+   else:
+    assert name in ('observer_entry.py','observer_bootstrap.py')
+    site={**key,'method':method,'literals':sorted({x.value for x in ast.walk(n) if isinstance(x,ast.Constant) and type(x.value) is str}),'targets':[],'dispatch':None,'domain':'trusted','boundary':policy['boundaries'][0]['name'],'note':'I retain this builtin metadata consistency read inside my externally trusted startup window; it grants no interpreter, stdlib or native security authentication.'}
+   sites.append(site)
+  else:
+   root=n.func
+   while isinstance(root,(ast.Attribute,ast.Call)):root=root.value if isinstance(root,ast.Attribute) else root.func
+   if isinstance(root,ast.Name) and (root.id=='Path' or root.id+'.' in prefixes):
+    expression=ast.get_source_segment(raw.decode(),n.func)
+    if expression not in policy['primitive_exclusions']:
+     additions[expression]='I explicitly exclude this pure trusted-startup metadata/container operation from primitive reads; nested filesystem calls and external interpreter/stdlib assumptions remain separate.'
+    ex.append({**key,'expression':expression})
+ sites.sort(key=lambda v:(v['line'],v['column']));ex.sort(key=lambda v:(v['line'],v['column']))
+ all_sites.extend(sites);excluded.extend(ex)
+policy['sites']=all_sites;policy['excluded_sites']=excluded;policy['primitive_exclusions']=sorted(set(policy['primitive_exclusions'])|set(additions))
+manifest=encode(dict(schema=1,entry='native_controller.py',python_files=sorted(n for n,r in policy['files'].items() if r['role']=='code'),files={n:dict(bytes=r['bytes'],sha256=r['sha256']) for n,r in sorted(policy['files'].items())}))
+classification=[[r['file'],r['line'],r['column'],r['domain'],r['boundary']] for r in all_sites]
+pins=dict(exclusions_sha256=sha(encode(excluded)),classification_sha256=sha(encode(classification)),new_primitive_exclusions=additions,manifest_sha256=sha(manifest),scanner_sha256=sha((B/'build_observer_inventory.py').read_bytes()),files=len(policy['files']),classified=len(all_sites),excluded=len(excluded),full_calls={k:len(v) for k,v in census.items()},boundaries_all_open=all(r['closed'] is False for r in policy['boundaries']))
+for name,data in [('preimport-successor-policy.json',policy),('preimport-static-author-pins.json',pins),('preimport-call-census.json',census)]:
+ (B/name).write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
+(B/'preimport-successor-manifest.json').write_bytes(manifest)
+# Full-source inverses: remove additions only; compare canonical AST to the before images.
+inverses={}
+for name in ('observer_entry.py','observer_bootstrap.py'):
+ old=ast.parse((B/('preimport-before.'+name+'.txt')).read_bytes());new=ast.parse((B/name).read_bytes())
+ if name=='observer_entry.py':
+  new.body=[n for n in new.body if not(isinstance(n,ast.FunctionDef) and n.name.startswith('_preimport')) and not(isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='_PREIMPORT_BASELINE' for x in n.targets))]
+  start=next(n for n in new.body if isinstance(n,ast.Try))
+  start.body=[n for n in start.body if not (isinstance(n,ast.If) and ('_PRELOADED_' in ast.unparse(n) or ast.unparse(n).startswith('if type(sys.modules) is not dict:'))) and not(isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id.startswith('_PRELOADED_') for x in n.targets))]
+  for n in new.body:
+   if isinstance(n,ast.FunctionDef) and n.name in ('_stdlib','_runtime'):
+    assert ast.unparse(n.body[0])=='_preimport()';n.body.pop(0)
+ else:
+  fn=next(n for n in new.body if isinstance(n,ast.FunctionDef) and n.name=='runtime')
+  compare=next(n for n in ast.walk(fn) if isinstance(n,ast.Compare) and any(isinstance(x,ast.Attribute) and x.attr=='safe_path' for x in n.comparators))
+  index=next(i for i,x in enumerate(compare.comparators) if isinstance(x,ast.Attribute) and x.attr=='safe_path');compare.comparators.pop(index);compare.ops.pop(index)
+ assert canonical(new)==canonical(old),name
+ inverses[name]=dict(before_sha256=sha((B/('preimport-before.'+name+'.txt')).read_bytes()),after_sha256=sha((B/name).read_bytes()),complete_ast_inverse=True)
+prior=json.loads((B/'verified-read-successor-policy.json').read_bytes())
+code_roles_unchanged={n:r['role'] for n,r in policy['files'].items()}=={n:r['role'] for n,r in prior['files'].items()}
+prior_static=json.loads((B/'verified-read-static-pins.json').read_bytes())
+scanner_unchanged=sha((B/'build_observer_inventory.py').read_bytes())==prior_static['developer_scanner_sha256']
+def execpins(raw):
+ return ast.literal_eval(next(n.value for n in ast.parse(raw).body if isinstance(n,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='EXEC_NODES' for x in n.targets)))
+oldexec=execpins((B/'preimport-before.observer_bootstrap.py.txt').read_bytes());newexec=execpins((B/'observer_bootstrap.py').read_bytes());execution_rows=[]
+assert oldexec==newexec and len(newexec)==6
+for (name,line,method),expected in newexec.items():
+ nodes=[n for n in ast.walk(ast.parse((B/name).read_bytes())) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id==method and n.lineno==line]
+ assert len(nodes)==1 and ast_sha(nodes[0])==expected
+ assert sha((B/name).read_bytes())==prior['files'][name]['sha256']
+ execution_rows.append(dict(file=name,line=line,method=method,ast_sha256=expected))
+assert code_roles_unchanged and scanner_unchanged
+(B/'preimport-source-preservation.json').write_text(json.dumps(dict(kind='authoring_ast_only_no_candidate_execution',source=inverses,code_roles_unchanged=code_roles_unchanged,scanner_unchanged=scanner_unchanged,execution_ast_sources_unchanged=len(execution_rows)==6,execution_rows=execution_rows,receipt_correction='I compute these values rather than retaining the original author hardcoded booleans; the former receipt and author are archived.'),indent=2)+'\n')
+print(json.dumps(pins,indent=2))

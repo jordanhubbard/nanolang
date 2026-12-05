@@ -1,0 +1,38 @@
+import datetime,hashlib,json,os,subprocess,tempfile
+from pathlib import Path
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+V=Path.home()/'.local/share/fleet-migration/puck-volume'
+assert os.path.ismount(V)
+source='''import sys
+import posix
+import _thread
+snapshot={"version":sys.version,"executable":sys.executable,"file":__file__,"argv":sys.argv[:],"cwd":posix.getcwd(),"path":sys.path[:],"stdlib_dir":getattr(sys,"_stdlib_dir",None),"euid":posix.geteuid(),"module_names":sorted(sys.modules),"cache":[]}
+for key,value in sys.path_importer_cache.items():
+    snapshot["cache"].append({"key":key,"type":type(value).__module__+"."+type(value).__qualname__,"path":getattr(value,"path",None),"archive":getattr(value,"archive",None),"prefix":getattr(value,"prefix",None)})
+snapshot["components"]={}
+for text in [sys.executable,sys._stdlib_dir,*sys.path,__file__,posix.getcwd()]:
+    parts=text.split("/");rows=[]
+    for i in range(1,len(parts)+1):
+        path="/".join(parts[:i]) or "/"
+        try:
+            s=posix.lstat(path); row={"path":path,"mode":oct(s.st_mode),"uid":s.st_uid,"gid":s.st_gid,"device":s.st_dev,"inode":s.st_ino}
+            if s.st_mode&0o170000==0o120000:row["link"]=posix.readlink(path)
+        except OSError as error:row={"path":path,"error":type(error).__name__,"errno":error.errno}
+        rows.append(row)
+    snapshot["components"][text]=rows
+s=posix.stat(sys.executable)
+snapshot["executable_target"]={"mode":oct(s.st_mode),"uid":s.st_uid,"gid":s.st_gid,"device":s.st_dev,"inode":s.st_ino}
+import json
+print(json.dumps(snapshot,sort_keys=True))
+'''
+(B/'preimport-script-startup-probe-source.py.txt').write_text(source)
+records=[]
+with tempfile.TemporaryDirectory(prefix='nanolang-preimport-script-probe-',dir=V) as name:
+ p=Path(name)/'startup_probe.py';p.write_text(source);p.chmod(0o600)
+ for label,python in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15'),('312','/usr/bin/python3.12')]:
+  argv=[python,'-I','-S','-B','-P',str(p)]
+  result=subprocess.run(argv,capture_output=True,text=True,timeout=30)
+  records.append(dict(label=label,argv=argv,exit_code=result.returncode,stderr=result.stderr,snapshot=json.loads(result.stdout) if result.returncode==0 else None,stdout_sha256=hashlib.sha256(result.stdout.encode()).hexdigest()))
+  assert result.returncode==0 and not result.stderr
+(B/'preimport-script-startup-probe.json').write_text(json.dumps(dict(kind='ordinary_isolated_script_startup_metadata_only',created_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),source_sha256=hashlib.sha256(source.encode()).hexdigest(),target_module_imported=False,candidate_executed=False,retry=False,owned_temporary_directory_removed=True,rows=records),indent=2)+'\n')
+for row in records:print(row['label'],row['snapshot']['cache'])

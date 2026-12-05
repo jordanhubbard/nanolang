@@ -1,0 +1,21 @@
+import sys
+import posix
+import _thread
+snapshot={"version":sys.version,"executable":sys.executable,"file":__file__,"argv":sys.argv[:],"cwd":posix.getcwd(),"path":sys.path[:],"stdlib_dir":getattr(sys,"_stdlib_dir",None),"euid":posix.geteuid(),"module_names":sorted(sys.modules),"cache":[]}
+for key,value in sys.path_importer_cache.items():
+    snapshot["cache"].append({"key":key,"type":type(value).__module__+"."+type(value).__qualname__,"path":getattr(value,"path",None),"archive":getattr(value,"archive",None),"prefix":getattr(value,"prefix",None)})
+snapshot["components"]={}
+for text in [sys.executable,sys._stdlib_dir,*sys.path,__file__,posix.getcwd()]:
+    parts=text.split("/");rows=[]
+    for i in range(1,len(parts)+1):
+        path="/".join(parts[:i]) or "/"
+        try:
+            s=posix.lstat(path); row={"path":path,"mode":oct(s.st_mode),"uid":s.st_uid,"gid":s.st_gid,"device":s.st_dev,"inode":s.st_ino}
+            if s.st_mode&0o170000==0o120000:row["link"]=posix.readlink(path)
+        except OSError as error:row={"path":path,"error":type(error).__name__,"errno":error.errno}
+        rows.append(row)
+    snapshot["components"][text]=rows
+s=posix.stat(sys.executable)
+snapshot["executable_target"]={"mode":oct(s.st_mode),"uid":s.st_uid,"gid":s.st_gid,"device":s.st_dev,"inode":s.st_ino}
+import json
+print(json.dumps(snapshot,sort_keys=True))

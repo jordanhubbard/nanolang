@@ -1,0 +1,8 @@
+{
+  "kind": "pure_unchanged_scanner_authoring_only_no_guard_or_candidate_model",
+  "manifest_sha256": "239722bc832efe2e6efc6eca9bcd9c98d2e1e6ae92d39ac8f9ba6298ddeb1eb3",
+  "classified": 362,
+  "excluded": 569,
+  "manifest_reproduced": true,
+  "scanner_sha256": "9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074"
+}

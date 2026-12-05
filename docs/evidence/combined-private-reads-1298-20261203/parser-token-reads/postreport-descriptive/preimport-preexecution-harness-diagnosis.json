@@ -1,0 +1,16 @@
+{
+  "kind": "static_self_audit_during_sealed_review_no_execution",
+  "candidate_executed": false,
+  "findings": [
+    {
+      "file": "check_preimport.py Model.status",
+      "problem": "I omit st_rdev although the selected startup block reads it for _STDERR.",
+      "required_change": "I add st_rdev to the fake status and preserve this submitted harness before a fresh complete review."
+    },
+    {
+      "file": "check_preimport.py startup swapped import controls",
+      "problem": "I return an empty replacement object; even without the new identity check the old fstat access would fail. That does not discriminate the identity check.",
+      "required_change": "I use a fully operational alternate builtin object and compare a one-new-identity-guard-disabled AST countermodel, preserving all original startup checks."
+    }
+  ]
+}

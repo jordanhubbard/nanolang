@@ -1,0 +1,863 @@
+{
+  "kind": "ordinary_isolated_script_startup_metadata_only",
+  "created_at": "2026-12-05T22:27:58.743807+00:00",
+  "source_sha256": "cfb17e6f1a78b00e20ee36fb3dc0021bd630b6f97deb01764634b440c5a8b995",
+  "target_module_imported": false,
+  "candidate_executed": false,
+  "retry": false,
+  "owned_temporary_directory_removed": true,
+  "rows": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "argv": [
+          "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py"
+        ],
+        "cache": [
+          {
+            "archive": null,
+            "key": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python315.zip",
+            "path": null,
+            "prefix": null,
+            "type": "builtins.NoneType"
+          },
+          {
+            "archive": null,
+            "key": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+            "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+            "prefix": null,
+            "type": "_frozen_importlib_external.FileFinder"
+          },
+          {
+            "archive": null,
+            "key": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/encodings",
+            "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/encodings",
+            "prefix": null,
+            "type": "_frozen_importlib_external.FileFinder"
+          },
+          {
+            "archive": null,
+            "key": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py",
+            "path": null,
+            "prefix": null,
+            "type": "builtins.NoneType"
+          }
+        ],
+        "components": {
+          "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1572865,
+              "mode": "0o40755",
+              "path": "/home",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2491427,
+              "mode": "0o40755",
+              "path": "/home/jkh",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2491641,
+              "mode": "0o40700",
+              "path": "/home/jkh/.local",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2491642,
+              "mode": "0o40700",
+              "path": "/home/jkh/.local/share",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 24174918,
+              "mode": "0o40755",
+              "path": "/home/jkh/.local/share/fleet-migration",
+              "uid": 1000
+            },
+            {
+              "device": 1818,
+              "gid": 1000,
+              "inode": 2,
+              "mode": "0o40700",
+              "path": "/home/jkh/.local/share/fleet-migration/puck-volume",
+              "uid": 1000
+            },
+            {
+              "device": 1818,
+              "gid": 1000,
+              "inode": 5427996,
+              "mode": "0o40700",
+              "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj",
+              "uid": 1000
+            },
+            {
+              "device": 1818,
+              "gid": 1000,
+              "inode": 5427999,
+              "mode": "0o100600",
+              "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py",
+              "uid": 1000
+            }
+          ],
+          "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1572865,
+              "mode": "0o40755",
+              "path": "/home",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2491427,
+              "mode": "0o40755",
+              "path": "/home/jkh",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2771051,
+              "mode": "0o40775",
+              "path": "/home/jkh/.worktrees",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 3691246,
+              "mode": "0o40755",
+              "path": "/home/jkh/.worktrees/nanolang",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 107226935,
+              "mode": "0o40755",
+              "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+              "uid": 1000
+            }
+          ],
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1572865,
+              "mode": "0o40755",
+              "path": "/home",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 29653236,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29653237,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29653251,
+              "mode": "0o40775",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 31338504,
+              "mode": "0o40775",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32805968,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32806287,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32806296,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+              "uid": 1000
+            }
+          ],
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/lib-dynload": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1572865,
+              "mode": "0o40755",
+              "path": "/home",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 29653236,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29653237,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29653251,
+              "mode": "0o40775",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 31338504,
+              "mode": "0o40775",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32805968,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32806287,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32806296,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32806883,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/lib-dynload",
+              "uid": 1000
+            }
+          ],
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python315.zip": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1572865,
+              "mode": "0o40755",
+              "path": "/home",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 29653236,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29653237,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29653251,
+              "mode": "0o40775",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 31338504,
+              "mode": "0o40775",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32805968,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 32806287,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib",
+              "uid": 1000
+            },
+            {
+              "errno": 2,
+              "error": "FileNotFoundError",
+              "path": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python315.zip"
+            }
+          ],
+          "/home/linuxbrew/.linuxbrew/bin/python3.15": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1572865,
+              "mode": "0o40755",
+              "path": "/home",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 29653236,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29653237,
+              "mode": "0o40755",
+              "path": "/home/linuxbrew/.linuxbrew",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29653239,
+              "mode": "0o40775",
+              "path": "/home/linuxbrew/.linuxbrew/bin",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 29627934,
+              "link": "../Cellar/python@3.15/3.15.2/bin/python3.15",
+              "mode": "0o120777",
+              "path": "/home/linuxbrew/.linuxbrew/bin/python3.15",
+              "uid": 1000
+            }
+          ]
+        },
+        "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+        "euid": 1000,
+        "executable": "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "executable_target": {
+          "device": 66306,
+          "gid": 1000,
+          "inode": 32805982,
+          "mode": "0o100555",
+          "uid": 1000
+        },
+        "file": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py",
+        "module_names": [
+          "__main__",
+          "_codecs",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_imp",
+          "_io",
+          "_signal",
+          "_thread",
+          "_warnings",
+          "_weakref",
+          "builtins",
+          "codecs",
+          "encodings",
+          "encodings.aliases",
+          "encodings.utf_8",
+          "marshal",
+          "posix",
+          "sys",
+          "time",
+          "zipimport"
+        ],
+        "path": [
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python315.zip",
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+          "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15/lib-dynload"
+        ],
+        "stdlib_dir": "/home/linuxbrew/.linuxbrew/Cellar/python@3.15/3.15.2/lib/python3.15",
+        "version": "3.15.2 (main, Oct 25 2026, 16:57:51) [GCC 13.3.0]"
+      },
+      "stdout_sha256": "dfd0bb307b7b0d3973ab298aac49d06d6a52ed2ab69c6de17417773004f71635"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-P",
+        "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "argv": [
+          "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py"
+        ],
+        "cache": [
+          {
+            "archive": null,
+            "key": "/usr/lib/python312.zip",
+            "path": null,
+            "prefix": null,
+            "type": "builtins.NoneType"
+          },
+          {
+            "archive": null,
+            "key": "/usr/lib/python3.12",
+            "path": "/usr/lib/python3.12",
+            "prefix": null,
+            "type": "_frozen_importlib_external.FileFinder"
+          },
+          {
+            "archive": null,
+            "key": "/usr/lib/python3.12/encodings",
+            "path": "/usr/lib/python3.12/encodings",
+            "prefix": null,
+            "type": "_frozen_importlib_external.FileFinder"
+          },
+          {
+            "archive": null,
+            "key": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py",
+            "path": null,
+            "prefix": null,
+            "type": "builtins.NoneType"
+          }
+        ],
+        "components": {
+          "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1572865,
+              "mode": "0o40755",
+              "path": "/home",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2491427,
+              "mode": "0o40755",
+              "path": "/home/jkh",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2491641,
+              "mode": "0o40700",
+              "path": "/home/jkh/.local",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2491642,
+              "mode": "0o40700",
+              "path": "/home/jkh/.local/share",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 24174918,
+              "mode": "0o40755",
+              "path": "/home/jkh/.local/share/fleet-migration",
+              "uid": 1000
+            },
+            {
+              "device": 1818,
+              "gid": 1000,
+              "inode": 2,
+              "mode": "0o40700",
+              "path": "/home/jkh/.local/share/fleet-migration/puck-volume",
+              "uid": 1000
+            },
+            {
+              "device": 1818,
+              "gid": 1000,
+              "inode": 5427996,
+              "mode": "0o40700",
+              "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj",
+              "uid": 1000
+            },
+            {
+              "device": 1818,
+              "gid": 1000,
+              "inode": 5427999,
+              "mode": "0o100600",
+              "path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py",
+              "uid": 1000
+            }
+          ],
+          "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1572865,
+              "mode": "0o40755",
+              "path": "/home",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2491427,
+              "mode": "0o40755",
+              "path": "/home/jkh",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 2771051,
+              "mode": "0o40775",
+              "path": "/home/jkh/.worktrees",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 3691246,
+              "mode": "0o40755",
+              "path": "/home/jkh/.worktrees/nanolang",
+              "uid": 1000
+            },
+            {
+              "device": 66306,
+              "gid": 1000,
+              "inode": 107226935,
+              "mode": "0o40755",
+              "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+              "uid": 1000
+            }
+          ],
+          "/usr/bin/python3.12": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310722,
+              "mode": "0o40755",
+              "path": "/usr",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310723,
+              "mode": "0o40755",
+              "path": "/usr/bin",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1336589,
+              "mode": "0o100755",
+              "path": "/usr/bin/python3.12",
+              "uid": 0
+            }
+          ],
+          "/usr/lib/python3.12": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310722,
+              "mode": "0o40755",
+              "path": "/usr",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310726,
+              "mode": "0o40755",
+              "path": "/usr/lib",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310909,
+              "mode": "0o40755",
+              "path": "/usr/lib/python3.12",
+              "uid": 0
+            }
+          ],
+          "/usr/lib/python3.12/lib-dynload": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310722,
+              "mode": "0o40755",
+              "path": "/usr",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310726,
+              "mode": "0o40755",
+              "path": "/usr/lib",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310909,
+              "mode": "0o40755",
+              "path": "/usr/lib/python3.12",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1314067,
+              "mode": "0o40755",
+              "path": "/usr/lib/python3.12/lib-dynload",
+              "uid": 0
+            }
+          ],
+          "/usr/lib/python312.zip": [
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 2,
+              "mode": "0o40755",
+              "path": "/",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310722,
+              "mode": "0o40755",
+              "path": "/usr",
+              "uid": 0
+            },
+            {
+              "device": 66306,
+              "gid": 0,
+              "inode": 1310726,
+              "mode": "0o40755",
+              "path": "/usr/lib",
+              "uid": 0
+            },
+            {
+              "errno": 2,
+              "error": "FileNotFoundError",
+              "path": "/usr/lib/python312.zip"
+            }
+          ]
+        },
+        "cwd": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204",
+        "euid": 1000,
+        "executable": "/usr/bin/python3.12",
+        "executable_target": {
+          "device": 66306,
+          "gid": 0,
+          "inode": 1336589,
+          "mode": "0o100755",
+          "uid": 0
+        },
+        "file": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-preimport-script-probe-zmhekhoj/startup_probe.py",
+        "module_names": [
+          "__main__",
+          "_abc",
+          "_codecs",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_imp",
+          "_io",
+          "_signal",
+          "_thread",
+          "_warnings",
+          "_weakref",
+          "abc",
+          "builtins",
+          "codecs",
+          "encodings",
+          "encodings.aliases",
+          "encodings.utf_8",
+          "io",
+          "marshal",
+          "posix",
+          "sys",
+          "time",
+          "zipimport"
+        ],
+        "path": [
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload"
+        ],
+        "stdlib_dir": "/usr/lib/python3.12",
+        "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+      },
+      "stdout_sha256": "7b2895ece45fa2a2d9fac87b04027cae25cd1b7ad1c29da61fea923b108af773"
+    }
+  ]
+}

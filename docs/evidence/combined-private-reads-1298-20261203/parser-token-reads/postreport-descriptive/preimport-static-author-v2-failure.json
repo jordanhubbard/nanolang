@@ -1,0 +1,7 @@
+{
+  "kind": "authoring_only_not_candidate_run",
+  "exit_code": 1,
+  "stage": "primitive exclusion collection type",
+  "problem": "I assumed the previous successor retained the developer dictionary. Its private namespace instead uses a sorted list of exact syntax strings. No candidate ran and no policy output was written.",
+  "correction": "I preserve the sorted-list successor representation and record the added exact expressions separately."
+}

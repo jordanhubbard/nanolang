@@ -1,0 +1,18 @@
+{
+  "kind": "authoring_ast_only_no_candidate_execution",
+  "source": {
+    "observer_entry.py": {
+      "before_sha256": "8158aa778ca9b726475a396f3074691767c54f5dca06fb02e5e35b93ed58d799",
+      "after_sha256": "b9da5e623c381ce8f862bbba06dc2fac1dea845d271a2ee2c46161a7b3be409d",
+      "complete_ast_inverse": true
+    },
+    "observer_bootstrap.py": {
+      "before_sha256": "6df402acd74e773a147d8f78a199993160f46d3cd61e4cda3f9a32794d863686",
+      "after_sha256": "f712738429b19dfaae860022ba8f12b58010da4ce9215556b070d2e6449fb188",
+      "complete_ast_inverse": true
+    }
+  },
+  "code_roles_unchanged": true,
+  "scanner_unchanged": true,
+  "execution_ast_sources_unchanged": true
+}
