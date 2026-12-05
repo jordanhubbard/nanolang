@@ -1,0 +1,66 @@
+"""I retain live release metadata; I change no issue, PR, scope or product policy."""
+import datetime,hashlib,importlib.util,json,os,subprocess,sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=B.parents[4];V=Path('/home/jkh/.local/share/fleet-migration/puck-volume')
+if not os.path.ismount(V) or os.statvfs(B).f_favail<=1000:raise RuntimeError('I require mounted capture storage and evidence inodes.')
+started=datetime.datetime.now(datetime.timezone.utc).isoformat();rawroot=V/('nanolang-readiness-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'));rawroot.mkdir(mode=0o700)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def command(argv,timeout=180):return subprocess.run(argv,cwd=R,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout,check=False)
+def required(argv,timeout=180):
+ value=command(argv,timeout)
+ if value.returncode:raise RuntimeError('I require a successful read-only metadata command.')
+ return value.stdout
+def save(name,raw):
+ path=rawroot/name;path.parent.mkdir(parents=True,exist_ok=True,mode=0o700);path.write_bytes(raw);path.chmod(0o600)
+head=required(['git','rev-parse','HEAD']).decode().strip();plan_raw=(R/'docs/RELEASE_DELIVERY_PLAN.json').read_bytes();supp_raw=(R/'docs/RELEASE_SCOPE_SUPPLEMENT.json').read_bytes();plan=json.loads(plan_raw);supp=json.loads(supp_raw)
+if sha(plan_raw)!='989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f':raise RuntimeError('I require the unchanged owner-approved plan.')
+fields='number,title,body,url,labels,milestone';prfields=fields+',isDraft,headRefOid,headRefName,baseRefName,mergeStateStatus,reviewDecision,statusCheckRollup'
+query='query { repository(owner:"jordanhubbard",name:"nanolang") { issues(states:OPEN) { totalCount } pullRequests(states:OPEN) { totalCount } } }'
+def capture(kind):
+ if kind=='counts':return required(['gh','api','graphql','-f','query='+query])
+ return required(['gh',kind,'list','--repo','jordanhubbard/nanolang','--state','open','--limit','1000','--json',fields if kind=='issue' else prfields])
+with ThreadPoolExecutor(max_workers=3) as pool:
+ data=dict(zip(('issue','pr','counts'),pool.map(capture,('issue','pr','counts'))))
+for name,raw in data.items():save(name+'-before.json',raw)
+issues=json.loads(data['issue']);prs=json.loads(data['pr']);counts=json.loads(data['counts'])['data']['repository']
+if len(issues)!=counts['issues']['totalCount'] or len(prs)!=counts['pullRequests']['totalCount'] or max(len(issues),len(prs))>=1000:raise RuntimeError('I refuse missing or capped release work.')
+spec=importlib.util.spec_from_file_location('readiness_scope_current',R/'skills/releasing/lib/scope.py');scope=importlib.util.module_from_spec(spec);sys.modules[spec.name]=scope;spec.loader.exec_module(scope)
+assignments=scope.approved_assignments(plan,plan['repository']);assignments.update(scope.approved_supplement_assignments(supp,plan['repository'],sha(plan_raw),assignments))
+blocked=scope.blockers(issues,prs,'5.1.0',plan,plan['repository'],supp,sha(plan_raw));classified=[]
+for kind,rows in [('issue',issues),('pr',prs)]:
+ for row in rows:
+  is_blocked,reason=scope.blocks_release(kind,row,'5.1.0',plan,assignments)
+  item=dict(kind=kind,number=row['number'],title=row['title'],url=row['url'],milestone=(row['milestone'] or {}).get('title'),labels=sorted(x['name'] for x in row['labels']),body_sha256=sha((row['body'] or '').encode()),blocked=is_blocked,reason=reason)
+  if kind=='pr':item.update(draft=row['isDraft'],head=row['headRefOid'],base=row['baseRefName'],merge_state=row['mergeStateStatus'],checks=[dict(name=c.get('name') or c.get('context'),status=c.get('status') or c.get('state'),conclusion=c.get('conclusion')) for c in row['statusCheckRollup']])
+  classified.append(item)
+cli=command(['python3','-B','-I','skills/releasing/check_scope.py','--repo','jordanhubbard/nanolang','--version','5.1.0','--plan',str(R/'docs/RELEASE_DELIVERY_PLAN.json')])
+save('scope-cli.stdout.txt',cli.stdout);save('scope-cli.stderr.txt',cli.stderr)
+if cli.returncode!=1 or cli.stderr or cli.stdout.decode().count('\nhttps://github.com/jordanhubbard/nanolang/')!=len(blocked):raise RuntimeError('I require the actual conservative scope gate to retain all blockers.')
+print(json.dumps(dict(stage='live-current-scope',open_issues=len(issues),open_prs=len(prs),blockers=len(blocked),scope_gate_exit=cli.returncode)),flush=True)
+# I materialize only the tracked, trusted historical verifier package, preserving sparse rules.
+prefix='docs/evidence/delivery-split-20261128/';listing=required(['git','ls-tree','-r','--long',head,'--',prefix]).decode().splitlines();archive=rawroot/'tracked'/prefix;total=0
+for line in listing:
+ left,name=line.split('\t',1);mode,kind,oid,size=left.split()
+ if mode not in ('100644','100755') or kind!='blob' or not name.startswith(prefix) or '..' in Path(name).parts:raise RuntimeError('I refuse a nonregular tracked verifier package.')
+ total+=int(size)
+ if total>64*1024**2 or len(listing)>512:raise RuntimeError('I refuse an excessive tracked verifier package.')
+ body=required(['git','show',head+':'+name])
+ if len(body)!=int(size):raise RuntimeError('I refuse changed Git source bytes.')
+ save('tracked/'+name,body)
+save('tracked/docs/RELEASE_DELIVERY_PLAN.json',plan_raw)
+historical=command(['python3','-B',str(archive/'verify.py'),'--repo',str(R),'--archive',str(archive),'--live'],timeout=900)
+save('historical-verifier.stdout.txt',historical.stdout);save('historical-verifier.stderr.txt',historical.stderr)
+if historical.returncode not in (0,1):raise RuntimeError('I require a completed historical verifier observation.')
+print(json.dumps(dict(stage='historical-verifier-terminal',exit_code=historical.returncode,tracked_files=len(listing))),flush=True)
+run=required(['gh','api','repos/jordanhubbard/nanolang/actions/runs/46828912086']);jobs=required(['gh','api','repos/jordanhubbard/nanolang/actions/runs/46828912086/jobs?per_page=100']);save('candidate-1319-original-run.json',run);save('candidate-1319-original-jobs.json',jobs)
+run=json.loads(run);jobs=json.loads(jobs)
+if len(jobs['jobs'])!=jobs['total_count'] or jobs['total_count']>=100:raise RuntimeError('I refuse incomplete original job metadata.')
+after={kind:capture(kind) for kind in ('issue','pr','counts')}
+for name,raw in after.items():save(name+'-after.json',raw)
+def stable(rows):return {x['number']:x for x in rows}
+if stable(issues)!=stable(json.loads(after['issue'])) or stable(prs)!=stable(json.loads(after['pr'])) or counts!=json.loads(after['counts'])['data']['repository']:raise RuntimeError('I refuse a mixed live readiness snapshot.')
+if required(['git','rev-parse','HEAD']).decode().strip()!=head or (R/'docs/RELEASE_DELIVERY_PLAN.json').read_bytes()!=plan_raw or (R/'docs/RELEASE_SCOPE_SUPPLEMENT.json').read_bytes()!=supp_raw:raise RuntimeError('I refuse changed source scope.')
+files={str(p.relative_to(rawroot)):dict(bytes=p.stat().st_size,sha256=sha(p.read_bytes())) for p in sorted(rawroot.rglob('*')) if p.is_file()}
+record=dict(kind='live_release_readiness_snapshot',started_at=started,completed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),subject_head=head,root=str(rawroot),private_raw_files=files,plan_sha256=sha(plan_raw),supplement_sha256=sha(supp_raw),source_sha256={n:sha((R/n).read_bytes()) for n in ('skills/releasing/check_scope.py','skills/releasing/lib/scope.py','skills/release-readiness/SKILL.md')},collector_sha256=sha(Path(__file__).read_bytes()),required_program_commitments=55,primary_by_delivery=plan['counts']['primary_by_delivery'],open_issues=len(issues),open_prs=len(prs),blocker_count=len(blocked),current_gate_exit=cli.returncode,historical_verifier_exit=historical.returncode,historical_failure_tail=historical.stderr.decode(errors='replace').splitlines()[-2:],historical_package_files=len(listing),items=classified,original_candidate_run=dict(id=run['id'],head_sha=run['head_sha'],status=run['status'],conclusion=run['conclusion'],jobs=[dict(id=x['id'],name=x['name'],status=x['status'],conclusion=x['conclusion']) for x in jobs['jobs']]),before_after_metadata_equal=True,scope_changed=False,issues_or_PRs_moved_or_closed=False,merges_performed=0,native_execution=False,workflow_installed=False,hosted_job_dispatched=False,release_accepted=False)
+(B/'readiness-refresh-snapshot.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k not in ('items','private_raw_files','source_sha256')}))

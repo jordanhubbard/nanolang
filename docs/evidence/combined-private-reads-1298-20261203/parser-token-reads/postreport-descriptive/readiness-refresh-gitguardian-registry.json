@@ -1,0 +1,25 @@
+{
+  "kind": "bounded_default_codex_MCP_registry_recheck",
+  "argv": [
+    "codex",
+    "mcp",
+    "list",
+    "--json"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 0.8030564590007998,
+  "json_list_observed": true,
+  "configured_server_count": 5,
+  "gitguardian_name_matches": 0,
+  "stdout_bytes": 2423,
+  "stdout_sha256": "c4f9580f3008af2900bb2f88c7ed606f3b49e9215058daa5e075c26857f45d9c",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "private_capture_prefix": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/readiness-gg-codex-registry-20261205T075859Z",
+  "configuration_values_exported": false,
+  "GitGuardian_authenticated_API_request_attempted": false,
+  "authentication_failure_demonstrated": false,
+  "security_accepted": false,
+  "provider_name_or_transport_matches": 0
+}

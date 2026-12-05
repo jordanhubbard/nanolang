@@ -1,0 +1,4921 @@
+{
+  "kind": "live_release_readiness_snapshot",
+  "started_at": "2026-12-05T07:49:13.296612+00:00",
+  "completed_at": "2026-12-05T07:49:37.812788+00:00",
+  "subject_head": "cb36b860c7c0c25b426ea045055ef00db90117e0",
+  "root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-readiness-20261205T074913Z",
+  "private_raw_files": {
+    "candidate-1319-original-jobs.json": {
+      "bytes": 21294,
+      "sha256": "3edd943d0c9304728d578e3934b902fea54e550bd1bffd28219f4fc3ddb29452"
+    },
+    "candidate-1319-original-run.json": {
+      "bytes": 12720,
+      "sha256": "6dd8bc6823d9251d6940bfdf6dc4c1d6feac6fd6983d8c24ea2f4b0233c9a81f"
+    },
+    "counts-after.json": {
+      "bytes": 86,
+      "sha256": "680b086869f5c0b5b0524a19e06111c54e9af449b29a0128a2d99a67c4d15138"
+    },
+    "counts-before.json": {
+      "bytes": 86,
+      "sha256": "680b086869f5c0b5b0524a19e06111c54e9af449b29a0128a2d99a67c4d15138"
+    },
+    "historical-verifier.stderr.txt": {
+      "bytes": 1225,
+      "sha256": "d26e9666a5656d241a81c2b4d52510bf58a24c112b5ffb70320464bdc7931d89"
+    },
+    "historical-verifier.stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "issue-after.json": {
+      "bytes": 479770,
+      "sha256": "e27427f4cee7f59eddd01c20a0f06d4bd4e85f5d4c5842e0477a476f15e7acc8"
+    },
+    "issue-before.json": {
+      "bytes": 479770,
+      "sha256": "e27427f4cee7f59eddd01c20a0f06d4bd4e85f5d4c5842e0477a476f15e7acc8"
+    },
+    "pr-after.json": {
+      "bytes": 328757,
+      "sha256": "c966afe9f97e7844309ad1c626b423050b2db031d644bdad32b2c1c09375f51c"
+    },
+    "pr-before.json": {
+      "bytes": 328757,
+      "sha256": "c966afe9f97e7844309ad1c626b423050b2db031d644bdad32b2c1c09375f51c"
+    },
+    "scope-cli.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scope-cli.stdout.txt": {
+      "bytes": 32934,
+      "sha256": "e8fcaf590392d87c8a10f9f27f121bd3c90aadc6e6d46fef98ed9a2299d29c9c"
+    },
+    "tracked/docs/RELEASE_DELIVERY_PLAN.json": {
+      "bytes": 136435,
+      "sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/README.md": {
+      "bytes": 5150,
+      "sha256": "2c39548f2b4b8260caa239e65361a8af736ff5eec485ee7ce9282cf55d5e670d"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/application-journal.jsonl": {
+      "bytes": 49104,
+      "sha256": "24361b4bf423967f2312b6493cf67a96ff73f40b9925e53d3d3e5d25a471172c"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/approved-plan.json": {
+      "bytes": 136435,
+      "sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/first-release-gates.stderr.gz": {
+      "bytes": 1585,
+      "sha256": "e92a06aac1fe9461fcfef1660b6883373969cb9736495559fc12c73c9d626edd"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/first-release-gates.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/live-scope.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/live-scope.stdout": {
+      "bytes": 27803,
+      "sha256": "36954f5695643d362d95986573a03a1b8e6771e72b302cfebb2ab08ab77e8262"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/manifest.json": {
+      "bytes": 5086,
+      "sha256": "409586514d0a2c4894ce9f5ebfefeb37ba3ac21cb3a28014725e4596e58db9ca"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/old-vs-current-controls.json": {
+      "bytes": 1998,
+      "sha256": "f14ec38bc7856dd4d5fc3893e7449d2bed03310ea4473d437c9c419efaebf9e8"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/original-audit-manifest.json": {
+      "bytes": 7375,
+      "sha256": "9963732e400111741d75a6e4f3cc8591150ba0f1b0261e4e9c56127ef82f49f3"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/product-inputs.json": {
+      "bytes": 1758,
+      "sha256": "f132e825e88c60781d748128f44a5a2800a70b2decfb5fd71a20a077a843a656"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/release-control-inputs/scripts/release.sh.gz": {
+      "bytes": 4850,
+      "sha256": "2c5771a75a8b3de5fed68551cf0726540fb859674cd5280b5b830cdfb145d734"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/release-control-inputs/skills/releasing/check_scope.py": {
+      "bytes": 1523,
+      "sha256": "76cb35d9a4833bde0a7cc93b1108ac896166abccd58ae594c49a9aa0eedd62b7"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/release-control-inputs/skills/releasing/lib/scope.py": {
+      "bytes": 6305,
+      "sha256": "678e7d9f167024b6d0ec8ca84785f375a17de8c77109ec6d75e94305d25a5fa7"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/release-control-inputs/tests/test_release_gates.py.txt": {
+      "bytes": 17029,
+      "sha256": "4996ccbfc75d61461caeb18c2032ec7c64276c3b2ce6a8b9dd7202a94ed65fe6"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/release-gates.stderr": {
+      "bytes": 4082,
+      "sha256": "74b89fec49dce13d52743d96ef06400ef89bf0d418579b8d8b32d6c3ce9cdc74"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/release-gates.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/issues-after.json": {
+      "bytes": 358195,
+      "sha256": "4cb01598f7d340e8ae738c2444b77ccbfa83b145dfe977bbdbded4243a9e003a"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/issues-before.json": {
+      "bytes": 281459,
+      "sha256": "8e1870ffc106a2f6d01b948f0672cb91e88d4efd16a361fb6879671b559f3b76"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-after.json": {
+      "bytes": 10264,
+      "sha256": "057af0f9be02141caab66efa10620877e255bf7a1c8153550a5cf22256517907"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-before.json": {
+      "bytes": 4620,
+      "sha256": "9411d06a87331ff971012fc57715a2c9016c161caff4d611e5cfd239114f48f9"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-configured.json": {
+      "bytes": 8238,
+      "sha256": "81c9c1680b258ec0cf78eff7b96b7060f6e89940415f09b377801eb40b3871b2"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/new-future-parent.json": {
+      "bytes": 2229,
+      "sha256": "ef88cc6d26671658172aa73fc06e524ff8a95c670e28fabea8f5434f5cb687ce"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/new-gate-issue.json": {
+      "bytes": 2139,
+      "sha256": "9b76ab3264baf8c05c4b18a587627b97ec07c3a6fe50d27e2414f6c809430b32"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/new-handoff-issue.json": {
+      "bytes": 2107,
+      "sha256": "67bf81890a0eef00431c1e934c85b08769cae748ad19e0ccc353335bfcdbf159"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/parent-before.json": {
+      "bytes": 2082,
+      "sha256": "f679d5dc10b3926a197d07e25fd4108d239a0a5f304232f5180a0be749c45557"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1040.json": {
+      "bytes": 8732,
+      "sha256": "360d17254e2633f1511dfb565c434130627ec3c291bce5a236a535674d7b1970"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1052.json": {
+      "bytes": 4395,
+      "sha256": "2b3ecc2ae001a3b10ca2300199c4d6a97d99f101a817cba7db3578805a9dab6c"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1143.json": {
+      "bytes": 3033,
+      "sha256": "9d0827af633f693195930c0d38939e0f88d1364d91fdb8d2fa33afc0ddc3bd5d"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1144.json": {
+      "bytes": 19934,
+      "sha256": "6dd9f4a39f2d36fc271b155b1cabd496341b2e707def2ac2046fca763df31781"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1168.json": {
+      "bytes": 14856,
+      "sha256": "db42e226eba65b4b0d996ca6989d36e8488151ded85aa2d85f1161d7735690b2"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/prs-after.json": {
+      "bytes": 88201,
+      "sha256": "6229b60e729a44558c3fd3871ca92bf030e4746c1e2246cce82f606500d0cab0"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/snapshots/prs-before.json": {
+      "bytes": 75737,
+      "sha256": "1c9000fff43e7cf66122a0eb0eff22e6c696a7444f5844b4801492323bc81d2d"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/tracking-requests.json": {
+      "bytes": 124414,
+      "sha256": "898a7e09cdeda25b839f671315534a39d1b599ee30b1325e065009924d980fde"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/validation.json": {
+      "bytes": 670,
+      "sha256": "37a7ede5b5e57f66b5fddfc52135be13bcbe27bf3c8e2fafab1ccdce535da6b5"
+    },
+    "tracked/docs/evidence/delivery-split-20261128/verify.py": {
+      "bytes": 13905,
+      "sha256": "fd3e16409690da2bedb5ded5d909f551e75308674720808ac8379289b58b5a29"
+    }
+  },
+  "plan_sha256": "989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f",
+  "supplement_sha256": "152140a45e59a0b8cfd48892eaa51bdd77a0474883e9a7635def516c73d63e5f",
+  "source_sha256": {
+    "skills/releasing/check_scope.py": "58ab9b941d46c460c0f7bc4968cd865558caaa19e3c8caea5fd07a5f8f3db31a",
+    "skills/releasing/lib/scope.py": "5026801eb39de13c5336d4d022f69392c3d46824490bb270ba645f3a311f7aac",
+    "skills/release-readiness/SKILL.md": "f4772a6be2826185d7d4fd9b1d3ebedfd55779ec56569d695e281fc29e80ad37"
+  },
+  "collector_sha256": "638731e1b812183d8b155b063df8fa27418d3ce46ae461eb746a9e4923b24ff2",
+  "required_program_commitments": 55,
+  "primary_by_delivery": {
+    "Native lifecycle infrastructure": 1,
+    "v5.1.0": 33,
+    "v5.2.0": 20,
+    "v5.3.0": 1
+  },
+  "open_issues": 146,
+  "open_prs": 44,
+  "blocker_count": 171,
+  "current_gate_exit": 1,
+  "historical_verifier_exit": 1,
+  "historical_failure_tail": [
+    "           ^^^^^^^^^^^",
+    "AssertionError: ('I require release-scope review of newly opened/unregistered work.', [('issue', 1332), ('issue', 1322), ('issue', 1318), ('issue', 1306), ('issue', 1303), ('issue', 1298), ('issue', 1295), ('issue', 1293), ('issue', 1287), ('issue', 1286), ('pr', 1344), ('pr', 1338), ('pr', 1336), ('pr', 1331), ('pr', 1330), ('pr', 1329), ('pr', 1328), ('pr', 1325), ('pr', 1324), ('pr', 1323), ('pr', 1319), ('pr', 1317), ('pr', 1315), ('pr', 1314), ('pr', 1313), ('pr', 1312), ('pr', 1311), ('pr', 1310), ('pr', 1309), ('pr', 1308), ('pr', 1307), ('pr', 1305), ('pr', 1304), ('pr', 1302), ('pr', 1301), ('pr', 1300), ('pr', 1299), ('pr', 1297)])"
+  ],
+  "historical_package_files": 36,
+  "items": [
+    {
+      "kind": "issue",
+      "number": 1332,
+      "title": "Preserve my SDK memcpy macro around the packed-copy test interposer",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1332",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "fb16cb5a36b865fa65bdef950e7cb2b01c34de0e23ad8545af2853465420ff58",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it."
+    },
+    {
+      "kind": "issue",
+      "number": 1322,
+      "title": "Preserve my compound list calls through checking, shadows and VM lowering",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1322",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "8331203dc4f668461da230e54688dd7d22ef0c583809f546edde42cc1b74013e",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1318,
+      "title": "Preserve a preselected POSIX feature macro in my interpreter IO test build",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1318",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "5069ba836fdccc95df6ab061b95c8144f7d2b42588842a77f48cd1dc76694549",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1306,
+      "title": "Verify and bound my signed C-string substring lengths",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1306",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "9a440815c4120d83dbb059c387d04718abe2a34495a17e00af4821748ffac167",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1303,
+      "title": "Reconcile my source array bounds panic with raw missing-read lowering",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1303",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ed65daa0a43b23f9da9e74a6ba389f4ad8c5b509e09d80b7292b337844e944b1",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1298,
+      "title": "Keep my native shadow-emitter setup within the original deadline",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1298",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "eb8db5497c5a060167634632989fb850b014758139ee96f8cd1077677868d58c",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it."
+    },
+    {
+      "kind": "issue",
+      "number": 1295,
+      "title": "Retire my constructor-owned local interpreter HashMaps",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1295",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "4ce735ef4a48890066ba16a7ca3b018326a62c3f3878330d65064a84de3ce85c",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1293,
+      "title": "Harden my optional debugger observer before future reuse",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1293",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "cc7a4e9b18341461e54fe8245af58aa00f0fc085988b5f0de99a6c18f0f122f6",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it."
+    },
+    {
+      "kind": "issue",
+      "number": 1287,
+      "title": "Reduce my trusted AST export and execution correspondence boundary",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1287",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "4c57a68a85a379dda410468dfc81b3a44d38454255610c161795107d503d2aa2",
+      "blocked": false,
+      "reason": "I retain the exact reviewed non-gate boundary."
+    },
+    {
+      "kind": "issue",
+      "number": 1286,
+      "title": "State and prove my model-to-machine integer correspondence",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1286",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "5b839a276a741fabe7085abb51f4016e5d62689ea8f243ed21310b77497ccf62",
+      "blocked": false,
+      "reason": "I retain the exact reviewed non-gate boundary."
+    },
+    {
+      "kind": "issue",
+      "number": 1280,
+      "title": "Define my final release-root publication handoff without early closure",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1280",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "5437c2f584902cd818b6cbf38149181896c78ea7c2564c7926852e7286a3a08c",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1278,
+      "title": "5.2: complete broader ownership, reconstruction and service acceptance",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1278",
+      "milestone": "v5.2.0",
+      "labels": [],
+      "body_sha256": "227a94566069e28a2f7fd3785fa41c98d9e7aca4ac01418394a575eebbc1fa0b",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1266,
+      "title": "Retire ephemeral static-array arguments in legacy interpreter shadows",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1266",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "6765276750f67211e6184e232ed895bde0d62aeca9286c51c40e9b4b5151a414",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1263,
+      "title": "Localize aggregate string-to-optional storage refusal in symbol-prefix fixture",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1263",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "79625ee8a699b10df28b00606bd3564d1b82dfaa0938d4176006b169f6750f20",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1262,
+      "title": "Localize my affine scalar-array write refusals across compiler producers",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1262",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "14f022682037ed2e6d6d0f1fc47aa1f13dac07704b271b1b5dca95309929f05f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1259,
+      "title": "Localize BOOL_NOT type failure in affine local-transfer VM shadows",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1259",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "f1829c52657e850f0c1ced950b99d53214e496c753830730fb2a655f9a528a92",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1257,
+      "title": "Restore imported-owner and recursive generic values in the legacy C-seed native route",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1257",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "cba9944d56eac631170280fb0edf6649a823280a360c881d6208bcc28c2239a7",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1256,
+      "title": "Localize native record-array literal refusal in a VM-valid typechecker fixture",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1256",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "a81a1542cf97e09c96245aba4100d2e27ec4704ec7c9761010207284fb1dab26",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1254,
+      "title": "Preserve legal C-keyword local names in C-seed native emission",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1254",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ff564fe22ee54d5bc9316a2a638c7217f604a903b8263156a965466039372834",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1252,
+      "title": "Reject invalid hash-cache file sizes before sanitizer allocation",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1252",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "244f550342c545c02d0b866e9e07c253c8b6a8604b51b4b6d8c14cb9efa193c9",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1251,
+      "title": "Retire owned NanoVirt extern lookup names after code generation",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1251",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "9fc70beddaf74e0e661a4c5f78cb7853b9374c2023dbc3c9eed3ff7d7d7cedc2",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1250,
+      "title": "Audit service completion clocks after child reaping",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1250",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "85261152188cb9c5ecb5a6c2e98d350e3e60bcca116f108ba6426a525b6a76d8",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1249,
+      "title": "Reject late shadow completion after parent polling delay",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1249",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "307a3a5f6e48e1f23d5f5f13a03a291833d46d79d3fe8567f0186df633031855",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1248,
+      "title": "Preserve private record-list C type identity in module objects",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1248",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "75e794184956e398699edcb82f9ea68cee5ad409262a4cc618c8d53b77b717d8",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1247,
+      "title": "Localize Darwin compiler-source timeout before shadow supervision",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1247",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "d20c8d4d5e3bad618bb72b78d7e483c5808e9b6bffe718a7afcfaa1b9ec6683f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1234,
+      "title": "Recover missing qualification provider objects and retain new inputs outside /tmp",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1234",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "079f43f450e5fedcdc325a01c2073b2787827220e738401e8b5fd377ba8a2ab5",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1229,
+      "title": "Diagnose compiler-source shadow terminal refusal after 1306 completed cases",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1229",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "7112f69a956a74245168541ad0e9939da81e26151786f60ffafa2456b56cc943",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1228,
+      "title": "Retain checked nominal annotations on live REPL bindings",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1228",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "6eb1814cee2a928c2428543f4feef75b4ae34a70b659a4df96b82cc22dc0247d",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1227,
+      "title": "Withdraw rejected REPL declaration and import publications",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1227",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "1a9ca80e052f395880b25fda3c7efccabddaf99b545b512c76b0d58f18383aee",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1217,
+      "title": "Preserve interpreter STRING operands across sibling binding mutation",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1217",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "66900e30542c155ecc1517a0f38a2bbc0246d9ef3ccb012f614c26ba108a76ee",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1213,
+      "title": "Retire explicitly owned interpreter STRING temporaries before GC shutdown",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1213",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "3e9e62661928cb5438933f117b7ec82ddfb903e557759efbf5d88fc50d59dfc7",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1211,
+      "title": "Preserve typed-list record roots across owning binding replacement",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1211",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "44d6c5594d0ee82496e52da4e21bf00a782c8b36d6581af3b1b45ce8b9ecc787",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1209,
+      "title": "Restore documented standalone interpreter tracing and automatic shadows",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1209",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "62b389e9141c276815404afcc3ed25afd071a448837fbe8a709b0e15b69f5d12",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1205,
+      "title": "Restore strict standalone REPL build before callable display/load/reload qualification",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1205",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0b15079f784598e8020769342f6e52efa5d72da226bfd5511fcd5c58a2f1642e",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1204,
+      "title": "Preserve nested-array record results across empty-return branches",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1204",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0d0ec5b0222873d198a187334f910977ae2eb9647a5ffa5d5969b36c730e61ec",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1203,
+      "title": "Reject validation-only union sentinel before public query publication",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1203",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "625937d98ce9babe4cae6665839bf5e84acba11341b15f8315cfdadcb9f914ab",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1199,
+      "title": "Retain declared collection results through standard-root re-exports",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1199",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "8ceee5b18eae6eb2dca0c7878541f2505be96adbc8e48f096516f9ed274faeb3",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1198,
+      "title": "Qualify GCC13 ThreadSanitizer entry on Linux ARM64 without weakening native gates",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1198",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "c1502a651ab12c2adb6ad290e47b161d682a4e0237291f179a728095c32a5f09",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1197,
+      "title": "Reject distinct named opaque handles in record fields before publication",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1197",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "e4304d8f215a0188e1164357ecd0e59a9ce75c163459f52474f23749d94d1071",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1195,
+      "title": "Relocate owner-controlled puck worktrees with verified evidence and runtime continuity",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1195",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "73b20ba8d0ce11aab8bd98ea4b00d3f87c6282a745feb2bfc7a5fc1b10f7feb9",
+      "blocked": false,
+      "reason": "I retain the exact reviewed non-gate boundary."
+    },
+    {
+      "kind": "issue",
+      "number": 1194,
+      "title": "Preserve zero opaque construction in canonical C AOT",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1194",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "43b0a7e28f162fe392ec5cfa4924ae8d7d2c063dd06be7ad96d7f92b087539f5",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1193,
+      "title": "Match non-scalar CAST_STRING native results to the VM empty-text contract",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1193",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "c554bc3bdfa500776946b0a71bd0144fc3d40eeb72b58a727fe063a76ffda061",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1192,
+      "title": "Check StringBuilder handle kind and liveness before source-family admission",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1192",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "fbdb27b47f21c81789036203a855fe7bc80b862d5a97531d605bd64546c9caa3",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1190,
+      "title": "Export complete instrumented checkpoints within the existing manifest bound",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1190",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "b87a2127378bebed41e1ae94ab9f9f6c8b8dce240d7b49128bfb92c86c464668",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1189,
+      "title": "Keep regex replacement growth within the original input bounds",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1189",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ecf9066de843e0bfa1fa06103fc37e226e0956394571b76ab977d7a8df4382f6",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1188,
+      "title": "Retain explicit root-module introspection facts before source flattening",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1188",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "220e3f05b4f6f843cc79298bfef1f52da84108a7ae1b094835f2bb77d1321a3a",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1187,
+      "title": "Resolve canonical regex C-AOT exact builtin ABI refusal",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1187",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "b53964afd640cc63ecd208af8a7c2731b2ebbf9e36fbda26f0050ad299f56097",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1186,
+      "title": "Preserve exact builtin HashMap joins through contextual value checking",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1186",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "d0dab723ddc8b43a99069bf689d334e065084c3c341ac996d8fc5e8e09cf4d8f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1185,
+      "title": "Build CI capture objects with the caller\u2019s declared Clang compiler",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1185",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "adcc3fe768ebde01fc027326b8068f9580a3de571203008b46ef4b46e50c54cf",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1184,
+      "title": "Reject nonfunction lexical bindings in the pure source call checker",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1184",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "c46c2ae90e3028fd6155685e915f4a9fc470ec8f8aae64ad2afb41f6ec78445f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1183,
+      "title": "Bound NanoVirt emission parameter metadata to its function scope",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1183",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0085adf4042dc0184cf8b972f5925f5c06be123e112f8fc72e28a33ca54d6be9",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1182,
+      "title": "Verify immutable CI images through OCI index and manifest hash edges",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1182",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "4c7be9e02fb87c811baa26075c504abce1249fdbe7b781057e50e6f5ddcb2a39",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1181,
+      "title": "Retain own C headers while compiling SDL module NanoLang implementations",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1181",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "96f109c77c8b99472efa55941a8f6b466fe5a8940e05dcd5935740cc8082ed02",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1179,
+      "title": "Reject distinct nominal record values at ordinary array_set source boundaries",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1179",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "b7dc8cd7fc391dd3b9e94ce7024e792d6871994199f2b4ff2a5f5ed0737dda61",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1178,
+      "title": "Isolate user-guide PR validation concurrency during cooperative work",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1178",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ff6ee4d35fb2f48cea27c30ee93eb82252e1a4990f18724d5fe4e388ac6a638d",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1171,
+      "title": "Retain and diagnose hosted user-guide compiler-input capture refusal",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1171",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "238f233e3591b903a1a9273a3f9de95844f65644b4884de1c6a4139167045ad1",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1166,
+      "title": "Diagnose public ARRAY allocation-prefix runtime exceeding its guest deadline",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1166",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0dd9d06bebda325b0e4ef4125cbdda505469fadc701bcfd9f35d31c23341ac37",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1159,
+      "title": "Qualify Ubuntu Clang 21.1.8 retained assembler capture",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1159",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0bd1dd8eeac928a9b26c9b5d46d71982300a5cb7a46eb4b58f5ff51af6062c39",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1158,
+      "title": "Preserve selected-driver response-file backslash semantics",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1158",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "d76d4925b44be24ddd727e1895470d206b1d9b626b985fc35cd653ed12572e67",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1157,
+      "title": "Qualify GNU assembler 2.46 retained source capture",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1157",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "2a320ad87cbf6c03d5f3621f5838fbbc93fee610e10649a3cf7686c9eed9cfab",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1156,
+      "title": "Set evaluator feature macros before system headers",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1156",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "56f777db3819c491e9df626695b520f8bc52a6d9234df9df5d29b55106970c09",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1154,
+      "title": "Preserve tagged scalar record-field joins after typed array reads",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1154",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "966e521153c44ff55663f12ecbc4bd62846bb45fae9ff113538d8370b5e711c9",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1153,
+      "title": "Reject distinct nominal record returns before artifact publication",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1153",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "065a7af09703d4a778e0a560bb196a0498c78872178f04ea2e3e237a3e6077ee",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1149,
+      "title": "Account for effect metadata and original evaluator sanitizer leaks",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1149",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "f4f6e3f3704d4e06b599820a9ca8a574ef24cc70950e726fe015073c8dfe6a25",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1148,
+      "title": "Retain accepted byte-to-integer joins through native array writes",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1148",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "4bb2a98e484247f467c91115a665970c925a9f34a77124b4cd509fb10c74559d",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1147,
+      "title": "Preserve callee global bindings across caller-local shadowing",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1147",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "5b0177fae84749c459da8ab827235003e6aa7ace22b74e8bdcbbed1465bc4fe2",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1146,
+      "title": "Reject distinct nominal record arguments before direct-call publication",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1146",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "67c2828fe32cd85bb8ebeacf4d27a451ca5772b33a3306b210a012e106ff1c93",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1145,
+      "title": "Bind nominal annotations in the declared module namespace",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1145",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "8db8296c51bd1dad185e6446d91f8a0238d9c86f90789553040b33ee3f0f4838",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1142,
+      "title": "5.3: implement my NanoISA-to-C translator in pure NanoLang",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1142",
+      "milestone": "v5.3.0",
+      "labels": [],
+      "body_sha256": "53e0bf9830ed64f1b60b2e563f6de6ae8c6b9ab8a0a0681a720cb8ccc0daaf33",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1140,
+      "title": "Account for scalar first-class call allocations in the C interpreter",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1140",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "5551ec98d36ac0da14a59a7f34397ffe522dec166f1be4db9a61d03a0120ee64",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1139,
+      "title": "Release owned call-frame type metadata during interpreter cleanup",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1139",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "440274aa251f5bba99ddd9934de7fc2b1c0fc2df42cca8b3543db0b6739acbe1",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1133,
+      "title": "Use the actual DynArray C types in native artifact adapters",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1133",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "76a7bff694909739796e54eaba421029cfd28b16237905af9559aa79e40b6e46",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1127,
+      "title": "Preserve C-backed opaque collection wrappers through source routes",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1127",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "a4a1b7f6da5f5195d900e8c72a29cb9b8f1cb556b4602f75c5c396acdb943dd5",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1123,
+      "title": "Retain existing grouped union or-patterns through source routes",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1123",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "602c45ec5d8a9f8076aa50317719a04948ddbbdd26955af89981d83271a66415",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1121,
+      "title": "Refuse managed allocation when pointer-registry allocation fails",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1121",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "cef69fd89708450d8daddc57d6d420d88aeb9fe46eecb8ce59f9a2528202ace0",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1119,
+      "title": "Remove released owners from the GC registry during shutdown",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1119",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ad159598b9ee69f608428278ee802b44eb49b9da1d1af311f80b1f350bed1c12",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1118,
+      "title": "Reject overflowing GC allocation sizes before allocating",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1118",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "510fa428b878250cc947f8a294ec96e161fdc9c61f77d3f75c9b567a9cf215fe",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1117,
+      "title": "Retain existing scalar async and await contracts in source routes",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1117",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "02a999e2b247f368731c79bdc56d0add9c671e6a7ddca6d49614d831e5670f70",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1116,
+      "title": "Account for C-interpreter record carriers across function frames",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1116",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "afce928881691f8b353a042f1ce651ff10a1de0584cea0f402ddae74774a3c24",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1114,
+      "title": "Restore length-aware bstring identity and execution through original source routes",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1114",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "3eaacf8ed09d361a39548dd99cc793c72a2ea6bd8c07a016f22dfe6167c7f9ed",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1113,
+      "title": "Preserve existing environment mutation contracts through source and native routes",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1113",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "802146fb4ac73a799006fed0a8f443c69ff622833bfc2278987c9b335d82a778",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1110,
+      "title": "Preserve existing byte-string conversion contracts through source and native routes",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1110",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "f36410019bdda4fa18e2bfa17ec3f6f2b5eb9e7017847ef7276fb7b6104f4c05",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1109,
+      "title": "Retain existing array_sort element identity and native semantics in source routes",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1109",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ae2fc92cd752b208cb2468444b8059a31fa6ff01f0d4ecd15b3706a9c19dd0d2",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1108,
+      "title": "Retain existing standalone bang token spelling in source lexer",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1108",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "2b9cdfcba6770202f456f9d71c3aa9405ab538bf56f27dd5315ece5a2d207c02",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1107,
+      "title": "Preserve existing uppercase condition and statement-block parsing in source frontend",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1107",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "941bd0d337d4288ff3063b49a938be83f78c1f316a83b141bafecbfb52ed59d8",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1106,
+      "title": "Complete existing string stdlib contracts through source NanoISA and native C",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1106",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ef8423081d4ab370b2bab2df4ccf7ba9b5a52070ec020019fa25a37cbf0d4fa0",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1105,
+      "title": "Retain existing U8 and INT scalar arithmetic promotion in source NanoISA",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1105",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "f712c1d242778325d31ad9e215c4ddc06571219b9da1c2cb232b23ab07dc88ad",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1104,
+      "title": "Retain directed U8-to-INT conversion at typed source call boundaries",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1104",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "25cdbe00fe074adb4554c285bae8a7fcecf47ec12f1407080589451dd61ef124",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1103,
+      "title": "Retain exact character builtin contracts through source NanoISA and native C",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1103",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "11b70d77f80b42c483a167559dfb77f93bd3b2c6e1759dd3b6e032050baba9cb",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1102,
+      "title": "Normalize the existing bare byte type alias to u8 in the source frontend",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1102",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "728c7c60b57018caf5bed0f568e5f36cf266ec4cbea65d9bcf6fc726bd040242",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1101,
+      "title": "Retain declared nominal context for anonymous record literals",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1101",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "47f90ba340aa5bd48a0f3ebcb31c07c05f5547677c6c46aa88fa43c3ef2cbab0",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1100,
+      "title": "Share the existing reserved function-definition policy across source frontends",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1100",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "717ce00eaf22c3c659925e601f4bfa6adc81728c84c5ad7467d4a1603f919ee4",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1099,
+      "title": "Retain void print results in legacy par-let stack accounting",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1099",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "78b89b090d300be8279a2da602f89974c08293f653fca38002a27f2e88d1e049",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1098,
+      "title": "Parse the existing bare opaque type token in self-hosted signatures",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1098",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ba4d76bcdd753d4cae0b599a1a371cbb6cc3205b1fe86669817a460f0fae7a6f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1097,
+      "title": "Complete runtime format source lowering and native acceptance",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1097",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0fd727dc47fd441eb6fefe082603749cc5222f04612a5c77a0a219c505f7fb03",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1096,
+      "title": "Retain typed dynamic array pop and removal through the self-hosted producer",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1096",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "cdd4f1eb77770b095f07edf7f53dfc796e38e8c53f3f16064060b708d8631934",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1095,
+      "title": "Retain cast_float result and inline identity through the self-hosted producer",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1095",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "2a3f77f99ee3dd2edeb6e58ad01d0b833fc150a3e1442bf9cc276f45d66e66d2",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1094,
+      "title": "Complete typed array arithmetic through source NanoISA and native C",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1094",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "b847c45709a20be184e139106ece335b8e8fde1b0c34d91f51fcadd26fe51220",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1093,
+      "title": "Preserve typed array reverse and first-match search through self-hosted NanoISA",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1093",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "63b97f0603aea1f78c396402174d6fdb3a1705b4d9750cf0947fe9d01838733f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1092,
+      "title": "Retain exact scalar math host contracts through both NanoISA frontends and C AOT",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1092",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "8bc358dd66afffe3416a655c5ae39e42c0bc0ed0d8b64df990d884e5226fd9bb",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1091,
+      "title": "Preserve typed numeric min/max selection in the self-hosted NanoISA producer",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1091",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "7835545015368fb2e96a64c81ab1691bd6bf2c99e4833ec366f1584c79d4dbc4",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1090,
+      "title": "Retain empty record-array storage in concrete generic union contexts",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1090",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "397fbb4c0959e1eacb85a6e34a77a42ec5052daa1e8358898c2bc5aa5f4bda8b",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1089,
+      "title": "Legacy C-native compatibility: retain returned lexical captures",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1089",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "58ae8666bc68ac1dae8a5b801d30f08e3cdf9ee1dc9e09f010c8d7c62ab4a376",
+      "blocked": false,
+      "reason": "I retain the exact reviewed non-gate boundary."
+    },
+    {
+      "kind": "issue",
+      "number": 1088,
+      "title": "Execute CLI test contracts and isolate comprehensive runner outputs",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1088",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "5a25879ac4821eb4574698198e9df4f3abebe7b23f8aecef76cd877b98030881",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1087,
+      "title": "Bound the instrumented VM test runner frame without weakening fixture coverage",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1087",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "27cb852df8005bb415ce8b48b7c16573878cc77a935240c640f3dc7b4a5285a7",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1086,
+      "title": "Sequence computed C callees and argument evaluation before invocation",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1086",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "47c54eb231f6c02f7a373220dfa313942feb6950b02faed6a3964e1425c520b9",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1085,
+      "title": "Bound C shadow interpreter argument storage beyond sixteen valid arguments",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1085",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "3944c722d78ee1e5718398e16bc2b8e7d1f4e1a2060bd234a6ecc140ced8e941",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1084,
+      "title": "Retain cached builtin STRING operand contracts in the C source checker",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1084",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "24dad077497ba1d31845a7ab2988828c48f166a282f0d8bcaffbe24669ed7a4b",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1083,
+      "title": "Complete map constructor, enumeration and clear parity across source, VM and C AOT",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1083",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "14ca2e1528216fa6d3c5980934b068cf42a10f48071a991766bd23bad2c5bcb8",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1082,
+      "title": "Preserve source whole-float string conversion through both NanoISA producers",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1082",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "778de7a12254ce0552a021437ced4aed76c831c141126e27be3484301fcdfa45",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1081,
+      "title": "Classify and repair 64 nonblocking JUnit failures on the 5.1 integration tree",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1081",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "3636ba7fd082f6702c9a5838d30b513cf5c7388058be93ae28c534bdec0d51b5",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1077,
+      "title": "Stage 1 bootstrap republishes file_product host generation during long-path qualification",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1077",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "871e52a8ae08178bbb8f12802845360abf2db4b3706c478854a1845d44eda953",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1076,
+      "title": "Resolve 234 GitGuardian findings in the combined 5.1 integration history",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1076",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "f5d5c054bd120f26f2086a39cddcac3e7842774bb300825ebcdc412204baf87f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1065,
+      "title": "Tests hard-code compile timeouts that fail under load; 6 test-units members time out on a busy machine",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1065",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "bc85cce3ce8764f6f3593b6da96dc2a9a18f1fbafc019092a31e39b5525d761f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1061,
+      "title": "nvm2c rejects scalar union match joins; generic-union tests also hold stale refusal expectations",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1061",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "dda4a4a858c34109f0b5fb56eccdd3dcb96f069e5f26e842c868f4739c168f64",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1056,
+      "title": "Retained execution aborts intermittently: root device identity flips between the Data volume and the sealed snapshot",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1056",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "a9710b784de4c8316094a8dcf7ef99e7753123f2ce1462deacd73dd5af5e43c7",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1055,
+      "title": "nanoisa stage1 bootstrap fails when the work tree path is long (161 characters)",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1055",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0285ce92ed2b23a46eefb7ca6fa08d0efad7cd1aaf708884172d34814d2fd8ff",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1054,
+      "title": "Retained suite run 1: 112 of 483 cases fail in the retained environment; lifecycle authority changed mid-run",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1054",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "a0f18e8cda86dce5c13bbdb4dfb0f0f2ed5e7bf949adb1d37ff9abd7b8035c37",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1053,
+      "title": "Restore blocking Memory Sanitizers after the 5.1 pipeline runs end to end",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1053",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "d6e4e95641c627dfd029da1dbc6d09690f78a1008f4c118d8f162039830949dc",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1051,
+      "title": "Merge ruleset does not require the 5.1 qualification, sanitizer or fast-gate jobs",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1051",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "66fbb7908652c962696d286e63c46706cc614a873f0971bab12a2b95ed35843b",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1050,
+      "title": "Self-hosted compile time budgets are guesses: measure and set CMD_TIMEOUT from data",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1050",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "dc6e752c5eebfa111e06e84a7bc475eaf74ff9edc9554b92cd2ddda67e6e4196",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1049,
+      "title": "Restore blocking xcode-27 qualification legs: root-cause the remaining failures",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1049",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "8bb74e24fe8ec4246a4d1e6b55542ac27c253b4417065ae1f09aae15c205181b",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1048,
+      "title": "Hosted CI infrastructure failures (apt mirror, snapshot image, runner loss) are indistinguishable from test failures",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1048",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "9736cb65f08d1846aeeb51f7d29b50129a1c8894699818ba87270892834acaa9",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1046,
+      "title": "make check-fast misses GCC -Werror cases that hosted CI reports (union flag, test sources, fortify flags)",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1046",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "1a3cd019d2913b0f0354104dd56b5d8202a1266d2357654bbece43fefdfb3812",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1044,
+      "title": "Retained test action fidelity: make test equivalence, timeouts and acceptance-policy review",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1044",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "6b53d087c992556989f52aa2d71e21a528c0ff473ab2471875ae8bef2bd7e930",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1043,
+      "title": "Release policy cannot bind src/version.h and its gate is weaker than the 5.1 gates",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1043",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "4688cea135c3ad9f2d33928b7c1856b171ac9e2c2bc406714e8e4688bacfcd93",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1042,
+      "title": "Retained planning has no native-unit model; nanolang scripts carry it with heavy manifest churn",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1042",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "4dedd6f5f690b72466d715d26b722881d85bfba7488268fc5c69c9986da386b4",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1041,
+      "title": "Retained execution rejects script tools: no verified host-toolchain model on Darwin",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1041",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "5ebdfeb01e3a8cf3919411d41eaa08689d8a65449eafd7f689148692674db983",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1039,
+      "title": "Qualify my Literate AI native lifecycle as independent infrastructure",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1039",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "4af39fb468d87c17906b99e72e3018373d9aec42d3192d59a530eb56f8858749",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 1037,
+      "title": "Use the native build budget for string-retention sanitized compilation",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1037",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "11381571dd181c313dbbaec5b2edb7412befe54bccdcd132b21b5ddc40ff6aa4",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1036,
+      "title": "Bound disassembly round-trip fixture writes under sanitizer GCC",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1036",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "7b861596579154de2c2cc2774072e7afd0ac5fcb07024ea799fc0de729e35907",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1004,
+      "title": "Carry contextual computed-u8 conversion through selfhosted producers",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1004",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0239640b4d2c8b397c731be473a4d6796f60f099bf38eeb78ed2717557c1269a",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1003,
+      "title": "Restore large scalar reconstruction without excess literal locals",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1003",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "84730bf8967c519f3a4658d73e15b792f9d92fd0997c2f4b7510707fef653dea",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 1001,
+      "title": "5.2: complete my imported and composite ordinary-record authority",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/1001",
+      "milestone": "v5.2.0",
+      "labels": [],
+      "body_sha256": "c789501a3cc6a0a5be0bf73289590682e506e4aa9de70c8f93813dc8e684a8ca",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 999,
+      "title": "5.2: complete my required structured reconstruction coverage",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/999",
+      "milestone": "v5.2.0",
+      "labels": [],
+      "body_sha256": "6f2ccb325298340a1c219af4c8f62f7dc74ad152eb1d4054bcd1fefe7f180e30",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 998,
+      "title": "5.2: complete my remaining frontend fact metadata",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/998",
+      "milestone": "v5.2.0",
+      "labels": [],
+      "body_sha256": "8c52230748aebb16c7d210573538054f3edffaa1013f6857b319e8ba4e6c2e7a",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 990,
+      "title": "5.2: complete my broader Socket bindings and network acceptance",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/990",
+      "milestone": "v5.2.0",
+      "labels": [],
+      "body_sha256": "5cf04bb33f3c570da9f535107227c529d052d5e5cb81694d4b4987b991c57a53",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination."
+    },
+    {
+      "kind": "issue",
+      "number": 987,
+      "title": "Carry ordinary and resource records together through self-hosted NanoISA lowering",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/987",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ede076b6d1b4f04849bc5a3fd033f8573acb3132951b3671ebd21132d4157c95",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 986,
+      "title": "Bind public imported globals by module identity across all compiler producers",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/986",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "af7e1af481741ce01f4a33095918e2ec54993dd53570fcf944b3f2e6f07e1dce",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 985,
+      "title": "Carry imported C-header integer constants through both self-hosted stages",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/985",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "3160940b0dd0c992bbbaeef4d06efbfeb09125fe763184752f526c07fc69463f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 982,
+      "title": "Repair GCC source admission and portable sanitizer harnesses for 5.1",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/982",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ab298aad9c15ef4139506836a4401fa29c1919d1e1aaaff628a90fae666589c9",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 981,
+      "title": "Complete NanoISA scalar match guards before retiring the legacy fixture",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/981",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "174f81d11f9964c5dabff43f0854d85669359348ba7917c18590b0aafa77c612",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 980,
+      "title": "Resolve two remaining recovered Darwin source-snapshot failures",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/980",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "8fde951b1b5a10c10cf8628fe4fc01f581ac41f23dddd3e376b1a77bb7fc06cd",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 979,
+      "title": "Complete NanoISA array slicing and retire legacy helper extraction",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/979",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "f504ee16a70041a66f106efb37ba07d3c53889ae67d3d5197a61de49585ff6ff",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 978,
+      "title": "Qualify File parser NanoISA fixture retirement with the full paired corpus",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/978",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "8bb82d018cc41b6229f880b7603446d56678f9a55a24e74e28c32c3aea1bf98e",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "issue",
+      "number": 976,
+      "title": "Release5.1: qualify and publish my existing C-backed One IR product",
+      "url": "https://github.com/jordanhubbard/nanolang/issues/976",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "d90cd11d4d78b1365113f8713e294d5cc83e37e860f64e055530b5e76b756175",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone."
+    },
+    {
+      "kind": "pr",
+      "number": 1344,
+      "title": "Qualify my combined private record experiment",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1344",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "40b973a2344e7e0b138063c426f1308dc5a17b7cb2e0bfdaf019b22734394c65",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "ee67213b94c5f0b242aec5b2c84a6454f10a4c88",
+      "base": "work/5.1-current-packed-copy-1298-20261203",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "List dispatch (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Publication controls (ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "List dispatch (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Publication controls (xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1338,
+      "title": "Reuse my already selected plain record receiver binding",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1338",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "fceced16b192ec66a68261b1f5466d385c3888269658dc1f2d3bc581413af0f1",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "c7141aa8ac91570e3668bea19d3d8f69bed5a78a",
+      "base": "work/5.1-current-packed-copy-1298-20261203",
+      "merge_state": "DIRTY",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1336,
+      "title": "Qualify my private Value-array copies without changing managed ownership",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1336",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "47e3c4a77df000c3ef3b10dd15b04a0fc4557876aa4e51f33f86adfff3d3d2e1",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "08e38a2a83a6981ababd0f587c5d19676a07e0c6",
+      "base": "work/5.1-current-packed-copy-1298-20261203",
+      "merge_state": "DIRTY",
+      "checks": [
+        {
+          "name": "List dispatch (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Private Value copies (gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "List dispatch (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Private Value copies (gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Private Value copies (clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Private Value copies (clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1331,
+      "title": "Measure my private record copies and retain release-boundary evidence",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1331",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "674c228743c32b5abce7009051c1e36c675e7ec92b954ca73eead2909e9ce843",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "4f9d3994785e5f86298211ba5fc2f0d6cd3e28fb",
+      "base": "work/5.1-current-packed-copy-1298-20261203",
+      "merge_state": "DIRTY",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1330,
+      "title": "Requalify my private packed metadata copy on corrected compiler sources",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1330",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "81ae20ca02ded5719a18df242484f4fef3d1128c812e11838f78ca499b9823e1",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "95e13b7962f7daf619a637ac060d21f222baa65c",
+      "base": "work/5.1-current-emitter-cpu-1298-20261203",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "List dispatch (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Publication controls (ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "List dispatch (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Publication controls (xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "NEUTRAL"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1329,
+      "title": "Observe my exact current Darwin emitter seed at its original deadline",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1329",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "892549e413089fa7008a7ad0654797cdf7753f43f939fe3540cb8a8ff104ceaa",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "a41113f04b02f658f866770323f91ae24994de39",
+      "base": "work/5.1-selfhosted-compound-fixes-1322-20261203",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1328,
+      "title": "Preserve my self-hosted compound list routes on the accepted C base",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1328",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "0a71171012528d3b4f20a2521d49abe4484eb53071b60276e66cfc6271c386d5",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "f1abb20cf5012a585485f98a5de9e31db268d243",
+      "base": "work/5.1-compound-list-fixes-1322-20261202",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1325,
+      "title": "Preserve my compound list calls through shadows and VM lowering",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1325",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "b5f4542438add26ca6a8e6ec8d218c16e2d844797159ccb5fd64ff1775eeef32",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "5cc975383194a87e8c5ffd660c1195cf45b29121",
+      "base": "work/5.1-dense-record-census-evidence-1298-20261202",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "List dispatch (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "List dispatch (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "List dispatch (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "List dispatch (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1324,
+      "title": "Bound my short record-name copies at measured Darwin call sites",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1324",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "fb319dd3576adbdc33ebdd13e859e08148e71e3b68970304850305f8643a7e24",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "a65bc2be65543cced0294fe9baacf565a0cde025",
+      "base": "work/5.1-private-buffer-cpu-1298-20261202",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1323,
+      "title": "Qualify my reusable private binding buffers",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1323",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "9406c89cbc8f5d290f91f7652b8a320f54c7578611a3f29914873caee2312609",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "8a0f8841d7d8061ab41f0afbcc31554e27163b6d",
+      "base": "work/5.1-fresh-call-arguments-1298-20261202",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1319,
+      "title": "Adopt my fresh record arguments and omit disabled tracing metadata",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1319",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "c104c35065ae48f392cf11b010989fc71735e506a304f5a5d053987ceae30c18",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": false,
+      "head": "2332535accb3f5149c068d2c90af26dc8ad156ce",
+      "base": "docs/5.1-combined-bounds-receipts-20261202",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "Instrumented shadow calls (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Fresh record arguments (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Source array bounds (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Instrumented shadow calls (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Fresh record arguments (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Source array bounds (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1317,
+      "title": "Retain my verified combined substring component and checkout footprint",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1317",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "8e498d8b7bd2cc838ab7eb425a5d2a9410a6872080529675dfc8a29553f1248b",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "9ac9a8ca77d9fab0584608fa38873c534bfef65c",
+      "base": "work/5.1-combined-string-bounds-1306-20261201",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1315,
+      "title": "Combine my substring overflow repair with the current bounds candidate",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1315",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "94966358e7e06e666cea9aec2e4fa966200d69bf3d5243f516b47035fafa0626",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "30996ea94e04c442c24dacbaf59fd5d668a5c790",
+      "base": "work/5.1-map-prefix-cleanup60-1298-20261201",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Source array bounds (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Signed C-string bounds (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Source array bounds (clang)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Signed C-string bounds (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1314,
+      "title": "Measure my final shadow cleanup before the next deadline repair",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1314",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "80768aa7f22acfe44f7a715b323ec8552a6ff806136ef90a2a2f120eae835951",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "01cdb33ce37c0924bb17799b13bf53e3513b451c",
+      "base": "work/5.1-map-prefix-shadow60-1298-20261201",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1313,
+      "title": "Measure my remaining shadow cost after both map-prefix deadline failures",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1313",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "63873c27ccd7e762102bde22d7513fe4e094faf708e40f48e4d7e3b58b7d3d8b",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "a56be401b4249c1e3cea76e81a2b124b564c2e45",
+      "base": "work/5.1-map-prefix-deadline-1298-20261201",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1312,
+      "title": "Evaluate my qualified map prefix at original emitter deadlines",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1312",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "d0514c5e5637b95ed737d24221e7512c17725de0c997fc6c13c5944e0ce13715",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "b73ba5f8f796fd0131bdd6fd9b64ac2a26b5d288",
+      "base": "work/5.1-original-map-pair-1263-20261201",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Source array bounds (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Source array bounds (clang)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1311,
+      "title": "Restore my original paired map qualification with a genuine Stage2",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1311",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "43ea6a2f94e4cf6ee556bfcad2d9f96212b696e2b87640b644489d387e98f0d7",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "c0c1fffd087d08601dfd44f36a281fe369cd3856",
+      "base": "work/5.1-retained-map-reports-1263-20261201",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1310,
+      "title": "Run my original report corpus through the retained map-key fixture",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1310",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0cdf486b0493fcd968144580c3c78208f8869435feeb1db8311c9791d38952f5",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "428f6a2d1c347e1c696230da3ea71895ff64e744",
+      "base": "work/5.1-source-bounds-capture-1303-20261201",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1309,
+      "title": "Select my verified capture assembler before source bounds qualification",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1309",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "4b38fdb258af7a9aa8a6c23e7cbb301c6f3aac515c741c0dd11191f1899dfa95",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "c1ae09557e03dc9b58d86bc7d7378d7597f5ff7f",
+      "base": "work/5.1-source-bounds-qualification-1303-20261201",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Source array bounds (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Source array bounds (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1308,
+      "title": "Keep my source bounds guards within fixed instruction budgets",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1308",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "d0a5f0c37c563ead08216d3f9518d5a163017b13451728defd8cd661c3ab349c",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "f895a8f9368c0ead738c15dc8fd63106d0fd6370",
+      "base": "work/5.1-source-array-bounds-1303-20261201",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Source array bounds (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Source array bounds (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1307,
+      "title": "Clamp my signed C-string substring lengths safely",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1307",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "c34e04aca6ffd001e644c14a282c6d6913e00bf07941c4f48974014570096979",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "8470eb88ad0fbfeb35971c29b073de2eb4eb4035",
+      "base": "work/5.1-source-array-bounds-1303-20261201",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Signed C-string bounds (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Signed C-string bounds (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1305,
+      "title": "Guard my source array reads before continuation",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1305",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "e6eac21cdfd15d7d0eea6c94c9b723e4805a389c650a91d70e16353bb41b37e6",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "b3ee980983bb1f3e0a2a36587be887143c73eec9",
+      "base": "work/5.1-absent-map-read-keys-1083-20261201",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Source array bounds (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Source array bounds (clang)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1304,
+      "title": "Preserve my raw absent-key lookup results",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1304",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "a0957c1045f1d18283585f941e6d2538e6028f5678c0ba0e3482b72a912de514",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "d9ee0eff698bdb7795219c756e7c33ea07089216",
+      "base": "work/5.1-checked-map-key-views-1263-20261201",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "Scalar map VM and C AOT (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Scalar map VM and C AOT (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "Retained late map key (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Retained late map key (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1302,
+      "title": "Keep my checked map keys separate from producer storage",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1302",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "bfa189f8b8752cc1e4d0bbaebb17d362517222c1ebbaa97b2a5eeff9dee3a694",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "77cd8090f95e00bc8327f42064f928cc1484e36d",
+      "base": "work/5.1-fresh-call-record-origin-1298-20261201",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "Scalar map VM and C AOT (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Scalar map VM and C AOT (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "Retained late map key (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Retained late map key (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1301,
+      "title": "Preserve my constructor-call snapshot provenance at runtime bindings",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1301",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "a13e6a06cc889aecc1cc2c4833b6ea4429e4e35515ac849fb4145e6ba70b6c2f",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "1a1a03fd7c414ed6cc14e01560a94170d8b3bec5",
+      "base": "work/5.1-shadow-minute-diagnostic-1298-20261201",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1300,
+      "title": "Observe my Darwin emitter completion with a separate one-minute diagnostic",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1300",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "e7beabfa8071974177efcde4188bd8b2567c981ba42f768dec520df8d83ca273",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "0ca18774a99b2806d85596d9f73847c890d0dcc3",
+      "base": "work/5.1-carrier-field-stores-1213-20261201",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1299,
+      "title": "Preserve my carrier-owned string and callable fields during replacement",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1299",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "af52bd7500190f1cf62cbbfd97d5bc89e3bc74e159ebda3efd80ce82608279ad",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "44f108bfffcaa52ae572479be900722125913a55",
+      "base": "work/5.1-default-value-journal-1149",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1297,
+      "title": "Retire my constructor-owned interpreter graphs across runtime and C boundaries",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1297",
+      "milestone": null,
+      "labels": [],
+      "body_sha256": "90a4fb47429fde1e0a98a9d5f7aaf2bbb726ca6d0074786358518e85a2b56774",
+      "blocked": true,
+      "reason": "I require review of unregistered work before excluding it.",
+      "draft": true,
+      "head": "5be26e7477bbca021c9d37b459a835bf267773c5",
+      "base": "feat/5.1-service-module-integration",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "NEUTRAL"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1176,
+      "title": "Qualify my capture and repair checkpoint/native regex boundaries",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1176",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0d5b2adcbd6d6556e2be74ccf40a4e50184d898f54bbfd7f64a73290770c4cb3",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "e07b984a75d36e1401b29b02d5d310e0a1b10e98",
+      "base": "feat/5.1-service-module-integration",
+      "merge_state": "DIRTY",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "NEUTRAL"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1168,
+      "title": "5.1: integrate my current compiler/runtime fixes and retain future translator components",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1168",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "0c4b1983418a6dc6bae2d61ff444ec9110015762c8c74df269bb70cabeb58d18",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "17eb29a50bcde959a9d0d7186d32d7db6d72f6c0",
+      "base": "feat/5.1-nanolang-translator",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "C repair original gates (ubuntu-latest, bootstrap)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "C repair original gates (ubuntu-latest, cache)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "C repair original gates (xcode-27, bootstrap)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, gcc, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "C repair original gates (xcode-27, cache)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (ubuntu-24.04, clang, san)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Parser ownership (xcode-27, cc, normal)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore implementation bridge",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "NEUTRAL"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1144,
+      "title": "Implement NanoLang NanoISA decoding and shared module conversion",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1144",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "21c2c21124dea9eb02cf54b8a28327e7c6948f01fc3c2f9ebcf1d9a76bd75c37",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "74644c29fb62b54fc3b1b519cfa91144cec0caaa",
+      "base": "fix/5.1-callable-ownership-audit",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1143,
+      "title": "Retain my current callable ownership regression and later translator contract",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1143",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "bf2c3e75537a406aed072707a0af8d442889e2d02b4dfea2437f3ea4a8cbf201",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "02a4f6501f724c9b2b7df964fa347c8af1b7a60e",
+      "base": "fix/5.1-call-frame-metadata",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1141,
+      "title": "Release owned call, handler and loop binding metadata",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1141",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "a5ae94de303d23b8a00f66edebbaaca544dcf009b86362a886d1a1d87c621620",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "3405117b9a9d62fb84db3cb6da03d3a7b4a29d9b",
+      "base": "fix/5.1-collection-aot-adapters",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1132,
+      "title": "Retain exact collection C types and owned snapshots in native AOT",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1132",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "e87dc4a2c72b23bad50c54938f078e780610734acc597a651d59af39612c5cc6",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "391ddafa0b3ffb7bf0ab5a97e950d737896b04c7",
+      "base": "perf/5.1-record-field-filters",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Native lifecycle and full retained kernel replay",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1126,
+      "title": "Reject unequal first bytes before interpreted record-name comparisons",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1126",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "ce94e547c121919447758bb6c61a2635a50545555c3e61774005bfc8171e4943",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "cc77b2d41a5189b712bb29d4d3cf5f818e94fa63",
+      "base": "fix/5.1-match-or-patterns",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "NEUTRAL"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1124,
+      "title": "Retain grouped union match patterns through source routes",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1124",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "140d373344803190eb05ad4db4b2e7deac6500e89a33c7c3f2ac97276428a6f3",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "48016fec4bc56daffa2d90a60de36399c4f9b453",
+      "base": "fix/5.1-async-source-contracts",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1122,
+      "title": "Refuse GC owners when pointer-registry allocation fails",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1122",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "91ad9c80683ad82b48e05e825c66f203f0b3eac7eec177272bdafb0036c41bb1",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "d896dff6b33eea74f0739a9337562559b95dcee7",
+      "base": "perf/5.1-record-field-filters",
+      "merge_state": "DIRTY",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1120,
+      "title": "Retain existing scalar async contracts through source routes",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1120",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "866a3bf14374ac6b5d8129e4daeaf47defee4bbc44f4f52768a800d97566e922",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "ce338d09913074f19aa9bf95bce061b528eb2fd0",
+      "base": "fix/5.1-stage-source-contracts",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1111,
+      "title": "5.1: restore original source contracts and retain native qualification evidence",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1111",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "bdd5935ea714285eca82e916f37b72c388af2af70f47c8148d2a851821529d4f",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "7a709ee6b6c49d3e0680efd7077164072b96a380",
+      "base": "integrate/5.1-profile-custody-20261107",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Seed string operands, VM and C AOT (gcc)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Seed string operands, VM and C AOT (clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1080,
+      "title": "5.1: integrate File profiles, merge policy and qualification storage with source custody",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1080",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "9c0f624500b75ed68802787b45e7526efffa310151a069728a5ff64365b9a776",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": true,
+      "head": "7c4c015b4c3214dd659236958cb3a50fc05b1e0a",
+      "base": "fix/5.1-supported-macos-runner",
+      "merge_state": "CLEAN",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1068,
+      "title": "5.1: integrate bootstrap and CI repairs with source custody",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1068",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "a6c77ffc02cb109330d71bce3af278a2a651772275df5cb67e23d6c6bd89e976",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": false,
+      "head": "435dae34cc2ce74d5210806d26ef1ebb9f9e4b7a",
+      "base": "main",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Compile tests (riscv)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Fast gate (GCC and clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Qualification (retirement, ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "build",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Compile tests (c)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Qualification (compiler-contracts, ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Compile tests (ptx)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Qualification (contract-effects, ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Qualification (record-maps, ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Qualification (retirement, xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Qualification (compiler-contracts, xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Qualification (contract-effects, xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Qualification (record-maps, xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "deploy",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "Strict examples (x64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Strict examples (arm64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Docs (link check)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "API Docs (nanodoc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Performance Benchmarks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Concurrency (clang + libdispatch)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Code Quality",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Benchmark measurement check",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Build and Test (${{ matrix.os }}, ${{ (matrix.arch || 'x64') }})",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "Build and Test (ubuntu-latest, x64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Build and Test (ubuntu-24.04-arm, arm64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Build and Test (macos-14, arm64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Immutable instrumented toolchain",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Memory Sanitizers Stage 1",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Coverage compiler generations",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Memory Sanitizers",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Code Coverage",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1052,
+      "title": "Native lifecycle: retain my planning inputs and execution blockers",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1052",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "673ff93aa5721244eeac604abec208e5efdd6fe78fd5c9bd244189284f4b81d1",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination.",
+      "draft": true,
+      "head": "c23f90213a9a5946198f736d0e22833b50a209d6",
+      "base": "feat/5.1-litai-adoption",
+      "merge_state": "DIRTY",
+      "checks": [
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "NEUTRAL"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1040,
+      "title": "Native lifecycle: preserve my original-source adoption metadata",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1040",
+      "milestone": "Native lifecycle infrastructure",
+      "labels": [],
+      "body_sha256": "f6302ee0b338a11568ac8a5f4299f614a02e213d7dd0ee266e651d858b4eef0a",
+      "blocked": false,
+      "reason": "I retain this approved later or infrastructure contract at its actual destination.",
+      "draft": false,
+      "head": "4374043878a89549755e694fbc1db762170240d4",
+      "base": "main",
+      "merge_state": "BLOCKED",
+      "checks": [
+        {
+          "name": "Qualification (retirement, ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Fast gate (GCC and clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Original source custody (metadata only)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Qualification (compiler-contracts, ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Qualification (contract-effects, ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Qualification (record-maps, ubuntu-latest)",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Qualification (retirement, xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Qualification (compiler-contracts, xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Qualification (contract-effects, xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Qualification (record-maps, xcode-27)",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Strict examples (x64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Strict examples (arm64)",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Docs (link check)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "API Docs (nanodoc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Performance Benchmarks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Concurrency (clang + libdispatch)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Code Quality",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Benchmark measurement check",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Build and Test (${{ matrix.os }}, ${{ (matrix.arch || 'x64') }})",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "Build and Test (ubuntu-latest, x64)",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Build and Test (ubuntu-24.04-arm, arm64)",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Build and Test (macos-14, arm64)",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Immutable instrumented toolchain",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Memory Sanitizers Stage 1",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Coverage compiler generations",
+          "status": "COMPLETED",
+          "conclusion": "CANCELLED"
+        },
+        {
+          "name": "Memory Sanitizers",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Code Coverage",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "NEUTRAL"
+        }
+      ]
+    },
+    {
+      "kind": "pr",
+      "number": 1035,
+      "title": "Record worktree policy and restore its Apple CI worker",
+      "url": "https://github.com/jordanhubbard/nanolang/pull/1035",
+      "milestone": "v5.1.0",
+      "labels": [],
+      "body_sha256": "72ddec7f8d49d31ce627864e5acf9c6ef5ef92f7dc236ed5aec6e5f10a404b9c",
+      "blocked": true,
+      "reason": "I retain an explicit current release label or milestone.",
+      "draft": false,
+      "head": "bf2fb83492d0b32e0afe930f1126009417708466",
+      "base": "main",
+      "merge_state": "UNSTABLE",
+      "checks": [
+        {
+          "name": "Fast gate (GCC and clang)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "NanoCore proof gate",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Strict examples (x64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Strict examples (arm64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Docs (link check)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "API Docs (nanodoc)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Performance Benchmarks",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Concurrency (clang + libdispatch)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Code Quality",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Benchmark measurement check",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Build and Test (${{ matrix.os }}, ${{ (matrix.arch || 'x64') }})",
+          "status": "COMPLETED",
+          "conclusion": "SKIPPED"
+        },
+        {
+          "name": "Build and Test (ubuntu-latest, x64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Build and Test (ubuntu-24.04-arm, arm64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Build and Test (macos-14, arm64)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Immutable instrumented toolchain",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Memory Sanitizers Stage 1",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Coverage compiler generations",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "Memory Sanitizers",
+          "status": "COMPLETED",
+          "conclusion": "FAILURE"
+        },
+        {
+          "name": "Code Coverage",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS"
+        },
+        {
+          "name": "GitGuardian Security Checks",
+          "status": "COMPLETED",
+          "conclusion": "NEUTRAL"
+        }
+      ]
+    }
+  ],
+  "original_candidate_run": {
+    "id": 46828912086,
+    "head_sha": "7eb2fbafa4354ac5466ba01811ec0974f711bb55",
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "id": 143280826277,
+        "name": "C repair original gates (xcode-27, cache)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143280826551,
+        "name": "C repair original gates (ubuntu-latest, bootstrap)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143280826658,
+        "name": "C repair original gates (ubuntu-latest, cache)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143280826720,
+        "name": "C repair original gates (xcode-27, bootstrap)",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ]
+  },
+  "before_after_metadata_equal": true,
+  "scope_changed": false,
+  "issues_or_PRs_moved_or_closed": false,
+  "merges_performed": 0,
+  "native_execution": false,
+  "workflow_installed": false,
+  "hosted_job_dispatched": false,
+  "release_accepted": false
+}

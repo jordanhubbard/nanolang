@@ -1,0 +1,2302 @@
+{
+  "kind": "independent_readiness_snapshot_readback",
+  "count": 573,
+  "checks": [
+    {
+      "name": "retained storage mount",
+      "passed": true
+    },
+    {
+      "name": "evidence inode floor",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path candidate-1319-original-jobs.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes candidate-1319-original-jobs.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path candidate-1319-original-run.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes candidate-1319-original-run.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path counts-after.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes counts-after.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path counts-before.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes counts-before.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path historical-verifier.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "captured bytes historical-verifier.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path historical-verifier.stdout.txt",
+      "passed": true
+    },
+    {
+      "name": "captured bytes historical-verifier.stdout.txt",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path issue-after.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes issue-after.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path issue-before.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes issue-before.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path pr-after.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes pr-after.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path pr-before.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes pr-before.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path scope-cli.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "captured bytes scope-cli.stderr.txt",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path scope-cli.stdout.txt",
+      "passed": true
+    },
+    {
+      "name": "captured bytes scope-cli.stdout.txt",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/RELEASE_DELIVERY_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/RELEASE_DELIVERY_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/README.md",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/README.md",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/application-journal.jsonl",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/application-journal.jsonl",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/approved-plan.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/approved-plan.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/first-release-gates.stderr.gz",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/first-release-gates.stderr.gz",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/first-release-gates.stdout",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/first-release-gates.stdout",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/live-scope.stderr",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/live-scope.stderr",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/live-scope.stdout",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/live-scope.stdout",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/old-vs-current-controls.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/old-vs-current-controls.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/original-audit-manifest.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/original-audit-manifest.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/product-inputs.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/product-inputs.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/release-control-inputs/scripts/release.sh.gz",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/release-control-inputs/scripts/release.sh.gz",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/release-control-inputs/skills/releasing/check_scope.py",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/release-control-inputs/skills/releasing/check_scope.py",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/release-control-inputs/skills/releasing/lib/scope.py",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/release-control-inputs/skills/releasing/lib/scope.py",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/release-control-inputs/tests/test_release_gates.py.txt",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/release-control-inputs/tests/test_release_gates.py.txt",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/release-gates.stderr",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/release-gates.stderr",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/release-gates.stdout",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/release-gates.stdout",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/issues-after.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/issues-after.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/issues-before.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/issues-before.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-after.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-after.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-before.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-before.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-configured.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/milestones-configured.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/new-future-parent.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/new-future-parent.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/new-gate-issue.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/new-gate-issue.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/new-handoff-issue.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/new-handoff-issue.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/parent-before.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/parent-before.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1040.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1040.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1052.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1052.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1143.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1143.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1144.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1144.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1168.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/pr-1168.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/prs-after.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/prs-after.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/snapshots/prs-before.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/snapshots/prs-before.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/tracking-requests.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/tracking-requests.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/validation.json",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/validation.json",
+      "passed": true
+    },
+    {
+      "name": "private relative capture path tracked/docs/evidence/delivery-split-20261128/verify.py",
+      "passed": true
+    },
+    {
+      "name": "captured bytes tracked/docs/evidence/delivery-split-20261128/verify.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged scope source skills/releasing/check_scope.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged scope source skills/releasing/lib/scope.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged scope source skills/release-readiness/SKILL.md",
+      "passed": true
+    },
+    {
+      "name": "collector source hash",
+      "passed": true
+    },
+    {
+      "name": "exact approved plan",
+      "passed": true
+    },
+    {
+      "name": "exact approved supplement",
+      "passed": true
+    },
+    {
+      "name": "unchanged original allocation",
+      "passed": true
+    },
+    {
+      "name": "complete live issue count",
+      "passed": true
+    },
+    {
+      "name": "complete live PR count",
+      "passed": true
+    },
+    {
+      "name": "before after metadata equal issue",
+      "passed": true
+    },
+    {
+      "name": "before after metadata equal pr",
+      "passed": true
+    },
+    {
+      "name": "before after GraphQL counts equal",
+      "passed": true
+    },
+    {
+      "name": "every actual item classified",
+      "passed": true
+    },
+    {
+      "name": "supplement changes no baseline ('issue', 1286)",
+      "passed": true
+    },
+    {
+      "name": "supplement changes no baseline ('issue', 1287)",
+      "passed": true
+    },
+    {
+      "name": "only exact approved exclusions",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 990)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 990)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 998)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 998)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 999)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 999)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1001)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1001)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1039)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1039)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1041)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1041)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1042)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1042)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1043)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1043)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1044)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1044)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1054)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1054)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1056)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1056)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1089)",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed non-gate ('issue', 1089)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1142)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1142)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1195)",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed non-gate ('issue', 1195)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1278)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('issue', 1278)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1286)",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed non-gate ('issue', 1286)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('issue', 1287)",
+      "passed": true
+    },
+    {
+      "name": "exact reviewed non-gate ('issue', 1287)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('pr', 1040)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('pr', 1040)",
+      "passed": true
+    },
+    {
+      "name": "no current release marker override ('pr', 1052)",
+      "passed": true
+    },
+    {
+      "name": "actual approved destination ('pr', 1052)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1332)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1332)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1322)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1322)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1318)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1318)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1306)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1306)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1303)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1303)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1298)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1298)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1295)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1295)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1293)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1293)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1287)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1286)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1280)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1280)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1278)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1266)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1266)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1263)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1263)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1262)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1262)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1259)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1259)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1257)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1257)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1256)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1256)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1254)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1254)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1252)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1252)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1251)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1251)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1250)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1250)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1249)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1249)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1248)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1248)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1247)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1247)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1234)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1234)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1229)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1229)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1228)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1228)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1227)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1227)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1217)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1217)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1213)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1213)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1211)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1211)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1209)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1209)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1205)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1205)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1204)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1204)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1203)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1203)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1199)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1199)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1198)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1198)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1197)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1197)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1195)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1194)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1194)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1193)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1193)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1192)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1192)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1190)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1190)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1189)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1189)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1188)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1188)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1187)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1187)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1186)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1186)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1185)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1185)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1184)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1184)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1183)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1183)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1182)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1182)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1181)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1181)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1179)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1179)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1178)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1178)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1171)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1171)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1166)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1166)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1159)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1159)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1158)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1158)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1157)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1157)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1156)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1156)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1154)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1154)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1153)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1153)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1149)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1149)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1148)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1148)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1147)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1147)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1146)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1146)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1145)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1145)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1142)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1140)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1140)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1139)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1139)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1133)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1133)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1127)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1127)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1123)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1123)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1121)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1121)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1119)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1119)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1118)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1118)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1117)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1117)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1116)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1116)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1114)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1114)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1113)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1113)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1110)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1110)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1109)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1109)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1108)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1108)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1107)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1107)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1106)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1106)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1105)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1105)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1104)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1104)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1103)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1103)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1102)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1102)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1101)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1101)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1100)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1100)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1099)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1099)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1098)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1098)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1097)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1097)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1096)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1096)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1095)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1095)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1094)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1094)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1093)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1093)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1092)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1092)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1091)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1091)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1090)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1090)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1089)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1088)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1088)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1087)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1087)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1086)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1086)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1085)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1085)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1084)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1084)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1083)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1083)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1082)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1082)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1081)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1081)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1077)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1077)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1076)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1076)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1065)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1065)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1061)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1061)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1056)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1055)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1055)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1054)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1053)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1053)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1051)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1051)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1050)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1050)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1049)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1049)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1048)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1048)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1046)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1046)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1044)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1043)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1042)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1041)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1039)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1037)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1037)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1036)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1036)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1004)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1004)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1003)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 1003)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 1001)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 999)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 998)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 990)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 987)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 987)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 986)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 986)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 985)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 985)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 982)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 982)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 981)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 981)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 980)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 980)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 979)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 979)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 978)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 978)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('issue', 976)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('issue', 976)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1344)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1344)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1338)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1338)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1336)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1336)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1331)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1331)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1330)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1330)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1329)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1329)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1328)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1328)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1325)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1325)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1324)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1324)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1323)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1323)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1319)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1319)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1317)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1317)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1315)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1315)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1314)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1314)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1313)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1313)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1312)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1312)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1311)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1311)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1310)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1310)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1309)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1309)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1308)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1308)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1307)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1307)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1305)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1305)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1304)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1304)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1302)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1302)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1301)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1301)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1300)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1300)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1299)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1299)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1297)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1297)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1176)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1176)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1168)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1168)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1144)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1144)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1143)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1143)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1141)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1141)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1132)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1132)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1126)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1126)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1124)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1124)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1122)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1122)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1120)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1120)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1111)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1111)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1080)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1080)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1068)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1068)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1052)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1040)",
+      "passed": true
+    },
+    {
+      "name": "reported identity ('pr', 1035)",
+      "passed": true
+    },
+    {
+      "name": "current/unregistered item remains blocking ('pr', 1035)",
+      "passed": true
+    },
+    {
+      "name": "critical current issue remains open 976",
+      "passed": true
+    },
+    {
+      "name": "critical current issue remains open 1252",
+      "passed": true
+    },
+    {
+      "name": "critical current issue remains open 1053",
+      "passed": true
+    },
+    {
+      "name": "critical current issue remains open 1076",
+      "passed": true
+    },
+    {
+      "name": "critical current issue remains open 1280",
+      "passed": true
+    },
+    {
+      "name": "critical current issue remains open 1298",
+      "passed": true
+    },
+    {
+      "name": "critical current issue remains open 1322",
+      "passed": true
+    },
+    {
+      "name": "actual gate refuses all scoped work",
+      "passed": true
+    },
+    {
+      "name": "historical source package exact canonical plan",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/README.md",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/application-journal.jsonl",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/approved-plan.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/first-release-gates.stderr.gz",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/first-release-gates.stdout",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/live-scope.stderr",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/live-scope.stdout",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/old-vs-current-controls.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/original-audit-manifest.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/product-inputs.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/release-control-inputs/scripts/release.sh.gz",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/release-control-inputs/skills/releasing/check_scope.py",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/release-control-inputs/skills/releasing/lib/scope.py",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/release-control-inputs/tests/test_release_gates.py.txt",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/release-gates.stderr",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/release-gates.stdout",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/issues-after.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/issues-before.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/milestones-after.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/milestones-before.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/milestones-configured.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/new-future-parent.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/new-gate-issue.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/new-handoff-issue.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/parent-before.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/pr-1040.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/pr-1052.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/pr-1143.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/pr-1144.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/pr-1168.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/prs-after.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/snapshots/prs-before.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/tracking-requests.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/validation.json",
+      "passed": true
+    },
+    {
+      "name": "tracked trusted verifier bytes docs/evidence/delivery-split-20261128/verify.py",
+      "passed": true
+    },
+    {
+      "name": "historical gate retained new-work refusal",
+      "passed": true
+    },
+    {
+      "name": "linked original run remains failed",
+      "passed": true
+    },
+    {
+      "name": "complete linked job list",
+      "passed": true
+    },
+    {
+      "name": "Darwin original bootstrap remains failed",
+      "passed": true
+    },
+    {
+      "name": "linked run not exact current PR head",
+      "passed": true
+    },
+    {
+      "name": "release outcome remains unaccepted",
+      "passed": true
+    },
+    {
+      "name": "client route capture claude-get",
+      "passed": true
+    },
+    {
+      "name": "named GitGuardian route not registered claude-get",
+      "passed": true
+    },
+    {
+      "name": "client route capture codex-get",
+      "passed": true
+    },
+    {
+      "name": "named GitGuardian route not registered codex-get",
+      "passed": true
+    },
+    {
+      "name": "route probe is not an authentication claim",
+      "passed": true
+    },
+    {
+      "name": "default registry exact private captures",
+      "passed": true
+    },
+    {
+      "name": "default registry no matching provider route",
+      "passed": true
+    }
+  ],
+  "snapshot_sha256": "30b6b36b891d1cc376b87004115bd3fa13a21c93f5cbbdf22bc148efa508f2b2",
+  "readback_script_sha256": "7f3ede20dea73177fbc3c5e38ce18ac0bdaecc9cff945467796c043e68db86e4",
+  "scope_gate_passed": false,
+  "release_accepted": false
+}

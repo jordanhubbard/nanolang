@@ -1,0 +1,47 @@
+{
+  "kind": "bounded_gitguardian_client_route_recheck",
+  "observed_at": "2026-12-05T07:55:48.598073+00:00",
+  "clients": [
+    {
+      "client": "claude-get",
+      "argv": [
+        "claude",
+        "mcp",
+        "get",
+        "gitguardian"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 1.7635418570134789,
+      "status": "not_configured",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 417,
+      "stderr_sha256": "c4468ced21c8803813c95f320563d659e891c70b64bbfd8f1731fa7b49b006be",
+      "private_capture_prefix": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/readiness-gg-claude-get-20261205T075546Z"
+    },
+    {
+      "client": "codex-get",
+      "argv": [
+        "codex",
+        "mcp",
+        "get",
+        "gitguardian",
+        "--json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "seconds": 0.13959239301038906,
+      "status": "not_configured",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 48,
+      "stderr_sha256": "c99847c8f5a7ca46a0befb02595e5657763577ad405b628c760ac3c9477c0555",
+      "private_capture_prefix": "/home/jkh/.local/state/nanolang-release-inode-recovery-20261204/readiness-gg-codex-get-20261205T075548Z"
+    }
+  ],
+  "credentials_or_config_exported": false,
+  "GitGuardian_authenticated_API_request_attempted": false,
+  "authentication_failure_demonstrated": false,
+  "security_accepted": false
+}

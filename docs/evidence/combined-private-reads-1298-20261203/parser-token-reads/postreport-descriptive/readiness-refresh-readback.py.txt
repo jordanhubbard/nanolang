@@ -1,0 +1,68 @@
+"""I verify a retained readiness snapshot without accepting release or native gates."""
+import hashlib,json,os,re,subprocess
+from pathlib import Path
+B=Path(__file__).resolve().parent;R=B.parents[4]
+checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,value):
+ if not value:raise RuntimeError('I refuse readiness readback: '+name)
+ checks.append(dict(name=name,passed=True))
+s=json.loads((B/'readiness-refresh-snapshot.json').read_bytes());root=Path(s['root'])
+check('retained storage mount',os.path.ismount('/home/jkh/.local/share/fleet-migration/puck-volume'))
+check('evidence inode floor',os.statvfs(B).f_favail>1000)
+for name,row in s['private_raw_files'].items():
+ p=Path(name);check('private relative capture path '+name,not p.is_absolute() and '..' not in p.parts)
+ raw=(root/p).read_bytes();check('captured bytes '+name,len(raw)==row['bytes'] and sha(raw)==row['sha256'])
+for name,digest in s['source_sha256'].items():check('unchanged scope source '+name,sha((R/name).read_bytes())==digest)
+check('collector source hash',sha((B/'readiness-refresh-collector.py.txt').read_bytes())==s['collector_sha256'])
+plan_raw=(R/'docs/RELEASE_DELIVERY_PLAN.json').read_bytes();supp_raw=(R/'docs/RELEASE_SCOPE_SUPPLEMENT.json').read_bytes();plan=json.loads(plan_raw);supp=json.loads(supp_raw)
+check('exact approved plan',sha(plan_raw)==s['plan_sha256']=='989aa8288e7a78ee733a2ef0e355e0b8228e3ef0c5d4a3d925703f5d5bac251f')
+check('exact approved supplement',sha(supp_raw)==s['supplement_sha256'] and supp['base_plan_sha256']==s['plan_sha256'])
+check('unchanged original allocation',s['required_program_commitments']==55 and s['primary_by_delivery']=={'v5.1.0':33,'v5.2.0':20,'v5.3.0':1,'Native lifecycle infrastructure':1})
+issues=json.loads((root/'issue-before.json').read_bytes());prs=json.loads((root/'pr-before.json').read_bytes());counts=json.loads((root/'counts-before.json').read_bytes())['data']['repository']
+check('complete live issue count',len(issues)==len({r['number'] for r in issues})==counts['issues']['totalCount']==s['open_issues']<1000)
+check('complete live PR count',len(prs)==len({r['number'] for r in prs})==counts['pullRequests']['totalCount']==s['open_prs']<1000)
+for kind,rows in [('issue',issues),('pr',prs)]:
+ after=json.loads((root/(kind+'-after.json')).read_bytes());check('before after metadata equal '+kind,{x['number']:x for x in rows}=={x['number']:x for x in after})
+check('before after GraphQL counts equal',json.loads((root/'counts-before.json').read_bytes())==json.loads((root/'counts-after.json').read_bytes()))
+actual={(kind,row['number']):row for kind,rows in [('issue',issues),('pr',prs)] for row in rows};reported={(row['kind'],row['number']):row for row in s['items']}
+check('every actual item classified',set(actual)==set(reported) and len(reported)==len(s['items']))
+assignments={(x['kind'],x['number']):x for x in plan['github_assignments']}
+for row in supp['assignments']:
+ key=(row['kind'],row['number']);check('supplement changes no baseline '+str(key),key not in assignments);assignments[key]=row
+expected_excluded={('issue',n) for n in (1286,1287,1278,1195,1142,1089,1056,1054,1044,1043,1042,1041,1039,1001,999,998,990)}|{('pr',1040),('pr',1052)}
+check('only exact approved exclusions',{key for key,row in reported.items() if not row['blocked']}==expected_excluded)
+for key in sorted(expected_excluded):
+ row=actual[key];disposition=assignments[key];labels={x['name'] for x in row['labels']};milestone=row['milestone'] or {};body=row['body'] or ''
+ check('no current release marker override '+str(key),'release/v5.1.0' not in labels and milestone.get('title')!='v5.1.0')
+ if disposition['delivery'] is None:check('exact reviewed non-gate '+str(key),not milestone and row['title']==disposition['original_title'] and sha(body.encode())==disposition['reviewed_body_sha256'])
+ else:check('actual approved destination '+str(key),milestone['number']==disposition['milestone_number'] and milestone['title']==disposition['delivery'] and body.startswith('<!-- approved-delivery-split-20261128 -->') and '**Current delivery: '+disposition['delivery']+'**' in body)
+for key,row in reported.items():
+ check('reported identity '+str(key),row['title']==actual[key]['title'] and row['url']==actual[key]['url'] and row['body_sha256']==sha((actual[key]['body'] or '').encode()))
+ if key not in expected_excluded:check('current/unregistered item remains blocking '+str(key),row['blocked'] is True)
+for number in (976,1252,1053,1076,1280,1298,1322):check('critical current issue remains open '+str(number),reported[('issue',number)]['blocked'] is True)
+check('actual gate refuses all scoped work',s['current_gate_exit']==1 and s['blocker_count']==len(actual)-len(expected_excluded)==171 and (root/'scope-cli.stderr.txt').read_bytes()==b'' and (root/'scope-cli.stdout.txt').read_text().count('\nhttps://github.com/jordanhubbard/nanolang/')==171)
+check('historical source package exact canonical plan',(root/'tracked/docs/RELEASE_DELIVERY_PLAN.json').read_bytes()==plan_raw and (root/'tracked/docs/evidence/delivery-split-20261128/approved-plan.json').read_bytes()==plan_raw)
+for name,row in s['private_raw_files'].items():
+ if name.startswith('tracked/docs/evidence/delivery-split-20261128/'):
+  git_path=name.removeprefix('tracked/');body=subprocess.run(['git','show',s['subject_head']+':'+git_path],cwd=R,check=True,stdout=subprocess.PIPE).stdout
+  check('tracked trusted verifier bytes '+git_path,body==(root/name).read_bytes())
+check('historical gate retained new-work refusal',s['historical_verifier_exit']==1 and b'I require release-scope review of newly opened/unregistered work.' in (root/'historical-verifier.stderr.txt').read_bytes())
+run=json.loads((root/'candidate-1319-original-run.json').read_bytes());jobs=json.loads((root/'candidate-1319-original-jobs.json').read_bytes())
+check('linked original run remains failed',run['id']==46828912086 and run['status']=='completed' and run['conclusion']=='failure')
+check('complete linked job list',len(jobs['jobs'])==jobs['total_count']==4)
+check('Darwin original bootstrap remains failed',any(x['id']==143280826720 and x['status']=='completed' and x['conclusion']=='failure' for x in jobs['jobs']))
+check('linked run not exact current PR head',run['head_sha']!=reported[('pr',1319)]['head'])
+check('release outcome remains unaccepted',s['scope_changed'] is False and s['issues_or_PRs_moved_or_closed'] is False and s['merges_performed']==0 and s['native_execution'] is False and s['workflow_installed'] is False and s['hosted_job_dispatched'] is False and s['release_accepted'] is False)
+route=json.loads((B/'readiness-refresh-gitguardian-route.json').read_bytes())
+for row in route['clients']:
+ prefix=Path(row['private_capture_prefix']);stdout=Path(str(prefix)+'.stdout').read_bytes();stderr=Path(str(prefix)+'.stderr').read_bytes()
+ check('client route capture '+row['client'],len(stdout)==row['stdout_bytes'] and sha(stdout)==row['stdout_sha256'] and len(stderr)==row['stderr_bytes'] and sha(stderr)==row['stderr_sha256'])
+ check('named GitGuardian route not registered '+row['client'],row['status']=='not_configured' and row['exit_code']==1 and row['timed_out'] is False and any(x in (stdout+stderr).lower() for x in (b'not found',b'no mcp server',b'no such',b'not configured')))
+check('route probe is not an authentication claim',route['GitGuardian_authenticated_API_request_attempted'] is False and route['authentication_failure_demonstrated'] is False and route['credentials_or_config_exported'] is False and route['security_accepted'] is False)
+registry=json.loads((B/'readiness-refresh-gitguardian-registry.json').read_bytes());prefix=Path(registry['private_capture_prefix']);raw=Path(str(prefix)+'.stdout').read_bytes();err=Path(str(prefix)+'.stderr').read_bytes();rows=json.loads(raw)
+check('default registry exact private captures',sha(raw)==registry['stdout_sha256'] and len(raw)==registry['stdout_bytes'] and sha(err)==registry['stderr_sha256'] and len(err)==registry['stderr_bytes'])
+pattern=re.compile(r'git.?guardian|ggshield|gg[-_]mcp|mcp[-_]gg',re.I)
+check('default registry no matching provider route',registry['exit_code']==0 and registry['timed_out'] is False and type(rows) is list and len(rows)==registry['configured_server_count']==5 and registry['provider_name_or_transport_matches']==sum(bool(pattern.search(json.dumps(row,sort_keys=True))) for row in rows)==0 and registry['configuration_values_exported'] is False and registry['authentication_failure_demonstrated'] is False and registry['GitGuardian_authenticated_API_request_attempted'] is False)
+record=dict(kind='independent_readiness_snapshot_readback',count=len(checks),checks=checks,snapshot_sha256=sha((B/'readiness-refresh-snapshot.json').read_bytes()),readback_script_sha256=sha(Path(__file__).read_bytes()),scope_gate_passed=False,release_accepted=False)
+(B/'readiness-refresh-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))
