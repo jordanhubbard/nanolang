@@ -1,0 +1,13 @@
+{
+  "kind": "prepared_input_design_corrections",
+  "first_plan_sha256": "45c438c40f03763828eeb46b2401c8d8d54fd5a939d7257416ae4ed56d1daa61",
+  "amended_plan_sha256": "95b73b7098ab601a2dd0cdfab47c7ac1c0fb476cbda2817b99af80e227bdc033",
+  "first_review_verdict": "changes_requested",
+  "actual_output_suffix": ".test_output/postreport-descriptive-native",
+  "source_false_flags": 8,
+  "prepared_bound_bytes": 63017472,
+  "prepared_cap_bytes": 67108864,
+  "native_execution": false,
+  "design_approved": false,
+  "release_accepted": false
+}

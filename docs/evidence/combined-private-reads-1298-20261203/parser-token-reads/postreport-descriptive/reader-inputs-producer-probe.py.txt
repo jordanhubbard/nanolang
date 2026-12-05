@@ -1,0 +1,19 @@
+"""I inspect trusted producer schemas and observer file names without native work."""
+import ast,hashlib,importlib.util,json,os,sys
+from pathlib import Path
+B=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+raw=(B/'native_controller.py').read_bytes();tree=ast.parse(raw)
+shapes={}
+for n in ast.walk(tree):
+ if isinstance(n,ast.FunctionDef) and n.name in ('prepared_unchanged','verify','evidence','retain_inputs'):
+  calls=[x for x in ast.walk(n) if isinstance(x,ast.Return) and isinstance(x.value,ast.Call) and isinstance(x.value.func,ast.Name) and x.value.func.id=='dict']
+  for x in calls:shapes[n.name+':'+str(n.lineno)]=[k.arg for k in x.value.keywords]
+spec=importlib.util.spec_from_file_location('trusted_reader_inputs_producer_probe',B/'native_controller.py');module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module
+error=None;observer=[]
+try:
+ spec.loader.exec_module(module)
+ observer=[p.name for p in module.observer_paths()]
+except Exception as exc:error=type(exc).__name__+': '+str(exc)
+record=dict(kind='trusted_preparation_producer_import_and_schema_probe',source_sha256=hashlib.sha256(raw).hexdigest(),producer_return_dict_keys=shapes,import_and_observer_paths_refusal=error,observer_files=len(observer),observer_names=observer,observer_within_proposed_256_file_cap=len(observer)<=256,producer_module_imported_as_trusted_workspace_code=True,artifact_source_executed=False,native_product_or_helper_execution=False,native_compilation_or_preprocessing=False,full_prepared_runtime_model_checked=False,release_accepted=False)
+(B/'reader-inputs-producer-probe.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-inputs-producer-probe.py.txt').write_bytes(Path(__file__).read_bytes());print(json.dumps({k:v for k,v in record.items() if k not in ('observer_names','producer_return_dict_keys')}))

@@ -1,0 +1,9 @@
+# My prepared input implementation notes
+
+I have corrected design approval. I continue implementation under the existing user authorization to complete my release; the reviewer's remaining-gates sentence about obtaining another user release is outside its design-only scope and does not supersede that authorization. Runtime source/model review is still required before landing code.
+
+I pin my source output to SOURCE_ROOT+'/.test_output/postreport-descriptive-native', then fixed-preparation/inputs. Native SourceAdmission already requires its literal ROOT equals its resolved ROOT. My reader has a named resolved-root mismatch refusal and never silently changes the literal pin. I preserve the first review's incorrect root proposal as history and follow the unchanged FixedRun._layout/execute derivation.
+
+My exact helper references are fixed-preparation/helpers/query_identity, fixed-preparation/helpers/query_identity.before.d, fixed-preparation/helpers/query_identity.after.d; the same three spellings for owned_fixture; and fixed-preparation/held-helper/owned_held_writer plus its .before.d/.after.d siblings. Command directories are separate pending raw-capture work. Missing image/depfiles refuse, and hashes bind to reported metadata/depfile fields.
+
+I retain the eight bound-arithmetic controls as design probes, not a completed reader or prepared packet model. Deliberately oversized integer fields in width probes bound serialization; they are not valid host records. My actual trusted producer import and observer_paths call succeeded on this Linux host and found84files. I execute no retained artifact source, native helper or product. I still need actual retain_inputs/prepared_unchanged data/FD models, a full5465-row reader fixture, boundary/mutation controls, four modes, source review and independent readback. The roadmap row stays open.

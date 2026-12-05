@@ -1,0 +1,37 @@
+{
+  "kind": "prepared_input_design_bound_arithmetic",
+  "checks": [
+    "source row conservative width",
+    "retained row conservative width",
+    "metadata map conservative width",
+    "prepared arithmetic",
+    "source arithmetic",
+    "roles arithmetic",
+    "full original source count",
+    "actual full source bytes within cap"
+  ],
+  "conservative_fragment_measurements": {
+    "source_row": 4351,
+    "retained_row": 9545,
+    "metadata_map_entry": 8797
+  },
+  "upper_bound_components": {
+    "source": 25182720,
+    "retained": 19102720,
+    "helper_dependencies": 14155776,
+    "observer": 2359296,
+    "tools": 119808,
+    "other": 2097152
+  },
+  "prepared_bound_bytes": 63017472,
+  "prepared_cap_bytes": 67108864,
+  "prepared_margin_bytes": 4091392,
+  "original_source_count": 5465,
+  "original_source_object_pretty_bytes": 1128641,
+  "original_source_object_pretty_sha256": "96490a3aedf327d77daf0c4d24b514877b8d6c9132447b43b26f0bb9eef8d5ac",
+  "generator_sha256": "a98a62d309e795f4ab829e887d3173413d45646008594788903952199b1e666f",
+  "oversized_fragment_fields_are_bound_probes_not_valid_host_records": true,
+  "full_prepared_runtime_model_checked": false,
+  "native_execution": false,
+  "release_accepted": false
+}

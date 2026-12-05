@@ -1,0 +1,27 @@
+"""I check my proposed publication size arithmetic using JSON data only."""
+import hashlib,json,os
+from pathlib import Path
+B=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+if os.statvfs(B).f_favail<=1000:raise RuntimeError('I require free evidence inodes.')
+checks=[]
+def need(name,value):
+ if not value:raise RuntimeError(name)
+ checks.append(name)
+def count(value,indentation):return len(json.dumps(value,indent=2).replace('\n','\n'+' '*indentation).encode())+indentation+4
+maximum=(1<<127)-1;path='/'+'a'*4095
+metadata=dict(device=maximum,inode=maximum,size=maximum,links=maximum,mode=maximum,mtime_ns=-maximum,ctime_ns=-maximum,path=path,sha256='a'*64)
+source={path:dict(git_blob='b'*40,sha256='a'*64,size=maximum)}
+retained=dict(path=path,device=maximum,inode=maximum,expected_bytes=maximum,expected_sha256='a'*64,mode=maximum,complete=True,written_bytes=maximum,metadata=metadata)
+widths=dict(source_row=count(source,6),retained_row=count({'x'*256:retained},6),metadata_map_entry=count({path:metadata},8))
+need('source row conservative width',widths['source_row']<=4608)
+need('retained row conservative width',widths['retained_row']<=10496)
+need('metadata map conservative width',widths['metadata_map_entry']<=9216)
+parts=dict(source=5465*4608,retained=(6+6+3+13+3*512+256)*10496,helper_dependencies=3*512*9216,observer=256*9216,tools=13*9216,other=2*1024**2)
+need('prepared arithmetic',sum(parts.values())==63017472 and sum(parts.values())<64*1024**2)
+need('source arithmetic',parts['source']<32*1024**2)
+need('roles arithmetic',1820*(4096+256+512)<16*1024**2)
+catalog=json.loads((B/'reader-source-catalog.json').read_bytes())['sources'];sources={k:{f:v for f,v in row.items() if f!='mode'} for k,row in catalog.items()}
+encoded=(json.dumps(sources,indent=2)+'\n').encode();need('full original source count',len(sources)==5465)
+need('actual full source bytes within cap',len(encoded)<32*1024**2)
+raw=Path(__file__).read_bytes();record=dict(kind='prepared_input_design_bound_arithmetic',checks=checks,conservative_fragment_measurements=widths,upper_bound_components=parts,prepared_bound_bytes=sum(parts.values()),prepared_cap_bytes=64*1024**2,prepared_margin_bytes=64*1024**2-sum(parts.values()),original_source_count=len(sources),original_source_object_pretty_bytes=len(encoded),original_source_object_pretty_sha256=hashlib.sha256(encoded).hexdigest(),generator_sha256=hashlib.sha256(raw).hexdigest(),oversized_fragment_fields_are_bound_probes_not_valid_host_records=True,full_prepared_runtime_model_checked=False,native_execution=False,release_accepted=False)
+(B/'reader-inputs-design-bound-checks.json').write_text(json.dumps(record,indent=2)+'\n');(B/'reader-inputs-design-bound-checker.py.txt').write_bytes(raw);print(json.dumps(record))

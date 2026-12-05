@@ -1,0 +1,31 @@
+{
+  "kind": "prepared_input_design_checkpoint",
+  "anchor": "341ad83a7a758817af9d27d60a083178bfde6ce1",
+  "files_sha256": {
+    "current-postreport-reader-inputs-design-1298-invocation.json": "c01badfe09365f74e135273d5b74462bb792d98931abe9faa892ba275c5fbed9",
+    "current-postreport-reader-inputs-design-1298-prompt.txt": "4de1637f97ef44ea16eebb407e67ac50cc0009da2e4ece5163503efbfef5e10b",
+    "current-postreport-reader-inputs-design-1298-review.json": "44b6ff5f22559ad69b21a4315e63d2e676355045265ae91b0886d4a8c86510a1",
+    "current-postreport-reader-inputs-design-1298-stderr.txt": "1996b75d43b7aca212ef9e60d32be18a38592190a2001370bfe5d31a6e1fd2f8",
+    "current-postreport-reader-inputs-design-v2-1298-invocation.json": "d9e27a617ddc7cf5b4c8b5e068646480632b0731d281af1f28b3a57656bf434e",
+    "current-postreport-reader-inputs-design-v2-1298-prompt.txt": "464a313e45852f60b96848bdf0cb38b482d8d4322ca95c4092b6ecbcb07daa32",
+    "current-postreport-reader-inputs-design-v2-1298-review.json": "41be8e652c9818cba3b16e6fecb838b8a7661454077c2faf1897110fa3baa19a",
+    "current-postreport-reader-inputs-design-v2-1298-stderr.txt": "1996b75d43b7aca212ef9e60d32be18a38592190a2001370bfe5d31a6e1fd2f8",
+    "reader-inputs-coding-notes.md": "e3c6b210912c8b9a3b5d56ed5175125827e43932b922d9f251166e848d4a41fa",
+    "reader-inputs-design-bound-checker.py.txt": "a98a62d309e795f4ab829e887d3173413d45646008594788903952199b1e666f",
+    "reader-inputs-design-bound-checks.json": "b57852786c91d289cc1829d54d564d78b7b50a02736ec08ea0e9ba485d38af87",
+    "reader-inputs-design-checkpoint.md": "03f15774e040c567c44708478320cf423a868d25e9996ea0f39e76a19be42a43",
+    "reader-inputs-design-readback.json": "3509f10c7d4968e6f2b9aef8e7f7294a8c176fa87075f3a1088c35780fb81de5",
+    "reader-inputs-design-v2-amendment.json": "c9999322e657a07fd0f62a39dccfac58f7103ffeed7866ee41bf334d309a55f5",
+    "reader-inputs-plan-before-design-v2.md": "45c438c40f03763828eeb46b2401c8d8d54fd5a939d7257416ae4ed56d1daa61",
+    "reader-inputs-plan.md": "95b73b7098ab601a2dd0cdfab47c7ac1c0fb476cbda2817b99af80e227bdc033",
+    "reader-inputs-producer-probe.json": "e0822e4d5cc1cf1a6771a734d57d789c187bc48d3f691393f5f2582c275133ab",
+    "reader-inputs-producer-probe.py.txt": "5e5ef62ed4e0bee826888de71373acff827c2ceb2a8d119d644a67912f3a9da7"
+  },
+  "design_approved": true,
+  "runtime_implemented": false,
+  "full_preparation_semantics_checked": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "native_execution": false,
+  "release_accepted": false
+}
