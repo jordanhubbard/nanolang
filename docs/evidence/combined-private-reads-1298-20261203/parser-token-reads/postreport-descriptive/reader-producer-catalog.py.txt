@@ -1,0 +1,38 @@
+import ast,hashlib,json,os,subprocess
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+names=('observer_entry.py','observer_run.py','native_controller.py','product_controller.py','controller_owner.py','process_pump.py','controller_io.py')
+rows=[]
+for name in names:
+    raw=(b/name).read_bytes();tree=ast.parse(raw);parents={child:parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
+    def owner(node):
+        while node in parents:
+            node=parents[node]
+            if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)):return node.name
+        return '<module>'
+    publications=[];returns=[]
+    for node in ast.walk(tree):
+        if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute) and node.func.attr=='publish':
+            publications.append(dict(line=node.lineno,function=owner(node),call=ast.unparse(node)))
+        if isinstance(node,ast.Return) and isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Name) and node.value.func.id=='dict':
+            returns.append(dict(line=node.lineno,function=owner(node),literal_keys=[k.arg for k in node.value.keywords if k.arg is not None],
+                expansion_expressions=[ast.unparse(k.value) for k in node.value.keywords if k.arg is None]))
+    rows.append(dict(file=name,sha256=hashlib.sha256(raw).hexdigest(),publication_calls=publications,literal_dict_returns=returns))
+product='9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3'
+commit=subprocess.check_output(['git','cat-file','commit',product],cwd=root)
+assert len(commit)<=1024*1024
+actual=hashlib.sha1(b'commit '+str(len(commit)).encode()+b'\0'+commit).hexdigest();assert actual==product
+line=commit.splitlines()[0];assert line.startswith(b'tree ') and len(line)==45
+tree=line[5:].decode('ascii');assert tree=='b1c806d7b08aae74c908de94859d82bcddac6c2e'
+assert os.statvfs(b).f_favail>1000
+(b/'reader-original-product.commit.txt').write_bytes(commit)
+(b/'reader-source-authority.json').write_text(json.dumps(dict(kind='original_product_commit_tree_data',product=product,tree=tree,
+    git_commit_object_sha1=actual,raw_commit_path='reader-original-product.commit.txt',raw_commit_bytes=len(commit),
+    raw_commit_sha256=hashlib.sha256(commit).hexdigest(),native_execution=False,original_gate_passed=False,release_accepted=False),indent=2)+'\n')
+receipt=dict(kind='reader_producer_source_catalog_only',files=rows,publication_calls=sum(len(r['publication_calls']) for r in rows),
+    literal_dict_returns=sum(len(r['literal_dict_returns']) for r in rows),complete_dynamic_reference_graph_proved=False,
+    imported_or_executed_artifact_code=False,native_execution=False,independent_reader_accepted=False,release_accepted=False)
+(b/'reader-producer-catalog.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print(json.dumps(dict(producer_files=len(rows),publication_calls=receipt['publication_calls'],literal_dict_returns=receipt['literal_dict_returns'],
+    original_product_commit_hash_verified=True,original_product_tree=tree,complete_graph=False)))

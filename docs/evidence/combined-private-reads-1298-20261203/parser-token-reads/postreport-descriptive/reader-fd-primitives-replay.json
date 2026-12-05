@@ -1,0 +1,38 @@
+{
+  "kind": "reader_fd_primitives_replay",
+  "source_sha256": "28083f8ea62fc9f707191a99e6c3bd3bb8b697914a4fd2ebc2bdd867446c8aba",
+  "runs": [
+    {
+      "label": "315",
+      "count": 6,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "52d11565b1662f0486d775bdabc8341ce68d29e6d61f781662556819e3a67dc1"
+    },
+    {
+      "label": "312",
+      "count": 6,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "52d11565b1662f0486d775bdabc8341ce68d29e6d61f781662556819e3a67dc1"
+    },
+    {
+      "label": "315-opt",
+      "count": 6,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "52d11565b1662f0486d775bdabc8341ce68d29e6d61f781662556819e3a67dc1"
+    },
+    {
+      "label": "312-opt",
+      "count": 6,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "52d11565b1662f0486d775bdabc8341ce68d29e6d61f781662556819e3a67dc1"
+    }
+  ],
+  "total_checks": 24,
+  "native_execution": false,
+  "reader_implemented": false,
+  "independent_reader_accepted": false
+}

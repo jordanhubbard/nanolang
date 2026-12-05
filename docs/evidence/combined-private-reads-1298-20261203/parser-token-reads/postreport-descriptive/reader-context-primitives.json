@@ -1,0 +1,20 @@
+{
+  "kind": "fixed_tree_refusal_context_primitive_only",
+  "cases": [
+    {
+      "outer_handled_exception": false,
+      "cause_none": true,
+      "context_none": true,
+      "fixed_text": "I refuse my reader tree bytes."
+    },
+    {
+      "outer_handled_exception": true,
+      "cause_none": true,
+      "context_none": true,
+      "fixed_text": "I refuse my reader tree bytes."
+    }
+  ],
+  "runtime_reader_implemented": false,
+  "native_execution": false,
+  "independent_reader_accepted": false
+}

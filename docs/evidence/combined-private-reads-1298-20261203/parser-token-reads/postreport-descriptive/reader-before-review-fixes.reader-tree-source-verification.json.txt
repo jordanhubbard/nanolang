@@ -1,0 +1,18 @@
+{
+  "kind": "reader_tree_source_scope_only",
+  "anchor": "6a3486a9d5c096e604e38ea44b77816dce2ff406",
+  "existing_tracked_changes": [
+    "docs/ROADMAP.md"
+  ],
+  "all_existing_entry_bootstrap_run_git_native_product_c_unchanged": true,
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "source_sha256": {
+    "reader_tree.py": "a5167e8168967a9955618b9f6dad3c452ba016d4c96ea0fe7b871132a5edf1e9",
+    "check_reader_tree.py": "aeaafad467530ef64225b1c84e7dca3a44d7b1505ce1b9fd0243da21ba76edc7",
+    "check_reader_reentry.py": "c3873da640106b225d61fc03ef78b4019fe94384569a3da426ba7a55ec0a8f9a"
+  },
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "original_product_commit_tree_data",
+  "product": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "tree": "b1c806d7b08aae74c908de94859d82bcddac6c2e",
+  "git_commit_object_sha1": "9d7ce352cabbc374fae0e3d7bfbe5f21908f66c3",
+  "raw_commit_path": "reader-original-product.commit.txt",
+  "raw_commit_bytes": 282,
+  "raw_commit_sha256": "7a41cfc1854cbee9278e6d1e6f45345e3cbd84a392ab5a7b98f448b537a31ad4",
+  "native_execution": false,
+  "original_gate_passed": false,
+  "release_accepted": false,
+  "source_tree_bytes": 118559218,
+  "source_tree_sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4",
+  "source_tree_entries": 678632,
+  "source_tree_modes": {
+    "100644 blob": 678510,
+    "100755 blob": 122
+  },
+  "quoted_paths": 19,
+  "source_tree_reconstruction_independently_checked": false,
+  "source_tree_retained_private_path": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-data-1298-20261205/original-product-source-tree.txt",
+  "source_tree_private_retention_rehashed": true,
+  "source_tree_in_git": false,
+  "scope": "I retain the large raw tree on shared storage; this metadata and the pinned commit remain the reviewable authority."
+}

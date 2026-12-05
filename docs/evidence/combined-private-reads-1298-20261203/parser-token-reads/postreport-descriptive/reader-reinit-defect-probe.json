@@ -1,0 +1,10 @@
+{
+  "kind": "reader_reinitialization_source_defect_probe",
+  "source_reset_loses_original_root_fd": true,
+  "original_fd_still_open_until_model_cleanup": true,
+  "second_enter_was_permitted": true,
+  "model_closed_both_fds": true,
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

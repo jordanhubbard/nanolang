@@ -1,0 +1,381 @@
+{
+  "kind": "reader_producer_source_catalog_only",
+  "files": [
+    {
+      "file": "observer_entry.py",
+      "sha256": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+      "publication_calls": [
+        {
+          "line": 324,
+          "function": "ready",
+          "call": "self.core.publication.publish(value, path, storage, limit=MAX_DOCUMENT)"
+        }
+      ],
+      "literal_dict_returns": [
+        {
+          "line": 79,
+          "function": "_environment",
+          "literal_keys": [],
+          "expansion_expressions": []
+        }
+      ]
+    },
+    {
+      "file": "observer_run.py",
+      "sha256": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+      "publication_calls": [
+        {
+          "line": 174,
+          "function": "_publish",
+          "call": "self._core.publication.publish(value, path, storage, limit=MAX_DOCUMENT)"
+        },
+        {
+          "line": 187,
+          "function": "_retain_bundle",
+          "call": "self._core.publication.publish(self._inventory, self._inventory_path, self._inventory_storage, limit=MAX_DOCUMENT)"
+        },
+        {
+          "line": 328,
+          "function": "finish",
+          "call": "n.publication.publish(envelope, path, storage, limit=MAX_DOCUMENT)"
+        }
+      ],
+      "literal_dict_returns": [
+        {
+          "line": 33,
+          "function": "_environment",
+          "literal_keys": [],
+          "expansion_expressions": []
+        },
+        {
+          "line": 330,
+          "function": "finish",
+          "literal_keys": [
+            "envelope",
+            "storage"
+          ],
+          "expansion_expressions": []
+        }
+      ]
+    },
+    {
+      "file": "native_controller.py",
+      "sha256": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+      "publication_calls": [
+        {
+          "line": 403,
+          "function": "retain_inputs",
+          "call": "publication.publish(value, path, record)"
+        },
+        {
+          "line": 432,
+          "function": "prepare",
+          "call": "publication.publish(restored.evidence(), output / 'restore-intent.json', restore_intent)"
+        },
+        {
+          "line": 444,
+          "function": "prepare",
+          "call": "publication.publish(admission_value, output / 'inputs/resource-admission.json', admission_storage)"
+        }
+      ],
+      "literal_dict_returns": [
+        {
+          "line": 303,
+          "function": "owned_command",
+          "literal_keys": [
+            "stdout",
+            "stderr",
+            "manifest",
+            "storage"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 405,
+          "function": "retain_inputs",
+          "literal_keys": [
+            "files",
+            "roles",
+            "documents",
+            "storage",
+            "root"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 470,
+          "function": "prepared_unchanged",
+          "literal_keys": [
+            "source",
+            "retained_inputs",
+            "observer",
+            "tools",
+            "restored",
+            "helpers"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 580,
+          "function": "live_fixture_control",
+          "literal_keys": [
+            "kind",
+            "data",
+            "prepared_context",
+            "remaining_matrix_not_qualified",
+            "descriptive_raw_report_valid"
+          ],
+          "expansion_expressions": [
+            "{name: False for name in product.phase.FALSE_CLAIMS}"
+          ]
+        },
+        {
+          "line": 675,
+          "function": "_nonfatal_fixture_policy",
+          "literal_keys": [
+            "known_nonfatal_fixture_policy",
+            "arbitrary_signal_handlers_inspected"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 690,
+          "function": "_identity_packet_facts",
+          "literal_keys": [
+            "generations",
+            "brackets"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 722,
+          "function": "default_alarm_policy",
+          "literal_keys": [
+            "default_alarm_fixture_policy",
+            "arbitrary_signal_handlers_inspected"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 828,
+          "function": "identity_fixture_control",
+          "literal_keys": [
+            "kind",
+            "control",
+            "data",
+            "prepared_context",
+            "remaining_matrix_not_qualified",
+            "descriptive_raw_report_valid"
+          ],
+          "expansion_expressions": [
+            "{name: False for name in product.phase.FALSE_CLAIMS}"
+          ]
+        },
+        {
+          "line": 929,
+          "function": "alarm_fixture_control",
+          "literal_keys": [
+            "kind",
+            "contract",
+            "data",
+            "prepared_context",
+            "remaining_matrix_not_qualified",
+            "descriptive_raw_report_valid"
+          ],
+          "expansion_expressions": [
+            "{name: False for name in product.phase.FALSE_CLAIMS}"
+          ]
+        },
+        {
+          "line": 1048,
+          "function": "forced_fixture_control",
+          "literal_keys": [
+            "kind",
+            "contract",
+            "data",
+            "prepared_context",
+            "remaining_matrix_not_qualified",
+            "attach_or_suspension_established",
+            "kill_causation_established",
+            "descriptive_raw_report_valid"
+          ],
+          "expansion_expressions": [
+            "{name: False for name in product.phase.FALSE_CLAIMS}"
+          ]
+        },
+        {
+          "line": 1201,
+          "function": "held_writer_control",
+          "literal_keys": [
+            "kind",
+            "contract",
+            "data",
+            "prepared_context",
+            "remaining_matrix_not_qualified",
+            "kill_causation_established",
+            "kernel_delivery_bound_established",
+            "descriptive_raw_report_valid"
+          ],
+          "expansion_expressions": [
+            "{name: False for name in product.phase.FALSE_CLAIMS}"
+          ]
+        },
+        {
+          "line": 115,
+          "function": "evidence",
+          "literal_keys": [
+            "root",
+            "complete",
+            "files",
+            "plan"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 158,
+          "function": "verify",
+          "literal_keys": [
+            "kind",
+            "complete",
+            "files",
+            "source_host_identity_only",
+            "native_execution_approved"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 273,
+          "function": "verify",
+          "literal_keys": [
+            "kind",
+            "tools",
+            "record",
+            "complete_executed_host_closure",
+            "native_execution_approved"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 448,
+          "function": "prepare",
+          "literal_keys": [
+            "source",
+            "toolchain",
+            "provider",
+            "restored",
+            "helpers",
+            "observer",
+            "retained",
+            "native_controls_qualified",
+            "product_attempted",
+            "native_execution_approved"
+          ],
+          "expansion_expressions": []
+        },
+        {
+          "line": 478,
+          "function": "expected_refusal",
+          "literal_keys": [
+            "expected_refusal",
+            "error"
+          ],
+          "expansion_expressions": []
+        }
+      ]
+    },
+    {
+      "file": "product_controller.py",
+      "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+      "publication_calls": [
+        {
+          "line": 404,
+          "function": "capture_product",
+          "call": "ownership.publication.publish(packet, packet_path, storage, limit=64 * 1024 * 1024)"
+        }
+      ],
+      "literal_dict_returns": []
+    },
+    {
+      "file": "controller_owner.py",
+      "sha256": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+      "publication_calls": [
+        {
+          "line": 352,
+          "function": "_publish",
+          "call": "publication.publish(self._manifest, path, self._manifest_storage)"
+        }
+      ],
+      "literal_dict_returns": [
+        {
+          "line": 250,
+          "function": "finalized_exit_window",
+          "literal_keys": [
+            "kind",
+            "window",
+            "phase_rows",
+            "owner_manifest_storage",
+            "owner_manifest_checked",
+            "published_manifest_checked",
+            "raw_stream_custody_checked",
+            "native_identity_checked",
+            "native_notice_source_not_checked",
+            "full_artifact_readback_not_checked",
+            "raw_stack_checked",
+            "descriptive_raw_report_valid"
+          ],
+          "expansion_expressions": [
+            "{name: False for name in phase.FALSE_CLAIMS}"
+          ]
+        },
+        {
+          "line": 261,
+          "function": "_owner_evidence",
+          "literal_keys": [
+            "cancellation_signals_deferred",
+            "interrupted",
+            "first_signal",
+            "first_signal_monotonic_ns",
+            "signal_clock_failure",
+            "signal_count",
+            "handler_restoration_errors",
+            "initial_dispositions",
+            "initial_mask",
+            "finalization_complete",
+            "native_ownership_controls_not_checked"
+          ],
+          "expansion_expressions": []
+        }
+      ]
+    },
+    {
+      "file": "process_pump.py",
+      "sha256": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+      "publication_calls": [],
+      "literal_dict_returns": []
+    },
+    {
+      "file": "controller_io.py",
+      "sha256": "54d9602bba1a8a78db1bb46c5023fbef9abdf5569688261a975da8c2f365deed",
+      "publication_calls": [],
+      "literal_dict_returns": [
+        {
+          "line": 185,
+          "function": "bind_capture",
+          "literal_keys": [
+            "stdout_custody_checked",
+            "owner_manifest_checked",
+            "full_artifact_readback_not_checked"
+          ],
+          "expansion_expressions": []
+        }
+      ]
+    }
+  ],
+  "publication_calls": 9,
+  "literal_dict_returns": 22,
+  "complete_dynamic_reference_graph_proved": false,
+  "imported_or_executed_artifact_code": false,
+  "native_execution": false,
+  "independent_reader_accepted": false,
+  "release_accepted": false
+}

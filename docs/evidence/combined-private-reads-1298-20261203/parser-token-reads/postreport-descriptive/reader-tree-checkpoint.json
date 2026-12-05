@@ -1,0 +1,23 @@
+{
+  "kind": "bounded_reader_tree_source_model_checkpoint",
+  "anchor": "6a3486a9d5c096e604e38ea44b77816dce2ff406",
+  "issue": 1298,
+  "runs": 8,
+  "checks": 1736,
+  "reader_sha256": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+  "endpoint_sha256": "e682802f528c902081c7eaa3f14f347cba03c15395a8f1efecd1a53a7b6a5004",
+  "design_v2_approved": true,
+  "corrected_source_approved": true,
+  "final_advisories_approved": true,
+  "runtime_unchanged_after_approval": true,
+  "existing_entry_bootstrap_run_git_native_product_c_unchanged": true,
+  "source_tree_bytes": 118559218,
+  "source_tree_entries": 678632,
+  "large_source_tree_kept_outside_git": true,
+  "actual_large_bytes_index_read_reverify": true,
+  "source_tree_semantics_checked": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "native_execution": false,
+  "release_accepted": false
+}

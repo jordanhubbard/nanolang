@@ -1,0 +1,55 @@
+"""I retain an old-source red/new-source green file-query refusal model."""
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from unittest.mock import patch
+
+BASE=Path(__file__).resolve().parent
+OLD='1850d20ec75c22ab9a98ee5f4a87f8da58f8deeea480c44320c4cb7fdd460b4a'
+
+
+def load(name,path):
+    loader=importlib.machinery.SourceFileLoader(name,str(path));spec=importlib.util.spec_from_loader(name,loader)
+    module=importlib.util.module_from_spec(spec);loader.exec_module(module);return module
+
+
+def probe(module):
+    with tempfile.TemporaryDirectory(prefix='reader-reentry-') as directory:
+        root=Path(directory).resolve();(root/'file').write_bytes(b'abc');after=[];fired=[];caught=False
+        with module.Tree(str(root)) as tree:
+            def uid():
+                if not fired:
+                    fired.append(True)
+                    try:tree.close()
+                    except module.TreeRefusal:pass
+                    else:raise RuntimeError('I accept a reentrant close.')
+                return os.geteuid()
+            originals={name:getattr(os,name) for name in ('open','stat','fstat','read','scandir')}
+            def wrapped(name):
+                def call(*args,**kwargs):
+                    if tree._failed:after.append(name)
+                    return originals[name](*args,**kwargs)
+                return call
+            with patch.object(module,'_uid',uid):
+                with patch.object(os,'open',wrapped('open')),patch.object(os,'stat',wrapped('stat')),patch.object(os,'fstat',wrapped('fstat')),patch.object(os,'read',wrapped('read')),patch.object(os,'scandir',wrapped('scandir')):
+                    try:tree.index()
+                    except module.TreeRefusal:caught=True
+            if not caught or fired!=[True] or tree._root_fd is None:raise RuntimeError('I lose my reentry precondition.')
+        return after
+
+
+if __name__=='__main__':
+    old=BASE/'reader-before-io-guard.reader_tree.py.txt'
+    if hashlib.sha256(old.read_bytes()).hexdigest()!=OLD:raise RuntimeError('I refuse changed red source.')
+    with patch.object(subprocess,'Popen',side_effect=AssertionError('I forbid process/native launches.')):
+        before=probe(load('reader_before_io_guard',old));after=probe(load('reader_after_io_guard',BASE/'reader_tree.py'))
+    if not before or after:raise RuntimeError('I lose old-red/new-green file query behavior.')
+    print(json.dumps(dict(kind='reader_reentry_source_regression',count=2,old_source_sha256=OLD,
+        old_source_queries_after_latch=before,new_source_queries_after_latch=after,
+        old_source_violates_contract=True,new_source_preserves_contract=True,
+        native_execution=False,independent_full_reader_checked=False,release_accepted=False),indent=2))

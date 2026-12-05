@@ -1,0 +1,70 @@
+{
+  "kind": "reader_reentry_source_regression",
+  "count": 5,
+  "controls": [
+    {
+      "when": "uid",
+      "old_queries_after_latch": [
+        "open",
+        "stat",
+        "open",
+        "fstat",
+        "stat",
+        "open",
+        "fstat",
+        "stat",
+        "open",
+        "fstat",
+        "fstat",
+        "fstat",
+        "open",
+        "fstat",
+        "fstat",
+        "scandir",
+        "readdir",
+        "entry.stat"
+      ],
+      "new_queries_after_latch": [],
+      "passed": true
+    },
+    {
+      "when": "iterator-create",
+      "old_queries_after_latch": [
+        "readdir",
+        "entry.stat"
+      ],
+      "new_queries_after_latch": [],
+      "passed": true
+    },
+    {
+      "when": "iterator-next",
+      "old_queries_after_latch": [
+        "entry.stat"
+      ],
+      "new_queries_after_latch": [],
+      "passed": true
+    },
+    {
+      "when": "removed-guard:iterator-create",
+      "queries_after_latch": [
+        "readdir"
+      ],
+      "passed": true
+    },
+    {
+      "when": "removed-guard:iterator-next",
+      "queries_after_latch": [
+        "entry.stat"
+      ],
+      "passed": true
+    }
+  ],
+  "old_source_sha256": "1850d20ec75c22ab9a98ee5f4a87f8da58f8deeea480c44320c4cb7fdd460b4a",
+  "current_source_sha256": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+  "old_source_violates_contract": true,
+  "new_source_preserves_contract": true,
+  "removed_guards_are_detected": true,
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

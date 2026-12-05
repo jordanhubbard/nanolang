@@ -1,0 +1,26 @@
+import hashlib,importlib.util,json,os,subprocess,time
+from pathlib import Path
+from unittest.mock import patch
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+authority=json.loads((b/'reader-source-authority.json').read_bytes())
+path=Path(authority['source_tree_retained_private_path']).resolve(strict=True)
+spec=importlib.util.spec_from_file_location('reader_real_data_probe',b/'reader_tree.py')
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+source=(b/'reader_tree.py').read_bytes();started=time.monotonic()
+with patch.object(subprocess,'Popen',side_effect=AssertionError('I forbid process/native launches.')):
+    with m.Tree(str(path.parent)) as tree:
+        inventory=tree.index()
+        if inventory!=((path.name,authority['source_tree_bytes'],authority['source_tree_sha256']),):raise RuntimeError('I lose real data inventory.')
+        raw=tree.read(path.name,authority['source_tree_bytes'])
+        if len(raw)!=authority['source_tree_bytes'] or hashlib.sha256(raw).hexdigest()!=authority['source_tree_sha256']:raise RuntimeError('I lose real data bytes.')
+        del raw
+        tree.verify()
+if source!=(b/'reader_tree.py').read_bytes():raise RuntimeError('I change my reader source.')
+if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+value=dict(kind='reader_tree_actual_large_data_probe',reader_sha256=hashlib.sha256(source).hexdigest(),
+    source_tree_bytes=authority['source_tree_bytes'],source_tree_entries=authority['source_tree_entries'],sha256=authority['source_tree_sha256'],
+    indexed_read_and_reverified=True,seconds=time.monotonic()-started,native_execution=False,
+    source_tree_semantics_validated=False,original_provider_zip_runtime_qualified=False,
+    independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
+(b/'reader-real-tree-probe.json').write_text(json.dumps(value,indent=2)+'\n');print(json.dumps(value))

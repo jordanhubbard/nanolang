@@ -1,0 +1,6 @@
+tree b1c806d7b08aae74c908de94859d82bcddac6c2e
+parent 0904da6ee6e0d81f8e49a5d15c2754f89f5a60c5
+author Jordan Hubbard <jordanhubbard@gmail.com> 1796377180 -0800
+committer Jordan Hubbard <jordanhubbard@gmail.com> 1796377180 -0800
+
+Route my internal parser queries through token fields

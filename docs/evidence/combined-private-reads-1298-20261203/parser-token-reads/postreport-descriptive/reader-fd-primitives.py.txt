@@ -1,0 +1,35 @@
+import json,os,stat,tempfile
+from pathlib import Path
+rows=[]
+def check(name,value):
+    if not value:raise RuntimeError('I fail my reader FD probe: '+name)
+    rows.append(dict(name=name,passed=True))
+with tempfile.TemporaryDirectory(prefix='reader-fd-model-',dir='/dev/shm') as directory:
+    root=Path(directory);(root/'data').write_bytes(b'abc');(root/'nested').mkdir();(root/'nested'/'empty').write_bytes(b'')
+    (root/'link').symlink_to(root/'data');os.mkfifo(root/'fifo')
+    flags=os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_NONBLOCK
+    parent=os.open(root,flags)
+    try:
+        before=os.fstat(parent)
+        with os.scandir(parent) as stream:
+            names={entry.name for entry in stream}
+        check('scandir FD leaves caller FD valid',os.fstat(parent)==before)
+        check('scandir all names',names=={'data','nested','link','fifo'})
+        check('directory cloexec',not os.get_inheritable(parent))
+        nested=os.open('nested',flags,dir_fd=parent)
+        try:
+            child=os.open('empty',os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=nested)
+            try:check('relative child empty bytes',os.read(child,1)==b'' and stat.S_ISREG(os.fstat(child).st_mode))
+            finally:os.close(child)
+        finally:os.close(nested)
+        refused=False
+        try:descriptor=os.open('link',os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=parent)
+        except OSError:refused=True
+        else:os.close(descriptor)
+        check('nofollow refuses symlink',refused)
+        fifo=os.open('fifo',os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=parent)
+        try:check('nonblock FIFO opens for immediate type refusal',stat.S_ISFIFO(os.fstat(fifo).st_mode) and not stat.S_ISREG(os.fstat(fifo).st_mode))
+        finally:os.close(fifo)
+    finally:os.close(parent)
+print(json.dumps(dict(kind='reader_fd_primitives_only',count=len(rows),controls=rows,native_execution=False,
+    reader_implemented=False,independent_reader_accepted=False,release_accepted=False),indent=2))

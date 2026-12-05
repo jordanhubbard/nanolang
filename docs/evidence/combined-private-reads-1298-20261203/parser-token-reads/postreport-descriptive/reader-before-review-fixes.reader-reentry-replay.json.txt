@@ -1,0 +1,73 @@
+{
+  "kind": "reader_reentry_red_green_replay",
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_reentry.py"
+      ],
+      "exit_code": 0,
+      "count": 2,
+      "stderr_bytes": 0,
+      "stdout_sha256": "0c6d0c5863368f11b9c88b2093126c5f80b2be4bda6c839bc5652375bec03370"
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_reentry.py"
+      ],
+      "exit_code": 0,
+      "count": 2,
+      "stderr_bytes": 0,
+      "stdout_sha256": "0c6d0c5863368f11b9c88b2093126c5f80b2be4bda6c839bc5652375bec03370"
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_reentry.py"
+      ],
+      "exit_code": 0,
+      "count": 2,
+      "stderr_bytes": 0,
+      "stdout_sha256": "0c6d0c5863368f11b9c88b2093126c5f80b2be4bda6c839bc5652375bec03370"
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_reentry.py"
+      ],
+      "exit_code": 0,
+      "count": 2,
+      "stderr_bytes": 0,
+      "stdout_sha256": "0c6d0c5863368f11b9c88b2093126c5f80b2be4bda6c839bc5652375bec03370"
+    }
+  ],
+  "total_checks": 8,
+  "source_sha256": {
+    "reader_tree.py": "a5167e8168967a9955618b9f6dad3c452ba016d4c96ea0fe7b871132a5edf1e9",
+    "check_reader_reentry.py": "c3873da640106b225d61fc03ef78b4019fe94384569a3da426ba7a55ec0a8f9a",
+    "reader-before-io-guard.reader_tree.py.txt": "1850d20ec75c22ab9a98ee5f4a87f8da58f8deeea480c44320c4cb7fdd460b4a"
+  },
+  "all_four_outputs_equal": true,
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

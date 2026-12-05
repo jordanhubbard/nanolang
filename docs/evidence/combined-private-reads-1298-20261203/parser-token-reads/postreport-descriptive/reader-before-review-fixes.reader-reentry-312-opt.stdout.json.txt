@@ -1,0 +1,29 @@
+{
+  "kind": "reader_reentry_source_regression",
+  "count": 2,
+  "old_source_sha256": "1850d20ec75c22ab9a98ee5f4a87f8da58f8deeea480c44320c4cb7fdd460b4a",
+  "old_source_queries_after_latch": [
+    "open",
+    "stat",
+    "open",
+    "fstat",
+    "stat",
+    "open",
+    "fstat",
+    "stat",
+    "open",
+    "fstat",
+    "fstat",
+    "fstat",
+    "open",
+    "fstat",
+    "fstat",
+    "scandir"
+  ],
+  "new_source_queries_after_latch": [],
+  "old_source_violates_contract": true,
+  "new_source_preserves_contract": true,
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "release_accepted": false
+}

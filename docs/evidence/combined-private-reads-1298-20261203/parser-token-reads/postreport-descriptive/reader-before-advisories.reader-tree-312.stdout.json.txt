@@ -1,0 +1,1662 @@
+{
+  "kind": "bounded_reader_tree_source_data_controls",
+  "count": 413,
+  "controls": [
+    {
+      "name": "immutable sorted actual inventory",
+      "passed": true
+    },
+    {
+      "name": "actual data",
+      "passed": true
+    },
+    {
+      "name": "actual empty",
+      "passed": true
+    },
+    {
+      "name": "verify no acceptance output",
+      "passed": true
+    },
+    {
+      "name": "baseline FD equality",
+      "passed": true
+    },
+    {
+      "name": "idempotent close",
+      "passed": true
+    },
+    {
+      "name": "reuse refusal",
+      "passed": true
+    },
+    {
+      "name": "reuse no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "empty tree index",
+      "passed": true
+    },
+    {
+      "name": "separate UTF8 root rule",
+      "passed": true
+    },
+    {
+      "name": "close before enter refusal",
+      "passed": true
+    },
+    {
+      "name": "close before enter no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 0 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 0 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 1 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 1 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 2 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 2 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 3 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 3 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 4 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 4 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 5 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 5 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 6 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 6 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 7 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 7 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 8 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 8 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 9 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 9 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 10 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 10 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 11 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 11 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root 12 refusal",
+      "passed": true
+    },
+    {
+      "name": "root 12 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root final symlink refusal",
+      "passed": true
+    },
+    {
+      "name": "root final symlink no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root ancestor symlink refusal",
+      "passed": true
+    },
+    {
+      "name": "root ancestor symlink no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "missing root refusal",
+      "passed": true
+    },
+    {
+      "name": "missing root no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "traceback excludes input root sentinel",
+      "passed": true
+    },
+    {
+      "name": "missing FD capability refusal",
+      "passed": true
+    },
+    {
+      "name": "missing FD capability no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "missing dir_fd capability refusal",
+      "passed": true
+    },
+    {
+      "name": "missing dir_fd capability no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "symlink refusal",
+      "passed": true
+    },
+    {
+      "name": "symlink no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "symlink latched refusal",
+      "passed": true
+    },
+    {
+      "name": "symlink latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "symlink latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "symlink FD equality",
+      "passed": true
+    },
+    {
+      "name": "hardlink refusal",
+      "passed": true
+    },
+    {
+      "name": "hardlink no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "hardlink latched refusal",
+      "passed": true
+    },
+    {
+      "name": "hardlink latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "hardlink latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "hardlink FD equality",
+      "passed": true
+    },
+    {
+      "name": "fifo refusal",
+      "passed": true
+    },
+    {
+      "name": "fifo no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "fifo latched refusal",
+      "passed": true
+    },
+    {
+      "name": "fifo latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "fifo latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "fifo FD equality",
+      "passed": true
+    },
+    {
+      "name": "socket refusal",
+      "passed": true
+    },
+    {
+      "name": "socket no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "socket latched refusal",
+      "passed": true
+    },
+    {
+      "name": "socket latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "socket latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "socket FD equality",
+      "passed": true
+    },
+    {
+      "name": "case refusal",
+      "passed": true
+    },
+    {
+      "name": "case no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "case latched refusal",
+      "passed": true
+    },
+    {
+      "name": "case latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "case latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "case FD equality",
+      "passed": true
+    },
+    {
+      "name": "foreign refusal",
+      "passed": true
+    },
+    {
+      "name": "foreign no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "foreign FD equality",
+      "passed": true
+    },
+    {
+      "name": "file-mode refusal",
+      "passed": true
+    },
+    {
+      "name": "file-mode no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "file-mode latched refusal",
+      "passed": true
+    },
+    {
+      "name": "file-mode latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "file-mode latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "file-mode FD equality",
+      "passed": true
+    },
+    {
+      "name": "dir-mode refusal",
+      "passed": true
+    },
+    {
+      "name": "dir-mode no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "dir-mode latched refusal",
+      "passed": true
+    },
+    {
+      "name": "dir-mode latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "dir-mode latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "dir-mode FD equality",
+      "passed": true
+    },
+    {
+      "name": "setuid refusal",
+      "passed": true
+    },
+    {
+      "name": "setuid no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "setuid latched refusal",
+      "passed": true
+    },
+    {
+      "name": "setuid latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "setuid latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "setuid FD equality",
+      "passed": true
+    },
+    {
+      "name": "sticky refusal",
+      "passed": true
+    },
+    {
+      "name": "sticky no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "sticky latched refusal",
+      "passed": true
+    },
+    {
+      "name": "sticky latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "sticky latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "sticky FD equality",
+      "passed": true
+    },
+    {
+      "name": "no-read refusal",
+      "passed": true
+    },
+    {
+      "name": "no-read no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "no-read latched refusal",
+      "passed": true
+    },
+    {
+      "name": "no-read latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "no-read latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "no-read FD equality",
+      "passed": true
+    },
+    {
+      "name": "no-dir-execute refusal",
+      "passed": true
+    },
+    {
+      "name": "no-dir-execute no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "no-dir-execute latched refusal",
+      "passed": true
+    },
+    {
+      "name": "no-dir-execute latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "no-dir-execute latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "no-dir-execute FD equality",
+      "passed": true
+    },
+    {
+      "name": "invalid-name refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid-name no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "invalid-name latched refusal",
+      "passed": true
+    },
+    {
+      "name": "invalid-name latched no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "invalid-name latched zero data queries",
+      "passed": true
+    },
+    {
+      "name": "invalid-name FD equality",
+      "passed": true
+    },
+    {
+      "name": "execute bits data only",
+      "passed": true
+    },
+    {
+      "name": "relative 0 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 0 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 0 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 0 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 0 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 1 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 1 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 1 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 1 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 1 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 2 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 2 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 2 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 2 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 2 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 3 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 3 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 3 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 3 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 3 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 4 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 4 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 4 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 4 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 4 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 5 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 5 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 5 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 5 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 5 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 6 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 6 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 6 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 6 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 6 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 7 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 7 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 7 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 7 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 7 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 8 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 8 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 8 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 8 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 8 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 9 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 9 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 9 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 9 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 9 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 10 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 10 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 10 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 10 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 10 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "relative 11 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative 11 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 11 refusal",
+      "passed": true
+    },
+    {
+      "name": "relative latch 11 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative latch 11 zero data queries",
+      "passed": true
+    },
+    {
+      "name": "limit None refusal",
+      "passed": true
+    },
+    {
+      "name": "limit None no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "limit False refusal",
+      "passed": true
+    },
+    {
+      "name": "limit False no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "limit -1 refusal",
+      "passed": true
+    },
+    {
+      "name": "limit -1 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "limit 1073741825 refusal",
+      "passed": true
+    },
+    {
+      "name": "limit 1073741825 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "limit 0 refusal",
+      "passed": true
+    },
+    {
+      "name": "limit 0 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "preindex refusal",
+      "passed": true
+    },
+    {
+      "name": "preindex no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "preverify refusal",
+      "passed": true
+    },
+    {
+      "name": "preverify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "second-index refusal",
+      "passed": true
+    },
+    {
+      "name": "second-index no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "missing refusal",
+      "passed": true
+    },
+    {
+      "name": "missing no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "closed read refusal",
+      "passed": true
+    },
+    {
+      "name": "closed read no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "closed verify refusal",
+      "passed": true
+    },
+    {
+      "name": "closed verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "closed read/verify zero data queries",
+      "passed": true
+    },
+    {
+      "name": "MAX_FILES exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_FILES over refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_FILES over no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "MAX_DIRS exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_DIRS over refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_DIRS over no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "MAX_DEPTH exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_DEPTH over refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_DEPTH over no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "MAX_COMPONENT exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_COMPONENT over refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_COMPONENT over no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "MAX_FILE exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_FILE over refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_FILE over no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "MAX_TOTAL exact",
+      "passed": true
+    },
+    {
+      "name": "MAX_TOTAL over refusal",
+      "passed": true
+    },
+    {
+      "name": "MAX_TOTAL over no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "relative path exact",
+      "passed": true
+    },
+    {
+      "name": "relative path over refusal",
+      "passed": true
+    },
+    {
+      "name": "relative path over no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "content verify refusal",
+      "passed": true
+    },
+    {
+      "name": "content verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "content mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "observable ctime precondition",
+      "passed": true
+    },
+    {
+      "name": "restore verify refusal",
+      "passed": true
+    },
+    {
+      "name": "restore verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "restore mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "replace verify refusal",
+      "passed": true
+    },
+    {
+      "name": "replace verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "replace mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "add verify refusal",
+      "passed": true
+    },
+    {
+      "name": "add verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "add mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "remove verify refusal",
+      "passed": true
+    },
+    {
+      "name": "remove verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "remove mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "mode verify refusal",
+      "passed": true
+    },
+    {
+      "name": "mode verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "mode mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "hardlink verify refusal",
+      "passed": true
+    },
+    {
+      "name": "hardlink verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "hardlink mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "empty-dir verify refusal",
+      "passed": true
+    },
+    {
+      "name": "empty-dir verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "empty-dir mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "root-replace verify refusal",
+      "passed": true
+    },
+    {
+      "name": "root-replace verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root-replace mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "read changed bytes refusal",
+      "passed": true
+    },
+    {
+      "name": "read changed bytes no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "read-error refusal",
+      "passed": true
+    },
+    {
+      "name": "read-error no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "read-error latch refusal",
+      "passed": true
+    },
+    {
+      "name": "read-error latch no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "read-error latch zero data queries",
+      "passed": true
+    },
+    {
+      "name": "read-error FD equality",
+      "passed": true
+    },
+    {
+      "name": "interrupt refusal",
+      "passed": true
+    },
+    {
+      "name": "interrupt no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "interrupt latch refusal",
+      "passed": true
+    },
+    {
+      "name": "interrupt latch no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "interrupt latch zero data queries",
+      "passed": true
+    },
+    {
+      "name": "interrupt FD equality",
+      "passed": true
+    },
+    {
+      "name": "short refusal",
+      "passed": true
+    },
+    {
+      "name": "short no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "short latch refusal",
+      "passed": true
+    },
+    {
+      "name": "short latch no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "short latch zero data queries",
+      "passed": true
+    },
+    {
+      "name": "short FD equality",
+      "passed": true
+    },
+    {
+      "name": "growth refusal",
+      "passed": true
+    },
+    {
+      "name": "growth no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "growth latch refusal",
+      "passed": true
+    },
+    {
+      "name": "growth latch no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "growth latch zero data queries",
+      "passed": true
+    },
+    {
+      "name": "growth FD equality",
+      "passed": true
+    },
+    {
+      "name": "early-close-error refusal",
+      "passed": true
+    },
+    {
+      "name": "early-close-error no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "early-close-error latch refusal",
+      "passed": true
+    },
+    {
+      "name": "early-close-error latch no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "early-close-error latch zero data queries",
+      "passed": true
+    },
+    {
+      "name": "early-close-error FD equality",
+      "passed": true
+    },
+    {
+      "name": "root close refusal",
+      "passed": true
+    },
+    {
+      "name": "root close no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "close clears before one attempt",
+      "passed": true
+    },
+    {
+      "name": "reused FD survives second close",
+      "passed": true
+    },
+    {
+      "name": "cleanup preserves caller primary",
+      "passed": true
+    },
+    {
+      "name": "primary no cleanup attribute",
+      "passed": true
+    },
+    {
+      "name": "reentrant close no IO refusal",
+      "passed": true
+    },
+    {
+      "name": "reentrant close no IO no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "outer after reentrant close refusal",
+      "passed": true
+    },
+    {
+      "name": "outer after reentrant close no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "active failure no new filesystem opens",
+      "passed": true
+    },
+    {
+      "name": "reentrant close preserves root FD",
+      "passed": true
+    },
+    {
+      "name": "foreign close refusal",
+      "passed": true
+    },
+    {
+      "name": "foreign close no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "foreign close preserves owned FD",
+      "passed": true
+    },
+    {
+      "name": "caller handler context refusal",
+      "passed": true
+    },
+    {
+      "name": "caller handler context no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "directory changed during enumeration refusal",
+      "passed": true
+    },
+    {
+      "name": "directory changed during enumeration no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "listing mutation FD equality",
+      "passed": true
+    },
+    {
+      "name": "regular to FIFO before open refusal",
+      "passed": true
+    },
+    {
+      "name": "regular to FIFO before open no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "FIFO swap no bytes read",
+      "passed": true
+    },
+    {
+      "name": "FIFO swap FD equality",
+      "passed": true
+    },
+    {
+      "name": "actual file growth during read refusal",
+      "passed": true
+    },
+    {
+      "name": "actual file growth during read no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "actual growth occurred",
+      "passed": true
+    },
+    {
+      "name": "actual growth FD equality",
+      "passed": true
+    },
+    {
+      "name": "reinit live refusal",
+      "passed": true
+    },
+    {
+      "name": "reinit live no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reinit live zero data queries",
+      "passed": true
+    },
+    {
+      "name": "reinit keeps original root live",
+      "passed": true
+    },
+    {
+      "name": "reuse enter live refusal",
+      "passed": true
+    },
+    {
+      "name": "reuse enter live no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reuse enter live zero data queries",
+      "passed": true
+    },
+    {
+      "name": "reinit FD equality live",
+      "passed": true
+    },
+    {
+      "name": "reinit indexed refusal",
+      "passed": true
+    },
+    {
+      "name": "reinit indexed no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reinit indexed zero data queries",
+      "passed": true
+    },
+    {
+      "name": "reinit keeps original root indexed",
+      "passed": true
+    },
+    {
+      "name": "reuse enter indexed refusal",
+      "passed": true
+    },
+    {
+      "name": "reuse enter indexed no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reuse enter indexed zero data queries",
+      "passed": true
+    },
+    {
+      "name": "reinit FD equality indexed",
+      "passed": true
+    },
+    {
+      "name": "prepare failed read refusal",
+      "passed": true
+    },
+    {
+      "name": "prepare failed read no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reinit failed refusal",
+      "passed": true
+    },
+    {
+      "name": "reinit failed no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reinit failed zero data queries",
+      "passed": true
+    },
+    {
+      "name": "reinit keeps original root failed",
+      "passed": true
+    },
+    {
+      "name": "reuse enter failed refusal",
+      "passed": true
+    },
+    {
+      "name": "reuse enter failed no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reuse enter failed zero data queries",
+      "passed": true
+    },
+    {
+      "name": "reinit FD equality failed",
+      "passed": true
+    },
+    {
+      "name": "reinit closed refusal",
+      "passed": true
+    },
+    {
+      "name": "reinit closed no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reinit closed zero data queries",
+      "passed": true
+    },
+    {
+      "name": "reinit keeps original root closed",
+      "passed": true
+    },
+    {
+      "name": "reuse enter closed refusal",
+      "passed": true
+    },
+    {
+      "name": "reuse enter closed no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "reuse enter closed zero data queries",
+      "passed": true
+    },
+    {
+      "name": "reinit FD equality closed",
+      "passed": true
+    },
+    {
+      "name": "foreign enter refusal",
+      "passed": true
+    },
+    {
+      "name": "foreign enter no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "foreign enter zero data queries",
+      "passed": true
+    },
+    {
+      "name": "foreign enter keeps owned root",
+      "passed": true
+    },
+    {
+      "name": "digest-only read refusal",
+      "passed": true
+    },
+    {
+      "name": "digest-only read no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "digest latch read refusal",
+      "passed": true
+    },
+    {
+      "name": "digest latch read no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "after digest read zero data queries",
+      "passed": true
+    },
+    {
+      "name": "digest-only verify refusal",
+      "passed": true
+    },
+    {
+      "name": "digest-only verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "digest latch verify refusal",
+      "passed": true
+    },
+    {
+      "name": "digest latch verify no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "after digest verify zero data queries",
+      "passed": true
+    },
+    {
+      "name": "failed-guard mutant differs",
+      "passed": true
+    },
+    {
+      "name": "query spy rejects missing-guard mutant",
+      "passed": true
+    },
+    {
+      "name": "digest mutant differs",
+      "passed": true
+    },
+    {
+      "name": "missing digest mutant exposes read",
+      "passed": true
+    },
+    {
+      "name": "missing digest mutant exposes verify",
+      "passed": true
+    },
+    {
+      "name": "late-close refusal",
+      "passed": true
+    },
+    {
+      "name": "late-close no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "late close follows data and EOF reads",
+      "passed": true
+    },
+    {
+      "name": "late-close injected once",
+      "passed": true
+    },
+    {
+      "name": "late-close FD equality",
+      "passed": true
+    },
+    {
+      "name": "iterator-close refusal",
+      "passed": true
+    },
+    {
+      "name": "iterator-close no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "iterator-close injected once",
+      "passed": true
+    },
+    {
+      "name": "iterator-close FD equality",
+      "passed": true
+    },
+    {
+      "name": "root UTF8 exact cap",
+      "passed": true
+    },
+    {
+      "name": "root UTF8 cap over refusal",
+      "passed": true
+    },
+    {
+      "name": "root UTF8 cap over no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o777 refusal",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o777 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o1700 refusal",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o1700 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o4700 refusal",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o4700 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o200 refusal",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o200 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o400 refusal",
+      "passed": true
+    },
+    {
+      "name": "root mode 0o400 no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "nonASCII descendant refusal",
+      "passed": true
+    },
+    {
+      "name": "nonASCII descendant no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "foreign-file refusal",
+      "passed": true
+    },
+    {
+      "name": "foreign-file no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "foreign-file FD equality",
+      "passed": true
+    },
+    {
+      "name": "foreign-directory refusal",
+      "passed": true
+    },
+    {
+      "name": "foreign-directory no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "foreign-directory FD equality",
+      "passed": true
+    },
+    {
+      "name": "device-file refusal",
+      "passed": true
+    },
+    {
+      "name": "device-file no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "device-file FD equality",
+      "passed": true
+    },
+    {
+      "name": "device-directory refusal",
+      "passed": true
+    },
+    {
+      "name": "device-directory no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "device-directory FD equality",
+      "passed": true
+    },
+    {
+      "name": "ancestor symlink after enter refusal",
+      "passed": true
+    },
+    {
+      "name": "ancestor symlink after enter no raw cause/context",
+      "passed": true
+    },
+    {
+      "name": "depth24 under FD64",
+      "passed": true
+    },
+    {
+      "name": "observed peak at most 3 explicit plus 1 scandir FD",
+      "passed": true
+    },
+    {
+      "name": "depth FD equality",
+      "passed": true
+    },
+    {
+      "name": "4096 directories under FD64",
+      "passed": true
+    },
+    {
+      "name": "directory budget FD equality",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

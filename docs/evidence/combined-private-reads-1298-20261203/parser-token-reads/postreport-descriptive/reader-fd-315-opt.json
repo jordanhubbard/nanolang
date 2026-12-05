@@ -1,0 +1,34 @@
+{
+  "kind": "reader_fd_primitives_only",
+  "count": 6,
+  "controls": [
+    {
+      "name": "scandir FD leaves caller FD valid",
+      "passed": true
+    },
+    {
+      "name": "scandir all names",
+      "passed": true
+    },
+    {
+      "name": "directory cloexec",
+      "passed": true
+    },
+    {
+      "name": "relative child empty bytes",
+      "passed": true
+    },
+    {
+      "name": "nofollow refuses symlink",
+      "passed": true
+    },
+    {
+      "name": "nonblock FIFO opens for immediate type refusal",
+      "passed": true
+    }
+  ],
+  "native_execution": false,
+  "reader_implemented": false,
+  "independent_reader_accepted": false,
+  "release_accepted": false
+}

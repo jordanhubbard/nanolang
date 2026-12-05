@@ -1,0 +1,28 @@
+import datetime,hashlib,json,os,subprocess,tempfile,time
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+inputs=('reader_tree.py','check_reader_tree.py','check_reader_reentry.py')
+def hashes():return {n:hashlib.sha256((b/n).read_bytes()).hexdigest() for n in inputs}
+before=hashes();runs=[];controls=None
+with tempfile.TemporaryDirectory(prefix='nanolang-reader-replay-',dir='/dev/shm') as directory:
+    for label,python,flags in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',[]),('312','/bin/python3.12',[]),
+        ('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',['-O']),('312-opt','/bin/python3.12',['-O'])]:
+        argv=[python,'-I','-S','-B',*flags,str(b/'check_reader_tree.py')];start=time.monotonic()
+        value=subprocess.run(argv,cwd=root,env=dict(os.environ,TMPDIR=directory),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
+        if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+        (b/('reader-tree-'+label+'.stdout.json')).write_bytes(value.stdout);(b/('reader-tree-'+label+'.stderr.txt')).write_bytes(value.stderr)
+        if value.returncode or value.stderr:raise RuntimeError((label,value.returncode,value.stderr.decode()))
+        data=json.loads(value.stdout)
+        if len(data['controls'])!=data['count'] or not all(r['passed'] is True for r in data['controls']):raise RuntimeError(label)
+        if controls is not None and controls!=data['controls']:raise RuntimeError('I change controls between Python modes.')
+        controls=data['controls'];runs.append(dict(label=label,argv=argv,exit_code=0,seconds=time.monotonic()-start,
+            count=data['count'],stdout_sha256=hashlib.sha256(value.stdout).hexdigest(),stderr_bytes=0))
+        print('PASS',label,data['count'],flush=True)
+    if list(Path(directory).iterdir()):raise RuntimeError('I leave model temporary files.')
+if before!=hashes():raise RuntimeError('I change reader sources.')
+receipt=dict(kind='bounded_reader_tree_source_data_replay',at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    source_sha256=before,runs=runs,total_checks=sum(r['count'] for r in runs),sources_unchanged=True,
+    all_four_control_arrays_equal=True,temporary_backend='bounded tmpfs',temporary_root_removed=True,
+    native_execution=False,independent_full_reader_checked=False,whole_main_approved=False,release_accepted=False)
+(b/'reader-tree-replay.json').write_text(json.dumps(receipt,indent=2)+'\n');print('TOTAL',receipt['total_checks'])

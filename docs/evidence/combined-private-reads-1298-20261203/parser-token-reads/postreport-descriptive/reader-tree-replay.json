@@ -1,0 +1,82 @@
+{
+  "kind": "bounded_reader_tree_source_data_replay",
+  "at": "2026-12-05T03:09:40.405691+00:00",
+  "source_sha256": {
+    "reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "check_reader_tree.py": "6fcecba849a2c8aa43c70e3fbf6285bac3981f181f5b77ef0dd926d035cd2a5e",
+    "check_reader_reentry.py": "a66869aa3390eba449bd2015ab7601f31cd99784defe7e811f15d94073bc129b"
+  },
+  "runs": [
+    {
+      "label": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_tree.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3761862929968629,
+      "count": 429,
+      "stdout_sha256": "5cdfcb76ba4ab387c55ab485ec72b57eff0e29b1d24ba6393ddf815557900711",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_tree.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3439037839998491,
+      "count": 429,
+      "stdout_sha256": "5cdfcb76ba4ab387c55ab485ec72b57eff0e29b1d24ba6393ddf815557900711",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "315-opt",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_tree.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4916429749864619,
+      "count": 429,
+      "stdout_sha256": "5cdfcb76ba4ab387c55ab485ec72b57eff0e29b1d24ba6393ddf815557900711",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "312-opt",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_reader_tree.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5281224990030751,
+      "count": 429,
+      "stdout_sha256": "5cdfcb76ba4ab387c55ab485ec72b57eff0e29b1d24ba6393ddf815557900711",
+      "stderr_bytes": 0
+    }
+  ],
+  "total_checks": 1716,
+  "sources_unchanged": true,
+  "all_four_control_arrays_equal": true,
+  "temporary_backend": "bounded tmpfs",
+  "temporary_root_removed": true,
+  "native_execution": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

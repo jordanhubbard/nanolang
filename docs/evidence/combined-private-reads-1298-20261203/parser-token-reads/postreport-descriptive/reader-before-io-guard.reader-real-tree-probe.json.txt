@@ -1,0 +1,15 @@
+{
+  "kind": "reader_tree_actual_large_data_probe",
+  "reader_sha256": "1850d20ec75c22ab9a98ee5f4a87f8da58f8deeea480c44320c4cb7fdd460b4a",
+  "source_tree_bytes": 118559218,
+  "source_tree_entries": 678632,
+  "sha256": "54a8be6cd022b6267c5bea208c1e3e844612119cadcef13a25015e3a26b58ab4",
+  "indexed_read_and_reverified": true,
+  "seconds": 0.27288594999117777,
+  "native_execution": false,
+  "source_tree_semantics_validated": false,
+  "original_provider_zip_runtime_qualified": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

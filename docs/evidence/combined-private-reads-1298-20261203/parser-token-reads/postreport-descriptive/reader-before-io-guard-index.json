@@ -1,0 +1,18 @@
+{
+  "reader_tree.py": {
+    "path": "reader-before-io-guard.reader_tree.py.txt",
+    "sha256": "1850d20ec75c22ab9a98ee5f4a87f8da58f8deeea480c44320c4cb7fdd460b4a"
+  },
+  "reader-real-tree-probe.json": {
+    "path": "reader-before-io-guard.reader-real-tree-probe.json.txt",
+    "sha256": "a46e95b068b95f5ea6d1f566536f12622f31000be2ff232f2e118ba575adfb86"
+  },
+  "reader-tree-replay.json": {
+    "path": "reader-before-io-guard.reader-tree-replay.json.txt",
+    "sha256": "15867937a93a1b45c35f88d8a7c24e0c5b82391193b5afe1e9780a0425f0e0b4"
+  },
+  "check_reader_tree.py": {
+    "path": "reader-before-io-guard.check_reader_tree.py.txt",
+    "sha256": "92a0ac24e4afdfb1d0bc150da00b429d45c6c9def2c376a095c96f4d7dc36bf0"
+  }
+}

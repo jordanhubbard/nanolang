@@ -1,0 +1,55 @@
+{
+  "kind": "reader_tree_current_source_reviews_and_replay_readback",
+  "runs": 8,
+  "checks": 1736,
+  "all_source_stdout_review_hashes_checked": true,
+  "four_mode_control_arrays_equal": true,
+  "design_v2_approved": true,
+  "corrected_implementation_approved": true,
+  "final_advisories_approved": true,
+  "runtime_unchanged_after_approval": true,
+  "existing_entry_bootstrap_run_git_native_product_c_unchanged": true,
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "original_commit_object_and_tree_pin_checked": true,
+  "retained_source_tree_bytes": 118559218,
+  "retained_source_tree_entries": 678632,
+  "large_data_index_read_reverify_current_source_checked": true,
+  "large_tree_kept_outside_git": true,
+  "reviews": [
+    {
+      "kind": "current-postreport-independent-reader-design-1298",
+      "verdict": "changes_requested",
+      "invocation_sha256": "cc4833f9105de75a26f822472ae8a872f6d894acaab599a5f9b5f4b8bfd35bf6",
+      "review_sha256": "8e735dee6d4e34cc2e2cab47539bd4c679baa6e8bf327da6654c58f130cae993"
+    },
+    {
+      "kind": "current-postreport-independent-reader-design-v2-1298",
+      "verdict": "approve",
+      "invocation_sha256": "37c78e717188f65f2385fa18b44a275a1624a0ca7cfa48adfd7f685cd5ec7192",
+      "review_sha256": "59c106604ce3e258e4e2d0e97896e154e264575fbe86870cac3b72848a1feb8b"
+    },
+    {
+      "kind": "current-postreport-reader-tree-implementation-1298",
+      "verdict": "changes_requested",
+      "invocation_sha256": "12ae2976776d967e199d094c34719c4ed8340954eda21cecd1e8807dbfa640f0",
+      "review_sha256": "e04e0323a64af9b82cbb7ae8fa28b5c7dc2927e31b9c78c8324eb96027a5e4d1"
+    },
+    {
+      "kind": "current-postreport-reader-tree-implementation-fixed-1298",
+      "verdict": "approve",
+      "invocation_sha256": "bbe38f94d651856b8763603adbc8823ac44a70eecfd35161f4114c2dbb7b9eaa",
+      "review_sha256": "4d33aaf6784099dd99e4899a443af72bac93d8a442c0cced18d645cc0d307615"
+    },
+    {
+      "kind": "current-postreport-reader-tree-advisories-1298",
+      "verdict": "approve",
+      "invocation_sha256": "41daaf2041402a5aaaa5ea787201410e2e976772f5933eedab71bc7739f248ec",
+      "review_sha256": "ab9889429e3a7cb64ca8dcf6f93c64f81a1791bd4dea7dfded3d398d7da35327"
+    }
+  ],
+  "native_execution": false,
+  "source_tree_semantics_checked": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

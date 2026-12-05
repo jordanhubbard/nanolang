@@ -1,0 +1,13 @@
+class Refusal(RuntimeError):pass
+
+def normalized():
+    try:raise Refusal('I refuse my reader tree bytes.') from None
+    except Refusal as fixed:
+        fixed.__cause__=None;fixed.__context__=None
+        raise
+
+def outside_raw_handler():
+    failed=False
+    try:raise OSError('PRIVATE_ROOT_SENTINEL')
+    except BaseException:failed=True
+    if failed:normalized()

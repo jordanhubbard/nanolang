@@ -1,0 +1,22 @@
+import hashlib,json,os,subprocess
+from pathlib import Path
+root=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204');b=root/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+names=('reader_tree.py','check_reader_reentry.py','reader-before-io-guard.reader_tree.py.txt')
+def hashes():return {n:hashlib.sha256((b/n).read_bytes()).hexdigest() for n in names}
+before=hashes();runs=[];expected=None
+for label,python,flags in [('315','/home/linuxbrew/.linuxbrew/bin/python3.15',[]),('312','/bin/python3.12',[]),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',['-O']),('312-opt','/bin/python3.12',['-O'])]:
+    argv=[python,'-I','-S','-B',*flags,str(b/'check_reader_reentry.py')]
+    value=subprocess.run(argv,env=dict(os.environ,TMPDIR='/dev/shm'),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+    if value.returncode or value.stderr:raise RuntimeError((label,value.returncode,value.stderr))
+    data=json.loads(value.stdout)
+    if not data['old_source_violates_contract'] or not data['new_source_preserves_contract'] or not data['removed_guards_are_detected']:raise RuntimeError(label)
+    if data['count']!=len(data['controls']) or not all(row['passed'] for row in data['controls']):raise RuntimeError(label)
+    if expected is not None and expected!=data:raise RuntimeError('I change the red/green result by interpreter.')
+    expected=data
+    if os.statvfs(b).f_favail<=1000:raise RuntimeError('I refuse collection without free inodes.')
+    (b/('reader-reentry-'+label+'.stdout.json')).write_bytes(value.stdout);(b/('reader-reentry-'+label+'.stderr.txt')).write_bytes(value.stderr)
+    runs.append(dict(label=label,argv=argv,exit_code=0,count=data['count'],stderr_bytes=0,stdout_sha256=hashlib.sha256(value.stdout).hexdigest()))
+if before!=hashes():raise RuntimeError('I change the regression source.')
+(b/'reader-reentry-replay.json').write_text(json.dumps(dict(kind='reader_reentry_red_green_replay',runs=runs,total_checks=sum(r['count'] for r in runs),
+    source_sha256=before,sources_unchanged=True,all_four_outputs_equal=True,native_execution=False,independent_full_reader_checked=False,release_accepted=False),indent=2)+'\n')
+print('PASS four modes,',sum(r['count'] for r in runs),'red/green checks')
