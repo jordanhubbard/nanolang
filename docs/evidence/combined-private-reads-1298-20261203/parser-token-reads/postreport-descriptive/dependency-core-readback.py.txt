@@ -1,0 +1,80 @@
+"""I independently verify the new producer source epoch and modeled core rows."""
+import ast,hashlib,importlib.util,json,os,subprocess,sys
+from pathlib import Path,PurePosixPath
+B=Path(__file__).resolve().parent;R=B.parents[4];SCRIPT_SHA=hashlib.sha256(Path(__file__).read_bytes()).hexdigest();checks=[]
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def check(name,value):
+ if not value:raise RuntimeError('I refuse dependency core readback: '+name)
+ checks.append(dict(name=name,passed=True))
+def read(name):return json.loads((B/name).read_bytes())
+def load(name):
+ spec=importlib.util.spec_from_file_location(name,B/(name+'.py'));module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module);return module
+check('free evidence inodes',os.statvfs(B).f_favail>1000)
+w=load('helper_dependencies');reader=load('reader_dependency_resolution');replay=read('dependency-core-replay.json');values=[]
+check('four exact modes',[(r['label'],r['argv'][0],'-O' in r['argv']) for r in replay['runs']]==[('315','/home/linuxbrew/.linuxbrew/bin/python3.15',False),('312','/bin/python3.12',False),('315-opt','/home/linuxbrew/.linuxbrew/bin/python3.15',True),('312-opt','/bin/python3.12',True)])
+for run in replay['runs']:
+ raw=(B/run['stdout']).read_bytes();value=json.loads(raw);values.append(value)
+ check('actual mode bytes '+run['label'],sha(raw)==run['stdout_sha256'] and (B/run['stderr']).read_bytes()==b'' and run['exit_code']==0)
+ check('exact isolated argv '+run['label'],run['argv'][1:4]==['-I','-S','-B'] and run['argv'][-1]==str(B/'check_dependency_core.py'))
+ check('all counted controls '+run['label'],run['count']==value['count']==len(value['checks']) and all(x['passed'] is True for x in value['checks']))
+ check('source model boundary '+run['label'],value['source_host_resolution_modeled'] is True and all(value[k] is False for k in ('full_controller_import_executed','receipt_publication_wired','full_caller_integrated','temporary_FD_models_created','composition_optimized_modes_accepted','native_execution','independent_full_reader_checked','release_accepted')))
+normalized=[{k:v for k,v in value.items() if k!='evidence_free_inodes'} for value in values];check('all normalized outputs equal',all(x==normalized[0] for x in normalized));check('control sum',replay['total_checks']==sum(x['count'] for x in replay['runs']))
+for name,digest in replay['source_sha256'].items():check('replayed source unchanged '+name,sha((B/name).read_bytes())==digest)
+prefix='current-postreport-dependency-core-1298';review=read(prefix+'-review.json');inv=read(prefix+'-invocation.json')
+check('actual restricted source model review',inv['exit_code']==0 and inv['timed_out'] is False and inv['restricted'] is True and inv['tools']==['Read','Glob','Grep'] and inv['mcp_servers']==[] and inv['nested_agents_allowed'] is False and inv['source_edits_allowed'] is False)
+check('actual scoped approval',review['structured_output']['verdict']=='approve' and not any(x['severity']=='blocking' for x in review['structured_output']['findings']))
+check('prompt bytes',sha((B/(prefix+'-prompt.txt')).read_bytes())==inv['prompt_sha256']);check('review snapshots equal',inv['sources_unchanged'] is True and inv['source_before_sha256']==inv['source_after_sha256'])
+for name,digest in inv['source_before_sha256'].items():check('reviewed source unchanged '+name,sha((R/name).read_bytes())==digest)
+delta=read('dependency-core-delta.json');current=(B/'native_controller.py').read_bytes();before=(B/delta['archive']).read_bytes();original=subprocess.run(['git','show',delta['base_commit']+':'+str((B/'native_controller.py').relative_to(R))],cwd=R,check=True,stdout=subprocess.PIPE).stdout
+check('base source original Git bytes',original==before and sha(before)==delta['before_sha256'] and sha(current)==delta['after_sha256'])
+inverse=current.decode()
+for row in reversed(delta['replacements']):check('single inverse region',inverse.count(row['after'])==1);inverse=inverse.replace(row['after'],row['before'])
+check('whole-file exact inverse',inverse.encode()==before)
+tree=ast.parse(current);defs={n.name:n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))};old_defs={n.name:n for n in ast.parse(before).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+for name,node in old_defs.items():
+ if name!='dep_paths':check('all other function/class ASTs retained '+name,ast.dump(node,include_attributes=False)==ast.dump(defs[name],include_attributes=False))
+assignments={n.targets[0].id:n.value for n in tree.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)}
+cap=ast.literal_eval(assignments['MAX_HELPER_DEPENDENCIES']);check('bound matches existing reader',cap==reader.MAX_DEPENDENCIES==512)
+check('new shared module observer entry',ast.literal_eval(assignments['RUNTIME_FILES']).count('helper_dependencies.py')==1)
+call=assignments['dependency_words'];check('fixed helper loader',isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id=='load' and [ast.literal_eval(x) for x in call.args]==['native_dependency_words','helper_dependencies.py'])
+# Independent resolver substitution; I never import the full native controller.
+class Refusal(RuntimeError):pass
+def require(value,reason):
+ if not value:raise Refusal(reason)
+class DataPath(PurePosixPath):
+ answers={};calls=[]
+ def resolve(self,strict=False):
+  type(self).calls.append((str(self),strict));value=type(self).answers.get(str(self),str(self))
+  if type(value) is list:value=value.pop(0)
+  if isinstance(value,BaseException):raise value
+  if strict is not True:raise Refusal('strict model required')
+  return type(self)(value)
+ns=dict(Path=DataPath,require=require,dependency_words=w,MAX_HELPER_DEPENDENCIES=cap);exec(compile(ast.Module(body=[defs['dependency_resolution'],defs['dep_paths']],type_ignores=[]),'<independent-trusted-core-model>','exec'),ns)
+corpus=[]
+for helper in ('query_identity','owned_fixture','owned_held_writer'):
+ for stage in ('preprocess','compile'):
+  source='/code/'+helper+'.c';tokens=['/code/./alias.c','/S/./moving.h','/S//moving.h'];raw=('owned-helper: '+' '.join(tokens)+'\n').encode();expected=((tokens[0],source),(tokens[1],'/S/one.h'),(tokens[2],'/S/two.h'))
+  def reset():DataPath.answers={'/code/alias.c':source,'/S/moving.h':['/S/one.h','/S/two.h']};DataPath.calls=[]
+  reset();paths,rows=ns['dependency_resolution'](raw,source=DataPath(source),allowed_roots=[DataPath('/S'),DataPath('/R')])
+  check('independent same-call rows '+helper+' '+stage,rows==expected and DataPath.calls==[('/code/alias.c',True),('/S/moving.h',True),('/S/moving.h',True)])
+  reset();legacy=ns['dep_paths'](raw,source=DataPath(source),allowed_roots=[DataPath('/S'),DataPath('/R')]);check('independent legacy list '+helper+' '+stage,legacy==paths and type(legacy) is list and len(DataPath.calls)==3)
+  value=dict(kind='helper_dependency_resolution',version=1,helper=helper,stage=stage,raw_bytes=len(raw),raw_sha256=sha(raw),source=source,allowed_roots=['/S','/R'],tokens=[dict(raw=a,resolved=b) for a,b in rows]);body=(json.dumps(value,indent=2)+'\n').encode();result=reader.verify(raw,body,helper,stage,source,'/S','/R',tuple(sorted(map(str,paths))))
+  check('independent reader consumes reported rows '+helper+' '+stage,result.reported_token_path_relations_match and not result.source_host_authenticated and not result.publication_caller_outcome_checked and not result.native_execution)
+  corpus.append(dict(helper=helper,stage=stage,raw_sha256=sha(raw),receipt_sha256=sha(body)))
+for error in (FileNotFoundError('private missing'),RuntimeError('private loop'),OSError('private errno'),MemoryError('private')):
+ DataPath.answers={'/code/alias.c':error};DataPath.calls=[];caught=None
+ try:ns['dependency_resolution'](b'owned-helper: /code/alias.c\n',source=DataPath('/code/source.c'),allowed_roots=[DataPath('/S')])
+ except Exception as raised:caught=raised
+ check('private resolver refusal '+type(error).__name__,type(caught) is w.DependencyRefusal and caught.args==('I refuse my helper dependency words.',) and caught.__cause__ is None and caught.__context__ is None and caught.__suppress_context__ is False and len(DataPath.calls)==1)
+for error in (KeyboardInterrupt('private'),SystemExit(71)):
+ DataPath.answers={'/code/alias.c':error};DataPath.calls=[];caught=None
+ try:ns['dependency_resolution'](b'owned-helper: /code/alias.c\n',source=DataPath('/code/source.c'),allowed_roots=[DataPath('/S')])
+ except BaseException as raised:caught=raised
+ check('independent interrupt identity '+type(error).__name__,caught is error and len(DataPath.calls)==1)
+for name in ('helper_dependencies.py','reader_dependency_resolution.py','check_dependency_resolution.py','reader_inputs.py','reader_preparation.py','reader_source.py','reader_provider.py','check_native_controller.py'):
+ old=subprocess.run(['git','show',delta['base_commit']+':'+str((B/name).relative_to(R))],cwd=R,check=True,stdout=subprocess.PIPE).stdout
+ check('existing module/test unchanged '+name,old==(B/name).read_bytes())
+check('Puck unchanged',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+check('readback source stable',sha(Path(__file__).read_bytes())==SCRIPT_SHA)
+record=dict(kind='independent_producer_dependency_core_readback',count=len(checks),checks=checks,corpus=corpus,readback_script_sha256=SCRIPT_SHA,review_sha256=sha((B/(prefix+'-review.json')).read_bytes()),replay_sha256=sha((B/'dependency-core-replay.json').read_bytes()),source_host_resolution_modeled=True,full_controller_import_executed=False,receipt_publication_wired=False,full_caller_integrated=False,temporary_FD_models_created=False,composition_optimized_modes_accepted=False,native_execution=False,release_accepted=False)
+(B/'dependency-core-readback.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k!='checks'}))

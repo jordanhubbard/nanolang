@@ -31,6 +31,7 @@ admission=load('native_preparation_admission','native_admission.py')
 death_sampler=load('native_death_sampler','death_sampler.py')
 forced_sampler=load('native_forced_sampler','forced_sampler.py')
 held_writer=load('native_held_writer','held_writer.py')
+dependency_words=load('native_dependency_words','helper_dependencies.py')
 owner=product.ownership
 io=owner.io
 capture=io.capture
@@ -39,7 +40,8 @@ publication=owner.publication
 require=admission.require
 NS=1_000_000_000
 MAX_FILE=1024*1024*1024
-RUNTIME_FILES=('held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
+MAX_HELPER_DEPENDENCIES=512
+RUNTIME_FILES=('helper_dependencies.py','held_writer.py','detached_identity.py','owned_held_writer.c','forced_sampler.py','sampler_custody.py','death_sampler.py','guard_commands.py','native_controller.py','native_admission.py','provider_binding.py','product_controller.py',
  'controller_owner.py','controller_io.py','process_pump.py','exit_notice.py','exit_window.py','phase_window.py',
  'identity.py','fixture_protocol.py','fixture_checks.py','sample_report.py','macho_image.py','sample_status.py',
  'observer_file.py','publication.py','verify-exit-origin-binding.py','query_identity.c','owned_fixture.c')
@@ -168,26 +170,36 @@ def provider_entries(payload):
     return entries
 
 
+def dependency_resolution(raw,*,source,allowed_roots):
+    """I retain the raw word and its single strict resolution for future receipts."""
+    ok=False;value=None
+    try:
+        require(type(MAX_HELPER_DEPENDENCIES) is int and MAX_HELPER_DEPENDENCIES>0,
+                'an invalid helper dependency bound')
+        names=dependency_words.tokenize(raw)
+        result=[];rows=[];source=Path(source)
+        dependency_words.canonical_path(str(source))
+        for name in names:
+            dependency_words.raw_path(name)
+            path=Path(name)
+            require(path.is_absolute(),'a relative helper dependency')
+            path=path.resolve(strict=True)
+            canonical=str(path);dependency_words.canonical_path(canonical)
+            require(path==source or any(root==path.parent or root in path.parents for root in allowed_roots),
+                    'a helper header outside the selected SDK/resource closure')
+            result.append(path);rows.append((name,canonical))
+        require(source in result,'a dependency rule without its helper source')
+        paths=sorted(set(result))
+        require(len(paths)<=MAX_HELPER_DEPENDENCIES,'too many canonical helper dependencies')
+        value=(paths,tuple(rows));ok=True
+    except Exception:pass
+    if not ok:raise dependency_words.DependencyRefusal('I refuse my helper dependency words.')
+    return value
+
+
 def dep_paths(raw,*,source,allowed_roots):
-    """I parse one fixed-target Clang Make rule, conservatively refusing ambiguity."""
-    require(type(raw) is bytes and 0<len(raw)<=8*1024*1024 and raw.endswith(b'\n') and b'\0' not in raw,
-            'invalid helper dependency bytes')
-    text=raw.decode('utf-8').replace('\\\n',' ')
-    target,separator,tail=text.partition(':')
-    require(separator==':' and target=='owned-helper' and ':' not in tail and not any(c in text for c in '$#'),
-            'an ambiguous helper dependency rule')
-    paths=shlex.split(tail,comments=False,posix=True)
-    require(bool(paths) and len(set(paths))==len(paths),'empty or duplicate helper dependencies')
-    result=[];source=Path(source)
-    for name in paths:
-        path=Path(name)
-        require(path.is_absolute(),'a relative helper dependency')
-        path=path.resolve(strict=True)
-        require(path==source or any(root==path.parent or root in path.parents for root in allowed_roots),
-                'a helper header outside the selected SDK/resource closure')
-        result.append(path)
-    require(source in result,'a dependency rule without its helper source')
-    return sorted(set(result))
+    """I preserve my Path-list API while the builder's receipt wiring stays pending."""
+    return dependency_resolution(raw,source=source,allowed_roots=allowed_roots)[0]
 
 
 def snapshots(paths):

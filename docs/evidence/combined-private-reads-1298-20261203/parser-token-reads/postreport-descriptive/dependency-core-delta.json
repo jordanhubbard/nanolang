@@ -1,0 +1,27 @@
+{
+  "kind": "producer_dependency_core_source_delta",
+  "base_commit": "16bc6c1a722c9cbc17dbe9a48d6049df4def13da",
+  "before_sha256": "636fef72a1a3ec6afd1ea5c753dc34e5f0654823ea54e6050deef858f1d22551",
+  "after_sha256": "9555dffa89fa6a86cc84afabc1a0eea1e48d7482ded0e209903826ca2f8d4817",
+  "archive": "dependency-core-before.native_controller.py.txt",
+  "replacements": [
+    {
+      "before": "def dep_paths(raw,*,source,allowed_roots):\n    \"\"\"I parse one fixed-target Clang Make rule, conservatively refusing ambiguity.\"\"\"\n    require(type(raw) is bytes and 0<len(raw)<=8*1024*1024 and raw.endswith(b'\\n') and b'\\0' not in raw,\n            'invalid helper dependency bytes')\n    text=raw.decode('utf-8').replace('\\\\\\n',' ')\n    target,separator,tail=text.partition(':')\n    require(separator==':' and target=='owned-helper' and ':' not in tail and not any(c in text for c in '$#'),\n            'an ambiguous helper dependency rule')\n    paths=shlex.split(tail,comments=False,posix=True)\n    require(bool(paths) and len(set(paths))==len(paths),'empty or duplicate helper dependencies')\n    result=[];source=Path(source)\n    for name in paths:\n        path=Path(name)\n        require(path.is_absolute(),'a relative helper dependency')\n        path=path.resolve(strict=True)\n        require(path==source or any(root==path.parent or root in path.parents for root in allowed_roots),\n                'a helper header outside the selected SDK/resource closure')\n        result.append(path)\n    require(source in result,'a dependency rule without its helper source')\n    return sorted(set(result))\n\n\n",
+      "after": "def dependency_resolution(raw,*,source,allowed_roots):\n    \"\"\"I retain the raw word and its single strict resolution for future receipts.\"\"\"\n    ok=False;value=None\n    try:\n        require(type(MAX_HELPER_DEPENDENCIES) is int and MAX_HELPER_DEPENDENCIES>0,\n                'an invalid helper dependency bound')\n        names=dependency_words.tokenize(raw)\n        result=[];rows=[];source=Path(source)\n        dependency_words.canonical_path(str(source))\n        for name in names:\n            dependency_words.raw_path(name)\n            path=Path(name)\n            require(path.is_absolute(),'a relative helper dependency')\n            path=path.resolve(strict=True)\n            canonical=str(path);dependency_words.canonical_path(canonical)\n            require(path==source or any(root==path.parent or root in path.parents for root in allowed_roots),\n                    'a helper header outside the selected SDK/resource closure')\n            result.append(path);rows.append((name,canonical))\n        require(source in result,'a dependency rule without its helper source')\n        paths=sorted(set(result))\n        require(len(paths)<=MAX_HELPER_DEPENDENCIES,'too many canonical helper dependencies')\n        value=(paths,tuple(rows));ok=True\n    except Exception:pass\n    if not ok:raise dependency_words.DependencyRefusal('I refuse my helper dependency words.')\n    return value\n\n\ndef dep_paths(raw,*,source,allowed_roots):\n    \"\"\"I preserve my Path-list API while the builder's receipt wiring stays pending.\"\"\"\n    return dependency_resolution(raw,source=source,allowed_roots=allowed_roots)[0]\n\n\n"
+    },
+    {
+      "before": "held_writer=load('native_held_writer','held_writer.py')\n",
+      "after": "held_writer=load('native_held_writer','held_writer.py')\ndependency_words=load('native_dependency_words','helper_dependencies.py')\n"
+    },
+    {
+      "before": "MAX_FILE=1024*1024*1024\n",
+      "after": "MAX_FILE=1024*1024*1024\nMAX_HELPER_DEPENDENCIES=512\n"
+    },
+    {
+      "before": "RUNTIME_FILES=('held_writer.py',",
+      "after": "RUNTIME_FILES=('helper_dependencies.py','held_writer.py',"
+    }
+  ],
+  "native_execution": false,
+  "publication_or_caller_integration_implemented": false
+}
