@@ -1,0 +1,70 @@
+{
+  "reader_roots.py": {
+    "path": "reader-roots-before-uid.reader_roots.py.txt",
+    "sha256": "2a18fea5971be09201942fa51dc25f91562604fd4c7a7bccef65cd8ac99b3d87"
+  },
+  "check_reader_roots.py": {
+    "path": "reader-roots-before-uid.check_reader_roots.py.txt",
+    "sha256": "72bb47d8754084bf55bb68a512b67a4616e1b50831bda0499245c1060da93c02"
+  },
+  "reader_source.py": {
+    "path": "reader-roots-before-uid.reader_source.py.txt",
+    "sha256": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40"
+  },
+  "reader_tree.py": {
+    "path": "reader-roots-before-uid.reader_tree.py.txt",
+    "sha256": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b"
+  },
+  "reader-roots-plan.md": {
+    "path": "reader-roots-before-uid.reader-roots-plan.md.txt",
+    "sha256": "6b9235bf213ff03de320887de4badb7025afe3007afb18c3f172b37aaa9f307c"
+  },
+  "reader-roots-coding-notes.md": {
+    "path": "reader-roots-before-uid.reader-roots-coding-notes.md.txt",
+    "sha256": "adfd53b9aec7b3c14d3a1efad0e9d153cc017d86c1f8d5d03af4f38173e1bac6"
+  },
+  "reader-roots-source-verification.json": {
+    "path": "reader-roots-before-uid.reader-roots-source-verification.json.txt",
+    "sha256": "cc2225817d414d4957c25cb99d501cb360716f1837d5c939e3d999ca895d20a6"
+  },
+  "reader-roots-replay.json": {
+    "path": "reader-roots-before-uid.reader-roots-replay.json.txt",
+    "sha256": "4d35908fc809cbf3f95b169e378f71f4989ecae607b2326246886309edeb40fc"
+  },
+  "reader-roots-replay-driver.py.txt": {
+    "path": "reader-roots-before-uid.reader-roots-replay-driver.py.txt.txt",
+    "sha256": "6ef608e4198162849b0f515827c61e741f2ad552290e6578ab1cd553ea99336b"
+  },
+  "reader-roots-model.json": {
+    "path": "reader-roots-before-uid.reader-roots-model.json.txt",
+    "sha256": "db4873876b3dafeb26486265e39e4321b210fa76964999ee4fd1d681ff0b9094"
+  },
+  "reader-roots-model-generator.py.txt": {
+    "path": "reader-roots-before-uid.reader-roots-model-generator.py.txt.txt",
+    "sha256": "c823053e66b898d994790a6ecf1573a0500497a95a7a19935a5566abc2f434e4"
+  },
+  "reader-roots-model-first-failure.json": {
+    "path": "reader-roots-before-uid.reader-roots-model-first-failure.json.txt",
+    "sha256": "90713f0170233c639e0b9eb2382939520ac9b12d706b688cc91b359484c79e05"
+  },
+  "current-postreport-reader-roots-design-1298-review.json": {
+    "path": "reader-roots-before-uid.current-postreport-reader-roots-design-1298-review.json.txt",
+    "sha256": "9925f85dea150e27297a4e824dea854bfd43db438a320d74e09405dec587656b"
+  },
+  "reader-roots-315.stdout.json": {
+    "path": "reader-roots-before-uid.reader-roots-315.stdout.json.txt",
+    "sha256": "48b96f4cf9749533bb6d36e8bcb21b20cccb73a97c1d3b40bf336273deaae47d"
+  },
+  "reader-roots-312.stdout.json": {
+    "path": "reader-roots-before-uid.reader-roots-312.stdout.json.txt",
+    "sha256": "48b96f4cf9749533bb6d36e8bcb21b20cccb73a97c1d3b40bf336273deaae47d"
+  },
+  "reader-roots-315-opt.stdout.json": {
+    "path": "reader-roots-before-uid.reader-roots-315-opt.stdout.json.txt",
+    "sha256": "48b96f4cf9749533bb6d36e8bcb21b20cccb73a97c1d3b40bf336273deaae47d"
+  },
+  "reader-roots-312-opt.stdout.json": {
+    "path": "reader-roots-before-uid.reader-roots-312-opt.stdout.json.txt",
+    "sha256": "48b96f4cf9749533bb6d36e8bcb21b20cccb73a97c1d3b40bf336273deaae47d"
+  }
+}

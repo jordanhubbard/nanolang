@@ -1,0 +1,2695 @@
+{
+  "kind": "producer_root_reference_frontier_source_data_controls",
+  "count": 668,
+  "controls": [
+    {
+      "name": "source helper exact code pin",
+      "passed": true
+    },
+    {
+      "name": "source helper exact limits",
+      "passed": true
+    },
+    {
+      "name": "actual producer model properties",
+      "passed": true
+    },
+    {
+      "name": "fixture single-addition pins",
+      "passed": true
+    },
+    {
+      "name": "root kernel no IO",
+      "passed": true
+    },
+    {
+      "name": "pure data frozen slots",
+      "passed": true
+    },
+    {
+      "name": "pure data references immutable",
+      "passed": true
+    },
+    {
+      "name": "pure data deterministic frontier order",
+      "passed": true
+    },
+    {
+      "name": "pure data all paths classified",
+      "passed": true
+    },
+    {
+      "name": "pure data classification equals supplied path universe",
+      "passed": true
+    },
+    {
+      "name": "pure data direct prep references remain unresolved semantics",
+      "passed": true
+    },
+    {
+      "name": "pure data flag supplied_inventory_relations_match",
+      "passed": true
+    },
+    {
+      "name": "pure data flag root_schema_relations_match",
+      "passed": true
+    },
+    {
+      "name": "pure data flag manifest_pin_authenticated",
+      "passed": true
+    },
+    {
+      "name": "pure data flag trusted_outcome_checked",
+      "passed": true
+    },
+    {
+      "name": "pure data flag host_attestation_checked",
+      "passed": true
+    },
+    {
+      "name": "pure data flag full_artifact_reference_closure_checked",
+      "passed": true
+    },
+    {
+      "name": "pure data flag descendant_document_semantics_checked",
+      "passed": true
+    },
+    {
+      "name": "pure data flag provider_packet_checked",
+      "passed": true
+    },
+    {
+      "name": "pure data flag raw_control_product_checked",
+      "passed": true
+    },
+    {
+      "name": "pure data flag independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "pure data flag whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "pure data flag native_execution",
+      "passed": true
+    },
+    {
+      "name": "pure data flag release_accepted",
+      "passed": true
+    },
+    {
+      "name": "model manifest pin match grants no authentication",
+      "passed": true
+    },
+    {
+      "name": "wrong input type0 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong input type0 refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong input type0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong input type1 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong input type1 refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong input type1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong input type2 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong input type2 refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong input type2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong input type3 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong input type3 refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong input type3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong input type4 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong input type4 refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong input type4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong input type5 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong input type5 refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong input type5 fixed error",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary documents/stray.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary documents/stray.json refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary documents/stray.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary entry-inputs/stray.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary entry-inputs/stray.json refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary entry-inputs/stray.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary verified-bundle/files/stray.data paired baseline",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary verified-bundle/files/stray.data refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary verified-bundle/files/stray.data fixed error",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary resources/live/stray.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary resources/live/stray.json refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary resources/live/stray.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary secret.data paired baseline",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary secret.data refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary secret.data fixed error",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary controls/foreign/capture.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary controls/foreign/capture.json refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary controls/foreign/capture.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary controls/live/.owned-capture-leftover paired baseline",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary controls/live/.owned-capture-leftover refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary controls/live/.owned-capture-leftover fixed error",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary fixed-preparation/.owned-capture-leftover paired baseline",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary fixed-preparation/.owned-capture-leftover refuses",
+      "passed": true
+    },
+    {
+      "name": "unknown or temporary fixed-preparation/.owned-capture-leftover fixed error",
+      "passed": true
+    },
+    {
+      "name": "missing indexed documents/live.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "missing indexed documents/live.json refuses",
+      "passed": true
+    },
+    {
+      "name": "missing indexed documents/live.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "missing indexed entry-inputs/provider.zip paired baseline",
+      "passed": true
+    },
+    {
+      "name": "missing indexed entry-inputs/provider.zip refuses",
+      "passed": true
+    },
+    {
+      "name": "missing indexed entry-inputs/provider.zip fixed error",
+      "passed": true
+    },
+    {
+      "name": "missing indexed verified-bundle/files/native_controller.py paired baseline",
+      "passed": true
+    },
+    {
+      "name": "missing indexed verified-bundle/files/native_controller.py refuses",
+      "passed": true
+    },
+    {
+      "name": "missing indexed verified-bundle/files/native_controller.py fixed error",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical Documents/other.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical Documents/other.json refuses",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical Documents/other.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical resources paired baseline",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical resources refuses",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical resources fixed error",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical controls/live/../x paired baseline",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical controls/live/../x refuses",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical controls/live/../x fixed error",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical /absolute paired baseline",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical /absolute refuses",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical /absolute fixed error",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical a//b paired baseline",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical a//b refuses",
+      "passed": true
+    },
+    {
+      "name": "alias or noncanonical a//b fixed error",
+      "passed": true
+    },
+    {
+      "name": "deep files explicitly unresolved",
+      "passed": true
+    },
+    {
+      "name": "deep frontier frozen slots",
+      "passed": true
+    },
+    {
+      "name": "deep frontier references immutable",
+      "passed": true
+    },
+    {
+      "name": "deep frontier deterministic frontier order",
+      "passed": true
+    },
+    {
+      "name": "deep frontier all paths classified",
+      "passed": true
+    },
+    {
+      "name": "deep frontier classification equals supplied path universe",
+      "passed": true
+    },
+    {
+      "name": "deep frontier direct prep references remain unresolved semantics",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag supplied_inventory_relations_match",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag root_schema_relations_match",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag manifest_pin_authenticated",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag trusted_outcome_checked",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag host_attestation_checked",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag full_artifact_reference_closure_checked",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag descendant_document_semantics_checked",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag provider_packet_checked",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag raw_control_product_checked",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag native_execution",
+      "passed": true
+    },
+    {
+      "name": "deep frontier flag release_accepted",
+      "passed": true
+    },
+    {
+      "name": "supplied inventory order is data",
+      "passed": true
+    },
+    {
+      "name": "list instead of immutable index paired baseline",
+      "passed": true
+    },
+    {
+      "name": "list instead of immutable index refuses",
+      "passed": true
+    },
+    {
+      "name": "list instead of immutable index fixed error",
+      "passed": true
+    },
+    {
+      "name": "bad index duplicate paired baseline",
+      "passed": true
+    },
+    {
+      "name": "bad index duplicate refuses",
+      "passed": true
+    },
+    {
+      "name": "bad index duplicate fixed error",
+      "passed": true
+    },
+    {
+      "name": "bad index bool size paired baseline",
+      "passed": true
+    },
+    {
+      "name": "bad index bool size refuses",
+      "passed": true
+    },
+    {
+      "name": "bad index bool size fixed error",
+      "passed": true
+    },
+    {
+      "name": "bad index uppercase digest paired baseline",
+      "passed": true
+    },
+    {
+      "name": "bad index uppercase digest refuses",
+      "passed": true
+    },
+    {
+      "name": "bad index uppercase digest fixed error",
+      "passed": true
+    },
+    {
+      "name": "oversize root0 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "oversize root0 refuses",
+      "passed": true
+    },
+    {
+      "name": "oversize root0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "oversize root1 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "oversize root1 refuses",
+      "passed": true
+    },
+    {
+      "name": "oversize root1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "oversize root2 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "oversize root2 refuses",
+      "passed": true
+    },
+    {
+      "name": "oversize root2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "oversize root3 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "oversize root3 refuses",
+      "passed": true
+    },
+    {
+      "name": "oversize root3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0whole_main_approved paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0whole_main_approved refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0whole_main_approved fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0independent_full_reader_checked paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0independent_full_reader_checked refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0independent_full_reader_checked fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0retained_bootstrap_bytes_bound_to_executing_bootstrap paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0retained_bootstrap_bytes_bound_to_executing_bootstrap refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0retained_bootstrap_bytes_bound_to_executing_bootstrap fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0descriptive_raw_report_valid paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0descriptive_raw_report_valid refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0descriptive_raw_report_valid fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_interior_postreport paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_interior_postreport refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_interior_postreport fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_cleanup_cost paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_cleanup_cost refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_cleanup_cost fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_cpu_attribution paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_cpu_attribution refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_cpu_attribution fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_speedup paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_speedup refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0accepted_speedup fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0original_gate_passed paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0original_gate_passed refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0original_gate_passed fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0adopted paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0adopted refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0adopted fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0release_accepted paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0release_accepted refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 0release_accepted fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0kind paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0kind refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0kind fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0classification paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0classification refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0classification fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0product paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0product refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 0product fixed error",
+      "passed": true
+    },
+    {
+      "name": "control order0 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "control order0 refuses",
+      "passed": true
+    },
+    {
+      "name": "control order0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "extra root key0 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "extra root key0 refuses",
+      "passed": true
+    },
+    {
+      "name": "extra root key0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1whole_main_approved paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1whole_main_approved refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1whole_main_approved fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1independent_full_reader_checked paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1independent_full_reader_checked refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1independent_full_reader_checked fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1retained_bootstrap_bytes_bound_to_executing_bootstrap paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1retained_bootstrap_bytes_bound_to_executing_bootstrap refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1retained_bootstrap_bytes_bound_to_executing_bootstrap fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1descriptive_raw_report_valid paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1descriptive_raw_report_valid refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1descriptive_raw_report_valid fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_interior_postreport paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_interior_postreport refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_interior_postreport fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_cleanup_cost paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_cleanup_cost refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_cleanup_cost fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_cpu_attribution paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_cpu_attribution refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_cpu_attribution fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_speedup paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_speedup refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1accepted_speedup fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1original_gate_passed paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1original_gate_passed refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1original_gate_passed fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1adopted paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1adopted refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1adopted fixed error",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1release_accepted paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1release_accepted refuses",
+      "passed": true
+    },
+    {
+      "name": "inflated flag 1release_accepted fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1kind paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1kind refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1kind fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1classification paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1classification refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1classification fixed error",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1product paired baseline",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1product refuses",
+      "passed": true
+    },
+    {
+      "name": "wrong root label 1product fixed error",
+      "passed": true
+    },
+    {
+      "name": "control order1 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "control order1 refuses",
+      "passed": true
+    },
+    {
+      "name": "control order1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "extra root key1 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "extra root key1 refuses",
+      "passed": true
+    },
+    {
+      "name": "extra root key1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "stage trace missing paired baseline",
+      "passed": true
+    },
+    {
+      "name": "stage trace missing refuses",
+      "passed": true
+    },
+    {
+      "name": "stage trace missing fixed error",
+      "passed": true
+    },
+    {
+      "name": "stage trace reordered paired baseline",
+      "passed": true
+    },
+    {
+      "name": "stage trace reordered refuses",
+      "passed": true
+    },
+    {
+      "name": "stage trace reordered fixed error",
+      "passed": true
+    },
+    {
+      "name": "stage trace duplicate paired baseline",
+      "passed": true
+    },
+    {
+      "name": "stage trace duplicate refuses",
+      "passed": true
+    },
+    {
+      "name": "stage trace duplicate fixed error",
+      "passed": true
+    },
+    {
+      "name": "authorization 0True paired baseline",
+      "passed": true
+    },
+    {
+      "name": "authorization 0True refuses",
+      "passed": true
+    },
+    {
+      "name": "authorization 0True fixed error",
+      "passed": true
+    },
+    {
+      "name": "authorization 00 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "authorization 00 refuses",
+      "passed": true
+    },
+    {
+      "name": "authorization 00 fixed error",
+      "passed": true
+    },
+    {
+      "name": "authorization 02 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "authorization 02 refuses",
+      "passed": true
+    },
+    {
+      "name": "authorization 02 fixed error",
+      "passed": true
+    },
+    {
+      "name": "authorization 1True paired baseline",
+      "passed": true
+    },
+    {
+      "name": "authorization 1True refuses",
+      "passed": true
+    },
+    {
+      "name": "authorization 1True fixed error",
+      "passed": true
+    },
+    {
+      "name": "authorization 10 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "authorization 10 refuses",
+      "passed": true
+    },
+    {
+      "name": "authorization 10 fixed error",
+      "passed": true
+    },
+    {
+      "name": "authorization 12 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "authorization 12 refuses",
+      "passed": true
+    },
+    {
+      "name": "authorization 12 fixed error",
+      "passed": true
+    },
+    {
+      "name": "ready wrong run hash paired baseline",
+      "passed": true
+    },
+    {
+      "name": "ready wrong run hash refuses",
+      "passed": true
+    },
+    {
+      "name": "ready wrong run hash fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference documentssha256 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference documentssha256 refuses",
+      "passed": true
+    },
+    {
+      "name": "reference documentssha256 fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference documentspath paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference documentspath refuses",
+      "passed": true
+    },
+    {
+      "name": "reference documentspath fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference documentsextra paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference documentsextra refuses",
+      "passed": true
+    },
+    {
+      "name": "reference documentsextra fixed error",
+      "passed": true
+    },
+    {
+      "name": "missing reference documents paired baseline",
+      "passed": true
+    },
+    {
+      "name": "missing reference documents refuses",
+      "passed": true
+    },
+    {
+      "name": "missing reference documents fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference resourcessha256 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference resourcessha256 refuses",
+      "passed": true
+    },
+    {
+      "name": "reference resourcessha256 fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference resourcespath paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference resourcespath refuses",
+      "passed": true
+    },
+    {
+      "name": "reference resourcespath fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference resourcesextra paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference resourcesextra refuses",
+      "passed": true
+    },
+    {
+      "name": "reference resourcesextra fixed error",
+      "passed": true
+    },
+    {
+      "name": "missing reference resources paired baseline",
+      "passed": true
+    },
+    {
+      "name": "missing reference resources refuses",
+      "passed": true
+    },
+    {
+      "name": "missing reference resources fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputssha256 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputssha256 refuses",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputssha256 fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputspath paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputspath refuses",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputspath fixed error",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputsextra paired baseline",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputsextra refuses",
+      "passed": true
+    },
+    {
+      "name": "reference preparation_inputsextra fixed error",
+      "passed": true
+    },
+    {
+      "name": "missing reference preparation_inputs paired baseline",
+      "passed": true
+    },
+    {
+      "name": "missing reference preparation_inputs refuses",
+      "passed": true
+    },
+    {
+      "name": "missing reference preparation_inputs fixed error",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider.zip paired baseline",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider.zip refuses",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider.zip fixed error",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider.zip paired baseline",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider.zip refuses",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider.zip fixed error",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider-metadata.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider-metadata.json refuses",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider-metadata.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider-metadata.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider-metadata.json refuses",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider-metadata.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider-job.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider-job.json refuses",
+      "passed": true
+    },
+    {
+      "name": "source-parent UID contradiction provider-job.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider-job.json paired baseline",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider-job.json refuses",
+      "passed": true
+    },
+    {
+      "name": "source hardlink provider-job.json fixed error",
+      "passed": true
+    },
+    {
+      "name": "source UID differs from current reader but matches parent",
+      "passed": true
+    },
+    {
+      "name": "source file identities must be distinct paired baseline",
+      "passed": true
+    },
+    {
+      "name": "source file identities must be distinct refuses",
+      "passed": true
+    },
+    {
+      "name": "source file identities must be distinct fixed error",
+      "passed": true
+    },
+    {
+      "name": "original provider fixed pin paired baseline",
+      "passed": true
+    },
+    {
+      "name": "original provider fixed pin refuses",
+      "passed": true
+    },
+    {
+      "name": "original provider fixed pin fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git inflated configuration_keys_exported paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git inflated configuration_keys_exported refuses",
+      "passed": true
+    },
+    {
+      "name": "Git inflated configuration_keys_exported fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git inflated configuration_values_exported paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git inflated configuration_values_exported refuses",
+      "passed": true
+    },
+    {
+      "name": "Git inflated configuration_values_exported fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git inflated private_captures_exported paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git inflated private_captures_exported refuses",
+      "passed": true
+    },
+    {
+      "name": "Git inflated private_captures_exported fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git inflated authenticated_host_attestation paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git inflated authenticated_host_attestation refuses",
+      "passed": true
+    },
+    {
+      "name": "Git inflated authenticated_host_attestation fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git inflated git_transitive_tools_qualified paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git inflated git_transitive_tools_qualified refuses",
+      "passed": true
+    },
+    {
+      "name": "Git inflated git_transitive_tools_qualified fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git inflated native_controls_qualified paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git inflated native_controls_qualified refuses",
+      "passed": true
+    },
+    {
+      "name": "Git inflated native_controls_qualified fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git inflated whole_main_approved paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git inflated whole_main_approved refuses",
+      "passed": true
+    },
+    {
+      "name": "Git inflated whole_main_approved fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git inflated release_accepted paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git inflated release_accepted refuses",
+      "passed": true
+    },
+    {
+      "name": "Git inflated release_accepted fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git shape root_fingerprint paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git shape root_fingerprint refuses",
+      "passed": true
+    },
+    {
+      "name": "Git shape root_fingerprint fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git shape option_rows paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git shape option_rows refuses",
+      "passed": true
+    },
+    {
+      "name": "Git shape option_rows fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git shape extra paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git shape extra refuses",
+      "passed": true
+    },
+    {
+      "name": "Git shape extra fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git origin shape data is not host attestation",
+      "passed": true
+    },
+    {
+      "name": "Git origin bool metadata paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git origin bool metadata refuses",
+      "passed": true
+    },
+    {
+      "name": "Git origin bool metadata fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git origin duplicate scope paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git origin duplicate scope refuses",
+      "passed": true
+    },
+    {
+      "name": "Git origin duplicate scope fixed error",
+      "passed": true
+    },
+    {
+      "name": "Git origin unknown scope paired baseline",
+      "passed": true
+    },
+    {
+      "name": "Git origin unknown scope refuses",
+      "passed": true
+    },
+    {
+      "name": "Git origin unknown scope fixed error",
+      "passed": true
+    },
+    {
+      "name": "numeric true claim 0 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "numeric true claim 0 refuses",
+      "passed": true
+    },
+    {
+      "name": "numeric true claim 0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "numeric false claim 0 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "numeric false claim 0 refuses",
+      "passed": true
+    },
+    {
+      "name": "numeric false claim 0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "numeric true claim 1 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "numeric true claim 1 refuses",
+      "passed": true
+    },
+    {
+      "name": "numeric true claim 1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "numeric false claim 1 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "numeric false claim 1 refuses",
+      "passed": true
+    },
+    {
+      "name": "numeric false claim 1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "manifest schema paired baseline",
+      "passed": true
+    },
+    {
+      "name": "manifest schema refuses",
+      "passed": true
+    },
+    {
+      "name": "manifest schema fixed error",
+      "passed": true
+    },
+    {
+      "name": "manifest entry paired baseline",
+      "passed": true
+    },
+    {
+      "name": "manifest entry refuses",
+      "passed": true
+    },
+    {
+      "name": "manifest entry fixed error",
+      "passed": true
+    },
+    {
+      "name": "code role entry as code paired baseline",
+      "passed": true
+    },
+    {
+      "name": "code role entry as code refuses",
+      "passed": true
+    },
+    {
+      "name": "code role entry as code fixed error",
+      "passed": true
+    },
+    {
+      "name": "code role missing controller role paired baseline",
+      "passed": true
+    },
+    {
+      "name": "code role missing controller role refuses",
+      "passed": true
+    },
+    {
+      "name": "code role missing controller role fixed error",
+      "passed": true
+    },
+    {
+      "name": "code role duplicate code paired baseline",
+      "passed": true
+    },
+    {
+      "name": "code role duplicate code refuses",
+      "passed": true
+    },
+    {
+      "name": "code role duplicate code fixed error",
+      "passed": true
+    },
+    {
+      "name": "inventory complete_transitive_inventory_proved paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inventory complete_transitive_inventory_proved refuses",
+      "passed": true
+    },
+    {
+      "name": "inventory complete_transitive_inventory_proved fixed error",
+      "passed": true
+    },
+    {
+      "name": "inventory manifest_bytes paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inventory manifest_bytes refuses",
+      "passed": true
+    },
+    {
+      "name": "inventory manifest_bytes fixed error",
+      "passed": true
+    },
+    {
+      "name": "inventory extra paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inventory extra refuses",
+      "passed": true
+    },
+    {
+      "name": "inventory extra fixed error",
+      "passed": true
+    },
+    {
+      "name": "bundle row role paired baseline",
+      "passed": true
+    },
+    {
+      "name": "bundle row role refuses",
+      "passed": true
+    },
+    {
+      "name": "bundle row role fixed error",
+      "passed": true
+    },
+    {
+      "name": "bundle inventory order paired baseline",
+      "passed": true
+    },
+    {
+      "name": "bundle inventory order refuses",
+      "passed": true
+    },
+    {
+      "name": "bundle inventory order fixed error",
+      "passed": true
+    },
+    {
+      "name": "ready entry copy hash paired baseline",
+      "passed": true
+    },
+    {
+      "name": "ready entry copy hash refuses",
+      "passed": true
+    },
+    {
+      "name": "ready entry copy hash fixed error",
+      "passed": true
+    },
+    {
+      "name": "supplied manifest pin mismatch paired baseline",
+      "passed": true
+    },
+    {
+      "name": "supplied manifest pin mismatch refuses",
+      "passed": true
+    },
+    {
+      "name": "supplied manifest pin mismatch fixed error",
+      "passed": true
+    },
+    {
+      "name": "new supplied manifest remains data not authentication",
+      "passed": true
+    },
+    {
+      "name": "inline inventory bool is not equal to integer paired baseline",
+      "passed": true
+    },
+    {
+      "name": "inline inventory bool is not equal to integer refuses",
+      "passed": true
+    },
+    {
+      "name": "inline inventory bool is not equal to integer fixed error",
+      "passed": true
+    },
+    {
+      "name": "parser paired surrogate array",
+      "passed": true
+    },
+    {
+      "name": "isolated parser surrogate array refuses",
+      "passed": true
+    },
+    {
+      "name": "parser surrogate array paired baseline",
+      "passed": true
+    },
+    {
+      "name": "parser surrogate array refuses",
+      "passed": true
+    },
+    {
+      "name": "parser surrogate array fixed error",
+      "passed": true
+    },
+    {
+      "name": "parser paired invalid UTF8",
+      "passed": true
+    },
+    {
+      "name": "isolated parser invalid UTF8 refuses",
+      "passed": true
+    },
+    {
+      "name": "parser invalid UTF8 paired baseline",
+      "passed": true
+    },
+    {
+      "name": "parser invalid UTF8 refuses",
+      "passed": true
+    },
+    {
+      "name": "parser invalid UTF8 fixed error",
+      "passed": true
+    },
+    {
+      "name": "parser paired long digit run",
+      "passed": true
+    },
+    {
+      "name": "isolated parser long digit run refuses",
+      "passed": true
+    },
+    {
+      "name": "parser long digit run paired baseline",
+      "passed": true
+    },
+    {
+      "name": "parser long digit run refuses",
+      "passed": true
+    },
+    {
+      "name": "parser long digit run fixed error",
+      "passed": true
+    },
+    {
+      "name": "parser paired NaN",
+      "passed": true
+    },
+    {
+      "name": "isolated parser NaN refuses",
+      "passed": true
+    },
+    {
+      "name": "parser NaN paired baseline",
+      "passed": true
+    },
+    {
+      "name": "parser NaN refuses",
+      "passed": true
+    },
+    {
+      "name": "parser NaN fixed error",
+      "passed": true
+    },
+    {
+      "name": "parser paired float",
+      "passed": true
+    },
+    {
+      "name": "isolated parser float refuses",
+      "passed": true
+    },
+    {
+      "name": "parser float paired baseline",
+      "passed": true
+    },
+    {
+      "name": "parser float refuses",
+      "passed": true
+    },
+    {
+      "name": "parser float fixed error",
+      "passed": true
+    },
+    {
+      "name": "parser paired array depth",
+      "passed": true
+    },
+    {
+      "name": "isolated parser array depth refuses",
+      "passed": true
+    },
+    {
+      "name": "parser array depth paired baseline",
+      "passed": true
+    },
+    {
+      "name": "parser array depth refuses",
+      "passed": true
+    },
+    {
+      "name": "parser array depth fixed error",
+      "passed": true
+    },
+    {
+      "name": "own128bit parse_int installed",
+      "passed": true
+    },
+    {
+      "name": "array decoded string paired",
+      "passed": true
+    },
+    {
+      "name": "array decoded string bound refuses",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate ready key paired baseline",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate ready key refuses",
+      "passed": true
+    },
+    {
+      "name": "otherwise valid duplicate ready key fixed error",
+      "passed": true
+    },
+    {
+      "name": "duplicate helper guard appears once",
+      "passed": true
+    },
+    {
+      "name": "disabled duplicate guard accepts otherwise valid ready",
+      "passed": true
+    },
+    {
+      "name": "single authored guard stage order",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes stage order",
+      "passed": true
+    },
+    {
+      "name": "single authored guard reference digest",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes reference digest",
+      "passed": true
+    },
+    {
+      "name": "single authored guard namespace closure",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes namespace closure",
+      "passed": true
+    },
+    {
+      "name": "single authored guard strict inline types",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes strict inline types",
+      "passed": true
+    },
+    {
+      "name": "single string-walk guard",
+      "passed": true
+    },
+    {
+      "name": "disabled walk exposes array decoded string",
+      "passed": true
+    },
+    {
+      "name": "ordinary normalization UnicodeError refuses",
+      "passed": true
+    },
+    {
+      "name": "ordinary normalization UnicodeError fixed error",
+      "passed": true
+    },
+    {
+      "name": "ordinary normalization RecursionError refuses",
+      "passed": true
+    },
+    {
+      "name": "ordinary normalization RecursionError fixed error",
+      "passed": true
+    },
+    {
+      "name": "ordinary normalization ValueError refuses",
+      "passed": true
+    },
+    {
+      "name": "ordinary normalization ValueError fixed error",
+      "passed": true
+    },
+    {
+      "name": "ordinary normalization SourceRefusal refuses",
+      "passed": true
+    },
+    {
+      "name": "ordinary normalization SourceRefusal fixed error",
+      "passed": true
+    },
+    {
+      "name": "interrupt identity KeyboardInterrupt",
+      "passed": true
+    },
+    {
+      "name": "interrupt identity SystemExit",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exact MAX_JSON",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_JSON refuses",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_JSON fixed error",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exact MAX_FILES",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_FILES refuses",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_FILES fixed error",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exact MAX_FILE",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_FILE refuses",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_FILE fixed error",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exact MAX_TOTAL",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_TOTAL refuses",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_TOTAL fixed error",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exact MAX_BUNDLE_FILES",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_BUNDLE_FILES refuses",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_BUNDLE_FILES fixed error",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exact MAX_BUNDLE_FILE",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_BUNDLE_FILE refuses",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_BUNDLE_FILE fixed error",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exact MAX_BUNDLE_TOTAL",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_BUNDLE_TOTAL refuses",
+      "passed": true
+    },
+    {
+      "name": "reduced cap exceeded MAX_BUNDLE_TOTAL fixed error",
+      "passed": true
+    },
+    {
+      "name": "parser limit exact MAX_DEPTH",
+      "passed": true
+    },
+    {
+      "name": "parser limit over MAX_DEPTH refuses",
+      "passed": true
+    },
+    {
+      "name": "parser limit exact MAX_TOKENS",
+      "passed": true
+    },
+    {
+      "name": "parser limit over MAX_TOKENS refuses",
+      "passed": true
+    },
+    {
+      "name": "parser limit exact MAX_STRING",
+      "passed": true
+    },
+    {
+      "name": "parser limit over MAX_STRING refuses",
+      "passed": true
+    },
+    {
+      "name": "parser limit exact MAX_VALUES",
+      "passed": true
+    },
+    {
+      "name": "parser limit over MAX_VALUES refuses",
+      "passed": true
+    },
+    {
+      "name": "integer128 extrema",
+      "passed": true
+    },
+    {
+      "name": "integer128 over refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_JSON4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_DEPTH4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOKENS4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_STRING4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_VALUES4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILES4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_FILE4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_TOTAL4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILES4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_FILE4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL0 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL0 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL1 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL1 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL2 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL2 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL3 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL3 fixed error",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL4 refuses",
+      "passed": true
+    },
+    {
+      "name": "invalid cap MAX_BUNDLE_TOTAL4 fixed error",
+      "passed": true
+    },
+    {
+      "name": "old root exact source pin",
+      "passed": true
+    },
+    {
+      "name": "single root source-identity insertion",
+      "passed": true
+    },
+    {
+      "name": "old source paired baseline",
+      "passed": true
+    },
+    {
+      "name": "old root accepts contradiction one UID with repeated parent",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency one UID with repeated parent paired baseline",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency one UID with repeated parent refuses",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency one UID with repeated parent fixed error",
+      "passed": true
+    },
+    {
+      "name": "old root accepts contradiction one UID with distinct parent",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency one UID with distinct parent paired baseline",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency one UID with distinct parent refuses",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency one UID with distinct parent fixed error",
+      "passed": true
+    },
+    {
+      "name": "old root accepts contradiction parent mode",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency parent mode paired baseline",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency parent mode refuses",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency parent mode fixed error",
+      "passed": true
+    },
+    {
+      "name": "old root accepts contradiction parent GID",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency parent GID paired baseline",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency parent GID refuses",
+      "passed": true
+    },
+    {
+      "name": "corrected source consistency parent GID fixed error",
+      "passed": true
+    },
+    {
+      "name": "all source UIDs may differ from reader",
+      "passed": true
+    },
+    {
+      "name": "distinct parents may differ in mode and GID",
+      "passed": true
+    },
+    {
+      "name": "source file device need not match parent",
+      "passed": true
+    },
+    {
+      "name": "single source consistency mutant common source UID",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes common source UID",
+      "passed": true
+    },
+    {
+      "name": "single source consistency mutant repeated source parent",
+      "passed": true
+    },
+    {
+      "name": "disabled guard exposes repeated source parent",
+      "passed": true
+    },
+    {
+      "name": "real retained model inventory matches",
+      "passed": true
+    },
+    {
+      "name": "real model returns only after successful close",
+      "passed": true
+    },
+    {
+      "name": "real FD model frozen slots",
+      "passed": true
+    },
+    {
+      "name": "real FD model references immutable",
+      "passed": true
+    },
+    {
+      "name": "real FD model deterministic frontier order",
+      "passed": true
+    },
+    {
+      "name": "real FD model all paths classified",
+      "passed": true
+    },
+    {
+      "name": "real FD model classification equals supplied path universe",
+      "passed": true
+    },
+    {
+      "name": "real FD model direct prep references remain unresolved semantics",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag supplied_inventory_relations_match",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag root_schema_relations_match",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag manifest_pin_authenticated",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag trusted_outcome_checked",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag host_attestation_checked",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag full_artifact_reference_closure_checked",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag descendant_document_semantics_checked",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag provider_packet_checked",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag raw_control_product_checked",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag independent_full_reader_checked",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag whole_main_approved",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag native_execution",
+      "passed": true
+    },
+    {
+      "name": "real FD model flag release_accepted",
+      "passed": true
+    },
+    {
+      "name": "real FD late-mutation refuses",
+      "passed": true
+    },
+    {
+      "name": "no outside result on late-mutation",
+      "passed": true
+    },
+    {
+      "name": "real FD late-close refuses",
+      "passed": true
+    },
+    {
+      "name": "no outside result on late-close",
+      "passed": true
+    }
+  ],
+  "baseline": {
+    "inventory_paths": 116,
+    "closed_namespace_paths": 114,
+    "references": 116,
+    "unresolved_paths": [
+      "fixed-preparation/inputs/resource-admission.original.json",
+      "fixed-preparation/restore-intent.json"
+    ],
+    "provided_manifest_sha256": "7ed26dddb408a60a3c98ddd3ceb35eec8fe6473ca2098715e025fe64c8f2132b"
+  },
+  "native_producer_stages_and_entry_continuity_modeled": true,
+  "producer_model_generated_unoptimized_only": true,
+  "actual_reader_tree_FDs_exercised": true,
+  "full_artifact_reference_closure_checked": false,
+  "manifest_pin_authenticated": false,
+  "native_execution": false,
+  "release_accepted": false
+}

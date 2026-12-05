@@ -1,0 +1,20 @@
+{
+  "kind": "producer_root_reader_source_scope",
+  "anchor": "074840c92d70ea955d9517876d993a7799ad6643",
+  "existing_tracked_changes": [
+    "docs/ROADMAP.md"
+  ],
+  "all_existing_runtime_native_c_unchanged": true,
+  "source_sha256": {
+    "reader_roots.py": "2a18fea5971be09201942fa51dc25f91562604fd4c7a7bccef65cd8ac99b3d87",
+    "check_reader_roots.py": "72bb47d8754084bf55bb68a512b67a4616e1b50831bda0499245c1060da93c02",
+    "reader_source.py": "963f163f8004b09480e3bc55be0a2547b5a9477dde10f56e3278eb4cdc0b3e40",
+    "reader_git_tree.py": "d3779681bf3f55c2ad42e30230fd85bb5c65da6a9db87f1bd682d64943ec4093",
+    "reader_tree.py": "e9aec8a12981a7e9ccfbc6c3fa6cdb38fbbf72357a1d3a6e4d17f34125c8853b",
+    "reader-roots-model.json": "db4873876b3dafeb26486265e39e4321b210fa76964999ee4fd1d681ff0b9094"
+  },
+  "protected_module_builder_sha256": "bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc",
+  "native_execution": false,
+  "full_artifact_reference_closure_checked": false,
+  "release_accepted": false
+}

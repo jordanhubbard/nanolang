@@ -1,0 +1,14 @@
+{
+  "kind": "pre_landing_root_source_uid_contradiction_model",
+  "source_uid_values": [
+    2000,
+    1000,
+    1000
+  ],
+  "same_parent_device_inode": true,
+  "root_schema_relations_match": true,
+  "host_attestation_checked": false,
+  "native_execution": false,
+  "release_accepted": false,
+  "problem": "I accept mutually inconsistent source UIDs/parent records across inputs captured by the one fixed producer."
+}

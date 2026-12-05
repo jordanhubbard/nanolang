@@ -1,0 +1,103 @@
+"""I independently read back my reviewed root frontier and retained producer model."""
+import hashlib,importlib.util,json,os,subprocess,sys
+from dataclasses import asdict
+from pathlib import Path
+REPO=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204')
+BASE=REPO/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive'
+ANCHOR='074840c92d70ea955d9517876d993a7799ad6643'
+EXPECTED_PER_MODE=668
+EXPECTED_TOTAL=2672
+PUCK_SOURCE_SHA='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc'
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def need(value):
+    if not value:raise RuntimeError('I refuse my root-frontier readback.')
+def data(name):return json.loads((BASE/name).read_bytes())
+need(os.statvfs(BASE).f_favail>1000)
+history_by_name=data('reader-roots-before-uid-index.json')
+for snapshot in history_by_name.values():need(sha((BASE/snapshot['path']).read_bytes())==snapshot['sha256'])
+proof=data('reader-roots-source-verification.json')
+for name,digest in proof['source_sha256'].items():need(sha((BASE/name).read_bytes())==digest)
+old=(BASE/history_by_name['reader_roots.py']['path']).read_bytes();current=(BASE/'reader_roots.py').read_bytes()
+need(sha(old)=='2a18fea5971be09201942fa51dc25f91562604fd4c7a7bccef65cd8ac99b3d87')
+insertion=b"""    input_rows=tuple(ready['inputs'].values())
+    _need(len({row['original_file_identity'][4] for row in input_rows})==1)
+    parents={}
+    for row in input_rows:
+        parent=tuple(row['original_parent_identity']);key=parent[:2]
+        _need(key not in parents or parents[key]==parent)
+        parents[key]=parent
+"""
+site=b"    _need(len(set(identities))==3 and ready['inputs']['provider.zip']['bytes']==ZIP_BYTES and ready['inputs']['provider.zip']['sha256']==ZIP_SHA)"
+need(old.count(site)==1 and current==old.replace(site,insertion+site))
+replay=data('reader-roots-replay.json');need(len(replay['runs'])==4 and replay['total_checks']==EXPECTED_TOTAL)
+for name,digest in replay['source_sha256'].items():need(sha((BASE/name).read_bytes())==digest)
+first=None;frontier=None;total=0
+for row in replay['runs']:
+    raw=(BASE/row['stdout']).read_bytes();value=json.loads(raw);total+=row['count']
+    need(sha(raw)==row['stdout_sha256'] and not (BASE/row['stderr']).read_bytes() and row['exit_code']==0)
+    need(value['count']==row['count']==len(value['controls'])==EXPECTED_PER_MODE and all(item['passed'] is True for item in value['controls']))
+    if first is not None:need(first==value['controls'] and frontier==value['baseline'])
+    first=value['controls'];frontier=value['baseline']
+    for key in ('full_artifact_reference_closure_checked','manifest_pin_authenticated','native_execution','release_accepted'):need(value[key] is False)
+need(total==EXPECTED_TOTAL and frontier['inventory_paths']==116 and frontier['closed_namespace_paths']==114 and frontier['references']==116)
+need(frontier['unresolved_paths']==['fixed-preparation/inputs/resource-admission.original.json','fixed-preparation/restore-intent.json'])
+model=data('reader-roots-model.json');need(model['stage_count']==64 and model['bundle_files']==92 and model['native_execution'] is False)
+need(sha((BASE/'reader-roots-model-generator.py.txt').read_bytes())==model['generator_sha256'])
+for name,digest in model['producer_sources_sha256'].items():need(sha((BASE/name).read_bytes())==digest)
+fixture_source=(BASE/'check_observer_run.py').read_bytes()
+needle=b"names=sorted({*audit['files'],'main_git_context.py','observer_bootstrap.py','observer_run.py'})"
+need(fixture_source.count(needle)==1 and sha(fixture_source)==model['producer_fixture_sha256'])
+need(sha(fixture_source.replace(needle,needle[:-2]+b",'observer_entry.py'})"))==model['fixture_variant_sha256'])
+reviews=[]
+for kind in ['current-postreport-reader-roots-design-1298','current-postreport-reader-roots-implementation-1298',
+             'current-postreport-reader-roots-uid-design-1298','current-postreport-reader-roots-uid-implementation-1298']:
+    invocation=data(kind+'-invocation.json');review=data(kind+'-review.json');result=review.get('structured_output')
+    if result is None:result=json.loads(review['result'])
+    need(result['verdict']=='approve' and invocation['exit_code']==0 and invocation['timed_out'] is False and invocation['sources_unchanged'] is True)
+    need(invocation['tools']==['Read','Glob','Grep'] and invocation['mcp_servers']==[] and invocation['nested_agents_allowed'] is False)
+    need(invocation['source_before_sha256']==invocation['source_after_sha256'] and sha((BASE/(kind+'-prompt.txt')).read_bytes())==invocation['prompt_sha256'])
+    for name,digest in invocation['source_before_sha256'].items():
+        raw=(REPO/name).read_bytes()
+        if sha(raw)!=digest and kind in ('current-postreport-reader-roots-implementation-1298','current-postreport-reader-roots-uid-design-1298'):
+            snapshot=history_by_name.get(Path(name).name);need(snapshot is not None and snapshot['sha256']==digest);raw=(BASE/snapshot['path']).read_bytes()
+        need(sha(raw)==digest)
+    reviews.append(dict(kind=kind,verdict='approve',invocation_sha256=sha((BASE/(kind+'-invocation.json')).read_bytes()),review_sha256=sha((BASE/(kind+'-review.json')).read_bytes())))
+# I load only these reviewed checkout modules, never files under the model artifact.
+for name in ('reader_git_tree','reader_source','reader_roots','reader_tree'):
+    spec=importlib.util.spec_from_file_location(name,BASE/(name+'.py'));module=importlib.util.module_from_spec(spec);sys.modules[name]=module;spec.loader.exec_module(module)
+roots=sys.modules['reader_roots'];store=sys.modules['reader_tree'];model_root=Path(model['root'])
+with store.Tree(str(model_root)) as owner:
+    inventory=owner.index();need(inventory==tuple(tuple(row) for row in model['inventory']))
+    names=('entry-ready.json','run-envelope.json','verified-bundle/manifest.json','verified-bundle/inventory.json')
+    blobs=tuple(owner.read(name,2*1024**2) for name in names)
+    root_result=roots.verify(*blobs,inventory,model['manifest_sha256'])
+    owner.verify()
+need(owner._closed and owner._root_fd is None)
+need(root_result.inventory_paths==116 and root_result.closed_namespace_paths==114 and len(root_result.references)==116)
+need(list(root_result.unresolved_paths)==frontier['unresolved_paths'] and root_result.provided_manifest_sha256==frontier['provided_manifest_sha256'])
+pending=set(root_result.unresolved_paths);closed={ref.path for ref in root_result.references}-pending
+need(not closed&pending and closed|pending=={row[0] for row in inventory} and len(closed)==114)
+for key,value in asdict(root_result).items():
+    if type(value) is bool:need(value is (key in ('supplied_inventory_relations_match','root_schema_relations_match')))
+# I independently reproduce the historical contradiction and current refusal as a DATA model.
+ready=json.loads(blobs[0]);need(all(not row['original_parent_identity'][2]&0o010 for row in ready['inputs'].values()));first_input=next(iter(ready['inputs'].values()));first_input['original_file_identity'][4]+=1000;first_input['original_parent_identity'][3]+=1000
+changed_ready=(json.dumps(ready,indent=2)+'\n').encode();changed_index={path:(size,digest) for path,size,digest in inventory};changed_index['entry-ready.json']=(len(changed_ready),sha(changed_ready))
+caught=None
+try:roots.verify(changed_ready,*blobs[1:],tuple((path,*value) for path,value in sorted(changed_index.items())),model['manifest_sha256'])
+except roots.RootsRefusal as error:caught=error
+need(caught is not None)
+changed=subprocess.check_output(['git','diff','--name-only','--diff-filter=CDMRTUXB',ANCHOR,'--'],cwd=REPO).decode().splitlines();need(not set(changed)-{'docs/ROADMAP.md'})
+need(sha((REPO/'src/module_builder.c').read_bytes())==PUCK_SOURCE_SHA)
+subprocess.run(['git','diff','--check'],cwd=REPO,check=True)
+result=dict(kind='producer_root_frontier_independent_readback',anchor=ANCHOR,source_data_runs=4,checks_per_mode=EXPECTED_PER_MODE,total_checks=EXPECTED_TOTAL,
+    all_four_control_arrays_equal=True,all_four_frontier_results_equal=True,source_output_input_and_review_hashes_checked=True,
+    additional_actual_tree_readback_closed_successfully=True,inventory_paths=116,closed_namespace_paths=114,references=116,
+    unresolved_paths=frontier['unresolved_paths'],source_uid_contradiction_refuses=True,old_source_exact_insertion_inverse=True,
+    first_approved_source_and_four642check_runs_retained=True,producer_fixture_single_data_file_addition_pinned=True,
+    root_reader_sha256=sha((BASE/'reader_roots.py').read_bytes()),checker_sha256=sha((BASE/'check_reader_roots.py').read_bytes()),
+    existing_reader_producer_native_c_and_puck_unchanged=True,reviews=reviews,
+    native_stages_and_entry_continuity_modeled=True,root_result_is_reference_frontier_only=True,
+    full_artifact_reference_closure_checked=False,manifest_pin_authenticated=False,trusted_outcome_checked=False,
+    provider_packet_checked=False,raw_control_product_checked=False,independent_full_reader_checked=False,
+    whole_main_approved=False,native_execution=False,release_accepted=False)
+(BASE/'reader-roots-endpoint-verification.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='reviews'}))

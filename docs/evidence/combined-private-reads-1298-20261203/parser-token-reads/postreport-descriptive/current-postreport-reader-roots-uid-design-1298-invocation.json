@@ -1,0 +1,36 @@
+{
+  "kind": "current-postreport-reader-roots-uid-design-1298",
+  "started_at": "2026-12-05T04:42:25.552379+00:00",
+  "seconds": 53.74118854501285,
+  "pid": 3443498,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "d87e63eceb2056e095e58f3c2060fc5d837982d5f6f8ae5a85fb701179abe8e9",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-roots-uid-plan.md": "217c53bc3926cc77076deb494f2043b73685425facaca5994a9854fe82d028bc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-roots-source-uid-counterexample.json": "33d5f32f0b732a99fadd7016fe19f6ebfeca5395f660c8c32a058719e96dd2ab",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py": "2a18fea5971be09201942fa51dc25f91562604fd4c7a7bccef65cd8ac99b3d87",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-roots-before-uid-index.json": "0d156000f9fed16fe1cf9747eef0d154e4ff2fa1140c3212375988b6ad242aef",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-roots-implementation-1298-review.json": "575ef1152acb897ae41d8b653b72bc231fc504592c02b6ccb2c88838de3d4684"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-roots-uid-plan.md": "217c53bc3926cc77076deb494f2043b73685425facaca5994a9854fe82d028bc",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-roots-source-uid-counterexample.json": "33d5f32f0b732a99fadd7016fe19f6ebfeca5395f660c8c32a058719e96dd2ab",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader_roots.py": "2a18fea5971be09201942fa51dc25f91562604fd4c7a7bccef65cd8ac99b3d87",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/reader-roots-before-uid-index.json": "0d156000f9fed16fe1cf9747eef0d154e4ff2fa1140c3212375988b6ad242aef",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/current-postreport-reader-roots-implementation-1298-review.json": "575ef1152acb897ae41d8b653b72bc231fc504592c02b6ccb2c88838de3d4684"
+  },
+  "sources_unchanged": true
+}

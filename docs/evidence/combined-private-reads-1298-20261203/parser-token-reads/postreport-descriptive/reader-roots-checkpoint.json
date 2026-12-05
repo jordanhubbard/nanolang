@@ -1,0 +1,63 @@
+{
+  "kind": "producer_root_reference_frontier_checkpoint",
+  "anchor": "074840c92d70ea955d9517876d993a7799ad6643",
+  "source_data_runs": 4,
+  "checks_per_mode": 668,
+  "total_checks": 2672,
+  "all_four_control_arrays_equal": true,
+  "all_four_frontier_results_equal": true,
+  "source_output_input_and_review_hashes_checked": true,
+  "additional_actual_tree_readback_closed_successfully": true,
+  "inventory_paths": 116,
+  "closed_namespace_paths": 114,
+  "references": 116,
+  "unresolved_paths": [
+    "fixed-preparation/inputs/resource-admission.original.json",
+    "fixed-preparation/restore-intent.json"
+  ],
+  "source_uid_contradiction_refuses": true,
+  "old_source_exact_insertion_inverse": true,
+  "first_approved_source_and_four642check_runs_retained": true,
+  "producer_fixture_single_data_file_addition_pinned": true,
+  "root_reader_sha256": "d1181b41689f4586746910a92ee732c76f70be54f9201750877fff00dd14b64c",
+  "checker_sha256": "3bc3d05023f8c9e297cc1012d43bc31f13879e4d914041f15e7cd5353b736866",
+  "existing_reader_producer_native_c_and_puck_unchanged": true,
+  "reviews": [
+    {
+      "kind": "current-postreport-reader-roots-design-1298",
+      "verdict": "approve",
+      "invocation_sha256": "f8dbe27e7a1294b7569743dfcd370347ddd547160fe55de63e2aaa48bf6d3b0a",
+      "review_sha256": "9925f85dea150e27297a4e824dea854bfd43db438a320d74e09405dec587656b"
+    },
+    {
+      "kind": "current-postreport-reader-roots-implementation-1298",
+      "verdict": "approve",
+      "invocation_sha256": "5f440a0c0bb0e809164ee85040fd6d95ff7c3ccc51793918928187d1bcc2df03",
+      "review_sha256": "575ef1152acb897ae41d8b653b72bc231fc504592c02b6ccb2c88838de3d4684"
+    },
+    {
+      "kind": "current-postreport-reader-roots-uid-design-1298",
+      "verdict": "approve",
+      "invocation_sha256": "163ef4273b6ac1d5deeebdbc42faff2d3440459cab24689af85d07e60d5e54a7",
+      "review_sha256": "88398cab7e373ededc8885692adc6e78703b4d12c3c7cfdf5b0a33f2e2680d87"
+    },
+    {
+      "kind": "current-postreport-reader-roots-uid-implementation-1298",
+      "verdict": "approve",
+      "invocation_sha256": "35b35dab816489a84274a96a709be6f974b5cc4e15d81863eff3cb37df63de55",
+      "review_sha256": "cb98c3b91495ee3c9bd79ee472b921bbcf382214dcf947254f6e86675818ac1a"
+    }
+  ],
+  "native_stages_and_entry_continuity_modeled": true,
+  "root_result_is_reference_frontier_only": true,
+  "full_artifact_reference_closure_checked": false,
+  "manifest_pin_authenticated": false,
+  "trusted_outcome_checked": false,
+  "provider_packet_checked": false,
+  "raw_control_product_checked": false,
+  "independent_full_reader_checked": false,
+  "whole_main_approved": false,
+  "native_execution": false,
+  "release_accepted": false,
+  "checkpoint_markdown_sha256": "be471d697cea250f131d3497aeb59febb21e86eb10f59e63cf6161579fd1177a"
+}

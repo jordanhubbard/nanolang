@@ -1,0 +1,12 @@
+{
+  "kind": "model_generator_import_boundary_refusal",
+  "driver_sha256": "e84db68ff11e9fbf3c247a9294ff6da5701e0a3ab8b8829a9bd668558a703b79",
+  "retained_non_authoritative_copy": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-roots-model-1298-20261205-before-loader-fix",
+  "exception_type": "BootstrapRefusal",
+  "message": "I refuse undeclared or external bootstrap Python code.",
+  "cause": "I attempted to load the reader outside the producer manifest while its verified-bundle import hook was active.",
+  "producer_guard_bypassed": false,
+  "model_receipt_published": false,
+  "native_execution": false,
+  "release_accepted": false
+}

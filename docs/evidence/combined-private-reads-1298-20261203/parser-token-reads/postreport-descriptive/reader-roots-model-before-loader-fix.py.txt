@@ -1,0 +1,46 @@
+import contextlib,hashlib,importlib.util,json,os,shutil,sys,tempfile,types
+from pathlib import Path
+B=Path('/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+if not os.path.ismount('/dev/shm'):raise RuntimeError('I require private tmpfs models.')
+tempfile.tempdir='/dev/shm'
+def load(name,path):
+ spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+hook=sys.excepthook
+entry=load('root_model_entry_producer',B/'observer_entry.py');sys.excepthook=hook;entry._stdlib()
+raw=(B/'check_observer_run.py').read_bytes();needle=b"names=sorted({*audit['files'],'main_git_context.py','observer_bootstrap.py','observer_run.py'})";assert raw.count(needle)==1
+adapted=raw.replace(needle,needle[:-2]+b",'observer_entry.py'})")
+producer=types.ModuleType('trusted_root_model_fixture');producer.__file__=str(B/'check_observer_run.py');sys.modules[producer.__name__]=producer
+exec(compile(adapted,producer.__file__,'exec'),producer.__dict__)
+with producer.fixture() as f:
+ result=producer.execute(f);output=f.run._output;retained=output/'entry-inputs';retained.mkdir(mode=0o700)
+ originals=f.parent/'original-provider';originals.mkdir(mode=0o700)
+ folder=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/parser-caller-original-run-47308684183')
+ names={'provider.zip':'15830416017.zip','provider-metadata.json':'darwin-bootstrap.artifact.json','provider-job.json':'darwin-bootstrap.job.json'}
+ inputs={}
+ for name,source in names.items():
+  shutil.copyfile(folder/source,originals/name);(originals/name).chmod(0o600);raw=(originals/name).read_bytes();shutil.copyfile(originals/name,retained/name);(retained/name).chmod(0o600)
+  inputs[name]=(originals/name,len(raw),(raw,entry._identity((originals/name).stat()),entry._directory(originals)))
+ state=types.SimpleNamespace(bundle=f.bundle,core=f.core,result=result,envelope=result['envelope'],output=output,root=f.root,inputs=inputs,
+  entry_snapshot=(f.bundle._raw['observer_entry.py'],),bootstrap_snapshot=(f.bundle._raw['observer_bootstrap.py'],),_continuity=lambda:None)
+ state._inodes=lambda:entry._Entry._inodes(state);state._file_mode=lambda p:entry._Entry._file_mode(state,p)
+ entry._Entry.ready(state)
+ target=Path('/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-reader-roots-model-1298-20261205')
+ if target.exists():raise RuntimeError('I refuse to overwrite my retained producer model.')
+ shutil.copytree(output,target)
+ byte_tree=load('root_fixture_byte_tree',B/'reader_tree.py')
+ with byte_tree.Tree(str(target)) as tree:
+  index=tree.index();tree.verify()
+ marker=dict(kind='actual_fixedrun_ready_function_model_data',root=str(target),manifest_sha256=f.bundle.expected_sha256,
+  inventory=[list(row) for row in index],stage_count=len(result['envelope']['stages']),bundle_files=len(f.bundle._raw),
+  producer_fixture_sha256=hashlib.sha256((B/'check_observer_run.py').read_bytes()).hexdigest(),
+  fixture_variant_sha256=hashlib.sha256(adapted).hexdigest(),
+  producer_sources_sha256={name:hashlib.sha256((B/name).read_bytes()).hexdigest() for name in ('observer_run.py','observer_entry.py','reader_tree.py','check_observer_run.py')},
+  generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+  native_stages_and_entry_continuity_modeled=True,actual_fixedrun_and_ready_called=True,native_execution=False,
+  complete_reference_closure_checked=False,release_accepted=False)
+ (B/'reader-roots-model.json').write_text(json.dumps(marker,indent=2)+'\n')
+ (B/'reader-roots-model-generator.py.txt').write_bytes(Path(__file__).read_bytes())
+ print(json.dumps(dict(stage_count=len(result['envelope']['stages']),bundle_files=len(f.bundle._raw),ready_bytes=(output/'entry-ready.json').stat().st_size,
+  envelope_bytes=(output/'run-envelope.json').stat().st_size,inventory_bytes=(output/'verified-bundle/inventory.json').stat().st_size,
+  producer_fixture_sha256=hashlib.sha256((B/'check_observer_run.py').read_bytes()).hexdigest(),fixture_variant_sha256=hashlib.sha256(adapted).hexdigest(),
+  native_stages_modeled=True,actual_fixedrun_and_ready_called=True,native_execution=False)))
