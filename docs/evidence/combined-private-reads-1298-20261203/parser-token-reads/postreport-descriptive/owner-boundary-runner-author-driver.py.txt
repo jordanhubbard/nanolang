@@ -1,0 +1,18 @@
+from pathlib import Path
+import ast,json
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+s=(B/'replay_producer_policy.py').read_text().replace('producer policy','owner boundary').replace('provider source models, not native/provider execution','owner source models and one disclosed tooling child per mode')
+s=s.replace("'producer-policy source-model amendment'","'owner-boundary source-model amendment'")
+s=s.replace("('provider_binding.py','observer_bootstrap.py','check_producer_policy.py','replay_producer_policy.py','producer-policy-source-delta.json','producer-policy-execution-plan.md')","('controller_owner.py','observer_bootstrap.py','native_controller.py','product_controller.py','check_owner_boundary.py','replay_owner_boundary.py','owner-boundary-source-delta.json','owner-boundary-static-pins.json','owner-boundary-plan.md')")
+s=s.replace('producer-policy-runs','owner-boundary-runs').replace('check_producer_policy.py','check_owner_boundary.py')
+s=s.replace("value['count']>100 and len(value['causes'])>25","value['count']>500 and len(value['cases'])>60")
+s=s.replace("('actual_producer_imported','actual_archive_or_native_executed','whole_main_approved','release_accepted')","('actual_target_modules_imported','actual_signal_handlers_modified','actual_observer_native_executed','kqueue_native_verified','whole_main_approved','release_accepted')")
+s=s.replace("        invariant={k:v for k,v in value.items()if k not in('runtime','debug_source_compilation','current_function_ast_sha256')}","""        need(value['actual_tooling_python_children']==1 and value['stdlib_api']['tooling_python_children']==1,'undisclosed API probe')
+        api=value['stdlib_api'];expected_argv=[python,'-I','-S','-B']+(['-O']if optimized else[])+['-c','import sys; sys.stdout.buffer.write(b"api\\\\n"); sys.stderr.buffer.write(b"err\\\\n")']
+        need(api['argv']==expected_argv and api['returncode']==0 and api['stdout_bytes']==api['stderr_bytes']==4 and api['streams_closed']is True,'wrong API probe')
+        invariant={k:v for k,v in value.items()if k not in('runtime','stdlib_api')}
+        invariant['stdlib_api']={k:v for k,v in api.items()if k!='argv'}""")
+s=s.replace('producer-policy-successor-','owner-boundary-successor-').replace('reviewed_producer_policy_source_models','reviewed_owner_boundary_source_models').replace("causes_per_mode=len(baseline['causes'])","cases_per_mode=len(baseline['cases'])").replace('actual_producer_imported=False,actual_archive_or_native_executed=False','tooling_python_children_per_mode=1,actual_target_modules_imported=False,actual_observer_native_executed=False,kqueue_native_verified=False')
+(B/'replay_owner_boundary.py').write_text(s);ast.parse(s)
+for n in ('check_owner_boundary.py','controller_owner.py','observer_bootstrap.py','native_controller.py','product_controller.py'):ast.parse((B/n).read_bytes())
+print('I parsed six candidate files without executing their models.')

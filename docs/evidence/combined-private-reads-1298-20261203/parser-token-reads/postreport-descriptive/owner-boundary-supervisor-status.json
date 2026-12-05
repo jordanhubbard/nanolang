@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "observed_from": "exec_command session92321 completed exit0",
+  "stdout_sha256": "6f693f8cf7fa7908752140a9541e6d00f3db1c7481dc22e7ce9c0e02a0cfbf57",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "no_retries": true
+}

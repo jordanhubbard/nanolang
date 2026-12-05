@@ -37,6 +37,62 @@ class UnclosedOwnership(BaseException):
         self.manifest=owner.final_manifest
 
 
+MAX_STAGE_OWNERS=2
+_STAGE_OWNERS=[]
+
+
+def _owner_boundary_require(value,message):
+    if not value:raise RuntimeError('I refuse my standalone owner boundary: '+message+'.')
+
+
+def _register_owner(pump):
+    _owner_boundary_require(type(_STAGE_OWNERS) is list,'a malformed owner registry')
+    _owner_boundary_require(type(pump) is OwnedPump,'a foreign owner class')
+    _owner_boundary_require(len(_STAGE_OWNERS)<MAX_STAGE_OWNERS,'too many unacknowledged owners')
+    _owner_boundary_require(not any(prior is pump for prior in _STAGE_OWNERS),'a repeated owner registration')
+    _STAGE_OWNERS.append(pump)
+
+
+def verify_owner_boundary():
+    """I check cached Python resource APIs; I prove no kernel or capture fact."""
+    _owner_boundary_require(type(_STAGE_OWNERS) is list and len(_STAGE_OWNERS)<=MAX_STAGE_OWNERS,'a malformed owner registry')
+    _owner_boundary_require(len({id(pump) for pump in _STAGE_OWNERS})==len(_STAGE_OWNERS),'duplicate registered owners')
+    for pump in _STAGE_OWNERS:
+        _owner_boundary_require(type(pump) is OwnedPump,'a foreign owner class')
+        state=vars(pump)
+        _owner_boundary_require(state.get('_owner_closed') is True,'an unclosed owner')
+        _owner_boundary_require(type(state.get('_installed')) is list and not state['_installed'],'unrestored owner handlers')
+        _owner_boundary_require(state['selector'].get_map() is None,'an open selector')
+        children=state['children']
+        _owner_boundary_require(type(children) is dict,'malformed cached children')
+        for row in children.values():
+            _owner_boundary_require(type(row) is dict and type(row['outputs']) is dict,'a malformed cached row')
+            process=row['process']
+            if process is None:
+                _owner_boundary_require(type(row.get('setup_error')) is str,'an ambiguous reserved child')
+            else:
+                _owner_boundary_require(type(process.returncode) is int,'an unreaped process')
+                for channel in ('stdin','stdout','stderr'):
+                    stream=getattr(process,channel)
+                    _owner_boundary_require(stream is None or stream.closed is True,'an open process stream')
+            for stream in row['outputs'].values():
+                _owner_boundary_require(stream.closed is True,'an open retained output')
+            notice=row.get('exit_notice')
+            if notice is not None:
+                _owner_boundary_require(notice.closed is True,'an open exit notice')
+                _owner_boundary_require(notice.queue is None or notice.queue.closed is True,'an open exit queue')
+    _owner_boundary_require(threading.current_thread() is threading.main_thread() and threading.active_count()==1,'a changed standalone thread context')
+    _owner_boundary_require(not signal.pthread_sigmask(signal.SIG_BLOCK,[]),'a changed standalone signal mask')
+    expected={signal.SIGINT:signal.default_int_handler,signal.SIGTERM:signal.SIG_DFL,signal.SIGHUP:signal.SIG_DFL}
+    _owner_boundary_require(all(signal.getsignal(number)==handler for number,handler in expected.items()),'changed standalone cancellation defaults')
+    ignores={getattr(signal,name) for name in ('SIGPIPE','SIGXFZ','SIGXFSZ') if hasattr(signal,name)}
+    for number in signal.valid_signals():
+        handler=signal.getsignal(number)
+        allowed=(handler==signal.SIG_DFL or number==signal.SIGINT and handler is signal.default_int_handler or number in ignores and handler==signal.SIG_IGN)
+        _owner_boundary_require(allowed,'a foreign signal disposition')
+    _STAGE_OWNERS.clear()
+
+
 class OwnedPump(io.capture.Pump):
     def __init__(self,directory,**kwargs):
         if threading.current_thread() is not threading.main_thread() or threading.active_count()!=1:
@@ -74,6 +130,7 @@ class OwnedPump(io.capture.Pump):
         self._forensic_history=[]
         self._handler=self._receive
         self._installed=[]
+        _register_owner(self)
         try:
             for number in self._signals:
                 signal.signal(number,self._handler)

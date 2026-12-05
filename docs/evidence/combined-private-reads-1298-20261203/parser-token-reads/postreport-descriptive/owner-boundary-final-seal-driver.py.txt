@@ -1,0 +1,24 @@
+import hashlib,json
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';checks=[]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def read(n):return json.loads((B/n).read_bytes())
+def check(n,v):
+ if not v:raise RuntimeError('I refuse my final owner receipt seal: '+n)
+ checks.append(n)
+kind='owner-boundary-results';iv=read(kind+'-invocation.json');review=read(kind+'-review.json')['structured_output'];names=read(kind+'-inputs.json')
+check('actual result approval',review['verdict']=='approve'and'owner-boundary result readback'in review['scope']and iv['exit_code']==0 and not iv['timed_out'])
+check('actual review unchanged',iv['sources_unchanged']and iv['source_before_sha256']==iv['source_after_sha256'])
+check('complete result review cohort',set(names)==set(iv['source_before_sha256']))
+required={str((B/n).relative_to(R))for n in('controller_owner.py','native_controller.py','observer_bootstrap.py','product_controller.py','check_owner_boundary.py','replay_owner_boundary.py')}
+check('runtime and model sources included',required<=set(names))
+check('result review prompt hash',sha(B/(kind+'-prompt.txt'))==iv['prompt_sha256'])
+for n in names:check('final reviewed bytes '+n,sha(R/n)==iv['source_before_sha256'][n])
+note=read('owner-boundary-supervisor-status.json');supervisor=read('owner-boundary-supervisor.stdout.json');run=read('owner-boundary-runs/315.stdout.json');rb=read('owner-boundary-independent-readback.json')
+check('self-recorded supervisor hashes',sha(B/'owner-boundary-supervisor.stdout.json')==note['stdout_sha256']and sha(B/'owner-boundary-supervisor.stderr.txt')==note['stderr_sha256'])
+check('self-recorded supervisor exit/no stderr',note['exit_code']==0 and note['no_retries']is True and(B/'owner-boundary-supervisor.stderr.txt').read_bytes()==b'')
+check('supervisor matches measured check/case counts',supervisor['checks_per_mode']==run['count']==rb['model_checks_per_mode']==1634 and supervisor['cases_per_mode']==len(run['cases'])==rb['cases_per_mode']==91)
+check('supervisor four modes no retries',supervisor['modes']==4 and supervisor['no_retries']is True and len(read('owner-boundary-runs/status.json')['rows'])==4)
+check('supervisor native scope false',all(supervisor[n]is False for n in('actual_observer_native_executed','actual_target_modules_imported','kqueue_native_verified','whole_main_approved','release_accepted')))
+result=dict(kind='post_result_review_source_and_supervisor_seal',checks=len(checks),passed=True,reviewed_inputs=len(names),self_recorded_supervisor_status=True,whole_main_approved=False,native_accepted=False,release_accepted=False,observations=checks)
+(B/'owner-boundary-final-seal.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items()if k!='observations'},indent=2))

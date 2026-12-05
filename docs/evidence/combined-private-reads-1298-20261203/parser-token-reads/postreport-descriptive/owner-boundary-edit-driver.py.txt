@@ -1,0 +1,147 @@
+from pathlib import Path
+import ast,hashlib,json
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');names=('controller_owner.py','observer_bootstrap.py','native_controller.py','product_controller.py');delta={}
+for name in names:
+ raw=(b/name).read_bytes();(b/('owner-boundary-before.'+name+'.txt')).write_bytes(raw);delta[name]=dict(before=raw.decode(),before_sha256=hashlib.sha256(raw).hexdigest())
+p=b/'controller_owner.py';s=p.read_text();pos=s.index('\n\nclass OwnedPump')
+addition='''
+
+MAX_STAGE_OWNERS=2
+_STAGE_OWNERS=[]
+
+
+def _owner_boundary_require(value,message):
+    if not value:raise RuntimeError('I refuse my standalone owner boundary: '+message+'.')
+
+
+def _register_owner(pump):
+    _owner_boundary_require(type(_STAGE_OWNERS) is list,'a malformed owner registry')
+    _owner_boundary_require(type(pump) is OwnedPump,'a foreign owner class')
+    _owner_boundary_require(len(_STAGE_OWNERS)<MAX_STAGE_OWNERS,'too many unacknowledged owners')
+    _owner_boundary_require(not any(prior is pump for prior in _STAGE_OWNERS),'a repeated owner registration')
+    _STAGE_OWNERS.append(pump)
+
+
+def verify_owner_boundary():
+    """I check cached Python resource APIs; I prove no kernel or capture fact."""
+    _owner_boundary_require(type(_STAGE_OWNERS) is list and len(_STAGE_OWNERS)<=MAX_STAGE_OWNERS,'a malformed owner registry')
+    _owner_boundary_require(len({id(pump) for pump in _STAGE_OWNERS})==len(_STAGE_OWNERS),'duplicate registered owners')
+    for pump in _STAGE_OWNERS:
+        _owner_boundary_require(type(pump) is OwnedPump,'a foreign owner class')
+        state=vars(pump)
+        _owner_boundary_require(state.get('_owner_closed') is True,'an unclosed owner')
+        _owner_boundary_require(type(state.get('_installed')) is list and not state['_installed'],'unrestored owner handlers')
+        _owner_boundary_require(state['selector'].get_map() is None,'an open selector')
+        children=state['children']
+        _owner_boundary_require(type(children) is dict,'malformed cached children')
+        for row in children.values():
+            _owner_boundary_require(type(row) is dict and type(row['outputs']) is dict,'a malformed cached row')
+            process=row['process']
+            if process is None:
+                _owner_boundary_require(type(row.get('setup_error')) is str,'an ambiguous reserved child')
+            else:
+                _owner_boundary_require(type(process.returncode) is int,'an unreaped process')
+                for channel in ('stdin','stdout','stderr'):
+                    stream=getattr(process,channel)
+                    _owner_boundary_require(stream is None or stream.closed is True,'an open process stream')
+            for stream in row['outputs'].values():
+                _owner_boundary_require(stream.closed is True,'an open retained output')
+            notice=row.get('exit_notice')
+            if notice is not None:
+                _owner_boundary_require(notice.closed is True,'an open exit notice')
+                _owner_boundary_require(notice.queue is None or notice.queue.closed is True,'an open exit queue')
+    _owner_boundary_require(threading.current_thread() is threading.main_thread() and threading.active_count()==1,'a changed standalone thread context')
+    _owner_boundary_require(not signal.pthread_sigmask(signal.SIG_BLOCK,[]),'a changed standalone signal mask')
+    expected={signal.SIGINT:signal.default_int_handler,signal.SIGTERM:signal.SIG_DFL,signal.SIGHUP:signal.SIG_DFL}
+    _owner_boundary_require(all(signal.getsignal(number)==handler for number,handler in expected.items()),'changed standalone cancellation defaults')
+    ignores={getattr(signal,name) for name in ('SIGPIPE','SIGXFZ','SIGXFSZ') if hasattr(signal,name)}
+    for number in signal.valid_signals():
+        handler=signal.getsignal(number)
+        allowed=(handler==signal.SIG_DFL or number==signal.SIGINT and handler is signal.default_int_handler or number in ignores and handler==signal.SIG_IGN)
+        _owner_boundary_require(allowed,'a foreign signal disposition')
+    _STAGE_OWNERS.clear()
+'''
+s=s[:pos]+addition+s[pos:];anchor='        self._installed=[]\n        try:'
+if s.count(anchor)!=1:raise RuntimeError('owner registration anchor')
+s=s.replace(anchor,'        self._installed=[]\n        _register_owner(self)\n        try:',1);p.write_text(s)
+p=b/'observer_bootstrap.py';s=p.read_text().replace('import threading\n','import threading\nimport types\n',1).replace('        self._hook=self._spec;self._previous=None','        self._hook=self._spec;self._previous=None;self._owner_binding=None',1)
+anchor='    def call_owned_stage(self,action):'
+method='''    def owner_boundary(self):
+        owners=[row for row in self._modules if row['file']=='controller_owner.py']
+        cores=[row for row in self._modules if row['file']=='native_controller.py']
+        if not owners and not cores and self._owner_binding is None:return
+        require(len(owners)==len(cores)==1 and owners[0]['executed'] is True and cores[0]['executed'] is True,
+                'missing, partial or ambiguous owner/controller binding')
+        module=owners[0]['module'];core=cores[0]['module']
+        require(type(module) is types.ModuleType and type(core) is types.ModuleType and core.owner is module,
+                'a foreign owner/controller module binding')
+        namespace=module.__dict__;registry=namespace.get('_STAGE_OWNERS');owner=namespace.get('OwnedPump')
+        audit=namespace.get('verify_owner_boundary');fatal=namespace.get('UnclosedOwnership');io=namespace.get('io')
+        require(type(registry) is list and type(owner) is type and owner.__module__==module.__name__ and
+                type(audit) is types.FunctionType and audit.__globals__ is namespace and
+                type(fatal) is type and fatal.__module__==module.__name__ and
+                type(io) is types.ModuleType and io._OWNER_TYPE is owner and self.fatal_types()==(fatal,),
+                'a malformed verified owner boundary')
+        current=(module,registry,owner,audit,fatal,io)
+        if self._owner_binding is None:self._owner_binding=current
+        require(type(self._owner_binding) is tuple and len(self._owner_binding)==len(current) and
+                all(a is b for a,b in zip(current,self._owner_binding)), 'a replaced verified owner boundary')
+        audit()
+
+'''
+if s.count(anchor)!=1:raise RuntimeError('bootstrap owner method anchor')
+s=s.replace(anchor,method+anchor,1)
+start=s.index('\ndef call_owned_stage(bundle,action):')
+s=s[:start]+'''
+def _ownership_boundary(bundle,primary=None):
+    try:bundle.owner_boundary()
+    except BaseException as audit:
+        hard_exit(bundle,audit if primary is None else primary,classification=audit)
+
+
+def call_owned_stage(bundle,action):
+    require(type(bundle) is VerifiedBundle,'a foreign fatal-stage bundle')
+    bundle._fatal_refusal()
+    _ownership_boundary(bundle)
+    try:
+        bundle.require_active();bundle.verify_disk()
+        result=action()
+        bundle.verify_disk()
+    except BaseException as error:
+        if bundle._fatal:bundle._fatal_refusal()
+        try:matched=fatal_match(error,bundle.fatal_types())
+        except BaseException as classification:hard_exit(bundle,error,classification=classification)
+        if matched is not None:hard_exit(bundle,error,matched=matched)
+        _ownership_boundary(bundle,error)
+        raise
+    _ownership_boundary(bundle)
+    return result
+''';p.write_text(s)
+# Reorder exactly one pump statement past pure preamble state, preserving every
+# non-pump statement/argument and all guarded bodies. AST gives precise spans.
+for name,functions,callee in(('native_controller.py',('live_fixture_control','identity_fixture_control','alarm_fixture_control','forced_fixture_control','held_writer_control'),'owner.OwnedPump'),('product_controller.py',('capture_product',),'make_owner')):
+ p=b/name;s=p.read_text();tree=ast.parse(s);changes=[]
+ for fn in tree.body:
+  if not isinstance(fn,ast.FunctionDef)or fn.name not in functions:continue
+  tries=[n for n in fn.body if isinstance(n,ast.Try)]
+  if not tries:raise RuntimeError('missing guarded preamble '+fn.name)
+  first=tries[0];pumps=[n for n in fn.body if isinstance(n,ast.Assign)and isinstance(n.value,ast.Call)and ast.unparse(n.value.func)==callee]
+  if len(pumps)!=1 or pumps[0].lineno>=first.lineno:raise RuntimeError('ambiguous pump '+fn.name)
+  pump=pumps[0];lines=s.splitlines(keepends=True);offsets=[0]
+  for line in lines:offsets.append(offsets[-1]+len(line))
+  begin=offsets[pump.lineno-1]+pump.col_offset;end=offsets[pump.end_lineno-1]+pump.end_col_offset
+  after=s[end:]
+  if after.startswith(';'):end+=1
+  elif after.startswith('\n'):begin=offsets[pump.lineno-1];end+=1
+  else:raise RuntimeError('unsupported pump statement separator')
+  changes.append((offsets[first.lineno-1],offsets[first.lineno-1],'    '+ast.get_source_segment(s,pump)+'\n'))
+  changes.append((begin,end,''))
+ for a,z,text in sorted(changes,reverse=True):s=s[:a]+text+s[z:]
+ p.write_text(s)
+p=b/'native_controller.py';s=p.read_text();anchor="    custody['stage']='returned'\n    return dict(stdout=streams['stdout']"
+if s.count(anchor)!=1:raise RuntimeError('owned command checkpoint anchor')
+s=s.replace(anchor,"    owner.verify_owner_boundary()\n"+anchor,1);p.write_text(s)
+for name,row in delta.items():
+ raw=(b/name).read_bytes();ast.parse(raw);row.update(after=raw.decode(),after_sha256=hashlib.sha256(raw).hexdigest())
+(b/'owner-boundary-source-delta.json').write_text(json.dumps(dict(kind='owner_boundary_exact_source_delta',files=delta),indent=2)+'\n')
+print(json.dumps({n:{k:v for k,v in row.items()if k.endswith('sha256')}for n,row in delta.items()},indent=2))

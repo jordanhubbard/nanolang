@@ -314,11 +314,11 @@ def capture_product(*,root,output,expected_image,query_executable,environment):
             image_metadata_checked=True,empty_cache_checked=True,query_tool=query_identity,sample_tool=sample_identity),
         provider_and_same_job_native_admission_not_checked=True,full_environment_sha256=env_sha,
         descriptive_raw_report_valid=False,**{name:False for name in phase.FALSE_CLAIMS})
-    pump=make_owner(observer/'capture')
     state=None;parent=None;primary=None;report_data=None;window=None;observations=None;sample_record=None
     # Attempt counters mean authorization consumed, even if deferred cancellation
     # prevents Popen. I never retry after authorizing either one-shot operation.
     packet['attempt_count_semantics']='authorization_consumed_before_spawn'
+    pump=make_owner(observer/'capture')
     try:
         phase.require(type(pump) is ownership.OwnedPump,'I require my concrete standalone owner')
         state=Phases(pump)

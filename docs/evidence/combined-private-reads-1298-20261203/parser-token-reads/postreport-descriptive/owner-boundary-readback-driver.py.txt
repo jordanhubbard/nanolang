@@ -1,0 +1,98 @@
+"""I independently read receipts; I execute no target or source model."""
+import ast,collections,hashlib,json,subprocess,re
+from pathlib import Path
+R=Path.cwd();B=R/'docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive';checks=[]
+def sha(b):return hashlib.sha256(b).hexdigest()
+def read(n):return json.loads((B/n).read_bytes())
+def check(n,v):
+ if not v:raise RuntimeError('I fail independent owner readback: '+n)
+ checks.append(n)
+def dump(n):return ast.dump(n,include_attributes=False)
+def astsha(node):
+ def canonical(x):
+  if isinstance(x,ast.AST):return [type(x).__name__,[[k,canonical(v)]for k,v in ast.iter_fields(x)if v is not None]]
+  if isinstance(x,list):return list(map(canonical,x))
+  if type(x)is bytes:return ['bytes_hex',x.hex()]
+  if type(x)is float:return ['float_hex',x.hex()]
+  if type(x)is complex:return ['complex_hex',x.real.hex(),x.imag.hex()]
+  if x is Ellipsis:return ['ellipsis']
+  return x
+ return sha(json.dumps(canonical(node),ensure_ascii=True,separators=(',',':')).encode())
+def calls(b):return[dict(line=n.lineno,column=n.col_offset,expression=ast.unparse(n.func),ast_sha256=astsha(n))for n in sorted((n for n in ast.walk(ast.parse(b))if isinstance(n,ast.Call)),key=lambda n:(n.lineno,n.col_offset))]
+kind='owner-boundary-implementation-primary'
+for review in ('owner-boundary-design','owner-boundary-design-revised','owner-boundary-implementation','owner-boundary-implementation-revised',kind):
+ iv=read(review+'-invocation.json');rr=read(review+'-review.json')['structured_output']
+ check('review actual '+review,iv['exit_code']==0 and not iv['timed_out']and iv['sources_unchanged'])
+ check('review prompt bytes '+review,iv['prompt_sha256']==sha((B/(review+'-prompt.txt')).read_bytes()))
+ check('review restriction '+review,iv['tools']==['Read','Glob','Grep']and iv['restricted']is True and iv['source_edits_allowed']is False and iv['nested_agents_allowed']is False and iv['mcp_servers']==[])
+ check('review source map exact '+review,iv['source_before_sha256']==iv['source_after_sha256'])
+ check('review verdict '+review,rr['verdict']==('reject'if review in('owner-boundary-design','owner-boundary-implementation','owner-boundary-implementation-revised')else'approve'))
+ if review==kind:
+  check('review scope', 'owner-boundary source-model amendment'in rr['scope'])
+  names=read(review+'-inputs.json');check('complete review cohort',set(names)==set(iv['source_before_sha256']))
+  for n in names:check('current reviewed '+n,sha((R/n).read_bytes())==iv['source_before_sha256'][n])
+for epoch,archive in(('owner-boundary-implementation','owner-boundary-implementation-rejected.'),('owner-boundary-implementation-revised','owner-boundary-implementation-revised-rejected.')):
+ iv=read(epoch+'-invocation.json')
+ for n in('check_owner_boundary.py','replay_owner_boundary.py'):
+  check('exact rejected epoch '+epoch+' '+n,sha((B/(archive+n+'.txt')).read_bytes())==iv['source_before_sha256'][str((B/n).relative_to(R))])
+delta=read('owner-boundary-source-delta.json');pins=read('owner-boundary-static-pins.json')
+check('reviewed pins digest',sha((B/'owner-boundary-static-pins.json').read_bytes())==delta['static_pins_sha256'])
+for n,row in delta['files'].items():
+ old=(B/('owner-boundary-before.'+n+'.txt')).read_bytes();new=(B/n).read_bytes()
+ check('source delta old '+n,old.decode()==row['before']and sha(old)==row['before_sha256'])
+ check('source delta new '+n,new.decode()==row['after']and sha(new)==row['after_sha256'])
+ anchor=subprocess.check_output(['git','show','ab5da38cd79ddf8ad3b4284eb05358cf83831dad:'+str((B/n).relative_to(R))])
+ check('Git original '+n,anchor==old)
+ census=pins['call_censuses'][n];order=lambda r:(r['line'],r['column'])
+ check('complete old calls '+n,sorted([r['before']for r in census['unchanged_or_moved']]+census['removed_or_changed'],key=order)==calls(old))
+ check('complete new calls '+n,sorted([r['after']for r in census['unchanged_or_moved']]+census['new_or_changed'],key=order)==calls(new))
+manifest=read('owner-boundary-successor-manifest.json');policy=read('owner-boundary-successor-policy.json');inventory=read('owner-boundary-successor-inventory.json');prior=read('producer-policy-successor-policy.json')
+check('96 roles',len(manifest['files'])==len(policy['files'])==96 and inventory['files']==96 and inventory['code_roles']==31)
+for n,row in manifest['files'].items():
+ body=(B/n).read_bytes();check('manifest bytes '+n,row==dict(bytes=len(body),sha256=sha(body)));check('pins bytes '+n,pins['files'][n]==sha(body))
+ check('policy bytes '+n,policy['files'][n]['bytes']==len(body)and policy['files'][n]['sha256']==sha(body))
+check('scanner pin',sha((B/'build_observer_inventory.py').read_bytes())==pins['developer_scanner_sha256'])
+check('classified count',len(policy['sites'])==357)
+check('excluded count',len(policy['excluded_sites'])==555)
+# Only the unchanged developer's pure static scanner is compiled here.
+scanner=ast.parse((B/'build_observer_inventory.py').read_bytes());namespace=dict(ast=ast,hashlib=hashlib,json=json,Path=Path,re=re)
+exec(compile(ast.Module(body=[n for n in scanner.body if isinstance(n,ast.Assign)or isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name!='main'],type_ignores=[]),'<independent-unchanged-developer-scanner>','exec',optimize=0),namespace)
+names=sorted(n for n,r in policy['files'].items()if r['role']in('code','trusted-data'))
+sites=[r for n in names for r in namespace['sites'](n,(B/n).read_bytes())];excluded=[r for n in names for r in namespace['exclusions'](n,(B/n).read_bytes())]
+check('fresh complete classified site positions',sites==[{k:v for k,v in r.items()if k not in('domain','note','boundary')}for r in policy['sites']])
+check('fresh complete excluded site positions',excluded==policy['excluded_sites'])
+namespace['CLASSIFICATION_SHA']=pins['classification_sha256'];namespace['EXCLUSION_SITES_SHA']=pins['exclusion_sha256']
+rebuilt,report=namespace['build'](policy,{n:(B/n).read_bytes()for n in policy['files']})
+check('fresh pure-builder manifest/report',json.loads(rebuilt)==manifest and report==inventory)
+
+key=lambda r:json.dumps({k:v for k,v in r.items()if k not in('line','column')},sort_keys=True)
+check('all classifications retain identity/domain/boundary/note',collections.Counter(map(key,policy['sites']))==collections.Counter(map(key,prior['sites'])))
+check('classification pin',sha((json.dumps([[r['file'],r['line'],r['column'],r['domain'],r['boundary']]for r in policy['sites']],sort_keys=True,indent=2)+'\n').encode())==pins['classification_sha256'])
+check('exclusion pin',sha((json.dumps(policy['excluded_sites'],sort_keys=True,indent=2)+'\n').encode())==pins['exclusion_sha256'])
+status=read('owner-boundary-runs/status.json');check('four modes',len(status['rows'])==4 and status['review']==kind);baseline=None
+for r in status['rows']:
+ label=r['mode'];out=(B/'owner-boundary-runs'/(label+'.stdout.json')).read_bytes();err=(B/'owner-boundary-runs'/(label+'.stderr.txt')).read_bytes();v=json.loads(out)
+ check('exit/no timeout '+label,r['exit_code']==0 and r['timed_out']is False and err==b'')
+ check('stream hashes '+label,sha(out)==r['stdout_sha256']and sha(err)==r['stderr_sha256'])
+ check('checks '+label,v['count']==len(v['checks'])and len(v['cases'])==91 and v['count']==sum(section['checks']for section in v['sections'].values())+2)
+ check('isolated mode '+label,v['runtime']==dict(version='3.15.2'if label.startswith('315')else'3.12.3',optimized=int(label.endswith('-O')),isolated=1))
+ check('tooling trust disclosed '+label,v['tooling_interpreter_and_stdlib_trusted_unsealed']is True)
+ check('fake base close explicitly unverified '+label,v['fake_base_close_transitions_verified']is False)
+ for flag in('actual_target_modules_imported','actual_signal_handlers_modified','actual_observer_native_executed','kqueue_native_verified','whole_main_approved','release_accepted'):check(flag+' '+label,v[flag]is False)
+ api=v['stdlib_api'];check('one disclosed API child '+label,v['actual_tooling_python_children']==api['tooling_python_children']==1 and api['returncode']==0 and api['stdout_bytes']==api['stderr_bytes']==4 and api['streams_closed']is True and api['actual_target_imports']is False and api['kqueue_native_verified']is False)
+ expected_argv=[r['argv'][0],'-I','-S','-B']+(['-O']if label.endswith('-O')else[])+['-c','import sys; sys.stdout.buffer.write(b"api\\n"); sys.stderr.buffer.write(b"err\\n")']
+ check('exact tooling argv '+label,api['argv']==expected_argv)
+ for case in v['cases']:check('one or zero exit '+label+' '+case['name'],case['exit_count']==int(case['fatal']))
+ for suffix in('manifest','policy','report'):check('successor equality '+label+' '+suffix,v['successor'][suffix]=={'manifest':manifest,'policy':policy,'report':inventory}[suffix])
+ invariant={k:x for k,x in v.items()if k not in('runtime','stdlib_api')};invariant['stdlib_api']={k:x for k,x in api.items()if k!='argv'}
+ if baseline is None:baseline=invariant
+ check('exact crossmode results '+label,invariant==baseline)
+check('protected Puck source',sha((R/'src/module_builder.c').read_bytes())=='bb1485f6d941ee5357b8cb76c249e4bd6cbfca4545d6934048915c703c3325cc')
+# Resolve every direct-execution key against actual AST locations and bytes.
+tree=ast.parse((B/'observer_bootstrap.py').read_bytes());table=next(n.value for n in tree.body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='EXEC_NODES'for t in n.targets));table=ast.literal_eval(table)
+check('six unchanged execution keys',len(table)==6)
+for (file,line,name),digest in table.items():
+ found=[n for n in ast.walk(ast.parse((B/file).read_bytes()))if isinstance(n,ast.Call)and isinstance(n.func,ast.Name)and n.func.id==name and n.lineno==line]
+ check('execution key '+str((file,line,name)),len(found)==1 and astsha(found[0])==digest)
+result=dict(kind='independent_owner_boundary_receipt_readback',checks=len(checks),passed=True,manifest_sha256=sha((B/'owner-boundary-successor-manifest.json').read_bytes()),model_checks_per_mode=baseline['count'],cases_per_mode=len(baseline['cases']),measured_sections=baseline['sections'],tooling_python_children_per_mode=1,actual_target_native_executed=False,whole_main_approved=False,release_accepted=False,observations=checks)
+(B/'owner-boundary-independent-readback.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items()if k!='observations'},indent=2))

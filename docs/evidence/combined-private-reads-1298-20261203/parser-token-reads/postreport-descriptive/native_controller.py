@@ -542,6 +542,7 @@ def owned_command(directory,label,argv,*,cwd,environment,custody,seconds=60):
         streams[name]=raw
     io.check_owner_manifest(pump,manifest,require_published=True)
     publication.readback(manifest,Path(directory)/'manifest.json',storage,limit=capture_policy.MAX_MANIFEST)
+    owner.verify_owner_boundary()
     custody['stage']='returned'
     return dict(stdout=streams['stdout'],stderr=streams['stderr'],manifest=manifest,storage=storage,wait_completion=completion)
 
@@ -857,9 +858,10 @@ def live_fixture_control(context,output):
     disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
-    pump=owner.OwnedPump(output/'capture');fixture=None;primary=None;data={};after=None
+    fixture=None;primary=None;data={};after=None
     report=files.ReportFile(output/'sample.txt',product.reports.MAX_REPORT)
     cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
+    pump=owner.OwnedPump(output/'capture')
     try:
         fixture=io.OwnedFixture(pump,'fixture',executable,kind='live',cwd=context['source'].root,env=environment,observe_exit=True)
         ready=fixture.ready(capture.now_ns()+2*NS);policy=default_alarm_policy(ready)
@@ -1101,8 +1103,9 @@ def identity_fixture_control(context,output,*,kind):
     disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
-    pump=owner.OwnedPump(output/'capture');fixtures=[];primary=None;data={};references={};queries={};after=None
+    fixtures=[];primary=None;data={};references={};queries={};after=None
     cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
+    pump=owner.OwnedPump(output/'capture')
     try:
         labels=('parent-a','parent-b') if kind=='wrong-parent' else ('nonfatal',)
         for label in labels:
@@ -1207,9 +1210,10 @@ def alarm_fixture_control(context,output):
     disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
-    pump=owner.OwnedPump(output/'capture');primary=None;fixture=None;sample=None;data={};after=None
+    primary=None;fixture=None;sample=None;data={};after=None
     report=files.NegativeReportFile(output/'sample.txt',product.reports.MAX_REPORT)
     cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
+    pump=owner.OwnedPump(output/'capture')
     try:
         fixture=io.OwnedFixture(pump,'fixture',executable,kind='alarm',cwd=context['source'].root,env=environment,observe_exit=True)
         ready=fixture.ready(capture.now_ns()+2*NS);policy=default_alarm_policy(ready)
@@ -1315,11 +1319,12 @@ def forced_fixture_control(context,output):
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
                  if name in context['toolchain'].environment}
     report=files.ForcedReportFile(output/'sample.txt',product.reports.MAX_REPORT)
-    pump=owner.OwnedPump(output/'capture');primary=None;fixture=None;sample=None;data={};after=None
+    primary=None;fixture=None;sample=None;data={};after=None
     cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
     def retain(error):
         nonlocal primary
         primary=_retain_control_error(primary,error)
+    pump=owner.OwnedPump(output/'capture')
     try:
         fixture=io.OwnedFixture(pump,'fixture',executable,kind='live',cwd=context['source'].root,env=environment,observe_exit=True)
         ready=fixture.ready(capture.now_ns()+2*NS);policy=default_alarm_policy(ready)
@@ -1426,7 +1431,7 @@ def held_writer_control(context,output):
     image=files.snapshot(executable,MAX_FILE,executable=True)[0];disk,image_identity=product.image_before(executable,image)
     environment={name:context['toolchain'].environment[name] for name in ('PATH','SDKROOT','DEVELOPER_DIR','LANG','LC_ALL')
         if name in context['toolchain'].environment}
-    pump=owner.OwnedPump(output/'capture');row=None;stream=None;primary=None;data={};after=None
+    row=None;stream=None;primary=None;data={};after=None
     cleanup=dict(manifest_path=str(output/'manifest.json'),forensic_path=str(output/'forensic.json'))
     packets={};absence_packets=[];absence_attempts=[]
     def retain(error):
@@ -1454,6 +1459,7 @@ def held_writer_control(context,output):
             except (BlockingIOError,InterruptedError):
                 left=deadline-capture.now_ns();require(left>0,'a late held command write');pump.tick(min(.002,left/NS));continue
             end=capture.now_ns();stream.written(value,start,end,count);return
+    pump=owner.OwnedPump(output/'capture')
     try:
         row=pump.spawn('held-parent',[str(executable)],cwd=context['source'].root,env=environment,stdin_pipe=True,
             observe_exit=True,retention_limits=dict(stdout=held_writer.LIMIT,stderr=held_writer.LIMIT))

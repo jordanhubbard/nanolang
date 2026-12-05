@@ -1,0 +1,31 @@
+"""I author static expectation data with unchanged developer pure scanners."""
+from pathlib import Path
+import ast,collections,hashlib,json,re
+b=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive');raw=(b/'build_observer_inventory.py').read_bytes();tree=ast.parse(raw);ns=dict(ast=ast,hashlib=hashlib,json=json,Path=Path,re=re)
+body=[n for n in tree.body if isinstance(n,ast.Assign)or isinstance(n,(ast.FunctionDef,ast.ClassDef))and n.name!='main'];exec(compile(ast.Module(body=body,type_ignores=[]),'<unchanged-pure-owner-metadata-author>','exec',optimize=0),ns)
+prior=json.loads((b/'producer-policy-successor-policy.json').read_bytes());bodies={n:(b/n).read_bytes()for n in prior['files']};names=sorted(n for n,row in prior['files'].items()if row['role']in('code','trusted-data'))
+classified=[r for n in names for r in ns['sites'](n,bodies[n])];excluded=[r for n in names for r in ns['exclusions'](n,bodies[n])]
+def key(row):return json.dumps({k:v for k,v in row.items()if k not in('line','column','domain','note','boundary')},sort_keys=True,separators=(',',':'))
+old=collections.defaultdict(collections.deque)
+for row in prior['sites']:old[key(row)].append(row)
+mapped=[];positions=[]
+for row in classified:
+ if not old[key(row)]:raise RuntimeError('unclassified new IO site '+repr(row))
+ previous=old[key(row)].popleft();mapped.append(dict(row,**{k:previous[k]for k in('domain','note','boundary')}));positions.append(dict(file=row['file'],old_line=previous['line'],old_column=previous['column'],new_line=row['line'],new_column=row['column'],ast_sha256=row['ast_sha256']))
+if any(old.values()):raise RuntimeError('lost old classified IO site')
+censuses={}
+for name in('controller_owner.py','observer_bootstrap.py','native_controller.py','product_controller.py'):
+ def calls(raw):return[dict(line=n.lineno,column=n.col_offset,expression=ast.unparse(n.func),ast_sha256=ns['ast_sha'](n))for n in sorted((n for n in ast.walk(ast.parse(raw))if isinstance(n,ast.Call)),key=lambda n:(n.lineno,n.col_offset))]
+ before=calls((b/('owner-boundary-before.'+name+'.txt')).read_bytes());after=calls(bodies[name]);groups=collections.defaultdict(collections.deque)
+ for row in before:groups[(row['expression'],row['ast_sha256'])].append(row)
+ pairs=[];added=[]
+ for row in after:
+  group=groups[(row['expression'],row['ast_sha256'])]
+  if group:pairs.append(dict(before=group.popleft(),after=row))
+  else:added.append(row)
+ censuses[name]=dict(unchanged_or_moved=pairs,new_or_changed=added,removed_or_changed=[r for group in groups.values()for r in group])
+classification=[[r['file'],r['line'],r['column'],r['domain'],r['boundary']]for r in mapped]
+x=dict(kind='pre_recorded_owner_boundary_static_pins',files={n:ns['sha'](r)for n,r in bodies.items()},developer_scanner_sha256=ns['sha'](raw),classification_sha256=ns['sha'](ns['encode'](classification)),exclusion_sha256=ns['sha'](ns['encode'](excluded)),classified_mapping=positions,call_censuses=censuses,scope='I preserve exact classified IO identities and domains. Added boundary APIs are separately reviewed source/model calls, not a claim of dynamic/native closure.')
+(b/'owner-boundary-static-pins.json').write_text(json.dumps(x,sort_keys=True,indent=2)+'\n')
+p=b/'owner-boundary-source-delta.json';d=json.loads(p.read_bytes());d['static_pins_sha256']=ns['sha']((b/'owner-boundary-static-pins.json').read_bytes());p.write_text(json.dumps(d,indent=2)+'\n')
+print(json.dumps(dict(classified=len(classified),excluded=len(excluded),classification_sha256=x['classification_sha256'],exclusion_sha256=x['exclusion_sha256'],calls={n:{k:len(v)for k,v in data.items()}for n,data in censuses.items()}),indent=2))

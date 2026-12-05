@@ -1,0 +1,53 @@
+{
+  "kind": "owner-boundary-design",
+  "started_at": "2026-12-05T20:22:27.902034+00:00",
+  "seconds": 96.10598273399955,
+  "pid": 3924277,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "prompt_sha256": "a832383071af6fe854a87a3fb0757471023e7fc4138b500cbb8c99e60d43f621",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owner-boundary-plan.md": "21be5f6de345e08b8ba873b1d5a464d32713549542b8b2cb8b5e6ab5d938e494",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-source-design-review.json": "1507cc0d4e10db4175f7905309231d02b97eaff46e2d0d07db0c9e51990aeb93",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-integration-plan.md": "86dcd12edb579dd90b31e3f8c7e699bf7b9f2268636169d51c208451d3f389d0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py": "49a117e677edc627999c6cfd374a927f0bc66642aeb165fbaeaaa7957bee0409",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "1bbe4e39ea183a7fe248bad23caef122bef66969edad8d1444ac6319bb586347",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-successor-manifest.json": "8f8244473bf2f244f5ee38ae1fa1514e2608a48d61c4c5a8dbf7288107ef83bf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-successor-policy.json": "169dead46b00e325bdc2aabd1a148047329846123fdf3cc55fec9ffc53b46047",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_observer_inventory.py": "9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/owner-boundary-plan.md": "21be5f6de345e08b8ba873b1d5a464d32713549542b8b2cb8b5e6ab5d938e494",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-source-design-review.json": "1507cc0d4e10db4175f7905309231d02b97eaff46e2d0d07db0c9e51990aeb93",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/whole-main-integration-plan.md": "86dcd12edb579dd90b31e3f8c7e699bf7b9f2268636169d51c208451d3f389d0",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/controller_owner.py": "36dc830ba376e00369032d647271c67f76532af7ff6e81efdcedcc23ee7f0545",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py": "49a117e677edc627999c6cfd374a927f0bc66642aeb165fbaeaaa7957bee0409",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "1bbe4e39ea183a7fe248bad23caef122bef66969edad8d1444ac6319bb586347",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/process_pump.py": "0816e3f60fefbcef4785a9457912f0fd38f91f74d40fbe636077bd73e0316752",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/exit_notice.py": "09eaabd3e6dfa90e523eee6ceb7c4f276b21dbb9eac1803a1f3dafd5e48c42ef",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_entry.py": "8043ead104cce8209910d402d4c3a20954e94d77a91531c86fcd64f6d715ee64",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-successor-manifest.json": "8f8244473bf2f244f5ee38ae1fa1514e2608a48d61c4c5a8dbf7288107ef83bf",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/producer-policy-successor-policy.json": "169dead46b00e325bdc2aabd1a148047329846123fdf3cc55fec9ffc53b46047",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/build_observer_inventory.py": "9c6aef4cbfb78981d1559d4e809d49769e2b7d0bbd58cf10a05f1bf8adb77074"
+  },
+  "sources_unchanged": true
+}

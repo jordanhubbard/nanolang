@@ -1,0 +1,15 @@
+{
+  "actual_observer_native_executed": false,
+  "actual_target_modules_imported": false,
+  "cases_per_mode": 91,
+  "checks_per_mode": 1634,
+  "code_roles": 31,
+  "kind": "reviewed_owner_boundary_source_models",
+  "kqueue_native_verified": false,
+  "modes": 4,
+  "no_retries": true,
+  "release_accepted": false,
+  "successor_files": 96,
+  "tooling_python_children_per_mode": 1,
+  "whole_main_approved": false
+}

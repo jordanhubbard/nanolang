@@ -1,0 +1,67 @@
+{
+  "review": "owner-boundary-implementation-primary",
+  "rows": [
+    {
+      "mode": "315",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_boundary.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 8.296039362998272,
+      "stdout_sha256": "add196dd559eb514557a7787a63bc0a7f9ff7a9101c7c5acbb969820c02c38c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "315-O",
+      "argv": [
+        "/home/linuxbrew/.linuxbrew/bin/python3.15",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_boundary.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 8.04290256099921,
+      "stdout_sha256": "c1902c4346f01622c1a61c9abbe031a7aec138b4237ea810e090f877575791da",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "312",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_boundary.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.139878808004141,
+      "stdout_sha256": "7b543d8e3d9bccb1b92ac4f5c6f0ada8b5d0cb6fb15f59fec40ace020787b6e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "312-O",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_owner_boundary.py"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 7.440009222002118,
+      "stdout_sha256": "6107fdc5958e4cbd701a67a109f799b779366064ca82fb51f1189d45c39ff121",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

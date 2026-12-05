@@ -1,0 +1,40 @@
+from pathlib import Path
+import ast
+B=Path('docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive')
+p=B/'check_owner_boundary.py';s=p.read_text()
+s=s.replace("    env=Model();env.bs['_ownership_boundary']=lambda *args:None",'''    for label,mutate in (
+        ('foreign class',lambda e,p:e.owner._STAGE_OWNERS.__setitem__(0,object())),
+        ('subclass',lambda e,p:e.owner._STAGE_OWNERS.__setitem__(0,type('Derived',(e.cls,),{}).__new__(type('OtherDerived',(e.cls,),{})))),
+        ('missing selector',lambda e,p:delattr(p,'selector')),
+        ('missing stream attribute',lambda e,p:p.children.update(row=dict(process=types.SimpleNamespace(returncode=0),outputs={}))),
+        ('malformed children',lambda e,p:setattr(p,'children',[])),
+        ('malformed row',lambda e,p:p.children.update(row=[])),
+        ('malformed outputs',lambda e,p:p.children.update(row=dict(process=None,setup_error='failed',outputs=[])))):
+        env=Model();pump=env.closed();mutate(env,pump)
+        fatal(env,'unknown resource '+label,lambda:None)
+    env=Model(True)
+    check('old normal-return leak countermodel',env.stage(lambda:(env.pump(),42)[1])==42 and env.created[-1]._owner_closed is False and not env.exits)
+    env=Model();env.bs['_ownership_boundary']=lambda *args:None''')
+s=s.replace("    check('existing fatal match identity unchanged',result.record['error']is holder['fatal']and result.record['matched']is holder['fatal']and result.record['classification']is None)","""    check('existing fatal match identity unchanged',result.record['error']is holder['fatal']and result.record['matched']is holder['fatal']and result.record['classification']is None)
+    env=Model();primary=Fault('classification primary');classification=Fault('classification failed')
+    env.bs['fatal_match']=lambda *args:fail(classification)
+    result=fatal(env,'classification failure',lambda:fail(primary),primary)
+    check('classification failure identity unchanged',result.record['classification']is classification and result.record['matched']is None)""")
+s=s.replace("    before=ast.parse(raw('controller_owner.py',True));after=ast.parse(raw('controller_owner.py'))", """    before=ast.parse(raw('controller_owner.py',True));after=ast.parse(raw('controller_owner.py'))
+    mutations=[]
+    for fn in [n for n in after.body if isinstance(n,ast.FunctionDef)]:
+        for call in ast.walk(fn):
+            if isinstance(call,ast.Call)and isinstance(call.func,ast.Attribute)and isinstance(call.func.value,ast.Name)and call.func.value.id=='_STAGE_OWNERS':mutations.append((fn.name,call.func.attr))
+    check('only registration and successful audit mutate owner registry',mutations==[('_register_owner','append'),('verify_owner_boundary','clear')])""")
+s=s.replace("            check('pump immediately before guarded try '+name,isinstance(z.body[z.body.index(newpump)+1],ast.Try))", """            check('pump immediately before guarded try '+name,isinstance(z.body[z.body.index(newpump)+1],ast.Try))
+            # Local function bodies are deferred; decorators, defaults and
+            # annotations are evaluated now and must not touch an owner.
+            eager=[]
+            for statement in z.body[:z.body.index(newpump)]:
+                if isinstance(statement,ast.FunctionDef):
+                    eager.extend(statement.decorator_list+statement.args.defaults+[v for v in statement.args.kw_defaults if v is not None])
+                    eager.extend(a.annotation for a in statement.args.posonlyargs+statement.args.args+statement.args.kwonlyargs if a.annotation is not None)
+                    if statement.returns is not None:eager.append(statement.returns)
+                else:eager.append(statement)
+            check('no eager pump access before ownership '+name,not any(isinstance(n,ast.Name)and isinstance(n.ctx,ast.Load)and n.id=='pump' for e in eager for n in ast.walk(e)))""")
+p.write_text(s);ast.parse(s)

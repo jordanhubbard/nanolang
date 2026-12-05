@@ -1,0 +1,148 @@
+[
+  {
+    "file": "check_command_composition_readback.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_command_schema_readback.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_controller_owner.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_entry_shape.py",
+    "references": [
+      "call_owned_stage",
+      "VerifiedBundle"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_finalized_window.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_forensic_finalization.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_git_command_binding.py",
+    "references": [
+      "VerifiedBundle"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_helper_caller_readback.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_main_git_context.py",
+    "references": [
+      "VerifiedBundle"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_native_controller.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_observer_bootstrap.py",
+    "references": [
+      "call_owned_stage",
+      "VerifiedBundle",
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_observer_entry.py",
+    "references": [
+      "call_owned_stage",
+      "VerifiedBundle",
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_observer_run.py",
+    "references": [
+      "call_owned_stage",
+      "VerifiedBundle"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_owner_fixture_integration.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_parent_custody.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_producer_hardening_readback.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_publication_cancel.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_static_package_inventory.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "check_watched_pump.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  },
+  {
+    "file": "replay-owner-provider-checkpoint.py",
+    "references": [
+      "controller_owner.py"
+    ],
+    "disposition": "historical unchanged source epoch; not replayed here; not valid evidence for the new boundary"
+  }
+]

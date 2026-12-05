@@ -15,6 +15,7 @@ import re
 import stat
 import sys
 import threading
+import types
 
 MAX_MANIFEST=1024*1024
 MAX_FILE=16*1024*1024
@@ -196,7 +197,7 @@ class VerifiedBundle:
         self._raw={};self._metadata={};self._modules=[];self._executing=set();self._python=set();self.ast_sites=[]
         self._entered=False;self._ever_entered=False;self._closed=False;self._fatal=False
         self._fatal_record=dict(error=None,matched=None,classification=None,modules=self._modules)
-        self._hook=self._spec;self._previous=None
+        self._hook=self._spec;self._previous=None;self._owner_binding=None
 
     def _fatal_refusal(self):
         if self._fatal:raise FatalBoundaryFailure(self._fatal_record) from self._fatal_record['error']
@@ -313,6 +314,28 @@ class VerifiedBundle:
                     result.append(candidate)
         return tuple(result)
 
+    def owner_boundary(self):
+        owners=[row for row in self._modules if row['file']=='controller_owner.py']
+        cores=[row for row in self._modules if row['file']=='native_controller.py']
+        if not owners and not cores and self._owner_binding is None:return
+        require(len(owners)==len(cores)==1 and owners[0]['executed'] is True and cores[0]['executed'] is True,
+                'missing, partial or ambiguous owner/controller binding')
+        module=owners[0]['module'];core=cores[0]['module']
+        require(type(module) is types.ModuleType and type(core) is types.ModuleType and core.owner is module,
+                'a foreign owner/controller module binding')
+        namespace=module.__dict__;registry=namespace.get('_STAGE_OWNERS');owner=namespace.get('OwnedPump')
+        audit=namespace.get('verify_owner_boundary');fatal=namespace.get('UnclosedOwnership');io=namespace.get('io')
+        require(type(registry) is list and type(owner) is type and owner.__module__==module.__name__ and
+                type(audit) is types.FunctionType and audit.__globals__ is namespace and
+                type(fatal) is type and fatal.__module__==module.__name__ and
+                type(io) is types.ModuleType and io._OWNER_TYPE is owner and self.fatal_types()==(fatal,),
+                'a malformed verified owner boundary')
+        current=(module,registry,owner,audit,fatal,io)
+        if self._owner_binding is None:self._owner_binding=current
+        require(type(self._owner_binding) is tuple and len(self._owner_binding)==len(current) and
+                all(a is b for a,b in zip(current,self._owner_binding)), 'a replaced verified owner boundary')
+        audit()
+
     def call_owned_stage(self,action):
         return call_owned_stage(self,action)
 
@@ -377,17 +400,26 @@ def hard_exit(bundle,error,matched=None,classification=None):
     raise FatalBoundaryFailure(bundle._fatal_record) from error
 
 
+def _ownership_boundary(bundle,primary=None):
+    try:bundle.owner_boundary()
+    except BaseException as audit:
+        hard_exit(bundle,audit if primary is None else primary,classification=audit)
+
+
 def call_owned_stage(bundle,action):
     require(type(bundle) is VerifiedBundle,'a foreign fatal-stage bundle')
-    bundle._fatal_refusal()  # I stop a latched caller before classification or another exit.
+    bundle._fatal_refusal()
+    _ownership_boundary(bundle)
     try:
         bundle.require_active();bundle.verify_disk()
         result=action()
-        # I rely on the reviewed action's normal-return ownership-close contract.
         bundle.verify_disk()
-        return result
     except BaseException as error:
+        if bundle._fatal:bundle._fatal_refusal()
         try:matched=fatal_match(error,bundle.fatal_types())
         except BaseException as classification:hard_exit(bundle,error,classification=classification)
         if matched is not None:hard_exit(bundle,error,matched=matched)
+        _ownership_boundary(bundle,error)
         raise
+    _ownership_boundary(bundle)
+    return result
