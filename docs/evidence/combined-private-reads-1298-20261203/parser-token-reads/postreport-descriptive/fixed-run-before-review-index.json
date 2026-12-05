@@ -1,0 +1,32 @@
+{
+  "observer_run.py": {
+    "retained_as": "fixed-run-before-review.observer_run.py.txt",
+    "bytes": 23192,
+    "sha256": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b"
+  },
+  "check_observer_run.py": {
+    "retained_as": "fixed-run-before-review.check_observer_run.py.txt",
+    "bytes": 24658,
+    "sha256": "5f90d533ea29332000b94bbaaf0d0dea8642ab0ccd9a51ad4688b3baa74140f7"
+  },
+  "observer_bootstrap.py": {
+    "retained_as": "fixed-run-before-review.observer_bootstrap.py.txt",
+    "bytes": 20507,
+    "sha256": "f6446f6e029f19e64c66cd70661fed2ce2d776e96f3b6c80868eba38360fac45"
+  },
+  "fixed-run-clarifications.md": {
+    "retained_as": "fixed-run-before-review.fixed-run-clarifications.md.txt",
+    "bytes": 5201,
+    "sha256": "8266b83fe2b872500aa41b2cf8857b12596addc4e6a2ad069a4dd012887c4c7b"
+  },
+  "fixed-run-source-verification.json": {
+    "retained_as": "fixed-run-before-review.fixed-run-source-verification.json.txt",
+    "bytes": 10954,
+    "sha256": "a62c53cf008c1668d0d6fd066bdd274ec8d141bef1f270faa472eff8b3ec6e70"
+  },
+  "fixed-run-replay.json": {
+    "retained_as": "fixed-run-before-review.fixed-run-replay.json.txt",
+    "bytes": 5522,
+    "sha256": "49c4a333df7e0afb1064f4cd90bc9d85530a2bbb276a3e2715a320be000e04fb"
+  }
+}

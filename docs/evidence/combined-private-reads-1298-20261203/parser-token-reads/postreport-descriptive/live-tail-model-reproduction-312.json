@@ -1,0 +1,62 @@
+{
+  "kind": "actual_live_tail_source_model_reproduction",
+  "source_sha256": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+  "actual_live_control_function_executed": true,
+  "finalizer_return_modeled": true,
+  "prepared_source_guard_stubbed": true,
+  "observed_final_prepared_calls": [
+    {
+      "owner_closed": false,
+      "sample_terminal_ns": null,
+      "sample_returncode": null,
+      "actual_concrete_owner": true,
+      "sample_writers": [
+        "stderr",
+        "stdout"
+      ]
+    }
+  ],
+  "existing_primary_mid_assertions": [
+    {
+      "name": "failed live control emits no result primary-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure exact type primary-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure retains actual manifest primary-mid",
+      "passed": true
+    },
+    {
+      "name": "live failure retains cleanup primary-mid",
+      "passed": true
+    },
+    {
+      "name": "independent live sampler active at primary",
+      "passed": true
+    },
+    {
+      "name": "independent live sampler writers held",
+      "passed": true
+    },
+    {
+      "name": "live fatal retains owner and final manifest",
+      "passed": true
+    },
+    {
+      "name": "live fatal freezes sampler before cleanup",
+      "passed": true
+    },
+    {
+      "name": "live exact original primary",
+      "passed": true
+    }
+  ],
+  "simulated_owner_closed_after_fixture": true,
+  "actual_processes_or_native_helpers": false,
+  "actual_Git_executed": false,
+  "native_reproduction": false,
+  "repair_required_before_native_use": true
+}

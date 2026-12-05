@@ -1,0 +1,74 @@
+{
+  "observation": {
+    "kind": "source_model_runner_wait_observation",
+    "at": "2026-12-05T01:13:07.816853+00:00",
+    "pid": 2722063,
+    "status": {
+      "Name": "python3",
+      "State": "D (disk sleep)",
+      "Pid": "2722063",
+      "PPid": "2721932",
+      "VmRSS": "66156 kB",
+      "SigPnd": "0000000000000000",
+      "ShdPnd": "0000000000000000"
+    },
+    "wchan": "jbd2_log_wait_commit",
+    "io": [
+      "rchar: 7642011265",
+      "wchar: 195509382",
+      "syscr: 1162362",
+      "syscw: 15355",
+      "read_bytes: 0",
+      "write_bytes: 230846464",
+      "cancelled_write_bytes: 132718592"
+    ],
+    "test_process_live": true,
+    "product_or_native_execution": false,
+    "root_cause_established": false
+  },
+  "stop": {
+    "kind": "controlled_source_model_stop_for_backend_change",
+    "at": "2026-12-05T01:14:38.239370+00:00",
+    "pid": 2722063,
+    "parent_pid": 2721932,
+    "argv": [
+      "python3",
+      "-I",
+      "-S",
+      "-B",
+      "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+    ],
+    "verified_owned_check": true,
+    "observed_wait": "D with folio_wait and jbd2_log_wait_commit observations",
+    "root_cause_established": false,
+    "signal": "SIGTERM",
+    "test_result_accepted": false,
+    "native": false,
+    "root_candidates_from_actual_open_fds": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/observer-data-temp/fixed-run-model-3o7x9kc1"
+    ],
+    "open_targets": [
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/observer-data-temp/fixed-run-model-3o7x9kc1/bundle",
+      "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/observer-data-temp/fixed-run-model-3o7x9kc1/source/.test_output/postreport-descriptive-native/verified-bundle/manifest.json"
+    ],
+    "source_assertions_unchanged": true,
+    "restart_requires_confirmed_terminal": true
+  },
+  "cleanup": {
+    "terminal_pid_confirmed": true,
+    "driver_returncode": -15,
+    "accepted_test_result": false,
+    "exact_closed_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang/observer-data-temp/fixed-run-model-3o7x9kc1",
+    "regular_files": 187,
+    "directories": 13,
+    "original_bytes": 2465295,
+    "archive_bytes": 779010,
+    "archive_sha256": "1ba9a7db09cb17287d6ce3868642fe98d2c76833a0e28c8e157b1c63f204376c",
+    "archive_verified_against_every_file": true,
+    "source_root_cleared": true,
+    "root_cause_established": false
+  },
+  "model_backend_change": "bounded temporary files on tmpfs; no internal-root-disk use",
+  "native": false,
+  "root_cause_or_storage_repair_proved": false
+}

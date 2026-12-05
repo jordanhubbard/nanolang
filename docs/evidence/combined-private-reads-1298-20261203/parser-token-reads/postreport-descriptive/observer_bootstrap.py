@@ -313,6 +313,9 @@ class VerifiedBundle:
                     result.append(candidate)
         return tuple(result)
 
+    def call_owned_stage(self,action):
+        return call_owned_stage(self,action)
+
     def __exit__(self,kind,error,traceback):
         global _ACTIVE
         cleanup=None

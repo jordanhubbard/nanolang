@@ -1,0 +1,46 @@
+{
+  "kind": "current-postreport-fixed-run-design-1298",
+  "started_at": "2026-12-05T00:40:26.439113+00:00",
+  "seconds": 111.90359768099734,
+  "pid": 2479937,
+  "exit_code": 0,
+  "timed_out": false,
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "restricted": true,
+  "mcp_servers": [],
+  "nested_agents_allowed": false,
+  "source_edits_allowed": false,
+  "user_authorization": "I approve this",
+  "prompt_sha256": "3d36368c1d615ec8f70b10a041fc92c2e7691310da4a81725d7e2b887b81b3fa",
+  "source_before_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixed-run-plan.md": "a7bd6323b96ba41943ca0d984a011e58f184c034226c54b2f6af609c899b7104",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py": "b9469c21fec8a7488a8d030500c35141f7b468df1dfbcbe067549d9626e3a598",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py": "c9a9478bf0be5918ac67a30c6564ea21830a5c1ce12690b46c66ed90b23beb51",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/guard_commands.py": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main-git-context-checkpoint.md": "f90cac4a9b5f4ab5d068a1a852e34f230efd2d5db3555988fee16f5702e50a09",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/bootstrap-entry-checkpoint.md": "83cf9588a1d0972dd0258ce26f0a5c511d78196d6db7813a72151bd9b1e4a48f"
+  },
+  "source_after_sha256": {
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/fixed-run-plan.md": "a7bd6323b96ba41943ca0d984a011e58f184c034226c54b2f6af609c899b7104",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_bootstrap.py": "b9469c21fec8a7488a8d030500c35141f7b468df1dfbcbe067549d9626e3a598",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main_git_context.py": "c9a9478bf0be5918ac67a30c6564ea21830a5c1ce12690b46c66ed90b23beb51",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_controller.py": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/native_admission.py": "b93b15cff0bb710608f15c38034b4a2c11a7604f4271142c09ce42af26f3bf87",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/product_controller.py": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/observer_file.py": "9052688264ab1c52d4a2d73d52cbde0f38e8d3ecbf74ede257037aa3aa4ea00e",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/publication.py": "a592b5296104a19e07f5f6c0634568ea514ae0bf80476d1948728cc84a01af71",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/guard_commands.py": "6294953aee322351df65f599f8291dcb8b46f9eefd6e420ed790c3ae9dcffa98",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/main-git-context-checkpoint.md": "f90cac4a9b5f4ab5d068a1a852e34f230efd2d5db3555988fee16f5702e50a09",
+    "docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/bootstrap-entry-checkpoint.md": "83cf9588a1d0972dd0258ce26f0a5c511d78196d6db7813a72151bd9b1e4a48f"
+  },
+  "sources_unchanged": true
+}

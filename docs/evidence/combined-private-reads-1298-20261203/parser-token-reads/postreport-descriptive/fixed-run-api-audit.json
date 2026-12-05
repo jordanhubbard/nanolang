@@ -1,0 +1,90 @@
+{
+  "kind": "fixed_run_current_api_source_audit",
+  "checkpoint": "8ed5f7bc35dc2a4d9adddc03e7a56111ffa759c8",
+  "source": {
+    "native_controller.py": {
+      "sha256": "c843a8fa870f0a212ee498fbc3cb68e6f348969271c5083bba393c863f8f8d61",
+      "functions": {
+        "prepare": {
+          "line": 408,
+          "signature": "def prepare(*,archive,metadata,job,output):",
+          "source_sha256": "f37a4fdf7f29a27482eee2b8e78f2d79f36b609d625c9a9bea9c5ae50282acb7",
+          "direct_return_kinds": []
+        },
+        "prepared_unchanged": {
+          "line": 459,
+          "signature": "def prepared_unchanged(context):",
+          "source_sha256": "4d3f9023dffe4d7f10d4e7298b16f0a77b1b70a91b1c392ed33ebb9ab8bf0187",
+          "direct_return_kinds": []
+        },
+        "live_fixture_control": {
+          "line": 482,
+          "signature": "def live_fixture_control(context,output):",
+          "source_sha256": "d19ffefa4943b2d9a4e187a87b42c4b053eca47166e2de517e417bbbebe9b099",
+          "direct_return_kinds": [
+            "native_live_fixture_source_result"
+          ]
+        },
+        "identity_fixture_control": {
+          "line": 725,
+          "signature": "def identity_fixture_control(context,output,*,kind):",
+          "source_sha256": "fc5e20217686db524c84f6a037b18a652225b5b38a339167781e4bb27b194f2d",
+          "direct_return_kinds": [
+            "native_identity_fixture_source_result"
+          ]
+        },
+        "alarm_fixture_control": {
+          "line": 833,
+          "signature": "def alarm_fixture_control(context,output):",
+          "source_sha256": "977d086ddec97c3d58d3963245dff38fbb70b4b700a2f88caec71dfd82d77749",
+          "direct_return_kinds": [
+            "native_alarm_fixture_source_result"
+          ]
+        },
+        "forced_fixture_control": {
+          "line": 938,
+          "signature": "def forced_fixture_control(context,output):",
+          "source_sha256": "1bb03ffd0911f5534d04dea5e0f5137793eed922cd8fe3f818cc489b3fe67889",
+          "direct_return_kinds": [
+            "native_forced_fixture_source_result"
+          ]
+        },
+        "held_writer_control": {
+          "line": 1057,
+          "signature": "def held_writer_control(context,output):",
+          "source_sha256": "d1d9feb361b173f2e3b7710fdff01c2ae23b6d70cd35e5ac6f4ee19c49837a21",
+          "direct_return_kinds": [
+            "native_held_writer_source_result"
+          ]
+        }
+      }
+    },
+    "product_controller.py": {
+      "sha256": "8be5a9fe209c2a68f4d6099a13fe26708d1c23a4886f554fc0d1f7574dd4a104",
+      "functions": {
+        "capture_product": {
+          "line": 278,
+          "signature": "def capture_product(*,root,output,expected_image,query_executable,environment):",
+          "source_sha256": "75c47412086bc52efdbd44c5fe14de87ae1c06e3507e5832b21ab14a44d8e807",
+          "direct_return_kinds": []
+        }
+      }
+    }
+  },
+  "required_native_order": [
+    "live",
+    "wrong-parent",
+    "nonfatal",
+    "alarm",
+    "forced",
+    "held-writer"
+  ],
+  "existing_known_nonempty_inputs_with_git_and_bootstrap": 90,
+  "proposed_known_manifest_floor_with_new_run": 91,
+  "proposed_python_roles": 27,
+  "bootstrap_role": "retained_data_already_trusted_by_launcher",
+  "native_executed": false,
+  "complete_inventory_proved": false,
+  "whole_main_approved": false,
+  "release_accepted": false
+}

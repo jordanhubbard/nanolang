@@ -1,0 +1,67 @@
+{
+  "kind": "fixed_run_complete_fatal_matrix_source_data_replay",
+  "at": "2026-12-05T01:18:05.914762+00:00",
+  "source_sha256": {
+    "observer_bootstrap.py": "f6446f6e029f19e64c66cd70661fed2ce2d776e96f3b6c80868eba38360fac45",
+    "observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "check_observer_run.py": "09344f18019b839a33181e9231bf5b89d18ce3a3c39f907fae866249b8cee51f"
+  },
+  "sources_unchanged": true,
+  "runs": [
+    {
+      "label": "corrected-run-315",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "exit_code": 0,
+      "seconds": 67.1922147340083,
+      "count": 974,
+      "stdout_sha256": "c5f5b9471ab673552b9d57f0d618a4df413de9badba80009e16a59adbc6be6f7",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "corrected-run-312",
+      "argv": [
+        "/bin/python3.12",
+        "-I",
+        "-S",
+        "-B",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "exit_code": 0,
+      "seconds": 62.96166948301834,
+      "count": 974,
+      "stdout_sha256": "c5f5b9471ab673552b9d57f0d618a4df413de9badba80009e16a59adbc6be6f7",
+      "stderr_bytes": 0
+    },
+    {
+      "label": "corrected-run-315-opt",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/check_observer_run.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1738953269959893,
+      "count": 1,
+      "stdout_sha256": "cd135e2d1071225fd78bc587ba67d9e66e162cf03e03ae72d33c56a9baaa9963",
+      "stderr_bytes": 0
+    }
+  ],
+  "total_checks": 1949,
+  "temporary_backend": "bounded POSIX model working files on tmpfs, no internal-root-disk use",
+  "temporary_root": "/dev/shm/nanolang-1298-fatal-matrix-z4x6tmi0",
+  "temporary_root_removed": true,
+  "interrupted_shared_volume_attempt": "fixed-run-storage-wait.json",
+  "previous_regressions_unchanged": "fixed-run-replay.json",
+  "native": false,
+  "whole_main": false,
+  "release": false
+}

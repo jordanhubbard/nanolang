@@ -1,0 +1,75 @@
+{
+  "kind": "fixed_run_final_independent_readback",
+  "review_kind": "current-postreport-fixed-run-implementation-fixed-1298",
+  "review_verdict": {
+    "verdict": "approve",
+    "scope": "Read-only source review of observer_run.py, check_observer_run.py and the added forwarding method in observer_bootstrap.py, against fixed-run-plan-v2.md and fixed-run-clarifications.md. I also read the correction-replay receipt and compared the bootstrap against its before snapshot by line offset. I did not run anything: no hashes, tests, shell, network or native code. Test results and source hashes (the 974-check receipts, the f6446f6e/f2477689/09344f18 hashes) are taken from the retained receipts and are not independently confirmed. Approval covers only the run body's between-action abort policy and its modeled tests; it grants no native, whole-main, launcher or release authority.",
+    "findings": [
+      {
+        "severity": "advisory",
+        "file": "check_observer_run.py (fixture prepare)",
+        "problem": "The modeled prepare writes restore-intent.json by taking restored.evidence() and applying update(complete=False, files={}). _preparation_inputs builds its expected value from the same evidence. The check is therefore partly circular, and it does not show that the real native prepare serializes that shape. The clarifications already admit this.",
+        "requested_change": "Keep native-real-shape serialization of restore-intent.json and resource-admission.original.json as an explicit whole-entry gate. Before native use, add a check against an actual prepare artifact."
+      },
+      {
+        "severity": "advisory",
+        "file": "observer_run.py:123 (_layout)",
+        "problem": "_output.parent.mkdir(parents=True, exist_ok=True) creates .test_output with the process umask. Only O and its fixed children are checked for 0700. Non-group/world-write custody of .test_output itself is unchecked, although the clarifications record it as open.",
+        "requested_change": "Keep the .test_output parent ownership and mode check on the roadmap as a whole-entry gate. Add it before native use."
+      },
+      {
+        "severity": "advisory",
+        "file": "observer_run.py (_control / live control dependency)",
+        "problem": "The known legacy live-control tail is unchanged: prepared_unchanged, including Git, is called after finish_owned even when a primary error or unclosed owner exists. The run body only guarantees that it aborts between actions. It cannot guarantee safety inside the legacy control call. The source and model finding is retained and is not waived.",
+        "requested_change": "Keep the targeted actual-function model and reviewed core repair ahead of whole-main and native use. Do not describe the body's guarantee as stronger than between-action abort."
+      },
+      {
+        "severity": "advisory",
+        "file": "observer_run.py:115 and :89",
+        "problem": "The `type(self._root) is Path or isinstance(self._root, Path)` check is redundant. The `type(row['bytes']) is int` check applies to a value whose truthiness is checked elsewhere. This is style only, with no behavioral effect.",
+        "requested_change": "Optional tidy-up. No action is required for approval."
+      }
+    ],
+    "remaining_native_gates": [
+      "Launcher: externally pin the changed observer_bootstrap.py before any execution. retained_bootstrap_bytes_bound_to_executing_bootstrap is still False.",
+      "Complete manifest admission and the complete transitive inventory. The 91/27/42 count is a known floor only.",
+      "Independent full reader of the run envelope and documents. The run result is only fixed_run_completed_pending_independent_readback.",
+      "Whole-main review and trusted-entry binding of actual normal return and exit.",
+      "Targeted actual-function model and reviewed repair of the legacy live-control tail (finish_owned then unconditional prepared_unchanged) before any native use.",
+      "Native-real-shape serialization qualification, .test_output parent ownership and mode custody, and legacy tail repair.",
+      "Actual Git, tool, config and SDK qualification, and native control qualification. The native, product, workflow and release gates remain open.",
+      "Source-bound readback of the hashes and test receipts by the post-review shell steps, since I did not execute them."
+    ]
+  },
+  "reviewed_inputs_checked": 28,
+  "reviewed_bytes_unchanged": true,
+  "source_read_only_receipt_match": true,
+  "checks": 3001,
+  "runs": 9,
+  "current_correction_runs": 3,
+  "unchanged_prior_regression_runs": 6,
+  "historical_1965_checks_retained": true,
+  "all_prior_456_controls_preserved": true,
+  "fatal_matrix_stages_each_direct_and_wrapped": 64,
+  "normal_run_checks_each": 974,
+  "normal_bootstrap_checks_each": 365,
+  "normal_git_checks_each": 158,
+  "optimized_refusal_checks": 7,
+  "stdout_hashes_and_counts_checked": true,
+  "stderr_empty": true,
+  "normal_controls_match": true,
+  "exact_bootstrap_inverse": true,
+  "global_fatal_body_and_six_pins_unchanged": true,
+  "all_prior_native_product_git_sources_unchanged": true,
+  "puck_unchanged": true,
+  "live_tail_source_model_reproduced_both_interpreters": true,
+  "live_tail_native_repair_open": true,
+  "source_sha256": {
+    "observer_bootstrap.py": "f6446f6e029f19e64c66cd70661fed2ce2d776e96f3b6c80868eba38360fac45",
+    "observer_run.py": "f2477689b0f9847b2fd6ccd7545bf519584c8c877a3b88fb89810d8b0ba5147b",
+    "check_observer_run.py": "09344f18019b839a33181e9231bf5b89d18ce3a3c39f907fae866249b8cee51f"
+  },
+  "native": false,
+  "whole_main": false,
+  "release": false
+}
