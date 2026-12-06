@@ -1,0 +1,99 @@
+{
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206",
+  "complete": false,
+  "error_message": "",
+  "error_type": "StopIteration",
+  "failed_worker": {
+    "execution_seconds": 1.1184729860106017,
+    "group_empty": true,
+    "mode": "py315-normal",
+    "pipe_closed": [
+      "stdout",
+      "stderr"
+    ],
+    "reaped": true,
+    "returncode": 1,
+    "stage": "source-model"
+  },
+  "failed_workers": 1,
+  "focused_controls_completed": false,
+  "issue": 1354,
+  "kind": "fourpub1354_terminal_failed_cohort",
+  "native_execution": false,
+  "not_started_workers": 19,
+  "outputs": {
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/admission-000.json": {
+      "bytes": 1014,
+      "sha256": "9b444b2f0e575a40b008bf860278a63fb544c2481ee5174b4f97c677789be177"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/admission-001.json": {
+      "bytes": 784,
+      "sha256": "a68238da74468832fa8b53f27a5411b90b6cd72c6c5c536da370df8ab2e4d38c"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/admission-002.json": {
+      "bytes": 785,
+      "sha256": "9f0043a1a28882c1d17c17c73b207cdb647e484b2a4c38df3a28053b7d5daf31"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/admission-003.json": {
+      "bytes": 836,
+      "sha256": "9e21e9c2239fdbda1f69f1f84f281929a11dfe00b332612f40f9ef2e751e0ea3"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/admission-004.json": {
+      "bytes": 837,
+      "sha256": "51a29be405a49c3752d5cc24a7bf71dcafe2186edd55a471f2abc446b9c450aa"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/admission-005.json": {
+      "bytes": 866,
+      "sha256": "e3b96620cafc93572fccaebd21d53043664c5f4e0ac92a9973588631965067a5"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/admission-006.json": {
+      "bytes": 866,
+      "sha256": "717503445517397d0e4406d9a2c1acfddd62ab04cf3731ba28be2800ba0b5ba7"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/admission-007.json": {
+      "bytes": 850,
+      "sha256": "379a4a95f70953d080825fd8ad97bbca0d958927e1373f8ee5bff10303d4c88f"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/collection.json": {
+      "bytes": 1806712,
+      "sha256": "04a1c7e7462fb63288d887b5ec841645d2b625101f7980b5e029c5cf5294865e"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/source-model-py315-normal/receipt.json": {
+      "bytes": 17366,
+      "sha256": "af6c99cec68f6df489342e1be194a5c8ad2958848124b2ecfda21c35538aaea3"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/source-model-py315-normal/stderr.bin": {
+      "bytes": 32029,
+      "sha256": "bb40401fff87718cd494fa32f399183900d9ee70a92d180ad05eb62ff50ea4b5"
+    },
+    "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206/source-model-py315-normal/stdout.bin": {
+      "bytes": 1329,
+      "sha256": "5f344401f81c092bdc38d54d4f6ed711b73afd2a4cdf9b3ee0acc9a21a197bb6"
+    }
+  },
+  "passed_workers": 0,
+  "readback_executed": false,
+  "release_accepted": false,
+  "retry_allowed": false,
+  "review_inputs_unchanged_through_collection": true,
+  "source_cases_executed": false,
+  "source_commit": "a7b1fef833f",
+  "source_frames": [
+    [
+      "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/runtime.py",
+      "main",
+      170
+    ],
+    [
+      "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/source_model.py",
+      "run",
+      169
+    ],
+    [
+      "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/focused_controls.py",
+      "run",
+      42
+    ]
+  ],
+  "whole_main_approved": false
+}

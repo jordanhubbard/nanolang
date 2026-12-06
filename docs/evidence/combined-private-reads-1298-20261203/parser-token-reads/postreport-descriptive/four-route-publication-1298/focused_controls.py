@@ -38,8 +38,8 @@ def run(run,fixtures,owner,pub,leases,binding,effects,controls):
   elif fault=='order':factory=types.FunctionType(code,vars(module),'<lambda>',None,(cell([]),))
   if predicate is None:need(owner.Models.identity_queue_factory(owners,factory,module,target,metadata)._owner1350_original is factory,'I retain the exact original queue-factory eligibility positive.');rows.append(dict(name='identity factory positive',passed=True));continue
   error=caught(lambda:owner.Models.identity_queue_factory(owners,factory,module,target,metadata));need(type(error) is owner.ModelRefusal and owners.latch.first is not None,'I refuse the original factory provenance mismatch.');changed,edit=variant(owner,'Models','identity_queue_factory',predicate);owners.latch=owner.Latch();need(changed(owners,factory,module,target,metadata)._owner1350_original is factory,'I isolate the same invalid original factory without acquiring a queue.');rows.append(dict(name='identity factory '+fault,passed=True,guard_disabled_witness=True,**edit))
- # I invoke the actual nested Effects patch-entry code with an inert self.
- entry_code=next(c for c in effects.Effects.__enter__.__code__.co_consts if type(c) is types.CodeType and c.co_name=='enter');need(entry_code.co_freevars==('self',),'I require the actual one-cell patch-entry closure.')
+ # I invoke the actual nested Effects._enter_guard patch-entry code with an inert self.
+ entry_code=next(c for c in effects.Effects._enter_guard.__code__.co_consts if type(c) is types.CodeType and c.co_name=='enter');need(entry_code.co_freevars==('self',),'I require the actual one-cell patch-entry closure.')
  def partial(pushed,primary,cleanup=None,disabled=None):
   engine,owners,case,target,fn,site,prior=setup();real_enter=mock._patch.__enter__;real_exit=mock._patch.__exit__;original_entered=engine.entered
   def failed_enter(lease):
@@ -68,7 +68,7 @@ def run(run,fixtures,owner,pub,leases,binding,effects,controls):
    def __setattr__(self,key,value):
     super().__setattr__(key,value)
     if key=='live_fixture_control' and value is self.__dict__.get('_prior') and self.__dict__.get('_armed') and cleanup is not None:raise cleanup
-  n=Native('inert_assignment');original=types.FunctionType(code,vars(n),'live_fixture_control');body=types.FunctionType(code.replace(),vars(n),'live_fixture_control');prior=lambda:None;n.live_fixture_control=prior;n._prior=prior;module=types.SimpleNamespace(n=n);owners=types.SimpleNamespace(latch=owner.Latch(),current=None,cases=[],table=[dict(route='live',kind='omitted-receipt')]);value=pub.Publications(owners,object(),object);value.contexts[id(n)]=dict(n=n,originals={'live_fixture_control':original});value.restore=[(n,'live_fixture_control',original,prior)]
+  n=Native('inert_assignment');original=types.FunctionType(code,vars(n),'live_fixture_control');body=types.FunctionType(code.replace(),vars(n),'live_fixture_control');prior=lambda:None;n.live_fixture_control=prior;n._prior=prior;module=types.SimpleNamespace(n=n);owners=types.SimpleNamespace(latch=owner.Latch(),current=None,expectation=None,cases=[],table=[dict(route='live',kind='omitted-receipt')]);value=pub.Publications(owners,object(),object);value.contexts[id(n)]=dict(n=n,originals={'live_fixture_control':original});value.restore=[(n,'live_fixture_control',original,prior)]
   def action():
    with value.scoped_assignment(module,'live','omitted-receipt',body,body):
     n._armed=True

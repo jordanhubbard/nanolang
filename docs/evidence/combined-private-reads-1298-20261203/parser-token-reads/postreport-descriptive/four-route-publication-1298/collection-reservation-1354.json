@@ -1,0 +1,28 @@
+{
+  "admission": {
+    "admitted": true,
+    "allocation_completed": false,
+    "existing_parent": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298",
+    "kind": "exclusive-permanent-reservation",
+    "monotonic_ns": 117762661413428,
+    "path": "/home/jkh/.worktrees/nanolang/parser-token-read-1298-20261204/docs/evidence/combined-private-reads-1298-20261203/parser-token-reads/postreport-descriptive/four-route-publication-1298/collection-reservation-1354.json",
+    "required_f_favail_strictly_greater_than": 1000,
+    "sampled_at": "2026-12-06T19:47:19.867066+00:00",
+    "target_device": 66306,
+    "target_f_bavail": 380313896,
+    "target_f_favail": 197144656,
+    "target_f_frsize": 4096,
+    "volume": "/home/jkh/.local/share/fleet-migration/puck-volume",
+    "volume_device": 1818,
+    "volume_f_bavail": 17666901,
+    "volume_f_favail": 409842,
+    "volume_f_frsize": 4096
+  },
+  "artifact_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-artifacts/fourpub1354a20261206",
+  "configuration_sha256": "810b78721f1221b4ec7945dc0fd58ca662731a85d239139c387223be78699d44",
+  "kind": "fourpub1352_single_reservation",
+  "label": "fourpub1354a20261206",
+  "retry_allowed": false,
+  "review_invocation_sha256": "52f0ad6fc6a190a5c4012277e6608608abf328a7c3bc208cd10aa075e3089b58",
+  "temporary_root": "/home/jkh/.local/share/fleet-migration/puck-volume/nanolang-fourpub1352-temporary/fourpub1354a20261206"
+}
