@@ -1,0 +1,331 @@
+{
+  "additional_lifo_and_activation_witnesses": 2,
+  "attribution_negatives": [
+    "unregistered-code",
+    "wrong-line",
+    "foreign-globals",
+    "foreign-model",
+    "foreign-target",
+    "wrong-attribute",
+    "foreign-replacement-code",
+    "foreign-lambda-code",
+    "foreign-replacement-globals",
+    "foreign-failure-cell",
+    "foreign-prepared-cell",
+    "non-list-prepared",
+    "repeated-prepared"
+  ],
+  "codec_executed": false,
+  "collection_reserved": false,
+  "control_executed": false,
+  "exact_attribution_edit_sites": [
+    {
+      "class_name": "SourceLeases",
+      "control": "unregistered-code",
+      "file": "source_lease_models.py",
+      "method": "prepare",
+      "predicate": "entry is not None and entry[0] is code",
+      "refusal_message": "I refuse an unregistered source patch code.",
+      "source_method_sha256": "2bca10ed27bf8f36e94f84ce7d10b808375534778f3be3439faedea887b4d6e7"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "wrong-line",
+      "file": "source_lease_models.py",
+      "method": "prepare",
+      "predicate": "row['call_line']==line",
+      "refusal_message": "I require one exact source AST patch site.",
+      "source_method_sha256": "2bca10ed27bf8f36e94f84ce7d10b808375534778f3be3439faedea887b4d6e7"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "foreign-globals",
+      "file": "source_lease_models.py",
+      "method": "prepare",
+      "predicate": "global_ is module.__dict__",
+      "refusal_message": "I require my actual current source model and checker globals.",
+      "source_method_sha256": "2bca10ed27bf8f36e94f84ce7d10b808375534778f3be3439faedea887b4d6e7"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "foreign-model",
+      "file": "source_lease_models.py",
+      "method": "prepare",
+      "predicate": "local.get('m') is case['state']",
+      "refusal_message": "I require my actual current source model and checker globals.",
+      "source_method_sha256": "2bca10ed27bf8f36e94f84ce7d10b808375534778f3be3439faedea887b4d6e7"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "foreign-target",
+      "file": "source_lease_models.py",
+      "method": "prepare",
+      "predicate": "self.resolve(row['target'],local,global_) is target",
+      "refusal_message": "I require the exact observed patch target.",
+      "source_method_sha256": "2bca10ed27bf8f36e94f84ce7d10b808375534778f3be3439faedea887b4d6e7"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "wrong-attribute",
+      "file": "source_lease_models.py",
+      "method": "prepare",
+      "predicate": "row['attribute']==attribute",
+      "refusal_message": "I require one exact source AST patch site.",
+      "source_method_sha256": "2bca10ed27bf8f36e94f84ce7d10b808375534778f3be3439faedea887b4d6e7"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "foreign-replacement-code",
+      "file": "source_lease_models.py",
+      "method": "closure",
+      "predicate": "any(fn.__code__ is code for code in context['codes'])",
+      "refusal_message": "I require my original replacement code constant and globals.",
+      "source_method_sha256": "78ec0d39658c2da7d282710e37d81717c8b37f910474436422be2b7cf6b86eb8"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "foreign-lambda-code",
+      "file": "source_lease_models.py",
+      "method": "closure",
+      "predicate": "type(fn) is types.FunctionType and fn.__globals__ is context['module'].__dict__ and any(fn.__code__ is code for code in context['codes'])",
+      "refusal_message": "I require my original replacement code constant and globals.",
+      "source_method_sha256": "78ec0d39658c2da7d282710e37d81717c8b37f910474436422be2b7cf6b86eb8"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "foreign-replacement-globals",
+      "file": "source_lease_models.py",
+      "method": "closure",
+      "predicate": "fn.__globals__ is context['module'].__dict__",
+      "refusal_message": "I require my original replacement code constant and globals.",
+      "source_method_sha256": "78ec0d39658c2da7d282710e37d81717c8b37f910474436422be2b7cf6b86eb8"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "foreign-failure-cell",
+      "file": "source_lease_models.py",
+      "method": "closure",
+      "predicate": "name in local and value is local[name]",
+      "refusal_message": "I require each original closure cell strong identity: failure",
+      "source_method_sha256": "78ec0d39658c2da7d282710e37d81717c8b37f910474436422be2b7cf6b86eb8"
+    },
+    {
+      "class_name": "SourceLeases",
+      "control": "foreign-prepared-cell",
+      "file": "source_lease_models.py",
+      "method": "closure",
+      "predicate": "name in local and value is local[name]",
+      "refusal_message": "I require each original closure cell strong identity: prepared",
+      "source_method_sha256": "78ec0d39658c2da7d282710e37d81717c8b37f910474436422be2b7cf6b86eb8"
+    },
+    {
+      "class_name": "Publications",
+      "control": "non-list-prepared",
+      "file": "publication_models.py",
+      "method": "observe_prepared_patch",
+      "predicate": "'prepared' in cells and type(cells['prepared'].cell_contents) is list",
+      "refusal_message": "I require my actual prepared callback list.",
+      "source_method_sha256": "de431598eee986e44949324cfa2c113452da4d9de9af9eb3d82a3f749b8abeed"
+    },
+    {
+      "class_name": "Publications",
+      "control": "repeated-prepared",
+      "file": "publication_models.py",
+      "method": "observe_prepared_patch",
+      "predicate": "active['prepared'] is None",
+      "refusal_message": "I observe one actual prepared callback.",
+      "source_method_sha256": "de431598eee986e44949324cfa2c113452da4d9de9af9eb3d82a3f749b8abeed"
+    },
+    {
+      "after": "True",
+      "class_name": "SourceLeases",
+      "file": "source_lease_models.py",
+      "method": "prepare",
+      "predicate": "entry is not None and entry[0] is code",
+      "source_method_sha256": "2bca10ed27bf8f36e94f84ce7d10b808375534778f3be3439faedea887b4d6e7"
+    },
+    {
+      "after": "True",
+      "class_name": "SourceLeases",
+      "file": "source_lease_models.py",
+      "method": "exited",
+      "predicate": "self.stack and self.stack[-1] is lease",
+      "source_method_sha256": "2b395491de635dd4acf3feb6079a688c61d9944d79d3db777f409ecd62a69e34"
+    },
+    {
+      "after": "True",
+      "class_name": "SourceLeases",
+      "file": "source_lease_models.py",
+      "method": "end_case",
+      "predicate": "all(actual[r['ast_sha256']]==r['count'] for r in expected)",
+      "source_method_sha256": "a70659a323bb42213a36375d66223730cec45b565903e92cf4112547be837f9a"
+    }
+  ],
+  "exact_codec_literal_edit_sites": [
+    {
+      "before": "if base64.b64encode(packed).decode('ascii')!=row['payload']:",
+      "control": "canonical-base64",
+      "message": "I refuse my noncanonical publication base64.",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "before": "if not inflater.eof:",
+      "control": "eof",
+      "message": "I refuse my incomplete publication stream.",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "before": "if inflater.unused_data:",
+      "control": "unused-data",
+      "message": "I refuse my trailing publication stream.",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "before": "if inflater.unconsumed_tail:",
+      "control": "unconsumed-tail",
+      "message": "I refuse my unconsumed publication stream.",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "before": "if len(raw)!=row['bytes'] or not 0<len(raw)<=MAX_MANIFEST:",
+      "control": "raw-length",
+      "message": "I refuse my publication raw length.",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "before": "if sha(raw)!=digest:",
+      "control": "raw-digest",
+      "message": "I refuse my publication raw digest.",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "before": "if len(packed)!=row['compressed_bytes'] or sha(packed)!=row['compressed_sha256']:",
+      "control": "compressed-hash",
+      "message": "I refuse changed compressed publication bytes.",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "before": "if len(packed)!=row['compressed_bytes'] or sha(packed)!=row['compressed_sha256']:",
+      "control": "compressed-length",
+      "message": "I refuse changed compressed publication bytes.",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "before": "if self.table_bytes>MAX_BLOB_TABLE:",
+      "control": "blob-budget",
+      "message": "I refuse my aggregate publication blob budget.",
+      "method": "account",
+      "source_method_sha256": "f1851e339e97a27f0b35ce34cee28c25d76e7b938100371fb94caf57175aa490"
+    },
+    {
+      "before": "if self.table_bytes+self.case_bytes>MAX_RECEIPT:",
+      "control": "cached-receipt-budget",
+      "message": "I refuse my aggregate publication receipt budget.",
+      "method": "account",
+      "source_method_sha256": "f1851e339e97a27f0b35ce34cee28c25d76e7b938100371fb94caf57175aa490"
+    },
+    {
+      "before": "if case_rows is not None and len(encode(dict(publication_blobs=self.rows,observations=case_rows)))>MAX_RECEIPT:",
+      "control": "nested-receipt-budget",
+      "message": "I refuse my aggregate publication receipt budget.",
+      "method": "account",
+      "source_method_sha256": "f1851e339e97a27f0b35ce34cee28c25d76e7b938100371fb94caf57175aa490"
+    },
+    {
+      "after": "False",
+      "before": "not 0<row['compressed_bytes']<=MAX_COMPRESSED",
+      "method": "read_raw",
+      "source_method_sha256": "90c3d49a5efcda49fb08e6d4826e66c6df1a63f7c241edfbab6aa4a9ed50cb34"
+    },
+    {
+      "after": "if False:",
+      "before": "if not 0<len(packed)<=MAX_COMPRESSED:",
+      "method": "freeze",
+      "source_method_sha256": "ca3b4368e29174a4ca2872a0f060392fd23b043ea03ce3a77a39c57f4b048278"
+    },
+    {
+      "after": "if False:",
+      "before": "if not 0<len(raw)<=MAX_MANIFEST:",
+      "method": "freeze",
+      "source_method_sha256": "ca3b4368e29174a4ca2872a0f060392fd23b043ea03ce3a77a39c57f4b048278"
+    },
+    {
+      "after": "if False:",
+      "before": "if len(encode(row))>MAX_BLOB_TABLE:",
+      "method": "freeze",
+      "source_method_sha256": "ca3b4368e29174a4ca2872a0f060392fd23b043ea03ce3a77a39c57f4b048278"
+    },
+    {
+      "after": "if False:",
+      "before": "if self.read_raw(digest)!=raw:",
+      "method": "freeze",
+      "source_method_sha256": "ca3b4368e29174a4ca2872a0f060392fd23b043ea03ce3a77a39c57f4b048278"
+    },
+    {
+      "after": "if False:",
+      "before": "if digest in self.rows:",
+      "method": "freeze",
+      "source_method_sha256": "ca3b4368e29174a4ca2872a0f060392fd23b043ea03ce3a77a39c57f4b048278"
+    }
+  ],
+  "external_entry_activated": false,
+  "files": {
+    "codec_controls.before-remaining-guards.py.txt": {
+      "bytes": 8242,
+      "sha256": "62234d885adbf056b31ccbe3050b2ed73e1376a4fec9d2c956eea9b2e4a99f3a"
+    },
+    "codec_controls.py": {
+      "bytes": 17059,
+      "sha256": "b51dac412c841a3cda2400d867e528b259f168cff906af917775cc5af544a28a"
+    },
+    "lease_controls.before-attribution-sensitivities.py.txt": {
+      "bytes": 10576,
+      "sha256": "3dfadcd23f81a14fd669ba4a2b10b810bd2a3555d9122f819a25bd123cd20aaf"
+    },
+    "lease_controls.py": {
+      "bytes": 13316,
+      "sha256": "a39a2bbaae2388b18d9a41d3ecd3ec8ad68a228a046698e1acc9803b6d13262e"
+    },
+    "readback_source.before-expanded-sensitivity-census.py.txt": {
+      "bytes": 15786,
+      "sha256": "abeb08232f4cd8bf75cc40cad2f4c805a2a80109a95111bf71ea5b36c04cd6d3"
+    },
+    "readback_source.py": {
+      "bytes": 16076,
+      "sha256": "9d42fcf4d873e7d8863d7a9a376c9d9298dbaa6856887a22523510d1e68e75dc"
+    }
+  },
+  "guard_disabled_attribution_admissions": 12,
+  "metadata_only": true,
+  "new_helper_executed": false,
+  "original_compound_lambda_retained": true,
+  "prospective_codec_records": 23,
+  "prospective_lease_records": 17,
+  "readback_censuses_and_admission_names_match": true,
+  "release_accepted": false,
+  "remaining": [
+    "I finish source-queue/method-pin/registration and producer-assignment/partial-entry failure control coverage.",
+    "I keep actual Effects lifecycle evidence distinct from inert fence/closure controls.",
+    "I pin actual interpreter/dependency closures and author final collection inputs.",
+    "I deliberately activate the pending entry before actual COMPLETE input pinning.",
+    "I obtain actual COMPLETE before every new helper, codec, control, readback, startup or reservation."
+  ],
+  "selected_bytes": 11451583,
+  "selected_snapshots": 125,
+  "stored_stream_geometry_only": {
+    "actual_stream_constructed": false,
+    "actual_zlib_decoded": false,
+    "compressed_bytes": 5242881,
+    "raw_bytes": 5242475,
+    "stored_blocks": 80
+  },
+  "whole_main_approved": false
+}

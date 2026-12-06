@@ -4,7 +4,7 @@ from pathlib import PurePosixPath
 
 CLOCK_MESSAGE='I require my captured finish-request clock to pass unchanged through q, binder and returned data.'
 FORWARD_MESSAGE='I require my actual retained publication pair unchanged in returned control data.'
-CONTROL_COUNTS={'inert_binding_controls':27,'diagnostic_channel_controls':21,'proof_latch_controls':13,'codec_guard_controls':12,'source_lease_controls':15,'storage_admission_controls':17}
+CONTROL_COUNTS={'inert_binding_controls':27,'diagnostic_channel_controls':21,'proof_latch_controls':13,'codec_guard_controls':23,'source_lease_controls':17,'storage_admission_controls':17}
 AUTHORITY_FLAGS=('native_execution','source_host_authenticated','clock_authenticated','independent_full_reader_checked','whole_main_approved','release_accepted')
 
 def sha(raw):return hashlib.sha256(raw).hexdigest()
@@ -70,9 +70,9 @@ def audit(evidence,source_map,specs,adoption,native_raw,contract,worker,check):
    check(type(row['name']) is str and row['name'],'I retain a named helper outcome.')
    if 'passed' in row:check(row['passed'] is True,'I retain each original passing helper-control verdict.')
    if 'inverse_checked' in row:check(row['inverse_checked'] is True and row['original_sha256']!=row['variant_sha256'],'I retain an exact nontrivial private helper inverse.')
-   for flag in ('original_latches','original_blocks','guard_disabled_allows_continuation','original_refuses','guard_disabled_admits','guard_disabled_permits_io','second_attempt_observed','original_refuses_retry','guard_disabled_reclassifies_close'):
+   for flag in ('original_latches','original_blocks','guard_disabled_allows_continuation','original_refuses','guard_disabled_admits','guard_disabled_permits_io','second_attempt_observed','original_refuses_retry','guard_disabled_reclassifies_close','guard_disabled_consumes_foreign_lease','guard_disabled_admits_wrong_count','guard_disabled_recompresses','guard_disabled_exposes_decoder_error'):
     if flag in row:check(row[flag] is True,'I retain the exact original or guard-disabled helper outcome.')
    if 'sensitivity' in row:
-    sensitive=row['name'] in ('foreign-replacement-globals','foreign-failure-cell','foreign-prepared-cell','non-list-prepared','repeated-prepared');check(row['guard_disabled_admission_checked'] is sensitive and (row['sensitivity'] is not None) is sensitive,'I distinguish the five actual attributed sensitivities from remaining negative-only controls.')
+    sensitive=row['name'] in ('wrong-line','foreign-globals','foreign-model','foreign-target','wrong-attribute','foreign-replacement-code','foreign-replacement-globals','foreign-failure-cell','foreign-prepared-cell','non-list-prepared','repeated-prepared','registered code-object identity');check(row['guard_disabled_admission_checked'] is sensitive and (row['sensitivity'] is not None) is sensitive,'I distinguish the twelve actual attributed sensitivities from remaining negative-only controls.')
     if sensitive:check(row['sensitivity']['guard_disabled_admits_unentered_lease'] is True and row['sensitivity']['inverse_checked'] is True,'I retain a scoped exact-predicate source attribution witness.')
  return dict(original_matrices=evidence['original_matrices'],original_cases=evidence['original_cases'],prefixes=evidence['original_prefix_sha256'],full_prefix_observations=evidence['original_prefix_observations'],extra_appends=evidence['extra_append_counts'],source_requests=requests,source_executions=executions,selected_data_reads=evidence['selected_data_reads'],proofs=normalized_proofs,worker_local_normalized_field_paths=normalized_paths,variants=variants,effects=effect,controls={key:evidence[key] for key in CONTROL_COUNTS},exit_enforcement_markers=evidence['exit_enforcement_markers'],exit_marker_interpretation=evidence['exit_marker_interpretation'],source_model_only=True,source_host_authenticated=False,whole_main_approved=False,release_accepted=False)
